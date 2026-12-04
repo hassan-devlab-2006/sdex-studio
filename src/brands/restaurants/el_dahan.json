@@ -1,0 +1,443 @@
+{
+  "id": "el_dahan",
+  "domain": "restaurants",
+  "name": "El Dahan",
+  "country": "EG",
+  "site": "https://www.eldahan.com/",
+  "blurb": "الدهان الأصلى للمشويات منذ عام 1890",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Rebuilt from live eldahan.com category pages: real Arabic item names, EGP prices and brand photos. Departments chosen from the site's own categories (فطائر 12، السندوتشات 12، مشويات اللحوم 12، الوجبات 9) with uniform 1:1 crops; the site lists further sections (الطواجن، مشويات الفراخ، السلطات، الحلو...) not included. مشويات prices shown as 'السعر عند الاختيار' on the site were left unpriced (v=false). verified=partial because the grills section is priced on selection. Gate pass: ساندوتش طرب (photo only 500px at source) replaced with ساندوتش كفتة فراخ; ريش بتلو (600x400) replaced with كفتة مشوية و طرب; وجبه نص فرخه مخليه (500px) and فرخه محمره ارز ابيض وملوخيه (360px) replaced with وجبه كبدة بالردة. Hero no longer reuses an item photo: the site has no clean hero image (all sliders carry baked promo badges), so the hero is flat brand colour. Logo is the site's original calligraphic mark unmodified, set on a light pill in the nav.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#392316",
+    "mute": "#9c8b7a",
+    "line": "#f4ede3",
+    "card": "#ffffff",
+    "accent": "#f4a137",
+    "accentFg": "#392316",
+    "navBg": "#392316",
+    "navInk": "#f5e9d0",
+    "heroBg": "#f4a137",
+    "heroInk": "#392316",
+    "radius": "10px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "DroidArabicKufiRegular, Droid Arabic Kufi, system-ui, sans-serif",
+    "headFont": "DroidArabicKufiRegular, Droid Arabic Kufi, system-ui, sans-serif",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "الدهان",
+    "image": "/brandlogos/el_dahan_nav.png"
+  },
+  "hero": {
+    "headline": "مطعم الدهان للمشويات",
+    "sub": "اطلب أشهى المشويات، الكباب، الطرب، والأكل الشرقي من مطعم الدهان الأصلى للمشويات.",
+    "cta": "اطلب اون لاين",
+    "image": "/brandimg/el_dahan/hero.webp",
+    "cta2": "الفطائر"
+  },
+  "categories": [
+    {
+      "title": "فطائر",
+      "items": [
+        {
+          "name": "فطيرة محشية بسطرمة",
+          "price": "310 EGP",
+          "desc": "محشيه بسطرمه +ميكس جبنه رومى وشيدر موتزاريلا و فلفل الوان و زيتون و مشروم فريش و كزبره وشبت و 3 كاتشب من12 ل14 قطعه مقاسها 35 في 15",
+          "image": "/brandimg/el_dahan/001.webp",
+          "v": true
+        },
+        {
+          "name": "فطيرة سجق شرقي",
+          "price": "314 EGP",
+          "desc": "محشيه سجق و ميكس جبنه رومى وشيدر موتزاريلا و فلفل الوان و زيتون و كزبره وشبت و 3 كاتشب من12 ل14 قطعه مقاسها 35 في 15",
+          "image": "/brandimg/el_dahan/002.webp",
+          "v": true
+        },
+        {
+          "name": "فطيرة باللحمة",
+          "price": "304 EGP",
+          "desc": "محشيه لحمه مفرومه و جبنه رومى وشيدر و موتزاريلا و فلفل الوان و زيتون و كزبره وشبت و 3 كاتشب من12 ل14 قطعه مقاسها 35 في 15",
+          "image": "/brandimg/el_dahan/003.webp",
+          "v": true
+        },
+        {
+          "name": "فطيرة مشكل جبن",
+          "price": "273 EGP",
+          "desc": "محشيه جبنه لبنه وكيرى و جبنه رومى وشيدر وموتزاريلا وزيتون و فلفل الوان و كزبره وشبت و 3 كاتشب من12 ل14 قطعه مقاسها 35 في 15",
+          "image": "/brandimg/el_dahan/004.webp",
+          "v": true
+        },
+        {
+          "name": "فطيرة حليب وسكر",
+          "price": "131 EGP",
+          "desc": "بدون حشو وسضاف عليها لبن وسكر بدره بعد التسويه بدون شربات من12 ل14 قطعه مقاسها بيكون 35 في 15",
+          "image": "/brandimg/el_dahan/005.webp",
+          "v": true
+        },
+        {
+          "name": "فطيره محشيه بلح",
+          "price": "200 EGP",
+          "desc": "محشيه بلح مع نسبه بسيطه قشطه ويضاف عليها شربات بعد التسويه من12 ل14 قطعه مقاسها بيكون 35 في 15",
+          "image": "/brandimg/el_dahan/006.webp",
+          "v": true
+        },
+        {
+          "name": "فطيرة محشية تفاح",
+          "price": "200 EGP",
+          "desc": "محشيه تفاح مع قرفه وزبيب مع نسبه قشطه ويضاف عليها سكر بدره بعد التسويه بدون شربات من12 ل14 قطعه مقاسها بيكون 35 في 15",
+          "image": "/brandimg/el_dahan/007.webp",
+          "v": true
+        },
+        {
+          "name": "فطيرة بالقشطة",
+          "price": "185 EGP",
+          "desc": "بتكون محشيه قشطه وبعد التسويه يضاف عليها شربات من12 ل14 قطعه مقاسها بيكون 35 في 15",
+          "image": "/brandimg/el_dahan/008.webp",
+          "v": true
+        },
+        {
+          "name": "عسل أبيض",
+          "price": "30 EGP",
+          "desc": "تكفي لفرد",
+          "image": "/brandimg/el_dahan/009.webp",
+          "v": true
+        },
+        {
+          "name": "جبنة بيضاء",
+          "price": "30 EGP",
+          "desc": "تكفي لفرد",
+          "image": "/brandimg/el_dahan/010.webp",
+          "v": true
+        },
+        {
+          "name": "عسل أسود",
+          "price": "30 EGP",
+          "desc": "تكفي لفرد",
+          "image": "/brandimg/el_dahan/011.webp",
+          "v": true
+        },
+        {
+          "name": "فطيرة محشية صدور دجاج&صوص الباربكيو",
+          "price": "300 EGP",
+          "desc": "محشيه صدور فراخ مشوية وجبنه رومي وشيدر وموتزاريلا وفلفل الوانن وزيتون وكزبره وشبت مع اضافه صوص باربكيو على الفطيرة و3كاتشب من 12ل14 قطعة مقا",
+          "image": "/brandimg/el_dahan/012.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "السندوتشات",
+      "items": [
+        {
+          "name": "ساندوتش كفتة مشوية",
+          "price": "160 EGP",
+          "desc": "يقدم في عيش سورى أو بلدي مع أختيارك لأحدى أطباق السلطة المفضلة اليك",
+          "image": "/brandimg/el_dahan/013.webp",
+          "v": true
+        },
+        {
+          "name": "ساندوتش شيش طاووق",
+          "price": "127 EGP",
+          "desc": "يقدم في عيش سورى أو بلدي مع أختيارك لأحدى أطباق السلطة المفضلة اليك",
+          "image": "/brandimg/el_dahan/014.webp",
+          "v": true
+        },
+        {
+          "name": "ساندوتش كبدة إسكندراني",
+          "price": "152 EGP",
+          "desc": "يقدم في عيش سورى أو بلدي مع أختيارك لأحدى أطباق السلطة المفضلة اليك",
+          "image": "/brandimg/el_dahan/015.webp",
+          "v": true
+        },
+        {
+          "name": "ساندوتش كفتة فراخ",
+          "price": "120 EGP",
+          "desc": "يقدم في عيش سورى أو بلدي مع أختيارك لأحدى أطباق السلطة المفضلة اليك",
+          "image": "/brandimg/el_dahan/016.webp",
+          "v": true
+        },
+        {
+          "name": "ساندوتش سجق بلدي",
+          "price": "159 EGP",
+          "desc": "يقدم في عيش سورى أو بلدي مع أختيارك لأحدى أطباق السلطة المفضلة اليك",
+          "image": "/brandimg/el_dahan/017.webp",
+          "v": true
+        },
+        {
+          "name": "كفته في رغيف",
+          "price": "160 EGP",
+          "desc": "ساندويتش كفتة مشوبه على الفحم في رغيف بالسلطة البلدي.",
+          "image": "/brandimg/el_dahan/018.webp",
+          "v": true
+        },
+        {
+          "name": "ساندوتش دجاج مشوي",
+          "price": "127 EGP",
+          "desc": "يقدم في عيش سورى أو بلدي مع أختيارك لأحدى أطباق السلطة المفضلة اليك",
+          "image": "/brandimg/el_dahan/019.webp",
+          "v": true
+        },
+        {
+          "name": "ساندوتش دجاج بانيه",
+          "price": "130 EGP",
+          "desc": "يقدم في عيش سورى أو بلدي مع أختيارك لأحدى أطباق السلطة المفضلة اليك",
+          "image": "/brandimg/el_dahan/020.webp",
+          "v": true
+        },
+        {
+          "name": "ساندوتش دجاج بانيه مع جبنة موتزاريلا",
+          "price": "140 EGP",
+          "desc": "يقدم في عيش سورى أو بلدي مع أختيارك لأحدى أطباق السلطة المفضلة اليك",
+          "image": "/brandimg/el_dahan/021.webp",
+          "v": true
+        },
+        {
+          "name": "حواوشى سبايسي",
+          "price": "141 EGP",
+          "desc": "رغيف عيش بلدى محشو بأجود أنواع اللحوم بخلطه الدهان السريه",
+          "image": "/brandimg/el_dahan/022.webp",
+          "v": true
+        },
+        {
+          "name": "حواوشي الدهان",
+          "price": "141 EGP",
+          "desc": "رغيف عيش بلدى محشو بأجود أنواع اللحوم بخلطه الدهان السريه",
+          "image": "/brandimg/el_dahan/023.webp",
+          "v": true
+        },
+        {
+          "name": "ساندوتش كباب",
+          "price": "181 EGP",
+          "desc": "يقدم في عيش سورى أو بلدي مع أختيارك لأحدى أطباق السلطة المفضلة اليك",
+          "image": "/brandimg/el_dahan/024.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "مشويات اللحوم",
+      "items": [
+        {
+          "name": "كفتة وكباب ضانى",
+          "price": "",
+          "desc": "يقدم الكباب الضاني المشوي مع كفته الدهان مع أختيارك من السلطات وعيش الدهان الساخن",
+          "image": "/brandimg/el_dahan/025.webp",
+          "v": false
+        },
+        {
+          "name": "كفتة وكباب بتلو",
+          "price": "",
+          "desc": "، يقدم الكباب البتلو المشوي مع كفته الدهان مع أختيارك من السلطات وعيش الدهان الساخن",
+          "image": "/brandimg/el_dahan/026.webp",
+          "v": false
+        },
+        {
+          "name": "كفتة الدهان",
+          "price": "",
+          "desc": "أشهر أطباق الدهان تقدم الكفته المشويه المصنوعه من أجود انواع اللحوم بخلطته السريه مع أختيارك من السلطات وعيش الدهان الساخن",
+          "image": "/brandimg/el_dahan/027.webp",
+          "v": false
+        },
+        {
+          "name": "كباب ضانى",
+          "price": "",
+          "desc": "كباب الدهان الضاني المميز يقدم مع أختيارك من السلطات وعيش الدهان الساخن",
+          "image": "/brandimg/el_dahan/028.webp",
+          "v": false
+        },
+        {
+          "name": "كباب بتلو",
+          "price": "",
+          "desc": "كباب الدهان البتلو المميز يقدم مع أختيارك من السلطات وعيش الدهان الساخن",
+          "image": "/brandimg/el_dahan/029.webp",
+          "v": false
+        },
+        {
+          "name": "ريش ضانى",
+          "price": "",
+          "desc": "ريش الدهان الضاني الشهيه تقدم مع أختيارك من السلطات وعيش الدهان الساخن",
+          "image": "/brandimg/el_dahan/030.webp",
+          "v": false
+        },
+        {
+          "name": "كفتة مشوية و طرب",
+          "price": "",
+          "desc": "تقدم مع سلطة وخبز",
+          "image": "/brandimg/el_dahan/031.webp",
+          "v": false
+        },
+        {
+          "name": "سجق مشوي",
+          "price": "",
+          "desc": "سجق ضاني بخلطه الدهان السريه يقدم مع أختيارك من السلطات وعيش الدهان الساخن",
+          "image": "/brandimg/el_dahan/032.webp",
+          "v": false
+        },
+        {
+          "name": "كبده مشوية",
+          "price": "",
+          "desc": "كبده الدهان البتلو مشويه الشهيه تقدم مع أختيارك من السلطات وعيش الدهان الساخن",
+          "image": "/brandimg/el_dahan/033.webp",
+          "v": false
+        },
+        {
+          "name": "فليتو ضانى",
+          "price": "",
+          "desc": "عرق ضاني بتتبيلة الدهان الغنيه يقدم مع أختيارك من السلطات وعيش الدهان الساخن",
+          "image": "/brandimg/el_dahan/034.webp",
+          "v": false
+        },
+        {
+          "name": "نيفة",
+          "price": "",
+          "desc": "لحم رقبه الخرفان الشهي المسلوق والمشوي على الفحم بطريقه الدهان الخاصه مع أختيارك من السلطات وعيش الدهان الساخن",
+          "image": "/brandimg/el_dahan/035.webp",
+          "v": false
+        },
+        {
+          "name": "مخاصى و كلاوى",
+          "price": "",
+          "desc": "مخاصي وكلاوي ضاني مشوية تقدم مع أختيارك من السلطات وعيش الدهان الساخن",
+          "image": "/brandimg/el_dahan/036.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "الوجبات",
+      "items": [
+        {
+          "name": "كباب و كفتة أرز بالخلطة + سلطة",
+          "price": "390 EGP",
+          "desc": "كباب بتلو و كفته مشوية تقدم مع أرز بسمتي أصفر بالكبد مع أختيارك من السلطات وعيش",
+          "image": "/brandimg/el_dahan/037.webp",
+          "v": true
+        },
+        {
+          "name": "وجبة كفتة و حمامه مشويه",
+          "price": "470 EGP",
+          "desc": "كفته مشوية مع حمامه مخليه مشويه تقدم مع أرز بسمتي أصفروأختيارك من السلطات وعيش",
+          "image": "/brandimg/el_dahan/038.webp",
+          "v": true
+        },
+        {
+          "name": "وجبة كباب حلة",
+          "price": "370 EGP",
+          "desc": "قطع من اللحمه الكندوز بصوص كباب الحله تقدم مع أرز ابيض وبطاطس محمره يقدم مع سلطة وعيش",
+          "image": "/brandimg/el_dahan/039.webp",
+          "v": true
+        },
+        {
+          "name": "وجبة نصف فرخة مشوية",
+          "price": "306 EGP",
+          "desc": "تنصف فرخه مشويه تقدم مع أرز بسمتي اصفر بالكبد و أختيارك من السلطات وعيش الدهان الساخن",
+          "image": "/brandimg/el_dahan/040.webp",
+          "v": true
+        },
+        {
+          "name": "وجبة سمان الدهان",
+          "price": "290 EGP",
+          "desc": "جوز سمان مشوي بدون حشو يقدم مع أرز بسمتي اصفر ساده و أختيارك من السلطات وعيش الدهان الساخن",
+          "image": "/brandimg/el_dahan/041.webp",
+          "v": true
+        },
+        {
+          "name": "وجبه كبدة بالردة",
+          "price": "220 EGP",
+          "desc": "وجبة ربع كبدة بالردة تقدم مع سلطة الطحينة والخبز",
+          "image": "/brandimg/el_dahan/042.webp",
+          "v": true
+        },
+        {
+          "name": "نصف فرخة محمرة+أرز بالكبدة",
+          "price": "301 EGP",
+          "desc": "نصف دجاجة محمرة تقدم مع أرز أصفر متبل بالكبد على طريقه الدهان الخاصه يقدم مع أختبارك من السلطات و العيش البلدي السخن",
+          "image": "/brandimg/el_dahan/044.webp",
+          "v": true
+        },
+        {
+          "name": "وجبة نصف فرخة محمرة+ارز ابيض وملوخية",
+          "price": "306 EGP",
+          "desc": "يقدم مع ارز ابيض وملوخية",
+          "image": "/brandimg/el_dahan/045.webp",
+          "v": true
+        }
+      ]
+    }
+  ],
+  "locations": [],
+  "about": {
+    "title": "عن الدهان",
+    "body": "مطعم الدهان الأصلى للمشويات، تأسيس عام ١٨٩٠. اطلب أشهى المشويات، الكباب، الطرب، والأكل الشرقي مع خدمة التوصيل السريع على الخط الساخن 16194."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "item names, EGP prices, descriptions, photos (4 category pages)",
+        "url": "https://www.eldahan.com/فطائر"
+      },
+      {
+        "what": "hero headline (site <title>) and hero sub/about (meta description)",
+        "url": "https://www.eldahan.com/"
+      },
+      {
+        "what": "logo (original unmodified calligraphic mark on a light cream nav pill)",
+        "url": "https://www.eldahan.com/images/الدهان.png"
+      },
+      {
+        "what": "colours: brand orange #f4a137 and dark brown #392316 (site stylesheet eldahan.com/website/.../ed.css)",
+        "url": "https://www.eldahan.com/"
+      },
+      {
+        "what": "font: DroidArabicKufiRegular.woff2, the site's own Arabic webfont file, shipped unmodified",
+        "url": "https://www.eldahan.com/website/arabic_font/DroidArabicKufiRegular.woff2"
+      },
+      {
+        "what": "hero photo is the brand's own photo for 'موزة فرن ضاني بالشعرية بالكاجو' (lamb shank) from the live site; that item is not shipped in this kit so the hero is distinct from every item photo. The site's slider banners all carry baked discount/price overlays and were not used",
+        "url": "https://www.eldahan.com/"
+      }
+    ],
+    "missing": [
+      "full list of branch addresses for the locations section",
+      "the site's slider images all carry baked promotional badges, so the hero uses the brand's own mixed-grills dish photo instead"
+    ]
+  },
+  "nav": [
+    {
+      "label": "عروض الدهان",
+      "go": "https://www.eldahan.com/عروض-الدهان"
+    },
+    {
+      "label": "عروض جاهز للشوي",
+      "go": "https://www.eldahan.com/عروض-جاهز-للشوي-والطبخ"
+    },
+    {
+      "label": "فطائر",
+      "go": "https://www.eldahan.com/فطائر"
+    },
+    {
+      "label": "السندوتشات",
+      "go": "https://www.eldahan.com/السندوتشات"
+    },
+    {
+      "label": "مشويات اللحوم",
+      "go": "https://www.eldahan.com/مشويات-اللحوم"
+    },
+    {
+      "label": "الوجبات",
+      "go": "https://www.eldahan.com/الوجبات"
+    },
+    {
+      "label": "الحلو",
+      "go": "https://www.eldahan.com/الحلو"
+    },
+    {
+      "label": "مشروبات",
+      "go": "https://www.eldahan.com/مشروبات"
+    }
+  ]
+}

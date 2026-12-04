@@ -1,0 +1,240 @@
+{
+ "id": "linear",
+ "family": "saas",
+ "domain": "productivity",
+ "kind": "projects",
+ "name": "Linear",
+ "country": "United States",
+ "site": "https://linear.app",
+ "blurb": "Purpose-built for planning and building products. Designed for the AI era.",
+ "verified": "yes",
+ "note": "Text, plans and changelog entries from linear.app, linear.app/pricing and linear.app/changelog. robots.txt allows these paths. Prices are the yearly-billed prices the page shows.",
+ "theme": {
+  "bg": "#08090a",
+  "ink": "#f7f8f8",
+  "mute": "#8a8f98",
+  "line": "#23252a",
+  "card": "#0f1011",
+  "accent": "#f7f8f8",
+  "accentFg": "#08090a",
+  "navBg": "#08090a",
+  "navInk": "#f7f8f8",
+  "heroBg": "#08090a",
+  "heroInk": "#f7f8f8",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Inter Variable, Inter, system-ui, sans-serif",
+  "headFont": "Inter Variable, Inter, system-ui, sans-serif",
+  "headWeight": "510"
+ },
+ "logo": {
+  "text": "Linear",
+  "image": "/brandlogos/linear.svg"
+ },
+ "nav": [
+  {
+   "label": "Pricing",
+   "go": "pricing"
+  }
+ ],
+ "hero": {
+  "headline": "The product development system for teams and agents",
+  "sub": "Purpose-built for planning and building products. Designed for the AI era.",
+  "cta": "Sign up",
+  "cta2": "Contact sales"
+ },
+ "library": {
+  "label": "Changelog",
+  "singular": "update",
+  "useLabel": "Learn more",
+  "intro": "Built for the future. Available today."
+ },
+ "features": [
+  {
+   "title": "Intake and integrations",
+   "body": "Automatically turn conversations and customer feedback into actionable issues that are instantly routed, labeled, and prioritized for the right team.",
+   "v": true
+  },
+  {
+   "title": "Planning and monitoring",
+   "body": "Plan and navigate from idea to launch. Align your team with product initiatives, strategic roadmaps, and clear, up-to-date PRDs.",
+   "v": true
+  },
+  {
+   "title": "AI and automations",
+   "body": "Build and deploy AI agents that work alongside you as teammates. Work on complex tasks together or delegate entire issues end-to-end.",
+   "v": true
+  },
+  {
+   "title": "Build, review, and ship",
+   "body": "Streamline code reviews with clear diffs, better context, and fewer back-and-forth comments. Keep PRs moving without sacrificing quality.",
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "name": "Free",
+   "price": "$0",
+   "per": "Free for everyone",
+   "blurb": "",
+   "feats": [
+    "Unlimited members",
+    "2 teams",
+    "250 issues",
+    "Agent platform",
+    "Linear Agent",
+    "Loops"
+   ],
+   "cta": "Get started",
+   "v": true
+  },
+  {
+   "name": "Basic",
+   "price": "$10",
+   "per": "per user/month, billed yearly",
+   "blurb": "",
+   "feats": [
+    "All Free features +",
+    "5 teams",
+    "Unlimited issues",
+    "Unlimited file uploads",
+    "Admin roles"
+   ],
+   "cta": "Get started",
+   "v": true
+  },
+  {
+   "name": "Business",
+   "price": "$16",
+   "per": "per user/month, billed yearly",
+   "blurb": "",
+   "feats": [
+    "All Basic features +",
+    "Unlimited teams",
+    "Private teams and guests",
+    "Triage Intelligence",
+    "Code Intelligence",
+    "Linear Insights",
+    "Linear Asks",
+    "Zendesk and Intercom integrations"
+   ],
+   "cta": "Get started",
+   "v": true
+  },
+  {
+   "name": "Enterprise",
+   "price": "",
+   "per": "Custom",
+   "blurb": "Annual billing only",
+   "feats": [
+    "All Business features +",
+    "Invoice/PO billing",
+    "SAML and SCIM",
+    "Granular admin controls",
+    "Enterprise-grade security",
+    "Advanced org modeling",
+    "Migration & onboarding support",
+    "Priority support",
+    "Account management"
+   ],
+   "cta": "Contact sales",
+   "v": true
+  }
+ ],
+ "categories": [
+  {
+   "title": "Changelog",
+   "items": [
+    {
+     "name": "Bring your own key (BYOK)",
+     "desc": "You can now bring your own key to Linear's cloud coding agent and use your existing provider credits and negotiated rates.",
+     "v": true,
+     "image": "/brandimg/linear/01-bring-your-own-key-byok.avif"
+    },
+    {
+     "name": "Mobile Diffs",
+     "desc": "Diffs, Linear's fast and focused review experience, is now available for iOS and Android.",
+     "v": true,
+     "image": "/brandimg/linear/02-mobile-diffs.avif"
+    },
+    {
+     "name": "Stacked pull requests",
+     "desc": "Stacked pull requests are now displayed in Linear Diffs. Move through a stack and see review, CI, and merge status at a glance.",
+     "v": true,
+     "image": "/brandimg/linear/03-stacked-pull-requests.avif"
+    },
+    {
+     "name": "AI credit usage explorer and spend limits",
+     "desc": "Admins can now see what's driving AI credit usage and set limits to manage spend.",
+     "v": true,
+     "image": "/brandimg/linear/04-ai-credit-usage-explorer-and-spend-limit.avif"
+    },
+    {
+     "name": "New controls for Linear coding agent",
+     "desc": "Coding sessions are the shortest path from issue to diff. Assign a task to Linear Agent, and it works in a secure cloud environment to write and test the code before opening a pull request for review.",
+     "v": true,
+     "image": "/brandimg/linear/05-new-controls-for-linear-coding-agent.avif"
+    },
+    {
+     "name": "Team organization at scale",
+     "desc": "As companies grow, it can become challenging to accommodate every team's workflow within a single workspace-wide system.",
+     "v": true,
+     "image": "/brandimg/linear/06-team-organization-at-scale.avif"
+    }
+   ]
+  }
+ ],
+ "resources": [],
+ "faq": [],
+ "about": {
+  "title": "Linear powers over 50,000 product teams",
+  "body": "From ambitious startups to major enterprises."
+ },
+ "signup": {
+  "title": "Sign up",
+  "cta": "Sign up"
+ },
+ "statement": {
+  "title": "A new species of product tool.",
+  "body": "Purpose-built for modern teams with AI workflows at its core, Linear sets a new standard for planning and building products."
+ },
+ "sections": [
+  "statement",
+  "features",
+  "library",
+  "cta"
+ ],
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://linear.app/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://linear.app/pricing"
+   },
+   {
+    "what": "changelog",
+    "url": "https://linear.app/changelog"
+   },
+   {
+    "what": "logo",
+    "url": "https://linear.app/ header: inline SVG, currentColor materialized to the computed #f7f8f8"
+   },
+   {
+    "what": "style",
+    "url": "https://linear.app/ computed styles: page #08090a, text #f7f8f8, muted #8a8f98, font Inter Variable (open), heading weight 510"
+   }
+  ],
+  "missing": [
+   "nav Customers, Now, Contact, Docs: no matching screen, labels hidden",
+   "font: Inter Variable is open (OFL): shipped as public/brandfonts/linear/Inter-Variable-var.woff2",
+   "feature cards have no photo on the site (they are live UI demos)",
+   "images for changelog entries other than the 6 listed: not used",
+   "hero image: the site's hero picture is a soft background glow, not a product image, so it is not used"
+  ]
+ }
+}

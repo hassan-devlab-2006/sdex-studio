@@ -1,0 +1,439 @@
+{
+ "id": "nubank",
+ "family": "fintech",
+ "kind": "bank",
+ "name": "Nubank",
+ "country": "BR",
+ "site": "https://nubank.com.br/",
+ "blurb": "Nubank",
+ "verified": "yes",
+ "note": "Anuidade, limite, Nu Limite Garantido, parcelamento e cartão virtual lidos em nubank.com.br/cartao/ (1 de dezembro de 2026). Rendimento de 100% do CDI, Caixinha Turbo, Pix e TED e a taxa de saque de R$ 6,50 lidos em nubank.com.br/conta/. Ferramentas de proteção em nubank.com.br/seguranca/. Cor roxa #820AD1 de nubank.com.br. Saldos, transações, favorecidos e contas nos ecrãs do app são os da conta incluída, não de um cliente.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1e002f",
+  "mute": "#5f5470",
+  "line": "#e8e2ef",
+  "card": "#ffffff",
+  "accent": "#820ad1",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1e002f",
+  "heroBg": "#f3efe6",
+  "heroInk": "#1e002f",
+  "appBg": "#ffffff",
+  "appCard": "#f7f2fb",
+  "appInk": "#1e002f",
+  "appMute": "#5f5470",
+  "appLine": "#e8e2ef",
+  "cardArt": [
+   "#820ad1",
+   "#5d0599"
+  ],
+  "radius": "24px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "Nubank",
+  "image": "/brandlogos/nubank.svg"
+ },
+ "hero": {
+  "image": "/brandimg/nubank/hero.webp",
+  "headline": "O cartão mais completo em crédito",
+  "cta": {
+   "label": "Conheça o Cartão Nubank",
+   "go": "cards"
+  },
+  "cta2": {
+   "label": "Conta",
+   "go": "products"
+  },
+  "shape": "split"
+ },
+ "products": [
+  {
+   "name": "Cartão de Crédito",
+   "blurb": "",
+   "price": "Sem anuidade",
+   "features": [
+    "Passa tudo no crédito",
+    "Flexibilidade pra pagar do seu jeito",
+    "Entenda e acompanhe seu limite"
+   ],
+   "icon": "credit-card",
+   "v": true
+  },
+  {
+   "name": "Conta do Nubank",
+   "blurb": "",
+   "price": "R$ 0",
+   "features": [
+    "Conta com rendimento diário de 100% do CDI",
+    "Grátis e sem tarifas escondidas",
+    "Pix do seu jeito"
+   ],
+   "icon": "wallet",
+   "v": true
+  },
+  {
+   "name": "Caixinha Turbo",
+   "blurb": "Quem escolhe o Nu pode turbinar seu rendimento para 115% ou 120% do CDI",
+   "price": "",
+   "features": [
+    "Até 120% do CDI"
+   ],
+   "icon": "trending-up",
+   "v": true
+  },
+  {
+   "name": "Nu Limite Garantido",
+   "blurb": "",
+   "price": "",
+   "features": [],
+   "icon": "lock",
+   "v": true
+  },
+  {
+   "name": "Conta para menor de 18",
+   "blurb": "",
+   "price": "R$ 0",
+   "features": [
+    "Cartão Nubank Mastercard",
+    "Tudo pelo app"
+   ],
+   "icon": "users",
+   "v": true
+  }
+ ],
+ "cards": [
+  {
+   "name": "Cartão Nubank",
+   "network": "Mastercard",
+   "blurb": "Bandeira e versões disponíveis para você.",
+   "fee": "Sem anuidade",
+   "features": [
+    "Nubank Mastercard Gold",
+    "Nubank Mastercard Platinum"
+   ],
+   "image": "/brandimg/nubank/card.webp",
+   "v": true
+  }
+ ],
+ "fees": [
+  {
+   "title": "Cartão de crédito",
+   "items": [
+    {
+     "label": "Anuidade do Cartão Nubank",
+     "value": "Sem anuidade",
+     "v": true
+    },
+    {
+     "label": "Parcelamento de compras",
+     "value": "Até 24x",
+     "note": "Com limite adicional",
+     "v": true
+    },
+    {
+     "label": "Parcelamento de contas e Pix",
+     "value": "Até 12x",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Conta",
+   "items": [
+    {
+     "label": "Manutenção da conta",
+     "value": "Sem tarifas",
+     "v": true
+    },
+    {
+     "label": "Pix e TEDs",
+     "value": "Ilimitados e sem tarifas",
+     "v": true
+    },
+    {
+     "label": "Saque na rede Banco24Horas e Saque e Pague",
+     "value": "R$ 6,50 por saque",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Rendimento",
+   "items": [
+    {
+     "label": "Saldo na conta",
+     "value": "100% do CDI",
+     "note": "Rendimento diário",
+     "v": true
+    },
+    {
+     "label": "Caixinha Turbo",
+     "value": "Até 120% do CDI",
+     "v": true
+    },
+    {
+     "label": "Caixinha Turbo com salário no Nubank",
+     "value": "115% do CDI",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Limite",
+   "items": [
+    {
+     "label": "Nu Limite Garantido",
+     "value": "Até R$ 5 mil",
+     "note": "Valor guardado na Caixinha",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "security": {
+  "title": "Central de Proteção",
+  "body": "No app, você acessa todas as ferramentas de proteção em um só lugar, no ícone de escudo no canto superior direito da tela.",
+  "points": [
+   {
+    "title": "Modo Rua",
+    "body": "Limites de Pix, TED e boletos quando estiver fora de um Wi-Fi seguro",
+    "icon": "map-pin"
+   },
+   {
+    "title": "Suporte 24 horas",
+    "body": "Pelo chat do app Nubank",
+    "icon": "headset"
+   }
+  ]
+ },
+ "faq": [],
+ "stats": [
+  {
+   "label": "anuidade do cartão",
+   "value": "R$ 0"
+  },
+  {
+   "label": "rendimento da conta",
+   "value": "100% do CDI"
+  },
+  {
+   "label": "na Caixinha Turbo",
+   "value": "Até 120% do CDI"
+  },
+  {
+   "label": "por saque",
+   "value": "R$ 6,50"
+  }
+ ],
+ "about": {
+  "title": "",
+  "body": "",
+  "mission": ""
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "anuidade, limite, parcelamento, cartão virtual",
+    "url": "https://nubank.com.br/cartao/"
+   },
+   {
+    "what": "rendimento, Pix e TED, taxa de saque",
+    "url": "https://nubank.com.br/conta/"
+   },
+   {
+    "what": "Central de Proteção, Modo Rua, Alô Protegido",
+    "url": "https://nubank.com.br/seguranca/"
+   },
+   {
+    "what": "logo",
+    "url": "https://nubank.com.br/"
+   },
+   {
+    "what": "fotos do cartão e do app",
+    "url": "https://www.datocms-assets.com/120597/1746626697-mao-segurando-cartao-nubank-ptbr-hero-product-desktop.jpg"
+   }
+  ],
+  "missing": [
+   "app screenshots"
+  ]
+ },
+ "lang": "pt-BR",
+ "nav": [
+  {
+   "label": "Conta",
+   "go": "products"
+  },
+  {
+   "label": "Cartão de Crédito",
+   "go": "cards"
+  },
+  {
+   "label": "Caixinhas",
+   "go": "pricing"
+  },
+  {
+   "label": "Segurança",
+   "go": "security"
+  },
+  {
+   "label": "Transparência",
+   "go": "company"
+  }
+ ],
+ "navCta": {
+  "label": "Conheça Nubank",
+  "go": "products"
+ },
+ "footer": [
+  {
+   "title": "Explorar",
+   "links": [
+    {
+     "label": "Blog"
+    },
+    {
+     "label": "Comunidade do Nu"
+    },
+    {
+     "label": "Nu Asset"
+    },
+    {
+     "label": "InvestNews"
+    },
+    {
+     "label": "Sala de Imprensa"
+    }
+   ]
+  },
+  {
+   "title": "Transparência",
+   "links": [
+    {
+     "label": "Política de privacidade"
+    },
+    {
+     "label": "Política de segurança",
+     "go": "security"
+    },
+    {
+     "label": "Termos de Uso"
+    },
+    {
+     "label": "Contratos"
+    },
+    {
+     "label": "Relatórios financeiros"
+    }
+   ]
+  },
+  {
+   "title": "Ajuda",
+   "links": [
+    {
+     "label": "Perguntas frequentes"
+    },
+    {
+     "label": "Canais de Atendimento"
+    },
+    {
+     "label": "Central de Proteção",
+     "go": "security"
+    },
+    {
+     "label": "Ouvidoria"
+    }
+   ]
+  },
+  {
+   "title": "Carreiras",
+   "links": [
+    {
+     "label": "Trabalhe com a gente"
+    },
+    {
+     "label": "Quero ser Nubank"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "kind": "cards",
+   "title": "O melhor cartão de crédito para o seu perfil",
+   "source": "nubank.com.br/",
+   "link": {
+    "label": "Cartão de Crédito",
+    "go": "cards"
+   },
+   "style": "feature"
+  },
+  {
+   "kind": "products",
+   "title": "Seja qual for sua necessidade, o Nubank tem uma solução",
+   "source": "nubank.com.br/",
+   "link": {
+    "label": "Conta",
+    "go": "products"
+   },
+   "count": 3
+  },
+  {
+   "kind": "stats",
+   "title": "Quem escolhe a Conta do Nu tem o melhor rendimento",
+   "source": "nubank.com.br/conta/",
+   "sub": "Quem escolhe o Nu pode turbinar seu rendimento para 115% ou 120% do CDI",
+   "style": "inline"
+  },
+  {
+   "kind": "security",
+   "title": "Segurança é prioridade",
+   "source": "nubank.com.br/",
+   "link": {
+    "label": "Segurança",
+    "go": "security"
+   },
+   "sub": "Estamos aqui para te dar suporte completo e garantir a proteção do seu dinheiro.",
+   "style": "list"
+  },
+  {
+   "kind": "cta",
+   "title": "Um app para tudo. E tudo no app",
+   "source": "nubank.com.br/conta/",
+   "link": {
+    "label": "Conheça Nubank",
+    "go": "products"
+   }
+  }
+ ],
+ "pages": {
+  "products": {
+   "title": "Conta",
+   "sub": ""
+  },
+  "pricing": {
+   "title": "Caixinhas: dinheiro seguro e rendimento diário",
+   "sub": ""
+  },
+  "cards": {
+   "title": "Cartão de Crédito",
+   "sub": ""
+  },
+  "security": {
+   "title": "Central de Proteção",
+   "sub": ""
+  },
+  "company": {
+   "title": "Transparência",
+   "sub": ""
+  },
+  "help": {
+   "title": "",
+   "sub": ""
+  }
+ }
+}

@@ -1,0 +1,607 @@
+{
+ "id": "sykes",
+ "family": "booking",
+ "kind": "stay",
+ "name": "Sykes Holiday Cottages",
+ "country": "GB",
+ "site": "https://www.sykescottages.co.uk/",
+ "blurb": "Over 25,000 places to stay across the UK and Ireland, for every kind of break and every kind of budget.",
+ "verified": "yes",
+ "note": "Cottages, ratings and photos from sykescottages.co.uk.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#23262e",
+  "mute": "#5a6475",
+  "line": "#e3e6ee",
+  "card": "#f4f6fb",
+  "accent": "#194ce6",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#444e60",
+  "heroBg": "#eef2fd",
+  "heroInk": "#23262e",
+  "radius": "12px",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Inter, system-ui, sans-serif",
+  "headFont": "Inter, system-ui, sans-serif",
+  "headWeight": 700
+ },
+ "logo": {
+  "text": "Sykes Holiday Cottages",
+  "image": "/brandlogos/sykes.svg"
+ },
+ "nav": [
+  {
+   "label": "Places to go",
+   "go": "places"
+  },
+  {
+   "label": "Holiday ideas",
+   "go": "offers"
+  },
+  {
+   "label": "Contact us",
+   "go": "help"
+  }
+ ],
+ "promo": "Over 30 years of experience in UK self-catering holidays.",
+ "hero": {
+  "eyebrow": "Sykes Holiday Cottages",
+  "headline": "Find your next UK getaway",
+  "sub": "Over 25,000 places to stay across the UK and Ireland, for every kind of break and every kind of budget.",
+  "cta": "Search",
+  "cta2": "Holiday ideas",
+  "image": "/brandimg/sykes/hero.webp"
+ },
+ "homeSections": [
+  "search",
+  "story",
+  "listings",
+  "offers"
+ ],
+ "labels": {
+  "noun": "cottage",
+  "placeCta": "View cottage",
+  "continueCta": "Continue",
+  "unitLabel": "Collection"
+ },
+ "search": {
+  "title": "Where to?",
+  "fields": [
+   {
+    "label": "Where",
+    "placeholder": "Where to?",
+    "bind": "place"
+   },
+   {
+    "label": "When",
+    "placeholder": "Add dates",
+    "bind": "checkin"
+   }
+  ],
+  "places": [
+   "Lake District",
+   "Whitby",
+   "Dorset",
+   "Wales"
+  ],
+  "nights": [
+   "3 nights",
+   "7 nights"
+  ],
+  "guests": [
+   "2 guests",
+   "4 guests",
+   "6 guests",
+   "8 guests"
+  ],
+  "cta": "Search"
+ },
+ "filters": [
+  {
+   "label": "Pet-Friendly Getaways",
+   "flag": "pet"
+  }
+ ],
+ "listings": {
+  "title": "Popular stays",
+  "sub": "Breaks that get you inspired",
+  "items": [
+   {
+    "id": "rose_cottage",
+    "name": "Rose Cottage",
+    "area": "Ambleside, Cumbria & The Lake District",
+    "address": "Ambleside, Cumbria & The Lake District",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "5.0",
+    "reviews": "79",
+    "price": "",
+    "per": "",
+    "tags": [
+     "8 guests",
+     "4 beds",
+     "4 bathrooms",
+     "Pet Friendly"
+    ],
+    "lacks": [],
+    "about": "Rose Cottage is a stone-built, double fronted house sitting in the heart of Ambleside, Lake District. Subject of the world-famous painting 'The Old Mill' by JMW Turner, 1798, the property is tucked away next to a river and offers a great location near plenty of pubs, shops, bakeries, cafés and restaurants.",
+    "policy": "Rose Cottage has everything for a wonderful holiday with family and friends; start your stay in the contemporary kitchen/diner, where you can cook up a storm on the induction hob with underfloor heating beneath your feet for added comfort.",
+    "images": [
+     "/brandimg/sykes/rose-cottage-1.webp",
+     "/brandimg/sykes/rose-cottage-2.webp",
+     "/brandimg/sykes/rose-cottage-3.webp"
+    ],
+    "image": "/brandimg/sykes/rose-cottage-1.webp",
+    "v": true
+   },
+   {
+    "id": "araucaria_house",
+    "name": "Araucaria House",
+    "area": "Whitby, North York Moors & Coast",
+    "address": "Whitby, North York Moors & Coast",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "4.9",
+    "reviews": "146",
+    "price": "",
+    "per": "",
+    "tags": [
+     "4 guests",
+     "2 beds",
+     "1 bathroom",
+     "Pet Friendly"
+    ],
+    "lacks": [],
+    "about": "This fresh, semi-detached bungalow rests on the outskirts of the iconic seaside town of Whitby, bordered by the North York Moors National Park. This recently furnished cottage provides stylish accommodation, perfect for families, friends or couples wanting to explore this idyllic location.",
+    "policy": "As you enter the property, to the left there is a bathroom, ideal for enjoying a relaxing soak after an adventure-filled day of trekking the picturesque moors.",
+    "images": [
+     "/brandimg/sykes/araucaria-house-1.webp",
+     "/brandimg/sykes/araucaria-house-2.webp",
+     "/brandimg/sykes/araucaria-house-3.webp"
+    ],
+    "image": "/brandimg/sykes/araucaria-house-1.webp",
+    "v": true
+   },
+   {
+    "id": "happy_hut",
+    "name": "The Happy Hut",
+    "area": "Christchurch, Dorset",
+    "address": "Christchurch, Dorset",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "4.9",
+    "reviews": "73",
+    "price": "",
+    "per": "",
+    "tags": [
+     "2 guests",
+     "1 bed",
+     "1 bathroom",
+     "No pets"
+    ],
+    "lacks": [
+     "pet"
+    ],
+    "about": "Christchurch 3.3 miles. The Happy Hut is an inviting shepherd’s hut set in a serene setting in the little village of Sopley, Dorset.",
+    "policy": "Set down an idyllic lane which ends in a Church and wedding venue, The Happy Hut invites couples for a special stay in Dorset.",
+    "images": [
+     "/brandimg/sykes/happy-hut-1.webp",
+     "/brandimg/sykes/happy-hut-2.webp",
+     "/brandimg/sykes/happy-hut-3.webp"
+    ],
+    "image": "/brandimg/sykes/happy-hut-1.webp",
+    "v": true
+   },
+   {
+    "id": "bacheiddon",
+    "name": "Bacheiddon Log Cabin",
+    "area": "Machynlleth, Mid Wales & Cardigan Bay",
+    "address": "Machynlleth, Mid Wales & Cardigan Bay",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "5.0",
+    "reviews": "77",
+    "price": "",
+    "per": "",
+    "tags": [
+     "4 guests",
+     "2 beds",
+     "1 bathroom",
+     "Pet Friendly"
+    ],
+    "lacks": [],
+    "about": "Machynlleth 5.8 miles. Settled amid the glorious, rolling countryside of Powys, in the quaint village of Aberhosan near Machynlleth, is the beautifully presented Bacheiddon Log Cabin.",
+    "policy": "In a truly unforgettable location, and a winner of a Gem Award 2023, this property boasts a 360 degree view of the mountains from every aspect.",
+    "images": [
+     "/brandimg/sykes/bacheiddon-1.webp",
+     "/brandimg/sykes/bacheiddon-2.webp",
+     "/brandimg/sykes/bacheiddon-3.webp"
+    ],
+    "image": "/brandimg/sykes/bacheiddon-1.webp",
+    "v": true
+   },
+   {
+    "id": "wherry_cottage",
+    "name": "Wherry Cottage",
+    "area": "Manningtree, Essex",
+    "address": "Manningtree, Essex",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "4.9",
+    "reviews": "31",
+    "price": "",
+    "per": "",
+    "tags": [
+     "2 guests",
+     "1 bed",
+     "1 bathroom",
+     "No pets"
+    ],
+    "lacks": [
+     "pet"
+    ],
+    "about": "Wherry Cottage is a charming, one-bedroom detached cottage, with stunning views overlooking the Stour Estuary, in the lovely town of Manningtree on the Essex/Suffolk border. The cottage is ideal for a couple looking to escape to the country for a few days with the convenience of pubs, restaurants, shops and a mainline rail station on your doorstep.",
+    "policy": "Entering this lovely cottage, is a newly fitted and well-equipped kitchen, overlooking the delightful courtyard garden and a door leading into a large split level, living/dining room with beautiful, ever changing views over the River Stour.",
+    "images": [
+     "/brandimg/sykes/wherry-cottage-1.webp",
+     "/brandimg/sykes/wherry-cottage-2.webp",
+     "/brandimg/sykes/wherry-cottage-3.webp"
+    ],
+    "image": "/brandimg/sykes/wherry-cottage-1.webp",
+    "v": true
+   },
+   {
+    "id": "rock_villas",
+    "name": "28 Rock Villas",
+    "area": "Silverdale, Cumbria & The Lake District",
+    "address": "Silverdale, Cumbria & The Lake District",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "4.8",
+    "reviews": "30",
+    "price": "",
+    "per": "",
+    "tags": [
+     "6 guests",
+     "3 beds",
+     "2 bathrooms",
+     "Pet Friendly"
+    ],
+    "lacks": [],
+    "about": "28 Rock Villas is a delightful seaside retreat tucked away in the charming village of Silverdale, Lancashire. Just a short stroll from the beach, this welcoming holiday home will host two well-behaved dogs, making it ideal for families or groups of friends in search of a relaxing break by the coast.",
+    "policy": "Step inside and you'll find a well-appointed kitchen, thoughtfully laid out for cooking up hearty meals to be shared around the dining table, which comfortably seats everyone.",
+    "images": [
+     "/brandimg/sykes/rock-villas-1.webp",
+     "/brandimg/sykes/rock-villas-2.webp",
+     "/brandimg/sykes/rock-villas-3.webp"
+    ],
+    "image": "/brandimg/sykes/rock-villas-1.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "Explore stays tailored to every kind of trip",
+  "sub": "Collections",
+  "items": [
+   {
+    "id": "hot_tub",
+    "name": "Hot Tub Hideaways",
+    "desc": "Relax with a bubbling hot tub break, the ultimate way to unwind.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "v": true
+   },
+   {
+    "id": "pet",
+    "name": "Pet-Friendly Getaways",
+    "desc": "Explore these pet-friendly cottages where your furry friends are always welcome.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "v": true
+   },
+   {
+    "id": "romantic",
+    "name": "Romantic Retreats",
+    "desc": "Escape to these romantic cottages, perfect for memorable moments together.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "v": true
+   },
+   {
+    "id": "lodge",
+    "name": "Lodge Escapes",
+    "desc": "Find peace in this selection of lodges, blending rustic charm with modern comforts.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "v": true
+   }
+  ]
+ },
+ "extras": {
+  "title": "Book With Confidence",
+  "sub": "Sykes Holiday Cottages",
+  "items": [
+   {
+    "name": "Flexible cancellation",
+    "price": "",
+    "desc": "Enjoy added flexibility. Cancel up to 7 days before check-in for a refund, excluding the fee and insurance. T&Cs apply.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Complete your booking",
+  "sub": "Guest details for your stay.",
+  "arrivals": [
+   "14:00",
+   "15:00",
+   "16:00",
+   "17:00",
+   "18:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Booking requested",
+  "sub": "Sykes will confirm your stay by email."
+ },
+ "offers": {
+  "title": "Ideas and offers for your next break",
+  "items": [
+   {
+    "title": "Festive & New Year offers",
+    "body": "Save on last-minute Christmas and New Year stays, and end the year somewhere incredible.",
+    "cta": "Find cottages",
+    "go": "results"
+   },
+   {
+    "title": "Join Bloom and save up to £25",
+    "body": "The Sykes app-exclusive rewards scheme is free to join and gives you access to instant discounts and prizes.",
+    "cta": "Find cottages",
+    "go": "results"
+   },
+   {
+    "title": "Book ahead for 2027",
+    "body": "Already dreaming of next year’s holiday? Book ahead for your pick of relaxing winter getaways, summer escapes and everything in between.",
+    "cta": "Find cottages",
+    "go": "results"
+   },
+   {
+    "title": "February half-term from £345",
+    "body": "3-night breaks from 12 February 2027. Head off on a UK getaway this half-term and enjoy crisp walks, cosy evenings and well-earned relaxation.",
+    "cta": "Find cottages",
+    "go": "results"
+   },
+   {
+    "title": "Flexible cancellation",
+    "body": "Enjoy added flexibility. Cancel up to 7 days before check-in for a refund, excluding the fee and insurance. T&Cs apply.",
+    "cta": "Find cottages",
+    "go": "results"
+   }
+  ]
+ },
+ "places": {
+  "title": "Places to go",
+  "items": [
+   {
+    "id": "rose_cottage",
+    "name": "Rose Cottage",
+    "address": "Ambleside, Cumbria & The Lake District",
+    "meta": "8 guests, 4 beds"
+   },
+   {
+    "id": "araucaria_house",
+    "name": "Araucaria House",
+    "address": "Whitby, North York Moors & Coast",
+    "meta": "4 guests, 2 beds"
+   },
+   {
+    "id": "happy_hut",
+    "name": "The Happy Hut",
+    "address": "Christchurch, Dorset",
+    "meta": "2 guests, 1 bed"
+   },
+   {
+    "id": "bacheiddon",
+    "name": "Bacheiddon Log Cabin",
+    "address": "Machynlleth, Mid Wales & Cardigan Bay",
+    "meta": "4 guests, 2 beds"
+   },
+   {
+    "id": "wherry_cottage",
+    "name": "Wherry Cottage",
+    "address": "Manningtree, Essex",
+    "meta": "2 guests, 1 bed"
+   },
+   {
+    "id": "rock_villas",
+    "name": "28 Rock Villas",
+    "address": "Silverdale, Cumbria & The Lake District",
+    "meta": "6 guests, 3 beds"
+   }
+  ]
+ },
+ "help": {
+  "title": "Contact us",
+  "items": [
+   {
+    "q": "Safe & Secure Payments",
+    "a": "Flexible payment options for your peace of mind."
+   },
+   {
+    "q": "24/7 “On Holiday” Support",
+    "a": "Our friendly team are here to help, in case of any emergency."
+   },
+   {
+    "q": "Over 1 Million Customers",
+    "a": "We take over 1 million customers and their pets on holiday every year."
+   }
+  ]
+ },
+ "about": {
+  "title": "Book With Confidence",
+  "body": "Over 30 years of experience in UK self-catering holidays.",
+  "points": [
+   "Safe & Secure Payments",
+   "24/7 “On Holiday” Support",
+   "Over 1 Million Customers",
+   "Flexible cancellation"
+  ],
+  "image": "/brandimg/sykes/araucaria-house-2.webp"
+ },
+ "account": {
+  "title": "Sign in",
+  "sub": "Sign in to your Sykes account."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "homepage copy, nav and logo (sykes.svg from assets.forgehg.cloud)",
+    "url": "https://www.sykescottages.co.uk/"
+   },
+   {
+    "what": "font and colour: computed styles on the home page: Inter, ink #23262e, nav text #444e60, Search button #194ce6, white header. Inter shipped as woff2 with OFL text.",
+    "url": "https://www.sykescottages.co.uk/"
+   },
+   {
+    "what": "property page: Rose Cottage",
+    "url": "https://www.sykescottages.co.uk/cottage/Lake-District-Cumbria-The-Lake-District-Ambleside/Rose-Cottage-1118364.html"
+   },
+   {
+    "what": "property page: Araucaria House",
+    "url": "https://www.sykescottages.co.uk/cottage/North-York-Moors-Coast-Whitby/Araucaria-House-964700.html"
+   },
+   {
+    "what": "property page: The Happy Hut",
+    "url": "https://www.sykescottages.co.uk/cottage/Hampshire-Christchurch/The-Happy-Hut-1141027.html"
+   },
+   {
+    "what": "property page: Bacheiddon Log Cabin",
+    "url": "https://www.sykescottages.co.uk/cottage/Mid-Wales-Cardigan-Bay-Bacheiddon/Bacheiddon-Log-Cabin-1051902.html"
+   },
+   {
+    "what": "property page: Wherry Cottage",
+    "url": "https://www.sykescottages.co.uk/cottage/Essex-Manningtree/Wherry-Cottage-1099051.html"
+   },
+   {
+    "what": "property page: 28 Rock Villas",
+    "url": "https://www.sykescottages.co.uk/cottage/Lake-District-Cumbria-The-Lake-District-Heald-Brow/28-Rock-Villas-1163677.html"
+   },
+   {
+    "what": "photo rose-cottage-1.jpg, Rose Cottage",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1118364/sc_1690361277_1118364_2.jpeg"
+   },
+   {
+    "what": "photo rose-cottage-2.jpg, Rose Cottage",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1118364/sc_1690361280_1118364_3.jpeg"
+   },
+   {
+    "what": "photo rose-cottage-3.jpg, Rose Cottage",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1118364/sc_1690361283_1118364_4.jpeg"
+   },
+   {
+    "what": "photo araucaria-house-1.jpg, Araucaria House",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/964700/sc_1657526367_964700_24.jpeg"
+   },
+   {
+    "what": "photo araucaria-house-2.jpg, Araucaria House",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/964700/sc_15167979634464_964700_006.jpg"
+   },
+   {
+    "what": "photo araucaria-house-3.jpg, Araucaria House",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/964700/sc_15167979582245_964700_003.jpg"
+   },
+   {
+    "what": "photo happy-hut-1.jpg, The Happy Hut",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1141027/sc_1721653742_1141027_34.jpeg"
+   },
+   {
+    "what": "photo happy-hut-2.jpg, The Happy Hut",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1141027/sc_1721653738_1141027_31.jpeg"
+   },
+   {
+    "what": "photo happy-hut-3.jpg, The Happy Hut",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1141027/sc_1721653746_1141027_37.jpeg"
+   },
+   {
+    "what": "photo bacheiddon-1.jpg, Bacheiddon Log Cabin",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1051902/sc_1642508065_1051902_36.jpeg"
+   },
+   {
+    "what": "photo bacheiddon-2.jpg, Bacheiddon Log Cabin",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1051902/sc_1642508071_1051902_39.jpeg"
+   },
+   {
+    "what": "photo bacheiddon-3.jpg, Bacheiddon Log Cabin",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1051902/sc_1633949120_1051902_19.jpeg"
+   },
+   {
+    "what": "photo hero.jpg, home hero, from the Bacheiddon Log Cabin page",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1051902/sc_1633949125_1051902_21.jpeg"
+   },
+   {
+    "what": "photo wherry-cottage-1.jpg, Wherry Cottage",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1099051/sc_1663338862_1099051_2.jpeg"
+   },
+   {
+    "what": "photo wherry-cottage-2.jpg, Wherry Cottage",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1099051/sc_1663338864_1099051_2.jpeg"
+   },
+   {
+    "what": "photo wherry-cottage-3.jpg, Wherry Cottage",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1099051/sc_1664812777_1099051_25.jpeg"
+   },
+   {
+    "what": "photo rock-villas-1.jpg, 28 Rock Villas",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1163677/sc_1748853172_1163677_1.jpg"
+   },
+   {
+    "what": "photo rock-villas-2.jpg, 28 Rock Villas",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1163677/sc_1748853177_1163677_2.jpg"
+   },
+   {
+    "what": "photo rock-villas-3.jpg, 28 Rock Villas",
+    "url": "https://property-images-cdn.sykesassets.co.uk/images/property_images/1152x864/1163677/sc_1748853183_1163677_3.jpg"
+   },
+   {
+    "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/sykes: Inter 400/500/600/700",
+    "url": "https://fontsource.org/fonts/inter"
+   },
+   {
+    "what": "builder-chosen, not site strings: the hero background tint #eef2fd, the length-of-stay chips (3 nights, 7 nights) and the guest chips (2, 4, 6, 8 guests); the live hero is a full-width photo",
+    "url": "https://www.sykescottages.co.uk/"
+   }
+  ],
+  "missing": []
+ }
+}

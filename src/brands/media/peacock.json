@@ -1,0 +1,271 @@
+{
+ "id": "peacock",
+ "domain": "media",
+ "kind": "video",
+ "mode": "subscribe",
+ "name": "Peacock",
+ "country": "United States",
+ "site": "https://www.peacocktv.com",
+ "blurb": "Stream iconic shows and movies, exclusive Peacock Originals, live news and sports and more.",
+ "verified": "2026-12-01",
+ "note": "Plan names, prices and plan copy verified on peacocktv.com (2026-12-01): Peacock Select $8.99/mo ($89.99/yr), Peacock Premium $12.99/mo ($129.99/yr), Peacock Premium Plus $19.99/mo ($199.99/yr); annual plans are 12 months for the price of 10. Show titles, years, descriptions and images from peacocktv.com/stream-tv/<show> pages and the peacocktv.com DAM; all images at least 720px on the short side.",
+ "theme": {
+  "bg": "#000000",
+  "ink": "#ffffff",
+  "mute": "#9b9b9b",
+  "line": "#323538",
+  "card": "#1d1e20",
+  "accent": "#FCCC12",
+  "accentFg": "#000000",
+  "navBg": "#000000",
+  "navInk": "#ffffff",
+  "heroBg": "#000000",
+  "heroInk": "#ffffff",
+  "radius": 8,
+  "font": "sans",
+  "caps": false,
+  "variant": "dark",
+  "fontFamily": "Peacock Sans, Source Sans 3, system-ui, sans-serif",
+  "headFont": "Peacock Sans, Source Sans 3, system-ui, sans-serif",
+  "headWeight": "600"
+ },
+ "logo": {
+  "text": "Peacock",
+  "image": "/brandlogos/peacock.svg"
+ },
+ "hero": {
+  "headline": "Stream TV and Movies Online, Watch Live News and Sports",
+  "sub": "Stream iconic shows and movies, exclusive Peacock Originals, live news and sports and more.",
+  "cta": "Get Started",
+  "cta2": "Browse"
+ },
+ "rails": [
+  {
+   "title": "Peacock Originals",
+   "refs": [
+    "poker-face",
+    "bel-air",
+    "twisted-metal",
+    "ted"
+   ]
+  },
+  {
+   "title": "Reality",
+   "refs": [
+    "the-traitors",
+    "love-island"
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "id": "poker-face",
+   "name": "Poker Face",
+   "artist": "Peacock",
+   "year": "2023",
+   "meta": "2023 / Series",
+   "kind": "series",
+   "desc": "A mystery-drama show starring Natasha Lyonne, who solves mysteries as she crosses the country.",
+   "image": "/brandimg/peacock/poker-face.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "bel-air",
+   "name": "Bel-Air",
+   "artist": "Peacock",
+   "year": "2022",
+   "meta": "2022 / Series",
+   "kind": "series",
+   "desc": "A dramatic take on Will's complicated journey from the streets of West Philadelphia to the gated mansions of Bel-Air.",
+   "image": "/brandimg/peacock/bel-air.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "twisted-metal",
+   "name": "Twisted Metal",
+   "artist": "Peacock",
+   "year": "2023",
+   "meta": "2023 / Series",
+   "kind": "series",
+   "desc": "A post-apocalyptic live-action comedy based on the classic 90's PlayStation combat game series.",
+   "image": "/brandimg/peacock/twisted-metal.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "ted",
+   "name": "Ted",
+   "artist": "Peacock",
+   "year": "2024",
+   "meta": "2024 / Series",
+   "kind": "series",
+   "desc": "Seth MacFarlane's event series and prequel to the Ted franchise goes back to '93 with the infamous bear.",
+   "image": "/brandimg/peacock/ted.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "the-traitors",
+   "name": "The Traitors: New Blood",
+   "artist": "Peacock",
+   "year": "2026",
+   "meta": "2026 / Reality",
+   "kind": "series",
+   "desc": "Non-celebrity contestants compete in the ultimate murder mystery game for a $250,000 cash prize.",
+   "image": "/brandimg/peacock/the-traitors.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "love-island",
+   "name": "Love Island USA",
+   "artist": "Peacock",
+   "year": "2022",
+   "meta": "2022 / Reality",
+   "kind": "series",
+   "desc": "The reality competition series hosted by Ariana Madix, with seasons 4 through 8 streaming on Peacock.",
+   "image": "/brandimg/peacock/love-island.webp",
+   "tracks": [],
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "id": "select",
+   "name": "Peacock Select",
+   "price": "8.99",
+   "per": "/mo",
+   "blurb": "Watch TV with ads. $8.99/month or $89.99/year.",
+   "feats": [
+    "Watch TV with ads",
+    "Annual plan: 12 months for the price of 10 ($89.99/year)"
+   ],
+   "cta": "Get Started",
+   "v": true
+  },
+  {
+   "id": "premium",
+   "name": "Peacock Premium",
+   "price": "12.99",
+   "per": "/mo",
+   "blurb": "The full Peacock library with ads. $12.99/month or $129.99/year.",
+   "feats": [
+    "Hundreds of hit movies and full seasons of iconic TV shows",
+    "Bingeworthy Peacock Original series",
+    "The latest hits from NBC & Bravo",
+    "Can't-miss live sports and Peacock Channels 24/7"
+   ],
+   "cta": "Get Started",
+   "hot": true,
+   "v": true
+  },
+  {
+   "id": "premiumplus",
+   "name": "Peacock Premium Plus",
+   "price": "19.99",
+   "per": "/mo",
+   "blurb": "Everything in Premium, without ads. $19.99/month or $199.99/year.",
+   "feats": [
+    "Everything in Peacock Premium",
+    "Stream without ads (limited exclusions)",
+    "Download select shows and movies to watch offline on your mobile device",
+    "Your local NBC channel live, 24/7"
+   ],
+   "cta": "Get Started",
+   "v": true
+  }
+ ],
+ "features": [
+  {
+   "title": "Peacock Originals",
+   "body": "Bingeworthy Peacock Original series plus hundreds of hit movies and full seasons of iconic TV."
+  },
+  {
+   "title": "Live sports & news",
+   "body": "Can't-miss live sports, Peacock Channels 24/7, plus daily live news and late night."
+  },
+  {
+   "title": "NBC, Bravo & Telemundo",
+   "body": "The latest hits from NBC & Bravo, Spanish-language TV shows and news from Telemundo."
+  },
+  {
+   "title": "Downloads & your local NBC",
+   "body": "Premium Plus adds offline downloads on mobile and your local NBC channel live, 24/7."
+  }
+ ],
+ "about": {
+  "title": "What's Peacock?",
+  "body": "With Peacock Premium, you can stream hundreds of hit movies, full seasons of iconic TV shows and bingeworthy Peacock Original series, the latest hits from NBC & Bravo, can't-miss live sports, and Peacock Channels 24/7, plus daily live news, late night, and more. Upgrade to Peacock Premium Plus to watch without ads (limited exclusions), download select shows and movies to watch offline, and get your local NBC channel live, 24/7."
+ },
+ "assets": {
+  "sources": [
+   {
+    "label": "Plans, prices and plan copy",
+    "url": "https://www.peacocktv.com/"
+   },
+   {
+    "label": "Show page: Poker Face",
+    "url": "https://www.peacocktv.com/stream-tv/poker-face",
+    "local": "/brandimg/peacock/poker-face.webp"
+   },
+   {
+    "label": "Show page: Bel-Air",
+    "url": "https://www.peacocktv.com/stream-tv/bel-air",
+    "local": "/brandimg/peacock/bel-air.webp"
+   },
+   {
+    "label": "Show page: Twisted Metal",
+    "url": "https://www.peacocktv.com/stream-tv/twisted-metal",
+    "local": "/brandimg/peacock/twisted-metal.webp"
+   },
+   {
+    "label": "Show page: Ted",
+    "url": "https://www.peacocktv.com/stream-tv/ted",
+    "local": "/brandimg/peacock/ted.webp"
+   },
+   {
+    "label": "Show page: The Traitors: New Blood",
+    "url": "https://www.peacocktv.com/stream-tv/the-traitors",
+    "local": "/brandimg/peacock/the-traitors.webp"
+   },
+   {
+    "label": "Show page: Love Island USA",
+    "url": "https://www.peacocktv.com/stream-tv/love-island",
+    "local": "/brandimg/peacock/love-island.webp"
+   },
+   {
+    "label": "Logo SVG (inline on peacocktv.com)",
+    "url": "https://www.peacocktv.com/",
+    "local": "/brandlogos/peacock.svg"
+   },
+   {
+    "label": "Fonts: peacocksans per peacocktv.com CSS; Source Sans 3 var (OFL, unmodified) shipped",
+    "url": "https://www.peacocktv.com/ice/4f08657f325aac4a13710615dc13a6d34ac284da/theme/toolkit.peacock.css",
+    "local": "/brandfonts/peacock/Source-Sans-3-var.woff2"
+   },
+   {
+    "label": "Nav labels TV Shows / Movies / Sports from peacocktv.com",
+    "url": "https://www.peacocktv.com/"
+   }
+  ],
+  "missing": [
+   "peacocksans (proprietary, NBCU custom) - real UI font per site CSS; no file shipped, open OFL Source Sans 3 is the shipped fallback"
+  ]
+ },
+ "nav": [
+  {
+   "label": "TV Shows",
+   "go": "browse"
+  },
+  {
+   "label": "Movies",
+   "go": "browse"
+  },
+  {
+   "label": "Sports",
+   "go": "browse"
+  }
+ ]
+}

@@ -1,0 +1,477 @@
+{
+ "id": "maman",
+ "domain": "cafes",
+ "name": "Maman",
+ "country": "US",
+ "site": "https://www.mamannyc.com/",
+ "blurb": "Maman: cafe menu with 67 items.",
+ "mode": "order",
+ "verified": "yes",
+ "note": "Item names, prices, descriptions and photos taken from the official Maman online order menu (545 Madison cafe), captured 2026-12-01. 83 of 83 items have a price. Photos are the official menu images. Theme colours read from the brand's own site and logo; hero and about copy from its own pages.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#13171c",
+  "mute": "#6d6d6d",
+  "line": "#dfdfdf",
+  "card": "#f7f7f7",
+  "accent": "#13171c",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#13171c",
+  "heroBg": "#fafafa",
+  "heroInk": "#13171c",
+  "radius": "0px",
+  "font": "sans",
+  "caps": true,
+  "variant": "center",
+  "fontFamily": "Perception, -apple-system, \"Helvetica Neue\", Arial, sans-serif",
+  "headFont": "Perception, -apple-system, \"Helvetica Neue\", Arial, sans-serif",
+  "headWeight": "400"
+ },
+ "logo": {
+  "text": "Maman",
+  "image": "/brandlogos/maman.png"
+ },
+ "hero": {
+  "headline": "Maman",
+  "sub": "Maman is a café, bakery, restaurant and event space.",
+  "cta": "Order now",
+  "cta2": "Our story"
+ },
+ "categories": [
+  {
+   "title": "pastries",
+   "items": [
+    {
+     "name": "pumpkin pie croissant cube",
+     "price": "$6.00",
+     "desc": "a laminated croissant cube stuffed with pumpkin pie butter cream, topped with torched meringue & sprinkled with pie crust crumbles",
+     "v": true,
+     "image": "/brandimg/maman/04-pumpkin-pie-croissant-cube.webp"
+    },
+    {
+     "name": "spiced apple danish",
+     "price": "$6.00",
+     "desc": "flaky danish with spiced apples & a maple crumble",
+     "v": true,
+     "image": "/brandimg/maman/05-spiced-apple-danish.webp"
+    },
+    {
+     "name": "chocolate & brown butter buttercream croissant bar",
+     "price": "$6.00",
+     "desc": "flaky croissant bar layered with brown butter buttercream and dark chocolate",
+     "v": true,
+     "image": "/brandimg/maman/06-chocolate-brown-butter-buttercream-crois.webp"
+    },
+    {
+     "name": "blueberry lavender muffin",
+     "price": "$5.00",
+     "desc": "tender blueberry muffin infused with lavender & topped with a buttery crumble",
+     "v": true,
+     "image": "/brandimg/maman/07-blueberry-lavender-muffin.webp"
+    },
+    {
+     "name": "vegan pumpkin spice carrot cake",
+     "price": "$5.00",
+     "desc": "a moist carrot cake layered with warm spices & topped with pumpkin seeds Vegan",
+     "v": true,
+     "image": "/brandimg/maman/08-vegan-pumpkin-spice-carrot-cake.webp"
+    },
+    {
+     "name": "nutella beignet",
+     "price": "$6.00",
+     "desc": "fried brioche dough stuffed with nutella, rolled in sugar, and topped with nutella & chocolate",
+     "v": true,
+     "image": "/brandimg/maman/10-nutella-beignet.webp"
+    },
+    {
+     "name": "orange pistachio olive oil tea cake",
+     "price": "$5.50",
+     "desc": "a tender orange-scented tea cake filled with pistachio paste, topped with pistachio glaze, and coated with whole pistachios",
+     "v": true,
+     "image": "/brandimg/maman/11-orange-pistachio-olive-oil-tea-cake.webp"
+    },
+    {
+     "name": "banana walnut bread",
+     "price": "$4.50",
+     "desc": "a moist and delicious sweet bread made with bananas, warm spices, chocolate and walnuts",
+     "v": true,
+     "image": "/brandimg/maman/12-banana-walnut-bread.webp"
+    },
+    {
+     "name": "cheddar scallion scone",
+     "price": "$4.75",
+     "desc": "buttery scone with cheddar, scallions & mike’s hot honey",
+     "v": true,
+     "image": "/brandimg/maman/13-cheddar-scallion-scone.webp"
+    },
+    {
+     "name": "cinnamon bun kouign maman",
+     "price": "$6.00",
+     "desc": "layers of buttery, caramelized dough, baked with cinnamon and topped with icing",
+     "v": true,
+     "image": "/brandimg/maman/15-cinnamon-bun-kouign-maman.webp"
+    },
+    {
+     "name": "maman blue gift box",
+     "price": "$1.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/maman/16-maman-blue-gift-box.webp"
+    },
+    {
+     "name": "vegan sesame tahini dark chocolate cookie",
+     "price": "$4.50",
+     "desc": "with sesame seeds, tahini, & ecuadorian dark chocolate chunks Vegan",
+     "v": true,
+     "image": "/brandimg/maman/17-vegan-sesame-tahini-dark-chocolate-cooki.webp"
+    },
+    {
+     "name": "maman's nutty chocolate chip cookie",
+     "price": "$4.50",
+     "desc": "our signature cookie with dark chocolate, macadamia nuts, walnuts, almonds & a pinch of fleur de sel. on Oprah's list of favorite things.",
+     "v": true,
+     "image": "/brandimg/maman/18-maman-s-nutty-chocolate-chip-cookie.webp"
+    },
+    {
+     "name": "classic chocolate chip cookie",
+     "price": "$4.50",
+     "desc": "dark chocolate chips & a hint of fleur de sel",
+     "v": true,
+     "image": "/brandimg/maman/19-classic-chocolate-chip-cookie.webp"
+    },
+    {
+     "name": "12 cookie gift box",
+     "price": "$50.00",
+     "desc": "send a sweet surprise or keep it for yourself with a gift box of our deliciously indulgent homemade cookies. *select 12 of our classic or seasonal cookies",
+     "v": true,
+     "image": "/brandimg/maman/20-12-cookie-gift-box.webp"
+    }
+   ]
+  },
+  {
+   "title": "hot drinks",
+   "items": [
+    {
+     "name": "maman’s signature pumpkin pie latte",
+     "price": "$6.00",
+     "desc": "with brown sugar, maple syrup, real pumpkin purée, & our secret pie spice blend, paired with our merci espresso or matcha green tea shot and milk of your choice",
+     "v": true,
+     "image": "/brandimg/maman/24-maman-s-signature-pumpkin-pie-latte.webp"
+    },
+    {
+     "name": "vanilla honeybutter latte with a sweet corn cloud foam",
+     "price": "$6.25",
+     "desc": "with our merci espresso melted into a whipped vanilla bean honey butter, milk of choice, topped with a sweet corn cloud foam, and gluten free cornbread crumbs",
+     "v": true,
+     "image": "/brandimg/maman/25-vanilla-honeybutter-latte-with-a-sweet-c.webp"
+    },
+    {
+     "name": "maple french toast latte",
+     "price": "$7.00",
+     "desc": "with grade A new england dark maple syrup, reduced and infused with butter, real vanilla bean, cinnamon sticks, nutmeg, and fleur de sel, paired with our merci espresso or a matcha green tea shot, milk of your choice.",
+     "v": true,
+     "image": "/brandimg/maman/26-maple-french-toast-latte.webp"
+    },
+    {
+     "name": "salted tahini honeycomb MATCHA LATTE",
+     "price": "$6.25",
+     "desc": "a rich house made tahini honey sauce with fleur de sel, vibrant green matcha shot, steamed milk choice, topped with sweet & salty sesame crumbs",
+     "v": true,
+     "image": "/brandimg/maman/27-salted-tahini-honeycomb-matcha-latte.webp"
+    },
+    {
+     "name": "hot salted tahini honeycomb latte",
+     "price": "$6.25",
+     "desc": "a double shot of espresso, a rich house made tahini honey sauce with fleur de sel, steamed milk choice, sweet & salty sesame crumbs",
+     "v": true,
+     "image": "/brandimg/maman/28-hot-salted-tahini-honeycomb-latte.webp"
+    },
+    {
+     "name": "signature fleur de sel caramel latte",
+     "price": "$6.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/maman/29-signature-fleur-de-sel-caramel-latte.webp"
+    },
+    {
+     "name": "cappuccino",
+     "price": "$4.75",
+     "desc": "a double shot of espresso with thickly foamed milk (8oz drink)",
+     "v": true,
+     "image": "/brandimg/maman/32-cappuccino.webp"
+    },
+    {
+     "name": "flat white",
+     "price": "$4.75",
+     "desc": "a double shot of espresso with the silkiest steamed milk (8oz drink)",
+     "v": true,
+     "image": "/brandimg/maman/33-flat-white.webp"
+    },
+    {
+     "name": "au lait",
+     "price": "$3.50",
+     "desc": "seasonal drip coffee topped with 1/4 steamed milk of choice",
+     "v": true,
+     "image": "/brandimg/maman/34-au-lait.webp"
+    },
+    {
+     "name": "hot tea",
+     "price": "$4.25",
+     "desc": "sloane's fragrant hot steeped selection: signature black, earl grey, heavenly cream, ginger twist, marrakesh mint, citron calm, rouge provence, jasmine mist (16oz drink, 1 tea sachet)",
+     "v": true,
+     "image": "/brandimg/maman/35-hot-tea.webp"
+    },
+    {
+     "name": "chai latte",
+     "price": "$6.00",
+     "desc": "dona chai concentrate and your milk of choice",
+     "v": true,
+     "image": "/brandimg/maman/36-chai-latte.webp"
+    },
+    {
+     "name": "latte",
+     "price": "$5.25",
+     "desc": "a double or triple shot espresso with micro foamed milk",
+     "v": true,
+     "image": "/brandimg/maman/37-latte.webp"
+    },
+    {
+     "name": "kids hot chocolate",
+     "price": "$4.00",
+     "desc": "an 8oz version of maman's classic hot chocolate, served less hot and with milk of choice",
+     "v": true,
+     "image": "/brandimg/maman/38-kids-hot-chocolate.webp"
+    },
+    {
+     "name": "lavender hot chocolate",
+     "price": "$5.00",
+     "desc": "cocoa and dried lavender steamed with your milk of choice",
+     "v": true,
+     "image": "/brandimg/maman/39-lavender-hot-chocolate.webp"
+    },
+    {
+     "name": "honey lavender latte",
+     "price": "$6.00",
+     "desc": "a double or triple shot of espresso paired with a homemade honey lavender syrup and served hot or iced with your choice of milk",
+     "v": true,
+     "image": "/brandimg/maman/40-honey-lavender-latte.webp"
+    },
+    {
+     "name": "mocha",
+     "price": "$5.75",
+     "desc": "a double or triple shot of espresso mixed with a rich chocolate and steamed milk",
+     "v": true,
+     "image": "/brandimg/maman/41-mocha.webp"
+    },
+    {
+     "name": "london fog",
+     "price": "$5.50",
+     "desc": "Sloane's fragrant earl grey classic tea with your choice of steamed milk",
+     "v": true,
+     "image": "/brandimg/maman/42-london-fog.webp"
+    },
+    {
+     "name": "americano",
+     "price": "$3.50",
+     "desc": "a double (12oz) or triple shot (16oz) of espresso pulled directly over hot or iced water",
+     "v": true,
+     "image": "/brandimg/maman/43-americano.webp"
+    },
+    {
+     "name": "8 oz cup of steamed milk",
+     "price": "$2.00",
+     "desc": "Steamed milk of your choice.",
+     "v": true,
+     "image": "/brandimg/maman/47-8-oz-cup-of-steamed-milk.webp"
+    }
+   ]
+  },
+  {
+   "title": "iced drinks",
+   "items": [
+    {
+     "name": "maman’s signature iced pumpkin pie latte",
+     "price": "$6.00",
+     "desc": "with brown sugar, maple syrup, real pumpkin purée, & our secret pie spice blend, paired with our merci espresso and milk of your choice",
+     "v": true,
+     "image": "/brandimg/maman/48-maman-s-signature-iced-pumpkin-pie-latte.webp"
+    },
+    {
+     "name": "iced matcha pumpkin pie latte",
+     "price": "$6.75",
+     "desc": "with brown sugar, maple syrup, real pumpkin purée, & our secret pie spice blend, paired with a matcha green tea shot and milk of your choice",
+     "v": true,
+     "image": "/brandimg/maman/49-iced-matcha-pumpkin-pie-latte.webp"
+    },
+    {
+     "name": "iced maple french toast latte",
+     "price": "$7.00",
+     "desc": "with grade A new england dark maple syrup, reduced and infused with butter, real vanilla bean, cinnamon sticks, nutmeg, and fleur de sel, paired with our merci espresso or a matcha green tea shot, milk of your choice, iced versions topped with a salted maple cloud",
+     "v": true,
+     "image": "/brandimg/maman/50-iced-maple-french-toast-latte.webp"
+    },
+    {
+     "name": "glazed apple fritter iced matcha latte with an apple cider cinnamon cloud",
+     "price": "$7.00",
+     "desc": "a homemade apple cider brown sugar sauce paired with a matcha green tea shot, iced milk choice, topped with an apple cider cinnamon cloud & baked cinnamon apple dust",
+     "v": true,
+     "image": "/brandimg/maman/51-glazed-apple-fritter-iced-matcha-latte-w.webp"
+    },
+    {
+     "name": "iced vanilla honeybutter latte with a sweet corn cloud foam",
+     "price": "$6.25",
+     "desc": "with our merci espresso melted into a whipped vanilla bean honey butter, milk of choice, topped with a sweet corn cloud foam, and gluten free cornbread crumbs",
+     "v": true,
+     "image": "/brandimg/maman/52-iced-vanilla-honeybutter-latte-with-a-sw.webp"
+    },
+    {
+     "name": "iced turmeric & honey gingerade",
+     "price": "$5.50",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/maman/53-iced-turmeric-honey-gingerade.webp"
+    },
+    {
+     "name": "iced MATCHA turmeric & honey gingerade",
+     "price": "$6.50",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/maman/54-iced-matcha-turmeric-honey-gingerade.webp"
+    },
+    {
+     "name": "iced salted tahini honeycomb MATCHA LATTE",
+     "price": "$6.25",
+     "desc": "a rich house made tahini honey sauce with fleur de sel, cold frothed matcha shot, iced milk choice, topped with sweet & salty sesame crumbs. option to add tahini cold foam cloud Contains Seeds",
+     "v": true,
+     "image": "/brandimg/maman/55-iced-salted-tahini-honeycomb-matcha-latt.webp"
+    },
+    {
+     "name": "iced salted tahini honeycomb latte",
+     "price": "$6.25",
+     "desc": "double espresso, a rich house made tahini honey sauce with fleur de sel, iced milk choice, sweet & salty sesame crumbs Contains Seeds",
+     "v": true,
+     "image": "/brandimg/maman/56-iced-salted-tahini-honeycomb-latte.webp"
+    },
+    {
+     "name": "iced signature fleur de sel caramel latte",
+     "price": "$6.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/maman/57-iced-signature-fleur-de-sel-caramel-latt.webp"
+    },
+    {
+     "name": "iced cappuccino",
+     "price": "$4.75",
+     "desc": "double shot of espresso with thickly foamed iced milk (8oz drink)",
+     "v": true,
+     "image": "/brandimg/maman/58-iced-cappuccino.webp"
+    },
+    {
+     "name": "iced cortado",
+     "price": "$4.00",
+     "desc": "double shot of espresso with equal parts milk (5.5oz drink)",
+     "v": true,
+     "image": "/brandimg/maman/59-iced-cortado.webp"
+    },
+    {
+     "name": "iced macchiatto",
+     "price": "$4.00",
+     "desc": "double shot of espresso with a dollop of micro foamed iced milk (4oz drink)",
+     "v": true,
+     "image": "/brandimg/maman/60-iced-macchiatto.webp"
+    },
+    {
+     "name": "iced chai latte",
+     "price": "$6.00",
+     "desc": "dona chai concentrate and your milk of choice",
+     "v": true,
+     "image": "/brandimg/maman/61-iced-chai-latte.webp"
+    },
+    {
+     "name": "cold brew",
+     "price": "$4.75",
+     "desc": "slow steeped cold brew served right from the keg over iced",
+     "v": true,
+     "image": "/brandimg/maman/62-cold-brew.webp"
+    },
+    {
+     "name": "iced mocha",
+     "price": "$5.75",
+     "desc": "double or triple shot of espresso mixed with a rich chocolate milk served over ice.",
+     "v": true,
+     "image": "/brandimg/maman/64-iced-mocha.webp"
+    },
+    {
+     "name": "iced matcha latte",
+     "price": "$6.50",
+     "desc": "matcha green tea shot with your choice of milk, served over ice.",
+     "v": true,
+     "image": "/brandimg/maman/65-iced-matcha-latte.webp"
+    },
+    {
+     "name": "iced latte",
+     "price": "$5.25",
+     "desc": "double or triple shot of espresso with micro foamed milk served over ice.",
+     "v": true,
+     "image": "/brandimg/maman/66-iced-latte.webp"
+    },
+    {
+     "name": "iced honey lavender latte",
+     "price": "$6.00",
+     "desc": "double or triple shot of espresso paired with a homemade honey lavender syrup and served iced with your choice of milk",
+     "v": true,
+     "image": "/brandimg/maman/67-iced-honey-lavender-latte.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "Maman",
+  "body": "Maman is a café, bakery, restaurant and event space. Maman's menu highlights childhood favorites from the south of france and north america. In addition to our cafés and restaurant space, we also have a co-retail store, marché maman which brings together like-minded brands."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "official Maman online order menu (names, USD prices, descriptions, photos)",
+    "url": "https://order.mamannyc.com/126/"
+   },
+   {
+    "what": "official website (loaded, HTTP 200)",
+    "url": "https://www.mamannyc.com/"
+   }
+  ],
+  "missing": [
+   "font Perception (proprietary): no file shipped, stand-in Inter",
+   "nav entries with no screen, hidden: LOCATIONS, SHOP COOKIES & GIFTS, EVENTS, CATERING",
+   "locations list (locations is empty by convention)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "ORDER DELIVERY & PICKUP",
+   "go": "menu"
+  },
+  {
+   "label": "LOCATIONS",
+   "go": "locations"
+  },
+  {
+   "label": "SHOP COOKIES & GIFTS",
+   "go": "shop"
+  },
+  {
+   "label": "EVENTS",
+   "go": "events"
+  },
+  {
+   "label": "CATERING",
+   "go": "catering"
+  },
+  {
+   "label": "OUR STORY",
+   "go": "about"
+  }
+ ]
+}

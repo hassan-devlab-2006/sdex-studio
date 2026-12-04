@@ -1,0 +1,14 @@
+const B='https://sdex-studio.vercel.app';
+const c=await (await fetch(B+'/api/v1/projects',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'x'})})).json();
+const h={'content-type':'application/json',authorization:'Bearer '+c.key};
+const op=async o=>(await fetch(B+`/api/v1/projects/${c.id}/ops`,{method:'POST',headers:h,body:JSON.stringify(o)})).json();
+const tl=await op({op:'list_templates',category:'restaurants'});const I=n=>tl.find(t=>t.name.toLowerCase().startsWith(n)).id;
+console.log(await op({op:'use_template',templateId:I('zaatar')}));
+const r=await op({op:'add_template_section',templateId:I('nando'),section:'locations',link:'Locations'});console.log(r);
+const f=await (await fetch(B+`/api/v1/projects/${c.id}`,{headers:h})).json();
+const hits=[];const w=(n,p)=>{p=[...p,n.name];if(n.id===r.id)hits.push(p.slice(-3).join('>'));n.children.forEach(c=>w(c,p))};w(f.ast,[]);console.log(hits,f.nodes);
+console.log(JSON.stringify(await op({op:'list_template_sections',templateId:I('nando')})).slice(0,300));
+const chk=async l=>{const f=await (await fetch(B+`/api/v1/projects/${c.id}`,{headers:h})).json();let k=0;const w=n=>{if(n.id===r.id)k=1;n.children.forEach(w)};w(f.ast);console.log(l,k,f.nodes)};
+await op({op:'replace_text',find:"Nando's",replace:'Nile Grill',preserve_case:true});await chk('after replace');
+await op({op:'rebrand',name:'Nile Grill'});await chk('after rebrand');
+const r2=await op({op:'compose',parts:[{templateId:I('nando'),section:'locations'}]});console.log(r2.nodes);r.id=r2.parts[0].id;await chk('after compose-only');

@@ -1,0 +1,211 @@
+{
+ "id": "vscode",
+ "domain": "devtools",
+ "name": "Visual Studio Code",
+ "country": "US",
+ "site": "https://code.visualstudio.com/",
+ "blurb": "Code with precision, collaborate with or orchestrate a team of agents, and continue your work wherever you are.",
+ "kind": "editor",
+ "verified": "partial",
+ "note": "Home, feature pages and download page of code.visualstudio.com. Free and open source, so no prices. Card images are the hero screenshots of each feature page. Enterprise is left out because its page has no image.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1b1b1d",
+  "mute": "#5c5c5f",
+  "line": "#e4e4e7",
+  "card": "#f7f7f8",
+  "accent": "#005fb8",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#242424",
+  "heroBg": "#f0f0f0",
+  "heroInk": "#1b1b1d",
+  "radius": "6px",
+  "font": "system",
+  "fontNote": "-apple-system, BlinkMacSystemFont, Segoe UI system stack (platform fonts, no files to ship)",
+  "fontFamily": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "headFont": "-apple-system, BlinkMacSystemFont, SF Pro Display, Segoe UI, sans-serif",
+  "headWeight": "600",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "Visual Studio Code",
+  "image": "/brandlogos/vscode.png"
+ },
+ "hero": {
+  "headline": "Visual Studio Code",
+  "sub": "Code with precision, collaborate with or orchestrate a team of agents, and continue your work wherever you are.",
+  "cta": "Download for Linux",
+  "ctaPage": "download"
+ },
+ "nav": [
+  {
+   "label": "Features",
+   "page": "products",
+   "go": "products"
+  },
+  {
+   "label": "Resources",
+   "page": "docs",
+   "go": "docs"
+  }
+ ],
+ "auth": {
+  "login": "",
+  "signup": "Download for Linux",
+  "signupPage": "download"
+ },
+ "categories": [
+  {
+   "title": "Features",
+   "items": [
+    {
+     "name": "Agents",
+     "price": "",
+     "desc": "Give agents a goal and let them plan, edit, run commands, verify results, and iterate while you steer the work from Visual Studio Code.",
+     "v": true,
+     "image": "/brandimg/vscode/01-agents.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Models",
+     "price": "",
+     "desc": "Any agent harness, any model. Choose from multiple providers, bring your own key or custom endpoint, run local and offline models, and pick the agent that fits.",
+     "v": true,
+     "image": "/brandimg/vscode/02-models.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Customizations",
+     "price": "",
+     "desc": "Adapt agents to your codebase, team practices, and development systems with reusable context, workflows, tools, and controls.",
+     "v": true,
+     "image": "/brandimg/vscode/03-customizations.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Continuity",
+     "price": "",
+     "desc": "Continue where you work best: orchestrate agents, collaborate alongside your code, and pick up work from another device or Copilot experience.",
+     "v": true,
+     "image": "/brandimg/vscode/04-continuity.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Extensibility",
+     "price": "",
+     "desc": "Make VS Code yours. Extensions, agent plugins, AI model choice, MCP servers, private marketplaces, and a powerful API for building your own tools.",
+     "v": true,
+     "image": "/brandimg/vscode/06-extensibility.webp",
+     "cta": "Learn more"
+    }
+   ]
+  }
+ ],
+ "features": [],
+ "plans": [],
+ "about": {
+  "title": "About Visual Studio Code",
+  "body": "VS Code is open source. Built in the open, by us. And by you."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://code.visualstudio.com/"
+   },
+   {
+    "what": "features",
+    "url": "https://code.visualstudio.com/features/agents"
+   },
+   {
+    "what": "download",
+    "url": "https://code.visualstudio.com/download"
+   },
+   {
+    "what": "accent #005fb8 = computed colour of the VS Code logo link in the header of code.visualstudio.com (rgb(0,95,184)); ink #242424 is the computed nav and button text colour; page background #ffffff, body text rgb(27,27,29) and body background rgb(240,240,240) read with Chrome",
+    "url": "https://code.visualstudio.com/"
+   },
+   {
+    "what": "colours (page background #ffffff, ink #1b1b1d, accent #005fb8, nav #ffffff) and font read from the site's CSS",
+    "url": "https://code.visualstudio.com/"
+   }
+  ],
+  "missing": [
+   "font: -apple-system, BlinkMacSystemFont, Segoe UI system stack (platform fonts, no files to ship)",
+   "font: system stack, no files",
+   "product screenshots",
+   "nav label not built, no screen: Release notes",
+   "nav label not built, no screen: Blog",
+   "hero CTA reuses the header button 'Download for Linux' because the live hero shows no button"
+  ]
+ },
+ "home": {
+  "productsTitle": "Features",
+  "plansTitle": "Download",
+  "closingTitle": "Happy coding!",
+  "closingCta": "Download for Linux",
+  "order": [
+   "products"
+  ]
+ },
+ "docs": {
+  "title": "Documentation",
+  "searchLabel": "Search docs",
+  "sections": [
+   {
+    "title": "Resources",
+    "pages": [
+     {
+      "title": "Visual Studio Code documentation",
+      "body": [
+       "Explore Visual Studio Code documentation for setup, editor workflows, AI agents, languages, debugging, remote development, and enterprise management.",
+       "🎬 Watch the VS Code session recordings from Microsoft Ignite.",
+       "⚠️ The Local harness is deprecated and will be removed in February 2027. Learn about the move to the Copilot harness."
+      ]
+     },
+     {
+      "title": "Visual Studio Code Learn",
+      "body": [
+       "Learn Visual Studio Code with structured training courses, hands-on exercises, and real-world examples.",
+       "🎬 Watch the VS Code session recordings from Microsoft Ignite.",
+       "⚠️ The Local harness is deprecated and will be removed in February 2027. Learn about the move to the Copilot harness."
+      ]
+     },
+     {
+      "title": "Visual Studio Code FAQ",
+      "body": [
+       "Find answers to common questions about Visual Studio Code, including accounts, AI features, licensing, and supported platforms.",
+       "🎬 Watch the VS Code session recordings from Microsoft Ignite.",
+       "⚠️ The Local harness is deprecated and will be removed in February 2027. Learn about the move to the Copilot harness."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "download": {
+  "title": "Download Visual Studio Code",
+  "items": [
+   {
+    "platform": "Windows",
+    "note": "x64 User Installer. Free, built on open source, and runs everywhere.",
+    "cta": "Download for Windows",
+    "v": true
+   },
+   {
+    "platform": "macOS",
+    "note": "Universal .dmg. Free, built on open source, and runs everywhere.",
+    "cta": "Download for macOS",
+    "v": true
+   },
+   {
+    "platform": "Linux",
+    "note": "x64 .deb for Debian and Ubuntu, also .rpm, .tar.gz and Snap.",
+    "cta": "Download for Linux",
+    "v": true
+   }
+  ]
+ }
+}

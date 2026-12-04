@@ -1,0 +1,17 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1280, height: 950 });
+await p.goto('https://sdex-studio.vercel.app', { waitUntil: 'domcontentloaded', timeout: 45000 });
+await new Promise(r=>setTimeout(r,2500));
+await p.evaluate(() => { const t=[...document.querySelectorAll('button')].find(e=>/start building/i.test(e.textContent||'')); if(t) t.click(); });
+await new Promise(r=>setTimeout(r,700));
+await p.evaluate(() => { const t=[...document.querySelectorAll('button,[role=button]')].find(e=>/^templates/i.test((e.textContent||'').trim())); if(t) t.click(); });
+await new Promise(r=>setTimeout(r,1800));
+await p.evaluate(() => { const c=[...document.querySelectorAll('button')].find(e=>/^restaurants/i.test((e.textContent||'').trim().toLowerCase())); if(c) c.click(); });
+await new Promise(r=>setTimeout(r,1200));
+const chip = await p.evaluate(() => { const c=[...document.querySelectorAll('button')].find(e=>/^restaurants/i.test((e.textContent||'').trim().toLowerCase())); return c?c.textContent.trim():'?'; });
+const t = await p.evaluate(() => document.body.innerText);
+console.log('chip:', chip);
+console.log('pho visible:', /Pho/i.test(t));
+await b.close();

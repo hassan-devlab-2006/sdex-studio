@@ -1,0 +1,799 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "FORGE fintech brand",
+ "type": "object",
+ "required": [
+  "id",
+  "family",
+  "kind",
+  "name",
+  "country",
+  "site",
+  "blurb",
+  "verified",
+  "note",
+  "theme",
+  "lang",
+  "nav",
+  "footer",
+  "sections",
+  "pages",
+  "logo",
+  "hero",
+  "products",
+  "cards",
+  "fees",
+  "security",
+  "faq",
+  "stats",
+  "about",
+  "assets"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "family": {
+   "const": "fintech"
+  },
+  "kind": {
+   "enum": [
+    "wallet",
+    "bank",
+    "card",
+    "payments"
+   ]
+  },
+  "name": {
+   "type": "string"
+  },
+  "country": {
+   "type": "string"
+  },
+  "site": {
+   "type": "string"
+  },
+  "blurb": {
+   "type": "string"
+  },
+  "verified": {
+   "enum": [
+    "yes",
+    "partial",
+    "no"
+   ]
+  },
+  "note": {
+   "type": "string"
+  },
+  "theme": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "bg",
+    "ink",
+    "mute",
+    "line",
+    "card",
+    "accent",
+    "accentFg",
+    "navBg",
+    "navInk",
+    "heroBg",
+    "heroInk",
+    "cardArt",
+    "radius",
+    "font",
+    "caps",
+    "variant"
+   ],
+   "properties": {
+    "bg": {
+     "$ref": "#/definitions/hex"
+    },
+    "ink": {
+     "$ref": "#/definitions/hex"
+    },
+    "mute": {
+     "$ref": "#/definitions/hex"
+    },
+    "line": {
+     "$ref": "#/definitions/hex"
+    },
+    "card": {
+     "$ref": "#/definitions/hex"
+    },
+    "accent": {
+     "$ref": "#/definitions/hex"
+    },
+    "accentFg": {
+     "$ref": "#/definitions/hex"
+    },
+    "navBg": {
+     "$ref": "#/definitions/hex"
+    },
+    "navInk": {
+     "$ref": "#/definitions/hex"
+    },
+    "heroBg": {
+     "$ref": "#/definitions/hex"
+    },
+    "heroInk": {
+     "$ref": "#/definitions/hex"
+    },
+    "appBg": {
+     "$ref": "#/definitions/hex"
+    },
+    "appCard": {
+     "$ref": "#/definitions/hex"
+    },
+    "appInk": {
+     "$ref": "#/definitions/hex"
+    },
+    "appMute": {
+     "$ref": "#/definitions/hex"
+    },
+    "appLine": {
+     "$ref": "#/definitions/hex"
+    },
+    "cardArt": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "$ref": "#/definitions/hex"
+     }
+    },
+    "radius": {
+     "type": "string",
+     "pattern": "^\\d+px$"
+    },
+    "font": {
+     "enum": [
+      "sans",
+      "grotesk",
+      "serif",
+      "mono"
+     ]
+    },
+    "caps": {
+     "type": "boolean"
+    },
+    "variant": {
+     "enum": [
+      "split",
+      "center",
+      "dark"
+     ]
+    }
+   }
+  },
+  "lang": {
+   "type": "string"
+  },
+  "nav": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "go": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "label",
+     "go"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "navCta": {
+   "type": "object",
+   "properties": {
+    "label": {
+     "type": "string"
+    },
+    "go": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "label",
+    "go"
+   ],
+   "additionalProperties": false
+  },
+  "footer": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "go": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "label"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "title",
+     "links"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "sections": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "enum": [
+       "products",
+       "stats",
+       "cards",
+       "security",
+       "text",
+       "cta"
+      ]
+     },
+     "title": {
+      "type": "string"
+     },
+     "sub": {
+      "type": "string"
+     },
+     "link": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "go": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label",
+       "go"
+      ],
+      "additionalProperties": false
+     },
+     "count": {
+      "type": "integer"
+     },
+     "image": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "style": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "title",
+     "source"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "pages": {
+   "type": "object",
+   "properties": {
+    "products": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "sub": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "title",
+      "sub"
+     ],
+     "additionalProperties": false
+    },
+    "pricing": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "sub": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "title",
+      "sub"
+     ],
+     "additionalProperties": false
+    },
+    "cards": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "sub": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "title",
+      "sub"
+     ],
+     "additionalProperties": false
+    },
+    "security": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "sub": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "title",
+      "sub"
+     ],
+     "additionalProperties": false
+    },
+    "company": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "sub": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "title",
+      "sub"
+     ],
+     "additionalProperties": false
+    },
+    "help": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "sub": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "title",
+      "sub"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "products",
+    "pricing",
+    "cards",
+    "security",
+    "company",
+    "help"
+   ],
+   "additionalProperties": false
+  },
+  "logo": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "image": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "additionalProperties": false
+  },
+  "hero": {
+   "type": "object",
+   "properties": {
+    "headline": {
+     "type": "string"
+    },
+    "sub": {
+     "type": "string"
+    },
+    "cta": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "go": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "label",
+      "go"
+     ],
+     "additionalProperties": false
+    },
+    "cta2": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "go": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "label",
+      "go"
+     ],
+     "additionalProperties": false
+    },
+    "eyebrow": {
+     "type": "string"
+    },
+    "image": {
+     "type": "string"
+    },
+    "shape": {
+     "enum": [
+      "split",
+      "imageLeft",
+      "center",
+      "wide"
+     ]
+    }
+   },
+   "required": [
+    "headline",
+    "cta"
+   ],
+   "additionalProperties": false
+  },
+  "promo": {
+   "type": "string"
+  },
+  "products": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 12,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "price",
+     "features",
+     "v"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "blurb": {
+      "type": "string"
+     },
+     "price": {
+      "$ref": "#/definitions/money"
+     },
+     "features": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+       "type": "string"
+      }
+     },
+     "icon": {
+      "type": "string"
+     },
+     "v": {
+      "type": "boolean"
+     },
+     "link": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "go": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label",
+       "go"
+      ]
+     }
+    }
+   }
+  },
+  "cards": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "network",
+     "fee",
+     "features",
+     "v"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "network": {
+      "type": "string"
+     },
+     "blurb": {
+      "type": "string"
+     },
+     "fee": {
+      "type": "string"
+     },
+     "features": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+       "type": "string"
+      }
+     },
+     "image": {
+      "$ref": "#/definitions/image"
+     },
+     "v": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "fees": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "title",
+     "items"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "label",
+        "value",
+        "v"
+       ],
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "value": {
+         "type": "string"
+        },
+        "note": {
+         "type": "string"
+        },
+        "v": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "security": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "points"
+   ],
+   "properties": {
+    "points": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "title"
+      ],
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "icon": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "title": {
+     "type": "string"
+    },
+    "body": {
+     "type": "string"
+    }
+   }
+  },
+  "faq": {
+   "type": "array",
+   "minItems": 0,
+   "maxItems": 8,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "q",
+     "a"
+    ],
+    "properties": {
+     "q": {
+      "type": "string"
+     },
+     "a": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "stats": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "label",
+     "value"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "about": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "body": {
+     "type": "string"
+    },
+    "mission": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "assets": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "sources",
+    "missing"
+   ],
+   "properties": {
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "what",
+       "url"
+      ],
+      "properties": {
+       "what": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string",
+        "pattern": "^(https://|/brandimg/)"
+       }
+      }
+     }
+    },
+    "missing": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "pageStyle": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "security": {
+     "enum": [
+      "cards",
+      "split",
+      "grid"
+     ]
+    },
+    "pricing": {
+     "enum": [
+      "tables",
+      "compare"
+     ]
+    }
+   }
+  }
+ },
+ "definitions": {
+  "hex": {
+   "type": "string",
+   "pattern": "^#[0-9a-fA-F]{6}$"
+  },
+  "money": {
+   "type": "string",
+   "pattern": "^$|^[A-Za-z][A-Za-z ]{1,14}$|^[^\\d\\s-]{0,4}\\s?\\d[\\d,]*(\\.\\d+)?(\\s?[^\\d].{0,15})?$"
+  },
+  "image": {
+   "type": "string",
+   "pattern": "^(https://|/brandlogos/|/brandimg/|data:image/svg\\+xml;base64,)"
+  }
+ }
+}

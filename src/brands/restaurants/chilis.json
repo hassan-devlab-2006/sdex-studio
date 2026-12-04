@@ -1,0 +1,717 @@
+{
+ "id": "chilis",
+ "domain": "restaurants",
+ "name": "Chili's Grill & Bar",
+ "country": "US",
+ "site": "https://www.chilis.com/",
+ "blurb": "Chili's: Tex-Mex grill and bar - fajitas, burgers, ribs and margaritas.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names, calories and categories come from the official menu page (chilis.com/menu, loaded 1 Dec 2026). Prices are the July 2026 capture published by fastfoodmenuprices.com for a Columbus, OH location, because the official page shows no prices; they are kept in the data only and vary by location. Item photos on the official page are served from a CDN that refuses non-browser requests, so no photo was used. Colours are the site's own hex values (#22235b navy, #e81b23 red, #5e9732 green, #eeece7 cream).",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#22235b",
+  "mute": "#5b5b74",
+  "line": "#e3e1da",
+  "card": "#ffffff",
+  "accent": "#e81b23",
+  "accentFg": "#ffffff",
+  "navBg": "#22235b",
+  "navInk": "#ffffff",
+  "heroBg": "#22235b",
+  "heroInk": "#ffffff",
+  "radius": "16px",
+  "font": "sans",
+  "caps": true,
+  "variant": "dark"
+ },
+ "logo": {
+  "text": "CHILI'S"
+ },
+ "hero": {
+  "headline": "Tex-Mex grill and bar",
+  "sub": "Fajitas, burgers, ribs and margaritas.",
+  "cta": "Order now",
+  "cta2": "See the menu"
+ },
+ "categories": [
+  {
+   "title": "Appetizers",
+   "items": [
+    {
+     "name": "Triple Dipper",
+     "price": "$20.59",
+     "desc": "1450-3040 cal.",
+     "v": true
+    },
+    {
+     "name": "Chips & Salsa",
+     "price": "$8.89",
+     "desc": "910 cal.",
+     "v": true
+    },
+    {
+     "name": "Southwestern Eggrolls",
+     "price": "$17.59",
+     "desc": "1020 cal.",
+     "v": true
+    },
+    {
+     "name": "Fried Mozzarella",
+     "price": "$15.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Nashville Hot Mozzarella",
+     "price": "$15.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Honey-Chipotle Mozzarella",
+     "price": "$15.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Boneless Wings",
+     "price": "$14.99",
+     "desc": "900-2010 cal.",
+     "v": true
+    },
+    {
+     "name": "Dip Trio",
+     "price": "$13.99",
+     "desc": "970-2240 cal.",
+     "v": true
+    },
+    {
+     "name": "Texas Cheese Fries",
+     "price": "$15.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Southwestern Queso",
+     "price": "$13.59",
+     "desc": "1360 cal.",
+     "v": true
+    },
+    {
+     "name": "Skillet Beef Queso",
+     "price": "$13.39",
+     "desc": "1340 cal.",
+     "v": true
+    },
+    {
+     "name": "House-made Guacamole",
+     "price": "$12.39",
+     "desc": "1150 cal.",
+     "v": true
+    },
+    {
+     "name": "Bone-In Wings",
+     "price": "$17.99",
+     "desc": "960-2010 cal.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Fajitas",
+   "items": [
+    {
+     "name": "The Classics",
+     "price": "$23.49",
+     "desc": "910-1190 cal.",
+     "v": true
+    },
+    {
+     "name": "Fajitas for 2",
+     "price": "$43.99",
+     "desc": "1760-2290 cal.",
+     "v": true
+    },
+    {
+     "name": "Pick Any 2",
+     "price": "$26.19",
+     "desc": "970-1230 cal.",
+     "v": true
+    },
+    {
+     "name": "The Original Trio",
+     "price": "$29.99",
+     "desc": "1250 cal.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Big Mouth Burgers",
+   "items": [
+    {
+     "name": "Oldtimer Burger W/ Cheese",
+     "price": "$16.99",
+     "desc": "850 cal.",
+     "v": true
+    },
+    {
+     "name": "Big Mouth Bites",
+     "price": "$19.69",
+     "desc": "1220 cal.",
+     "v": true
+    },
+    {
+     "name": "Bacon Rancher Burger",
+     "price": "$23.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mushroom Swiss Burger",
+     "price": "$18.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Alex's Santa Fe Burger",
+     "price": "$19.89",
+     "desc": "930 cal.",
+     "v": true
+    },
+    {
+     "name": "Double Big Smasher Burger",
+     "price": "$21.79",
+     "desc": "1490 cal.",
+     "v": true
+    },
+    {
+     "name": "Bacon Cheeseburger",
+     "price": "$18.59",
+     "desc": "1130 cal.",
+     "v": true
+    },
+    {
+     "name": "Veggie Santa Fe Burger",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Smasher Burger",
+     "price": "$17.99",
+     "desc": "950 cal.",
+     "v": true
+    },
+    {
+     "name": "The Big QP Burger",
+     "price": "$17.29",
+     "desc": "890 cal.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Crispy Chicken Sandwiches",
+   "items": [
+    {
+     "name": "Deluxe Big Crispy Chicken Sandwich",
+     "price": "$19.99",
+     "desc": "1050 cal.",
+     "v": true
+    },
+    {
+     "name": "Deluxe Grilled Chicken Sandwich",
+     "price": "$19.99",
+     "desc": "800 cal.",
+     "v": true
+    },
+    {
+     "name": "Honey-Chipotle Big Crispy Chicken Sandwich",
+     "price": "$18.99",
+     "desc": "840 cal.",
+     "v": true
+    },
+    {
+     "name": "Nashville Hot Big Crispy Chicken Sandwich",
+     "price": "$18.99",
+     "desc": "950 cal.",
+     "v": true
+    },
+    {
+     "name": "Buffalo Big Crispy Chicken Sandwich",
+     "price": "$18.99",
+     "desc": "710 cal.",
+     "v": true
+    },
+    {
+     "name": "Spicy Big Crispy Chicken Sandwich",
+     "price": "$18.99",
+     "desc": "870 cal.",
+     "v": true
+    },
+    {
+     "name": "Big Crispy Chicken Sandwich",
+     "price": "$18.99",
+     "desc": "880 cal.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Chicken Crisper Combos",
+   "items": [
+    {
+     "name": "Crispy Chicken Crispers Combo",
+     "price": "$19.49",
+     "desc": "870-1600 cal.",
+     "v": true
+    },
+    {
+     "name": "Honey-Chipotle Chicken Crispers Combo",
+     "price": "$19.49",
+     "desc": "1040-1560 cal.",
+     "v": true
+    },
+    {
+     "name": "Nashville Hot Chicken Crispers Combo",
+     "price": "$19.49",
+     "desc": "1140-1710 cal.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "BBQ Classics",
+   "items": [
+    {
+     "name": "Full Rack of Ribs",
+     "price": "$30.79",
+     "desc": "2160 cal.",
+     "v": true
+    },
+    {
+     "name": "Half Rack of Ribs",
+     "price": "$25.39",
+     "desc": "1130 cal.",
+     "v": true
+    },
+    {
+     "name": "Smokehouse Combo Pick 2",
+     "price": "$28.09",
+     "desc": "1580-2840 cal.",
+     "v": true
+    },
+    {
+     "name": "Smokehouse Combo Pick 3",
+     "price": "$31.59",
+     "desc": "1960-3850 cal.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Pasta",
+   "items": [
+    {
+     "name": "Cajun Pasta",
+     "price": "$21.59",
+     "desc": "1070-1390 cal.",
+     "v": true
+    },
+    {
+     "name": "Shrimp & Chicken Cajun Pasta",
+     "price": "$26.29",
+     "desc": "1230 cal.",
+     "v": true
+    },
+    {
+     "name": "Sausage & Chicken Cajun Pasta",
+     "price": "$26.29",
+     "desc": "1540 cal.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Steaks",
+   "items": [
+    {
+     "name": "Classic Ribeye*",
+     "price": "$28.49",
+     "desc": "620 cal.",
+     "v": true
+    },
+    {
+     "name": "Classic Sirloin* - 10oz",
+     "price": "$27.49",
+     "desc": "390 cal.",
+     "v": true
+    },
+    {
+     "name": "Classic Sirloin* - 6oz",
+     "price": "$20.49",
+     "desc": "250 cal.",
+     "v": true
+    },
+    {
+     "name": "Guiltless Sirloin* - 10oz.",
+     "price": "$27.69",
+     "desc": "450 cal.",
+     "v": true
+    },
+    {
+     "name": "Guiltless Sirloin* - 6oz",
+     "price": "$21.69",
+     "desc": "300 cal.",
+     "v": true
+    },
+    {
+     "name": "Surf & Turf Ribeye*",
+     "price": "$35.19",
+     "desc": "690 cal.",
+     "v": true
+    },
+    {
+     "name": "Surf & Turf Sirloin* - 10oz",
+     "price": "$34.09",
+     "desc": "450 cal.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Guiltless Grill",
+   "items": [
+    {
+     "name": "Ancho Salmon",
+     "price": "$26.09",
+     "desc": "590 cal.",
+     "v": true
+    },
+    {
+     "name": "Margarita Grilled Chicken",
+     "price": "$22.29",
+     "desc": "640 cal.",
+     "v": true
+    },
+    {
+     "name": "Santa Fe Salad",
+     "price": "$19.59",
+     "desc": "540 cal.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Bowls & Quesadillas",
+   "items": [
+    {
+     "name": "Chicken Bacon Ranch Quesadillas",
+     "price": "$19.79",
+     "desc": "1700 cal.",
+     "v": true
+    },
+    {
+     "name": "Chipotle Fresh Mex Bowl",
+     "price": "$20.09",
+     "desc": "880 cal.",
+     "v": true
+    },
+    {
+     "name": "Brisket Quesadillas",
+     "price": "$19.89",
+     "desc": "1620 cal.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Salads & Soups",
+   "items": [
+    {
+     "name": "Quesadilla Explosion Salad",
+     "price": "$19.59",
+     "desc": "1180 cal.",
+     "v": true
+    },
+    {
+     "name": "Bowl of Soup",
+     "price": "$9.09",
+     "desc": "390-430 cal.",
+     "v": true
+    },
+    {
+     "name": "Soup & House Salad",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Side House Salad",
+     "price": "$7.59",
+     "desc": "260-380 cal.",
+     "v": true
+    },
+    {
+     "name": "Cup of Soup",
+     "price": "$7.59",
+     "desc": "200-220 cal.",
+     "v": true
+    },
+    {
+     "name": "Quesadilla Explosion Crispers Salad",
+     "price": "$20.59",
+     "desc": "1420 cal.",
+     "v": true
+    },
+    {
+     "name": "Santa Fe Crispers Salad",
+     "price": "$20.59",
+     "desc": "780 cal.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "To-Go Alcohol",
+   "items": [
+    {
+     "name": "Tequila Classic Marg-Go-Rita",
+     "price": "$7.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tito's Punch†",
+     "price": "$10.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Deep Eddy Strawberry Texas Lemonade",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Patron Marg",
+     "price": "$12.20",
+     "desc": "300-410 cal.",
+     "v": true
+    },
+    {
+     "name": "Casamigos Marg",
+     "price": "$13.79",
+     "desc": "240 cal.",
+     "v": true
+    },
+    {
+     "name": "Tito's Watermelon Spritz",
+     "price": "$9.89",
+     "desc": "280 cal.",
+     "v": true
+    },
+    {
+     "name": "Premium Long Island Iced Tea",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Don Julio Marg",
+     "price": "$12.70",
+     "desc": "180 cal.",
+     "v": true
+    },
+    {
+     "name": "Henny Marg",
+     "price": "$12.70",
+     "desc": "320 cal.",
+     "v": true
+    },
+    {
+     "name": "El Niño Marg",
+     "price": "$11.20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Skinny Marg",
+     "price": "$9.99",
+     "desc": "150 cal.",
+     "v": true
+    },
+    {
+     "name": "Spice-A-Rita",
+     "price": "$10.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Bombshell Marg",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Presidente Margarita",
+     "price": "$9.90",
+     "desc": "240-350 cal.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Molten Chocolate Cake",
+     "price": "$13.79",
+     "desc": "1140 cal.",
+     "v": true
+    },
+    {
+     "name": "Skillet Chocolate Chip Cookie",
+     "price": "$12.79",
+     "desc": "1210 cal.",
+     "v": true
+    },
+    {
+     "name": "Peanut Butter Pie made with REESE’S†",
+     "price": "$13.39",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sides & Sauces",
+   "items": [
+    {
+     "name": "Sides Sauce Options (4oz)",
+     "price": "$5.39",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kids Menu",
+   "items": [
+    {
+     "name": "Kids Kraft Macaroni & Cheese",
+     "price": "$8.49",
+     "desc": "310 cal.",
+     "v": true
+    },
+    {
+     "name": "Kids Cheesy Chicken Pasta",
+     "price": "$8.49",
+     "desc": "620 cal.",
+     "v": true
+    },
+    {
+     "name": "Kids Crispy Crispers",
+     "price": "$8.49",
+     "desc": "570 cal.",
+     "v": true
+    },
+    {
+     "name": "Kids Cheese Pizza",
+     "price": "$8.49",
+     "desc": "500 cal.",
+     "v": true
+    },
+    {
+     "name": "Kids Cheeseburger Bites",
+     "price": "$8.49",
+     "desc": "450 cal.",
+     "v": true
+    },
+    {
+     "name": "Kids Cheese Quesadilla",
+     "price": "$8.49",
+     "desc": "460 cal.",
+     "v": true
+    },
+    {
+     "name": "Kids Chicken Grillers",
+     "price": "$8.49",
+     "desc": "280 cal.",
+     "v": true
+    },
+    {
+     "name": "Kids Burger Bites",
+     "price": "$8.49",
+     "desc": "420 cal.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Beverages",
+   "items": [
+    {
+     "name": "Beverages",
+     "price": "$4.59",
+     "desc": "190 cal.",
+     "v": true
+    },
+    {
+     "name": "Gallon of Strawberry Lemonade",
+     "price": "$9.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Lemonade",
+     "price": "$5.09",
+     "desc": "240 cal.",
+     "v": true
+    },
+    {
+     "name": "Mango Iced Tea",
+     "price": "$5.09",
+     "desc": "80 cal.",
+     "v": true
+    },
+    {
+     "name": "Watermelon Lemonade",
+     "price": "$3.89",
+     "desc": "270 cal.",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Chili's Grill & Bar",
+   "address": "Restaurants across the United States and abroad",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Chili's opened in Dallas in 1975 and grew into a Tex-Mex grill and bar chain; the menu runs from Triple Dipper appetizers to fajitas, burgers and ribs."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu item names, calories and photos (official)",
+    "url": "https://www.chilis.com/menu"
+   },
+   {
+    "what": "prices (July 2026 capture, Columbus OH)",
+    "url": "https://fastfoodmenuprices.com/chilis-menu-prices/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "official prices (site shows none)",
+   "product photos"
+  ]
+ }
+}

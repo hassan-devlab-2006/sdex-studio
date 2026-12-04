@@ -1,0 +1,917 @@
+{
+ "id": "nandos",
+ "domain": "restaurants",
+ "name": "Nando's",
+ "country": "GB",
+ "site": "https://www.nandos.co.uk/",
+ "blurb": "Nando's: South African-Portuguese peri-peri chicken, grilled to order.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Every section, item, description, calorie count and photo comes from the official UK menu page (nandos.co.uk/menu, loaded 1 Dec 2026). The page publishes no prices; ordering prices appear only in the order flow, so price fields are empty. Colours from the site CSS.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1b1b1b",
+  "mute": "#5f5f5f",
+  "line": "#e6e2dc",
+  "card": "#ffffff",
+  "accent": "#a3172a",
+  "accentFg": "#ffffff",
+  "navBg": "#1b1b1b",
+  "navInk": "#ffffff",
+  "heroBg": "#a3172a",
+  "heroInk": "#ffffff",
+  "radius": "12px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "NANDO'S",
+  "image": "/brandlogos/nandos.svg"
+ },
+ "hero": {
+  "headline": "Peri-peri chicken, grilled to order",
+  "sub": "Marinated for 24 hours, basted and grilled.",
+  "cta": "Order now",
+  "cta2": "See the menu",
+  "image": "/brandimg/nandos/hero.webp"
+ },
+ "categories": [
+  {
+   "title": "The Lunch Fix",
+   "items": [
+    {
+     "name": "Sol Bowl",
+     "price": "",
+     "desc": "Our legendary Spicy Rice with Coleslaw, Charred Corn, Herby Pickles and leafy greens. Make it yours and add 3 Wings, Pulled Chicken, 3 Halloumi Sticks or PERi-Plant Strips. Available weekdays from 10am-3pm. 583 kcal.",
+     "v": false
+    },
+    {
+     "name": "Hearty Bowl",
+     "price": "",
+     "desc": "Hearty Grains with Rainbow Slaw, Charred Corn, Herby Pickles and leafy greens. Make it yours and add 3 Wings, Pulled Chicken, 3 Halloumi Sticks or PERi-Plant Strips. Available weekdays from 10am-3pm. 432 kcal.",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Starters",
+   "items": [
+    {
+     "name": "Chicken Chorizo",
+     "price": "",
+     "desc": "Chicken chorizo slices spiced with smoked paprika and garlic, then drizzled with PERi-Honey. No pork. Not a sausage. 340 kcal.",
+     "v": false
+    },
+    {
+     "name": "Halloumi Sticks & Chilli Jam",
+     "price": "",
+     "desc": "Five chunky sticks of grilled halloumi with our chilli jam for dipping. 458 kcal.",
+     "v": false
+    },
+    {
+     "name": "Halloumi Sticks & PERi-Honey",
+     "price": "",
+     "desc": "Five chunky sticks of grilled halloumi with PERi-Honey for dipping. 526 kcal.",
+     "v": false
+    },
+    {
+     "name": "Houmous with PERi-PERi Drizzle",
+     "price": "",
+     "desc": "Served with warm pitta triangles. 792 kcal.",
+     "v": false
+    },
+    {
+     "name": "Sweet Potato Wedges",
+     "price": "",
+     "desc": "Served with our Garlic PERinaise. 10p from every plate goes towards fighting malaria in our homeland Southern Africa. 398 kcal.",
+     "v": false
+    },
+    {
+     "name": "3 Wings",
+     "price": "",
+     "desc": "Juicy wings, flame-grilled in your favourite spice. 236 kcal.",
+     "v": false
+    },
+    {
+     "name": "Cheesy Garlic Pitta",
+     "price": "",
+     "desc": "A toasted sourdough pitta oozing with melty cheddar cheese, garlic, spring onions and a hint of PERi-PERi. Served with our red pepper chutney on the side. 597 kcal.",
+     "v": false
+    },
+    {
+     "name": "Spicy Mixed Olives",
+     "price": "",
+     "desc": "Juicy olives with garlic, peppers and mushrooms. 138 kcal.",
+     "v": false
+    },
+    {
+     "name": "PERi-PERi Nuts",
+     "price": "",
+     "desc": "Crunchy almonds, cashews and macadamia nuts in a fiery PERi-PERi seasoning. 793 kcal.",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "PERi-PERi Chicken",
+   "items": [
+    {
+     "name": "Boneless",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/nandos/12-boneless.webp"
+    },
+    {
+     "name": "Chicken Butterfly",
+     "price": "",
+     "desc": "Two chicken breasts joined by crispy flame-grilled skin. 332 kcal.",
+     "v": false
+    },
+    {
+     "name": "4 Boneless Chicken Thighs",
+     "price": "",
+     "desc": "Flame-grilled with crispy skin and served in your favourite spice. 706 kcal.",
+     "v": false
+    },
+    {
+     "name": "Chicken Livers & Rustic Portuguese Roll",
+     "price": "",
+     "desc": "Served in a rich, garlicky sauce made with PERi-PERi, tomatoes, onion and warming chilli. Great with Spicy Rice. 653 kcal.",
+     "v": false
+    },
+    {
+     "name": "1/2 Chicken",
+     "price": "",
+     "desc": "A chicken breast and a leg, served on the bone with crispy skin. Flame-grilled in your favourite spice. 579 kcal.",
+     "v": false
+    },
+    {
+     "name": "1/4 Chicken",
+     "price": "",
+     "desc": "A chicken breast or leg, served on the bone with crispy skin and flame-grilled in your favourite spice. 289 kcal.",
+     "v": false
+    },
+    {
+     "name": "Whole Chicken",
+     "price": "",
+     "desc": "Two breasts and two legs, served on the bone and flame-grilled in your favourite spice. 1159 kcal.",
+     "v": false
+    },
+    {
+     "name": "5 Chicken Wings",
+     "price": "",
+     "desc": "Juicy wings, flame-grilled in your favourite spice. 393 kcal.",
+     "v": false
+    },
+    {
+     "name": "10 Chicken Wings",
+     "price": "",
+     "desc": "Flame-grilled in your favourite spice and perfect for sharing. 786 kcal.",
+     "v": false
+    },
+    {
+     "name": "5 Extra Saucy Wings",
+     "price": "",
+     "desc": "5 Chicken Wings flame-grilled in your favourite spice and PERi-Tamer then drizzled with our creamy yoghurt dressing. Napkins needed. 513 kcal.",
+     "v": false
+    },
+    {
+     "name": "10 Extra Saucy Wings",
+     "price": "",
+     "desc": "10 Chicken Wings flame-grilled in your favourite spice and PERi-Tamer then drizzled with our creamy yoghurt dressing. Napkins needed. 958 kcal.",
+     "v": false
+    },
+    {
+     "name": "Wing Roulette",
+     "price": "",
+     "desc": "10 Wings, different spices. Who knows what you’ll get. 893 kcal.",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Burgers, Pittas, Wraps",
+   "items": [
+    {
+     "name": "VIPs",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/nandos/24-vips.webp"
+    },
+    {
+     "name": "The Christmas Cracker",
+     "price": "",
+     "desc": "Chicken breast, grilled in your favourite spice with our posh parsnip hash brown , creamy brie, red pepper chutney, mixed salad leaves and Garlic PERinaise in our rustic Portuguese roll. 705 kcal.",
+     "v": false
+    },
+    {
+     "name": "Butterfly Burger",
+     "price": "",
+     "desc": "Two chicken breasts joined by crispy skin, served in our rustic Portuguese roll with PERi-Tomato relish, lettuce, tomato and our new PERi-house sauce for that extra tang you’ve been craving. 651 kcal.",
+     "v": false
+    },
+    {
+     "name": "Sunset Burger",
+     "price": "",
+     "desc": "Two flame-grilled chicken thighs or a grilled chicken breast with melting cheddar cheese, smoky red pepper chutney, lettuce and Lemon & Herb mayo in our rustic Portuguese roll. It’s messy. 723 kcal.",
+     "v": false
+    },
+    {
+     "name": "Fino Pitta",
+     "price": "",
+     "desc": "A toasted pitta filled with two flame-grilled chicken thighs or a chicken breast with grilled halloumi cheese, caramelised red onion relish, garlic aioli and lettuce. 838 kcal.",
+     "v": false
+    },
+    {
+     "name": "Garlic Churrasco Burger",
+     "price": "",
+     "desc": "Two flame-grilled chicken thighs or a grilled chicken breast with pink pickled onions, mixed salad leaves and Churrasco PERinaise. Served in the ultimate burger bun... our Garlic Bread. 787 kcal.",
+     "v": false
+    },
+    {
+     "name": "Grilled Chicken Wrap",
+     "price": "",
+     "desc": "Chicken breast grilled in your favourite spice. Served in a wrap with lettuce, lightly spiced yoghurt mayo and chilli jam. 514 kcal.",
+     "v": false
+    },
+    {
+     "name": "Double Chicken Wrap",
+     "price": "",
+     "desc": "Two chicken breasts grilled in your favourite spice. Served in a wrap with lettuce, lightly spiced yoghurt mayo and chilli jam. 742 kcal.",
+     "v": false
+    },
+    {
+     "name": "Grilled Chicken Burger",
+     "price": "",
+     "desc": "Chicken breast grilled in your favourite spice. Served in our rustic Portuguese roll with PERi‑tomato relish, our new PERi‑house sauce, lettuce and tomato. Heads up, our allergens have changed. 448 kcal.",
+     "v": false
+    },
+    {
+     "name": "Double Chicken Burger",
+     "price": "",
+     "desc": "Two chicken breasts grilled in your favourite spice. Served in our rustic Portuguese roll with PERi‑tomato relish, our new PERi‑house sauce, lettuce and tomato. Heads up, our allergens have changed. 586 kcal.",
+     "v": false
+    },
+    {
+     "name": "Grilled Chicken Pitta",
+     "price": "",
+     "desc": "A chicken breast, grilled in your favourite spice. Served in a toasted pitta with Lemon & Herb mayo and crunchy, tangy slaw. 508 kcal.",
+     "v": false
+    },
+    {
+     "name": "Double Chicken Pitta",
+     "price": "",
+     "desc": "Two chicken breasts, grilled in your favourite spice. Served in a toasted pitta with Lemon & Herb mayo and crunchy, tangy slaw. 691 kcal.",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Salads & Bowls",
+   "items": [
+    {
+     "name": "Spicy Rice Bowl",
+     "price": "",
+     "desc": "Our legendary spicy rice with Tenderstem® broccoli, crunchy rainbow slaw, pickled cauliflower and houmous with PERi-PERi seeds. Great with chicken or halloumi.",
+     "v": false
+    },
+    {
+     "name": "Mediterranean Salad",
+     "price": "",
+     "desc": "Mixed leaves, semi-dried and sweet baby tomatoes, olives, feta, cucumber moons and pink pickled onions. Lightly dressed with Rozendal vinegar and extra virgin olive oil. 350 kcal.",
+     "v": false
+    },
+    {
+     "name": "Caesar Salad",
+     "price": "",
+     "desc": "Crunchy cos lettuce in our rich, creamy dressing topped with grated Italian hard cheese and herby toasted croutons. It rules. 477 kcal.",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Sharing Platters",
+   "items": [
+    {
+     "name": "Full Platter",
+     "price": "",
+     "desc": "Whole Chicken with two large or four regular sides.",
+     "v": false
+    },
+    {
+     "name": "Boneless Platter",
+     "price": "",
+     "desc": "Chicken Butterfly and 4 Boneless Chicken Thighs with two large sides or four regular sides.",
+     "v": false,
+     "image": "/brandimg/nandos/40-boneless-platter.webp"
+    },
+    {
+     "name": "Family Platter",
+     "price": "",
+     "desc": "Meal for 4-6 Two Whole Chickens and five large sides.",
+     "v": false
+    },
+    {
+     "name": "All-in Platter",
+     "price": "",
+     "desc": "Whole Chicken with two large or four regular sides and two bottomless soft drinks.*",
+     "v": false
+    },
+    {
+     "name": "XL Wing Platter",
+     "price": "",
+     "desc": "15 Chicken Wings with 2 large or 4 regular sides.",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Veggie",
+   "items": [
+    {
+     "name": "The Big Cheese",
+     "price": "",
+     "desc": "Grilled halloumi topped with our red pepper and pineapple salsa, sliced avocado and Churrasco PERinaise. Served in our rustic Portuguese roll. 748 kcal.",
+     "v": false,
+     "image": "/brandimg/nandos/44-the-big-cheese.webp"
+    },
+    {
+     "name": "The Great Imitator Wrap",
+     "price": "",
+     "desc": "Our new PERi-Plant Fillet, grilled in your favourite spice and sliced, with Garlic PERinaise lettuce, and Chilli Jam. 486 kcal.",
+     "v": false
+    },
+    {
+     "name": "Beanie Wrap",
+     "price": "",
+     "desc": "A beanie patty made with cheddar cheese, chickpeas, sweetcorn, lentils, peas and pumpkin seeds. Served in a wrap with lettuce, lightly spiced yoghurt mayo and chilli jam. 644 kcal.",
+     "v": false
+    },
+    {
+     "name": "Beanie Burger",
+     "price": "",
+     "desc": "A beanie patty made with cheddar cheese, chickpeas, sweetcorn, lentils, peas and pumpkin seeds. Served in our rustic Portuguese roll with PERi‑tomato relish, our new PERi‑house sauce, lettuce and tomato. Heads up, our allergens have changed. 562 kcal.",
+     "v": false
+    },
+    {
+     "name": "Beanie Pitta",
+     "price": "",
+     "desc": "A beanie patty made with cheddar cheese, chickpeas, sweetcorn, lentils, peas and pumpkin seeds. Served in a toasted pitta with Lemon & Herb mayo and crunchy, tangy slaw. 632 kcal.",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Nandinos (Kids)",
+   "items": [
+    {
+     "name": "Nandino Burger",
+     "price": "",
+     "desc": "Grilled chicken breast with lettuce, Lemon & Herb mayo and Heinz ketchup in our new soft roll. 285 kcal.",
+     "v": false,
+     "image": "/brandimg/nandos/49-nandino-burger.webp"
+    },
+    {
+     "name": "Mac & Cheese",
+     "price": "",
+     "desc": "Creamy, cheesy macaroni - a classic. 435 kcal.",
+     "v": false
+    },
+    {
+     "name": "Chicken Breast",
+     "price": "",
+     "desc": "Chicken breast with a hint of PERi-PERi. Not sure what spice to get? Nandinos love PERi-Tamer. 138 kcal.",
+     "v": false
+    },
+    {
+     "name": "3 Chicken Wings",
+     "price": "",
+     "desc": "Juicy, flame-grilled wings. Not sure what flavour to get? Nandinos love PERi-Tamer. 235 kcal.",
+     "v": false
+    },
+    {
+     "name": "Little Pitta",
+     "price": "",
+     "desc": "Chicken breast with lettuce, Lemon & Herb mayo and Heinz ketchup. 302 kcal.",
+     "v": false
+    },
+    {
+     "name": "Chips",
+     "price": "",
+     "desc": "Plant-based 248 kcal.",
+     "v": false
+    },
+    {
+     "name": "Corn on the Cob",
+     "price": "",
+     "desc": "Plant-based 46 kcal.",
+     "v": false
+    },
+    {
+     "name": "Cucumber Sticks",
+     "price": "",
+     "desc": "Plant-based 3 kcal.",
+     "v": false
+    },
+    {
+     "name": "Spicy Rice",
+     "price": "",
+     "desc": "Plant-based 123 kcal.",
+     "v": false
+    },
+    {
+     "name": "Bottomless Soft Swirl Tub",
+     "price": "",
+     "desc": "Fill a tub with unlimited vanilla ice cream made with Jersey cow’s milk. 189 kcal.",
+     "v": false
+    },
+    {
+     "name": "Pip Organic Cloudy Apple Juice",
+     "price": "",
+     "desc": "180ml. Cloudy with 100% chance of apples. And it’s one of their five-a-day. You couldn’t predict that. 77 kcal.",
+     "v": false
+    },
+    {
+     "name": "Pip Organic Pineapple & Mango Smoothie",
+     "price": "",
+     "desc": "180ml. 100% organic fruit, whizzed up into a smoooothie. And it’s one of their five-a-day. 95 kcal.",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Sides",
+   "items": [
+    {
+     "name": "Sharing Sides",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/nandos/61-sharing-sides.webp"
+    },
+    {
+     "name": "Fully Loaded Chips",
+     "price": "",
+     "desc": "PERi-Salted Chips and pulled chicken in your chosen spice. Topped with melted cheddar cheese, spring onions, smoky PERi-Tamer sauce and a creamy dressing. 1174 kcal.",
+     "v": false
+    },
+    {
+     "name": "Loaded PERi-Mac",
+     "price": "",
+     "desc": "Cheesy macaroni topped with pulled chicken, PERi-Tamer sauce, spring onions and our PERi-PERi crumb. 621 kcal.",
+     "v": false
+    },
+    {
+     "name": "PERi-Mac & Cheese",
+     "price": "",
+     "desc": "Cheesy macaroni with a crunchy, garlicky PERi-PERi crumb topping. 494 kcal.",
+     "v": false
+    },
+    {
+     "name": "Charred Corn",
+     "price": "",
+     "desc": "Smoky sweetcorn in a creamy, garlicky sauce topped with fresh spring onions and a sprinkle of PERi-Salt. 255 kcal.",
+     "v": false
+    },
+    {
+     "name": "Portuguese Tomato Salad",
+     "price": "",
+     "desc": "A trio of lightly dressed semi-dried, sweet baby and salad tomatoes with cucumber moons and pink pickled onions. 136 kcal.",
+     "v": false
+    },
+    {
+     "name": "PERi-Salted Chips",
+     "price": "",
+     "desc": "From 498 kcal | Large serves 2 Crispy chips sprinkled with PERi-PERi Salt.",
+     "v": false
+    },
+    {
+     "name": "Chips",
+     "price": "",
+     "desc": "From 496 kcal | Large serves 2 Everyone's favourite side.",
+     "v": false
+    },
+    {
+     "name": "Garlic Bread",
+     "price": "",
+     "desc": "From 372 kcal | Large serves 2 Buttery, garlicky and grilled for the perfect crunch.",
+     "v": false
+    },
+    {
+     "name": "Spicy Rice",
+     "price": "",
+     "desc": "From 246 kcal | Large serves 2 Rice with a little bit of spice.",
+     "v": false
+    },
+    {
+     "name": "Coleslaw",
+     "price": "",
+     "desc": "From 233 kcal | Large serves 2 Crunchy chopped veg in a lightly spiced, herby mayo.",
+     "v": false,
+     "image": "/brandimg/nandos/71-coleslaw.webp"
+    },
+    {
+     "name": "Creamy Mash",
+     "price": "",
+     "desc": "From 308 kcal | Large serves 2 Creamy and comforting. Try mixing it with your go-to PERi-PERi Sauce or PERi-PERi Drizzle.",
+     "v": false
+    },
+    {
+     "name": "Corn on the Cob",
+     "price": "",
+     "desc": "From 142 kcal | Large serves 2 Crunchy, sweet and flame-grilled. Served with butter.",
+     "v": false
+    },
+    {
+     "name": "Tenderstem® Broccoli",
+     "price": "",
+     "desc": "From 32 kcal | Large serves 2 Dressed in garlic and lemon oil.",
+     "v": false
+    },
+    {
+     "name": "Macho Peas",
+     "price": "",
+     "desc": "From 155 kcal | Large serves 2 With mint and a bit of chilli.",
+     "v": false
+    },
+    {
+     "name": "Rainbow Slaw",
+     "price": "",
+     "desc": "From 132 kcal | Large serves 2 A fresh mix of crunchy veg in a tangy dressing with a sprinkle of PERi-PERi seeds.",
+     "v": false
+    },
+    {
+     "name": "Hearty Grains",
+     "price": "",
+     "desc": "From 245 kcal | Large serves 2 Warm mixed grains with green chickpeas, butternut squash and dried cranberries, tossed in lemon and oil and drizzled with our creamy dressing.",
+     "v": false
+    },
+    {
+     "name": "Spicy Rice",
+     "price": "",
+     "desc": "From 197 kcal | Large serves 2 Rice with a little bit of spice.",
+     "v": false
+    },
+    {
+     "name": "Coleslaw",
+     "price": "",
+     "desc": "From 240 kcal | Large serves 2 Crunchy chopped veg in a lightly spiced, herby mayo.",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Dips & Extras",
+   "items": [
+    {
+     "name": "Grilled Halloumi Cheese",
+     "price": "",
+     "desc": "Two slices of soft, salty halloumi. 267 kcal.",
+     "v": false
+    },
+    {
+     "name": "2 Boneless Chicken Thighs",
+     "price": "",
+     "desc": "Flame-grilled in your favourite spice. 353 kcal.",
+     "v": false
+    },
+    {
+     "name": "Cheddar Cheese",
+     "price": "",
+     "desc": "The only thing mild on the menu. Add it to a burger, pitta or wrap. 79 kcal.",
+     "v": false
+    },
+    {
+     "name": "Grilled Chicken Breast",
+     "price": "",
+     "desc": "Marinated in PERi-PERi then grilled in your favourite spice. 138 kcal.",
+     "v": false
+    },
+    {
+     "name": "Grilled Pineapple",
+     "price": "",
+     "desc": "Add it to a burger, pitta or wrap for some juicy content. 39 kcal.",
+     "v": false
+    },
+    {
+     "name": "Herby Pickle Bowl",
+     "price": "",
+     "desc": "Crunchy pickled cucumbers with a tangy kick. 33 kcal.",
+     "v": false
+    },
+    {
+     "name": "1/2 Avocado",
+     "price": "",
+     "desc": "Ripe and ready. 149 kcal.",
+     "v": false
+    },
+    {
+     "name": "PERi-PERi Drizzle",
+     "price": "",
+     "desc": "20ml. A smoky, spicy PERi-PERi infused oil. Perfect for drizzling. 97 kcal.",
+     "v": false
+    },
+    {
+     "name": "Beanie Patty",
+     "price": "",
+     "desc": "Made with cheddar cheese, chickpeas, sweetcorn, lentils, peas and pumpkin seeds. 261 kcal.",
+     "v": false
+    },
+    {
+     "name": "PERi-Plant Fillet",
+     "price": "",
+     "desc": "Our new plant-based fillet, grilled in your favourite spice then sliced. Heads up, our allergens have changed.",
+     "v": false
+    },
+    {
+     "name": "PERinaise",
+     "price": "",
+     "desc": "Mayo but make it Nando's. (Please double check the allergens as our PERinaise bottles have slightly different ingredients) 159 kcal.",
+     "v": false
+    },
+    {
+     "name": "Garlic PERinaise",
+     "price": "",
+     "desc": "Garlic mayo but make it Nando's. 176 kcal.",
+     "v": false,
+     "image": "/brandimg/nandos/91-garlic-perinaise.webp"
+    },
+    {
+     "name": "PERi-Chicken Gravy",
+     "price": "",
+     "desc": "Proper good gravy. Pour it, dunk it, drink it. 39 kcal.",
+     "v": false
+    },
+    {
+     "name": "Chilli Jam",
+     "price": "",
+     "desc": "Sweet, sticky with a little bit of spice. Great for dipping.",
+     "v": false
+    },
+    {
+     "name": "PERi-Honey",
+     "price": "",
+     "desc": "Once you’ve tried it, you’ll want it on everything. It’s the bee’s knees. 132 kcal.",
+     "v": false
+    },
+    {
+     "name": "Toasted Pitta",
+     "price": "",
+     "desc": "Pitta patter... Soft, sourdoughy and served with a side of butter. 246 kcal.",
+     "v": false
+    },
+    {
+     "name": "Portuguese Roll",
+     "price": "",
+     "desc": "Our rustic Portuguese roll, riding solo. Baked in the UK and served with a side of butter. 278 kcal.",
+     "v": false
+    },
+    {
+     "name": "Tortilla Wrap",
+     "price": "",
+     "desc": "That's a wrap. 275 kcal.",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Drinks",
+   "items": [
+    {
+     "name": "Coca-Cola Classic",
+     "price": "",
+     "desc": "A glass of Coca-Cola Classic. Still thirsty? Help yourself to any of our low-sugar, Bottomless Soft Drinks. 126 kcal.",
+     "v": false
+    },
+    {
+     "name": "Bottomless Diet Coke",
+     "price": "",
+     "desc": "Just keep filling, just keep filling. 1 kcal.",
+     "v": false
+    },
+    {
+     "name": "Bottomless Coke Zero",
+     "price": "",
+     "desc": "Just keep filling, just keep filling.",
+     "v": false,
+     "image": "/brandimg/nandos/100-bottomless-coke-zero.webp"
+    },
+    {
+     "name": "Bottomless Dr Pepper Zero",
+     "price": "",
+     "desc": "Just keep filling, just keep filling.",
+     "v": false
+    },
+    {
+     "name": "Bottomless Sprite Zero",
+     "price": "",
+     "desc": "Just keep filling, just keep filling.",
+     "v": false
+    },
+    {
+     "name": "Bottomless Fanta Zero",
+     "price": "",
+     "desc": "Just keep filling, just keep filling.",
+     "v": false
+    },
+    {
+     "name": "Cloudy Lemonade",
+     "price": "",
+     "desc": "300ml. Our refreshing still lemonade with a hint of lime. 500ml. Stay hydrated. 51 kcal.",
+     "v": false
+    },
+    {
+     "name": "Sparkling Water",
+     "price": "",
+     "desc": "500ml. Haters gonna hate.",
+     "v": false
+    },
+    {
+     "name": "Karma Drinks Gingerella",
+     "price": "",
+     "desc": "300ml. Organic sparkling ginger beer.",
+     "v": false
+    },
+    {
+     "name": "RUBRO Peach Iced Tea",
+     "price": "",
+     "desc": "300ml. Caffeine-free peach iced tea made with South African Rooibos and all natural flavours. 51 kcal.",
+     "v": false
+    },
+    {
+     "name": "RUBRO Berry Iced Tea",
+     "price": "",
+     "desc": "300ml. Caffeine-free berry iced tea made with South African Rooibos and all natural flavours. 51 kcal.",
+     "v": false
+    },
+    {
+     "name": "RUBRO Lemon Iced Tea",
+     "price": "",
+     "desc": "300ml. Caffeine-free lemon iced tea made with South African Rooibos and all natural flavours.",
+     "v": false
+    },
+    {
+     "name": "MOMO Elderflower Kombucha",
+     "price": "",
+     "desc": "[kom-boo-tcha]: Light and refreshing kombucha with hints of apple and elderflower and a little fizz. Just keep filling, just keep filling. A Scottish legend. 57 kcal.",
+     "v": false
+    },
+    {
+     "name": "Tiny Rebel Session IPA",
+     "price": "",
+     "desc": "ABV 4.3%, 330ml. Crisp, light and hoppy with a hint of smooth malty sweetness. ABV 5%, 330ml. Portugal's favourite golden lager. 129 kcal.",
+     "v": false
+    },
+    {
+     "name": "Sxollie Cider",
+     "price": "",
+     "desc": "ABV 4.5%, 500ml. Fresh out of Western Cape, South Africa. It’s sweet, crisp and made with 100% Golden Delicious apples. 290 kcal.",
+     "v": false
+    },
+    {
+     "name": "BERO Kingston Golden Pils",
+     "price": "",
+     "desc": "ABV 0.5%, 330ml. Crisp, refreshing and low in alcohol. 83 kcal.",
+     "v": false
+    },
+    {
+     "name": "Freedom Pils",
+     "price": "",
+     "desc": "ABV 4.4%, 330ml. A citrusy pilsner with a modern twist. 119 kcal.",
+     "v": false
+    },
+    {
+     "name": "Beavertown Lazer Crush Alcohol Free IPA",
+     "price": "",
+     "desc": "ABV 0.3%, 330ml. Light on alcohol, heavy on flavour with zesty orange and grapefruit. 89 kcal.",
+     "v": false
+    },
+    {
+     "name": "Black’s Kinsale Pale Ale",
+     "price": "",
+     "desc": "ABV 5%, 440ml. A malty sweet ale with a tropical twist. 150 kcal.",
+     "v": false
+    },
+    {
+     "name": "Spier Chardonnay (South Africa)",
+     "price": "",
+     "desc": "ABV 13.5%. Smooth with citrus and tropical flavours. 185 kcal.",
+     "v": false
+    },
+    {
+     "name": "Spier Sauvignon Blanc (South Africa)",
+     "price": "",
+     "desc": "ABV 13%, 250ml. Fresh gooseberry and passionfruit flavours. 190 kcal.",
+     "v": false
+    },
+    {
+     "name": "Creative Block 2 (South Africa)",
+     "price": "",
+     "desc": "ABV 13.5%. A crisp Sauvignon Blanc blend with gooseberry and lime flavours. 585 kcal.",
+     "v": false
+    },
+    {
+     "name": "Spier Merlot (South Africa)",
+     "price": "",
+     "desc": "ABV 13.5%, 250ml. Fresh and fruity with red and dark berries. 203 kcal.",
+     "v": false
+    },
+    {
+     "name": "Spier Cabernet Sauvignon (South Africa)",
+     "price": "",
+     "desc": "ABV 14%. Rich berries and oak with a hint of spice. 200 kcal.",
+     "v": false
+    },
+    {
+     "name": "Creative Block 5 (South Africa)",
+     "price": "",
+     "desc": "ABV 14%. Full-bodied Cabernet Sauvignon and Merlot blend with blackberry, blackcurrant and dark chocolate flavours. 638 kcal.",
+     "v": false
+    },
+    {
+     "name": "Spier Rose (South Africa)",
+     "price": "",
+     "desc": "ABV 12.5%, 250ml. A crisp South African rosé with hints of strawberries, grapefruit and ripe peach. 188 kcal.",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Toffee Apple Pastel de Nata",
+     "price": "",
+     "desc": "Fall for our traditional Portuguese tart with a layer of caramel apple and custard. 228 kcal.",
+     "v": false
+    },
+    {
+     "name": "Four Toffee Apple Pastel de Natas",
+     "price": "",
+     "desc": "Fall for our traditional Portuguese tart with a layer of caramel apple and custard. A box of four. 912 kcal.",
+     "v": false
+    },
+    {
+     "name": "Ultimate Chocolate Brownie",
+     "price": "",
+     "desc": "A soft, fudgy brownie with white, milk and Belgian dark chocolate chunks, covered in a chocolate ganache and served warm with vanilla gelado. 635 kcal.",
+     "v": false
+    },
+    {
+     "name": "Bottomless Soft Swirl Tub",
+     "price": "",
+     "desc": "We’ve gone soft. Fill a tub with unlimited vanilla flavour ice cream made with Jersey cow’s milk. 189 kcal.",
+     "v": false
+    },
+    {
+     "name": "Choc-A-Lot Cake",
+     "price": "",
+     "desc": "Layers of rich and indulgent chocolate between moist chocolate sponge. Served with pouring cream. 425 kcal.",
+     "v": false
+    },
+    {
+     "name": "Gooey Caramel Cheesecake",
+     "price": "",
+     "desc": "Rich, creamy caramel cheesecake on a buttery biscuit base. Served with pouring cream. 464 kcal.",
+     "v": false
+    },
+    {
+     "name": "Mango Gelado",
+     "price": "",
+     "desc": "That's Portuguese for ice cream. Adults need around 2000 kcal a day 93 kcal.",
+     "v": false
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Nando's",
+   "address": "Restaurants across the UK and in more than 20 countries",
+   "hours": "Hours vary by restaurant"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Nando's serves peri-peri chicken marinated for 24 hours and grilled to order, with restaurants across the UK and internationally."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "full menu: sections, items, descriptions, calories and photos (official)",
+    "url": "https://www.nandos.co.uk/menu"
+   },
+   {
+    "what": "logo (Wikimedia Commons)",
+    "url": "https://commons.wikimedia.org/wiki/File:Nando%27s_wordmark.svg"
+   }
+  ],
+  "missing": [
+   "prices (official page shows none)",
+   "most item photos"
+  ]
+ }
+}

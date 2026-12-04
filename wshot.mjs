@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import pptr from 'puppeteer-core';
+const sl=(ms)=>new Promise(r=>setTimeout(r,ms));
+const [id,key]=fs.readFileSync('/tmp/machine.txt','utf8').trim().split(' ');
+const b=await pptr.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:1500,height:940});
+await p.goto('https://sdex-studio.vercel.app/work',{waitUntil:'domcontentloaded'});
+await p.evaluate((id,key)=>{localStorage.setItem('forge.machines.v1',JSON.stringify([{id,key,name:'Walkthrough'}]))},id,key);
+await p.goto('https://sdex-studio.vercel.app/work',{waitUntil:'networkidle2'});
+await sl(3000);
+await p.screenshot({path:'/downloads/work-live.png'});
+const t=await p.evaluate(()=>document.body.innerText.replace(/\n+/g,' | ').slice(0,600));
+console.log('UI',t);
+await b.close();

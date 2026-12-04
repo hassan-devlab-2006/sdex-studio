@@ -1,0 +1,195 @@
+{
+  "id": "walmart",
+  "domain": "supermarket",
+  "name": "Walmart",
+  "country": "United States",
+  "site": "https://www.walmart.com/",
+  "blurb": "Walmart: the US omnichannel retailer - electronics, home, grocery and more, in stores and online.",
+  "currency": "USD",
+  "verified": "yes",
+  "note": "All 9 products with names, prices and photos captured from walmart.com browse pages (TVs, smartphones) on 2026-12-01 with the declared ForgeBot UA; about/location facts from corporate.walmart.com; HQ from en.wikipedia.org.",
+  "theme": {
+    "bg": "#f8f8f8",
+    "ink": "#2e2f32",
+    "mute": "#74767c",
+    "line": "#e3e4e5",
+    "card": "#ffffff",
+    "accent": "#0053e2",
+    "accentFg": "#ffffff",
+    "navBg": "#004f9a",
+    "navInk": "#ffffff",
+    "heroBg": "#004f9a",
+    "heroInk": "#ffffff",
+    "deal": "#de1c24",
+    "stock": "#0053e2",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "EverydaySans",
+    "fontFallback": "Figtree, Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "text": "Walmart",
+    "image": "/brandlogos/walmart.svg"
+  },
+  "hero": {
+    "headline": "Save money. Live better.",
+    "sub": "More than 11,000 stores and clubs in 19 countries, plus eCommerce websites.",
+    "cta": "Shop now",
+    "cta2": "About Walmart"
+  },
+  "promo": "Everyday affordability",
+  "departments": [
+    {
+      "title": "TVs",
+      "products": [
+        {
+          "name": "Samsung 55 Class U8000H Series Crystal UHD 4K UHD Samsung Vision AI Companion Smart Tizen TV 2026 - UN55U8000HFXZA",
+          "price": "$248.00",
+          "desc": "",
+          "v": true,
+          "brand": "Samsung",
+          "oldPrice": "$298.00",
+          "url": "https://www.walmart.com/ip/Samsung-55-Class-U8000H-Series-Crystal-UHD-4K-UHD-Samsung-Vision-AI-Companion-Smart-Tizen-TV-2026-UN55U8000HFXZA/18211860309",
+          "image": "/brandimg/walmart/tvs01-samsung-55-class-u8000h-series-cry.webp"
+        },
+        {
+          "name": "onn 32 in Class 720p HD Smart TV Powered by VIZIO, 32S2V1",
+          "price": "$88.00",
+          "desc": "",
+          "v": true,
+          "brand": "VIZIO",
+          "url": "https://www.walmart.com/ip/onn-32-in-Class-720p-HD-Smart-TV-Powered-by-VIZIO-32S2V1/17942205635",
+          "image": "/brandimg/walmart/tvs02-onn-32-in-class-720p-hd-smart-tv-p.webp"
+        },
+        {
+          "name": "VIZIO 43\" Class Quantum Full HD QLED Smart TV, 1080p (VFQ43M-10)",
+          "price": "$148.00",
+          "desc": "",
+          "v": true,
+          "brand": "VIZIO",
+          "url": "https://www.walmart.com/ip/VIZIO-43-Class-Quantum-Full-HD-QLED-Smart-TV-NEW-VFQ43M-10/7788424644",
+          "image": "/brandimg/walmart/tvs03-vizio-43-class-quantum-full-hd-qle.webp"
+        },
+        {
+          "name": "LG 50\" 4K UHD UA75 AI Smart TV, 50UA7500",
+          "price": "$268.00",
+          "desc": "",
+          "v": true,
+          "brand": "LG",
+          "url": "https://www.walmart.com/ip/LG-50-4K-UHD-UA75-AI-Smart-TV-50UA7500/14364014573",
+          "image": "/brandimg/walmart/tvs04-lg-50-4k-uhd-ua75-ai-smart-tv-50ua.webp"
+        },
+        {
+          "name": "Samsung 85 Class M70HB Series Mini LED 4K UHD Samsung Vision AI Companion Smart Tizen TV 2026 - UN85M70HBFXZA",
+          "price": "$798.00",
+          "desc": "",
+          "v": true,
+          "brand": "Samsung",
+          "oldPrice": "$998.00",
+          "url": "https://www.walmart.com/ip/Samsung-85-Class-M70HB-Series-Mini-LED-4K-UHD-Samsung-Vision-AI-Companion-Smart-Tizen-TV-2026-UN85M70HBFXZA/18182363041",
+          "image": "/brandimg/walmart/tvs05-samsung-85-class-m70hb-series-mini.webp"
+        }
+      ],
+      "icon": "video"
+    },
+    {
+      "title": "Cell Phones",
+      "products": [
+        {
+          "name": "Straight Talk Motorola Moto G Power 2026, 5G, 128GB, Brown - Prepaid Smartphone [Locked to Straight Talk]",
+          "price": "$149.00",
+          "desc": "",
+          "v": true,
+          "brand": "Motorola",
+          "url": "https://www.walmart.com/ip/Straight-Talk-Motorola-Moto-G-Power-2026-5G-128GB-Brown-Prepaid-Smartphone-Locked-to-Straight-Talk/18608023851",
+          "image": "/brandimg/walmart/cel01-straight-talk-motorola-moto-g-powe.webp"
+        },
+        {
+          "name": "Straight Talk BLU View Pro 5G, 128GB, Gray - Prepaid Smartphone [Locked to Straight Talk]",
+          "price": "$29.88",
+          "desc": "",
+          "v": true,
+          "brand": "BLU",
+          "url": "https://www.walmart.com/ip/Straight-Talk-BLU-1680V-128GB-Gray-Prepaid-Smartphone-Locked-to-Straight-Talk/20263919304",
+          "image": "/brandimg/walmart/cel02-straight-talk-blu-view-pro-5g-128g.webp"
+        },
+        {
+          "name": "Walmart Family Mobile BLU View Speed Ultra, 5G, Gray - Prepaid Smartphone [Locked to Walmart Family Mobile]",
+          "price": "$29.88",
+          "desc": "",
+          "v": true,
+          "brand": "BLU",
+          "url": "https://www.walmart.com/ip/Walmart-Family-Mobile-BLU-Speed-Ultra-5G-Gray-Prepaid-Smartphone-Locked-to-Walmart-Family-Mobile/20259319240",
+          "image": "/brandimg/walmart/cel03-walmart-family-mobile-blu-view-spe.webp"
+        },
+        {
+          "name": "AT&T Samsung Galaxy A16 5G, 128GB, Blue Black - Prepaid Smartphone",
+          "price": "$49.88",
+          "desc": "",
+          "v": true,
+          "brand": "Samsung",
+          "url": "https://www.walmart.com/ip/AT-T-Samsung-Galaxy-A16-5G-64GB-Blue-Black-Prepaid-Smartphone/13679564809",
+          "image": "/brandimg/walmart/cel04-at-t-samsung-galaxy-a16-5g-128gb-b.webp"
+        }
+      ],
+      "icon": "phone"
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "New York",
+      "Los Angeles",
+      "Chicago",
+      "Houston"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Walmart Home Office",
+      "address": "Bentonville, Arkansas, United States",
+      "detail": "Founded 1962 in Rogers, Arkansas"
+    }
+  ],
+  "about": {
+    "title": "About Walmart",
+    "body": "Walmart is an omnichannel retailer dedicated to helping people save money and live better. Since Sam Walton opened the first Walmart, it has grown to more than 11,000 stores and clubs in 19 countries plus eCommerce websites, employing about 2.1 million associates worldwide."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Product list, prices and photos: TVs",
+        "url": "https://www.walmart.com/browse/electronics/tvs/3944_1060825_447913"
+      },
+      {
+        "what": "Product list, prices and photos: smartphones",
+        "url": "https://www.walmart.com/browse/cell-phones/all-smartphones/1105910_7551331"
+      },
+      {
+        "what": "About Walmart (about text)",
+        "url": "https://corporate.walmart.com/about"
+      },
+      {
+        "what": "Location facts (11,000+ stores, 2.1M associates)",
+        "url": "https://corporate.walmart.com/about/location-facts"
+      },
+      {
+        "what": "Headquarters (Bentonville, Arkansas)",
+        "url": "https://en.wikipedia.org/wiki/Walmart"
+      },
+      {
+        "what": "Spark logo (Walmart CDN asset)",
+        "url": "https://i5.walmartimages.com/dfw/63fd9f59-14e2/9d304ce6-96de-4331-b8ec-c5191226d378/v1/spark-icon.svg"
+      }
+    ],
+    "missing": [
+      "hero banner image (no brand banner captured; neutral tile used)",
+      "product ratings (not captured)",
+      "Font: EverydaySans is the site's proprietary typeface, so no files are shipped; Figtree is the closest open match, next in the font stack."
+    ]
+  },
+  "labels": {
+    "search": "Search everything at Walmart online and in store"
+  }
+}

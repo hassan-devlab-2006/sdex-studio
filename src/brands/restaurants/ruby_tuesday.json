@@ -1,0 +1,1080 @@
+{
+ "id": "ruby_tuesday",
+ "domain": "restaurants",
+ "name": "Ruby Tuesday",
+ "country": "US",
+ "site": "https://www.rubytuesday.com/",
+ "blurb": "Ruby Tuesday: American casual chain - ribs, steaks, burgers and salad bar.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://fastfoodmenuprices.com/ruby-tuesday-menu-prices/ (2019-10-22), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#a51c30",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#fbedee",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "RUBY TUESDAY"
+ },
+ "hero": {
+  "headline": "American casual chain - ribs, steaks, burgers and salad bar",
+  "sub": "Prices from a 2026 menu capture; they vary by location.",
+  "cta": "Order now",
+  "cta2": "Find a location"
+ },
+ "categories": [
+  {
+   "title": "How Ruby Tuesday Compares",
+   "items": [
+    {
+     "name": "Showmars",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Olive Garden",
+     "price": "$6.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "JJ's Grill",
+     "price": "$8.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cracker Barrel",
+     "price": "$9.27",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Flanigan's",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Eat'nPark",
+     "price": "$11.35",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Winking Lizard Tavern's",
+     "price": "$11.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ruby Tuesday",
+     "price": "$16.89",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "NEW & Featured",
+   "items": [
+    {
+     "name": "Hickory Bourbon Salmon Glazed with hickory bourbon sauce. Served with grilled zucchini and rice pilaf.",
+     "price": "$24.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York Cheesecake Thick, rich, and creamy. Topped with a generous blanket of juicy strawberries.",
+     "price": "$11.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Steakhouse Kabobs A full pound of grilled steak tips with zucchini, bell peppers, and red onion over rice pilaf.",
+     "price": "$28.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ruby's Mix & Match Trio Appetizer Choose three favorite apps to create your perfect trio.",
+     "price": "$21.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Catfish & Crispy Shrimp Platter Catfish filets and crispy shrimp served with your choice of side, and tartar sauce.",
+     "price": "$22.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Chicken & Ribs Feast A half-pound grilled chicken breast topped with BBQ sauce and a full-rack of BBQ baby-back ribs. Served with your choice of side.",
+     "price": "$34.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Country Fried Chicken A full pound of hand-battered country fried chicken breasts with a side of gravy and a side of your choice.",
+     "price": "$25.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Honey Chicken Bowl Grilled chicken with scallions, bell peppers, carrot, edamame, and broccoli, drizzled with Mike's Hot Honey and served over an ancient grain and quinoa blend.",
+     "price": "$20.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garlic Steak Bowl Beef tips with mushrooms, peppers, and onions, grilled in garlic butter. Topped with Parmesan and crispy onions.",
+     "price": "$21.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Triple Smashed Burger Three smashed beef patties with American, Swiss, cheddar bacon, lettuce, tomato, onion, pickle, and mayo. Served with your choice of side.",
+     "price": "$21.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ultimate Potato Sampler Appetizer French fries, tater tots, and Loaded Potato Skins. Served with ranch.",
+     "price": "$17.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Shrimpin' Platter A full pound of crispy shrimp served with a double order of french fries. Served with cocktail sauce.",
+     "price": "$31.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hawaiian Ahi Tuna Bowl Ahi tuna with tomato, mango, scallions, carrot, and cucumber over chilled rice, finished with Hawaiian BBQ and wonton chips.",
+     "price": "$23.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Crispy Chicken Sandwich Half-pound hand-battered chicken breast. Served on a toasted hoagie with house-made ranch, lettuce, tomato, pickle, and onion. With a side of your choice.",
+     "price": "$16.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Smokehouse BBQ Chicken Sandwich Half-pound grilled chicken breast, BBQ sauce, cheddar, bacon, crispy onion rings, lettuce, tomato, pickles, onion. Served with a side of your choice",
+     "price": "$18.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Jalapeno Smashed Burger With seared jalapenos, melted cheese, and served with warm cheddar queso. Served with a side of your choice.",
+     "price": "$18.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dubai Chocolate Brownie Sundae Warm chocolate brownies layered with creamy pistachio kataifi, vanilla bean ice cream, and chocolate sauce. While supplies last.",
+     "price": "$13.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buffalo Chicken Dip Appetizer Cajun chicken, onions, and bell peppers with buffalo sauce and melted cheese. Served with tortilla chips.",
+     "price": "$13.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ahi Tuna Nachos Appetizer Crispy wontons served with Ahi tuna poke, tomato, onion, mango, and scallions with a drizzle of Hawaiian BBQ.",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Appetizers",
+   "items": [
+    {
+     "name": "Loaded Potato Skins Crisp potatoes topped with melted cheddar and bacon. Served with sour cream.",
+     "price": "$14.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spinach Artichoke Dip Made with tender artichoke hearts and shredded Parmesan cheese. Served with tortilla chips.",
+     "price": "$13.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blackened Chicken Quesadilla Blackened chicken, melted cheddar, tomatoes, and scallions in a grilled tortilla. Served with sour cream and salsa.",
+     "price": "$16.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mozzarella Sticks Crispy breaded mozzarella sticks served with marinara dipping sauce.",
+     "price": "$13.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Mushrooms Appetizer Served with ranch.",
+     "price": "$13.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Boneless Wings 5 boneless wings tossed in your choice of mild or hot Buffalo, hickory bourbon, Nashville hot, garlic Parmesan, or honey-pepper-garlic sauce.",
+     "price": "$16.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coconut Shrimp Crispy, coconut-breaded shrimp served with sweet chili sauce.",
+     "price": "$16.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Wings Tossed in your choice of mild or hot Buffalo, NEW Buffalo with Old Bay Seasoning, hickory bourbon, Nashville hot, chili lime rub, garlic Parmesan, or honey-pepper-garlic sauce.",
+     "price": "$18.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Stuffed Rib Eye Quesadilla Appetizer Diced ribeye, melted cheddar, tomatoes, and scallions in a grilled tortilla. Served with salsa and sour cream.",
+     "price": "$18.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheddar Cheese Queso & Chips Served with tortilla chips.",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Ribs & Steaks",
+   "items": [
+    {
+     "name": "Full-Rack Baby-Back Ribs 940 – 1170 cal. slow-cooked for hours until they fall off the bone. choose from: classic bbq, nashville hot, hickory bourbon, chili lime rub, or texas dry rub. served with your choice of one side.",
+     "price": "$28.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Deconstructed Kabobs Grilled beef tips with grilled zucchini, bell peppers, and red onion. Served over rice pilaf.",
+     "price": "$18.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "8oz Top Sirloin Served with a baked potato.",
+     "price": "$25.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Half-Rack Baby-Back Ribs Slow-cooked for hours until they fall off the bone. choose from: classic bbq, nashville hot, hickory bourbon, chili lime rub, or texas dry rub. served with your choice of one side.",
+     "price": "$23.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "6oz Top Sirloin Served with a baked potato.",
+     "price": "$22.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak Ramen Noodle Bowl Grilled beef with onions, bell peppers, carrots, edamame, and broccoli. Served over ramen noodles in our Hawaiian glaze.",
+     "price": "$23.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Triple Play Crispy shrimp, buttermilk breaded chicken tenders, and a half-rack of our barbecue ribs make the ultimate feast. Served with your choice of one side.",
+     "price": "$28.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ribs & Crispy Shrimp Our barbecue half-rack served with crispy shrimp. Served with your choice of one side.",
+     "price": "$27.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "12 oz Rib Eye 12 oz. seasoned rib eye served with a baked potato.",
+     "price": "$31.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ribeye*, Ribs & Crispy Shrimp 6 oz Rib Eye, half-rack of baby-back ribs, crispy shrimp, and your choice of side.",
+     "price": "$34.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rib Eye* and Ribs 6 oz Rib Eye and Half-Rack of BBQ Baby-Back Ribs. Served with your choice of side.",
+     "price": "$30.59",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Chicken",
+   "items": [
+    {
+     "name": "Asiago Bacon Chicken, double Two grilled chicken breasts with baby ‘bella mushrooms, bacon, Parmesan cream sauce, and Asiago cheese.",
+     "price": "$25.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Chicken Tenders Buttermilk battered chicken tenders. Served with your choice of one side and honey mustard.",
+     "price": "$18.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Asiago Bacon Chicken, single A grilled chicken breast with baby ‘bella mushrooms, bacon, Parmesan cream sauce, and Asiago cheese.",
+     "price": "$23.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Boneless Wings & Fries 5 boneless wings tossed in your choice of mild or hot Buffalo, hickory bourbon, Nashville hot, garlic Parmesan, or honey-pepper-garlic sauce. Served with your choice of side.",
+     "price": "$19.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Deconstructed Kabobs with Chicken Grilled chicken with grilled zucchini, bell peppers, and red onion. Served over rice pilaf.",
+     "price": "$16.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Quarter Chicken & Shrimp, double Two cajun seasoned chicken breasts topped with grilled shrimp and served on a bed of grilled onions and mushrooms. Served with your choice of side.",
+     "price": "$25.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Ramen Noodle Bowl Grilled chicken with onions, bell peppers, carrots, edamame, and broccoli. Served over ramen noodles in our Hawaiian glaze.",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Quarter Chicken & Shrimp, single A cajun seasoned chicken breast topped with grilled shrimp and served on a bed of grilled onions and mushrooms. Served with your choice of side.",
+     "price": "$23.09",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Seafood",
+   "items": [
+    {
+     "name": "New Orleans Seafood Creole-seasoned blackened tilapia & sauteed shrimp smothered in Parmesan cream. Served with your choice of two sides.",
+     "price": "$21.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Salmon Lightly seasoned salmon grilled to perfection. Served with your choice of two sides.",
+     "price": "$24.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fish & Chips Crispy battered Wild Alaska Pollock served with your choice of side and tartar sauce.",
+     "price": "$17.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blackened Tilapia Creole-seasoned tilapia served with your choice of two sides.",
+     "price": "$19.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Scallop Medallions Dinner Cajun-seasoned and cooked in garlic butter. Served with your choice of two sides.",
+     "price": "$28.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Scallop Medallions & Grilled Shrimp Combo Served with your choice of two sides.",
+     "price": "$22.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coconut Shrimp Platter Served with a side of your choice and sweet chili sauce.",
+     "price": "$22.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Catfish & Crispy Shrimp Combo Four catfish filets and eight crispy shrimp served with your choice of side, and tartar sauce.",
+     "price": "$22.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Deconstructed Kabobs with Shrimp Grilled shrimp with grilled zucchini, bell peppers, and red onion. Served over rice pilaf.",
+     "price": "$17.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Catfish & Fries Served with your choice of side, and tartar sauce.",
+     "price": "$16.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp Ramen Noodle Bowl Grilled shrimp with onions, bell peppers, carrots, edamame, and broccoli. Served over ramen noodles in our Hawaiian glaze.",
+     "price": "$23.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Shrimp Platter Served with your choice of side, and cocktail sauce.",
+     "price": "$21.19",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Pasta",
+   "items": [
+    {
+     "name": "Chicken & Broccoli Pasta Seasoned chicken and fresh broccoli over penne pasta in Parmesan cream. Served with a breadstick.",
+     "price": "$21.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Chicken Mac ‘n Cheese Crispy chicken breast topped with marinara sauce, melted mozzarella, and Parmesan cheese. Served atop our signature mac 'n cheese. Served with a garlic breadstick.",
+     "price": "$22.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Veggie Ramen Noodle Bowl Onions, bell peppers, carrots, edamame, and broccoli. Served over ramen noodles in our Hawaiian glaze.",
+     "price": "$19.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cajun Chicken Pasta Cajun-seasoned chicken tossed with tomatoes and penne pasta in a garlic parmesan cream sauce. Served with a garlic breadstick.",
+     "price": "$19.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Parmesan\"Two breaded chicken breasts with marinara and melted mozzarella. Served with pasta.\"",
+     "price": "$24.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Burgers & Sandwiches",
+   "items": [
+    {
+     "name": "American Smashed Burger Two choice beef smashed patties topped with American cheese, onion, and shredded lettuce. Served with your choice of side.",
+     "price": "$16.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smokehouse Cheeseburger Cheddar cheese, hardwood smoked bacon, BBQ sauce, and crispy onion rings. Served with your choice of side.",
+     "price": "$18.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ruby's Cheeseburger Ruby's classic burger with premium American cheese. Served with your choice of side.",
+     "price": "$16.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mushroom Swiss Smashed Burger Two choice beef smashed patties with Swiss cheese, roasted baby 'bella mushrooms, Ceasar dressing, shredded lettuce, and onion. Served with your choice of side.",
+     "price": "$18.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Five-Cheese Cheesesteak Tender shaved beer grilled with onions, melted mozzarella, cheddar, American, and Asiago cheeses. Topped with cheddar queso. Served with your choice of side.",
+     "price": "$18.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Chicken Sandwich Your choice of a classic or spicy crispy chicken breast with dill pickles. Served with your choice of side.",
+     "price": "$12.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Impossible Burger Indulgent, meaty burger made from plants. Served with your choice of side.",
+     "price": "$20.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Philly Cheesesteak Hoagie Tender, shaved beef grilled with peppers, onions, and mushrooms all topped with cheddar cheese queso. Served with your choice of side.",
+     "price": "$18.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ultimate Crispy Chicken Sandwich Topped with hardwood smoked bacon and cheddar cheese queso with lettuce, tomato, pickles, onion, honey mustard, and honey garlic sauce on a brioche bun. Served with your choice of side.",
+     "price": "$16.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon Cheeseburger With hardwood smoked bacon and premium cheddar cheese. Served with your choice of side.",
+     "price": "$18.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Sandwich Grilled chicken breast with lettuce, tomato, and mayo. Served with your choice of side.",
+     "price": "$16.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Garden Bar & Fresh Salads",
+   "items": [
+    {
+     "name": "Crispy Chicken Caesar Salad With house-made croutons. Topped with crispy chicken",
+     "price": "$17.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Caesar Salad With house-made croutons. Topped with grilled chicken",
+     "price": "$17.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Honey-Glazed Salmon Bowl Mixed greens, orzo, roasted vegetables, garbanzo beans, and feta cheese. Tossed with balsamic vinaigrette.",
+     "price": "$23.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sides & Dressings",
+   "items": [
+    {
+     "name": "Loaded Fries Side of fries topped with cheddar queso, bacon, shredded cheddar, and scallions.",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steamed Broccoli Fit and trim items are under 700 calories. served with grilled zucchini and rice. 45 cal.",
+     "price": "$3.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Fries 420 cal.",
+     "price": "$3.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Zucchini Fit and trim items are under 700 calories. served with grilled zucchini and rice. we recommend these flavorful favorites any day. 20 cal.",
+     "price": "$3.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mashed Potatoes We recommend these flavorful favorites any day. 270 cal.",
+     "price": "$3.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Onion Rings Served with ranch dressing.",
+     "price": "$6.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Potato Soup",
+     "price": "$6.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baked Potato 220 cal.",
+     "price": "$3.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rice Pilaf 190 cal.",
+     "price": "$3.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Roasted Mushrooms 100 cal.",
+     "price": "$6.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tater Tots 1720 cal.1429",
+     "price": "$3.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Side of Ranch Dressing",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Side of Honey Mustard Dressing",
+     "price": "$1.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Side of BBQ Sauce",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Side of Mild Buffalo Sauce",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Loaded Baked Potato 600 cal.",
+     "price": "$6.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Broccoli Cheese Soup 290 cal.",
+     "price": "$6.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Roasted Corn",
+     "price": "$3.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Loaded Tater Tots Side of tots topped with cheddar queso, bacon, shredded cheddar, and scallions.",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Side of Blue Cheese Dressing",
+     "price": "$1.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Side of Hickory Bourbon BBQ Sauce",
+     "price": "$1.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Side of Hot Buffalo Sauce",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Extra Cup of Croutons",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mac ‘n Cheese 470 cal.",
+     "price": "$6.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coleslaw 200 cal.",
+     "price": "$3.69",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Carrot Cake Triple layered with walnuts and cream cheese icing.",
+     "price": "$12.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ultimate Chocolate Cake Decadent layers of chocolate mousse, chocolate cookie crust, and ganache.",
+     "price": "$12.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Funnel Cake Sundae Crispy, deep-fried funnel cakes with vanilla bean ice cream and a generous drizzle of caramel and chocolate sauces.",
+     "price": "$13.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Chip Cookie Skillet A freshly baked chocolate chip cookie served warm in a skillet with vanilla bean ice cream and drizzled with caramel and chocolate sauces. It’s enough to share… or not!",
+     "price": "$11.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Brownie Sundae Explosion Rich, chocolate brownies layered with vanilla bean ice cream, with a generous drizzle of caramel and chocolate sauces.",
+     "price": "$13.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Chocolate Chip Cookie Skillet Double chocolate chip cookie served warm with vanilla bean ice cream drizzled with chocolate sauce. While supplies last.",
+     "price": "$11.19",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Beverages",
+   "items": [
+    {
+     "name": "Coke Classic 110 cal.",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mr. Pibb 100 cal.",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sprite 100 cal.",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Minute Maid Lite Lemonade 80 cal. one gallon.",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coke Zero 0 cal.",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bottled Water",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Milk 180 cal.",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Diet Coke 0 cal.",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sweet Iced Tea 110 cal.",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Unsweet Iced Tea 5 cal.",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kids Menu",
+   "items": [
+    {
+     "name": "Kids Buttermilk Chicken Tenders For guests 12 and under. Served with one side.",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Cheeseburger For guests 12 and under. Served with one side.",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Grilled Chicken For guests 12 and under. Served with one side.",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Crispy Shrimp For guests 12 and under. Served with one side.",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Buttery Pasta For guests 12 and under.",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Marinara Pasta For guests 12 and under.",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Mac 'n Cheese For guests 12 and under.",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Family Bundle Meals",
+   "items": [
+    {
+     "name": "Baby-Back Rib Family Dinner Slow-cooked for hours until they fall off the bone. Choose Classic Barbecue, Hickory Bourbon, Nashville Hot, or Texas Dusted dry rub. Served with your choice of two sides and four cookies.",
+     "price": "$49.35",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken & Broccoli Pasta Seasoned chicken and fresh broccoli over penne pasta in Parmesan cream. Served with 5 Breadsticks.",
+     "price": "$42.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Family Dinner Grilled chicken breasts (choice of plain or hickory bourbon glaze) served with your choice of two sides. .",
+     "price": "$39.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Gold Peak Tea – Sweet One Gallon",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Carbonara Grilled chicken served atop pasta tossed with Parmesan cream, bacon, peas, roasted baby bellas, and Parmesan cheese. Served with 5 Breadsticks.",
+     "price": "$49.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mashed Potatoes We recommend these flavorful favorites any day. 270 cal.",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ham & Pea Pasta Salad 1240 cal.",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garden Salad",
+     "price": "$24.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Minute Maid Light Lemonade One Gallon",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Wing Platter 24 Chicken Wings with Blue Cheese or Ranch Dressing and celery sticks on the side. Choose classic (plain), mild or hot Buffalo, hickory bourbon, or Nashville hot.",
+     "price": "$42.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Wing Bar 48 Chicken Wings with Blue Cheese and Ranch Dressing and celery sticks on the side. Served with choice of 2 sauces: classic (plain), mild or hot Buffalo, hickory bourbon, or Nashville hot.",
+     "price": "$75.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steamed Broccoli Fit and trim items are under 700 calories. served with grilled zucchini and rice. 45 cal.",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Grilled Zucchini 90 cal.",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Phillipsburg Broccoli Salad 850 cal.",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tater Tots 1720 cal.1429",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Gold Peak Tea – Unsweet One Gallon",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Burger Family Dinner Four burgers plus the following toppings: shredded lettuce, sliced tomatoes, American cheese, red onions, mustard, ketchup, mayonnaise, and pickles. Served with one side and 4 cookies.",
+     "price": "$36.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buttermilk Chicken Tender Family Dinner Dipped in our signature buttermilk batter and fried to a crisp golden brown. Choice of classic or tossed in mild or hot Buffalo, hickory bourbon, or Nashville hot. Served with one side.",
+     "price": "$35.74",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Locations",
+   "address": "See the brand site for restaurants and local prices",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Ruby Tuesday is a US restaurant chain. Prices below come from a 2026 menu-price capture (July 2026) and can vary by location."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (July 2026)",
+    "url": "https://fastfoodmenuprices.com/ruby-tuesday-menu-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.rubytuesday.com/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/ruby-tuesday-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/ruby-tuesday-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/ruby-tuesday-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/ruby-tuesday-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/ruby-tuesday-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/ruby-tuesday-menu-prices/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (neutral palette used)",
+   "official price list"
+  ]
+ }
+}

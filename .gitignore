@@ -1,0 +1,11 @@
+node_modules
+.next
+.vercel
+*.tsbuildinfo
+# local project store: holds every API project tree and the key/sync hashes
+.forge-data
+# secrets never belong in git
+.env
+.env.*
+!.env.example
+

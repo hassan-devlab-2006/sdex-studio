@@ -1,0 +1,243 @@
+{
+  "id": "watsons",
+  "domain": "beauty",
+  "name": "Watsons",
+  "country": "Singapore",
+  "site": "https://www.watsons.com.sg/",
+  "blurb": "Health and beauty chain",
+  "currency": "SGD",
+  "verified": "yes",
+  "note": "Products, SGD prices and photos captured from watsons.com.sg search pages via the cloud browser on 2026-12-01 (bot fetch returns 403); logo is Watsons' own header PNG; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#f7f7f7",
+    "ink": "#333333",
+    "mute": "#6b6b6b",
+    "line": "#e3e3e3",
+    "card": "#ffffff",
+    "accent": "#009aa9",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#333333",
+    "heroBg": "#00717c",
+    "heroInk": "#ffffff",
+    "deal": "#e8281e",
+    "stock": "#1e7e34",
+    "radius": "6px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Rubik",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/watsons/Rubik-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/watsons/Rubik-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "Watsons",
+    "image": "/brandlogos/watsons.png"
+  },
+  "hero": {
+    "headline": "Health, beauty and personal care",
+    "sub": "Skincare, haircare, makeup and body care from the brands you know.",
+    "cta": "Shop now",
+    "cta2": "Skincare"
+  },
+  "promo": "Members' Sale",
+  "departments": [
+    {
+      "title": "Skincare",
+      "icon": "droplet",
+      "products": [
+        {
+          "name": "Olay Regenerist Retinol24 Moisturiser 50g",
+          "price": "S$39.10",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/moi07.webp",
+          "url": "https://www.watsons.com.sg/olay-regenerist-retinol24-moisturiser-50g/p/BP_22454"
+        },
+        {
+          "name": "Sukin Signature Facial Moisturiser 125ml",
+          "price": "S$11.04",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/moi04.webp",
+          "url": "https://www.watsons.com.sg/sukin-facial-moisturizer-signature-125ml/p/BP_93498"
+        },
+        {
+          "name": "Cetaphil Daily Facial Moisturizer SPF 15 118ml",
+          "price": "S$19.70",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/moi17.webp",
+          "url": "https://www.watsons.com.sg/cetaphil-daily-facial-moisturizer-spf-15-118ml/p/BP_25610"
+        },
+        {
+          "name": "QV Face Renew + Hydrate Day Moisturiser SPF30 75g",
+          "price": "S$21.68",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/moi29.webp",
+          "url": "https://www.watsons.com.sg/ego-qv-renew-hydrate-day-moisturiser-spf30-75g/p/BP_23467"
+        }
+      ]
+    },
+    {
+      "title": "Hair Care",
+      "icon": "sparkles",
+      "products": [
+        {
+          "name": "Moroccan Beauty Hydro Repair Shampoo 430ml",
+          "price": "S$18.78",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/sha07.webp",
+          "url": "https://www.watsons.com.sg/moroccan-hydro-repair-shampoo-430ml/p/BP_81950"
+        },
+        {
+          "name": "Pantene Miracles Biotin Strength Shampoo 500ml",
+          "price": "S$11.90",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/sha01.webp",
+          "url": "https://www.watsons.com.sg/pantene-miracles-shampoo-biotin-strength-silicone-free-shampoo-500ml/p/BP_22872"
+        },
+        {
+          "name": "Diane Bonheur Grasse Rose Shampoo",
+          "price": "S$14.34",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/sha12.webp",
+          "url": "https://www.watsons.com.sg/diane-bonheur-grasse-rose-shampoo/p/BP_18990"
+        },
+        {
+          "name": "Spes Fluffy and Volumising Shampoo 500ml",
+          "price": "S$26.90",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/sha13.webp",
+          "url": "https://www.watsons.com.sg/spes-fluffy-and-volumising-shampoo-500ml/p/BP_41860"
+        }
+      ]
+    },
+    {
+      "title": "Makeup",
+      "icon": "heart",
+      "products": [
+        {
+          "name": "Judydoll Velvet Matte Lipstick #03 Oat Latte",
+          "price": "S$14.31",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/lip06.webp",
+          "url": "https://www.watsons.com.sg/judydoll-velvet-matte-lipstick-03-oat-latte-3.6g/p/BP_94606"
+        },
+        {
+          "name": "Colorrose Queens Lipstick 05 Alice",
+          "price": "S$24.90",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/lip07.webp",
+          "url": "https://www.watsons.com.sg/colorrose-queens-lipstick-05-alice-3.6g/p/BP_48692"
+        },
+        {
+          "name": "BOM My Lipstick #806 My Rose",
+          "price": "S$12.54",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/lip25.webp",
+          "url": "https://www.watsons.com.sg/bom-my-lipstick-806-my-rose-3.5g/p/BP_19968"
+        },
+        {
+          "name": "Judydoll Stay Glazed Lipstick #106",
+          "price": "S$19.71",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/lip00.webp",
+          "url": "https://www.watsons.com.sg/judydoll-stay-glazed-lipstick-106-3g/p/BP_28854"
+        }
+      ]
+    },
+    {
+      "title": "Body Care",
+      "icon": "leaf",
+      "products": [
+        {
+          "name": "Lifebuoy Sensitive Care Bodywash Lavender 900ml",
+          "price": "S$6.45",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/bod07.webp",
+          "url": "https://www.watsons.com.sg/lifebuoy-sensitive-care-bodywash-lavender-oatmeal-extract-suitable-for-sensitive-skin-detox-from-germs-900ml/p/BP_55721"
+        },
+        {
+          "name": "Dettol Berry Cool Body Wash 950ml",
+          "price": "S$11.60",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/bod11.webp",
+          "url": "https://www.watsons.com.sg/dettol-berry-cool-anti-bacterial-body-wash-shower-gel-950ml/p/BP_26087"
+        },
+        {
+          "name": "Lifebuoy Charcoal & Mint Body Wash 900ml",
+          "price": "S$6.45",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/bod12.webp",
+          "url": "https://www.watsons.com.sg/lifebuoy-lifebuoy-charcoal-mint-antibacterial-body-wash-900ml/p/BP_71278"
+        },
+        {
+          "name": "Lifebuoy Cool Fresh Bodywash 100ml",
+          "price": "S$2.20",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/watsons/bod03.webp",
+          "url": "https://www.watsons.com.sg/lifebuoy-antibacterial-cool-fresh-bodywash-100ml/p/BP_84351"
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Singapore",
+      "Jurong",
+      "Tampines",
+      "Woodlands"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Watsons Singapore",
+      "address": "Singapore",
+      "detail": "Part of the AS Watson group, headquartered in Hong Kong"
+    }
+  ],
+  "about": {
+    "title": "About Watsons",
+    "body": "Watsons is a health and beauty retail chain headquartered in Hong Kong and the flagship brand of AS Watson, which is majority owned by CK Hutchison Holdings. It runs thousands of stores and pharmacies across Asia and Europe, including Singapore."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, SGD prices and photos",
+        "url": "https://www.watsons.com.sg/search?text=moisturizer (plus text=shampoo, text=lipstick, text=bodywash)"
+      },
+      {
+        "what": "Logo (own header PNG)",
+        "url": "https://www.watsons.com.sg/"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Watsons"
+      }
+    ],
+    "missing": []
+  }
+}

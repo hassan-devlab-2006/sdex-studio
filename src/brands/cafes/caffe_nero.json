@@ -1,0 +1,308 @@
+{
+ "id": "caffe_nero",
+ "domain": "cafes",
+ "name": "Caffè Nero",
+ "country": "GB",
+ "site": "https://caffenero.com/",
+ "blurb": "Caffè Nero: cafe menu with 35 items.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names taken from official Caffè Nero menu pages: coffee and food (names, descriptions, photos; no prices published), captured 2026-12-01. 0 of 51 items have a price (blank means the page showed none). Photos are the official product images, 12 per category at most. Theme colours read from the brand's own site and logo; hero and about copy from its own pages.",
+ "theme": {
+  "bg": "#101010",
+  "ink": "#ffffff",
+  "mute": "#939393",
+  "line": "#313131",
+  "card": "#888888",
+  "accent": "#d5af72",
+  "accentFg": "#000000",
+  "navBg": "#101010",
+  "navInk": "#ffffff",
+  "heroBg": "#554932",
+  "heroInk": "#ffffff",
+  "radius": "10px",
+  "font": "sans",
+  "caps": true,
+  "variant": "dark",
+  "fontFamily": "futura-pt, Jost, \"Jost Fallback\", Arial, Helvetica, sans-serif",
+  "headFont": "neutraface, Jost, Arial, Helvetica, sans-serif",
+  "headWeight": "400"
+ },
+ "logo": {
+  "text": "Caffè Nero",
+  "image": "/brandlogos/caffe_nero.svg"
+ },
+ "hero": {
+  "headline": "Caffè Nero",
+  "sub": "The Caffè Nero philosophy is simple: Premium award winning Italian coffee, a warm and welcoming atmosphere, good food and great personal service.",
+  "cta": "Order now",
+  "cta2": "Our story"
+ },
+ "categories": [
+  {
+   "title": "Hot Coffee",
+   "items": [
+    {
+     "name": "NEW Gingerbread Latte",
+     "price": "",
+     "desc": "A festive favourite with a twist of warming gingerbread spice. Our smooth latte is finished with whipped cream, a gingerbread topping and a dusting of cinnamon for the perfect festive treat.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/01-new-gingerbread-latte.webp"
+    },
+    {
+     "name": "NEW Tiramisu Latte",
+     "price": "",
+     "desc": "A rich, indulgent twist on a classic Italian favourite. Smooth coffee and tiramisu flavours come together with a touch of sweetness, finished with a generous dusting of chocolate and the classic Italian finger biscuit.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/02-new-tiramisu-latte.webp"
+    },
+    {
+     "name": "NEW Praline Flat White",
+     "price": "",
+     "desc": "combining rich espresso with brown sugar and hazelnut for a smooth, nutty finish. Perfect for customers looking for something festive with a little more coffee richness",
+     "v": false,
+     "image": "/brandimg/caffe_nero/03-new-praline-flat-white.webp"
+    },
+    {
+     "name": "Banoffee Matcha Latte",
+     "price": "",
+     "desc": "A comforting matcha latte with banana and salted caramel, finished with silky steamed milk. Creamy matcha with sweet banana and rich caramel.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/04-banoffee-matcha-latte.webp"
+    },
+    {
+     "name": "Espresso",
+     "price": "",
+     "desc": "Nothing more than a single espresso shot of our Classico blend.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/05-espresso.webp"
+    },
+    {
+     "name": "Americano",
+     "price": "",
+     "desc": "A long black coffee with 2 shots of espresso for regular, and 3 for grande.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/06-americano.webp"
+    },
+    {
+     "name": "Cortado",
+     "price": "",
+     "desc": "A combination of 2:1 steamed milk to espresso, topped with a thin layer of micro-foam.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/07-cortado.webp"
+    },
+    {
+     "name": "Macchiato",
+     "price": "",
+     "desc": "Our signature espresso with a touch of milk foam.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/08-macchiato.webp"
+    },
+    {
+     "name": "Cappuccino",
+     "price": "",
+     "desc": "Espresso with steamed milk, microfoam, and dusted with chocolate powder.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/09-cappuccino.webp"
+    },
+    {
+     "name": "Latte",
+     "price": "",
+     "desc": "Espresso topped with steamed milk and a thin layer of micro-foam.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/10-latte.webp"
+    },
+    {
+     "name": "Flat White",
+     "price": "",
+     "desc": "A rich, intense ristretto-based coffee drink made with whole milk.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/11-flat-white.webp"
+    },
+    {
+     "name": "Espresso Con Panna",
+     "price": "",
+     "desc": "A double shot of our Classico espresso with whipped cream.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/12-espresso-con-panna.webp"
+    }
+   ]
+  },
+  {
+   "title": "Breakfast",
+   "items": [
+    {
+     "name": "Ham & Cheese Croissant",
+     "price": "",
+     "desc": "Dry cured cooked ham with Cheddar cheese in an all butter croissant.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/21-ham-cheese-croissant.webp"
+    },
+    {
+     "name": "Bacon Ciabatta",
+     "price": "",
+     "desc": "Beechwood smoked streaky bacon in a buttered ciabatta.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/22-bacon-ciabatta.webp"
+    },
+    {
+     "name": "Butcher’s Sausage Ciabatta",
+     "price": "",
+     "desc": "Succulent seasoned pork sausages in a buttered ciabatta.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/23-butcher-s-sausage-ciabatta.webp"
+    },
+    {
+     "name": "Berry Granola",
+     "price": "",
+     "desc": "Greek style yoghurt with mixed berry compote & granola.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/24-berry-granola.webp"
+    },
+    {
+     "name": "Smoked Bacon & Egg Croissant (NI)",
+     "price": "",
+     "desc": "Crisp, all-butter croissant filled with fluffy scrambled egg, melted cheddar, rich béchamel, and beechwood smoked streaky bacon.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/25-smoked-bacon-egg-croissant-ni.webp"
+    },
+    {
+     "name": "Pork Sausage Brioche (NI)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/caffe_nero/26-pork-sausage-brioche-ni.webp"
+    },
+    {
+     "name": "Smoked Bacon Brioche (NI)",
+     "price": "",
+     "desc": "Crispy streaky bacon in a buttery brioche bun.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/27-smoked-bacon-brioche-ni.webp"
+    },
+    {
+     "name": "Fruit Salad (NI)",
+     "price": "",
+     "desc": "Juicy and Sweet seasonal Fruit Salad.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/28-fruit-salad-ni.webp"
+    },
+    {
+     "name": "Killowen Apple Overnight Oats (NI)",
+     "price": "",
+     "desc": "Creamy yoghurt layered with a vibrant apple compote, topped off with crunchy, cinnamon-spiced granola.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/30-killowen-apple-overnight-oats-ni.webp"
+    },
+    {
+     "name": "Killowen Raspberry Protein Yoghurt with Granola (NI)",
+     "price": "",
+     "desc": "Velvety protein-rich raspberry yoghurt, paired with crunchy, cinnamon-spiced granola.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/31-killowen-raspberry-protein-yoghurt-with-.webp"
+    }
+   ]
+  },
+  {
+   "title": "Pastries",
+   "items": [
+    {
+     "name": "Pastel De Nata",
+     "price": "",
+     "desc": "Portuguese custard tart with a rich, caramelized egg custard filling in a flaky, crisp pastry shell.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/32-pastel-de-nata.webp"
+    },
+    {
+     "name": "Almond Croissant",
+     "price": "",
+     "desc": "A buttery croissant filled with almond paste and sprinkled with flaked almonds.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/34-almond-croissant.webp"
+    },
+    {
+     "name": "Apricot Croissant",
+     "price": "",
+     "desc": "All butter French croissant filled with crème pâtissière and apricots.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/35-apricot-croissant.webp"
+    },
+    {
+     "name": "Butter Croissant",
+     "price": "",
+     "desc": "An all butter, flaky French pastry, rolled into a croissant.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/36-butter-croissant.webp"
+    },
+    {
+     "name": "Cinnamon Swirl",
+     "price": "",
+     "desc": "A rich buttery pastry filled with sweet cinnamon sugar. Perfect any time of day.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/37-cinnamon-swirl.webp"
+    },
+    {
+     "name": "Pain Aux Raisin",
+     "price": "",
+     "desc": "French all butter Pain aux Raisins, with ‘crème pâtissière and raisin swirl.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/38-pain-aux-raisin.webp"
+    },
+    {
+     "name": "Raspberry Croissant",
+     "price": "",
+     "desc": "A plant based pastry filled with raspberry jam and decorated with a raspberry sugar glaze.",
+     "v": false,
+     "image": "/brandimg/caffe_nero/40-raspberry-croissant.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "About",
+  "body": "The Caffè Nero philosophy is simple: Premium award winning Italian coffee, a warm and welcoming atmosphere, good food and great personal service."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "official food menu page",
+    "url": "https://www.caffenero.com/uk/menu/food"
+   },
+   {
+    "what": "official Caffè Nero menu pages: coffee and food (names, descriptions, photos; no prices published)",
+    "url": "https://www.caffenero.com/uk/menu/coffee"
+   },
+   {
+    "what": "logo (Wikimedia Commons)",
+    "url": "https://commons.wikimedia.org/wiki/File:Caff%C3%A8_Nero_Logo.svg"
+   },
+   {
+    "what": "official website (loaded, HTTP 200 or bot-blocked 403)",
+    "url": "https://caffenero.com/"
+   }
+  ],
+  "missing": [
+   "photos for every item",
+   "menu prices",
+   "font futura-pt (Adobe Fonts, proprietary): no file shipped, stand-in Jost",
+   "heading font neutraface (proprietary): no file shipped, stand-in Jost",
+   "nav entries with no screen, hidden: SHOP",
+   "locations list (locations is empty by convention)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "SHOP",
+   "go": "shop"
+  },
+  {
+   "label": "MENU",
+   "go": "menu"
+  },
+  {
+   "label": "ABOUT",
+   "go": "about"
+  }
+ ]
+}

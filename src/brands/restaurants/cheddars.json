@@ -1,0 +1,665 @@
+{
+ "id": "cheddars",
+ "domain": "restaurants",
+ "name": "Cheddar's Scratch Kitchen",
+ "country": "US",
+ "site": "https://www.cheddars.com/",
+ "blurb": "Cheddar's Scratch Kitchen: American casual chain cooking from scratch - chicken tenders, ribs, steaks.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://fastfoodmenuprices.com/cheddars-menu-prices/ (Cheddar's Menu & Prices — fastfoodmenuprices.com), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#c1440e",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#fdf1ea",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "CHEDDAR'S SCRATCH KITCHEN"
+ },
+ "hero": {
+  "headline": "American casual chain cooking from scratch - chicken tenders, ribs, steaks",
+  "sub": "Prices from a 2026 menu capture; they vary by location.",
+  "cta": "Order now",
+  "cta2": "Find a location"
+ },
+ "categories": [
+  {
+   "title": "Family Bundles",
+   "items": [
+    {
+     "name": "Chicken Tender Family Bundle",
+     "price": "$38.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baby Back Ribs Family Bundle",
+     "price": "$61.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Salmon Family Bundle",
+     "price": "$51.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Salmon & Chicken Tender Family Bundle",
+     "price": "$49.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baby Back Ribs & Chicken Tender Family Bundle",
+     "price": "$53.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Appetizers",
+   "items": [
+    {
+     "name": "Chips & Homemade Queso",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buffalo Beer-Battered Shrimp",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheddar's Queso Fries",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheddar's Trio Sampler",
+     "price": "$15.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Homemade Onion Rings",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wisconsin Cheese Bites",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Santa Fe Spinach Dip",
+     "price": "$11.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Honey Butter Croissants (2)",
+     "price": "$2.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Salads & Soup",
+   "items": [
+    {
+     "name": "Baked Potato Soup - Cup",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Chicken",
+   "items": [
+    {
+     "name": "Garlic Herb Chicken",
+     "price": "$16.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Tender Platter",
+     "price": "$16.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Alfredo",
+     "price": "$18.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dijon Chicken & Mushrooms",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Key West Chicken & Shrimp",
+     "price": "$19.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Comfort Food",
+   "items": [
+    {
+     "name": "Homestyle Meatloaf Country Fried Chicken - Single Piece",
+     "price": "$18.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Country Fried Chicken - Two Pieces",
+     "price": "$20.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Country Fried Steak",
+     "price": "$19.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spasagna",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New Orleans Pasta",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Pork Chops",
+     "price": "$18.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Homemade Chicken Pot Pie",
+     "price": "$15.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak Tips",
+     "price": "$18.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Steaks & Ribs",
+   "items": [
+    {
+     "name": "14 oz. Ribeye",
+     "price": "$29.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fall-Off-The-Plate Baby Back Ribs - Half Rack",
+     "price": "$21.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fall-Off-The-Plate Baby Back Ribs - Full Rack",
+     "price": "$26.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "6 oz. Fire Grilled Sirloin",
+     "price": "$18.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "8 oz. Fire Grilled Sirloin",
+     "price": "$20.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Seafood",
+   "items": [
+    {
+     "name": "Bourbon-Glazed Salmon & Shrimp",
+     "price": "$21.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "8 oz. Grilled Salmon",
+     "price": "$22.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "5 oz. Grilled Salmon",
+     "price": "$19.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled White Fish",
+     "price": "$18.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Shrimp Alfredo",
+     "price": "$20.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Beer-Battered Fish & Shrimp Platter",
+     "price": "$18.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Beer-Battered Shrimp Platter",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Combinations",
+   "items": [
+    {
+     "name": "Ribs & Chicken Tenders",
+     "price": "$25.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Tenders & Shrimp",
+     "price": "$20.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ribs & Shrimp",
+     "price": "$25.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Top Sirloin Steak & Shrimp",
+     "price": "$22.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Top Sirloin Steak & Ribs",
+     "price": "$29.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Top Sirloin Steak & Chicken Tenders",
+     "price": "$22.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sandwiches & Half Pound Burgers",
+   "items": [
+    {
+     "name": "Monte Cristo",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Cheeseburger",
+     "price": "$14.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon Cheeseburger",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smokehouse Burger",
+     "price": "$15.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buffalo Chicken Wrapper",
+     "price": "$16.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kids",
+   "items": [
+    {
+     "name": "Kids Penne Pasta",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Chicken Tenders",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Junior Burger",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Fried Shrimp",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Grilled Chicken",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Hot Fudge Cake Sundae",
+     "price": "$10.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Apple Pie",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Cheesecake",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carrot Cake",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheddar's Legendary Monster Cookie",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Homestyle Sides",
+   "items": [
+    {
+     "name": "Broccoli Cheese Casserole",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Loaded Baked Potato",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Idaho Mashed Potatoes",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Fries",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Southern Green Beans",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Red Beans & Rice",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sweet Baby Carrots",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasoned Rice",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fries with Queso & Bacon",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheese & Bacon Mashed Potatoes",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Loaded Baked Potato w/ Bacon",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Beverages",
+   "items": [
+    {
+     "name": "Lemonade",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Lemonade",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Raspberry Lemonade",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sweet Tea",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Raspberry Iced Tea",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Iced Tea",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coke",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Diet Coke",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coke Zero Sugar",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sprite",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dr Pepper",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Diet Dr Pepper",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fanta Orange Soda",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Barq's Root Beer",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Unsweet Tea",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Peach Iced Tea",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mango Iced Tea",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Locations",
+   "address": "See the brand site for restaurants and local prices",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Cheddar's Scratch Kitchen is a US restaurant chain. Prices below come from a 2026 menu-price capture (2026 capture) and can vary by location."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (2026 capture)",
+    "url": "https://fastfoodmenuprices.com/cheddars-menu-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.cheddars.com/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/cheddars-menu-prices/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (neutral palette used)",
+   "official price list"
+  ]
+ }
+}

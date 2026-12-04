@@ -1,0 +1,474 @@
+{
+ "id": "supabase",
+ "domain": "hosting",
+ "name": "Supabase",
+ "country": "United States",
+ "site": "https://supabase.com/pricing",
+ "blurb": "Open source Postgres development platform.",
+ "verified": "partial",
+ "note": "Prices in USD per month as listed on supabase.com/pricing 2026-12-01. Compute is billed hourly on the site.",
+ "theme": {
+  "bg": "#fdfdfd",
+  "ink": "#030303",
+  "mute": "#696969",
+  "line": "#e9e9e9",
+  "card": "#ffffff",
+  "accent": "#0e7e4e",
+  "accentFg": "#fafcfb",
+  "navBg": "#fdfdfd",
+  "navInk": "#030303",
+  "heroBg": "#fdfdfd",
+  "heroInk": "#030303",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Inter",
+  "headFont": "Manrope",
+  "headWeight": "500"
+ },
+ "logo": {
+  "text": "Supabase",
+  "image": "/brandlogos/supabase.svg"
+ },
+ "nav": [
+  {
+   "label": "Plans",
+   "go": "dept-0"
+  },
+  {
+   "label": "Compute",
+   "go": "dept-1"
+  },
+  {
+   "label": "FAQ",
+   "go": "support"
+  }
+ ],
+ "hero": {
+  "headline": "Predictable pricing, designed to scale",
+  "sub": "Start building for free, collaborate with your team, then scale to millions of users",
+  "cta": "Start for Free",
+  "ctaGo": "dept-0"
+ },
+ "departments": [
+  {
+   "title": "Plans",
+   "items": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "desc": "Perfect for passion projects & simple websites.",
+     "v": true,
+     "per": "/ month",
+     "features": [
+      "Unlimited API requests",
+      "50,000 monthly active users",
+      "500 MB database size",
+      "Shared CPU • 500 MB RAM"
+     ],
+     "cta": "Start for Free"
+    },
+    {
+     "name": "Pro",
+     "price": "$25",
+     "desc": "For production applications with the power to scale.",
+     "v": true,
+     "per": "/ month, from",
+     "features": [
+      "100,000 monthly active users",
+      "8 GB disk size per project",
+      "250 GB egress",
+      "100 GB file storage"
+     ],
+     "badge": "Most Popular",
+     "cta": "Get Started"
+    },
+    {
+     "name": "Team",
+     "price": "$599",
+     "desc": "Add features such as SSO, control over backups, and industry certifications.",
+     "v": true,
+     "per": "/ month, from",
+     "features": [
+      "SOC2 & ISO 27001",
+      "Project-scoped and read-only access",
+      "SSO for Supabase Dashboard",
+      "Priority email support & SLAs"
+     ],
+     "cta": "Get Started"
+    },
+    {
+     "name": "Enterprise",
+     "price": "",
+     "desc": "For large-scale applications running Internet scale workloads.",
+     "v": false,
+     "features": [
+      "Technical Account Management",
+      "Uptime SLAs",
+      "24×7×365 premium enterprise support",
+      "Private Slack channel"
+     ],
+     "cta": "Contact us"
+    }
+   ],
+   "blurb": "Start building for free, collaborate with your team, then scale to millions of users"
+  },
+  {
+   "title": "Compute",
+   "items": [
+    {
+     "name": "Micro",
+     "price": "$10",
+     "desc": "",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "Compute",
+       "v": "Shared compute"
+      },
+      {
+       "k": "Memory",
+       "v": "1 GB"
+      },
+      {
+       "k": "Connections: Direct",
+       "v": "60"
+      },
+      {
+       "k": "Connections: Pooler",
+       "v": "200"
+      }
+     ],
+     "features": [
+      "Shared compute",
+      "1 GB memory",
+      "Direct 60",
+      "Pooler 200"
+     ]
+    },
+    {
+     "name": "Small",
+     "price": "$15",
+     "desc": "",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "Compute",
+       "v": "Shared compute"
+      },
+      {
+       "k": "Memory",
+       "v": "2 GB"
+      },
+      {
+       "k": "Connections: Direct",
+       "v": "90"
+      },
+      {
+       "k": "Connections: Pooler",
+       "v": "400"
+      }
+     ],
+     "features": [
+      "Shared compute",
+      "2 GB memory",
+      "Direct 90",
+      "Pooler 400"
+     ]
+    },
+    {
+     "name": "Medium",
+     "price": "$60",
+     "desc": "",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "Compute",
+       "v": "Shared compute"
+      },
+      {
+       "k": "Memory",
+       "v": "4 GB"
+      },
+      {
+       "k": "Connections: Direct",
+       "v": "120"
+      },
+      {
+       "k": "Connections: Pooler",
+       "v": "600"
+      }
+     ],
+     "features": [
+      "Shared compute",
+      "4 GB memory",
+      "Direct 120",
+      "Pooler 600"
+     ]
+    },
+    {
+     "name": "Large",
+     "price": "$110",
+     "desc": "",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "Compute",
+       "v": "Dedicated · 2 vCPUs"
+      },
+      {
+       "k": "Memory",
+       "v": "8 GB"
+      },
+      {
+       "k": "Connections: Direct",
+       "v": "160"
+      },
+      {
+       "k": "Connections: Pooler",
+       "v": "800"
+      }
+     ],
+     "features": [
+      "Dedicated · 2 vCPUs",
+      "8 GB memory",
+      "Direct 160",
+      "Pooler 800"
+     ]
+    },
+    {
+     "name": "XL",
+     "price": "$210",
+     "desc": "",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "Compute",
+       "v": "Dedicated · 4 vCPUs"
+      },
+      {
+       "k": "Memory",
+       "v": "16 GB"
+      },
+      {
+       "k": "Connections: Direct",
+       "v": "240"
+      },
+      {
+       "k": "Connections: Pooler",
+       "v": "1,000"
+      }
+     ],
+     "features": [
+      "Dedicated · 4 vCPUs",
+      "16 GB memory",
+      "Direct 240",
+      "Pooler 1,000"
+     ]
+    },
+    {
+     "name": "2XL",
+     "price": "$410",
+     "desc": "",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "Compute",
+       "v": "Dedicated · 8 vCPUs"
+      },
+      {
+       "k": "Memory",
+       "v": "32 GB"
+      },
+      {
+       "k": "Connections: Direct",
+       "v": "380"
+      },
+      {
+       "k": "Connections: Pooler",
+       "v": "1,500"
+      }
+     ],
+     "features": [
+      "Dedicated · 8 vCPUs",
+      "32 GB memory",
+      "Direct 380",
+      "Pooler 1,500"
+     ]
+    },
+    {
+     "name": "4XL",
+     "price": "$960",
+     "desc": "",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "Compute",
+       "v": "Dedicated · 16 vCPUs"
+      },
+      {
+       "k": "Memory",
+       "v": "64 GB"
+      },
+      {
+       "k": "Connections: Direct",
+       "v": "480"
+      },
+      {
+       "k": "Connections: Pooler",
+       "v": "3,000"
+      }
+     ],
+     "features": [
+      "Dedicated · 16 vCPUs",
+      "64 GB memory",
+      "Direct 480",
+      "Pooler 3,000"
+     ]
+    },
+    {
+     "name": "8XL",
+     "price": "$1,870",
+     "desc": "",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "Compute",
+       "v": "Dedicated · 32 vCPUs"
+      },
+      {
+       "k": "Memory",
+       "v": "128 GB"
+      },
+      {
+       "k": "Connections: Direct",
+       "v": "490"
+      },
+      {
+       "k": "Connections: Pooler",
+       "v": "6,000"
+      }
+     ],
+     "features": [
+      "Dedicated · 32 vCPUs",
+      "128 GB memory",
+      "Direct 490",
+      "Pooler 6,000"
+     ]
+    },
+    {
+     "name": "12XL",
+     "price": "$2,800",
+     "desc": "",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "Compute",
+       "v": "Dedicated · 48 vCPUs"
+      },
+      {
+       "k": "Memory",
+       "v": "192 GB"
+      },
+      {
+       "k": "Connections: Direct",
+       "v": "500"
+      },
+      {
+       "k": "Connections: Pooler",
+       "v": "9,000"
+      }
+     ],
+     "features": [
+      "Dedicated · 48 vCPUs",
+      "192 GB memory",
+      "Direct 500",
+      "Pooler 9,000"
+     ]
+    },
+    {
+     "name": "16XL",
+     "price": "$3,730",
+     "desc": "",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "Compute",
+       "v": "Dedicated · 64 vCPUs"
+      },
+      {
+       "k": "Memory",
+       "v": "256 GB"
+      },
+      {
+       "k": "Connections: Direct",
+       "v": "500"
+      },
+      {
+       "k": "Connections: Pooler",
+       "v": "12,000"
+      }
+     ],
+     "features": [
+      "Dedicated · 64 vCPUs",
+      "256 GB memory",
+      "Direct 500",
+      "Pooler 12,000"
+     ]
+    }
+   ],
+   "blurb": "Every project on the Supabase Platform comes with its own dedicated Postgres instance. Select the compute size that fits your needs."
+  }
+ ],
+ "about": {
+  "title": "About Supabase",
+  "body": "Paid plans include $10/mo in compute credits, enough to cover one Micro instance."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Plans, compute sizes, prices and copy",
+    "url": "https://supabase.com/pricing"
+   },
+   {
+    "what": "Logo: the site's own inline SVG (viewBox 0 0 581 113), unedited except the wordmark fill currentColor, written as #030303, the text colour the page draws",
+    "url": "https://supabase.com/pricing"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01 (oklch values converted to sRGB in the browser): text #030303, page #fdfdfd, secondary #696969, button #0e7e4e text #fafcfb radius 9.7px, border 8% of text colour, h1 Manrope 500, body Inter",
+    "url": "https://supabase.com/pricing"
+   },
+   {
+    "what": "Font files Inter and Manrope latin woff2 served by supabase.com, copied unmodified (variable files) to public/brandfonts/supabase with the OFL texts",
+    "url": "https://supabase.com/_next/static/media/e4af272ccee01ff0-s.p.woff2"
+   }
+  ],
+  "missing": [
+   "no photo: the pricing page has no product photos",
+   "the >16XL compute size (Contact Us) is left out",
+   "only the plan cards and the compute table are built; the database, storage and auth feature comparison tables are not",
+   "the FAQ is the page's compute-credits sentence, other FAQ answers were not read",
+   "font files are served variable files and are named -var, weights not individually verified"
+  ]
+ },
+ "support": {
+  "title": "FAQ",
+  "faq": [
+   {
+    "q": "Do paid plans include compute credits?",
+    "a": "Paid plans include $10/mo in compute credits, enough to cover one Micro instance."
+   }
+  ]
+ }
+}

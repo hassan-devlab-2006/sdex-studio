@@ -1,0 +1,93 @@
+{
+ "id": "em_sherif",
+ "domain": "restaurants",
+ "name": "Em Sherif",
+ "country": "LB",
+ "site": "https://www.emsherif.com/",
+ "blurb": "Em Sherif: fine Lebanese dining from Beirut - restaurant, cafe, sea cafe and deli concepts.",
+ "mode": "reserve",
+ "verified": "partial",
+ "note": "Concept and offering details from the official homepage (loaded 1 Dec 2026). No menu with prices is published there, so dish-level detail is limited to what the Deli description names. No prices, no logo file found.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#292928",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#f2f0ea",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "serif",
+  "caps": false,
+  "variant": "dark"
+ },
+ "logo": {
+  "text": "EM SHERIF"
+ },
+ "hero": {
+  "headline": "A celebration of Lebanese dining",
+  "sub": "Restaurant, cafe, sea cafe and deli - Lebanese culinary heritage.",
+  "cta": "Reserve a table",
+  "cta2": "The experiences"
+ },
+ "categories": [
+  {
+   "title": "Named on the official site (Deli offerings)",
+   "items": [
+    {
+     "name": "Plats du jour",
+     "price": "",
+     "desc": "Daily dishes at Em Sherif Deli.",
+     "v": false
+    },
+    {
+     "name": "Sandwiches and salads",
+     "price": "",
+     "desc": "Deli sandwiches, salads and small bites.",
+     "v": false
+    },
+    {
+     "name": "Sweet treats",
+     "price": "",
+     "desc": "Deli desserts and sweet treats.",
+     "v": false
+    },
+    {
+     "name": "House-made Mouneh",
+     "price": "",
+     "desc": "Pantry mouneh corner at the Deli.",
+     "v": false
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Em Sherif Deli Beirut",
+   "address": "Starco building, Downtown Beirut, Lebanon",
+   "hours": "See emsherif.com"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Em Sherif celebrates Lebanese culinary traditions through four concepts: Restaurant, Cafe, Sea Cafe and Deli. The first Em Sherif Deli opened in London's Harrods Food Hall in January 2022, then in Beirut's Starco building (from the official site)."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "concept descriptions and Deli offerings (official homepage)",
+    "url": "https://www.emsherif.com/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "menu and prices (not published)",
+   "product photos",
+   "brand colours (dark neutral used)"
+  ]
+ }
+}

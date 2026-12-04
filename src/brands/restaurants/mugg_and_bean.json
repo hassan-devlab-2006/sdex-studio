@@ -1,0 +1,1036 @@
+{
+ "id": "mugg_and_bean",
+ "domain": "restaurants",
+ "name": "Mugg & Bean",
+ "country": "ZA",
+ "site": "https://www.muggandbean.co.za/",
+ "blurb": "Mugg & Bean: South African family restaurant with all-day breakfast, burgers and coffee.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the fastfoodmenu.co.za Mugg and Bean page (2026 capture), loaded 1 Dec 2026; prices stay in the data and vary by branch.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1d1d1d",
+  "mute": "#5c5c5c",
+  "line": "#e8e4de",
+  "card": "#ffffff",
+  "accent": "#7a2e1d",
+  "accentFg": "#ffffff",
+  "navBg": "#2b1a14",
+  "navInk": "#ffffff",
+  "heroBg": "#f6efe6",
+  "heroInk": "#2b1a14",
+  "radius": "8px",
+  "font": "serif",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "MUGG & BEAN"
+ },
+ "hero": {
+  "headline": "All-day breakfast and coffee",
+  "sub": "Full menu with prices.",
+  "cta": "Order now",
+  "cta2": "See the menu"
+ },
+ "categories": [
+  {
+   "title": "Menu Highlights",
+   "items": [
+    {
+     "name": "Coffee",
+     "price": "R27.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "All-Day Breakfast",
+     "price": "R33.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sandwiches",
+     "price": "R55.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Gourmet Burgers",
+     "price": "R85.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Starters & Light Meals",
+     "price": "R34.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baked Goods",
+     "price": "R34.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Drinks",
+     "price": "R23.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cold Drinks",
+     "price": "R25.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smoothies & Milkshakes",
+     "price": "R31.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Coffee",
+   "items": [
+    {
+     "name": "Americano",
+     "price": "R31.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caffe Latte",
+     "price": "R36.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caffe Mocha",
+     "price": "R38.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cafe Creme",
+     "price": "R31.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dirty Chai Cappuccino",
+     "price": "R35.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dirty Chai Cappuccino",
+     "price": "R47.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Espresso",
+     "price": "R27.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Espresso Doppio",
+     "price": "R30.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Flat White Cappuccino",
+     "price": "R33.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "All-Day Breakfast",
+   "items": [
+    {
+     "name": "Avo & Rainbow Slaw Toast",
+     "price": "R50.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon & Egg Toast",
+     "price": "R48.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "California Omelette",
+     "price": "R96.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Liver Croissant",
+     "price": "R64.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Eggs on Toast",
+     "price": "R33.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mighty Morning Croissant",
+     "price": "R77.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "M&B On-The-Go",
+     "price": "R52.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Power Oats",
+     "price": "R56.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rancheros Omelette",
+     "price": "R98.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Salmon Trout Eggs Benedict",
+     "price": "R116.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smashed Avo & Egg on Toast",
+     "price": "R48.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "South African Farm",
+     "price": "R110.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Benedict Bowl",
+     "price": "R102.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Big Ben",
+     "price": "R102.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Classic Eggs Benedict",
+     "price": "R78.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Country-Style",
+     "price": "R100.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Famous One",
+     "price": "R82.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The M&B Classic",
+     "price": "R70.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tropical Breakfast",
+     "price": "R71.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Salad Bowls",
+   "items": [
+    {
+     "name": "Chicken & Sesame Salad Bowl",
+     "price": "R65.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kasbah Salad Bowl",
+     "price": "R68.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mexican Chicken & Charred Corn Salad Bowl",
+     "price": "R68.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Monte Cristo Salad Bowl",
+     "price": "R82.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Moroccan Butternut & Chickpea Salad Bowl",
+     "price": "R45.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Thai Rainbow Beef Salad Bowl",
+     "price": "R73.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sandwiches & Toasted Sandwiches",
+   "items": [
+    {
+     "name": "Alabama Chicken Panino Sandwich",
+     "price": "R91.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Back Bacon & Cheddar Cheese Toasted Sandwich",
+     "price": "R66.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Back Bacon & Egg Toasted Sandwich",
+     "price": "R70.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Back Bacon, Feta, Mozzarella & Avo Toasted Sandwich",
+     "price": "R75.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheddar Cheese & Tomato Toasted Sandwich",
+     "price": "R55.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheese Steak, Bacon & Avo Toasted Sandwich",
+     "price": "R93.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chickpea, Spinach & Egg-Free Mayo Toasted Sandwich",
+     "price": "R58.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Mayo & Mozzarella Toasted Sandwich",
+     "price": "R73.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Mayo Toasted Sandwich",
+     "price": "R63.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cubano Sandwich",
+     "price": "R96.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hickory Ham, Cheddar Cheese & Tomato Toasted Sandwich",
+     "price": "R67.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Jalapeño, Bacon & Cheese Toasted Sandwich",
+     "price": "R87.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Muffuletta Sandwich",
+     "price": "R101.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Reuben Sandwich",
+     "price": "R115.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Gourmet Burgers",
+   "items": [
+    {
+     "name": "BBQ Gourmet Burger",
+     "price": "R85.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Daddy Gourmet Burger",
+     "price": "R120.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bombay Gourmet Burger",
+     "price": "R97.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheeky Chickpea Gourmet Burger",
+     "price": "R95.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Satay Gourmet Burger",
+     "price": "R95.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Avo, Bacon & Feta Gourmet Burger",
+     "price": "R110.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Starters & Light Meals",
+   "items": [
+    {
+     "name": "Buffalo Spicy Wings",
+     "price": "R75.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buttermilk Fried Chicken",
+     "price": "R53.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Quesadilla",
+     "price": "R45.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chipotle Chicken Livers",
+     "price": "R53.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Sesame Chicken Noodle Bowl",
+     "price": "R63.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Rump Steak",
+     "price": "R175.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Halloumi Fries",
+     "price": "R63.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mac & Cheese",
+     "price": "R84.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mexican Street Corn Fritters",
+     "price": "R43.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mini Hasselback Potatoes",
+     "price": "R43.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Nachitos",
+     "price": "R53.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pit Boss BBQ Grill",
+     "price": "R161.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rib & Wing Combo",
+     "price": "R145.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smoky BBQ Pork Belly Rashers",
+     "price": "R75.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smoky BBQ Spare Ribs",
+     "price": "R155.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Southern Deep-Fried Onion Rings",
+     "price": "R34.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sweet Spicy Wings & BBQ Rump",
+     "price": "R183.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tangled Thai Vegetables Noodle Bowl",
+     "price": "R62.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tomato & Basil Soup",
+     "price": "R64.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Welsh Rarebit Crumbed Chicken",
+     "price": "R118.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Baked Goods & Desserts",
+   "items": [
+    {
+     "name": "Butter Croissant",
+     "price": "R50.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheesecake or Decadent Cake Slice",
+     "price": "R56.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemon Meringue Slice",
+     "price": "R56.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "M&B Famous Giant Muffin",
+     "price": "R43.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "M&B Giant Choc Chip Cookie",
+     "price": "R34.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New Orleans French Toast",
+     "price": "R66.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pie & Tart Slice",
+     "price": "R57.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rich Chocolate Decadent Cake Slice",
+     "price": "R56.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Scone",
+     "price": "R42.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Hot Drinks",
+   "items": [
+    {
+     "name": "Bottomless House Blend Coffee",
+     "price": "R34.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Brewed Leaf Tea",
+     "price": "R32.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caribbean Caffe Mocha",
+     "price": "R43.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chino Muggachino",
+     "price": "R45.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Muggachino",
+     "price": "R47.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Caffe Mocha",
+     "price": "R35.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Chai",
+     "price": "R38.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Decadent Latte",
+     "price": "R48.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Green Matcha Latte",
+     "price": "R36.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Chocolate",
+     "price": "R39.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mocha Muggachino",
+     "price": "R45.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Red Cappuccino",
+     "price": "R33.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Red Espresso",
+     "price": "R23.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Red Latte",
+     "price": "R40.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rooibos Tea",
+     "price": "R25.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Serious Red Cappuccino",
+     "price": "R35.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Vegan Hot Chocolate",
+     "price": "R57.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Cold Drinks & Refreshers",
+   "items": [
+    {
+     "name": "American Iced Coffee",
+     "price": "R47.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Berry & Mango",
+     "price": "R40.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blood Orange, Honey & Basil",
+     "price": "R42.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bottomless Blood Orange Gingerade",
+     "price": "R45.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bottomless Iced-Brewed Coffee",
+     "price": "R41.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bottomless Lemonade",
+     "price": "R43.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bottomless Refreshing Berry Iced Tea",
+     "price": "R43.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bottomless Wildberry Fizz",
+     "price": "R43.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Frozen Mocha Coffee",
+     "price": "R47.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Iced Tea",
+     "price": "R30.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mineral Water",
+     "price": "R25.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Soda Drinks",
+     "price": "R30.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sugar-Free Soda Drinks",
+     "price": "R29.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tumeric Ginerade",
+     "price": "R32.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Smoothies, Juices & Milkshakes",
+   "items": [
+    {
+     "name": "Double Thick Milkshake (Small)",
+     "price": "R31.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Thick Milkshake (Medium)",
+     "price": "R40.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Thick Milkshake (Tall)",
+     "price": "R43.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fruit Juice (Small)",
+     "price": "R31.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fruit Juice (Medium)",
+     "price": "R32.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fruit Juice (Tall)",
+     "price": "R36.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mixed Berry Smoothie",
+     "price": "R50.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Orange Smoothie",
+     "price": "R40.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Peanut Butter & Banana Smoothie",
+     "price": "R48.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spinach, Chia & Mint Smoothie",
+     "price": "R38.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Breakfast (Classic)",
+   "items": [
+    {
+     "name": "Calories",
+     "price": "R520",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Protein",
+     "price": "R22",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carbs",
+     "price": "R48",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fat",
+     "price": "R26",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Burger Meal",
+   "items": [
+    {
+     "name": "Calories",
+     "price": "R780",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Protein",
+     "price": "R35",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fat",
+     "price": "R42",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Coffee (Cappuccino)",
+   "items": [
+    {
+     "name": "Calories",
+     "price": "R120",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carbs",
+     "price": "R10",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Hours",
+   "items": [
+    {
+     "name": "Monday",
+     "price": "R07",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tuesday",
+     "price": "R07",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wednesday",
+     "price": "R07",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Thursday",
+     "price": "R07",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Friday",
+     "price": "R07",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Saturday",
+     "price": "R07",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sunday",
+     "price": "R07",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Mugg & Bean",
+   "address": "See the brand site for restaurants",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Mugg & Bean is a restaurant brand serving the menu listed below."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (2026)",
+    "url": "https://www.fastfoodmenu.co.za/mugg-and-bean/menu-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.muggandbean.co.za/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (site palette used)"
+  ]
+ }
+}

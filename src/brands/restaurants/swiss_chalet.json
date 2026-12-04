@@ -1,0 +1,475 @@
+{
+  "id": "swiss_chalet",
+  "domain": "restaurants",
+  "name": "Swiss Chalet",
+  "country": "CA",
+  "site": "https://www.swisschalet.com/",
+  "blurb": "Swiss Chalet: Canada's famous rotisserie chicken since 1954 - Quarter Chicken Dinners, BBQ back ribs and Chalet sauce",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names, brand-written descriptions and photos from the official delivery menu swisschalet.com/en/menu/delivery.html (CDN originals at 1024x768). The menu shows calories but no prices, so all items are unpriced. Departments use the menu's own section names; ribs merge the menu's rib entrées and rib-and-wing combos, and the two ribs-and-wings Party PAKs sit under Family & Party PAKs. The promo prefix 'NEW!' is stripped from the item names it badges. Dropped: all 'Festive Special' items (seasonal); the deals/NHL promo sections; beverages; the Kids section (its fourth photo, Kids Mac & Cheese, carries a baked promo badge, leaving too few clean photos); 14 items whose site photos carry a baked red 'NEW' badge (Four Cheese Spinach Dip, Loaded Perogies, Crispy Chicken Sandwich, Chicken Caesar Wrap, Chicken BLT, Toffee Cheesecake, Cookies & Creme Cheesecake, Mac & Cheese, Loaded Baked Potato, Loaded Mashed Potatoes, Loaded Fries, Market Veg with Cheese Sauce, Cheese Sauce, Kids Mac & Cheese); family-size soup variants, 'Wings 15 Pieces', 'Quarter Chicken Dinner - White Meat', 'Wings & Third Rack Combo', 'Lemon Meringue Pie', 'Hearty Vegetable Pot Pie', 'Fiesta Salad' and the duplicate 'Caesar Salad' (near-duplicates/count); 'BBQ Back Ribs & Wings Party PAK Deluxe' (baked 'NEW' badge top-left) and 'Chicken & Wings Family PAK' (count). Hero is the menu CDN's Half Chicken Dinner photo 4051709 (not used by any included item).",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#231f20",
+    "mute": "#6b6b6b",
+    "line": "#eeeae6",
+    "card": "#ffffff",
+    "accent": "#ee1d23",
+    "accentFg": "#ffffff",
+    "navBg": "#141414",
+    "navInk": "#ffffff",
+    "heroBg": "#f4f1ec",
+    "heroInk": "#231f20",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "headFont": "RadionB, Anton, Roboto, sans-serif",
+    "headWeight": "400"
+  },
+  "logo": {
+    "text": "Swiss Chalet",
+    "image": "/brandlogos/swiss_chalet.png"
+  },
+  "hero": {
+    "headline": "Canada's Famous Rotisserie Chicken",
+    "sub": "Our Quarter Chicken Dinner plate has been a Canadian favourite for generations and we continue to be Always So Good For So Little!",
+    "image": "/brandimg/swiss_chalet/hero.webp",
+    "cta": "See the menu",
+    "cta2": "Find a location"
+  },
+  "about": {
+    "title": "About Swiss Chalet",
+    "body": "Our Quarter Chicken Dinner plate has been a Canadian favourite for generations and we continue to be Always So Good For So Little!"
+  },
+  "nav": [
+    {
+      "label": "Menus",
+      "go": "https://www.swisschalet.com/en/menu.html"
+    },
+    {
+      "label": "Locations",
+      "go": "https://www.swisschalet.com/en/locations.html"
+    },
+    {
+      "label": "Gift Cards",
+      "go": "https://www.swisschalet.com/en/giftcards.html"
+    },
+    {
+      "label": "Specials & Deals",
+      "go": "https://www.swisschalet.com/en/specials.html"
+    }
+  ],
+  "categories": [
+    {
+      "title": "Starters",
+      "items": [
+        {
+          "name": "Chicken Broccoli & Cheddar Soup",
+          "price": "",
+          "desc": "A bowl (12oz) of rich and creamy soup, loaded with our tender broccoli, real cheddar cheese and our famous Rotisserie Chicken. 250 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/000.webp",
+          "v": false
+        },
+        {
+          "name": "Cheese Perogies",
+          "price": "",
+          "desc": "Golden and crispy perogies filled with cheese and potato, served with zesty cajun sauce for dipping. Or Make it Loaded by adding sour cream, bacon, cheese, and green onions for $1.50. (630 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/001.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Spring Rolls",
+          "price": "",
+          "desc": "Four spring rolls, made in-house with our famous Rotisserie Chicken and bell peppers. Served with tangy plum sauce. 570 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/002.webp",
+          "v": false
+        },
+        {
+          "name": "Garlic Cheese Loaf",
+          "price": "",
+          "desc": "A warm oven-baked loaf stuffed with melted cheese, topped with green onions, tomatoes, and drizzled in a warm garlic sauce. 650 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/003.webp",
+          "v": false
+        },
+        {
+          "name": "Poutine",
+          "price": "",
+          "desc": "Fresh-cut fries piled high with cheese curds smothered in your choice of our homestyle gravy, or our Signature Chalet Sauce. 580-600 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/004.webp",
+          "v": false
+        },
+        {
+          "name": "Chalet Chicken Soup",
+          "price": "",
+          "desc": "Made fresh daily with our famous Rotisserie Chicken, garden vegetables and tender noodles in a savoury chicken broth. 180 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/005.webp",
+          "v": false
+        },
+        {
+          "name": "Garden Salad",
+          "price": "",
+          "desc": "A medley of fresh mixed lettuce, tomatoes, carrots, red cabbage and cucumbers, with your choice of dressing. 110-240 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/006.webp",
+          "v": false
+        },
+        {
+          "name": "Caesar Salad",
+          "price": "",
+          "desc": "Fresh romaine lettuce tossed with our classic Caesar dressing and topped with crispy bacon, jumbo croutons, and shaved Parmesan. 370 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/007.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Rotisserie Chicken",
+      "items": [
+        {
+          "name": "Quarter Chicken Dinner",
+          "price": "",
+          "desc": "Enjoy a leg of our famous slow-roasted Rotisserie Chicken, served with our Signature Chalet Dipping Sauce, a dinner roll, and your choice of side (51 g of protein per 620 Cals). NEW! Glaze your chicken with a burst of flavour! We'll brush your chicken with your choice of Honey Garlic or Sweet Thai Chili sauce, and finish it on the grill. Served with extra sauce for dipping. 670-1010 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/008.webp",
+          "v": false
+        },
+        {
+          "name": "Double Leg Dinner",
+          "price": "",
+          "desc": "Enjoy two legs of our famous slow-roasted Rotisserie Chicken, served with our Signature Chalet Dipping Sauce, a dinner roll, and your choice of side (98 g of protein per 1050 Cals). NEW! Glaze your chicken with a burst of flavour! We'll brush your chicken with your choice of Honey Garlic or Sweet Thai Chili sauce, and finish it on the grill. Served with extra sauce for dipping. (1100-1440 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/009.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken & Third Rack Combo",
+          "price": "",
+          "desc": "The best of both! A quarter of our famous Rotisserie Chicken and a third rack of BBQ Back Ribs, basted in your choice of NEW! Apple Butter BBQ, Smoky BBQ, or Honey Garlic sauce. Served with our Signature Chalet Dipping Sauce, creamy coleslaw, a dinner roll, your choice of side. (1230-1850 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/010.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken & Half Rack Combo",
+          "price": "",
+          "desc": "The best of both! A quarter of our famous Rotisserie Chicken and a half rack of BBQ Back Ribs, basted in your choice of NEW! Apple Butter BBQ, Smoky BBQ, or Honey Garlic sauce. Served with our Signature Chalet Dipping Sauce, creamy coleslaw, a dinner roll, your choice of side. (1370-1970 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/011.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "BBQ Ribs",
+      "items": [
+        {
+          "name": "Half Rack BBQ Back Ribs",
+          "price": "",
+          "desc": "A half rack of our BBQ Back Ribs, basted in your choice of NEW! Apple Butter BBQ, Smoky BBQ or Honey Garlic sauce. Served with creamy coleslaw, a dinner roll, and your choice of side. 1000-1630 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/012.webp",
+          "v": false
+        },
+        {
+          "name": "Full Rack BBQ Back Ribs",
+          "price": "",
+          "desc": "A full rack of our BBQ Back Ribs, basted in your choice of NEW! Apple Butter BBQ, Smoky BBQ or Honey Garlic sauce. Served with creamy coleslaw, a dinner roll, and your choice of side. (1420-1780 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/013.webp",
+          "v": false
+        },
+        {
+          "name": "Third Rack BBQ Back Ribs",
+          "price": "",
+          "desc": "A third rack of our BBQ Back Ribs, basted in your choice of NEW! Apple Butter BBQ, Smoky BBQ or Honey Garlic sauce. Served with creamy coleslaw, a dinner roll, and your choice of side. 780-1400 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/014.webp",
+          "v": false
+        },
+        {
+          "name": "Wings & Half Rack Combo",
+          "price": "",
+          "desc": "A Half Rack of BBQ Back Ribs and 5 wings tossed in your favourite sauce. Served with creamy coleslaw, a dinner roll, and your choice of side. 1280-1770 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/015.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Bowls & More",
+      "items": [
+        {
+          "name": "Chicken Stir Fry Bowl",
+          "price": "",
+          "desc": "Our famous Stir Fry just got better! Rotisserie Chicken sauteed in teriyaki sauce with a hint of sweet chili with broccoli, carrots, bell peppers, onions, and celery, topped with crispy tortilla strips and green onions. Served over rice. 1080 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/016.webp",
+          "v": false
+        },
+        {
+          "name": "Vegetable Teriyaki Stir Fry Bowl",
+          "price": "",
+          "desc": "Our famous Stir Fry just got better! Sauteed in teriyaki sauce with a hint of sweet chili with broccoli, carrots, bell peppers, onions, and celery, topped with crispy tortilla strips and green onions. Served over rice. 900 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/017.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Greek Salad",
+          "price": "",
+          "desc": "Fresh lettuce, cucumber, tomatoes, kalamata olives, and red onion in a creamy Greek dressing. Topped with feta cheese, and your choice of seasoned Rotisserie Chicken or Crispy Chicken. (1160-1190 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/018.webp",
+          "v": false
+        },
+        {
+          "name": "Greek Salad",
+          "price": "",
+          "desc": "Fresh lettuce, cucumber, tomatoes, kalamata olives, and red onion in a creamy Greek dressing. Topped with feta cheese. (800 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/019.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Fiesta Salad",
+          "price": "",
+          "desc": "Fresh romaine lettuce, diced avocado, beans, corn, tomatoes, and red onions, tossed in our creamy Southwest dressing. Topped with shredded cheese, crispy tortilla strips, a dollop of sour cream, and your choice of seasoned Rotisserie Chicken or Crispy Chicken. Served with a garnish of lime. (1090-1120 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/020.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Caesar Salad",
+          "price": "",
+          "desc": "Fresh romaine lettuce, tossed with our classic Caesar dressing and topped with crispy bacon, jumbo croutons, Parmesan cheese, and your choice of Rotisserie Chicken or Crispy Chicken. (1040-1100 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/021.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Quesadilla",
+          "price": "",
+          "desc": "Cajun seasoned Rotisserie Chicken mixed with cheese, tomatoes, and green onions, baked in a flour tortilla. Served with your choice of side, with sour cream and salsa for dipping. (970-1310 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/022.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Pot Pie",
+          "price": "",
+          "desc": "Enjoy our famous slow-roasted Rotisserie Chicken in a rich, creamy sauce and topped with a light flaky pastry. Served with a dinner roll and your choice of side. (880-1220 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/023.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Handhelds",
+      "items": [
+        {
+          "name": "Rotisserie Chicken Club Wrap",
+          "price": "",
+          "desc": "Our famous Rotisserie Chicken, Swiss cheese, crispy bacon, fresh lettuce, tomato, and Garlic Mesquite mayo, wrapped in a flour tortilla. Served chilled with our Signature Chalet Dipping Sauce, and your choice of side. (780 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/024.webp",
+          "v": false
+        },
+        {
+          "name": "Rotisserie Chicken on a Bun",
+          "price": "",
+          "desc": "Our Famous Rotisserie Chicken served hot on a toasted bun, with our Signature Chalet Dipping Sauce and your choice of side. (580 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/025.webp",
+          "v": false
+        },
+        {
+          "name": "Hot Rotisserie Chicken Sandwich",
+          "price": "",
+          "desc": "Rotisserie Chicken served hot and smothered in homestyle gravy. Served with our Signature Chalet Dipping Sauce, and two sides. 700-1040 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/026.webp",
+          "v": false
+        },
+        {
+          "name": "Bacon Cheeseburger",
+          "price": "",
+          "desc": "Grilled to order with crispy bacon and cheddar cheese on a toasted bun. Topped with fresh lettuce, red onion, tomato, pickles, and mayo. (730-1070 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/027.webp",
+          "v": false
+        },
+        {
+          "name": "Veggie Burger",
+          "price": "",
+          "desc": "A vegetarian patty on a toasted bun, topped with fresh lettuce, red onion, tomato, pickles, and mayo. Served with your choice of side. (530-870 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/028.webp",
+          "v": false
+        },
+        {
+          "name": "Classic Burger",
+          "price": "",
+          "desc": "Grilled to order on a toasted bun. Topped with fresh lettuce, red onion, tomato, pickles, and mayo. Served with your choice of side. (590-930 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/029.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Wings & Tenders",
+      "items": [
+        {
+          "name": "Wings 10 Pieces",
+          "price": "",
+          "desc": "Ten Chicken Wings tossed in your choice of sauce. (870-1040 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/030.webp",
+          "v": false
+        },
+        {
+          "name": "Wings Dinner 8 Pieces",
+          "price": "",
+          "desc": "Eight of our Chicken Wings tossed in your choice of sauce. Served with our Signature Chalet Dipping Sauce, creamy coleslaw, and your choice of side. (840-1350 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/031.webp",
+          "v": false
+        },
+        {
+          "name": "Wings Dinner 12 Pieces",
+          "price": "",
+          "desc": "Twelve of our Chicken Wings tossed in your choice of sauce. Served with our Signature Chalet Dipping Sauce, creamy coleslaw, and your choice of side. (1160-1760 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/032.webp",
+          "v": false
+        },
+        {
+          "name": "Crispy Chicken Tenders",
+          "price": "",
+          "desc": "Five crispy chicken tenders served with your choice of side, a dinner roll, our signature Chalet Dipping sauce, and your choice of Plum, BBQ or Buffalo Dipping Sauce. (870-1229 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/033.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Family & Party PAKs",
+      "items": [
+        {
+          "name": "Deluxe Family PAK",
+          "price": "",
+          "desc": "New and improved! A Whole Rotisserie Chicken served with your choice of 4 sides, 4 dinner rolls, 12oz Signature Chalet Dipping Sauce, PLUS! your choice of Spring Rolls or Perogies AND 10 Mini Donuts - perfect for sharing. 1000-1360 Cals/Serving; serves 4Order this item",
+          "image": "/brandimg/swiss_chalet/034.webp",
+          "v": false
+        },
+        {
+          "name": "Classic Family PAK",
+          "price": "",
+          "desc": "A whole Rotisserie Chicken served with your choice of 4 individual sides, 4 dinner rolls, and 12oz Signature Chalet dipping sauce. NEW! Glaze your chicken with a burst of flavour! We'll brush your whole chicken with your choice of Honey Garlic or Sweet Thai Chili sauce, and finish it on the grill. Served with extra sauce for dipping. (620-960 Cals/serving; serves 4)Order this item",
+          "image": "/brandimg/swiss_chalet/035.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken & Back Ribs Family PAK",
+          "price": "",
+          "desc": "A whole Rotisserie Chicken and half rack BBQ Back Ribs served with your choice of 4 individual sides, 4 dinner rolls, and 12oz Signature Chalet dipping sauce. NEW! Glaze your chicken with a burst of flavour! We'll brush your whole chicken with your choice of Honey Garlic or Sweet Thai Chili sauce, and finish it on the grill. Served with extra sauce for dipping. (800-1140 Cals/serving; serves 4)Order this item",
+          "image": "/brandimg/swiss_chalet/036.webp",
+          "v": false
+        },
+        {
+          "name": "BBQ Back Ribs & Wings Party PAK",
+          "price": "",
+          "desc": "Full Rack of fall-off-the-bone BBQ Back Ribs & 10 wing pieces tossed in your choice of sauce. (1130-1230 Cals/serving; serves 2)Order this item",
+          "image": "/brandimg/swiss_chalet/037.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Desserts",
+      "items": [
+        {
+          "name": "Strawberry Cheesecake",
+          "price": "",
+          "desc": "Creamy vanilla cheesecake with a graham cracker crust, topped with sweet and delicious strawberry sauce. (670 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/038.webp",
+          "v": false
+        },
+        {
+          "name": "Apple Pie",
+          "price": "",
+          "desc": "A golden pie crust filled with crisp apples. 480 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/039.webp",
+          "v": false
+        },
+        {
+          "name": "Mini-Donuts",
+          "price": "",
+          "desc": "10 golden brown mini donuts tossed in cinnamon sugar, and served with caramel sauce for dipping. (930 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/040.webp",
+          "v": false
+        },
+        {
+          "name": "Coconut Cream Pie",
+          "price": "",
+          "desc": "A thick and creamy coconut filling topped with whipped cream and finished with toasted coconut. (550 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/041.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Extra Sides",
+      "items": [
+        {
+          "name": "Fresh-Cut Fries",
+          "price": "",
+          "desc": "Add an extra side of our famous fresh-cut fries 330 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/042.webp",
+          "v": false
+        },
+        {
+          "name": "Oven-Baked Potato",
+          "price": "",
+          "desc": "Add an extra Oven Baked Potato on the side. 390 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/043.webp",
+          "v": false
+        },
+        {
+          "name": "Creamy Mashed Potatoes",
+          "price": "",
+          "desc": "Add an extra side of creamy Mashed Potatoes. 230 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/044.webp",
+          "v": false
+        },
+        {
+          "name": "Market Vegetables",
+          "price": "",
+          "desc": "A fresh medley of broccoli, cauliflower, and carrots. 50 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/045.webp",
+          "v": false
+        },
+        {
+          "name": "Creamy Coleslaw",
+          "price": "",
+          "desc": "Add an extra side of our Creamy Coleslaw. 190 CalsOrder this item",
+          "image": "/brandimg/swiss_chalet/046.webp",
+          "v": false
+        },
+        {
+          "name": "Chalet Dipping Sauce (32 OZ.)",
+          "price": "",
+          "desc": "Chalet Dipping Sauce (32 OZ.) (250 Cals)Order this item",
+          "image": "/brandimg/swiss_chalet/047.webp",
+          "v": false
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "sources": [
+      {
+        "what": "menu item names, descriptions, per-item photos (1024x768 CDN originals)",
+        "url": "https://www.swisschalet.com/en/menu/delivery.html"
+      },
+      {
+        "what": "hero photo (Half Chicken Dinner, menu CDN 4051709, not an included item)",
+        "url": "https://cdn.swisschalet.com/static_images/swiss2x/1024x768/4051709.jpg"
+      },
+      {
+        "what": "hero headline (homepage h1) + hero sub/about sentence (verbatim homepage copy)",
+        "url": "https://www.swisschalet.com/en.html"
+      },
+      {
+        "what": "logo (site header file, white wordmark for dark nav)",
+        "url": "https://www.swisschalet.com/content/cara/swisschalet.thumb.319.319.png"
+      },
+      {
+        "what": "nav labels + links, accent red #ee1d23, near-black navbar rgba(0,0,0,0.9), font stacks (RadionB/Roboto)",
+        "url": "https://www.swisschalet.com/etc/designs/cara/swisschalet/clientlibs.min.css"
+      }
+    ],
+    "missing": [
+      "RadionB display webfont (commercial, licence not verifiable as open; not shipped). Anton (OFL) shipped in brandfonts as the display fallback and Roboto (Apache 2.0) as the body face, matching the site's own CSS stacks; RadionB named first in headFont."
+    ]
+  },
+  "locations": []
+}

@@ -1,0 +1,343 @@
+{
+  "id": "nykaa",
+  "domain": "beauty",
+  "name": "Nykaa",
+  "country": "India",
+  "site": "https://www.nykaa.com/",
+  "blurb": "Beauty and lifestyle retail",
+  "currency": "INR",
+  "verified": "yes",
+  "note": "All 12 products with names, prices, discounts, ratings and photos captured from nykaa.com category pages (skin, hair, makeup) on 2026-12-01 with the declared ForgeBot UA; about copy from nykaa.com/who_are_we; logo from Wikimedia Commons.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#001325",
+    "mute": "#595e63",
+    "line": "#f3f3f3",
+    "card": "#ffffff",
+    "accent": "#e80071",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#001325",
+    "heroBg": "#001325",
+    "heroInk": "#ffffff",
+    "deal": "#068743",
+    "stock": "#068743",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "Inter",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/nykaa/Inter-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/nykaa/Inter-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "Nykaa",
+    "image": "/brandlogos/nykaa.svg"
+  },
+  "hero": {
+    "headline": "India's Leading Beauty & Lifestyle Company",
+    "sub": "Built on a vision to bring inspiration and joy to people everywhere, every day.",
+    "cta": "Shop now",
+    "cta2": "The Nykaa Story"
+  },
+  "promo": "Express shipping with great offers",
+  "departments": [
+    {
+      "title": "Skin",
+      "products": [
+        {
+          "name": "CeraVe Foaming Cleanser Face Wash For Oily Skin with Hyaluronic Acid, Ceramides & Niacinamide",
+          "price": "₹447",
+          "desc": "",
+          "v": true,
+          "brand": "CeraVe",
+          "oldPrice": "₹559",
+          "rating": "4.4",
+          "discount": "-20%",
+          "ratingCount": "31690",
+          "specs": [
+            [
+              "Customer ratings",
+              "4.4 out of 5 (31,690 ratings)"
+            ]
+          ],
+          "url": "https://www.nykaa.com/cerave-foaming-cleanser-face-wash-for-oily-skin-with-hyaluronic-acid-ceramides-niacinamide/p/13169474",
+          "image": "/brandimg/nykaa/ski01-cerave-foaming-cleanser-face-wash.webp"
+        },
+        {
+          "name": "Dot & Key Vitamin C + E Super Bright Sunscreen, SPF 50+ PA++++ In-Vivo Tested",
+          "price": "₹387",
+          "desc": "",
+          "v": true,
+          "brand": "Dot & Key",
+          "oldPrice": "₹445",
+          "rating": "4.3",
+          "discount": "-13%",
+          "ratingCount": "180717",
+          "specs": [
+            [
+              "Customer ratings",
+              "4.3 out of 5 (180,717 ratings)"
+            ]
+          ],
+          "url": "https://www.nykaa.com/dot-key-vitamin-c-e-face-sunscreen-with-spf-50-pa/p/13199519",
+          "image": "/brandimg/nykaa/ski02-dot-key-vitamin-c-e-super-bright-s.webp"
+        },
+        {
+          "name": "Clinique Moisture Surge 100h Auto-replenishing Hydrator (Moisturizer)",
+          "price": "₹3,000",
+          "desc": "",
+          "v": true,
+          "brand": "Clinique",
+          "oldPrice": "₹3,750",
+          "rating": "4.5",
+          "discount": "-20%",
+          "ratingCount": "83299",
+          "specs": [
+            [
+              "Customer ratings",
+              "4.5 out of 5 (83,299 ratings)"
+            ]
+          ],
+          "url": "https://www.nykaa.com/clinique-moisture-surge-100h-auto-replenishing-hydrator/p/1129289",
+          "image": "/brandimg/nykaa/ski03-clinique-moisture-surge-100h-auto.webp"
+        },
+        {
+          "name": "Anua Niacinamide 10 Txa 4 Serum, Brightening Korean Serum For Dark Spots & Hyperpigmentation",
+          "price": "₹1,700",
+          "desc": "",
+          "v": true,
+          "brand": "Anua",
+          "oldPrice": "₹2,000",
+          "rating": "4.3",
+          "discount": "-15%",
+          "ratingCount": "3664",
+          "specs": [
+            [
+              "Customer ratings",
+              "4.3 out of 5 (3,664 ratings)"
+            ]
+          ],
+          "url": "https://www.nykaa.com/anua-niacinamide-10-txa-4-serum/p/20736538",
+          "image": "/brandimg/nykaa/ski04-anua-niacinamide-10-txa-4-serum-br.webp"
+        }
+      ],
+      "icon": "droplet"
+    },
+    {
+      "title": "Hair",
+      "products": [
+        {
+          "name": "The Body Shop Ginger Anti-Dandruff Shampoo, For Dry, Flaky Scalps",
+          "price": "₹671",
+          "desc": "",
+          "v": true,
+          "brand": "The Body Shop",
+          "oldPrice": "₹895",
+          "rating": "4.4",
+          "discount": "-25%",
+          "ratingCount": "1839",
+          "specs": [
+            [
+              "Customer ratings",
+              "4.4 out of 5 (1,839 ratings)"
+            ]
+          ],
+          "url": "https://www.nykaa.com/the-body-shop-ginger-anti-dandruff-shampoo/p/25264",
+          "image": "/brandimg/nykaa/hai01-the-body-shop-ginger-anti-dandruff.webp"
+        },
+        {
+          "name": "The Body Shop Banana Nourishing Shampoo, Repairs Frizz, Organic Banana Puree",
+          "price": "₹1,061",
+          "desc": "",
+          "v": true,
+          "brand": "The Body Shop",
+          "oldPrice": "₹1,415",
+          "rating": "4.2",
+          "discount": "-25%",
+          "ratingCount": "5432",
+          "specs": [
+            [
+              "Customer ratings",
+              "4.2 out of 5 (5,432 ratings)"
+            ]
+          ],
+          "url": "https://www.nykaa.com/the-body-shop-banana-truly-nourishing-shampoo/p/269945",
+          "image": "/brandimg/nykaa/hai02-the-body-shop-banana-nourishing-sh.webp"
+        },
+        {
+          "name": "The Body Shop Banana Shampoo & Conditioner Combo",
+          "price": "₹1,958",
+          "desc": "",
+          "v": true,
+          "brand": "The Body Shop",
+          "oldPrice": "₹2,610",
+          "rating": "4.2",
+          "discount": "-25%",
+          "ratingCount": "7516",
+          "specs": [
+            [
+              "Customer ratings",
+              "4.2 out of 5 (7,516 ratings)"
+            ]
+          ],
+          "url": "https://www.nykaa.com/the-body-shop-banana-shampoo-conditioner-combo/p/6453230",
+          "image": "/brandimg/nykaa/hai03-the-body-shop-banana-shampoo-condi.webp"
+        },
+        {
+          "name": "The Body Shop Ginger Scalp Care Shampoo",
+          "price": "₹1,016",
+          "desc": "",
+          "v": true,
+          "brand": "The Body Shop",
+          "oldPrice": "₹1,195",
+          "rating": "4.4",
+          "discount": "-15%",
+          "ratingCount": "360",
+          "specs": [
+            [
+              "Customer ratings",
+              "4.4 out of 5 (360 ratings)"
+            ]
+          ],
+          "url": "https://www.nykaa.com/the-body-shop-ginger-anti-dandruff-shampoo-31079/p/31078",
+          "image": "/brandimg/nykaa/hai04-the-body-shop-ginger-scalp-care-sh.webp"
+        }
+      ],
+      "icon": "sparkles"
+    },
+    {
+      "title": "Makeup",
+      "products": [
+        {
+          "name": "The Pink Foundry Melt To Foam Cleansing Balm",
+          "price": "₹809",
+          "desc": "",
+          "v": true,
+          "brand": "The Pink Foundry",
+          "oldPrice": "₹899",
+          "rating": "4.8",
+          "discount": "-10%",
+          "ratingCount": "272",
+          "specs": [
+            [
+              "Customer ratings",
+              "4.8 out of 5 (272 ratings)"
+            ]
+          ],
+          "url": "https://www.nykaa.com/the-pink-foundry-melt-to-foam-cleaning-balm/p/27733973",
+          "image": "/brandimg/nykaa/mak01-the-pink-foundry-melt-to-foam-clea.webp"
+        },
+        {
+          "name": "MARS Makeup Remover Wet Wipes",
+          "price": "₹109",
+          "desc": "",
+          "v": true,
+          "brand": "MARS",
+          "rating": "4.5",
+          "ratingCount": "3867",
+          "specs": [
+            [
+              "Customer ratings",
+              "4.5 out of 5 (3,867 ratings)"
+            ]
+          ],
+          "url": "https://www.nykaa.com/mars-makeup-remover-wet-wipes/p/14396827",
+          "image": "/brandimg/nykaa/mak02-mars-makeup-remover-wet-wipes.webp"
+        },
+        {
+          "name": "Aminu Melting Balm Cleanser - Oil-based Makeup Remover for Waterproof Makeup & SPF, No Residue",
+          "price": "₹1,080",
+          "desc": "",
+          "v": true,
+          "brand": "Aminu",
+          "oldPrice": "₹1,200",
+          "rating": "4.3",
+          "discount": "-10%",
+          "ratingCount": "46",
+          "specs": [
+            [
+              "Customer ratings",
+              "4.3 out of 5 (46 ratings)"
+            ]
+          ],
+          "url": "https://www.nykaa.com/aminu-melting-balm-cleanser/p/4248981",
+          "image": "/brandimg/nykaa/mak03-aminu-melting-balm-cleanser-oil-ba.webp"
+        },
+        {
+          "name": "Nykaa Skin Makeup Melter Cleansing Balm – Removes Waterproof Makeup, Excess Oil & Unclogs Pores",
+          "price": "₹559",
+          "desc": "",
+          "v": true,
+          "brand": "Nykaa Skin",
+          "oldPrice": "₹699",
+          "rating": "4.5",
+          "discount": "-20%",
+          "ratingCount": "757",
+          "specs": [
+            [
+              "Customer ratings",
+              "4.5 out of 5 (757 ratings)"
+            ]
+          ],
+          "url": "https://www.nykaa.com/nykaa-cosmetics-cleansing-balm/p/17462655",
+          "image": "/brandimg/nykaa/mak04-nykaa-skin-makeup-melter-cleansing.webp"
+        }
+      ],
+      "icon": "smile"
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Mumbai",
+      "Delhi NCR",
+      "Bengaluru",
+      "Hyderabad"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Nykaa (FSN E-Commerce Ventures)",
+      "address": "Mumbai, Maharashtra, India",
+      "detail": "Founded 2012 by Falguni Nayar"
+    }
+  ],
+  "about": {
+    "title": "The Nykaa Story",
+    "body": "Nykaa is built on a vision to bring inspiration and joy to people everywhere, every day. Founded in 2012 by Falguni Nayar as a digital-first, consumer-tech platform, Nykaa was created to make beauty a mainstream choice in India, transforming a previously underserved market into a thriving ecosystem. Over the years, Nykaa has evolved into a powerful house of brands and platforms, expanding beyond beauty into fashion and B2B."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Product list, prices, ratings and photos: skin",
+        "url": "https://www.nykaa.com/skin/c/8377"
+      },
+      {
+        "what": "Product list, prices, ratings and photos: hair",
+        "url": "https://www.nykaa.com/hair/c/955"
+      },
+      {
+        "what": "Product list, prices, ratings and photos: makeup",
+        "url": "https://www.nykaa.com/makeup-face/c/239"
+      },
+      {
+        "what": "About copy",
+        "url": "https://www.nykaa.com/who_are_we/lp"
+      },
+      {
+        "what": "Logo",
+        "url": "https://commons.wikimedia.org/wiki/File:Nykaa_New_Logo.svg"
+      }
+    ],
+    "missing": []
+  }
+}

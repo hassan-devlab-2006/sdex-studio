@@ -1,0 +1,389 @@
+{
+  "id": "aldiuk",
+  "domain": "supermarket",
+  "name": "ALDI UK",
+  "country": "United Kingdom",
+  "site": "https://www.aldi.co.uk/",
+  "blurb": "Quality groceries, amazing offers",
+  "currency": "GBP",
+  "verified": "yes",
+  "note": "Products, GBP prices, details and photos from aldi.co.uk category and product pages fetched on 2026-12-01 with the ForgeBot user agent; photos from dm.emea.cms.aldi.cx; logo is ALDI's own logo svg; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#f6f8fc",
+    "ink": "#0f1a3c",
+    "mute": "#586080",
+    "line": "#dde3f0",
+    "card": "#ffffff",
+    "accent": "#00005f",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#00005f",
+    "heroBg": "#00005f",
+    "heroInk": "#ffffff",
+    "deal": "#d7182a",
+    "stock": "#2e7d32",
+    "radius": "6px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "ALDI SUED VF",
+    "fontFallback": "Figtree, Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "text": "ALDI",
+    "image": "/brandlogos/aldiuk.svg"
+  },
+  "hero": {
+    "headline": "Quality groceries, amazing offers",
+    "sub": "Specialbuys every week.",
+    "cta": "Shop now",
+    "cta2": "Fruit"
+  },
+  "departments": [
+    {
+      "title": "Bread",
+      "icon": "package",
+      "products": [
+        {
+          "name": "Village Bakery Honey Soaked Sliced Seeded Bloomer",
+          "price": "£1.49",
+          "desc": "Soft and seeded for your enjoyment. No artificial flavourings. Suitable for vegetarian diet. Baked in Britain. 800g. £1.86 per 100g.",
+          "v": true,
+          "image": "/brandimg/aldiuk/bre00.webp",
+          "url": "https://www.aldi.co.uk/product/village-bakery-honey-soaked-sliced-seeded-bloomer-000000000000381829"
+        },
+        {
+          "name": "Village Bakery So Malty Malt Loaf",
+          "price": "£0.99",
+          "desc": "280g. £3.54 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/bre11.webp",
+          "url": "https://www.aldi.co.uk/product/village-bakery-so-malty-malt-loaf-000000000000492158"
+        },
+        {
+          "name": "Hovis Soft White Medium Sliced Loaf",
+          "price": "£1.25",
+          "desc": "800g. £1.56 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/bre26.webp",
+          "url": "https://www.aldi.co.uk/product/hovis-soft-white-medium-sliced-loaf-000000000000385119"
+        },
+        {
+          "name": "Specially Selected Protein Sourdough",
+          "price": "£1.99",
+          "desc": "500g. £3.98 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/bre14.webp",
+          "url": "https://www.aldi.co.uk/product/specially-selected-protein-sourdough-000000000000695112"
+        }
+      ]
+    },
+    {
+      "title": "Fruit",
+      "icon": "leaf",
+      "products": [
+        {
+          "name": "Nature's Pick Watermelon",
+          "price": "£2.69",
+          "desc": "Sold each.",
+          "v": true,
+          "image": "/brandimg/aldiuk/fru06.webp",
+          "url": "https://www.aldi.co.uk/product/nature-s-pick-watermelon-000000000000265497"
+        },
+        {
+          "name": "Nature's Pick Large Mango",
+          "price": "£0.94",
+          "desc": "Sold each.",
+          "v": true,
+          "image": "/brandimg/aldiuk/fru03.webp",
+          "url": "https://www.aldi.co.uk/product/nature-s-pick-large-mango-000000000000264487"
+        },
+        {
+          "name": "Nature's Pick Banana",
+          "price": "£0.16",
+          "desc": "Sold each.",
+          "v": true,
+          "image": "/brandimg/aldiuk/fru17.webp",
+          "url": "https://www.aldi.co.uk/product/nature-s-pick-banana-000000000000267186"
+        },
+        {
+          "name": "Nature's Pick Pomegranate",
+          "price": "£0.79",
+          "desc": "Every pomegranate is bursting with juicy seeds and big fruity flavour. Sold each.",
+          "v": true,
+          "image": "/brandimg/aldiuk/fru27.webp",
+          "url": "https://www.aldi.co.uk/product/nature-s-pick-pomegranate-000000000000278540"
+        }
+      ]
+    },
+    {
+      "title": "Vegetables",
+      "icon": "sparkles",
+      "products": [
+        {
+          "name": "Nature's Pick Sweet Potato",
+          "price": "£0.69",
+          "desc": "Sold each.",
+          "v": true,
+          "image": "/brandimg/aldiuk/veg02.webp",
+          "url": "https://www.aldi.co.uk/product/nature-s-pick-sweet-potato-000000000000272476"
+        },
+        {
+          "name": "Nature's Pick Baking Potato",
+          "price": "£0.24",
+          "desc": "A true kitchen essential. Sold each.",
+          "v": true,
+          "image": "/brandimg/aldiuk/veg18.webp",
+          "url": "https://www.aldi.co.uk/product/nature-s-pick-baking-potato-000000000000339756"
+        },
+        {
+          "name": "Nature's Pick British Broccoli",
+          "price": "£0.86",
+          "desc": "360g. £2.39 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/veg23.webp",
+          "url": "https://www.aldi.co.uk/product/nature-s-pick-british-broccoli-000000000000339776"
+        },
+        {
+          "name": "Nature's Pick Brown Onions",
+          "price": "£0.95",
+          "desc": "A kitchen staple with a mild, versatile flavour, brown onions are perfect for everyday cooking. £0.95 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/veg24.webp",
+          "url": "https://www.aldi.co.uk/product/nature-s-pick-brown-onions-000000000000339777"
+        }
+      ]
+    },
+    {
+      "title": "Beef & Poultry",
+      "icon": "box",
+      "products": [
+        {
+          "name": "Ashfields British Rump Steak 21 Day Matured",
+          "price": "£3.99",
+          "desc": "British Rump Steak. 21 day matured Reared on trusted British farms to high welfare standards. Not suitable for microwave cooking. 232g. £17.20 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/bef00.webp",
+          "url": "https://www.aldi.co.uk/product/ashfields-british-rump-steak-21-day-matured-000000000000382070"
+        },
+        {
+          "name": "Ashfields 100% British Fillet Steak 28 Day Matured",
+          "price": "£6.99",
+          "desc": "170g. £41.12 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/bef08.webp",
+          "url": "https://www.aldi.co.uk/product/ashfields-100-british-fillet-steak-28-day-matured-000000000000382074"
+        },
+        {
+          "name": "Specially Selected Free Range Corn Fed Whole Chicken",
+          "price": "£2.63",
+          "desc": "£5.25 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/pou09.webp",
+          "url": "https://www.aldi.co.uk/product/specially-selected-free-range-corn-fed-whole-chicken-000000000000383624"
+        },
+        {
+          "name": "Ashfields British Chicken Drumsticks",
+          "price": "£3.49",
+          "desc": "Red Tractor. 2kg. £1.75 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/pou02.webp",
+          "url": "https://www.aldi.co.uk/product/ashfields-british-chicken-drumsticks-000000000000384321"
+        }
+      ]
+    },
+    {
+      "title": "Fish",
+      "icon": "droplet",
+      "products": [
+        {
+          "name": "The Fishmonger Smoked Salmon Slices",
+          "price": "£4.49",
+          "desc": "Ready to eat. Responsibly Sourced. 200g. £22.45 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/fis00.webp",
+          "url": "https://www.aldi.co.uk/product/the-fishmonger-smoked-salmon-slices-000000000000308148"
+        },
+        {
+          "name": "The Fishmonger Boneless Cod Fillets 2 Pack",
+          "price": "£4.99",
+          "desc": "250g. £19.96 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/fis01.webp",
+          "url": "https://www.aldi.co.uk/product/the-fishmonger-boneless-cod-fillets-2-pack-000000000000382012"
+        },
+        {
+          "name": "The Fishmonger Boneless Salmon Fillets 4 Pack",
+          "price": "£6.85",
+          "desc": "Skin on, Boneless Atlantic Salmon Fillets. 480g. £14.27 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/fis06.webp",
+          "url": "https://www.aldi.co.uk/product/the-fishmonger-boneless-salmon-fillets-4-pack-000000000000525810"
+        },
+        {
+          "name": "The Fishmonger Hake Fillets",
+          "price": "£3.45",
+          "desc": "250g. £13.80 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/fis21.webp",
+          "url": "https://www.aldi.co.uk/product/the-fishmonger-hake-fillets-000000000540229001"
+        }
+      ]
+    },
+    {
+      "title": "Cereals",
+      "icon": "heart",
+      "products": [
+        {
+          "name": "Harvest Morn Multigrain Hoops Cereal",
+          "price": "£0.79",
+          "desc": "375g. £0.21 per 100g.",
+          "v": true,
+          "image": "/brandimg/aldiuk/cer00.webp",
+          "url": "https://www.aldi.co.uk/product/harvest-morn-multigrain-hoops-cereal-000000000000305740"
+        },
+        {
+          "name": "Harvest Morn Corn Flakes Cereal",
+          "price": "£0.99",
+          "desc": "500g. £1.98 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/cer02.webp",
+          "url": "https://www.aldi.co.uk/product/harvest-morn-corn-flakes-cereal-000000000000307683"
+        },
+        {
+          "name": "Harvest Morn Malted Wheaties Cereal",
+          "price": "£0.95",
+          "desc": "Start the day off right with a bowl of satisfying cereal. Source of Vitamins B6 & B12. Source of Iron. Suitable for vegetarians and vegans. 625g. £0.15 per 100g.",
+          "v": true,
+          "image": "/brandimg/aldiuk/cer08.webp",
+          "url": "https://www.aldi.co.uk/product/harvest-morn-malted-wheaties-cereal-000000000000308369"
+        },
+        {
+          "name": "Harvest Morn Bitesize Wheat Shreds",
+          "price": "£1.79",
+          "desc": "Start your day the Harvest Morn way with a bowl of fibre packed Bitesize Wheat Shreds! No artificial preservatives or flavourings. Suitable for Vegetarians and Vegans. 500g. £0.36 per 100g.",
+          "v": true,
+          "image": "/brandimg/aldiuk/cer09.webp",
+          "url": "https://www.aldi.co.uk/product/harvest-morn-bitesize-wheat-shreds-000000000000308525"
+        }
+      ]
+    },
+    {
+      "title": "Tins & Cans",
+      "icon": "tag",
+      "products": [
+        {
+          "name": "The Fishmonger Mackerel Fillets in Tomato Sauce",
+          "price": "£1.09",
+          "desc": "Enjoy a high protein snack or include as a key ingredient into your meal prep! Mackerel in tomato sauce. High Omega-3 Fatty Acids. High In Protein. 88g. £12.39 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/tin00.webp",
+          "url": "https://www.aldi.co.uk/product/the-fishmonger-mackerel-fillets-in-tomato-sauce-000000000000201731"
+        },
+        {
+          "name": "Cucina Chopped Tomatoes in a Rich Tomato Juice",
+          "price": "£0.45",
+          "desc": "From tin to table, pure tomato joy. 1 of 5 A Day. 400g. £1.13 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/tin08.webp",
+          "url": "https://www.aldi.co.uk/product/cucina-chopped-tomatoes-in-a-rich-tomato-juice-000000000000278588"
+        },
+        {
+          "name": "Four Seasons Red Kidney Beans in Water",
+          "price": "£0.39",
+          "desc": "Enjoy our high in fibre Kidney Beans as one of your five a day. Suitable for Vegetarians and Vegans. Source of protein. 240g. £1.63 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/tin14.webp",
+          "url": "https://www.aldi.co.uk/product/four-seasons-red-kidney-beans-in-water-000000000000284569"
+        },
+        {
+          "name": "Everyday Essentials Garden Peas in Water",
+          "price": "£0.32",
+          "desc": "Garden peas in water. 185g. £1.73 per 100g.",
+          "v": true,
+          "image": "/brandimg/aldiuk/tin17.webp",
+          "url": "https://www.aldi.co.uk/product/everyday-essentials-garden-peas-in-water-000000000000335577"
+        }
+      ]
+    },
+    {
+      "title": "Drinks",
+      "icon": "speaker",
+      "products": [
+        {
+          "name": "The Juice Company Smooth Orange Juice",
+          "price": "£1.15",
+          "desc": "Have a fresh glass of Juice to start your morning! Source of Vitamin C. 1L. £1.15 per litre.",
+          "v": true,
+          "image": "/brandimg/aldiuk/sof01.webp",
+          "url": "https://www.aldi.co.uk/product/the-juice-company-smooth-orange-juice-000000000000335749"
+        },
+        {
+          "name": "Vive zX Cola",
+          "price": "£0.49",
+          "desc": "2L. £0.25 per litre.",
+          "v": true,
+          "image": "/brandimg/aldiuk/sof04.webp",
+          "url": "https://www.aldi.co.uk/product/vive-zx-cola-000000000000336282"
+        },
+        {
+          "name": "The Juice Company 100% Pure Pressed Orange Juice with Bits",
+          "price": "£2.69",
+          "desc": "1.75L. £0.15 per 100ml.",
+          "v": true,
+          "image": "/brandimg/aldiuk/sof09.webp",
+          "url": "https://www.aldi.co.uk/product/the-juice-company-100-pure-pressed-orange-juice-with-bits-000000000000400144"
+        },
+        {
+          "name": "Tetley Original Tea Bags 240 Pack",
+          "price": "£4.99",
+          "desc": "750g. £6.65 per kg.",
+          "v": true,
+          "image": "/brandimg/aldiuk/tea22.webp",
+          "url": "https://www.aldi.co.uk/product/tetley-original-tea-bags-240-pack-000000000336961001"
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Atherstone",
+      "London",
+      "Manchester",
+      "Glasgow"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Aldi",
+      "address": "Essen, Germany",
+      "detail": "Founded 1946 by Karl and Theo Albrecht"
+    }
+  ],
+  "about": {
+    "title": "About ALDI",
+    "body": "Aldi is the common company brand name of two German multinational family-owned discount supermarket chains. The business was founded by brothers Karl and Theo Albrecht in 1946, when they took over their mother's store in Essen. In 1962 they introduced the name Aldi, a syllabic abbreviation for Albrecht Diskont."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, GBP prices, details and photos",
+        "url": "https://www.aldi.co.uk/products (bakery, fresh-food, food-cupboard, drinks)"
+      },
+      {
+        "what": "Logo",
+        "url": "https://dm.emea.cms.aldi.cx/is/content/aldiprodeu/aldi_logo_v1"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Aldi"
+      }
+    ],
+    "missing": [
+      "Font: ALDI SUED VF is the site's proprietary typeface, so no files are shipped; Figtree is the closest open match, next in the font stack."
+    ]
+  },
+  "labels": {
+    "search": "Which product can we help you find?"
+  }
+}

@@ -1,0 +1,13 @@
+import fs from 'fs';
+const env=Object.fromEntries(fs.readFileSync('/tmp/.envp','utf8').split('\n').filter(l=>l.includes('=')).map(l=>{const i=l.indexOf('=');return [l.slice(0,i),l.slice(i+1).replace(/^"|"$/g,'')]}));
+process.env.BLOB_READ_WRITE_TOKEN=env.BLOB_READ_WRITE_TOKEN;
+const {get,put}=await import('@vercel/blob');
+const id='p_XOb3UHwoRqza';
+const g=await get(`projects/${id}.json`,{access:'private',useCache:false});
+const raw=await new Response(g.stream).text();const p=JSON.parse(raw);
+console.log('name',p.name,'rev',p.rev,'trashedAt',p.trashedAt);
+await put(`backups/${id}-before-trash.json`,raw,{access:'private',allowOverwrite:true,addRandomSuffix:false,contentType:'application/json'});
+p.trashedAt=new Date().toISOString();
+await put(`projects/${id}.json`,JSON.stringify(p),{access:'private',allowOverwrite:true,addRandomSuffix:false,contentType:'application/json'});
+const g2=await get(`projects/${id}.json`,{access:'private',useCache:false});
+console.log('now',JSON.parse(await new Response(g2.stream).text()).trashedAt);

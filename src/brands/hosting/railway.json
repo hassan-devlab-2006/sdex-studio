@@ -1,0 +1,475 @@
+{
+ "id": "railway",
+ "domain": "hosting",
+ "name": "Railway",
+ "country": "United States",
+ "site": "https://railway.com/pricing",
+ "blurb": "Cloud platform that charges by the second for the CPU and memory your app uses.",
+ "verified": "partial",
+ "note": "Prices in USD as listed on railway.com/pricing 2026-12-01.",
+ "theme": {
+  "bg": "#13111c",
+  "ink": "#ffffff",
+  "mute": "#a1a0ab",
+  "line": "#33323e",
+  "card": "#181622",
+  "accent": "#853bce",
+  "accentFg": "#ffffff",
+  "navBg": "#13111c",
+  "navInk": "#ffffff",
+  "heroBg": "#13111c",
+  "heroInk": "#ffffff",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Inter",
+  "headFont": "IBM Plex Serif",
+  "headWeight": "500"
+ },
+ "logo": {
+  "text": "Railway",
+  "image": "/brandlogos/railway.svg"
+ },
+ "nav": [
+  {
+   "label": "Pricing",
+   "go": "dept-0"
+  },
+  {
+   "label": "Usage",
+   "go": "dept-1"
+  },
+  {
+   "label": "Compare features",
+   "go": "dept-2"
+  }
+ ],
+ "hero": {
+  "headline": "Pay only for what your app uses, by the second",
+  "sub": "Say goodbye to overprovisioning and optimizing box sizes. Railway only charges you for what your app uses.",
+  "cta": "Deploy a new project",
+  "ctaGo": "dept-0"
+ },
+ "departments": [
+  {
+   "title": "Plans",
+   "items": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "desc": "Perfect for getting started and deploying small apps on Railway",
+     "v": true,
+     "per": "per month",
+     "features": [
+      "Trial: higher limits and $5 in credits for your first 30 days",
+      "$1 of monthly usage credits, services wake on request",
+      "Postgres, Redis, MySQL, MongoDB, and more",
+      "Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage",
+      "No credit card required"
+     ],
+     "cta": "Deploy a new project"
+    },
+    {
+     "name": "Hobby",
+     "price": "$5",
+     "desc": "For hobbyist developers building side projects",
+     "v": true,
+     "per": "minimum usage",
+     "features": [
+      "Includes $5 of monthly usage credits",
+      "After credits are used, you'll only be charged for extra resource usage",
+      "Up to 48 vCPU / 48 GB RAM per service",
+      "Up to 5 replicas, at 8 vCPU / 8 GB RAM per replica",
+      "Up to 5 GB storage",
+      "Single developer workspace",
+      "Community support",
+      "99.9% Availability Target",
+      "7-Day Log History",
+      "Global regions"
+     ],
+     "cta": "Deploy with Hobby"
+    },
+    {
+     "name": "Pro",
+     "price": "$20",
+     "desc": "For professional developers and teams shipping production applications",
+     "v": true,
+     "per": "minimum usage",
+     "features": [
+      "Includes $20 of monthly usage credits",
+      "After credits are used, you'll only be charged for extra resource usage",
+      "Up to 1,000 vCPU / 1 TB RAM per service",
+      "Up to 42 replicas, at 24 vCPU / 24 GB RAM per replica",
+      "Up to 1 TB storage",
+      "Unlimited workspace seats included",
+      "Railway Support",
+      "99.99% Availability Target",
+      "30-Day Log History",
+      "Concurrent global regions"
+     ],
+     "cta": "Deploy with Pro"
+    },
+    {
+     "name": "Enterprise",
+     "price": "",
+     "desc": "For teams shipping at scale with compliance and support needs",
+     "v": false,
+     "features": [
+      "90-Day Log History",
+      "Single Sign-On",
+      "SCIM Directory Provisioning",
+      "18-Month Audit Log Retention",
+      "Role-Based Access Control",
+      "HIPAA BAAs",
+      "Support SLOs",
+      "99.999% Availability Target",
+      "Highest compute limits",
+      "Dedicated VMs",
+      "Bring your own cloud"
+     ],
+     "cta": "Contact Sales"
+    }
+   ],
+   "blurb": "Say goodbye to overprovisioning and optimizing box sizes. Railway only charges you for what your app uses."
+  },
+  {
+   "title": "Usage pricing",
+   "items": [
+    {
+     "name": "Memory",
+     "price": "$0.00000386",
+     "desc": "Only pay for active CPU and memory",
+     "v": true,
+     "per": "per GB / sec"
+    },
+    {
+     "name": "CPU",
+     "price": "$0.00000772",
+     "desc": "Only pay for active CPU and memory",
+     "v": true,
+     "per": "per vCPU / sec"
+    },
+    {
+     "name": "Volumes",
+     "price": "$0.00000006",
+     "desc": "",
+     "v": true,
+     "per": "per GB / sec"
+    },
+    {
+     "name": "Egress",
+     "price": "$0.05",
+     "desc": "for services",
+     "v": true,
+     "per": "per GB"
+    },
+    {
+     "name": "Object Storage",
+     "price": "$0.015",
+     "desc": "free egress",
+     "v": true,
+     "per": "per GB-month"
+    },
+    {
+     "name": "Sandbox Memory",
+     "price": "$0.00001929",
+     "desc": "Isolated Linux VMs for agents, builds, and untrusted code.",
+     "v": true,
+     "per": "per GB / sec"
+    },
+    {
+     "name": "Sandbox CPU",
+     "price": "$0.00001929",
+     "desc": "Isolated Linux VMs for agents, builds, and untrusted code.",
+     "v": true,
+     "per": "per vCPU / sec"
+    },
+    {
+     "name": "Sandbox Egress",
+     "price": "$0.05",
+     "desc": "for sandboxes",
+     "v": true,
+     "per": "per GB"
+    }
+   ],
+   "blurb": "Pay only for what your app uses, by the second"
+  },
+  {
+   "title": "Compare features",
+   "items": [
+    {
+     "name": "Projects",
+     "price": "",
+     "desc": "Free / Hobby / Pro / Enterprise",
+     "v": false,
+     "specs": [
+      {
+       "k": "Free",
+       "v": "1"
+      },
+      {
+       "k": "Hobby",
+       "v": "50"
+      },
+      {
+       "k": "Pro",
+       "v": "100"
+      },
+      {
+       "k": "Enterprise",
+       "v": "Unlimited"
+      }
+     ]
+    },
+    {
+     "name": "Services per project",
+     "price": "",
+     "desc": "Free / Hobby / Pro / Enterprise",
+     "v": false,
+     "specs": [
+      {
+       "k": "Free",
+       "v": "3"
+      },
+      {
+       "k": "Hobby",
+       "v": "50"
+      },
+      {
+       "k": "Pro",
+       "v": "100"
+      },
+      {
+       "k": "Enterprise",
+       "v": "Unlimited"
+      }
+     ]
+    },
+    {
+     "name": "CPU per service",
+     "price": "",
+     "desc": "Free / Hobby / Pro / Enterprise",
+     "v": false,
+     "specs": [
+      {
+       "k": "Free",
+       "v": "Up to 1 vCPU"
+      },
+      {
+       "k": "Hobby",
+       "v": "Up to 48 vCPU"
+      },
+      {
+       "k": "Pro",
+       "v": "Up to 1,000 vCPU"
+      },
+      {
+       "k": "Enterprise",
+       "v": "Up to 2,400 vCPU"
+      }
+     ]
+    },
+    {
+     "name": "RAM per service",
+     "price": "",
+     "desc": "Free / Hobby / Pro / Enterprise",
+     "v": false,
+     "specs": [
+      {
+       "k": "Free",
+       "v": "Up to 0.5 GB"
+      },
+      {
+       "k": "Hobby",
+       "v": "Up to 48 GB"
+      },
+      {
+       "k": "Pro",
+       "v": "Up to 1 TB"
+      },
+      {
+       "k": "Enterprise",
+       "v": "Up to 2.4 TB"
+      }
+     ]
+    },
+    {
+     "name": "Volume storage",
+     "price": "",
+     "desc": "Free / Hobby / Pro / Enterprise",
+     "v": false,
+     "specs": [
+      {
+       "k": "Free",
+       "v": "0.5 GB"
+      },
+      {
+       "k": "Hobby",
+       "v": "Up to 5 GB"
+      },
+      {
+       "k": "Pro",
+       "v": "Up to 1 TB"
+      },
+      {
+       "k": "Enterprise",
+       "v": "Up to 5 TB"
+      }
+     ]
+    },
+    {
+     "name": "Concurrent builds",
+     "price": "",
+     "desc": "Free / Hobby / Pro / Enterprise",
+     "v": false,
+     "specs": [
+      {
+       "k": "Free",
+       "v": "1"
+      },
+      {
+       "k": "Hobby",
+       "v": "3"
+      },
+      {
+       "k": "Pro",
+       "v": "10"
+      },
+      {
+       "k": "Enterprise",
+       "v": "10+"
+      }
+     ]
+    },
+    {
+     "name": "Build timeout",
+     "price": "",
+     "desc": "Free / Hobby / Pro / Enterprise",
+     "v": false,
+     "specs": [
+      {
+       "k": "Free",
+       "v": "10 mins"
+      },
+      {
+       "k": "Hobby",
+       "v": "40 mins"
+      },
+      {
+       "k": "Pro",
+       "v": "90 mins"
+      },
+      {
+       "k": "Enterprise",
+       "v": "90+ mins"
+      }
+     ]
+    },
+    {
+     "name": "Log retention",
+     "price": "",
+     "desc": "Free / Hobby / Pro / Enterprise",
+     "v": false,
+     "specs": [
+      {
+       "k": "Free",
+       "v": "3 days"
+      },
+      {
+       "k": "Hobby",
+       "v": "7 days"
+      },
+      {
+       "k": "Pro",
+       "v": "30 days"
+      },
+      {
+       "k": "Enterprise",
+       "v": "90 days"
+      }
+     ]
+    }
+   ],
+   "blurb": "Resources & limits"
+  },
+  {
+   "title": "Unlock more as you grow",
+   "items": [
+    {
+     "name": "HIPAA BAAs",
+     "price": "$1,000",
+     "desc": "HIPAA Business Associate Agreements for compliant health data handling.",
+     "v": true,
+     "per": "minimum monthly spend"
+    },
+    {
+     "name": "Log History, RBAC, SSO & SCIM, Audit Logs",
+     "price": "$2,000",
+     "desc": "Control access to your workspace resources with role-based permissions, single sign-on with SCIM directory provisioning, and extended audit log retention.",
+     "v": true,
+     "per": "minimum monthly spend"
+    },
+    {
+     "name": "Enterprise Support, Higher Resource Limits",
+     "price": "$5,000",
+     "desc": "Everything above, plus prioritized support with SLOs, a dedicated Slack Connect channel, and services with 48vCPU/48GB RAM per replica.",
+     "v": true,
+     "per": "minimum monthly spend"
+    },
+    {
+     "name": "Dedicated VMs",
+     "price": "$10,000",
+     "desc": "Everything above, plus custom dedicated infrastructure for enhanced performance and control.",
+     "v": true,
+     "per": "minimum monthly spend"
+    }
+   ],
+   "blurb": "Commit to a minimum monthly spend to unlock all features up to your spend."
+  }
+ ],
+ "about": {
+  "title": "About Railway",
+  "body": "Railway only charges you for what your app uses."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Plans, usage rates, comparison table, commitments, copy",
+    "url": "https://railway.com/pricing"
+   },
+   {
+    "what": "Logo: the site's own header SVG, paths unmodified, fill set from #100F13 to #ffffff as the header draws it (computed fill rgb(255,255,255))",
+    "url": "https://railway.com/pricing"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01: page bg #13111c, card #181622, text #ffffff, muted #a1a0ab, border #33323e, Pro button bg #853bce text #ffffff, Hobby button #2057c5, radius 6px buttons and 12px cards; h1 IBM Plex Serif 500, body Inter 400",
+    "url": "https://railway.com/pricing"
+   },
+   {
+    "what": "Font files Inter (latin) and IBM Plex Serif 500 (latin), woff2, as served by the site from fonts.gstatic.com, copied unmodified to public/brandfonts/railway with the OFL text",
+    "url": "https://fonts.gstatic.com/s/ibmplexserif/v20/jizAREVNn1dOx-zrZ2X3pZvkTi3s-CI0q1s.woff2"
+   }
+  ],
+  "missing": [
+   "no photo: the pricing page has no product images",
+   "only the pricing page is built; Product, Developers, Enterprise and Company menus of the live header are not, nav uses the page's own labels Pricing and Compare features plus Usage",
+   "the Commonly Asked Questions answers are collapsed on the live page and were not read, so no FAQ is built",
+   "only part of the Compare features table is built (8 of its rows)",
+   "accent: Hobby button is #2057c5 on the page; the Pro purple #853bce is used as the single accent"
+  ]
+ },
+ "support": {
+  "title": "Support",
+  "faq": [
+   {
+    "q": "What does the Free plan include?",
+    "a": "Perfect for getting started and deploying small apps on Railway. Trial: higher limits and $5 in credits for your first 30 days. $1 of monthly usage credits, services wake on request."
+   },
+   {
+    "q": "How does the Hobby plan included usage work?",
+    "a": "Includes $5 of monthly usage credits. After credits are used, you'll only be charged for extra resource usage."
+   }
+  ]
+ }
+}

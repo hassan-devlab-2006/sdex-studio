@@ -1,0 +1,567 @@
+{
+ "id": "barcelo",
+ "family": "booking",
+ "kind": "hotel",
+ "name": "Barceló Hotel Group",
+ "country": "Spain",
+ "site": "https://www.barcelo.com/en-gb/",
+ "blurb": "180 hotels in 31 countries: city stays, beach resorts and adults-only escapes across Spain and beyond.",
+ "verified": "yes",
+ "note": "Brand data from barcelo.com en-gb hotel pages (ld+json Hotel + FAQPage) and homepage; images from static.barcelo.com content/dam paths.",
+ "theme": {
+  "bg": "#f7f9fa",
+  "ink": "#384044",
+  "mute": "#7a8791",
+  "line": "#dde6ea",
+  "card": "#ffffff",
+  "accent": "#274B62",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#384044",
+  "heroBg": "#c5e8f3",
+  "heroInk": "#384044",
+  "radius": "14px",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Nunito Sans, system-ui, sans-serif"
+ },
+ "logo": {
+  "text": "Barceló",
+  "image": "/brandlogos/barcelo.svg"
+ },
+ "nav": [
+  {
+   "label": "Hotels",
+   "go": "results"
+  },
+  {
+   "label": "Offers",
+   "go": "offers"
+  },
+  {
+   "label": "Destinations",
+   "go": "places"
+  },
+  {
+   "label": "my Barceló",
+   "go": "account"
+  },
+  {
+   "label": "Help",
+   "go": "help"
+  }
+ ],
+ "promo": "Up to 55% off: Cyber Monday awaits you",
+ "hero": {
+  "eyebrow": "Barceló Hotel Group",
+  "headline": "Switch on your most you mode",
+  "sub": "180 hotels in 31 countries. Beach, urban, golf, spa and adults-only stays, booked direct on Barcelo.com.",
+  "cta": "Find your hotel",
+  "cta2": "See offers",
+  "image": "/brandimg/barcelo/hero.webp"
+ },
+ "homeSections": [
+  "search",
+  "offers",
+  "listings",
+  "story"
+ ],
+ "search": {
+  "title": "Find your hotel according to…",
+  "fields": [
+   {
+    "label": "Destination",
+    "placeholder": "Málaga, Marbella, Fuerteventura…",
+    "bind": "place"
+   },
+   {
+    "label": "Check-in",
+    "placeholder": "Add date",
+    "bind": "checkin"
+   },
+   {
+    "label": "Nights",
+    "placeholder": "2",
+    "bind": "nights"
+   },
+   {
+    "label": "Guests",
+    "placeholder": "2 adults",
+    "bind": "guests"
+   }
+  ],
+  "places": [
+   "Málaga",
+   "Marbella",
+   "Corralejo",
+   "Caleta de Fuste",
+   "Puerto Santiago",
+   "Costa Teguise"
+  ],
+  "nights": [
+   "1 night",
+   "2 nights",
+   "3 nights",
+   "4 nights"
+  ],
+  "guests": [
+   "1 adult",
+   "2 adults",
+   "2 adults + 1 child",
+   "2 adults + 2 children"
+  ],
+  "cta": "Search hotels"
+ },
+ "filters": [
+  {
+   "label": "Pool",
+   "flag": "pool"
+  },
+  {
+   "label": "Gym",
+   "flag": "gym"
+  },
+  {
+   "label": "Parking",
+   "flag": "parking"
+  }
+ ],
+ "listings": {
+  "title": "Hotels in Spain",
+  "sub": "City, beach and adults-only hotels from the Barceló portfolio.",
+  "items": [
+   {
+    "id": "malaga",
+    "name": "Barceló Málaga",
+    "area": "Malaga",
+    "address": "Estacion Vialia Maria Zam, Heroe de Sostoa 2, Malaga",
+    "phone": "34-95-2047494",
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "rating": "4.5",
+    "reviews": "6327",
+    "price": "£98",
+    "per": "per night",
+    "tags": [
+     "Pool",
+     "Gym",
+     "Parking"
+    ],
+    "lacks": [],
+    "about": "At the forefront of city hotels Barceló Málaga**** has established itself as one of the best and most modern business hotels in Spain, thanks to its avant-garde design, high-quality services and its excellent location in the city of Málaga. It has direct acces",
+    "policy": "Check-in from 14:00, check-out by 12:00.",
+    "images": [
+     "/brandimg/barcelo/malaga-1.webp",
+     "/brandimg/barcelo/malaga-2.webp",
+     "/brandimg/barcelo/malaga-3.webp"
+    ],
+    "image": "/brandimg/barcelo/malaga-1.webp",
+    "v": true
+   },
+   {
+    "id": "marbella",
+    "name": "Barceló Marbella",
+    "area": "Marbella",
+    "address": "Urbanizacion Guadalmina Alta, Marbella",
+    "phone": "34-9528-89099",
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "rating": "4.2",
+    "reviews": "3138",
+    "price": "£69",
+    "per": "per night",
+    "tags": [
+     "Pool",
+     "Gym",
+     "Room service"
+    ],
+    "lacks": [
+     "parking"
+    ],
+    "about": "A sophisticated hotel equipped with all kinds of luxurious details? Barceló Marbella**** is a welcoming, colonial-style hotel located in Guadalmina, one of Marbella’s most exclusive neighbourhoods. It is located right in the heart of the Costa del Sol and just",
+    "policy": "Check-in from 15:00, check-out by 12:00.",
+    "images": [
+     "/brandimg/barcelo/marbella-1.webp",
+     "/brandimg/barcelo/marbella-2.webp",
+     "/brandimg/barcelo/marbella-3.webp"
+    ],
+    "image": "/brandimg/barcelo/marbella-1.webp",
+    "v": true
+   },
+   {
+    "id": "corralejo_bay",
+    "name": "Barceló Corralejo Bay",
+    "area": "Corralejo, Fuerteventura",
+    "address": "Avenida Grandes Playas 12, Corralejo, Fuerteventura",
+    "phone": "+34 928 536 050",
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "rating": "4.5",
+    "reviews": "9553",
+    "price": "£158",
+    "per": "per night",
+    "tags": [
+     "Pool",
+     "Gym",
+     "Parking"
+    ],
+    "lacks": [],
+    "about": "An adults-only paradise Barceló Corralejo Bay - Adults Only**** is in a unique location, 80 metres from the beach and 3 km from the Dunas de Corralejo Natural Park, in the north of Fuerteventura. Open only to adults aged 18 and older, it is a haven for anyone ",
+    "policy": "Check-in from 14:00, check-out by 12:00.",
+    "images": [
+     "/brandimg/barcelo/corralejo-bay-1.webp",
+     "/brandimg/barcelo/corralejo-bay-2.webp",
+     "/brandimg/barcelo/corralejo-bay-3.webp"
+    ],
+    "image": "/brandimg/barcelo/corralejo-bay-1.webp",
+    "v": true
+   },
+   {
+    "id": "fuerteventura_mar",
+    "name": "Barceló Fuerteventura Mar",
+    "area": "Caleta de Fuste",
+    "address": "Avenida del castillo SN, Caleta de Fuste, Caleta de Fuste",
+    "phone": "34-928-547517",
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "rating": "4.3",
+    "reviews": "16838",
+    "price": "£120",
+    "per": "per night",
+    "tags": [
+     "Pool",
+     "Gym",
+     "Parking"
+    ],
+    "lacks": [],
+    "about": "Magnificent hotel on the seafront Recently reformed, Barceló Fuerteventura Mar**** (previously known as Barceló Fuerteventura Thalasso Spa) is built on Caleta de Fuste beach. Basking in the tranquillity of the bay, it is the perfect destination to unwind with ",
+    "policy": "Check-in from 15:00, check-out by 12:00.",
+    "images": [
+     "/brandimg/barcelo/fuerteventura-mar-1.webp",
+     "/brandimg/barcelo/fuerteventura-mar-2.webp",
+     "/brandimg/barcelo/fuerteventura-mar-3.webp"
+    ],
+    "image": "/brandimg/barcelo/fuerteventura-mar-1.webp",
+    "v": true
+   },
+   {
+    "id": "santiago",
+    "name": "Barceló Santiago",
+    "area": "Puerto Santiago",
+    "address": "Calle La Hondura 8, Puerto Santiago",
+    "phone": "34-922-860912",
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "rating": "4.3",
+    "reviews": "3831",
+    "price": "£170",
+    "per": "per night",
+    "tags": [
+     "Pool",
+     "Gym",
+     "Parking"
+    ],
+    "lacks": [],
+    "about": "A fantastic hotel perfect for a fun-packed holiday Barceló Santiago – Adults Only **** is located in the most beautiful natural setting in the south of Tenerife, with unique views of the island of La Gomera and Los Gigantes cliffs, just 200 m from the nearest ",
+    "policy": "Check-in from 14:00, check-out by 12:00.",
+    "images": [
+     "/brandimg/barcelo/santiago-1.webp",
+     "/brandimg/barcelo/santiago-2.webp",
+     "/brandimg/barcelo/santiago-3.webp"
+    ],
+    "image": "/brandimg/barcelo/santiago-1.webp",
+    "v": true
+   },
+   {
+    "id": "teguise_beach",
+    "name": "Barceló Teguise Beach",
+    "area": "Costa Teguise",
+    "address": "Plaza Janubio s n, Costa Teguise",
+    "phone": "+34 928 59 05 51",
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "rating": "4.5",
+    "reviews": "10099",
+    "price": "£149",
+    "per": "per night",
+    "tags": [
+     "Pool",
+     "Gym",
+     "Parking"
+    ],
+    "lacks": [],
+    "about": "A modern beach hotel in the heart of volcanic paradise Barceló Teguise Beach - Adults Only**** is a hotel exclusively for adults (minimum age 18), which has been completely refurbished and is set in an unparalleled location on the seafront of Costa Teguise, on",
+    "policy": "Check-in from 15:00, check-out by 12:00.",
+    "images": [
+     "/brandimg/barcelo/teguise-beach-1.webp",
+     "/brandimg/barcelo/teguise-beach-2.webp",
+     "/brandimg/barcelo/teguise-beach-3.webp"
+    ],
+    "image": "/brandimg/barcelo/teguise-beach-1.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "Rooms and suites",
+  "sub": "Bright, comfortable rooms and suites with space for rest and work.",
+  "items": [
+   {
+    "id": "superior",
+    "name": "Superior Room",
+    "desc": "Bright and comfortable 21 m² room with a high level of equipment and technology.",
+    "price": "£96",
+    "per": "per night",
+    "feats": [
+     "2 guests",
+     "Air conditioning",
+     "Satellite TV",
+     "Minibar"
+    ],
+    "image": "/brandimg/barcelo/unit-superior.webp",
+    "v": true
+   },
+   {
+    "id": "deluxe",
+    "name": "Deluxe",
+    "desc": "Exclusive 35 m² room with a king-size bed, a separate work area and a whirlpool bath.",
+    "price": "£108",
+    "per": "per night",
+    "feats": [
+     "2 guests",
+     "King-size bed",
+     "Whirlpool bath",
+     "Minibar"
+    ],
+    "image": "/brandimg/barcelo/unit-deluxe.webp",
+    "v": true
+   },
+   {
+    "id": "junior_suite",
+    "name": "Junior Suite",
+    "desc": "Suite of over 37 m² with an urban design, advanced technology and separate spaces for rest and work.",
+    "price": "£124",
+    "per": "per night",
+    "feats": [
+     "Up to 4 guests",
+     "Separate living area",
+     "Safe",
+     "Wi-Fi"
+    ],
+    "image": "/brandimg/barcelo/unit-junior-suite.webp",
+    "v": true
+   }
+  ]
+ },
+ "extras": {
+  "title": "Good to know",
+  "sub": "Breakfast, parking and Wi-Fi at a glance.",
+  "items": [
+   {
+    "name": "Breakfast",
+    "price": "",
+    "desc": "Breakfast is not included in the stay; special rates are available when booking.",
+    "v": true
+   },
+   {
+    "name": "Parking",
+    "price": "",
+    "desc": "Barceló Málaga has paid parking; reception confirms the exact cost on arrival.",
+    "v": true
+   },
+   {
+    "name": "Wi-Fi",
+    "price": "",
+    "desc": "Wi-Fi internet connection is available for guests at no extra cost.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Complete your booking",
+  "sub": "Guest details for your stay.",
+  "arrivals": [
+   "14:00",
+   "15:00",
+   "16:00",
+   "18:00",
+   "20:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   }
+  ],
+  "note": "Free cancellation options are shown per rate on Barcelo.com before you pay."
+ },
+ "done": {
+  "title": "Booking confirmed",
+  "sub": "Your stay is booked. A confirmation is on its way to your email."
+ },
+ "offers": {
+  "title": "Offers",
+  "items": [
+   {
+    "title": "Up to 55% off",
+    "body": "Cyber Monday awaits you. Switch on your most you mode with seasonal discounts across the portfolio.",
+    "cta": "See offers",
+    "go": "results"
+   },
+   {
+    "title": "my Barceló",
+    "body": "Join the my Barceló programme for member rates, flexible check-in and exclusive benefits at every stay.",
+    "cta": "Join my Barceló",
+    "go": "account"
+   },
+   {
+    "title": "Top discounts on hotels",
+    "body": "Extra discounts on selected hotels, including 10% off Barceló Playa Blanca and Barceló Fuerteventura Mar.",
+    "cta": "Browse hotels",
+    "go": "results"
+   }
+  ]
+ },
+ "places": {
+  "title": "Destinations",
+  "items": [
+   {
+    "id": "malaga",
+    "name": "Málaga",
+    "address": "Andalusia, Spain",
+    "meta": "Urban"
+   },
+   {
+    "id": "marbella",
+    "name": "Marbella",
+    "address": "Andalusia, Spain",
+    "meta": "Golf & beach"
+   },
+   {
+    "id": "corralejo_bay",
+    "name": "Corralejo",
+    "address": "Fuerteventura, Canary Islands",
+    "meta": "Adults Only"
+   },
+   {
+    "id": "fuerteventura_mar",
+    "name": "Caleta de Fuste",
+    "address": "Fuerteventura, Canary Islands",
+    "meta": "Family"
+   },
+   {
+    "id": "santiago",
+    "name": "Puerto Santiago",
+    "address": "Tenerife, Canary Islands",
+    "meta": "Adults Only"
+   },
+   {
+    "id": "teguise_beach",
+    "name": "Costa Teguise",
+    "address": "Lanzarote, Canary Islands",
+    "meta": "Adults Only"
+   }
+  ]
+ },
+ "help": {
+  "title": "Help",
+  "items": [
+   {
+    "q": "What are the check-in and check-out times at the Barceló Málaga hotel?",
+    "a": "Check-in time at the Barceló Málaga hotel is anytime after 14.00, while check-out is anytime before 12.00. Guests can enjoy some facilities after check-out."
+   },
+   {
+    "q": "What parking options does the Barceló Málaga hotel offer?",
+    "a": "Barceló Malaga has paid parking. You can check with our reception to find out the exact cost."
+   },
+   {
+    "q": "Is Barceló Málaga accessible for guests with reduced mobility and/or other accessibility needs?",
+    "a": "Yes, Barceló Málaga is accessible for guests with reduced mobility and other accessibility needs. Please check with the hotel reception regarding adapted services, facilities and rooms. &nbsp; *Adapted rooms must be booked directly with the hotel, upon request, and are subject to availability."
+   },
+   {
+    "q": "Does Barceló Málaga allow pets to be accommodated?",
+    "a": "No, the Barceló Málaga hotel does not allow guests to stay with their pets."
+   },
+   {
+    "q": "Does Barceló Málaga offer food and drink proposals for customers with food intolerances?",
+    "a": "Yes, the hotel offers options adapted to different intolerances."
+   },
+   {
+    "q": "Is there a cost for the Wi-Fi Internet connection at Barceló Málaga?",
+    "a": "Internet access is free for all guests."
+   }
+  ]
+ },
+ "about": {
+  "title": "Barceló Hotel Group",
+  "body": "Barceló Hotel Group is the hotel division of the Barceló Group, with 180 hotels in 31 countries under the Barceló, Royal Hideaway, Occidental and Allegro brands.",
+  "points": [
+   "180 hotels in 31 countries",
+   "Beach, urban, diving, golf, adults only, family, spa and Premium Level stays",
+   "my Barceló loyalty programme with member rates"
+  ]
+ },
+ "account": {
+  "title": "my Barceló",
+  "sub": "Sign in for member rates, your bookings and exclusive benefits."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "hotel data, prices, amenities, FAQ",
+    "url": "https://www.barcelo.com/en-gb/barcelo-malaga/"
+   },
+   {
+    "what": "hotel data",
+    "url": "https://www.barcelo.com/en-gb/barcelo-marbella/"
+   },
+   {
+    "what": "hotel data",
+    "url": "https://www.barcelo.com/en-gb/barcelo-corralejo-bay/"
+   },
+   {
+    "what": "hotel data",
+    "url": "https://www.barcelo.com/en-gb/barcelo-fuerteventura-mar/"
+   },
+   {
+    "what": "hotel data",
+    "url": "https://www.barcelo.com/en-gb/barcelo-santiago/"
+   },
+   {
+    "what": "hotel data",
+    "url": "https://www.barcelo.com/en-gb/barcelo-teguise-beach/"
+   },
+   {
+    "what": "homepage offers and copy",
+    "url": "https://www.barcelo.com/en-gb/"
+   },
+   {
+    "what": "images",
+    "url": "https://static.barcelo.com/content/dam/bhg/master/es/hoteles/"
+   },
+   {
+    "what": "font and colour: Site font Museo Sans (computed font-family seen on the fetched page); accent #274B62 from the earlier page scrape because the live site blocked the style read.",
+    "url": "https://www.barcelo.com/en-gb/"
+   },
+   {
+    "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/barcelo: Nunito Sans 400/600/700 (stand-in for Museo Sans)",
+    "url": "https://fontsource.org/"
+   }
+  ],
+  "missing": [
+   "no published add-on prices: extras render without price",
+   "Museo Sans is a licensed font with no open file; Nunito Sans is the closest open match, so the font is not an exact copy. Computed colours could not be re-read: the site returned Access Denied to a headless browser"
+  ]
+ }
+}

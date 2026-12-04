@@ -1,0 +1,2027 @@
+{
+  "id": "debenhams",
+  "domain": "fashion",
+  "name": "Debenhams",
+  "country": "United Kingdom",
+  "site": "https://www.debenhams.com/",
+  "blurb": "Fashion, beauty, home and electricals",
+  "currency": "GBP",
+  "verified": "yes",
+  "note": "Products, GBP prices, descriptions and photos from debenhams.com category and product pages fetched on 2026-12-01 (category listings read through the cloud browser, product pages with the ForgeBot user agent); photos from mediahub.debenhams.com; logo is Debenhams' own wordmark; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#faf7f2",
+    "ink": "#14110f",
+    "mute": "#6b645c",
+    "line": "#e6dfd5",
+    "card": "#ffffff",
+    "accent": "#14110f",
+    "accentFg": "#faf7f2",
+    "navBg": "#ffffff",
+    "navInk": "#14110f",
+    "heroBg": "#e8dccd",
+    "heroInk": "#14110f",
+    "deal": "#b3261e",
+    "stock": "#2e7d32",
+    "radius": "2px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "Geologica",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/debenhams/Geologica-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/debenhams/Geologica-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "Debenhams",
+    "image": "/brandlogos/debenhams.png"
+  },
+  "hero": {
+    "headline": "Debenhams",
+    "sub": "Fashion, beauty, home and electricals.",
+    "cta": "Shop women",
+    "cta2": "About Debenhams"
+  },
+  "departments": [
+    {
+      "title": "Women's dresses",
+      "products": [
+        {
+          "name": "Velvet Lace Trim Button Through Midi Dress",
+          "brand": "Oasis",
+          "price": "£30.00",
+          "desc": "Luxurious velvet fabric for a soft, tactile feel. Elegant V-neckline adorned with delicate lace trim. Button-through front for a classic, feminine touch. Midi length offering versatile styling options.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-dresses01.webp",
+          "url": "https://www.debenhams.com/product/oasis-velvet-lace-trim-button-through-midi-dress_baa10786?colour=olive",
+          "specs": [
+            [
+              "Brand",
+              "Oasis"
+            ],
+            [
+              "Colour",
+              "Green"
+            ],
+            [
+              "Sizes",
+              "6, 8, 10, 12, 14, 16, 18"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-dresses01_1.webp",
+            "/brandimg/debenhams/womens-dresses01_2.webp",
+            "/brandimg/debenhams/womens-dresses01_3.webp"
+          ],
+          "oldPrice": "£59.00",
+          "discount": "-49%"
+        },
+        {
+          "name": "Abstract Twist Midi Dress",
+          "brand": "Wallis",
+          "price": "£45.00",
+          "desc": "A fixed twist knot sits at the waist, gathering the fabric to one side and creating a natural drape that falls into an asymmetric midi skirt - no belt required to define the silhouette.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-dresses02.webp",
+          "url": "https://www.debenhams.com/product/wallis-abstract-twist-midi-dress_byy18359?colour=black",
+          "specs": [
+            [
+              "Brand",
+              "Wallis"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Sizes",
+              "8, 10, 12, 14, 16, 18, 20, 22"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-dresses02_1.webp",
+            "/brandimg/debenhams/womens-dresses02_2.webp",
+            "/brandimg/debenhams/womens-dresses02_3.webp"
+          ],
+          "oldPrice": "£75.00",
+          "discount": "-40%"
+        },
+        {
+          "name": "Belted Crepe Midi Dress",
+          "brand": "Coast",
+          "price": "£83.30",
+          "desc": "Elegant V-neckline for a flattering silhouette. Wrap-style bodice with a cinched waist. Striking belted detail with a rectangular buckle. Cap sleeves for a graceful arm-flattering look. Midi length with a flared A-line skirt.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-dresses13.webp",
+          "url": "https://www.debenhams.com/product/coast-belted-crepe-midi-dress_bcc10099?colour=berry",
+          "specs": [
+            [
+              "Brand",
+              "Coast"
+            ],
+            [
+              "Colour",
+              "Red"
+            ],
+            [
+              "Sizes",
+              "8, 10, 12, 14, 16, 18"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-dresses13_1.webp",
+            "/brandimg/debenhams/womens-dresses13_2.webp",
+            "/brandimg/debenhams/womens-dresses13_3.webp"
+          ],
+          "oldPrice": "£119.00",
+          "discount": "-30%"
+        },
+        {
+          "name": "Tipped Crew Neck Knitted Dress",
+          "brand": "Wallis",
+          "price": "£42.00",
+          "desc": "Sophisticated knitted midi dress with elegant button-through design. Contrasting tipped detailing along the crew neckline and pocket edges for a refined finish. Flattering mid-length silhouette that falls below the knee.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-dresses12.webp",
+          "url": "https://www.debenhams.com/product/wallis-tipped-crew-neck-knitted-dress_byy16118?colour=black",
+          "specs": [
+            [
+              "Brand",
+              "Wallis"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Sizes",
+              "S, M, L, XL"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-dresses12_1.webp",
+            "/brandimg/debenhams/womens-dresses12_2.webp",
+            "/brandimg/debenhams/womens-dresses12_3.webp"
+          ],
+          "oldPrice": "£70.00",
+          "discount": "-40%"
+        },
+        {
+          "name": "Velvet Embellished Neckline Structured Mini Dress",
+          "brand": "Dorothy Perkins",
+          "price": "£39.00",
+          "desc": "Luxurious velvet fabric with a sumptuous texture that catches the light beautifully. Elegant square neckline adorned with sparkling embellishments for added glamour. Structured silhouette that creates a flattering shape.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-dresses03.webp",
+          "url": "https://www.debenhams.com/product/dorothy-perkins-velvet-embellished-neckline-structured-mini-dress_bqq22020?colour=berry",
+          "specs": [
+            [
+              "Brand",
+              "Dorothy Perkins"
+            ],
+            [
+              "Colour",
+              "Red"
+            ],
+            [
+              "Sizes",
+              "8, 10, 12, 14, 16, 18"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-dresses03_1.webp",
+            "/brandimg/debenhams/womens-dresses03_2.webp",
+            "/brandimg/debenhams/womens-dresses03_3.webp"
+          ]
+        },
+        {
+          "name": "Occasion Ombre Embellished Shift Dress",
+          "brand": "Wallis",
+          "price": "£60.00",
+          "desc": "Elegant shift dress with stunning ombre embellishment radiating from the high neckline. Delicate keyhole detail at the front adds a subtle touch of sophistication. Flowing three-quarter length sleeves with graceful movement.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-dresses06.webp",
+          "url": "https://www.debenhams.com/product/wallis-occasion-ombre-embellished-shift-dress_byy16515?colour=black",
+          "specs": [
+            [
+              "Brand",
+              "Wallis"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Sizes",
+              "8, 10, 12, 14, 16, 18, 20, 22"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-dresses06_1.webp",
+            "/brandimg/debenhams/womens-dresses06_2.webp",
+            "/brandimg/debenhams/womens-dresses06_3.webp"
+          ],
+          "oldPrice": "£75.00",
+          "discount": "-20%"
+        },
+        {
+          "name": "Occasion Velvet Sequin High Neck Midi Dress",
+          "brand": "Oasis",
+          "price": "£32.00",
+          "desc": "Luxurious velvet fabric adorned with shimmering sequins. Elegant high neck design for a sophisticated look. Flattering midi length with side slit for ease of movement. Voluminous long sleeves with gathered cuffs.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-dresses07.webp",
+          "url": "https://www.debenhams.com/product/oasis-occasion-velvet-sequin-high-neck-midi-dress_baa10686?colour=black",
+          "specs": [
+            [
+              "Brand",
+              "Oasis"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Sizes",
+              "6, 8, 10, 12, 14, 16, 18"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-dresses07_1.webp",
+            "/brandimg/debenhams/womens-dresses07_2.webp",
+            "/brandimg/debenhams/womens-dresses07_3.webp"
+          ],
+          "oldPrice": "£65.00",
+          "discount": "-51%"
+        },
+        {
+          "name": "Leopard Keyhole Jersey Midi Dress",
+          "brand": "Dorothy Perkins",
+          "price": "£22.00",
+          "desc": "Introducing our Leopard Keyhole Midi Dress, a stylish and versatile addition to your wardrobe. Crafted from a soft and stretchy fabric, this midi dress offers both comfort and a flattering fit.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-dresses10.webp",
+          "url": "https://www.debenhams.com/product/dorothy-perkins-leopard-keyhole-jersey-midi-dress_bqq14316?colour=leopard",
+          "specs": [
+            [
+              "Brand",
+              "Dorothy Perkins"
+            ],
+            [
+              "Colour",
+              "Multi"
+            ],
+            [
+              "Sizes",
+              "8, 10, 12, 14, 16, 18"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-dresses10_1.webp",
+            "/brandimg/debenhams/womens-dresses10_2.webp",
+            "/brandimg/debenhams/womens-dresses10_3.webp"
+          ],
+          "oldPrice": "£39.00",
+          "discount": "-44%"
+        }
+      ]
+    },
+    {
+      "title": "Women's coats",
+      "products": [
+        {
+          "name": "Fionne Insulated Quilted Jacket",
+          "brand": "Regatta",
+          "price": "£30.00",
+          "desc": "The Fionne women's jacket from Regatta delivers dependable warmth for cooler conditions. Designed with insulating padding and a quilted construction, it has a classic, structured look.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-coats-jackets00.webp",
+          "url": "https://www.debenhams.com/product/regatta-fionne-insulated-quilted-jacket_p-824ae3ad-355a-4eae-84c1-426e9b3dac39?colour=Dark+Red",
+          "specs": [
+            [
+              "Brand",
+              "Regatta"
+            ],
+            [
+              "Colour",
+              "red"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-coats-jackets00_1.webp",
+            "/brandimg/debenhams/womens-coats-jackets00_2.webp",
+            "/brandimg/debenhams/womens-coats-jackets00_3.webp"
+          ],
+          "oldPrice": "£100.00",
+          "discount": "-70%"
+        },
+        {
+          "name": "Stand Up Collar Coat",
+          "brand": "Wallis",
+          "price": "£57.00",
+          "desc": "Elegant stand-up collar design for a sophisticated silhouette. Sleek woven fabric with a smooth finish for comfort and durability. Decorative button detailing on the front pockets adds refined interest.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-coats-jackets05.webp",
+          "url": "https://www.debenhams.com/product/wallis-stand-up-collar-coat_byy15645?colour=black",
+          "specs": [
+            [
+              "Brand",
+              "Wallis"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Sizes",
+              "8, 10, 12, 14, 16, 18, 20, 22"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-coats-jackets05_1.webp",
+            "/brandimg/debenhams/womens-coats-jackets05_2.webp",
+            "/brandimg/debenhams/womens-coats-jackets05_3.webp"
+          ],
+          "oldPrice": "£95.00",
+          "discount": "-40%"
+        },
+        {
+          "name": "Belted Coat",
+          "brand": "Dorothy Perkins",
+          "price": "£45.00",
+          "desc": "Longline silhouette with elegant belted waist for a flattering, defined shape. Classic collared neckline adding a touch of sophistication to your outerwear. Practical side pockets perfect for keeping essentials close at hand.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-coats-jackets09.webp",
+          "url": "https://www.debenhams.com/product/dorothy-perkins-belted-coat_bqq21213?colour=burgundy",
+          "specs": [
+            [
+              "Brand",
+              "Dorothy Perkins"
+            ],
+            [
+              "Colour",
+              "Red"
+            ],
+            [
+              "Sizes",
+              "8, 10, 12, 14, 16, 18"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-coats-jackets09_1.webp",
+            "/brandimg/debenhams/womens-coats-jackets09_2.webp",
+            "/brandimg/debenhams/womens-coats-jackets09_3.webp"
+          ],
+          "oldPrice": "£85.00",
+          "discount": "-47%"
+        },
+        {
+          "name": "Lisa Tan Tailored Crepe Belted Coat",
+          "brand": "Coast",
+          "price": "£119.20",
+          "desc": "Crepe fabric carries a subtly textured surface that gives the coat its clean, weighted drape - the skirt swings with each step rather than clinging or collapsing.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-coats-jackets10.webp",
+          "url": "https://www.debenhams.com/product/coast-lisa-tan-tailored-crepe-belted-coat_bcc13445?colour=black",
+          "specs": [
+            [
+              "Brand",
+              "Coast"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Sizes",
+              "8, 10, 12, 14, 16, 18"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-coats-jackets10_1.webp",
+            "/brandimg/debenhams/womens-coats-jackets10_2.webp",
+            "/brandimg/debenhams/womens-coats-jackets10_3.webp"
+          ],
+          "oldPrice": "£149.00",
+          "discount": "-20%"
+        },
+        {
+          "name": "Selenar Long Length Insulated Quilted Jacket",
+          "brand": "Regatta",
+          "price": "£40.00",
+          "desc": "The Selenar women's long‑length jacket from Regatta delivers extended warmth and coverage for cold outdoor conditions. Designed with feathre free insulation and a longer cut, it helps retain heat while offering extra protection on colder days.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-coats-jackets06.webp",
+          "url": "https://www.debenhams.com/product/regatta-selenar-long-length-insulated-quilted-jacket_p-f794d6ca-1232-459e-984b-f27b5835a1a1?colour=Black",
+          "specs": [
+            [
+              "Brand",
+              "Regatta"
+            ],
+            [
+              "Colour",
+              "black"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-coats-jackets06_1.webp",
+            "/brandimg/debenhams/womens-coats-jackets06_2.webp",
+            "/brandimg/debenhams/womens-coats-jackets06_3.webp"
+          ],
+          "oldPrice": "£100.00",
+          "discount": "-60%"
+        },
+        {
+          "name": "Petite Funnel Neck Belted Coat",
+          "brand": "Dorothy Perkins",
+          "price": "£80.10",
+          "desc": "Elegant funnel neck design with decorative button detailing for a sophisticated finish. Flattering belted waist that creates a defined silhouette. Practical side pockets perfect for keeping essentials close at hand.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-coats-jackets07.webp",
+          "url": "https://www.debenhams.com/product/dorothy-perkins-petite-funnel-neck-belted-coat_bqq21202?colour=burgundy",
+          "specs": [
+            [
+              "Brand",
+              "Dorothy Perkins"
+            ],
+            [
+              "Colour",
+              "Red"
+            ],
+            [
+              "Sizes",
+              "6, 8, 10, 12, 14, 16, 18, 20"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-coats-jackets07_1.webp",
+            "/brandimg/debenhams/womens-coats-jackets07_2.webp",
+            "/brandimg/debenhams/womens-coats-jackets07_3.webp"
+          ],
+          "oldPrice": "£89.00",
+          "discount": "-10%"
+        },
+        {
+          "name": "Faux Wool Button Through Dolly Coat With Faux Fur",
+          "brand": "Oasis",
+          "price": "£52.00",
+          "desc": "Luxurious faux fur collar for added warmth and style. Button-through front closure for a classic look. Long sleeves with subtle cuff detailing. Flattering A-line silhouette. Versatile mid-length design suitable for various occasions.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-coats-jackets12.webp",
+          "url": "https://www.debenhams.com/product/oasis-faux-wool-button-through-dolly-coat-with-faux-fur_baa10352?colour=black",
+          "specs": [
+            [
+              "Brand",
+              "Oasis"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Sizes",
+              "6, 8, 10, 12, 14, 16, 18"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-coats-jackets12_1.webp",
+            "/brandimg/debenhams/womens-coats-jackets12_2.webp",
+            "/brandimg/debenhams/womens-coats-jackets12_3.webp"
+          ],
+          "oldPrice": "£89.00",
+          "discount": "-42%"
+        },
+        {
+          "name": "Double Breasted Tailored Midi Coat",
+          "brand": "Wallis",
+          "price": "£65.00",
+          "desc": "Elegant double-breasted design with sophisticated metallic button detailing. Crafted from double crepe fabric for a structured silhouette that maintains its shape. Classic notched lapel collar adds timeless tailoring appeal.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-coats-jackets16.webp",
+          "url": "https://www.debenhams.com/product/wallis-double-breasted-tailored-midi-coat_byy15686?colour=chocolate",
+          "specs": [
+            [
+              "Brand",
+              "Wallis"
+            ],
+            [
+              "Colour",
+              "Brown"
+            ],
+            [
+              "Sizes",
+              "8, 10, 12, 14, 16, 18, 20, 22"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-coats-jackets16_1.webp",
+            "/brandimg/debenhams/womens-coats-jackets16_2.webp",
+            "/brandimg/debenhams/womens-coats-jackets16_3.webp"
+          ],
+          "oldPrice": "£130.00",
+          "discount": "-50%"
+        }
+      ]
+    },
+    {
+      "title": "Women's knitwear",
+      "products": [
+        {
+          "name": "Borg High Neck 1/2 Zip Fleece Pullover",
+          "brand": "French Connection",
+          "price": "£27.00",
+          "desc": "Stay cosy in this ultra-soft borg fleece pullover from French Connection. Featuring all-over borg, a high-neck ½-zip, raglan sleeves, two front zip pockets, elasticated cuffs, a branded logo at the chest, and a relaxed fit.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-knitwear01.webp",
+          "url": "https://www.debenhams.com/product/french-connection-borg-high-neck-1-2-zip-fleece-pullover_p-993a6f50-b27a-47c3-9aa1-46276eeca2b2?colour=Beige",
+          "specs": [
+            [
+              "Brand",
+              "French Connection"
+            ],
+            [
+              "Colour",
+              "beige"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-knitwear01_1.webp",
+            "/brandimg/debenhams/womens-knitwear01_2.webp",
+            "/brandimg/debenhams/womens-knitwear01_3.webp"
+          ],
+          "oldPrice": "£70.00",
+          "discount": "-61%"
+        },
+        {
+          "name": "Forest Funnel Neck Button Cuff Longline Jumper",
+          "brand": "Dorothy Perkins",
+          "price": "£15.00",
+          "desc": "Sophisticated funnel neck design for elegant coverage and warmth. Longline silhouette offers versatile styling options and flattering proportions. Decorative button detailing at cuffs adds a refined finishing touch.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-knitwear07.webp",
+          "url": "https://www.debenhams.com/product/dorothy-perkins-forest-funnel-neck-button-cuff-longline-jumper_bqq21807?colour=forest",
+          "specs": [
+            [
+              "Brand",
+              "Dorothy Perkins"
+            ],
+            [
+              "Colour",
+              "Green"
+            ],
+            [
+              "Sizes",
+              "S, M, L, XL"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-knitwear07_1.webp",
+            "/brandimg/debenhams/womens-knitwear07_2.webp",
+            "/brandimg/debenhams/womens-knitwear07_3.webp"
+          ],
+          "oldPrice": "£25.00",
+          "discount": "-40%"
+        },
+        {
+          "name": "Lowell Fair Isle Jumper",
+          "brand": "Weird Fish",
+          "price": "£26.82",
+          "desc": "Our delightful Lowell Fair Isle Jumper is inspired by our time in Norway, featuring a Scandinavian knitting design. Thanks to its acrylic and polyester mix, it is soft to the touch and will keep you warm without overheating.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-knitwear09.webp",
+          "url": "https://www.debenhams.com/product/weird-fish-lowell-fair-isle-jumper_p-629a8c45-e2fd-404c-a7a8-8ac3fbea738a?colour=Crimson",
+          "specs": [
+            [
+              "Brand",
+              "Weird Fish"
+            ],
+            [
+              "Colour",
+              "pink"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-knitwear09_1.webp",
+            "/brandimg/debenhams/womens-knitwear09_2.webp",
+            "/brandimg/debenhams/womens-knitwear09_3.webp"
+          ],
+          "oldPrice": "£65.00",
+          "discount": "-59%"
+        },
+        {
+          "name": "Funnel Cable Tunic Jumper",
+          "brand": "Dorothy Perkins",
+          "price": "£20.00",
+          "desc": "Distinctive diamond cable knit pattern adds textural interest to this cosy tunic jumper. Funnel neck design provides extra warmth whilst creating a sophisticated silhouette.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-knitwear22.webp",
+          "url": "https://www.debenhams.com/product/dorothy-perkins-funnel-cable-tunic-jumper_bqq22375?colour=olive",
+          "specs": [
+            [
+              "Brand",
+              "Dorothy Perkins"
+            ],
+            [
+              "Colour",
+              "Green"
+            ],
+            [
+              "Sizes",
+              "S, M, L, XL"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-knitwear22_1.webp",
+            "/brandimg/debenhams/womens-knitwear22_2.webp",
+            "/brandimg/debenhams/womens-knitwear22_3.webp"
+          ],
+          "oldPrice": "£35.00",
+          "discount": "-43%"
+        },
+        {
+          "name": "High Neck Cosy Long Sleeve Jumper",
+          "brand": "French Connection",
+          "price": "£22.50",
+          "desc": "Experience ultimate comfort with this soft high neck jumper from French Connection. Features high neck, side slits and ribbed elasticated neck, cuffs and waistband.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-knitwear00.webp",
+          "url": "https://www.debenhams.com/product/french-connection-high-neck-cosy-long-sleeve-jumper_p-52a3c6e4-790b-481b-b54c-ec064f46d86a?colour=Black",
+          "specs": [
+            [
+              "Brand",
+              "French Connection"
+            ],
+            [
+              "Colour",
+              "black"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-knitwear00_1.webp",
+            "/brandimg/debenhams/womens-knitwear00_2.webp",
+            "/brandimg/debenhams/womens-knitwear00_3.webp"
+          ],
+          "oldPrice": "£75.00",
+          "discount": "-70%"
+        },
+        {
+          "name": "Scallop Neck Volume Sleeve Jumper",
+          "brand": "Oasis",
+          "price": "£22.00",
+          "desc": "Scallop neckline with a subtle stand finish - it sits close to the throat without feeling restrictive, adding a delicate detail that reads as intentional rather than decorative.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-knitwear06.webp",
+          "url": "https://www.debenhams.com/product/oasis-scallop-neck-volume-sleeve-jumper_baa13843?colour=taupe",
+          "specs": [
+            [
+              "Brand",
+              "Oasis"
+            ],
+            [
+              "Colour",
+              "Beige"
+            ],
+            [
+              "Sizes",
+              "XS, S, M, L"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-knitwear06_1.webp",
+            "/brandimg/debenhams/womens-knitwear06_2.webp",
+            "/brandimg/debenhams/womens-knitwear06_3.webp"
+          ],
+          "oldPrice": "£39.00",
+          "discount": "-44%"
+        },
+        {
+          "name": "Black Crew Neck Button Cuff Jumper",
+          "brand": "Dorothy Perkins",
+          "price": "£20.00",
+          "desc": "Soft knitted jumper with classic crew neckline for everyday comfort. Elegant button detailing at cuffs adds a refined touch to this simple design. Versatile regular fit that flatters all body shapes.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-knitwear20.webp",
+          "url": "https://www.debenhams.com/product/dorothy-perkins-black-crew-neck-button-cuff-jumper_bqq21778?colour=black",
+          "specs": [
+            [
+              "Brand",
+              "Dorothy Perkins"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Sizes",
+              "S, M, L, XL"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-knitwear20_1.webp",
+            "/brandimg/debenhams/womens-knitwear20_2.webp",
+            "/brandimg/debenhams/womens-knitwear20_3.webp"
+          ],
+          "oldPrice": "£25.00",
+          "discount": "-20%"
+        },
+        {
+          "name": "Lace Sleeve Knitted Jumper",
+          "brand": "Wallis",
+          "price": "£27.00",
+          "desc": "Elegant jumper featuring intricate lace detail on the sleeves for a sophisticated touch. Soft woven fabric provides comfort whilst maintaining a structured silhouette. Classic round neckline offers versatility for layering with statement necklaces.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-knitwear04.webp",
+          "url": "https://www.debenhams.com/product/wallis-lace-sleeve-knitted-jumper_byy15592?colour=berry",
+          "specs": [
+            [
+              "Brand",
+              "Wallis"
+            ],
+            [
+              "Colour",
+              "Red"
+            ],
+            [
+              "Sizes",
+              "S, M, L, XL"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-knitwear04_1.webp",
+            "/brandimg/debenhams/womens-knitwear04_2.webp",
+            "/brandimg/debenhams/womens-knitwear04_3.webp"
+          ],
+          "oldPrice": "£45.00",
+          "discount": "-40%"
+        }
+      ]
+    },
+    {
+      "title": "Women's boots",
+      "products": [
+        {
+          "name": "Joselle Faux Suede Ruched Kitten Heeled Boots",
+          "brand": "Oasis",
+          "price": "£60.00",
+          "desc": "Generously ruched shaft with a deep fold-over cuff that pools and gathers naturally - the volume sits deliberately, not accidentally.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-shoes-boots04.webp",
+          "url": "https://www.debenhams.com/product/oasis-joselle-faux-suede-ruched-kitten-heeled-boots_baa14293?colour=beige",
+          "specs": [
+            [
+              "Brand",
+              "Oasis"
+            ],
+            [
+              "Colour",
+              "Beige"
+            ],
+            [
+              "Sizes",
+              "3, 4, 5, 6, 7, 8"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-shoes-boots04_1.webp",
+            "/brandimg/debenhams/womens-shoes-boots04_2.webp",
+            "/brandimg/debenhams/womens-shoes-boots04_3.webp"
+          ],
+          "oldPrice": "£75.00",
+          "discount": "-20%"
+        },
+        {
+          "name": "Morgan Round Toe Medium Block Heel Ankle Boots",
+          "brand": "Dorothy Perkins",
+          "price": "£27.30",
+          "desc": "Sleek ankle boots with a round toe design. Versatile medium block heel measuring between 7-9cm. Smooth faux leather exterior for a polished look. Side zip closure for easy on and off. Ideal for day-to-night transitions. Step out in style with these.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-shoes-boots03.webp",
+          "url": "https://www.debenhams.com/product/dorothy-perkins-morgan-round-toe-medium-block-heel-ankle-boots_bqq19410?colour=black",
+          "specs": [
+            [
+              "Brand",
+              "Dorothy Perkins"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Sizes",
+              "3, 4, 5, 6, 7, 8, 9"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-shoes-boots03_1.webp",
+            "/brandimg/debenhams/womens-shoes-boots03_2.webp",
+            "/brandimg/debenhams/womens-shoes-boots03_3.webp"
+          ],
+          "oldPrice": "£39.00",
+          "discount": "-30%"
+        },
+        {
+          "name": "Liliana Almond Toe High Block Heel Knee Boots",
+          "brand": "Dorothy Perkins",
+          "price": "£48.75",
+          "desc": "Elegant almond toe design for a sophisticated silhouette. Knee-high length with sleek, smooth finish. Sturdy block heel measuring 7-9cm for comfortable height. Subtle seam detailing adds refined interest.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-shoes-boots05.webp",
+          "url": "https://www.debenhams.com/product/dorothy-perkins-liliana-almond-toe-high-block-heel-knee-boots_bqq21420?colour=black",
+          "specs": [
+            [
+              "Brand",
+              "Dorothy Perkins"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Sizes",
+              "3, 4, 5, 6, 7, 8, 9"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-shoes-boots05_1.webp",
+            "/brandimg/debenhams/womens-shoes-boots05_2.webp",
+            "/brandimg/debenhams/womens-shoes-boots05_3.webp"
+          ],
+          "oldPrice": "£65.00",
+          "discount": "-25%"
+        },
+        {
+          "name": "Joy Faux Leather Metal Trim High Block Heel High Leg Boots",
+          "brand": "Wallis",
+          "price": "£38.00",
+          "desc": "Knee-high leg silhouette with a smooth, structured shaft that creates an elongating effect on the leg. Distinctive gold-tone metal trim detail at the ankle, adding a refined, sophisticated finishing touch.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-shoes-boots06.webp",
+          "url": "https://www.debenhams.com/product/wallis-joy-faux-leather-metal-trim-high-block-heel-high-leg-boots_byy18887?colour=brown",
+          "specs": [
+            [
+              "Brand",
+              "Wallis"
+            ],
+            [
+              "Colour",
+              "Brown"
+            ],
+            [
+              "Sizes",
+              "3, 4, 5, 6, 7, 8"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-shoes-boots06_1.webp",
+            "/brandimg/debenhams/womens-shoes-boots06_2.webp",
+            "/brandimg/debenhams/womens-shoes-boots06_3.webp"
+          ],
+          "oldPrice": "£79.00",
+          "discount": "-52%"
+        },
+        {
+          "name": "Kaya Ruched Knee High Boots",
+          "brand": "Dorothy Perkins",
+          "price": "£32.00",
+          "desc": "Discover your favourite new pair in our collection of women's boots. Think heeled boots, knee highs, western, biker, hiker, Chelsea boots and ankle boots in a range of materials and colours. If you've got the plans, we've got the boots.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-shoes-boots02.webp",
+          "url": "https://www.debenhams.com/product/dorothy-perkins-kaya-ruched-knee-high-boots_bqq13969?colour=burgundy",
+          "specs": [
+            [
+              "Brand",
+              "Dorothy Perkins"
+            ],
+            [
+              "Colour",
+              "Red"
+            ],
+            [
+              "Sizes",
+              "3, 4, 5, 6, 7, 8"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-shoes-boots02_1.webp",
+            "/brandimg/debenhams/womens-shoes-boots02_2.webp",
+            "/brandimg/debenhams/womens-shoes-boots02_3.webp"
+          ],
+          "oldPrice": "£69.00",
+          "discount": "-54%"
+        },
+        {
+          "name": "Risely Waterproof Fur Lined Boots",
+          "brand": "Regatta",
+          "price": "£27.50",
+          "desc": "Super trendy and comfy, our Risley Mid women's winter boots will complete your getup in style. These fully moulded waterproof boots protect from rain and splashes. You'll feel cosy with the warm faux fur lining.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-shoes-boots00.webp",
+          "url": "https://www.debenhams.com/product/regatta-risely-waterproof-fur-lined-boots_p-1e1e0103-ad6d-4680-89ea-34cbd404c11f?colour=Brown",
+          "specs": [
+            [
+              "Brand",
+              "Regatta"
+            ],
+            [
+              "Colour",
+              "brown"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-shoes-boots00_1.webp",
+            "/brandimg/debenhams/womens-shoes-boots00_2.webp",
+            "/brandimg/debenhams/womens-shoes-boots00_3.webp"
+          ],
+          "oldPrice": "£55.00",
+          "discount": "-50%"
+        },
+        {
+          "name": "Harriett II Ankle Waterproof Wellies",
+          "brand": "Regatta",
+          "price": "£16.00",
+          "desc": "Weatherproof your winter wardrobe with the Lady Harriett II womens wellington boots from Regatta. The stylish wellies are made with waterproof rubber for lasting protection.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-shoes-boots01.webp",
+          "url": "https://www.debenhams.com/product/regatta-harriett-ii-ankle-waterproof-wellies_p-f776df17-7f12-4666-b105-1af7041d13e5?colour=Navy",
+          "specs": [
+            [
+              "Brand",
+              "Regatta"
+            ],
+            [
+              "Colour",
+              "navy"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-shoes-boots01_1.webp",
+            "/brandimg/debenhams/womens-shoes-boots01_2.webp",
+            "/brandimg/debenhams/womens-shoes-boots01_3.webp"
+          ],
+          "oldPrice": "£40.00",
+          "discount": "-60%"
+        }
+      ]
+    },
+    {
+      "title": "Handbags",
+      "products": [
+        {
+          "name": "'Dominantly' Tote Bag",
+          "brand": "Dune London",
+          "price": "£46.00",
+          "desc": "Elevate your everyday with Dominantly, a timeless long-handle tote. Featuring gold branding on the front and embossed onto the handles, this versatile style balances form and function.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-accessories-bags00.webp",
+          "url": "https://www.debenhams.com/product/dune-london-dominantly-tote-bag_p-51a4ac57-2fb8-4095-8b26-bc282469d96f?colour=Black",
+          "specs": [
+            [
+              "Brand",
+              "Dune London"
+            ],
+            [
+              "Colour",
+              "black"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-accessories-bags00_1.webp",
+            "/brandimg/debenhams/womens-accessories-bags00_2.webp",
+            "/brandimg/debenhams/womens-accessories-bags00_3.webp"
+          ],
+          "oldPrice": "£89.00",
+          "discount": "-48%"
+        },
+        {
+          "name": "Trenton Large Backpack",
+          "brand": "FIORELLI",
+          "price": "£22.13",
+          "desc": "Simple, sleek and functional – the Trenton backpack is designed to carry your tablet, book and water bottle with ease. Made from faux leather, this versatile style features adjustable buckle-fastening straps for a comfortable fit.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-accessories-bags03.webp",
+          "url": "https://www.debenhams.com/product/fiorelli-trenton-large-backpack_p-45e4dfc1-906d-4b92-ad9a-4d0591148fbe?colour=Dark+Brown",
+          "specs": [
+            [
+              "Brand",
+              "FIORELLI"
+            ],
+            [
+              "Colour",
+              "brown"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-accessories-bags03_1.webp",
+            "/brandimg/debenhams/womens-accessories-bags03_2.webp",
+            "/brandimg/debenhams/womens-accessories-bags03_3.webp"
+          ],
+          "oldPrice": "£59.00",
+          "discount": "-62%"
+        },
+        {
+          "name": "Etta Buckle Tote Bag",
+          "brand": "FIORELLI",
+          "price": "£38.25",
+          "desc": "Crafted from faux leather, the Etta tote bag is an everyday wardrobe staple that seamlessly transitions from day to night.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-accessories-bags08.webp",
+          "url": "https://www.debenhams.com/product/fiorelli-etta-buckle-tote-bag_p-7476586f-28ba-4728-bdc8-105d57550152?colour=Brown",
+          "specs": [
+            [
+              "Brand",
+              "FIORELLI"
+            ],
+            [
+              "Colour",
+              "brown"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-accessories-bags08_1.webp",
+            "/brandimg/debenhams/womens-accessories-bags08_2.webp",
+            "/brandimg/debenhams/womens-accessories-bags08_3.webp"
+          ],
+          "oldPrice": "£85.00",
+          "discount": "-55%"
+        },
+        {
+          "name": "Isla Crossbody Bag",
+          "brand": "FIORELLI",
+          "price": "£28.88",
+          "desc": "The lightness of our Isla crossbody bag means you can carry it everywhere – on everyday errands and city adventures. It is the perfect size to hold your daily essentials and features a zip front pocket for a minimalist feel.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-accessories-bags11.webp",
+          "url": "https://www.debenhams.com/product/fiorelli-isla-crossbody-bag_p-b5edba5e-b63a-40bd-80ee-1da527fb5f9a?colour=Brown",
+          "specs": [
+            [
+              "Brand",
+              "FIORELLI"
+            ],
+            [
+              "Colour",
+              "brown"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-accessories-bags11_1.webp",
+            "/brandimg/debenhams/womens-accessories-bags11_2.webp",
+            "/brandimg/debenhams/womens-accessories-bags11_3.webp"
+          ],
+          "oldPrice": "£55.00",
+          "discount": "-47%"
+        },
+        {
+          "name": "'Large Rosa Chain Shoulder' Bag",
+          "brand": "Carvela",
+          "price": "£65.00",
+          "desc": "The Carvela Large Rosa Chain shoulder bag features a black exterior with overstitch quilting in a diamond design. There is gold tone branding on the front and hardware details across the bag. Dimensions: 17cm (H), 26cm (L), 7cm (D).",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-accessories-bags02.webp",
+          "url": "https://www.debenhams.com/product/carvela-large-rosa-chain-shoulder-bag_p-85046d4e-2db2-4bcf-b968-5ae27bec66c9?colour=Black",
+          "specs": [
+            [
+              "Brand",
+              "Carvela"
+            ],
+            [
+              "Colour",
+              "black"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-accessories-bags02_1.webp",
+            "/brandimg/debenhams/womens-accessories-bags02_2.webp",
+            "/brandimg/debenhams/womens-accessories-bags02_3.webp"
+          ],
+          "oldPrice": "£119.00",
+          "discount": "-45%"
+        },
+        {
+          "name": "'Freya Triple Compart Tote' Bag",
+          "brand": "Carvela",
+          "price": "£39.00",
+          "desc": "The Carvela Freya Triple Compartment Tote features a taupe exterior with gold tone branding. There are two, removable zipped pouches on the front. 26cm (H), 37cm (L), 10cm (D). Strap length shoulder: 51cm. Strap drop: 23cm.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-accessories-bags06.webp",
+          "url": "https://www.debenhams.com/product/carvela-freya-triple-compart-tote-bag_p-92de2dfe-9620-4a66-a3e9-e04c07782e34?colour=Taupe",
+          "specs": [
+            [
+              "Brand",
+              "Carvela"
+            ],
+            [
+              "Colour",
+              "beige"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-accessories-bags06_1.webp",
+            "/brandimg/debenhams/womens-accessories-bags06_2.webp",
+            "/brandimg/debenhams/womens-accessories-bags06_3.webp"
+          ],
+          "oldPrice": "£79.00",
+          "discount": "-51%"
+        },
+        {
+          "name": "'Lola Cross Body' Bag",
+          "brand": "Carvela",
+          "price": "£50.00",
+          "desc": "The Carvela Lola Cross Body features a black exterior with chevron stitch detail. The front features gold tone Carvela branding and there is an Icon C charm on one side.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-accessories-bags09.webp",
+          "url": "https://www.debenhams.com/product/carvela-lola-cross-body-bag_p-368262d7-b47a-4b44-9a43-360d73853ba8?colour=Black",
+          "specs": [
+            [
+              "Brand",
+              "Carvela"
+            ],
+            [
+              "Colour",
+              "black"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-accessories-bags09_1.webp",
+            "/brandimg/debenhams/womens-accessories-bags09_2.webp",
+            "/brandimg/debenhams/womens-accessories-bags09_3.webp"
+          ],
+          "oldPrice": "£69.00",
+          "discount": "-28%"
+        },
+        {
+          "name": "'Dalmore' Tote Bag",
+          "brand": "Dune London",
+          "price": "£46.00",
+          "desc": "This east/west tote blends style and functionality effortlessly. Gold branded hardware adds a sophisticated touch, while the magnetic fastening keeps essentials secure. Perfect for everyday use, it transitions seamlessly from day to night.",
+          "v": true,
+          "image": "/brandimg/debenhams/womens-accessories-bags14.webp",
+          "url": "https://www.debenhams.com/product/dune-london-dalmore-tote-bag_p-2355f70a-6a0a-48ec-a0d3-1f97ade14c81?colour=Red",
+          "specs": [
+            [
+              "Brand",
+              "Dune London"
+            ],
+            [
+              "Colour",
+              "red"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/womens-accessories-bags14_1.webp",
+            "/brandimg/debenhams/womens-accessories-bags14_2.webp",
+            "/brandimg/debenhams/womens-accessories-bags14_3.webp"
+          ],
+          "oldPrice": "£99.00",
+          "discount": "-54%"
+        }
+      ]
+    },
+    {
+      "title": "Men's coats",
+      "products": [
+        {
+          "name": "Charcoal Signature 3 Button Epsom Wool Blend Coat",
+          "brand": "Burton",
+          "price": "£54.50",
+          "desc": "Classic. Epsom coat design with a modern twist. Three-button front closure for versatile styling. Notched lapels add a touch of sophistication. Practical side pockets for everyday essentials. Wool blend fabric for warmth and comfort. This. Burton 3.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-coats-jackets02.webp",
+          "url": "https://www.debenhams.com/product/burton-charcoal-signature-3-button-epsom-wool-blend-coat_bbb05526?colour=charcoal",
+          "specs": [
+            [
+              "Brand",
+              "Burton"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Sizes",
+              "S, M, L, XL, XXL, XXXL"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-coats-jackets02_1.webp",
+            "/brandimg/debenhams/mens-coats-jackets02_2.webp",
+            "/brandimg/debenhams/mens-coats-jackets02_3.webp"
+          ],
+          "oldPrice": "£109.00",
+          "discount": "-50%"
+        },
+        {
+          "name": "Brown Heritage Dogtooth Check Collared Coat",
+          "brand": "Burton",
+          "price": "£54.50",
+          "desc": "Heritage dogtooth check woven in a tight, all-over pattern that reads as texture from a distance and reveals its detail up close - the kind of print that earns a second look without demanding one.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-coats-jackets03.webp",
+          "url": "https://www.debenhams.com/product/burton-brown-heritage-dogtooth-check-collared-coat_bbb07229?colour=brown",
+          "specs": [
+            [
+              "Brand",
+              "Burton"
+            ],
+            [
+              "Colour",
+              "Brown"
+            ],
+            [
+              "Sizes",
+              "S, M, L, XL, XXL"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-coats-jackets03_1.webp",
+            "/brandimg/debenhams/mens-coats-jackets03_2.webp",
+            "/brandimg/debenhams/mens-coats-jackets03_3.webp"
+          ],
+          "oldPrice": "£109.00",
+          "discount": "-50%"
+        },
+        {
+          "name": "Hooded Parka Longline Zip-Through Jacket",
+          "brand": "French Connection",
+          "price": "£49.50",
+          "desc": "This longline, parka puffer jacket from French Connection is perfect for keeping warm this season. Features medium padding, fixed hood, high collar, zip and stud fastening, and two front pockets with flaps.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-coats-jackets04.webp",
+          "url": "https://www.debenhams.com/product/french-connection-hooded-parka-longline-zip-through-jacket_p-86fb78b4-9c41-460a-916c-ef27f2f5af90?colour=Navy",
+          "specs": [
+            [
+              "Brand",
+              "French Connection"
+            ],
+            [
+              "Colour",
+              "blue"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-coats-jackets04_1.webp",
+            "/brandimg/debenhams/mens-coats-jackets04_2.webp",
+            "/brandimg/debenhams/mens-coats-jackets04_3.webp"
+          ],
+          "oldPrice": "£150.00",
+          "discount": "-67%"
+        },
+        {
+          "name": "Diamond Insulated Quilted Jacket",
+          "brand": "Regatta",
+          "price": "£36.00",
+          "desc": "Stay smart and stylish in the Tyler. The mens coat features a classic diamond quilt pattern to keep you on trend. Warming insulation, hardwearing lining and a water-repellent finish prepare you for bad weather.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-coats-jackets05.webp",
+          "url": "https://www.debenhams.com/product/regatta-diamond-insulated-quilted-jacket_p-eb2312e9-e6e9-42b9-8070-5dbdb25319f5?colour=Dark+Navy",
+          "specs": [
+            [
+              "Brand",
+              "Regatta"
+            ],
+            [
+              "Colour",
+              "multi"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-coats-jackets05_1.webp",
+            "/brandimg/debenhams/mens-coats-jackets05_2.webp",
+            "/brandimg/debenhams/mens-coats-jackets05_3.webp"
+          ],
+          "oldPrice": "£90.00",
+          "discount": "-60%"
+        },
+        {
+          "name": "Charcoal Signature Funnel Neck Wool Blend Coat With Insert",
+          "brand": "Burton",
+          "price": "£76.30",
+          "desc": "Sophisticated funnel neck design for added warmth and style. Versatile wool blend fabric for comfort and durability. Sleek zip-up front closure for easy wear. Practical side pockets for essentials.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-coats-jackets08.webp",
+          "url": "https://www.debenhams.com/product/burton-charcoal-signature-funnel-neck-wool-blend-coat-with-insert_bbb05530?colour=charcoal",
+          "specs": [
+            [
+              "Brand",
+              "Burton"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Sizes",
+              "S, M, L, XL, XXL, XXXL"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-coats-jackets08_1.webp",
+            "/brandimg/debenhams/mens-coats-jackets08_2.webp",
+            "/brandimg/debenhams/mens-coats-jackets08_3.webp"
+          ],
+          "oldPrice": "£109.00",
+          "discount": "-30%"
+        },
+        {
+          "name": "Mid Grey Signature Funnel Neck Wool Blend Coat",
+          "brand": "Burton",
+          "price": "£59.40",
+          "desc": "Sophisticated funnel neck design for added warmth and style. Versatile wool blend fabric for comfort and durability. Clean-lined silhouette with a modern, streamlined look. Practical side pockets for essentials and hand-warming.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-coats-jackets09.webp",
+          "url": "https://www.debenhams.com/product/burton-mid-grey-signature-funnel-neck-wool-blend-coat_bbb05529?colour=mid+grey",
+          "specs": [
+            [
+              "Brand",
+              "Burton"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Sizes",
+              "S, M, L, XL, XXL, XXXL"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-coats-jackets09_1.webp",
+            "/brandimg/debenhams/mens-coats-jackets09_2.webp"
+          ],
+          "oldPrice": "£99.00",
+          "discount": "-40%"
+        },
+        {
+          "name": "Navy Cord Collar Diamond Quilted Jacket",
+          "brand": "Maine",
+          "price": "£66.50",
+          "desc": "Classic diamond quilted design for timeless. British countryside appeal. Distinctive cord collar adds refined texture and heritage character. Practical front patch pockets with snap button closures for secure storage.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-coats-jackets11.webp",
+          "url": "https://www.debenhams.com/product/maine-navy-cord-collar-diamond-quilted-jacket_edd09293?colour=navy",
+          "specs": [
+            [
+              "Brand",
+              "Maine"
+            ],
+            [
+              "Colour",
+              "Navy"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-coats-jackets11_1.webp",
+            "/brandimg/debenhams/mens-coats-jackets11_2.webp",
+            "/brandimg/debenhams/mens-coats-jackets11_3.webp"
+          ],
+          "oldPrice": "£95.00",
+          "discount": "-30%"
+        },
+        {
+          "name": "Black Signature 3 Button Epsom Wool Blend coat",
+          "brand": "Burton",
+          "price": "£65.40",
+          "desc": "This smart men's black coat is made from wool and features a buttoned collar. It is an outerwear piece with a 3 button overcoat design, perfect for keeping you warm and stylish during the colder months.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-coats-jackets17.webp",
+          "url": "https://www.debenhams.com/product/burton-black-signature-3-button-epsom-wool-blend-coat_bbb04641?colour=black",
+          "specs": [
+            [
+              "Brand",
+              "Burton"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Sizes",
+              "S, M, L, XL, XXL, XXXL"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-coats-jackets17_1.webp",
+            "/brandimg/debenhams/mens-coats-jackets17_2.webp"
+          ],
+          "oldPrice": "£109.00",
+          "discount": "-40%"
+        }
+      ]
+    },
+    {
+      "title": "Men's knitwear",
+      "products": [
+        {
+          "name": "Newark 1/4 Zip Grid Fleece",
+          "brand": "Weird Fish",
+          "price": "£34.65",
+          "desc": "The Newark 1/4 zip grid fleece is our clever pullover top that uses geometric shaping in the weave to hold onto the heat, and insulate you from the cold.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-knitwear00.webp",
+          "url": "https://www.debenhams.com/product/weird-fish-newark-1-4-zip-grid-fleece_p-f5695181-6568-422f-a514-14e53b0a3b16?colour=Jet+Black",
+          "specs": [
+            [
+              "Brand",
+              "Weird Fish"
+            ],
+            [
+              "Colour",
+              "black"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-knitwear00_1.webp",
+            "/brandimg/debenhams/mens-knitwear00_2.webp",
+            "/brandimg/debenhams/mens-knitwear00_3.webp"
+          ],
+          "oldPrice": "£60.00",
+          "discount": "-42%"
+        },
+        {
+          "name": "Cotton Rich Half Zip Jumper",
+          "brand": "Burton",
+          "price": "£19.00",
+          "desc": "This sweater features a stylish zipper neck, adding a touch of modernity to the classic design. Made with high-quality materials, it offers both comfort and durability.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-knitwear03.webp",
+          "url": "https://www.debenhams.com/product/burton-cotton-rich-half-zip-jumper_bbb04773?colour=black",
+          "specs": [
+            [
+              "Brand",
+              "Burton"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Sizes",
+              "S, M, L, XL, XXL"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-knitwear03_1.webp",
+            "/brandimg/debenhams/mens-knitwear03_2.webp",
+            "/brandimg/debenhams/mens-knitwear03_3.webp"
+          ],
+          "oldPrice": "£38.00",
+          "discount": "-50%"
+        },
+        {
+          "name": "1/2 Zip Cable Knit Jumper",
+          "brand": "French Connection",
+          "price": "£31.50",
+          "desc": "This cable knit ½ zip jumper from French Connection is a staple style. Features all-over cable design, funnel neck with ½ zip fastening, French Connection branding label, and ribbed elasticated cuffs and hem.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-knitwear06.webp",
+          "url": "https://www.debenhams.com/product/french-connection-1-2-zip-cable-knit-jumper_p-860e19cd-bb62-4e1a-b130-d97dfafaa0e9?colour=Ecru",
+          "specs": [
+            [
+              "Brand",
+              "French Connection"
+            ],
+            [
+              "Colour",
+              "white"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-knitwear06_1.webp",
+            "/brandimg/debenhams/mens-knitwear06_2.webp",
+            "/brandimg/debenhams/mens-knitwear06_3.webp"
+          ],
+          "oldPrice": "£75.00",
+          "discount": "-58%"
+        },
+        {
+          "name": "Charcoal Cable Knitted Crew Neck Jumper",
+          "brand": "Maine",
+          "price": "£28.00",
+          "desc": "A bold Aran-style cable panel runs the full length of the front, combining diamond and rope stitch detailing that gives the jumper real visual weight without any added bulk.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-knitwear19.webp",
+          "url": "https://www.debenhams.com/product/maine-charcoal-cable-knitted-crew-neck-jumper_edd09657?colour=charcoal",
+          "specs": [
+            [
+              "Brand",
+              "Maine"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-knitwear19_1.webp",
+            "/brandimg/debenhams/mens-knitwear19_2.webp",
+            "/brandimg/debenhams/mens-knitwear19_3.webp"
+          ],
+          "oldPrice": "£40.00",
+          "discount": "-30%"
+        },
+        {
+          "name": "Cotton Rich Pique Funnel Neck Half Zip Jumper",
+          "brand": "Firetrap",
+          "price": "£24.30",
+          "desc": "Upgrade your smart-casual wardrobe with this half-zip jumper by Firetrap. Crafted from a lightweight, cotton-rich fabric with a textured pique knit, this jumper offers easy layering and comfortable everyday wear.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-knitwear01.webp",
+          "url": "https://www.debenhams.com/product/firetrap-cotton-rich-pique-funnel-neck-half-zip-jumper_p-2042f778-dfec-464b-afe1-aeeb9e242205?colour=Navy",
+          "specs": [
+            [
+              "Brand",
+              "Firetrap"
+            ],
+            [
+              "Colour",
+              "navy"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-knitwear01_1.webp",
+            "/brandimg/debenhams/mens-knitwear01_2.webp",
+            "/brandimg/debenhams/mens-knitwear01_3.webp"
+          ],
+          "oldPrice": "£80.00",
+          "discount": "-70%"
+        },
+        {
+          "name": "Wool Blend Waffle Knit Jumper",
+          "brand": "Firetrap",
+          "price": "£26.33",
+          "desc": "Upgrade your cold-weather wardrobe with this textured crew neck jumper from Firetrap. Crafted from a warm wool blend knit, it features a distinctive waffle texture that provides depth and everyday warmth.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-knitwear02.webp",
+          "url": "https://www.debenhams.com/product/firetrap-wool-blend-waffle-knit-jumper_p-c23391a0-5d6f-454b-9661-321ac8fed54a?colour=Taupe",
+          "specs": [
+            [
+              "Brand",
+              "Firetrap"
+            ],
+            [
+              "Colour",
+              "beige"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-knitwear02_1.webp",
+            "/brandimg/debenhams/mens-knitwear02_2.webp",
+            "/brandimg/debenhams/mens-knitwear02_3.webp"
+          ],
+          "oldPrice": "£90.00",
+          "discount": "-71%"
+        },
+        {
+          "name": "Chocolate Soft Long Sleeve Polo",
+          "brand": "Burton",
+          "price": "£20.00",
+          "desc": "Knitted polo collar with a three-button placket - the structure of a classic polo translated into a warmer, more substantial knit that holds its shape through the day.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-knitwear13.webp",
+          "url": "https://www.debenhams.com/product/burton-chocolate-soft-long-sleeve-polo_bbb07307?colour=chocolate",
+          "specs": [
+            [
+              "Brand",
+              "Burton"
+            ],
+            [
+              "Colour",
+              "Brown"
+            ],
+            [
+              "Sizes",
+              "S, M, L, XL, XXL"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-knitwear13_1.webp",
+            "/brandimg/debenhams/mens-knitwear13_2.webp",
+            "/brandimg/debenhams/mens-knitwear13_3.webp"
+          ],
+          "oldPrice": "£40.00",
+          "discount": "-50%"
+        },
+        {
+          "name": "Light Blue Argyle Pattern Crew Neck Jumper",
+          "brand": "Maine",
+          "price": "£24.00",
+          "desc": "Classic argyle pattern across the chest. Comfortable crew neck design. Ribbed cuffs and hem for a snug fit. Versatile jumper suitable for various casual occasions. Easy-care machine washable fabric. Embrace timeless style with this.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-knitwear15.webp",
+          "url": "https://www.debenhams.com/product/maine-light-blue-argyle-pattern-crew-neck-jumper_edd08773?colour=light+blue",
+          "specs": [
+            [
+              "Brand",
+              "Maine"
+            ],
+            [
+              "Colour",
+              "Blue"
+            ],
+            [
+              "Delivery charge",
+              "£2.99 to £6.99"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-knitwear15_1.webp",
+            "/brandimg/debenhams/mens-knitwear15_2.webp",
+            "/brandimg/debenhams/mens-knitwear15_3.webp"
+          ],
+          "oldPrice": "£40.00",
+          "discount": "-40%"
+        }
+      ]
+    },
+    {
+      "title": "Men's shoes",
+      "products": [
+        {
+          "name": "Lockton Lace Black Leather Trainers",
+          "brand": "Clarks",
+          "price": "£56.00",
+          "desc": "The pair you'll wear on repeat this season, our Lockton Lace trainer lands in black leathers for a premium, polished look. This classic, minimalist pair is complete with a durable rubber sole to deliver reliable traction.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-shoes01.webp",
+          "url": "https://www.debenhams.com/product/clarks-lockton-lace-black-leather-trainers_p-a411a2cc-f605-4c4a-b8f4-4f41ad5d25f3?colour=Black",
+          "specs": [
+            [
+              "Brand",
+              "Clarks"
+            ],
+            [
+              "Colour",
+              "black"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-shoes01_1.webp",
+            "/brandimg/debenhams/mens-shoes01_2.webp",
+            "/brandimg/debenhams/mens-shoes01_3.webp"
+          ],
+          "oldPrice": "£80.00",
+          "discount": "-30%"
+        },
+        {
+          "name": "Motion Trek PT Dark Tan Leather Trainers",
+          "brand": "Clarks",
+          "price": "£52.00",
+          "desc": "A crafted casual shoe Motion Trek PT takes you from the morning dog walk to afternoons at the brewery in timeless style.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-shoes02.webp",
+          "url": "https://www.debenhams.com/product/clarks-motion-trek-pt-dark-tan-leather-trainers-lace-up-walking_p-cdc640c1-9fc1-432d-9938-0a78fb141110?colour=Brown",
+          "specs": [
+            [
+              "Brand",
+              "Clarks"
+            ],
+            [
+              "Colour",
+              "brown"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-shoes02_1.webp",
+            "/brandimg/debenhams/mens-shoes02_2.webp",
+            "/brandimg/debenhams/mens-shoes02_3.webp"
+          ],
+          "oldPrice": "£75.00",
+          "discount": "-31%"
+        },
+        {
+          "name": "Morris Easy Beeswax Leather Chelsea Boots",
+          "brand": "Clarks",
+          "price": "£69.00",
+          "desc": "A Chelsea boot profile with a sturdy lug sole is just what the forecast calls for this season! Enter. Morris. Easy: a utilitarian casual crafted with a waterproof construction and our signature. Extreme.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-shoes05.webp",
+          "url": "https://www.debenhams.com/product/clarks-morris-easy-beeswax-leather-chelsea-boots_p-1222e41e-a264-4291-932f-b1fd48cfbcf4?colour=Brown",
+          "specs": [
+            [
+              "Brand",
+              "Clarks"
+            ],
+            [
+              "Colour",
+              "brown"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-shoes05_1.webp",
+            "/brandimg/debenhams/mens-shoes05_2.webp",
+            "/brandimg/debenhams/mens-shoes05_3.webp"
+          ],
+          "oldPrice": "£99.00",
+          "discount": "-30%"
+        },
+        {
+          "name": "Stanbridge Lo Black Leather Loafers",
+          "brand": "Clarks",
+          "price": "£56.00",
+          "desc": "Stanbridge is a classic penny loafer crafted from iconic box leather, perfect for an authentic, smart-casual look. Featuring a moc toe with penny saddle and rolled edge details, this silhouette is complemented by a timeless heeled TPR outsole.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-shoes06.webp",
+          "url": "https://www.debenhams.com/product/clarks-stanbridge-lo-black-leather-loafers-slip-ons_p-8903f49a-8d8b-4287-9c26-f7c92007dd8c?colour=Black",
+          "specs": [
+            [
+              "Brand",
+              "Clarks"
+            ],
+            [
+              "Colour",
+              "black"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-shoes06_1.webp",
+            "/brandimg/debenhams/mens-shoes06_2.webp",
+            "/brandimg/debenhams/mens-shoes06_3.webp"
+          ],
+          "oldPrice": "£80.00",
+          "discount": "-30%"
+        },
+        {
+          "name": "Atticus LT Hi GORE-TEX Dark Brown Nubuck Ankle Boots, Lace Up",
+          "brand": "Clarks",
+          "price": "£84.00",
+          "desc": "In premium nubuck that's enhanced with breathable GORE-TEX® waterproofing, lightweight casual boot Atticus LT Hi GTX works hard all-year-round to protect you against the elements.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-shoes07.webp",
+          "url": "https://www.debenhams.com/product/clarks-atticus-lt-hi-gore-tex-dark-brown-nubuck-ankle-boots-lace-up_p-8ec0c05b-418d-46ab-8942-590acdad374c?colour=Brown",
+          "specs": [
+            [
+              "Brand",
+              "Clarks"
+            ],
+            [
+              "Colour",
+              "brown"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-shoes07_1.webp",
+            "/brandimg/debenhams/mens-shoes07_2.webp",
+            "/brandimg/debenhams/mens-shoes07_3.webp"
+          ],
+          "oldPrice": "£120.00",
+          "discount": "-30%"
+        },
+        {
+          "name": "Cosgrove Apron Black Leather Derby Shoes, Lace Up",
+          "brand": "Clarks",
+          "price": "£52.00",
+          "desc": "Dressy leather silhouette Cosgrove Apron makes a sleek complement your workwear wardrobe.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-shoes11.webp",
+          "url": "https://www.debenhams.com/product/clarks-cosgrove-apron-black-leather-derby-shoes-lace-up_p-5b632633-ed0a-40bc-8bd0-f7d99b600121?colour=Black",
+          "specs": [
+            [
+              "Brand",
+              "Clarks"
+            ],
+            [
+              "Colour",
+              "black"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-shoes11_1.webp",
+            "/brandimg/debenhams/mens-shoes11_2.webp",
+            "/brandimg/debenhams/mens-shoes11_3.webp"
+          ],
+          "oldPrice": "£75.00",
+          "discount": "-31%"
+        },
+        {
+          "name": "Lockton Mid Tan Oily Leather Ankle Boots, Chukka Boots, Lace Up",
+          "brand": "Clarks",
+          "price": "£66.00",
+          "desc": "Casual chukka boot Lockton Mid calls on premium leathers for a smooth, durable finish. Inspired by work boots, this lace-up profile is complete with a hardwearing rubber cupsole to take the impact out of every move.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-shoes04.webp",
+          "url": "https://www.debenhams.com/product/clarks-lockton-mid-tan-oily-leather-ankle-boots-chukka-boots-lace-up_p-3c43827d-003a-4345-a29b-73b7bb79f842?colour=Brown",
+          "specs": [
+            [
+              "Brand",
+              "Clarks"
+            ],
+            [
+              "Colour",
+              "brown"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-shoes04_1.webp",
+            "/brandimg/debenhams/mens-shoes04_2.webp",
+            "/brandimg/debenhams/mens-shoes04_3.webp"
+          ],
+          "oldPrice": "£95.00",
+          "discount": "-31%"
+        },
+        {
+          "name": "Oakpark Lace Beeswax Leather Laces",
+          "brand": "Clarks",
+          "price": "£52.00",
+          "desc": "Underpinned by ever-loved profiles, our modern casual shoe melds an iconic crepe-textured sole with deconstructed leather uppers. Butted seam detailing and a contrast leather rand create a crafted look that's instantly recognisable as Clarks.",
+          "v": true,
+          "image": "/brandimg/debenhams/mens-shoes14.webp",
+          "url": "https://www.debenhams.com/product/clarks-oakpark-lace-beeswax-leather-laces_p-87ef5e3c-ae3b-47b0-998c-b8eba19ae9cf?colour=Brown",
+          "specs": [
+            [
+              "Brand",
+              "Clarks"
+            ],
+            [
+              "Colour",
+              "brown"
+            ]
+          ],
+          "images": [
+            "/brandimg/debenhams/mens-shoes14_1.webp",
+            "/brandimg/debenhams/mens-shoes14_2.webp",
+            "/brandimg/debenhams/mens-shoes14_3.webp"
+          ],
+          "oldPrice": "£75.00",
+          "discount": "-31%"
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "London",
+      "Manchester",
+      "Birmingham",
+      "Edinburgh"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Debenhams",
+      "address": "Debenhams.com, United Kingdom",
+      "detail": "Founded 1778 in London as a single store"
+    }
+  ],
+  "about": {
+    "title": "About Debenhams",
+    "body": "Debenhams plc was a British department store chain that operated in the United Kingdom, Ireland and Denmark. It was founded in 1778 as a single store in London and grew to 178 locations. The range included clothing, beauty, household items and furniture. The company entered administration in 2019 and 2020, and the brand and website were bought by Boohoo, which runs Debenhams.com."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, GBP prices, descriptions and photos",
+        "url": "https://www.debenhams.com/categories/womens-dresses"
+      },
+      {
+        "what": "Logo",
+        "url": "https://mediahub.debenhams.com/dbz_prod_debenhams-logo-border-2024"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Debenhams"
+      }
+    ],
+    "missing": []
+  },
+  "labels": {
+    "search": "Search Fashion, Home & Beauty"
+  }
+}

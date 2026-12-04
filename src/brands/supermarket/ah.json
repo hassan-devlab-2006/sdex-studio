@@ -1,0 +1,539 @@
+{
+  "id": "ah",
+  "domain": "supermarket",
+  "name": "Albert Heijn",
+  "country": "Netherlands",
+  "site": "https://www.ah.nl/",
+  "blurb": "Albert Heijn Producten",
+  "currency": "EUR",
+  "verified": "yes",
+  "note": "Names, EUR prices, pack sizes, descriptions and pack photos from ah.nl category and product pages fetched on 2026-12-01 through the cloud browser; logo is the site's own inline SVG; colours #00ade6, #26313a, #ff7900 and font Hamburg Serial read from the site's computed styles.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#26313a",
+    "mute": "#5f6b74",
+    "line": "#e1e6ea",
+    "card": "#ffffff",
+    "accent": "#00ade6",
+    "accentFg": "#0b1b26",
+    "navBg": "#ffffff",
+    "navInk": "#26313a",
+    "heroBg": "#00ade6",
+    "heroInk": "#0b1b26",
+    "deal": "#ff7900",
+    "stock": "#2a7d3f",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Hamburg Serial",
+    "fontFallback": "Figtree, Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "text": "Albert Heijn",
+    "image": "/brandlogos/ah.svg"
+  },
+  "nav": [
+    {
+      "label": "Producten",
+      "go": "shop"
+    },
+    {
+      "label": "Over Albert Heijn",
+      "go": "about"
+    }
+  ],
+  "labels": {
+    "shop": "Producten",
+    "about": "Over Albert Heijn",
+    "signIn": "Inloggen",
+    "cart": "Winkelmandje",
+    "viewProduct": "Bekijk product",
+    "addToCart": "Voeg toe",
+    "buyNow": "Nu bestellen",
+    "shopByDept": "Producten per categorie",
+    "featured": "Uitgelichte producten",
+    "shopAll": "Alles bekijken",
+    "viewCart": "Bekijk winkelmandje",
+    "itemsInCart": "artikelen in je winkelmandje",
+    "backToResults": "Terug naar resultaten",
+    "moreAbout": "Meer over",
+    "products": "producten",
+    "privacy": "Privacyverklaring",
+    "terms": "Voorwaarden",
+    "shopAllDeals": "Alle producten",
+    "moreLikeThis": "Anderen kochten ook",
+    "specs": "Productinformatie",
+    "specCol": "Kenmerk",
+    "valueCol": "Waarde",
+    "search": "Waar ben je naar op zoek?"
+  },
+  "hero": {
+    "headline": "Producten",
+    "sub": "",
+    "cta": "Alle producten",
+    "cta2": "Over Albert Heijn"
+  },
+  "departments": [
+    {
+      "title": "Groente, aardappelen",
+      "products": [
+        {
+          "name": "AH Rode uien",
+          "price": "€1.29",
+          "desc": "Deze rode uien hebben een uiachtige, extra pittige smaak. Een echte smaakmaker om elk gerecht extra smaak te geven. Altijd handig om in huis te hebben voor de meest uiteenlopende recepten. Bewaren: Op een koele, donkere en droge plek buiten de koelkast.",
+          "v": true,
+          "image": "/brandimg/ah/gro00.webp",
+          "url": "https://www.ah.nl/producten/product/wi439146/ah-rode-uien",
+          "specs": [
+            [
+              "Inhoud",
+              "1 kg"
+            ]
+          ]
+        },
+        {
+          "name": "AH Andijvie fijngesneden kleinverpakking",
+          "price": "€1.49",
+          "desc": "Andijvie heeft een frisse, ietwat bittere smaak en is heel veelzijdig. Om rauw te gebruiken in de stamppot, te koken, te roerbakken of te gebruiken in een salade. Lekker knapperig. Zowel rauw als gekookt lekker.",
+          "v": true,
+          "image": "/brandimg/ah/gro04.webp",
+          "url": "https://www.ah.nl/producten/product/wi56338/ah-andijvie-fijngesneden-kleinverpakking",
+          "specs": [
+            [
+              "Inhoud",
+              "250 g"
+            ]
+          ]
+        },
+        {
+          "name": "AH Aardappelen voor de stamppot",
+          "price": "€1.55",
+          "desc": "Trek in een Hollandse snelle stamppot? Met deze extra kruimige aardappelen is het zo voor elkaar. Even koken en dan stampen met bijvoorbeeld andijvie, boerenkool, spinazie, wortels of zuurkool of prei. Extra makkelijk: deze aardappelen zijn al geschild en voorgekookt.",
+          "v": true,
+          "image": "/brandimg/ah/gro05.webp",
+          "url": "https://www.ah.nl/producten/product/wi169688/ah-aardappelen-voor-de-stamppot",
+          "specs": [
+            [
+              "Inhoud",
+              "600 g"
+            ]
+          ]
+        },
+        {
+          "name": "AH Prei",
+          "price": "€0.65",
+          "desc": "Prei is een kruidachtige plant met een karakteristieke geur. De enigszins lange stengels zijn wit tot lichtgroen, het blad is donkergroen. Prei behoort tot de lookfamilie waartoe ook ui, bieslook en knoflook behoren.",
+          "v": true,
+          "image": "/brandimg/ah/gro06.webp",
+          "url": "https://www.ah.nl/producten/product/wi171425/ah-prei",
+          "specs": [
+            [
+              "Inhoud",
+              "per stuk"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Vlees",
+      "products": [
+        {
+          "name": "AH Gelderse rookworst",
+          "price": "€1.89",
+          "desc": "Deze sappige Gelderse rookworst is lekker bij de boerenkool, door de erwtensoep of op een broodje en kan zowel koud als warm gegeten worden. Tip! Stoom de rookworst gaar door hem in de pan bovenop de boerenkool te leggen, zo trekt de smaak in de stamppot. Buiten de koeling te bewaren dus altijd handig om in huis te hebben.",
+          "v": true,
+          "image": "/brandimg/ah/vle00.webp",
+          "url": "https://www.ah.nl/producten/product/wi229797/ah-gelderse-rookworst",
+          "specs": [
+            [
+              "Inhoud",
+              "275 g"
+            ]
+          ]
+        },
+        {
+          "name": "AH Veluwse rookworst fijn",
+          "price": "€3.99",
+          "desc": "Deze fijne rookwost wordt gerookt op snippers van smeulend beukenhout, hierdoor proef je die lekkere, lichtpittige gerookte smaak. Licht pittige rooksmaak. Lekker op brood, op toast, in plakjes of uit het vuistje.",
+          "v": true,
+          "image": "/brandimg/ah/vle01.webp",
+          "url": "https://www.ah.nl/producten/product/wi210296/ah-veluwse-rookworst-fijn",
+          "specs": [
+            [
+              "Inhoud",
+              "280 g"
+            ]
+          ]
+        },
+        {
+          "name": "AH Ontbijtspek",
+          "price": "€2.99",
+          "desc": "Lekker op een plak roggebrood of om uit te bakken.",
+          "v": true,
+          "image": "/brandimg/ah/vle02.webp",
+          "url": "https://www.ah.nl/producten/product/wi220401/ah-ontbijtspek",
+          "specs": [
+            [
+              "Inhoud",
+              "ca. 100 g"
+            ]
+          ]
+        },
+        {
+          "name": "AH Scharrel kippenpoten 2 stuks",
+          "price": "€4.69",
+          "desc": "Malse scharrel kippenpoten, ideaal voor in de oven en als onderdeel van een makkelijke maaltijd. Vol van smaak en lekker te bereiden met je favoriete kruiden of marinade. Geschikt voor bereiding in de oven.",
+          "v": true,
+          "image": "/brandimg/ah/vle03.webp",
+          "url": "https://www.ah.nl/producten/product/wi165537/ah-scharrel-kippenpoten-2-stuks",
+          "specs": [
+            [
+              "Inhoud",
+              "ca. 660 g"
+            ]
+          ]
+        },
+        {
+          "name": "AH Biologisch Rundergehakt",
+          "price": "€4.99",
+          "desc": "Biologisch gehakt is de perfecte basis voor pastasaus, wraps of een ovenschotel. Of maak zelf verse gehaktballen voor bij je AGV-tje en in de tomatensoep. Genoeg variatie om elke dag iets lekkers te maken. Om extra smaak te brengen, voeg knoflook, ui of verse kruiden toe. Tip: je kunt het gehakt rullen zonder boter of olie toe te voegen.",
+          "v": true,
+          "image": "/brandimg/ah/vle04.webp",
+          "url": "https://www.ah.nl/producten/product/wi436752/ah-biologisch-rundergehakt",
+          "specs": [
+            [
+              "Inhoud",
+              "250 g"
+            ]
+          ]
+        },
+        {
+          "name": "AH Gehaktballetjes Hollands 12 stuks",
+          "price": "€3.99",
+          "desc": "12 naturel gehaktballetjes van rundvlees. Makkelijk en snel te verwerken in 1001 doordeweekse gerechten. Heerlijk met broccoli, aardappelpuree en jus. Tip: Ook lekker bij de borrel met een dipsaus.",
+          "v": true,
+          "image": "/brandimg/ah/vle05.webp",
+          "url": "https://www.ah.nl/producten/product/wi199778/ah-gehaktballetjes-hollands-12-stuks",
+          "specs": [
+            [
+              "Inhoud",
+              "300 g"
+            ]
+          ]
+        },
+        {
+          "name": "AH Scharrel kipflakes kebab",
+          "price": "€2.99",
+          "desc": "Heerlijke sappige kipdijfilet flakes met kebabkruiden. Direct te gebruiken en ideaal voor een snelle maaltijd. Kan zowel koud als warm geconsumeerd worden.",
+          "v": true,
+          "image": "/brandimg/ah/vle06.webp",
+          "url": "https://www.ah.nl/producten/product/wi477885/ah-scharrel-kipflakes-kebab",
+          "specs": [
+            [
+              "Inhoud",
+              "225 g"
+            ]
+          ]
+        },
+        {
+          "name": "Meester & Zn. Gerookte spekreepjes",
+          "price": "€3.29",
+          "desc": "Gerookte en gezouten varkensspekreepjes, heerlijk door de pasta, winterse stoofpotten of zomerse salades. Gezouten en gerookt, dat proef je terug in de karakteristieke smaak! gezouten en gerookt. Gemaakt van Nederlandse Beter Leven Keurmerk 1 ster varkens.",
+          "v": true,
+          "image": "/brandimg/ah/vle07.webp",
+          "url": "https://www.ah.nl/producten/product/wi221032/meester-en-zn-gerookte-spekreepjes",
+          "specs": [
+            [
+              "Inhoud",
+              "300 g"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Bakkerij",
+      "products": [
+        {
+          "name": "Koopmans Stroopkoeken",
+          "price": "€2.99",
+          "desc": "Proef deze Hollandse favoriet, perfect voor bij de koffie of thee om samen van te genieten! Verpakking bevat een koek uitsteekvormpje. Voor 8 brosse koeken.",
+          "v": true,
+          "image": "/brandimg/ah/bak00.webp",
+          "url": "https://www.ah.nl/producten/product/wi627930/koopmans-stroopkoeken",
+          "specs": [
+            [
+              "Inhoud",
+              "270 g"
+            ]
+          ]
+        },
+        {
+          "name": "AH Roomboter croissants",
+          "price": "€3.39",
+          "desc": "De geur van verse en warme croissantjes. gewoon in je eigen huis! Zak met 4 diepgevroren luxe roomboter croissants om thuis af te bakken.",
+          "v": true,
+          "image": "/brandimg/ah/bak02.webp",
+          "url": "https://www.ah.nl/producten/product/wi471466/ah-roomboter-croissants",
+          "specs": [
+            [
+              "Inhoud",
+              "4 stuks"
+            ]
+          ]
+        },
+        {
+          "name": "AH Brabantse eierkoeken",
+          "price": "€2.39",
+          "desc": "Lekkere zachtzoete eierkoeken, een traktatie voor jong en oud. Met tarwe uit Nederland. Per 4 verpakt.",
+          "v": true,
+          "image": "/brandimg/ah/bak03.webp",
+          "url": "https://www.ah.nl/producten/product/wi128919/ah-brabantse-eierkoeken",
+          "specs": [
+            [
+              "Inhoud",
+              "4 stuks"
+            ]
+          ]
+        },
+        {
+          "name": "AH Flatbread",
+          "price": "€2.49",
+          "desc": "Flatbread is een plat, ongerezen brood dat oorspronkelijk uit Iran komt. Perfect om mee te dippen, als bijgerecht bij maaltijden of om te beleggen.",
+          "v": true,
+          "image": "/brandimg/ah/bak04.webp",
+          "url": "https://www.ah.nl/producten/product/wi498340/ah-flatbread",
+          "specs": [
+            [
+              "Inhoud",
+              "210 g"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Zuivel, eieren",
+      "products": [
+        {
+          "name": "Becel Light voordeelpak",
+          "price": "€3.75",
+          "desc": "Een heerlijke, frisse spread voor op brood, speciaal voor wie op zijn calorie-inname wil letten. Palmolievrij en gemaakt van een mix van olien die rijk zijn aan omega 3. Becel, goed voor het hart. Van nature rijk aan omega 3 en 6 en daarom goed voor het hart. 100% plantaardig en 100% natuurlijke ingredienten.",
+          "v": true,
+          "image": "/brandimg/ah/zui00.webp",
+          "url": "https://www.ah.nl/producten/product/wi607356/becel-light-voordeelpak",
+          "specs": [
+            [
+              "Inhoud",
+              "550 g"
+            ]
+          ]
+        },
+        {
+          "name": "AH Roomboter ongezouten",
+          "price": "€2.29",
+          "desc": "Deze ongezouten roomboter is lekker vol en romig van smaak, heerlijk op een warm pistoletje. Direct uit koelkast smeerbaar. Om zo op een boterham te smeren of te combineren met broodbeleg.",
+          "v": true,
+          "image": "/brandimg/ah/zui02.webp",
+          "url": "https://www.ah.nl/producten/product/wi127487/ah-roomboter-ongezouten",
+          "specs": [
+            [
+              "Inhoud",
+              "250 g"
+            ]
+          ]
+        },
+        {
+          "name": "Chocomel Vol 0% suiker toegevoegd",
+          "price": "€0.89",
+          "desc": "Er is een Chocomel voor iedereen, en allemaal smaken ze als de enige echte. Chocomel 0% suiker toegevoegd bevat minder calorieen, zodat genieten altijd kan. Rainforest alliance keurmerk. Om van te genieten bij iedere gelegenheid.",
+          "v": true,
+          "image": "/brandimg/ah/zui03.webp",
+          "url": "https://www.ah.nl/producten/product/wi67828/chocomel-vol-0-suiker-toegevoegd",
+          "specs": [
+            [
+              "Inhoud",
+              "1 l"
+            ]
+          ]
+        },
+        {
+          "name": "De Zaanse Hoeve Magere kwark",
+          "price": "€1.59",
+          "desc": "De zaanse hoeve magere kwark met een lekkere friszure smaak in grootverpakking. Iedere dag lekker. Om zo te eten of met ontbijtgranen.",
+          "v": true,
+          "image": "/brandimg/ah/zui07.webp",
+          "url": "https://www.ah.nl/producten/product/wi458995/de-zaanse-hoeve-magere-kwark",
+          "specs": [
+            [
+              "Inhoud",
+              "1 kg"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Koek & snoep",
+      "products": [
+        {
+          "name": "LU Prince ministars melkchocolade",
+          "price": "€3.35",
+          "desc": "Krokante koekjes met melkvulling, bedekt met melkchocolade in de vorm van een ster. Koekjes met een heerlijke melkvulling en bedekt met chocolade. 6 koeken in een meeneemverpakking.",
+          "v": true,
+          "image": "/brandimg/ah/koe00.webp",
+          "url": "https://www.ah.nl/producten/product/wi384698/lu-prince-ministars-melkchocolade",
+          "specs": [
+            [
+              "Inhoud",
+              "187 g"
+            ]
+          ]
+        },
+        {
+          "name": "Delicata Reep witte chocolade",
+          "price": "€1.99",
+          "desc": "Deze romige witte chocolade van Delicata is onweerstaanbaar! Gemaakt van Belgische chocolade. Lekker voor bij de koffie of thee.",
+          "v": true,
+          "image": "/brandimg/ah/koe02.webp",
+          "url": "https://www.ah.nl/producten/product/wi1015/delicata-reep-witte-chocolade",
+          "specs": [
+            [
+              "Inhoud",
+              "100 g"
+            ]
+          ]
+        },
+        {
+          "name": "Delicata Reep melk chocolade",
+          "price": "€3.89",
+          "desc": "Vol van smaak. Chocolademakers sinds 1926.",
+          "v": true,
+          "image": "/brandimg/ah/koe03.webp",
+          "url": "https://www.ah.nl/producten/product/wi1016/delicata-reep-melk-chocolade",
+          "specs": [
+            [
+              "Inhoud",
+              "200 g"
+            ]
+          ]
+        },
+        {
+          "name": "Mars Minimix repen uitdeelzak",
+          "price": "€5.99",
+          "desc": "Minimix: een heerlijke mix van kleine snickers, mars, bounty, Twix en Milky Way chocoladerepen, ideaal om uit te delen. Verpakt in 25 losse stuks, om anderen mee te laten genieten. 25 los verpakte mini chocoladereepjes in een handige uitdeelzak. Perfect om uit te delen.",
+          "v": true,
+          "image": "/brandimg/ah/koe05.webp",
+          "url": "https://www.ah.nl/producten/product/wi133397/mars-minimix-repen-uitdeelzak",
+          "specs": [
+            [
+              "Inhoud",
+              "500 g"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Frisdrank & water",
+      "products": [
+        {
+          "name": "Spa Fruit mango apricot",
+          "price": "€2.49",
+          "desc": "Spa fruit Mango apricot is een niet-bruisende fruitdrank met Mango en abrikoos. Met mineraalwater, vruchtensap en ingredienten van 100% natuurlijke oorsprong. Laag in calorieen. Niet-bruisende fruitdrank met Mango en abrikoos. Met natuurlijk mineraalwater en vruchtensap.",
+          "v": true,
+          "image": "/brandimg/ah/dri00.webp",
+          "url": "https://www.ah.nl/producten/product/wi520714/spa-fruit-mango-apricot",
+          "specs": [
+            [
+              "Inhoud",
+              "1,25 l"
+            ]
+          ]
+        },
+        {
+          "name": "Hero Cassis zero",
+          "price": "€2.85",
+          "desc": "Hero cassis zero. Een light frisdrank gemaakt van zwarte bessen uit eigen land, met een volle ronde smaak. De unieke smaak van Hero cassis maar zonder de calorieen. De enige echte Hero cassis zero. Frisdrank met slechts 4kcal per 100ml.",
+          "v": true,
+          "image": "/brandimg/ah/dri02.webp",
+          "url": "https://www.ah.nl/producten/product/wi48352/hero-cassis-zero",
+          "specs": [
+            [
+              "Inhoud",
+              "1,25 l"
+            ]
+          ]
+        },
+        {
+          "name": "Coca-Cola Original taste",
+          "price": "€2.29",
+          "desc": "Klassieke bruisende cola met de karakteristieke Coca-Cola smaak, ontwikkeld in 1886. Het lekkerst wanneer ijskoud geserveerd en ideaal om te delen. Klassieke Coca-Cola smaak, met 42 kcal per 100 ml. Extra lekker bij pizza.",
+          "v": true,
+          "image": "/brandimg/ah/dri03.webp",
+          "url": "https://www.ah.nl/producten/product/wi130874/coca-cola-original-taste",
+          "specs": [
+            [
+              "Inhoud",
+              "1 l"
+            ]
+          ]
+        },
+        {
+          "name": "Rivella Original",
+          "price": "€2.49",
+          "desc": "Rivella is een licht sprankelende, lekker verfrissende frisdrank met natuurlijke ingrediënten. Met natuurlijke ingrediënten. Licht sprankelend, lekker verfrissend.",
+          "v": true,
+          "image": "/brandimg/ah/dri04.webp",
+          "url": "https://www.ah.nl/producten/product/wi140130/rivella-original",
+          "specs": [
+            [
+              "Inhoud",
+              "1 l"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Zaandam",
+      "Amsterdam",
+      "Rotterdam",
+      "Utrecht"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Albert Heijn",
+      "address": "Zaandam, Netherlands",
+      "detail": "Gestart in 1887 in Oostzaan"
+    }
+  ],
+  "about": {
+    "title": "Over Albert Heijn",
+    "body": "Albert Heijn is overal en op elk moment de vertrouwde en inspirerende partner. De supermarkt is van één kruidenierswinkel in Oostzaan in 1887 gegroeid tot een FoodTech bedrijf. Met meer dan 1.250 winkels, 6 distributiecentra, 9 home shop centers en 125.000 collega's werken we iedere dag aan onze missie 'Samen beter eten bereikbaar maken. Voor iedereen.'"
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, EUR prices, descriptions and photos",
+        "url": "https://www.ah.nl/producten/6401/groente-aardappelen (plus vlees, bakkerij, zuivel-eieren, koek-snoep-chocolade, frisdrank-sappen-water)"
+      },
+      {
+        "what": "Colours and font (computed styles, hex)",
+        "url": "https://www.ah.nl/ : #00ade6 (logo, buttons), #26313a (text), #ff7900 (price), font Hamburg Serial"
+      },
+      {
+        "what": "About text",
+        "url": "https://over.ah.nl/overzicht/start"
+      }
+    ],
+    "missing": [
+      "Font: Hamburg Serial is Albert Heijn's proprietary typeface, so no files are shipped; Figtree is the closest open match, named after it in the font stack. Site nav items Bonus, Recepten, Online bestellen and Winkels have no screen here and are omitted. The hero subtitle is left empty because the live site has none."
+    ]
+  }
+}

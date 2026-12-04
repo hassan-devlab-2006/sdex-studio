@@ -1,0 +1,625 @@
+{
+ "id": "hetzner",
+ "domain": "hosting",
+ "name": "Hetzner",
+ "country": "Germany",
+ "site": "https://www.hetzner.com/",
+ "blurb": "Dedicated servers, cloud servers, web hosting and storage in data centers in Germany and Finland.",
+ "verified": "partial",
+ "note": "Prices as listed 2026-12-01 in EUR excl. VAT. Dedicated lines carry no price except Server Auction.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#333333",
+  "mute": "#737373",
+  "line": "#ededed",
+  "card": "#f5f5f5",
+  "accent": "#d50c2d",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#383838",
+  "heroBg": "#383838",
+  "heroInk": "#ffffff",
+  "radius": "6px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Inter",
+  "headFont": "Montserrat",
+  "headWeight": "600"
+ },
+ "logo": {
+  "text": "Hetzner",
+  "image": "/brandlogos/hetzner.svg"
+ },
+ "nav": [
+  {
+   "label": "Dedicated",
+   "go": "dept-3"
+  },
+  {
+   "label": "Cloud",
+   "go": "dept-1"
+  },
+  {
+   "label": "Storage",
+   "go": "dept-2"
+  },
+  {
+   "label": "Web hosting",
+   "go": "dept-0"
+  },
+  {
+   "label": "Support",
+   "go": "support"
+  },
+  {
+   "label": "Company",
+   "go": "about"
+  }
+ ],
+ "hero": {
+  "headline": "Affordable Cloud Hosting Services",
+  "sub": "The cheap simple cloud solution that your demanding projects deserve. Easy to use, flexible, and secure.",
+  "cta": "Create cloud instance",
+  "ctaGo": "dept-1",
+  "image": "/brandimg/hetzner/hero.webp",
+  "imageW": 1200,
+  "imageH": 261
+ },
+ "departments": [
+  {
+   "title": "Web hosting",
+   "items": [
+    {
+     "name": "Webhosting S",
+     "price": "€ 1.60",
+     "desc": "Cost-effective entry level",
+     "v": true,
+     "per": "per month, excl. VAT",
+     "specs": [
+      {
+       "k": "Storage space",
+       "v": "10GB"
+      },
+      {
+       "k": "Mailboxes",
+       "v": "Unlimited"
+      },
+      {
+       "k": "Databases",
+       "v": "1"
+      },
+      {
+       "k": "Cronjobs",
+       "v": "1"
+      },
+      {
+       "k": "PHP processes",
+       "v": "2"
+      },
+      {
+       "k": "Memory limit",
+       "v": "192MB"
+      }
+     ],
+     "features": [
+      "10GB storage space",
+      "Unlimited mailboxes",
+      "1 database",
+      "Varnish"
+     ]
+    },
+    {
+     "name": "Webhosting M",
+     "price": "€ 4.12",
+     "desc": "For growing websites",
+     "v": true,
+     "per": "per month, excl. VAT",
+     "specs": [
+      {
+       "k": "Storage space",
+       "v": "50GB"
+      },
+      {
+       "k": "Mailboxes",
+       "v": "Unlimited"
+      },
+      {
+       "k": "Databases",
+       "v": "5"
+      },
+      {
+       "k": "Cronjobs",
+       "v": "5"
+      },
+      {
+       "k": "PHP processes",
+       "v": "5"
+      },
+      {
+       "k": "Memory limit",
+       "v": "256MB"
+      }
+     ],
+     "features": [
+      "50GB storage space",
+      "Unlimited mailboxes",
+      "5 databases",
+      "Varnish"
+     ],
+     "badge": "Customer favorite"
+    },
+    {
+     "name": "Webhosting L",
+     "price": "€ 8.32",
+     "desc": "Ideal for small businesses",
+     "v": true,
+     "per": "per month, excl. VAT",
+     "specs": [
+      {
+       "k": "Storage space",
+       "v": "100GB"
+      },
+      {
+       "k": "Mailboxes",
+       "v": "Unlimited"
+      },
+      {
+       "k": "Databases",
+       "v": "20"
+      },
+      {
+       "k": "Cronjobs",
+       "v": "10"
+      },
+      {
+       "k": "PHP processes",
+       "v": "10"
+      },
+      {
+       "k": "Memory limit",
+       "v": "384MB"
+      }
+     ],
+     "features": [
+      "100GB storage space",
+      "Unlimited mailboxes",
+      "20 databases",
+      "Varnish",
+      "Redis",
+      "SSH",
+      "Node.js"
+     ]
+    },
+    {
+     "name": "Webhosting XL",
+     "price": "€ 16.72",
+     "desc": "Perfect for e-commerce",
+     "v": true,
+     "per": "per month, excl. VAT",
+     "specs": [
+      {
+       "k": "Storage space",
+       "v": "300GB"
+      },
+      {
+       "k": "Mailboxes",
+       "v": "Unlimited"
+      },
+      {
+       "k": "Databases",
+       "v": "50"
+      },
+      {
+       "k": "Cronjobs",
+       "v": "20"
+      },
+      {
+       "k": "PHP processes",
+       "v": "20"
+      },
+      {
+       "k": "Memory limit",
+       "v": "512MB"
+      }
+     ],
+     "features": [
+      "300GB storage space",
+      "Unlimited mailboxes",
+      "50 databases",
+      "Varnish",
+      "Redis",
+      "SSH",
+      "Node.js",
+      "Telephone support"
+     ]
+    }
+   ],
+   "blurb": "Web hosting made in Germany. Powerful. Fast. Secure."
+  },
+  {
+   "title": "Cloud",
+   "items": [
+    {
+     "name": "Cost-Optimized",
+     "price": "€ 5.99",
+     "desc": "Perfect for test environments",
+     "v": true,
+     "per": "per month, excl. VAT",
+     "features": [
+      "Shared resources",
+      "Extremely cost-effective",
+      "Low CPU usage",
+      "Medium traffic applications"
+     ],
+     "badge": "Currently not available"
+    },
+    {
+     "name": "Regular Performance",
+     "price": "€ 5.49",
+     "desc": "Best price-performance ratio",
+     "v": true,
+     "per": "per month, excl. VAT",
+     "features": [
+      "Shared resources",
+      "Inexpensive due to shared resources",
+      "Low to medium CPU usage",
+      "Medium traffic applications"
+     ]
+    },
+    {
+     "name": "General Purpose",
+     "price": "€ 36.99",
+     "desc": "Optimized for business applications",
+     "v": true,
+     "per": "per month, excl. VAT",
+     "features": [
+      "Dedicated resources",
+      "Dedicated vCPUs",
+      "Constantly high CPU usage",
+      "High-traffic applications"
+     ]
+    },
+    {
+     "name": "Load Balancer",
+     "price": "",
+     "desc": "Automatically distributing traffic",
+     "v": false
+    }
+   ],
+   "blurb": "The cheap simple cloud solution that your demanding projects deserve. Easy to use, flexible, and secure."
+  },
+  {
+   "title": "Storage",
+   "items": [
+    {
+     "name": "Storage Box BX11",
+     "price": "€ 3.20",
+     "desc": "Cheap backup servers",
+     "v": true,
+     "per": "per month, excl. VAT",
+     "specs": [
+      {
+       "k": "Available storage",
+       "v": "1 TB"
+      },
+      {
+       "k": "Traffic",
+       "v": "Unlimited"
+      },
+      {
+       "k": "Concurrent connections",
+       "v": "10"
+      },
+      {
+       "k": "Sub-Accounts",
+       "v": "100"
+      },
+      {
+       "k": "Snapshots",
+       "v": "10"
+      },
+      {
+       "k": "Automated snapshots",
+       "v": "10"
+      }
+     ],
+     "features": [
+      "1 TB available storage",
+      "Unlimited traffic",
+      "100 sub-accounts",
+      "10 snapshots"
+     ]
+    },
+    {
+     "name": "Storage Box BX21",
+     "price": "€ 10.90",
+     "desc": "Cheap backup servers",
+     "v": true,
+     "per": "per month, excl. VAT",
+     "specs": [
+      {
+       "k": "Available storage",
+       "v": "5 TB"
+      },
+      {
+       "k": "Traffic",
+       "v": "Unlimited"
+      },
+      {
+       "k": "Concurrent connections",
+       "v": "10"
+      },
+      {
+       "k": "Sub-Accounts",
+       "v": "100"
+      },
+      {
+       "k": "Snapshots",
+       "v": "20"
+      },
+      {
+       "k": "Automated snapshots",
+       "v": "20"
+      }
+     ],
+     "features": [
+      "5 TB available storage",
+      "Unlimited traffic",
+      "100 sub-accounts",
+      "20 snapshots"
+     ]
+    },
+    {
+     "name": "Storage Box BX31",
+     "price": "€ 20.80",
+     "desc": "Cheap backup servers",
+     "v": true,
+     "per": "per month, excl. VAT",
+     "specs": [
+      {
+       "k": "Available storage",
+       "v": "10 TB"
+      },
+      {
+       "k": "Traffic",
+       "v": "Unlimited"
+      },
+      {
+       "k": "Concurrent connections",
+       "v": "10"
+      },
+      {
+       "k": "Sub-Accounts",
+       "v": "100"
+      },
+      {
+       "k": "Snapshots",
+       "v": "30"
+      },
+      {
+       "k": "Automated snapshots",
+       "v": "30"
+      }
+     ],
+     "features": [
+      "10 TB available storage",
+      "Unlimited traffic",
+      "100 sub-accounts",
+      "30 snapshots"
+     ]
+    },
+    {
+     "name": "Storage Box BX41",
+     "price": "€ 40.60",
+     "desc": "Cheap backup servers",
+     "v": true,
+     "per": "per month, excl. VAT",
+     "specs": [
+      {
+       "k": "Available storage",
+       "v": "20 TB"
+      },
+      {
+       "k": "Traffic",
+       "v": "Unlimited"
+      },
+      {
+       "k": "Concurrent connections",
+       "v": "10"
+      },
+      {
+       "k": "Sub-Accounts",
+       "v": "100"
+      },
+      {
+       "k": "Snapshots",
+       "v": "40"
+      },
+      {
+       "k": "Automated snapshots",
+       "v": "40"
+      }
+     ],
+     "features": [
+      "20 TB available storage",
+      "Unlimited traffic",
+      "100 sub-accounts",
+      "40 snapshots"
+     ]
+    }
+   ],
+   "blurb": "Quick, secure and cheap: our online backup solution"
+  },
+  {
+   "title": "Dedicated",
+   "items": [
+    {
+     "name": "AX-Line",
+     "price": "",
+     "desc": "AMD based performance",
+     "v": false
+    },
+    {
+     "name": "EX-Line",
+     "price": "",
+     "desc": "Intel based performance",
+     "v": false
+    },
+    {
+     "name": "SX-Line",
+     "price": "",
+     "desc": "For large amounts of data",
+     "v": false
+    },
+    {
+     "name": "Server Auction",
+     "price": "€ 84.70",
+     "desc": "Refurbished dedicated deals",
+     "v": true,
+     "per": "per month, excl. VAT"
+    }
+   ],
+   "blurb": "Find cheap dedicated servers with AMD & Intel CPUs"
+  }
+ ],
+ "about": {
+  "title": "About Hetzner",
+  "body": "Hetzner is a German IT company and one of Europe’s largest and most trusted internet service providers, founded in 1997. It operates several thousand servers in state-of-the-art, energy-efficient data center parks in Nuremberg and Falkenstein (Germany) and Helsinki (Finland). Additionally, it has expanded its infrastructure to Singapore and the USA."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Home, nav, products",
+    "url": "https://www.hetzner.com/"
+   },
+   {
+    "what": "Web hosting plans",
+    "url": "https://www.hetzner.com/webhosting/"
+   },
+   {
+    "what": "Cloud plans",
+    "url": "https://www.hetzner.com/cloud/"
+   },
+   {
+    "what": "Storage Box plans",
+    "url": "https://www.hetzner.com/storage/storage-box/"
+   },
+   {
+    "what": "Dedicated overview",
+    "url": "https://www.hetzner.com/dedicated-rootserver/"
+   },
+   {
+    "what": "Support page",
+    "url": "https://www.hetzner.com/support/"
+   },
+   {
+    "what": "About",
+    "url": "https://www.hetzner.com/unternehmen/ueber-uns/"
+   },
+   {
+    "what": "Colours and fonts (site CSS)",
+    "url": "https://www.hetzner.com/webhosting/"
+   },
+   {
+    "what": "Hero image (data center photo) shown on the About page",
+    "url": "https://cdn.hetzner.com/assets/Uploads/unternehmen__ScaleMaxWidthWzE5MjBd_ExtRewriteWyJqcGciLCJ3ZWJwIl0.webp"
+   },
+   {
+    "what": "Badges: Customer favorite (web hosting page), Currently not available (cloud page)",
+    "url": "https://www.hetzner.com/cloud/"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01: body Inter 400 #333333 on #ffffff; h1/h2 Montserrat 600; primary button bg #d50c2d text #ffffff; nav link #383838 Inter 500; borders #ededed; muted text #737373; alt section bg #f5f5f5",
+    "url": "https://www.hetzner.com/cloud/"
+   },
+   {
+    "what": "Font files served openly by the site (Inter 300/400/500/600/700, latin woff2)",
+    "url": "https://www.hetzner.com/cloud/"
+   },
+   {
+    "what": "Font files copied unmodified to public/brandfonts/hetzner/ (Inter 400/500/600/700, Montserrat 400/500/600/700, latin woff2)",
+    "url": "https://www.hetzner.com/_resources/themes/hetzner/dist/fonts/"
+   },
+   {
+    "what": "Hero headline, sub and CTA 'Create cloud instance' copied from the live page h1/first block",
+    "url": "https://www.hetzner.com/cloud/"
+   },
+   {
+    "what": "Header labels as on the live header menu (live home header: AI, Dedicated, Cloud, Storage, Managed, Services, Resources; Web hosting is a menu item under Managed; Support and Company are live menu/footer links)",
+    "url": "https://www.hetzner.com/"
+   },
+   {
+    "what": "Hero band colour #383838 = computed background of the live footer/dark blocks (rgb 56,56,56) and nav ink",
+    "url": "https://www.hetzner.com/cloud/"
+   },
+   {
+    "what": "Hero headline and sub read verbatim from the live h1 and the paragraph under it on the Cloud page (2026-12-01)",
+    "url": "https://www.hetzner.com/cloud/"
+   }
+  ],
+  "missing": [
+   "product photos for individual plans (site shows none)",
+   "dedicated server prices (matrix pages not read)",
+   "font files are copied to public/brandfonts/hetzner/ and named (Inter body, Montserrat headings) but not bundled: the library has no font-loading hook, so a machine without them shows the system sans fallback",
+   "real hero is a full-bleed dark photo banner with a white headline over the photo; the library has no layered-image support, so ours puts the white headline on a dark band in #383838 and the photo full width below",
+   "live header also has AI, Managed, Services and Resources menus and a language/currency switch; AI, Services and Resources have no page in this interface",
+   "Locations page removed: the label is not in the live header or menu"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Web hosting made in Germany",
+   "items": [
+    {
+     "title": "Short loading times"
+    },
+    {
+     "title": "Easily scalable"
+    },
+    {
+     "title": "No minimum contract period"
+    },
+    {
+     "title": "Cost-effective entry level"
+    }
+   ]
+  },
+  {
+   "title": "Benefits of the Hetzner Cloud",
+   "items": [
+    {
+     "title": "Made in Germany"
+    },
+    {
+     "title": "GDPR-compliant"
+    },
+    {
+     "title": "Simple to use",
+     "text": "Intuitive one-click apps"
+    }
+   ]
+  }
+ ],
+ "support": {
+  "title": "How can we help you?",
+  "faq": [
+   {
+    "q": "Forum",
+    "a": "Ask questions, find answers – exchange ideas with other users in the official Hetzner forum."
+   },
+   {
+    "q": "Hetzner Docs",
+    "a": "Find, understand, and implement solutions—with the official documentation for all Hetzner products, services, and APIs."
+   },
+   {
+    "q": "Hetzner Status",
+    "a": "On this website, you will find information about planned maintenance work and current fault reports."
+   },
+   {
+    "q": "Telephone Support Hours",
+    "a": "Get competent and tailored support via telephone and email. Customer Service +49 (0)9831 505-0, Mon. - Fri. 8am - 6pm (CET)."
+   }
+  ]
+ }
+}

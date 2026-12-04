@@ -1,0 +1,469 @@
+{
+  "id": "cars24",
+  "domain": "automotive",
+  "name": "Cars24",
+  "country": "India",
+  "site": "https://www.cars24.com/",
+  "blurb": "Online used car marketplace and retailer",
+  "currency": "INR",
+  "verified": "yes",
+  "note": "Cars24 Owned Stock listings, INR prices and photos from cars24.com/buy-used-<make>-cars-new-delhi pages (hyundai, tata, honda, maruti) via the cloud browser on 2026-12-01; photos from media.cars24.com; logo is Cars24's own header logo; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#f5f6ff",
+    "ink": "#14142b",
+    "mute": "#5a5a73",
+    "line": "#dfe0f2",
+    "card": "#ffffff",
+    "accent": "#4736fe",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#14142b",
+    "heroBg": "#4736fe",
+    "heroInk": "#ffffff",
+    "deal": "#d6204a",
+    "stock": "#0a7d4f",
+    "radius": "12px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Geist",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/cars24/Geist-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/cars24/Geist-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "Cars24",
+    "image": "/brandlogos/cars24.svg"
+  },
+  "hero": {
+    "headline": "Better drives, better lives",
+    "sub": "Second Hand Cars in New Delhi",
+    "cta": "Buy used car",
+    "cta2": "Hyundai"
+  },
+  "departments": [
+    {
+      "title": "Hyundai",
+      "icon": "car",
+      "products": [
+        {
+          "name": "2023 Hyundai Creta SX IVT 1.5 Petrol",
+          "price": "₹10.31 lakh",
+          "desc": "1,39,672 km · Petrol · Auto",
+          "v": true,
+          "image": "/brandimg/cars24/hyu05.webp",
+          "url": "https://www.cars24.com/buy-used-hyundai-creta-2023-cars-new-delhi-10071013150/",
+          "specs": [
+            [
+              "Odometer",
+              "1,39,672 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Auto"
+            ]
+          ]
+        },
+        {
+          "name": "2021 Hyundai Creta SX 1.5 Petrol",
+          "price": "₹8.33 lakh",
+          "desc": "49,075 km · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cars24/hyu00.webp",
+          "url": "https://www.cars24.com/buy-used-hyundai-creta-2021-cars-new-delhi-10077579186/",
+          "specs": [
+            [
+              "Odometer",
+              "49,075 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Manual"
+            ]
+          ]
+        },
+        {
+          "name": "2023 Hyundai Grand i10 Nios Sportz 1.2",
+          "price": "₹5.35 lakh",
+          "desc": "50,028 km · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cars24/hyu03.webp",
+          "url": "https://www.cars24.com/buy-used-hyundai-grand-i10-nios-2023-cars-new-delhi-46214615157/",
+          "specs": [
+            [
+              "Odometer",
+              "50,028 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Manual"
+            ]
+          ]
+        },
+        {
+          "name": "2021 Hyundai Verna SX 1.5 VTVT",
+          "price": "₹6.91 lakh",
+          "desc": "67,504 km · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cars24/hyu04.webp",
+          "url": "https://www.cars24.com/buy-used-hyundai-verna-2021-cars-new-delhi-46293072182/",
+          "specs": [
+            [
+              "Odometer",
+              "67,504 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Manual"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tata",
+      "icon": "tag",
+      "products": [
+        {
+          "name": "2023 Tata Tiago XZ Plus Petrol",
+          "price": "₹4.74 lakh",
+          "desc": "11,085 km · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cars24/tat00.webp",
+          "url": "https://www.cars24.com/buy-used-tata-tiago-2023-cars-new-delhi-10095816174/",
+          "specs": [
+            [
+              "Odometer",
+              "11,085 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Manual"
+            ]
+          ]
+        },
+        {
+          "name": "2021 Tata Nexon XZ Plus (HS) Petrol",
+          "price": "₹6.17 lakh",
+          "desc": "41,749 km · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cars24/tat01.webp",
+          "url": "https://www.cars24.com/buy-used-tata-nexon-2021-cars-new-delhi-29147573161/",
+          "specs": [
+            [
+              "Odometer",
+              "41,749 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Manual"
+            ]
+          ]
+        },
+        {
+          "name": "2021 Tata Harrier XZA Plus 2.0L",
+          "price": "₹11.15 lakh",
+          "desc": "1,06,616 km · Diesel · Auto",
+          "v": true,
+          "image": "/brandimg/cars24/tat09.webp",
+          "url": "https://www.cars24.com/buy-used-tata-harrier-2021-cars-new-delhi-10093998100/",
+          "specs": [
+            [
+              "Odometer",
+              "1,06,616 km"
+            ],
+            [
+              "Fuel",
+              "Diesel"
+            ],
+            [
+              "Transmission",
+              "Auto"
+            ]
+          ]
+        },
+        {
+          "name": "2021 Tata Punch Accomplished MT",
+          "price": "₹5.08 lakh",
+          "desc": "42,443 km · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cars24/tat15.webp",
+          "url": "https://www.cars24.com/buy-used-tata-punch-2021-cars-new-delhi-10051113152/",
+          "specs": [
+            [
+              "Odometer",
+              "42,443 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Manual"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Honda",
+      "icon": "shield",
+      "products": [
+        {
+          "name": "2018 Honda City 1.5L i-VTEC ZX CVT",
+          "price": "₹5.78 lakh",
+          "desc": "78,461 km · Petrol · Auto",
+          "v": true,
+          "image": "/brandimg/cars24/hon00.webp",
+          "url": "https://www.cars24.com/buy-used-honda-city-2018-cars-new-delhi-10193078160/",
+          "specs": [
+            [
+              "Odometer",
+              "78,461 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Auto"
+            ]
+          ]
+        },
+        {
+          "name": "2015 Honda Jazz 1.2L i-VTEC V AT",
+          "price": "₹2.81 lakh",
+          "desc": "1,12,041 km · Petrol · Auto",
+          "v": true,
+          "image": "/brandimg/cars24/hon01.webp",
+          "url": "https://www.cars24.com/buy-used-honda-jazz-2015-cars-new-delhi-44588667708/",
+          "specs": [
+            [
+              "Odometer",
+              "1,12,041 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Auto"
+            ]
+          ]
+        },
+        {
+          "name": "2019 Honda Amaze 1.2L i-VTEC S CVT",
+          "price": "₹4.26 lakh",
+          "desc": "1,15,897 km · Petrol · Auto",
+          "v": true,
+          "image": "/brandimg/cars24/hon04.webp",
+          "url": "https://www.cars24.com/buy-used-honda-amaze-2019-cars-new-delhi-10057517191/",
+          "specs": [
+            [
+              "Odometer",
+              "1,15,897 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Auto"
+            ]
+          ]
+        },
+        {
+          "name": "2020 Honda City 1.5L i-VTEC VX CVT",
+          "price": "₹7.21 lakh",
+          "desc": "89,867 km · Petrol · Auto",
+          "v": true,
+          "image": "/brandimg/cars24/hon08.webp",
+          "url": "https://www.cars24.com/buy-used-honda-city-2020-cars-new-delhi-10027978147/",
+          "specs": [
+            [
+              "Odometer",
+              "89,867 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Auto"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Maruti Suzuki",
+      "icon": "sparkles",
+      "products": [
+        {
+          "name": "2025 Maruti Swift VXi AMT",
+          "price": "₹6.61 lakh",
+          "desc": "4,834 km · Petrol · Auto",
+          "v": true,
+          "image": "/brandimg/cars24/mar00.webp",
+          "url": "https://www.cars24.com/buy-used-maruti-swift-2025-cars-new-delhi-10042015111/",
+          "specs": [
+            [
+              "Odometer",
+              "4,834 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Auto"
+            ]
+          ]
+        },
+        {
+          "name": "2022 Maruti New Wagon-R VXI (O) 1.0 AMT",
+          "price": "₹4.10 lakh",
+          "desc": "53,234 km · Petrol · Auto",
+          "v": true,
+          "image": "/brandimg/cars24/mar01.webp",
+          "url": "https://www.cars24.com/buy-used-maruti-new-wagon-r-2022-cars-new-delhi-10186570163/",
+          "specs": [
+            [
+              "Odometer",
+              "53,234 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Auto"
+            ]
+          ]
+        },
+        {
+          "name": "2018 Maruti Ertiga VXI SHVS",
+          "price": "₹5.98 lakh",
+          "desc": "75,973 km · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cars24/mar02.webp",
+          "url": "https://www.cars24.com/buy-used-maruti-ertiga-2018-cars-new-delhi-10095216184/",
+          "specs": [
+            [
+              "Odometer",
+              "75,973 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Manual"
+            ]
+          ]
+        },
+        {
+          "name": "2022 Maruti Swift VXI",
+          "price": "₹4.98 lakh",
+          "desc": "38,530 km · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cars24/mar05.webp",
+          "url": "https://www.cars24.com/buy-used-maruti-swift-2022-cars-new-delhi-10000078141/",
+          "specs": [
+            [
+              "Odometer",
+              "38,530 km"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Transmission",
+              "Manual"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "New Delhi",
+      "Gurgaon",
+      "Noida",
+      "Mumbai"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Cars24",
+      "address": "Gurgaon, Haryana, India",
+      "detail": "Used car marketplace founded in 2015"
+    }
+  ],
+  "about": {
+    "title": "About Cars24",
+    "body": "Cars24 is an Indian online used car marketplace and retailer headquartered in Gurgaon, Haryana. Founded in 2015, it operates in India, the United Arab Emirates and Australia."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Listings, INR prices and photos",
+        "url": "https://www.cars24.com/buy-used-cars-new-delhi/ (plus hyundai, tata, honda, maruti make pages)"
+      },
+      {
+        "what": "Logo (own header logo)",
+        "url": "https://www.cars24.com/"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Cars24"
+      }
+    ],
+    "missing": []
+  },
+  "labels": {
+    "search": "Search"
+  }
+}

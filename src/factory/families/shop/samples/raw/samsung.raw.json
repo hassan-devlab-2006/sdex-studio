@@ -1,0 +1,175 @@
+{
+ "picks": {
+  "smartphones": [
+   {
+    "name": "Galaxy S26 FE",
+    "price": "Total price: \u00a3699.00",
+    "href": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-fe-pistachio-128gb-sm-s741blgdeub/",
+    "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-s741blgdeub/gallery/uk-galaxy-s26-fe-sm-s741-sm-s741blgdeub-thumb-554390226?$Q90_330_330_F_PNG$",
+    "i": 0
+   },
+   {
+    "name": "Galaxy S26 Ultra",
+    "price": "Total price: \u00a31,529.00",
+    "href": "https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/",
+    "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/s2602/gallery/uk-galaxy-s26-ultra-s948-577114-sm-s948bzvgeub-thumb-550747375?$Q90_330_330_F_PNG$",
+    "i": 1
+   },
+   {
+    "name": "Galaxy Z Flip8",
+    "price": "Total price: \u00a31,149.00",
+    "href": "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/",
+    "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/f2607/gallery/uk-galaxy-zflip8-f776-598738-sm-f776bligeub-thumb-553687855?$Q90_330_330_F_PNG$",
+    "i": 5
+   },
+   {
+    "name": "Galaxy A57 5G",
+    "price": "Total price: \u00a3479.00",
+    "href": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbdeub/",
+    "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-a576bdbdeub/gallery/uk-galaxy-a57-5g-sm-a576-sm-a576bdbdeub-thumb-551708604?$Q90_330_330_F_PNG$",
+    "i": 6
+   }
+  ],
+  "tvs": [
+   {
+    "name": "65\" Micro RGB R85H 4K Samsung Vision AI Smart TV (2026)",
+    "price": "Total price: \u00a3958.00",
+    "href": "https://www.samsung.com/uk/tvs/micro-rgb/r85h-65-inch-4k-smart-tv-mre65r85hauxxu/",
+    "img": "https://images.samsung.com/is/content/samsung/p6pim/uk/mre65r85hauxxu/gallery/uk-microrgb-r85h-mre65r85hauxxu-thumb-553585527.webp?$Q90_330_330_F_PNG$",
+    "i": 1
+   },
+   {
+    "name": "77'' OLED S95H 4K Samsung Vision AI Smart TV (2026)",
+    "price": "Total price: \u00a33,499.00",
+    "href": "https://www.samsung.com/uk/tvs/oled-tv/s95h-77-inch-4k-smart-tv-qe77s95hftxxu/",
+    "img": "https://images.samsung.com/is/content/samsung/p6pim/uk/qe77s95hftxxu/gallery/uk-oled-s95-qe77s95hftxxu-thumb-553408444.webp?$Q90_330_330_F_PNG$",
+    "i": 3
+   },
+   {
+    "name": "42\" OLED S90H 4K Samsung Vision AI Smart TV (2026)",
+    "price": "Total price: \u00a3899.00",
+    "href": "https://www.samsung.com/uk/tvs/oled-tv/s90h-42-inch-4k-smart-tv-qe42s90haexxu/",
+    "img": "https://images.samsung.com/is/content/samsung/p6pim/uk/qe42s90haexxu/gallery/uk-oled-s90h-585902-qe42s90haexxu-thumb-553495259.webp?$Q90_330_330_F_PNG$",
+    "i": 4
+   },
+   {
+    "name": "55\" The Frame LS03HA 4K Samsung Vision AI Smart TV (2026)",
+    "price": "Total price: \u00a3899.00",
+    "href": "https://www.samsung.com/uk/lifestyle-tvs/the-frame/ls03ha-55-inch-the-frame-qled-4k-vision-ai-smart-tv-black-qe55ls03hauxxu/",
+    "img": "https://images.samsung.com/is/content/samsung/p6pim/uk/qe55ls03hauxxu/gallery/uk-the-frame-ls03ha-qe55ls03hauxxu-thumb-553609726.webp?$Q90_330_330_F_PNG$",
+    "i": 6
+   }
+  ],
+  "tablets": [
+   {
+    "name": "Galaxy Tab S12 Ultra (14.6\")",
+    "price": "Total price: \u00a31,599.00",
+    "href": "https://www.samsung.com/uk/tablets/galaxy-tab-s/galaxy-tab-s12-ultra-silver-512gb-sm-x940nzspeub/",
+    "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-x940nzspeub/gallery/uk-galaxy-tab-s12-ultra-sm-x940-sm-x940nzspeub-thumb-554694917?$Q90_330_330_F_PNG$",
+    "i": 0
+   },
+   {
+    "name": "Galaxy Tab S11 (11\")",
+    "price": "Total price: \u00a3779.00",
+    "href": "https://www.samsung.com/uk/tablets/galaxy-tab-s/galaxy-tab-s11-silver-512gb-wi-fi-sm-x730nzsteub/",
+    "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-x730nzsteub/gallery/uk-galaxy-tab-s11-sm-x730-sm-x730nzsteub-thumb-548915599?$Q90_330_330_F_PNG$",
+    "i": 6
+   },
+   {
+    "name": "Galaxy Tab S10 FE (10.9\", Wi-Fi)",
+    "price": "Total price: \u00a3429.00",
+    "href": "https://www.samsung.com/uk/tablets/galaxy-tab-s/galaxy-tab-s10-fe-grey-128gb-wi-fi-sm-x520nzareub/",
+    "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-x520nzareub/gallery/uk-galaxy-tab-s10-fe-sm-x526-sm-x520nzareub-thumb-545667964?$Q90_330_330_F_PNG$",
+    "i": 10
+   },
+   {
+    "name": "Galaxy Tab S10 Lite (10.9\", Wi-Fi)",
+    "price": "Total price: \u00a3459.00",
+    "href": "https://www.samsung.com/uk/tablets/galaxy-tab-s/galaxy-tab-s10-lite-coralred-256gb-wi-fi-sm-x400nzrpeub/",
+    "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-x400nzrpeub/gallery/uk-galaxy-tab-s10-lite-sm-x406-sm-x400nzrpeub-thumb-548559638?$Q90_330_330_F_PNG$",
+    "i": 13
+   }
+  ],
+  "watches": [
+   {
+    "name": "Galaxy Watch Ultra2",
+    "price": "Total price: \u00a3649.00",
+    "href": "https://www.samsung.com/uk/watches/galaxy-watch/galaxy-watch-ultra2-titanium-silver-lte-sm-l715fzsaeub/",
+    "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/f2607/gallery/uk-galaxy-watch-ultra2-l710-sm-l715fzsaeub-thumb-553804043?$Q90_330_330_F_PNG$",
+    "i": 0
+   },
+   {
+    "name": "Galaxy Watch9 (Bluetooth, 40mm)",
+    "price": "Total price: \u00a3349.00",
+    "href": "https://www.samsung.com/uk/watches/galaxy-watch/galaxy-watch9-40mm-graphite-bluetooth-sm-l340nzkaeub/",
+    "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/f2607/gallery/uk-galaxy-watch9-l340-sm-l340nzkaeub-thumb-553691918?$Q90_330_330_F_PNG$",
+    "i": 1
+   },
+   {
+    "name": "Galaxy Watch8 Classic (Bluetooth, 46 mm)",
+    "price": "Total price: \u00a3339.00",
+    "href": "https://www.samsung.com/uk/watches/galaxy-watch/galaxy-watch8-classic-46mm-black-bluetooth-sm-l500nzkaeua/",
+    "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/f2507/gallery/uk-galaxy-watch8-classic-l500-sm-l500nzkaeua-thumb-547707845?$Q90_330_330_F_PNG$",
+    "i": 5
+   },
+   {
+    "name": "Galaxy Watch8 (LTE, 44 mm)",
+    "price": "Total price: \u00a3279.00",
+    "href": "https://www.samsung.com/uk/watches/galaxy-watch/galaxy-watch8-44mm-graphite-lte-sm-l335fdaaeua/",
+    "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/f2507/gallery/uk-galaxy-watch8-l335-sm-l335fdaaeua-thumb-547700484?$Q90_330_330_F_PNG$",
+    "i": 10
+   }
+  ]
+ },
+ "audio": [
+  {
+   "name": "Music Studio 5 LS50H WiFi-Bluetooth Wireless Speaker (2026)",
+   "price": "Total price: \u00a3229.00",
+   "href": "https://www.samsung.com/uk/audio-devices/wireless-speaker/ls50h-black-hw-ls50h-xu/",
+   "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/hw-ls50h-xu/gallery/uk-music-studio5-ls50h-hw-ls50h-xu-thumb-552299118?$Q90_330_330_F_PNG$",
+   "i": 0
+  },
+  {
+   "name": "Music Studio 7 HW-LS70H Multi-Directional WiFi-Bluetooth Wi...",
+   "price": "Total price: \u00a3399.00",
+   "href": "https://www.samsung.com/uk/audio-devices/wireless-speaker/ls70h-black-hw-ls70h-xu/",
+   "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/hw-ls70h-xu/gallery/uk-music-studio7-ls70h-hw-ls70h-xu-thumb-552297979?$Q90_330_330_F_PNG$",
+   "i": 1
+  },
+  {
+   "name": "Q600H Q-Series 3.1.2 Ch with Subwoofer (2026)",
+   "price": "Total price: \u00a3299.00",
+   "href": "https://www.samsung.com/uk/audio-devices/soundbar/q600h-black-hw-q600h-xu/",
+   "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/hw-q600h-xu/gallery/uk-q-series-soundbar-hw-q600h-hw-q600h-xu-thumb-551780202?$Q90_330_330_F_PNG$",
+   "i": 2
+  },
+  {
+   "name": "Q800H Q-series 5.1.2 Ch with Subwoofer (2026)",
+   "price": "Total price: \u00a3649.00",
+   "href": "https://www.samsung.com/uk/audio-devices/soundbar/q800h-black-hw-q800h-xu/",
+   "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/hw-q800h-xu/gallery/uk-q-series-soundbar-hw-q800h-hw-q800h-xu-thumb-551780052?$Q90_330_330_F_PNG$",
+   "i": 3
+  },
+  {
+   "name": "Q930H Q-series 9.1.4 Ch Soundbar with Subwoofer & Rear Spea...",
+   "price": "Total price: \u00a3899.00",
+   "href": "https://www.samsung.com/uk/audio-devices/soundbar/q930h-black-hw-q930h-xu/",
+   "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/hw-q930h-xu/gallery/uk-q-series-soundbar-hw-q930h-hw-q930h-xu-thumb-551779651?$Q90_330_330_F_PNG$",
+   "i": 4
+  },
+  {
+   "name": "Q990H Q-Series 11.1.4 Ch Soundbar with Subwoofer & Rear Spe...",
+   "price": "Total price: \u00a31,199.00",
+   "href": "https://www.samsung.com/uk/audio-devices/soundbar/q990h-black-hw-q990h-xu/",
+   "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/hw-q990h-xu/gallery/uk-q-series-soundbar-hw-q990h-hw-q990h-xu-thumb-551779387?$Q90_330_330_F_PNG$",
+   "i": 5
+  },
+  {
+   "name": "QS700F Q-Series 3.1.2ch Soundbar with Subwoofer (2025)",
+   "price": "Total price: \u00a3529.00",
+   "href": "https://www.samsung.com/uk/audio-devices/soundbar/qs700f-q-series-soundbar-with-subwoofer-black-hw-qs700f-xu/",
+   "img": "https://images.samsung.com/is/image/samsung/p6pim/uk/hw-qs700f-xu/gallery/uk-audio-devices-hw-qs700f-xu-black-thumb-553938680?$Q90_330_330_F_PNG$",
+   "i": 6
+  }
+ ]
+}

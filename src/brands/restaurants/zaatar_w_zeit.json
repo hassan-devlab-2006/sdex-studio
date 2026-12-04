@@ -1,0 +1,608 @@
+{
+  "id": "zaatar_w_zeit",
+  "domain": "restaurants",
+  "name": "Zaatar w Zeit",
+  "country": "LB",
+  "site": "https://zaatarwzeit.net/",
+  "blurb": "Love Regardless",
+  "mode": "order",
+  "verified": "yes",
+  "note": "Built from the brand's official ordering channel order.zaatarwzeit.com (Lebanon Delivery menu): 68 real items with the site's own USD prices, descriptions and product photos (uniform 1000x560). Departments are the site's own menu categories trimmed to even row counts; items sharing a photo or under 720px at source were dropped. Hero is a distinct product shot (Light Halloumi) not used by any item. Site sections not included: combo deals, platters, kids meal, travel box, beverages, dips, low-cal, side salads, ZWZ x Mukagraf, donations. verified=yes: every listed item has the site's published price.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#4a4b42",
+    "mute": "#878787",
+    "line": "#ebebeb",
+    "card": "#ffffff",
+    "accent": "#8bc53e",
+    "accentFg": "#ffffff",
+    "navBg": "#8bc53e",
+    "navInk": "#ffffff",
+    "heroBg": "#8bc53e",
+    "heroInk": "#ffffff",
+    "radius": "10px",
+    "font": "sans",
+    "caps": true,
+    "variant": "center",
+    "fontFamily": "Jost, Futura, 'Futura Book', system-ui, sans-serif",
+    "headFont": "Jost, 'Futura Medium BT', Futura, system-ui, sans-serif",
+    "headWeight": "500"
+  },
+  "logo": {
+    "text": "Zaatar w Zeit",
+    "image": "/brandlogos/zaatar_w_zeit.png"
+  },
+  "hero": {
+    "headline": "Love Regardless",
+    "sub": "Your quick casual Lebanese urban eatery",
+    "cta": "Order Online",
+    "image": "/brandimg/zaatar_w_zeit/hero.webp",
+    "cta2": "All-Day Breakfast"
+  },
+  "categories": [
+    {
+      "title": "ALL-DAY BREAKFAST",
+      "items": [
+        {
+          "name": "LABNEH PLATE",
+          "price": "$10",
+          "desc": "Traditional Lebanese creamy yogurt drizzled with olive oil. Served with freshly baked bread, fresh mint, tomato, cucumber, black & green olives on the side.",
+          "image": "/brandimg/zaatar_w_zeit/001.webp",
+          "v": true
+        },
+        {
+          "name": "SUNNY SIDE UP",
+          "price": "$10",
+          "desc": "3 sunny side up baked eggs. Served with freshly baked bread, tomato, cucumber & black and green olives on the side.",
+          "image": "/brandimg/zaatar_w_zeit/002.webp",
+          "v": true
+        },
+        {
+          "name": "HALLOUMI PAN",
+          "price": "$12",
+          "desc": "It's hard to resist our baked halloumi cheese slices. Served with freshly baked bread, tomato, cucumber, black & green olives on the side.",
+          "image": "/brandimg/zaatar_w_zeit/003.webp",
+          "v": true
+        },
+        {
+          "name": "TURKEY & CHEESE",
+          "price": "$8.5",
+          "desc": "A classic combination of melted four cheese topped with slices of smoked deli turkey, pickles, lettuce, tomato & mayo mustard sauce.",
+          "image": "/brandimg/zaatar_w_zeit/004.webp",
+          "v": true
+        },
+        {
+          "name": "HALLOUMI",
+          "price": "$5.5",
+          "desc": "You can't go wrong with the famous halloumi cheese.",
+          "image": "/brandimg/zaatar_w_zeit/005.webp",
+          "v": true
+        },
+        {
+          "name": "HAM & CHEESE",
+          "price": "$7.5",
+          "desc": "A classic combination of melted four cheese with slices of ham, topped with tomato, pickles, mayo, and crushed peppers.",
+          "image": "/brandimg/zaatar_w_zeit/006.webp",
+          "v": true
+        },
+        {
+          "name": "AKKAWI",
+          "price": "$5.5",
+          "desc": "Simple soul food, the traditional levantine “akkawi” cheese mankousheh spread on dough & baked to perfection.",
+          "image": "/brandimg/zaatar_w_zeit/007.webp",
+          "v": true
+        },
+        {
+          "name": "LABNEH WRAP",
+          "price": "$5.5",
+          "desc": "Traditional creamy yogurt mixed with tapenade, tomato, cucumber & fresh mint. Wrapped in regular dough.",
+          "image": "/brandimg/zaatar_w_zeit/008.webp",
+          "v": true
+        },
+        {
+          "name": "LAHMEH BI AJJINE",
+          "price": "$6",
+          "desc": "A classic: minced beef meat blended with spices, diced onion & tomato sauce, spread & baked to perfection. The traditional Lebanese way.",
+          "image": "/brandimg/zaatar_w_zeit/009.webp",
+          "v": true
+        },
+        {
+          "name": "WILD ZAATAR",
+          "price": "$3.5",
+          "desc": "Our version of wild thyme blended with onion & tomato sauce, spread on freshly baked multigrain flatbread.",
+          "image": "/brandimg/zaatar_w_zeit/010.webp",
+          "v": true
+        },
+        {
+          "name": "ZAATAR",
+          "price": "$2.5",
+          "desc": "Delicious thyme mixed with sesame, sumac, oil & dried lime.",
+          "image": "/brandimg/zaatar_w_zeit/011.webp",
+          "v": true
+        },
+        {
+          "name": "ZAATAR & AKKAWI",
+          "price": "$4.5",
+          "desc": "The best of both worlds: zaatar on one half & traditional levantine “akkawi” cheese on the other.",
+          "image": "/brandimg/zaatar_w_zeit/012.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "SPECIALTY WRAPS - 32 CM",
+      "items": [
+        {
+          "name": "CHICKEN ESCALOPE",
+          "price": "$10",
+          "desc": "Breaded chicken strips with lettuce, tomato, pickles & garlic mayo sauce.",
+          "image": "/brandimg/zaatar_w_zeit/013.webp",
+          "v": true
+        },
+        {
+          "name": "FAMOUS CHICKEN",
+          "price": "$11",
+          "desc": "Irresistible roasted chicken with melted four cheese, lettuce, tomato, pickles & garlic mayo sauce.",
+          "image": "/brandimg/zaatar_w_zeit/014.webp",
+          "v": true
+        },
+        {
+          "name": "MIGHTY KAFTA",
+          "price": "$11",
+          "desc": "Delicious ground beef mixed with spices, diced onion & parsley flavoured with four cheese, tomato & mayo on top. Served wrapped.",
+          "image": "/brandimg/zaatar_w_zeit/015.webp",
+          "v": true
+        },
+        {
+          "name": "SPIZY CHICKEN",
+          "price": "$12",
+          "desc": "Marinated chicken with melted four cheese, bell pepper, onions, rocket leaves & our spizy sauce.",
+          "image": "/brandimg/zaatar_w_zeit/016.webp",
+          "v": true
+        },
+        {
+          "name": "BAKED FALAFEL",
+          "price": "$6",
+          "desc": "Delicately spiced falafel mix seasoned with tahini sauce, topped with tomato, pickled turnip, lettuce, fresh mint & radish, garnished with freshly chopped parsley mix.",
+          "image": "/brandimg/zaatar_w_zeit/017.webp",
+          "v": true
+        },
+        {
+          "name": "TAOUK",
+          "price": "$8",
+          "desc": "Marinated chicken grilled to perfection & paired with local fries, pickles, coleslaw, & authentic garlic paste.",
+          "image": "/brandimg/zaatar_w_zeit/018.webp",
+          "v": true
+        },
+        {
+          "name": "CLASSIC BATATA",
+          "price": "$5",
+          "desc": "Crispy cut fries wrapped with coleslaw, pickles, ketchup & garlic mayo sauce.",
+          "image": "/brandimg/zaatar_w_zeit/019.webp",
+          "v": true
+        },
+        {
+          "name": "CAESAR CHICKEN",
+          "price": "$13",
+          "desc": "The perfect combination of grilled chicken, beef bacon, parmesan cheese, rocket leave, lettuce, mayo & our Caesar sauce.",
+          "image": "/brandimg/zaatar_w_zeit/020.webp",
+          "v": true
+        },
+        {
+          "name": "BEEF SHAWARMA",
+          "price": "$10",
+          "desc": "A taste of Lebanon in every bite! Traditional Beef Shawarma with biwaz mix, tomato, pickles, & our homemade tarator sauce.",
+          "image": "/brandimg/zaatar_w_zeit/021.webp",
+          "v": true
+        },
+        {
+          "name": "CHICKEN SHAWARMA",
+          "price": "$8",
+          "desc": "A taste of Lebanon in every bite! Traditional Chicken Shawarma with pickles, homegrown fries, lettuce, & authentic garlic paste.",
+          "image": "/brandimg/zaatar_w_zeit/022.webp",
+          "v": true
+        },
+        {
+          "name": "SOUJOUK",
+          "price": "$9",
+          "desc": "A classic blend of shredded soujouk, tomatoes, pickles, and creamy mayo sauce.",
+          "image": "/brandimg/zaatar_w_zeit/023.webp",
+          "v": true
+        },
+        {
+          "name": "RANCH",
+          "price": "$13",
+          "desc": "Indulge in the ultimate cheesy delight!  Grilled chicken marinated in our special Ranch sauce, with four cheese, tortilla sticks, iceberg, & jalapeños.",
+          "image": "/brandimg/zaatar_w_zeit/024.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "PIZZAS - 32 CM",
+      "items": [
+        {
+          "name": "PEPPERONI",
+          "price": "$15",
+          "desc": "House-made tomato sauce with mozzarella cheese, topped with premium Pork pepperoni & fresh mushroom. *Beef Pepperoni option is available",
+          "image": "/brandimg/zaatar_w_zeit/025.webp",
+          "v": true
+        },
+        {
+          "name": "TRADITIONAL",
+          "price": "$15",
+          "desc": "House-made tomato sauce with mozzarella cheese, ham & fresh mushroom.",
+          "image": "/brandimg/zaatar_w_zeit/026.webp",
+          "v": true
+        },
+        {
+          "name": "ULTIMATE CHEESE",
+          "price": "$13",
+          "desc": "For the cheese lovers, house-made tomato sauce smothered in four cheese.",
+          "image": "/brandimg/zaatar_w_zeit/027.webp",
+          "v": true
+        },
+        {
+          "name": "BBQ CHICKEN",
+          "price": "$16",
+          "desc": "Barbecue sauce, four cheese, chicken, fresh mushroom, green bell pepper, coriander & black olives.",
+          "image": "/brandimg/zaatar_w_zeit/028.webp",
+          "v": true
+        },
+        {
+          "name": "VEGGIE",
+          "price": "$13",
+          "desc": "Pesto sauce, mozzarella, zucchini, feta cheese, black olives, hot green pepper, cherry tomatoes, rocket leaves & freshly cut onion with chili oil on top.",
+          "image": "/brandimg/zaatar_w_zeit/029.webp",
+          "v": true
+        },
+        {
+          "name": "MIGHTY KAFTA FLATBREAD",
+          "price": "$16",
+          "desc": "Delicious ground beef mixed with spices, diced onion &amp; parsley flavoured with four cheese, tomato &amp; mayo on top. Served as flatbread.",
+          "image": "/brandimg/zaatar_w_zeit/030.webp",
+          "v": true
+        },
+        {
+          "name": "PEPPERONI",
+          "price": "$15",
+          "desc": "House-made tomato sauce with mozzarella cheese, topped with premium beef pepperoni & fresh mushroom.",
+          "image": "/brandimg/zaatar_w_zeit/031.webp",
+          "v": true
+        },
+        {
+          "name": "TRADITIONAL",
+          "price": "$15",
+          "desc": "House-made tomato sauce with mozzarella cheese, turkey & fresh mushroom.",
+          "image": "/brandimg/zaatar_w_zeit/032.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "SALADS",
+      "items": [
+        {
+          "name": "CAESAR DELUXE",
+          "price": "$13",
+          "desc": "Crisp romaine, parmesan cheese & oven baked croutons with your choice of grilled chicken or breaded chicken strips. Served with our creamy Caesar dressing.",
+          "image": "/brandimg/zaatar_w_zeit/033.webp",
+          "v": true
+        },
+        {
+          "name": "BALSAMIC CHICKEN",
+          "price": "$15",
+          "desc": "A delicious blend of green mix, arugula, kale, and mint, topped with grilled chicken, and sundried tomatoes. Best enjoyed with balsamic dressing",
+          "image": "/brandimg/zaatar_w_zeit/034.webp",
+          "v": true
+        },
+        {
+          "name": "HALLOUMI GARDEN",
+          "price": "$14",
+          "desc": "A blend of green mix, arugula, kale, and mint, topped with baked halloumi, pomegranate seeds, candied pistachios, and sundried tomatoes. Best enjoyed with raspberry balsamic dressing",
+          "image": "/brandimg/zaatar_w_zeit/035.webp",
+          "v": true
+        },
+        {
+          "name": "SIMPLY CAESAR",
+          "price": "$8",
+          "desc": "Crunchy romaine lettuce, parmesan cheese & oven baked croutons. Served with our creamy Caesar dressing.",
+          "image": "/brandimg/zaatar_w_zeit/036.webp",
+          "v": true
+        },
+        {
+          "name": "CHICKEN KALE",
+          "price": "$15",
+          "desc": "Kale, dried apricots, flax seed, fresh thyme & grilled chicken. Served with our special lemon balsamic dressing.",
+          "image": "/brandimg/zaatar_w_zeit/037.webp",
+          "v": true
+        },
+        {
+          "name": "Z FATTOUSH",
+          "price": "$9",
+          "desc": "A fresh mix of lettuce, tomato, cucumber, fresh mint, parsley, diced green onion, green pepper & oven baked bread squares. Best enjoyed with our special vinaigrette dressing.",
+          "image": "/brandimg/zaatar_w_zeit/038.webp",
+          "v": true
+        },
+        {
+          "name": "KALE & QUINOA FETA",
+          "price": "$12",
+          "desc": "A fresh mix of kale, red quinoa, cranberry, sweet potatoes, almonds, chia seeds, topped with feta cheese. Served with our special lemon balsamic dressing.",
+          "image": "/brandimg/zaatar_w_zeit/039.webp",
+          "v": true
+        },
+        {
+          "name": "PASTA CHICKEN",
+          "price": "$16",
+          "desc": "A tasty bowl of fusilli pasta with greens, olives, sundried tomatoes, fresh basil, boiled eggs, and oregano. Topped with grilled chicken & served with garlic honey mustard dressing.",
+          "image": "/brandimg/zaatar_w_zeit/040.webp",
+          "v": true
+        },
+        {
+          "name": "QUINOA HALLOUMI",
+          "price": "$14",
+          "desc": "Quinoa, grilled vegetables, peas, black beans, slices of cherry tomatoes, topped with grilled halloumi cubes, chia seeds & pumpkin seeds. Served with our unique tomato lemon sauce.",
+          "image": "/brandimg/zaatar_w_zeit/041.webp",
+          "v": true
+        },
+        {
+          "name": "QUINOA TABBOULEH",
+          "price": "$9",
+          "desc": "Light & fresh, enjoy a mix of quinoa, diced tomato, green onion, parlsey & fresh mint, with lemon zest. Best enjoyed with our unique tomato lemon dressing.",
+          "image": "/brandimg/zaatar_w_zeit/042.webp",
+          "v": true
+        },
+        {
+          "name": "CHICKEN AVOCADO",
+          "price": "$15",
+          "desc": "A hearty blend of kale, red & white quinoa, grated carrots, black beans, coriander leaves, and pomegranate seeds. Topped with chicken paprika, avocado, and tortilla sticks.",
+          "image": "/brandimg/zaatar_w_zeit/043.webp",
+          "v": true
+        },
+        {
+          "name": "SHAWARMA FUSION",
+          "price": "$14",
+          "desc": "A flavorful fusion of iceberg, diced green onion, green pepper, pickle cubes, and sweet corn. Topped with chicken shawarma, crispy chips, sumac, and parsley mix. Served with our special chicken shawarma dressing.",
+          "image": "/brandimg/zaatar_w_zeit/044.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "TEASERS",
+      "items": [
+        {
+          "name": "BREADED CHICKEN",
+          "price": "$10",
+          "desc": "Enjoy an odyssey of flavor with 4 pieces of breaded chicken strips. Served with our unique honey mustard dipping sauce.",
+          "image": "/brandimg/zaatar_w_zeit/045.webp",
+          "v": true
+        },
+        {
+          "name": "HUMMUS & CRACKERS",
+          "price": "$6",
+          "desc": "Our version of a national dish. Chickpeas blended with tahini sauce, lemon juice, and spices. Topped with pomegranate seeds, pumpkin seeds, wild zaatar leaves, and fried chickpeas. Served with multigrain crackers.",
+          "image": "/brandimg/zaatar_w_zeit/046.webp",
+          "v": true
+        },
+        {
+          "name": "BAKED POTATO",
+          "price": "$4",
+          "desc": "A traditional homemade platter of baked potato.",
+          "image": "/brandimg/zaatar_w_zeit/047.webp",
+          "v": true
+        },
+        {
+          "name": "VEGETABLE PLATE",
+          "price": "$2",
+          "desc": "A combination of sliced cucumbers & tomatoes, mint leave, and black & green olives.",
+          "image": "/brandimg/zaatar_w_zeit/048.webp",
+          "v": true
+        },
+        {
+          "name": "CHEESE BALLS",
+          "price": "$8",
+          "desc": "(New Recipe) Your all-time cheesy hero! 5 mouthful pieces of our unique cheese mix, served with thousand island dipping sauce.",
+          "image": "/brandimg/zaatar_w_zeit/049.webp",
+          "v": true
+        },
+        {
+          "name": "GOLDEN FRIES",
+          "price": "$0",
+          "desc": "Enjoy crispy thin-cut fries.",
+          "image": "/brandimg/zaatar_w_zeit/050.webp",
+          "v": true
+        },
+        {
+          "name": "FRIES & CHEESE",
+          "price": "$0",
+          "desc": "Set out on a sensational saga of fries topped with our special melted four cheese mix. Served with our sour cream dipping sauce.",
+          "image": "/brandimg/zaatar_w_zeit/051.webp",
+          "v": true
+        },
+        {
+          "name": "HALLOUMI STICKS",
+          "price": "$10",
+          "desc": "Embark on an adventure with taste. 4 pieces of breaded halloumi cheese sticks. Served with thousand island dipping sauce.",
+          "image": "/brandimg/zaatar_w_zeit/052.webp",
+          "v": true
+        },
+        {
+          "name": "CHEESE SAMBOUSEK",
+          "price": "$8",
+          "desc": "A golden delight of cheesy goodness! 4 crispy sambousek dough mixed with black sesame seeds, filled with our special cheese mix & a sprinkle of parsley.",
+          "image": "/brandimg/zaatar_w_zeit/053.webp",
+          "v": true
+        },
+        {
+          "name": "BBQ CHICKEN FRIES",
+          "price": "$13",
+          "desc": "Our golden crispy imported fries topped with cut-up breaded chicken & our special BBQ sauce.",
+          "image": "/brandimg/zaatar_w_zeit/054.webp",
+          "v": true
+        },
+        {
+          "name": "POTATO CUBES",
+          "price": "$5",
+          "desc": "Potato cubes tossed in a flavorful spice mix for a crunchy, irresistible bite, and paprika mayo dip on the side.",
+          "image": "/brandimg/zaatar_w_zeit/055.webp",
+          "v": true
+        },
+        {
+          "name": "TEASERS COMBO",
+          "price": "$23",
+          "desc": "A flavorful mix of crispy fries, potato cubes, breaded chicken (3 pcs), cheese balls (4 pcs), and halloumi sticks (3 pcs), served with honey mustard, Thousand Island, cheddar dip, and ketchup.",
+          "image": "/brandimg/zaatar_w_zeit/056.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "DESSERTS",
+      "items": [
+        {
+          "name": "BLUEBERRY CHEESECAKE",
+          "price": "$6",
+          "desc": "Our famous cheesecake with a blueberry twist",
+          "image": "/brandimg/zaatar_w_zeit/057.webp",
+          "v": true
+        },
+        {
+          "name": "NUTELLA & BANANA",
+          "price": "$9",
+          "desc": "Nutella spread, topped with slices of banana & hazelnut",
+          "image": "/brandimg/zaatar_w_zeit/058.webp",
+          "v": true
+        },
+        {
+          "name": "CHOCOLATE MOUSSECAKE",
+          "price": "$6",
+          "desc": "A delicious mix of chocolate cake &amp; chocolate mousse",
+          "image": "/brandimg/zaatar_w_zeit/059.webp",
+          "v": true
+        },
+        {
+          "name": "STRAWBERRY CHEESECAKE",
+          "price": "$6",
+          "desc": "Our famous cheesecake with a strawberry twist.",
+          "image": "/brandimg/zaatar_w_zeit/060.webp",
+          "v": true
+        },
+        {
+          "name": "RED VELVET",
+          "price": "$6",
+          "desc": "Luscious Red Velvet cake with creamy frosting",
+          "image": "/brandimg/zaatar_w_zeit/061.webp",
+          "v": true
+        },
+        {
+          "name": "OREO CHEESECAKE",
+          "price": "$6",
+          "desc": "A cup of delicious flavors! Our famous creamy cheesecake mixed &amp; topped with Oreo cookies.",
+          "image": "/brandimg/zaatar_w_zeit/062.webp",
+          "v": true
+        },
+        {
+          "name": "CHOCOLATE FONDANT",
+          "price": "$12",
+          "desc": "{microwave is required} Our special cake filled with melted chocolate fondant, served with crunchy flakes and vanilla ice cream.",
+          "image": "/brandimg/zaatar_w_zeit/063.webp",
+          "v": true
+        },
+        {
+          "name": "PISTACHIO CHOCOLATE",
+          "price": "$10",
+          "desc": "A rich combination of Nutella spread & creamy pistachio butter with crispy fried vermicelli, wrapped in our pistachio dough.",
+          "image": "/brandimg/zaatar_w_zeit/064.webp",
+          "v": true
+        },
+        {
+          "name": "WHITE CHOCOLATE",
+          "price": "$9",
+          "desc": "A blend of white chocolate, fresh strawberries, delicate white chocolate shavings, and candied pistachios, all wrapped in our freshly crafted pistachio dough.",
+          "image": "/brandimg/zaatar_w_zeit/065.webp",
+          "v": true
+        },
+        {
+          "name": "MATCHA ICE CREAM",
+          "price": "$5",
+          "desc": "Smooth & creamy matcha ice cream",
+          "image": "/brandimg/zaatar_w_zeit/066.webp",
+          "v": true
+        },
+        {
+          "name": "CHOCOLATE ICE CREAM",
+          "price": "$5",
+          "desc": "Smooth & creamy chocolate ice cream",
+          "image": "/brandimg/zaatar_w_zeit/067.webp",
+          "v": true
+        },
+        {
+          "name": "VANILLA ICE CREAM",
+          "price": "$5",
+          "desc": "Smooth & creamy vanilla ice cream",
+          "image": "/brandimg/zaatar_w_zeit/068.webp",
+          "v": true
+        }
+      ]
+    }
+  ],
+  "locations": [],
+  "about": {
+    "title": "About Zaatar w Zeit",
+    "body": "We were born in a sleepless city where culture feeds the spirit of resilience. We believe that happiness is an attitude and this is why we strive to stay young and light-hearted. Sharing the staple of Lebanese street food stamped with love is not only what we stand for, it is mostly about bringing people together and capturing those heartfelt moments every time."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "item names, USD prices, descriptions, photos (official Lebanon Delivery menu)",
+        "url": "https://order.zaatarwzeit.com/?country=118"
+      },
+      {
+        "what": "logo (white variant, unmodified), brand green #8bc53e, Futura font stack (site stylesheet)",
+        "url": "https://zaatarwzeit.net/content/css/custom.css"
+      },
+      {
+        "what": "hero headline slogan 'Love Regardless' + hero sub (site meta description)",
+        "url": "https://zaatarwzeit.net/LB/Home/intro"
+      },
+      {
+        "what": "about copy (About page)",
+        "url": "https://zaatarwzeit.net/LB/About"
+      }
+    ],
+    "missing": [
+      "Futura BT Book and Futura Medium BT webfonts (commercial, loaded by the site under licence; not redistributable). Jost (OFL) shipped in brandfonts as the open fallback; Futura named first in the stacks."
+    ]
+  },
+  "nav": [
+    {
+      "label": "About",
+      "go": "https://zaatarwzeit.net/LB/About"
+    },
+    {
+      "label": "Menu",
+      "go": "https://zaatarwzeit.net/LB/Menu"
+    },
+    {
+      "label": "Locations",
+      "go": "https://zaatarwzeit.net/LB/locations"
+    },
+    {
+      "label": "Loyalty",
+      "go": "https://zaatarwzeit.net/LB/loyalty"
+    },
+    {
+      "label": "Careers",
+      "go": "https://zaatarwzeit.net/LB/Careers/2/join-a-team-that-puts-success-on-the-menu"
+    },
+    {
+      "label": "Franchise",
+      "go": "https://zaatarwzeit.net/LB/Franchise"
+    },
+    {
+      "label": "Order Online",
+      "go": "https://order.zaatarwzeit.com/"
+    }
+  ]
+}

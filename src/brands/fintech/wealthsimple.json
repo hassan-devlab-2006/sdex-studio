@@ -1,0 +1,526 @@
+{
+ "id": "wealthsimple",
+ "family": "fintech",
+ "kind": "bank",
+ "name": "Wealthsimple",
+ "country": "CA",
+ "site": "https://www.wealthsimple.com",
+ "blurb": "Wealthsimple",
+ "verified": "partial",
+ "note": "Copy read from wealthsimple.com/en-ca home, pricing, cash, invest, security and about pages.",
+ "theme": {
+  "bg": "#fbf8f2",
+  "ink": "#1b1b1b",
+  "mute": "#5c5950",
+  "line": "#e2dccf",
+  "card": "#f1ebde",
+  "accent": "#1b1b1b",
+  "accentFg": "#fbf8f2",
+  "navBg": "#fbf8f2",
+  "navInk": "#1b1b1b",
+  "heroBg": "#efe8d8",
+  "heroInk": "#1b1b1b",
+  "cardArt": [
+   "#1b1b1b",
+   "#5c5950"
+  ],
+  "radius": "18px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "lang": "en-CA",
+ "nav": [
+  {
+   "label": "Chequing",
+   "go": "pricing"
+  },
+  {
+   "label": "Credit card",
+   "go": "cards"
+  },
+  {
+   "label": "Accounts",
+   "go": "products"
+  },
+  {
+   "label": "Security & privacy",
+   "go": "security"
+  },
+  {
+   "label": "Our company",
+   "go": "company"
+  }
+ ],
+ "navCta": {
+  "label": "Get started",
+  "go": "products"
+ },
+ "footer": [
+  {
+   "title": "Products",
+   "links": [
+    {
+     "label": "Chequing",
+     "go": "pricing"
+    },
+    {
+     "label": "Trade"
+    },
+    {
+     "label": "Wealthsimple Pro"
+    },
+    {
+     "label": "Invest"
+    },
+    {
+     "label": "Business"
+    },
+    {
+     "label": "Mortgages"
+    },
+    {
+     "label": "Advice"
+    },
+    {
+     "label": "Tax"
+    },
+    {
+     "label": "Households"
+    },
+    {
+     "label": "Changelog"
+    }
+   ]
+  },
+  {
+   "title": "Accounts",
+   "links": [
+    {
+     "label": "RRSP"
+    },
+    {
+     "label": "TFSA"
+    },
+    {
+     "label": "FHSA"
+    },
+    {
+     "label": "RESP"
+    },
+    {
+     "label": "LIRA"
+    },
+    {
+     "label": "Savings"
+    },
+    {
+     "label": "Group savings"
+    },
+    {
+     "label": "All accounts",
+     "go": "products"
+    }
+   ]
+  },
+  {
+   "title": "About us",
+   "links": [
+    {
+     "label": "Our company",
+     "go": "company"
+    },
+    {
+     "label": "Newsroom"
+    },
+    {
+     "label": "Culture manual"
+    },
+    {
+     "label": "Careers"
+    },
+    {
+     "label": "Engineering blog"
+    },
+    {
+     "label": "Wealthsimple Foundation"
+    },
+    {
+     "label": "TLDR"
+    }
+   ]
+  },
+  {
+   "title": "Support",
+   "links": [
+    {
+     "label": "Contact us"
+    },
+    {
+     "label": "Transfer an account"
+    },
+    {
+     "label": "Help centre"
+    },
+    {
+     "label": "Refer a friend"
+    },
+    {
+     "label": "Compare plans",
+     "go": "pricing"
+    },
+    {
+     "label": "Active trading"
+    },
+    {
+     "label": "Learn"
+    }
+   ]
+  },
+  {
+   "title": "Legal",
+   "links": [
+    {
+     "label": "Accessibility"
+    },
+    {
+     "label": "Privacy policy"
+    },
+    {
+     "label": "Terms of use"
+    },
+    {
+     "label": "Security & privacy",
+     "go": "security"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "kind": "cards",
+   "title": "Canada’s most rewarding way to spend and save money",
+   "style": "feature",
+   "source": "wealthsimple.com/en-ca"
+  },
+  {
+   "kind": "text",
+   "title": "The Summit portfolio. Private markets, long-term growth, zero maintenance.",
+   "image": "/brandimg/wealthsimple/summit.webp",
+   "source": "wealthsimple.com/en-ca"
+  },
+  {
+   "kind": "text",
+   "title": "The Classic portfolio. Low-fee, diversified, and as aggressive (or not) as you need.",
+   "image": "/brandimg/wealthsimple/classic.webp",
+   "source": "wealthsimple.com/en-ca"
+  },
+  {
+   "kind": "products",
+   "title": "Compare plans & benefits",
+   "sub": "Your plan is based on your assets with us, so as your wealth grows, your benefits will too.",
+   "link": {
+    "label": "Compare plans",
+    "go": "pricing"
+   },
+   "style": "list",
+   "count": 3,
+   "source": "wealthsimple.com/en-ca/pricing"
+  },
+  {
+   "kind": "security",
+   "title": "We work with you to help keep your money safe",
+   "source": "wealthsimple.com/en-ca/security"
+  },
+  {
+   "kind": "cta",
+   "title": "Trusted by over 4 million Canadians",
+   "link": {
+    "label": "Get started",
+    "go": "products"
+   },
+   "source": "wealthsimple.com/en-ca"
+  }
+ ],
+ "pages": {
+  "products": {
+   "title": "Compare plans & benefits",
+   "sub": "Whether you’re just starting out or you’re an experienced investor, we’re here to help."
+  },
+  "pricing": {
+   "title": "Compare plans & benefits",
+   "sub": "Your plan is based on your assets with us, so as your wealth grows, your benefits will too."
+  },
+  "cards": {
+   "title": "The simplest way to get 2% cash back on everything you buy",
+   "sub": ""
+  },
+  "security": {
+   "title": "Protecting your assets is our top priority",
+   "sub": "Millions of Canadians trust us with their cash, investments, and personal financial information — and as a regulated financial institution, we have measures in place to help keep it safe."
+  },
+  "company": {
+   "title": "We’re on a mission to help everyone achieve financial freedom",
+   "sub": ""
+  },
+  "help": {
+   "title": "",
+   "sub": ""
+  }
+ },
+ "logo": {
+  "text": "Wealthsimple",
+  "image": "/brandlogos/wealthsimple.svg"
+ },
+ "hero": {
+  "headline": "Welcome to the future of money",
+  "sub": "Because we knew there was a better way. To save more, trade smarter, lower fees, invest like a pro, and even earn real interest on a chequing account.",
+  "cta": {
+   "label": "Get started",
+   "go": "products"
+  },
+  "cta2": {
+   "label": "Compare plans",
+   "go": "pricing"
+  },
+  "image": "/brandimg/wealthsimple/hero.webp",
+  "shape": "wide"
+ },
+ "products": [
+  {
+   "name": "Core",
+   "price": "$1 in assets",
+   "blurb": "Get started with simple, low-fee financial tools.",
+   "features": [
+    "$0 commission stock trading",
+    "0.5% management fees on managed investing accounts",
+    "1.25% interest on your chequing account balance"
+   ],
+   "v": true
+  },
+  {
+   "name": "Premium",
+   "price": "$100,000 in assets",
+   "blurb": "Make the most of your investments with lower fees and other benefits.",
+   "features": [
+    "0.4% management fees on managed investing accounts",
+    "1.75% interest on your chequing account balance",
+    "Complimentary USD accounts",
+    "Up to 3 partner rewards depending on assets"
+   ],
+   "v": true
+  },
+  {
+   "name": "Generation",
+   "price": "$500,000 in assets",
+   "blurb": "Build your legacy with our most exclusive benefits.",
+   "features": [
+    "0.2%*–0.4% management fees on managed investing accounts",
+    "2.25% interest on your chequing account balance",
+    "Access to 3 partner rewards"
+   ],
+   "v": true
+  }
+ ],
+ "cards": [
+  {
+   "name": "Credit card",
+   "network": "Visa",
+   "blurb": "The simplest way to get 2% cash back on everything you buy",
+   "fee": "",
+   "features": [
+    "Get 2% cash back on everything."
+   ],
+   "image": "/brandimg/wealthsimple/card.webp",
+   "v": true
+  },
+  {
+   "name": "Visa Platinum Prepaid card",
+   "network": "Visa",
+   "blurb": "Spend money with a Visa Platinum Prepaid card that works just like the best debit cards",
+   "fee": "",
+   "features": [
+    "We don’t charge any fees for using your Visa Platinum Prepaid card to make purchases in a foreign currency"
+   ],
+   "image": "/brandimg/wealthsimple/card2.webp",
+   "v": true
+  }
+ ],
+ "fees": [
+  {
+   "title": "Chequing",
+   "items": [
+    {
+     "label": "Chequing account interest",
+     "value": "Core 1.25% · Premium 1.75% · Generation 2.25%",
+     "v": true
+    },
+    {
+     "label": "Monthly account fees",
+     "value": "$0",
+     "v": true
+    },
+    {
+     "label": "Account minimums",
+     "value": "$0",
+     "v": true
+    },
+    {
+     "label": "ATM fees",
+     "value": "$0",
+     "v": true
+    },
+    {
+     "label": "Foreign exchange fees",
+     "value": "0%",
+     "v": true
+    },
+    {
+     "label": "CDIC coverage",
+     "value": "Up to $1 million",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Credit card",
+   "items": [
+    {
+     "label": "Cash back",
+     "value": "2%",
+     "v": true
+    },
+    {
+     "label": "FX fees",
+     "value": "0%",
+     "v": true
+    },
+    {
+     "label": "Annual fee",
+     "value": "Core $20/month · Premium $0 · Generation $0",
+     "v": true
+    },
+    {
+     "label": "Card material",
+     "value": "Core Plastic · Premium Metal · Generation Metal",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Wealthsimple Trade",
+   "items": [
+    {
+     "label": "Commission fees",
+     "value": "$0",
+     "v": true
+    },
+    {
+     "label": "Instant deposits",
+     "value": "Core Up to $50,000 · Premium Up to $250,000 · Generation Up to $250,000",
+     "v": true
+    },
+    {
+     "label": "Equity options contract fee",
+     "value": "$0",
+     "v": true
+    },
+    {
+     "label": "Futures per contract fee",
+     "value": "$1 USD",
+     "v": true
+    },
+    {
+     "label": "Gold trading fee",
+     "value": "1%",
+     "v": true
+    },
+    {
+     "label": "Margin interest rates CAD",
+     "value": "3.24%–5.70%, based on loan size",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "security": {
+  "title": "We work with you to help keep your money safe",
+  "points": [
+   {
+    "title": "Identity verification",
+    "body": "When you open an account, we’ll do a quick ‘soft credit check’ to verify your info. If something doesn’t match, we’ll ask for a selfie and a government-issued ID.",
+    "icon": "shield"
+   },
+   {
+    "title": "Account guarantee",
+    "body": "This means that we’ll reimburse you for all direct losses from unauthorized activity on your account.",
+    "icon": "shield"
+   },
+   {
+    "title": "Two-factor verification",
+    "body": "We support verification codes via an authenticator app, text message, or automated phone call. And if we notice unusual activity on your account, we’ll ask for extra verification before any money is withdrawn.",
+    "icon": "shield"
+   },
+   {
+    "title": "Data monitoring and encryption",
+    "body": "We use data loss prevention software to monitor sensitive information and encrypt all data sent from your device to web servers.",
+    "icon": "shield"
+   }
+  ]
+ },
+ "faq": [],
+ "stats": [
+  {
+   "value": "$0",
+   "label": "commission stock trading"
+  },
+  {
+   "value": "Up to $1 million",
+   "label": "CDIC coverage"
+  }
+ ],
+ "about": {
+  "title": "Rewrite old rules",
+  "body": "We started Wealthsimple because investing in Canada felt like you needed a Ph.D to understand it. We set out to strip away the confusing jargon, hidden fees, and frustrating client experience to build something entirely different.",
+  "mission": "Our mission has never changed: To help everyone achieve financial freedom."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://www.wealthsimple.com/en-ca"
+   },
+   {
+    "what": "pricing",
+    "url": "https://www.wealthsimple.com/en-ca/pricing"
+   },
+   {
+    "what": "cash",
+    "url": "https://www.wealthsimple.com/en-ca/product/cash"
+   },
+   {
+    "what": "invest",
+    "url": "https://www.wealthsimple.com/en-ca/product/invest"
+   },
+   {
+    "what": "security",
+    "url": "https://www.wealthsimple.com/en-ca/security"
+   },
+   {
+    "what": "about",
+    "url": "https://www.wealthsimple.com/en-ca/about"
+   },
+   {
+    "what": "images",
+    "url": "https://images.ctfassets.net/v44fuld738we/"
+   }
+  ],
+  "missing": [
+   "app screenshots"
+  ]
+ },
+ "pageStyle": {
+  "security": "grid",
+  "pricing": "tables"
+ }
+}

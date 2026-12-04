@@ -1,0 +1,880 @@
+{
+ "id": "gregorys_coffee",
+ "domain": "cafes",
+ "name": "Gregorys Coffee",
+ "country": "US",
+ "site": "https://gregoryscoffee.com/",
+ "blurb": "Gregorys Coffee: cafe menu with 126 items.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names and descriptions where the page shows them, taken from official Gregorys Coffee menu page (names and photos; no prices shown), captured 2026-12-01. 0 of 126 items have a price (blank means the page showed none). Photos are the official product images. Theme colours read from the brand's own site and logo; hero and about copy from its own pages.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#0b0b0b",
+  "mute": "#6b6b6b",
+  "line": "#dfdfdf",
+  "card": "#f7f7f7",
+  "accent": "#0b0b0b",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#0b0b0b",
+  "heroBg": "#0b0b0b",
+  "heroInk": "#ffffff",
+  "radius": "8px",
+  "font": "sans",
+  "caps": true,
+  "variant": "dark",
+  "fontFamily": "\"Muli\", \"Mulish\", sans-serif",
+  "headFont": "\"GT Walsheim Pro Condensed\", \"Oswald\", sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "Gregorys Coffee",
+  "image": "/brandlogos/gregorys_coffee.png"
+ },
+ "hero": {
+  "headline": "See Coffee Differently",
+  "sub": "",
+  "cta": "Order now",
+  "cta2": "Our story"
+ },
+ "categories": [
+  {
+   "title": "Smash Hits",
+   "items": [
+    {
+     "name": "Fall Oat Boy",
+     "price": "",
+     "desc": "Night Vision espresso and oat milk infused with cinnamon, vanilla, maple syrup and hazelnut.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/01-fall-oat-boy.webp"
+    },
+    {
+     "name": "Iced Fall Oat Boy",
+     "price": "",
+     "desc": "Night Vision espresso and oat milk infused with cinnamon, vanilla, maple syrup and hazelnut.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/02-iced-fall-oat-boy.webp"
+    },
+    {
+     "name": "Iced Strawberry Matcha",
+     "price": "",
+     "desc": "100% ceremonial grade matcha combined with oat milk, strawberry syrup, and strawberry purée.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/03-iced-strawberry-matcha.webp"
+    },
+    {
+     "name": "Biscotti Testarossa",
+     "price": "",
+     "desc": "Ya'll ready for this? We artfully combine notes of hazelnut and almond with milk, add two shots of espresso then top it off with a luxurious mascarpone cold foam blessed with a hint of orange zest. We are revving our engines.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/04-biscotti-testarossa.webp"
+    },
+    {
+     "name": "Salted Caramel Cold Brew",
+     "price": "",
+     "desc": "We masterfully combine our cold brew with our housemade salted caramel, heavy cream and creamy oat milk for a drink you won’t want to end.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/06-salted-caramel-cold-brew.webp"
+    }
+   ]
+  },
+  {
+   "title": "Holiday 2026",
+   "items": [
+    {
+     "name": "White Peppermint Mocha",
+     "price": "",
+     "desc": "White Chocolate Sauce, Peppermint Syrup, Espresso, Milk. Topped with whipped cream and crushed candy canes",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/07-white-peppermint-mocha.webp"
+    },
+    {
+     "name": "Iced White Peppermint Mocha",
+     "price": "",
+     "desc": "White Chocolate Sauce, Peppermint Syrup, Espresso, Milk. Topped with whipped cream and crushed candy canes",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/08-iced-white-peppermint-mocha.webp"
+    },
+    {
+     "name": "Hot Peppermint Frost",
+     "price": "",
+     "desc": "White Chocolate Sauce, Peppermint Syrup, Milk. Topped with whipped cream and crushed candy canes",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/09-hot-peppermint-frost.webp"
+    },
+    {
+     "name": "Iced Peppermint Frost",
+     "price": "",
+     "desc": "White Chocolate Sauce, Peppermint Syrup, Milk. Topped with whipped cream and crushed candy canes",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/10-iced-peppermint-frost.webp"
+    },
+    {
+     "name": "Peppermint Mocha",
+     "price": "",
+     "desc": "Mocha Sauce, Peppermint Syrup, Espresso, Milk. Topped with whipped cream and crushed candy canes",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/11-peppermint-mocha.webp"
+    },
+    {
+     "name": "Iced Peppermint Mocha",
+     "price": "",
+     "desc": "Mocha Sauce, Peppermint Syrup, Espresso, Milk.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/12-iced-peppermint-mocha.webp"
+    },
+    {
+     "name": "Peppermint Hot Chocolate",
+     "price": "",
+     "desc": "Mocha Sauce, Peppermint Syrup, Milk. Topped with whipped cream and crushed candy canes",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/13-peppermint-hot-chocolate.webp"
+    },
+    {
+     "name": "Iced Peppermint Hot Chocolate",
+     "price": "",
+     "desc": "Mocha Sauce, Peppermint Syrup, Milk. Topped with whipped cream and crushed candy canes",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/14-iced-peppermint-hot-chocolate.webp"
+    },
+    {
+     "name": "Nu Mint",
+     "price": "",
+     "desc": "Nu Brew, Peppermint Syrup, Whipped cream, Crushed candy cane.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/15-nu-mint.webp"
+    },
+    {
+     "name": "Gingerbread Latte (V)",
+     "price": "",
+     "desc": "In house Gingerbread Sauce, Vanilla Syrup, Espresso, Oatmilk.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/16-gingerbread-latte-v.webp"
+    },
+    {
+     "name": "Iced Gingerbread Latte (V)",
+     "price": "",
+     "desc": "In house Gingerbread Sauce, Vanilla Syrup, Espresso, Oatmilk.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/17-iced-gingerbread-latte-v.webp"
+    },
+    {
+     "name": "Gingerbread Cookie Frappe",
+     "price": "",
+     "desc": "In house Gingerbread Sauce, Toasted marshmallow Syrup, Half&Half, Vanilla Bean Frapp Mix, Whipped Cream, Cinnamon Sugar.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/18-gingerbread-cookie-frappe.webp"
+    },
+    {
+     "name": "Christmas Tree Dream Frappe",
+     "price": "",
+     "desc": "White Chocolate Sauce, Toasted marshmallow Syrup, Half & Half, Vanilla Bean Frapp Mix, Whipped Cream, Red White chocolate sauce drizzle, green sanding sugar",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/19-christmas-tree-dream-frappe.webp"
+    },
+    {
+     "name": "Sugar Cookie Latte",
+     "price": "",
+     "desc": "White Chocolate Sauce, Vanilla Syrup, Almond Syrup, Espresso, Milk, Sugar Cookie Foam.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/20-sugar-cookie-latte.webp"
+    },
+    {
+     "name": "Iced Sugar Cookie Latte",
+     "price": "",
+     "desc": "White Chocolate Sauce, Vanilla Syrup, Almond Syrup, Espresso, Milk, Sugar Cookie Foam.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/21-iced-sugar-cookie-latte.webp"
+    },
+    {
+     "name": "Snow Day Matcha",
+     "price": "",
+     "desc": "White Chocolate Sauce, Vanilla Syrup, Almond Syrup, Matcha, Milk, Sugar Cookie Foam.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/22-snow-day-matcha.webp"
+    },
+    {
+     "name": "Iced Snow Day Matcha",
+     "price": "",
+     "desc": "White Chocolate Sauce, Vanilla Syrup, Almond Syrup, Matcha, Milk, Sugar Cookie Foam.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/23-iced-snow-day-matcha.webp"
+    },
+    {
+     "name": "Figgy Cranberry Matcha",
+     "price": "",
+     "desc": "In house Fig Sangria Sauce, Water, Matcha, Freeze dried Cranberry.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/24-figgy-cranberry-matcha.webp"
+    },
+    {
+     "name": "Figgy Cranberry Refresher",
+     "price": "",
+     "desc": "In house Fig Sangria Sauce, lemonade concentrate, Water, Freeze dried cranberry.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/25-figgy-cranberry-refresher.webp"
+    },
+    {
+     "name": "Coffeecake Muffin",
+     "price": "",
+     "desc": "Coffeecake Muffin with cinnamon streusel.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/26-coffeecake-muffin.webp"
+    },
+    {
+     "name": "Peppermint Cookies & Cream Cookie",
+     "price": "",
+     "desc": "Cookies and cream cookie with icing and crushed candy cane.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/27-peppermint-cookies-cream-cookie.webp"
+    },
+    {
+     "name": "S'mores Brownie",
+     "price": "",
+     "desc": "Double fudge browine with toasted marshmallow, chocolate chunk and graham cracker.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/28-s-mores-brownie.webp"
+    },
+    {
+     "name": "Pistachio Cranberry Brownie",
+     "price": "",
+     "desc": "Double fudge brownie with pistachio cream and sprinkle of freeze dried cranberry.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/29-pistachio-cranberry-brownie.webp"
+    }
+   ]
+  },
+  {
+   "title": "Pumpkin Spice",
+   "items": [
+    {
+     "name": "Pumpkin Spice Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/30-pumpkin-spice-latte.webp"
+    },
+    {
+     "name": "Iced Pumpkin Spice Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/31-iced-pumpkin-spice-latte.webp"
+    },
+    {
+     "name": "Smashing Pumpkin Cold Brew (V)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/32-smashing-pumpkin-cold-brew-v.webp"
+    },
+    {
+     "name": "Smashing Pumpkin Frappe",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/33-smashing-pumpkin-frappe.webp"
+    }
+   ]
+  },
+  {
+   "title": "Cold Coffee",
+   "items": [
+    {
+     "name": "Cold Brew",
+     "price": "",
+     "desc": "Our cold brew is smooth, chocolatey and slightly addictive. Our cold brew is prepared by hand, in small batches with a 12 hour steep period.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/34-cold-brew.webp"
+    },
+    {
+     "name": "Hall & Oats",
+     "price": "",
+     "desc": "We've combined our handcrafted cold brew with Califia Farms oat milk, cinnamon + vanilla for a drink that is very rock & roll.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/35-hall-oats.webp"
+    },
+    {
+     "name": "Honey Badger",
+     "price": "",
+     "desc": "We start with our handcrafted cold brew, then mix Califia Farms almond milk and a touch of honey for a subtly sweet cold brew concoction you're sure to love.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/36-honey-badger.webp"
+    },
+    {
+     "name": "Nu Brew",
+     "price": "",
+     "desc": "We went there - we combine Nutella with our handcrafted cold brew and milk for a pleasingly rich, distinctive cold brew drink.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/37-nu-brew.webp"
+    },
+    {
+     "name": "Espresso Over Ice",
+     "price": "",
+     "desc": "Night vision, our espresso blend delivers a big creamy body and chocolatey sweetness while keeping things interesting with notes of orange and plum. Our espresso is truly one of a kind.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/38-espresso-over-ice.webp"
+    },
+    {
+     "name": "Iced Maple Hazelnut Protein Latte",
+     "price": "",
+     "desc": "We are sipping strong. Our classic whole milk latte topped with maple hazelnut protein cold foam + cinnamon. Packing in 24 grams of protein. BOOM!",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/44-iced-maple-hazelnut-protein-latte.webp"
+    },
+    {
+     "name": "Vanilla Protein Cold Brew",
+     "price": "",
+     "desc": "We are sipping strong. Our classic cold brew topped with silky vanilla protein cold foam. Packing in 17 grams of protein. LFG!",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/45-vanilla-protein-cold-brew.webp"
+    }
+   ]
+  },
+  {
+   "title": "Hot Coffee",
+   "items": [
+    {
+     "name": "Gregs House",
+     "price": "",
+     "desc": "Gregs House, our everyday blend is smooth, naturally sweet and balanced. Great on its own and delicious with milk as well. Tasting notes: chocolate, cherry + vanilla",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/46-gregs-house.webp"
+    },
+    {
+     "name": "Americano",
+     "price": "",
+     "desc": "Our creamy and flavorful espresso poured over hot water. Topped with a layer of crema, our americanos are smooth and refreshing",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/48-americano.webp"
+    },
+    {
+     "name": "Mocha",
+     "price": "",
+     "desc": "Our creamy and flavorful espresso balanced with steamed milk our house-made chocolate and a thin layer of foam. Whipped Cream is optional but either way, our mochas are a sweet treat.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/51-mocha.webp"
+    },
+    {
+     "name": "Caramel Macchiato",
+     "price": "",
+     "desc": "Our creamy and flavorful espresso balanced with steamed milk, our house-made caramel, vanilla and a thin layer of foam. A sweet and decadent beverage that tastes like dessert",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/52-caramel-macchiato.webp"
+    },
+    {
+     "name": "Cappuccino",
+     "price": "",
+     "desc": "Our creamy and flavorful espresso combined with steamed milk and a generous amount of foam",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/53-cappuccino.webp"
+    },
+    {
+     "name": "Cortado",
+     "price": "",
+     "desc": "Our creamy and flavorful espresso combined with 2 ounces of steamed milk and a very thin layer of foam. A small drink that packs a real punch.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/56-cortado.webp"
+    }
+   ]
+  },
+  {
+   "title": "Sandwiches",
+   "items": [
+    {
+     "name": "Bacon, Egg, & Cheese English Muffin",
+     "price": "",
+     "desc": "Bacon, egg, havarti cheese & mayo on an english muffin",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/57-bacon-egg-cheese-english-muffin.webp"
+    },
+    {
+     "name": "Sausage, Egg, & Cheese English Muffin",
+     "price": "",
+     "desc": "Pork sausage, eggs, swiss cheese & peppercorn dressing on an english muffin",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/58-sausage-egg-cheese-english-muffin.webp"
+    },
+    {
+     "name": "Bacon, Egg, & Cheese Croissant",
+     "price": "",
+     "desc": "Bacon, egg, & cheddar cheese, on a croissant",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/59-bacon-egg-cheese-croissant.webp"
+    },
+    {
+     "name": "Ham, Egg, & Cheese Croissant",
+     "price": "",
+     "desc": "Ham, egg & cheddar cheese, on a croissant",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/60-ham-egg-cheese-croissant.webp"
+    },
+    {
+     "name": "Prosciutto, Egg, & Brie Sandwich",
+     "price": "",
+     "desc": "Bacon, prosciutto, egg, arugula, brie spread & fig jam on a baguette",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/61-prosciutto-egg-brie-sandwich.webp"
+    }
+   ]
+  },
+  {
+   "title": "Toast & Bites",
+   "items": [
+    {
+     "name": "Avocado Toast",
+     "price": "",
+     "desc": "Avocado spread, everything bagel seasoning & a sliced hard boiled egg on a slice of toast",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/65-avocado-toast.webp"
+    },
+    {
+     "name": "Brie & Prosciutto Toast",
+     "price": "",
+     "desc": "Brie spread, fig jam, prosciutto, & arugula on a slice of toast",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/66-brie-prosciutto-toast.webp"
+    },
+    {
+     "name": "Nutella & Banana Toast",
+     "price": "",
+     "desc": "Nutella®, bananas & Purely Elizabeth™ granola on a slice of toast",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/67-nutella-banana-toast.webp"
+    },
+    {
+     "name": "Munster + Caramelized Onion + Spinach grEGG Bite",
+     "price": "",
+     "desc": "Packed with 14 grams of protein ?? All the flavor, all the fun. You can’t go wrong with a blend of munster cheese, caramelized onion and spinach to make the ultimate breakfast bite. 200 Cal",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/68-munster-caramelized-onion-spinach-gregg-.webp"
+    },
+    {
+     "name": "Bacon, Egg & Cheese Bao Bites",
+     "price": "",
+     "desc": "Your classic breakfast combo tucked inside soft, fluffy bao buns. Bacon, egg, and melted cheese make these savory bites perfect for mornings on the move.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/71-bacon-egg-cheese-bao-bites.webp"
+    },
+    {
+     "name": "Everything Bagel with Cream Cheese Bao Bites",
+     "price": "",
+     "desc": "All the flavor of an everything bagel in warm, pillowy bao. Cream cheese filling and everything bagel seasoning make these bites savory, satisfying, and easy to grab.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/72-everything-bagel-with-cream-cheese-bao-b.webp"
+    }
+   ]
+  },
+  {
+   "title": "Frappes",
+   "items": [
+    {
+     "name": "Vanilla Bean",
+     "price": "",
+     "desc": "Simple, smooth, and timeless. Pure vanilla blended with creamy half & half, topped with light whipped cream for a perfectly balanced, classic treat. *Add a shot of espresso to take it up a notch.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/76-vanilla-bean.webp"
+    },
+    {
+     "name": "Cosmic Brownie",
+     "price": "",
+     "desc": "A nostalgic chocolate lover’s dream. Rich mocha sauce and chocolate chip cookie dough syrup are blended with creamy vanilla and half & half, then finished with decadent chocolate whipped cream and brownie bits for a truly cosmic indulgence. *Add a shot of espresso to take it up a notch.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/77-cosmic-brownie.webp"
+    },
+    {
+     "name": "Brown Butter Toffee",
+     "price": "",
+     "desc": "Salty + sweet has meet its' match. Caramel sauce and brown butter toffee syrup meet butter pecan and vanilla, blended with half & half for a rich, cozy sip, then topped with whipped cream and crunchy toffee bits. *Add a shot of espresso to take it up a notch.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/78-brown-butter-toffee.webp"
+    },
+    {
+     "name": "Frosted Animal Cracker",
+     "price": "",
+     "desc": "Let your inner child OUT. Brown butter toffee and chocolate chip cookie dough syrups blend with dragon fruit flavor, vanilla, and half & half for a colorful twist, topped with whipped cream and a classic frosted animal cracker. *Add a shot of espresso to take it up a notch.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/79-frosted-animal-cracker.webp"
+    }
+   ]
+  },
+  {
+   "title": "Refreshers & Tea",
+   "items": [
+    {
+     "name": "Blue Raspberry Refresher",
+     "price": "",
+     "desc": "Blue raspberry flavors combined to give you a fruit forward paradise.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/80-blue-raspberry-refresher.webp"
+    },
+    {
+     "name": "Strawberry Elderberry Refresher",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/81-strawberry-elderberry-refresher.webp"
+    },
+    {
+     "name": "Dragon Fruit",
+     "price": "",
+     "desc": "Sweet dragon fruit blended into a vibrant, refreshing iced beverage with a smooth tropical finish.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/82-dragon-fruit.webp"
+    },
+    {
+     "name": "Iced Lemonade Tea",
+     "price": "",
+     "desc": "A refreshing blend of smooth brewed iced tea and tart lemonade, served chilled over ice.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/83-iced-lemonade-tea.webp"
+    },
+    {
+     "name": "Berry Protein Refresher",
+     "price": "",
+     "desc": "We are sipping strong. Our blue raspberry refresher, mango syrup, lemonade + coconut water topped with strawberry protein cold foam & a freeze dried strawberry. Packing in 17 grams of protein. #fueled",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/84-berry-protein-refresher.webp"
+    }
+   ]
+  },
+  {
+   "title": "Tea & More",
+   "items": [
+    {
+     "name": "Hot Tea",
+     "price": "",
+     "desc": "Select from a variety of rich and flavorful tea blends, artfully sourced + locally packaged",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/85-hot-tea.webp"
+    },
+    {
+     "name": "Hot Chocolate",
+     "price": "",
+     "desc": "Our house-made chocolate, balanced with vanilla, steamed milk and a thin layer of foam. Whether to keep you warm on a cold day, or just to warm your heart, you can't miss with our hot chocolate.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/86-hot-chocolate.webp"
+    },
+    {
+     "name": "Green Iced Tea",
+     "price": "",
+     "desc": "We take a great care brewing our green iced tea by hand for a delicate and complex blend of lemongrass, green tea and jasmine blossom.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/87-green-iced-tea.webp"
+    },
+    {
+     "name": "Black Iced Tea",
+     "price": "",
+     "desc": "We lovingly brew our black iced tea in small batches for a crisp + bold profile that's kissed with bergamot for a subtle citrus flavor.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/88-black-iced-tea.webp"
+    },
+    {
+     "name": "Chai",
+     "price": "",
+     "desc": "Our house-made chai balanced with steamed milk and a thin layer of foam. It's lightly spiced subtly sweet and fantastically delicious.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/89-chai.webp"
+    },
+    {
+     "name": "Iced Chai",
+     "price": "",
+     "desc": "Our house-made chai balanced with steamed milk and a thin layer of foam. It's lightly spiced subtly sweet and fantastically delicious.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/90-iced-chai.webp"
+    },
+    {
+     "name": "Steamed Milk",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/91-steamed-milk.webp"
+    }
+   ]
+  },
+  {
+   "title": "Baked By Us",
+   "items": [
+    {
+     "name": "Croissant",
+     "price": "",
+     "desc": "Our house-made croissants are baked off daily to ensure they have that flaky crust and soft buttery texture inside. Ask for it warmed, and it is very hard to top.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/93-croissant.webp"
+    },
+    {
+     "name": "Chocolate Croissant",
+     "price": "",
+     "desc": "Our take on the classic. Baked fresh daily on site!",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/94-chocolate-croissant.webp"
+    },
+    {
+     "name": "Almond Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/95-almond-croissant.webp"
+    },
+    {
+     "name": "Stuffed Chocolate Chip Cookie",
+     "price": "",
+     "desc": "Our house-made chocolate chip cookies are nothing short of divine.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/96-stuffed-chocolate-chip-cookie.webp"
+    },
+    {
+     "name": "Blueberry Muffin",
+     "price": "",
+     "desc": "Our house-made blueberry muffin is crafted to have a light and fluffy base dotted throughout with fresh blueberries for a hint of natural sweetness",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/97-blueberry-muffin.webp"
+    },
+    {
+     "name": "Cranberry Walnut Scone",
+     "price": "",
+     "desc": "This scone rules! One of our all-time favorite recipes, combining the subtle tartness of cranberries with the walnuts in a perfectly moist and balanced scone.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/98-cranberry-walnut-scone.webp"
+    },
+    {
+     "name": "Stuffed Cinnamon Biscone",
+     "price": "",
+     "desc": "Warm cinnamon wrapped in a buttery biscone and baked until golden. Comforting, aromatic, and made for slow coffee moments.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/99-stuffed-cinnamon-biscone.webp"
+    },
+    {
+     "name": "Stuffed Blueberry Lemon Biscone",
+     "price": "",
+     "desc": "Bright lemon and juicy blueberry baked into a buttery biscone. A fresh, citrusy pastry that pairs perfectly with your morning coffee.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/100-stuffed-blueberry-lemon-biscone.webp"
+    },
+    {
+     "name": "Chocolate & Strawberry Macaron",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/101-chocolate-strawberry-macaron.webp"
+    },
+    {
+     "name": "Orange Chocolate & Salted Caramel Macaron",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/102-orange-chocolate-salted-caramel-macaron.webp"
+    },
+    {
+     "name": "Chocolate Babka",
+     "price": "",
+     "desc": "Rich, flaky layers of sweet dough swirled with decadent chocolate filling and baked to golden perfection. A classic pastry with the perfect balance of buttery texture and rich chocolate flavor.",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/103-chocolate-babka.webp"
+    },
+    {
+     "name": "Blue Biotic Shot",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/104-blue-biotic-shot.webp"
+    },
+    {
+     "name": "Wake Me Up Shot",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/105-wake-me-up-shot.webp"
+    },
+    {
+     "name": "Olipop, Classic Grape",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/106-olipop-classic-grape.webp"
+    },
+    {
+     "name": "Olipop, Classic Strawberry Vanilla",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/107-olipop-classic-strawberry-vanilla.webp"
+    },
+    {
+     "name": "Raspberry Lime Spindrift",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/108-raspberry-lime-spindrift.webp"
+    },
+    {
+     "name": "Lemon Spindrift",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/109-lemon-spindrift.webp"
+    },
+    {
+     "name": "Orange Juice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/110-orange-juice.webp"
+    },
+    {
+     "name": "Kid's Chocolate Milk",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/111-kid-s-chocolate-milk.webp"
+    }
+   ]
+  },
+  {
+   "title": "Quick Grabs",
+   "items": [
+    {
+     "name": "Banana",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/112-banana.webp"
+    },
+    {
+     "name": "Misfits Chocolate Carmel",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/113-misfits-chocolate-carmel.webp"
+    },
+    {
+     "name": "Misfits Cookie Butter",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/114-misfits-cookie-butter.webp"
+    },
+    {
+     "name": "Realsy Almond Butter Dates",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/115-realsy-almond-butter-dates.webp"
+    },
+    {
+     "name": "Realsy PB Cacao Dates",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/116-realsy-pb-cacao-dates.webp"
+    },
+    {
+     "name": "Sahale Pecans Maple Glazed Mix",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/117-sahale-pecans-maple-glazed-mix.webp"
+    },
+    {
+     "name": "Sahale Cashew Vanilla Pomegranate",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/118-sahale-cashew-vanilla-pomegranate.webp"
+    }
+   ]
+  },
+  {
+   "title": "Coffee for Home",
+   "items": [
+    {
+     "name": "Gregs House - Everyday Blend",
+     "price": "",
+     "desc": "\"Our stalwart blend is a charmer; smooth, sweet with a lot to say. Great on its own and delicious with milk. Tasting notes: chocolate, cherry + vanilla\"",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/123-gregs-house-everyday-blend.webp"
+    },
+    {
+     "name": "Night Vision - Espresso Blend",
+     "price": "",
+     "desc": "\"This coffee will have you seeing through walls. Our espresso blend; a combination of Brazil and Guatemala; these coffees combine to make a potent punch that will shine through any milky drink or stand on its own. Tasting notes: chocolate, juicy red fruit, and caramel. \"",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/124-night-vision-espresso-blend.webp"
+    },
+    {
+     "name": "Dark Enough - Dark Roast",
+     "price": "",
+     "desc": "\"Let's take it up a notch; dark roast done right. A velvety body with sweet and savory flavors. Tasting notes: baker's chocolate, toasted hazelnut + cola \"",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/125-dark-enough-dark-roast.webp"
+    },
+    {
+     "name": "Slow Jam - Decaf Blend",
+     "price": "",
+     "desc": "\"Our Decaf is pro flavor. Big berry notes with a sweet finish will have you wondering just how this could possibly be decaf... ? Using the EA Sugarcane process allows more flavor to be retained without any of that pesky caffeine buzz. Tasting Notes: Chocolate + Berries\"",
+     "v": false,
+     "image": "/brandimg/gregorys_coffee/126-slow-jam-decaf-blend.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "Gregorys Coffee",
+  "body": "Gregorys was founded in 2006 in Manhattan, New York with a strong focus on quality, innovative products, and world class service. We work tirelessly to select our coffees and develop roast profiles that bring the absolute best out of each bean."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "official Gregorys Coffee menu page (names and photos; no prices shown)",
+    "url": "https://gregoryscoffee.com/apps/menu"
+   },
+   {
+    "what": "official website",
+    "url": "https://gregoryscoffee.com/"
+   },
+   {
+    "what": "official logo from the brand's own website header",
+    "url": "https://gregoryscoffee.com/"
+   }
+  ],
+  "missing": [
+   "item prices",
+   "heading font GT Walsheim Pro Condensed (proprietary): no file shipped, stand-in Oswald",
+   "body font Muli (now Mulish): no file shipped",
+   "nav entries with no screen, hidden: COMPANY, LOCATIONS, GREGULARS, SHOP, CATERING",
+   "locations list (locations is empty by convention)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "COMPANY",
+   "go": "company"
+  },
+  {
+   "label": "LOCATIONS",
+   "go": "locations"
+  },
+  {
+   "label": "GREGULARS",
+   "go": "gregulars"
+  },
+  {
+   "label": "SHOP",
+   "go": "shop"
+  },
+  {
+   "label": "MENU",
+   "go": "menu"
+  },
+  {
+   "label": "CATERING",
+   "go": "catering"
+  },
+  {
+   "label": "ORDER NOW",
+   "go": "menu"
+  }
+ ]
+}

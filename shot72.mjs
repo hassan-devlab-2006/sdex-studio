@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import pptr from 'puppeteer-core';
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+const url=fs.readFileSync('/tmp/m_url.txt','utf8').trim();
+const b=await pptr.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:1440,height:1000});
+await p.goto(url,{waitUntil:'networkidle2'}); await sleep(1200);
+await p.addStyleTag({content:'[class*="fixed"],[style*="position: fixed"]{display:none!important}'});
+await p.screenshot({path:'/downloads/marlin-home-full.png',fullPage:true});
+console.log('TEXT', (await p.evaluate(()=>document.body.innerText)).replace(/\n+/g,' | '));
+await b.close();

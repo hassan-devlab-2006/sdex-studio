@@ -1,0 +1,1346 @@
+{
+ "id": "rightmove",
+ "family": "mobility",
+ "domain": "homes",
+ "mode": "buy",
+ "name": "Rightmove",
+ "country": "United Kingdom",
+ "site": "https://www.rightmove.co.uk/",
+ "blurb": "UK property portal: homes to buy and rent.",
+ "verified": "partial",
+ "note": "Listings, prices, photos and agents read from public search pages (London region) on the dates of the build. Logo is the inline SVG of the site header. Colours and font read as computed styles from the live site. Hero headline and sub are the site's own h1 and h2. Button wording for Save / Enquire is generic UI wording, not verified against the site. Font: the site computes Effra (proprietary); Nunito Sans (OFL) stands in.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#000433",
+  "mute": "#53535f",
+  "line": "#e0e0e6",
+  "card": "#f5f6f8",
+  "accent": "#2cdebe",
+  "accentFg": "#000433",
+  "navBg": "#ffffff",
+  "navInk": "#000433",
+  "heroBg": "#000433",
+  "heroInk": "#ffffff",
+  "radius": "8px",
+  "font": "Effra",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Effra, Nunito Sans, system-ui, sans-serif",
+  "fontFiles": [
+   {
+    "family": "Nunito Sans",
+    "weight": "400 900",
+    "file": "/brandfonts/rightmove/nunito-sans-latin-var.woff2"
+   }
+  ]
+ },
+ "logo": {
+  "text": "rightmove",
+  "image": "/brandlogos/rightmove.svg"
+ },
+ "nav": [
+  {
+   "label": "Buy",
+   "go": "browse",
+   "cat": 0
+  },
+  {
+   "label": "Rent",
+   "go": "browse",
+   "cat": 2
+  }
+ ],
+ "hero": {
+  "headline": "believe in finding it",
+  "sub": "with the UK’s largest choice of homes",
+  "cta": "Search properties",
+  "cta2": "Enquire"
+ },
+ "search": {
+  "title": "Search properties",
+  "cta": "Search",
+  "chipsLabel": "Property type"
+ },
+ "filters": [
+  {
+   "label": "Flats",
+   "match": "Flats"
+  },
+  {
+   "label": "Houses",
+   "match": "Houses"
+  },
+  {
+   "label": "2+ bedrooms",
+   "match": "2+ bedrooms"
+  }
+ ],
+ "departments": [
+  {
+   "title": "Property for sale",
+   "sub": "London",
+   "items": [
+    {
+     "name": "3 bedroom detached",
+     "sub": "The Coach House, Fentiman Road, Vauxhall, London, SW8",
+     "price": "£1,700,000",
+     "per": "",
+     "desc": "Hidden from the road on a private drive with security gates, this three bedroom detached house is totally unique and an incredible development opportunity.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "3"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "2"
+      },
+      {
+       "label": "Property type",
+       "value": "Detached"
+      },
+      {
+       "label": "Tenure",
+       "value": "Freehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Foxtons, Vauxhall"
+      }
+     ],
+     "image": "/brandimg/rightmove/01-3-bedroom-detached.webp",
+     "images": [
+      "/brandimg/rightmove/01-3-bedroom-detached.webp",
+      "/brandimg/rightmove/01-3-bedroom-detached-1.webp",
+      "/brandimg/rightmove/01-3-bedroom-detached-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Houses"
+     ],
+     "v": true
+    },
+    {
+     "name": "2 bedroom flat",
+     "sub": "Great Titchfield Street, London, W1W",
+     "price": "£50,000,000",
+     "per": "",
+     "desc": "This is a test property|",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "2"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "Flat"
+      },
+      {
+       "label": "Tenure",
+       "value": "Leasehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "KEAZE LIMITED, Covering London"
+      }
+     ],
+     "image": "/brandimg/rightmove/02-2-bedroom-flat.webp",
+     "images": [
+      "/brandimg/rightmove/02-2-bedroom-flat.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "7 bedroom end of terrace",
+     "sub": "Balfour Place, Mayfair, London, W1K",
+     "price": "£49,500,000",
+     "per": "Guide Price",
+     "desc": "A grand double fronted townhouse in the heart of the Mayfair Village, Balfour House is arguably the best house in Mayfair. With beautiful proportioned accommodation, triple aspect windows to the south, east and west, a lift to every floor and large roof terrace, the house retains the feel of a co...",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "7"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "8"
+      },
+      {
+       "label": "Property type",
+       "value": "End of Terrace"
+      },
+      {
+       "label": "Tenure",
+       "value": "Freehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "OB Private, Mayfair"
+      }
+     ],
+     "image": "/brandimg/rightmove/03-7-bedroom-end-of-terrace.webp",
+     "images": [
+      "/brandimg/rightmove/03-7-bedroom-end-of-terrace.webp",
+      "/brandimg/rightmove/03-7-bedroom-end-of-terrace-1.webp",
+      "/brandimg/rightmove/03-7-bedroom-end-of-terrace-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Houses"
+     ],
+     "v": true
+    },
+    {
+     "name": "7 bedroom town house",
+     "sub": "Whistler Square, London, SW1W",
+     "price": "£47,000,000",
+     "per": "Guide Price",
+     "desc": "A Stunning freehold house of 13,067 square feet within the iconic Chelsea Barracks development.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "7"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "8"
+      },
+      {
+       "label": "Property type",
+       "value": "Town House"
+      },
+      {
+       "label": "Tenure",
+       "value": "Freehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Clifton Property Partners Ltd, London"
+      }
+     ],
+     "image": "/brandimg/rightmove/04-7-bedroom-town-house.webp",
+     "images": [
+      "/brandimg/rightmove/04-7-bedroom-town-house.webp",
+      "/brandimg/rightmove/04-7-bedroom-town-house-1.webp",
+      "/brandimg/rightmove/04-7-bedroom-town-house-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Houses"
+     ],
+     "v": true
+    },
+    {
+     "name": "6 bedroom terraced",
+     "sub": "Whistler Square, London, SW1W",
+     "price": "£47,000,000",
+     "per": "",
+     "desc": "Spectacular six-bedroom contemporary London townhouse with swimming pool and garage parking",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "6"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "6"
+      },
+      {
+       "label": "Property type",
+       "value": "Terraced"
+      },
+      {
+       "label": "Tenure",
+       "value": "Freehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Russell Simpson, Chelsea"
+      }
+     ],
+     "image": "/brandimg/rightmove/05-6-bedroom-terraced.webp",
+     "images": [
+      "/brandimg/rightmove/05-6-bedroom-terraced.webp",
+      "/brandimg/rightmove/05-6-bedroom-terraced-1.webp",
+      "/brandimg/rightmove/05-6-bedroom-terraced-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Houses"
+     ],
+     "v": true
+    },
+    {
+     "name": "6 bedroom house",
+     "sub": "Whistler Square, Chelsea Barracks, London, SW1W, United Kingdom",
+     "price": "£47,000,000",
+     "per": "",
+     "desc": "Beautiful six-bedroom house lies in the coveted Chelsea Barracks development",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "6"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "6"
+      },
+      {
+       "label": "Property type",
+       "value": "House"
+      },
+      {
+       "label": "Tenure",
+       "value": "Freehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "United Kingdom Sotheby's International Realty, Knightsbridge"
+      }
+     ],
+     "image": "/brandimg/rightmove/06-6-bedroom-house.webp",
+     "images": [
+      "/brandimg/rightmove/06-6-bedroom-house.webp",
+      "/brandimg/rightmove/06-6-bedroom-house-1.webp",
+      "/brandimg/rightmove/06-6-bedroom-house-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Houses"
+     ],
+     "v": true
+    },
+    {
+     "name": "14 bedroom house of multiple occupation",
+     "sub": "Cornwall Gardens, London, SW7",
+     "price": "£45,000,000",
+     "per": "",
+     "desc": "A Prime Freehold Residential Building Overlooking Cornwall Gardens",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "14"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "15"
+      },
+      {
+       "label": "Property type",
+       "value": "House of Multiple Occupation"
+      },
+      {
+       "label": "Tenure",
+       "value": "Freehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "United Kingdom Sotheby's International Realty, Kensington"
+      }
+     ],
+     "image": "/brandimg/rightmove/07-14-bedroom-house-of-mult.webp",
+     "images": [
+      "/brandimg/rightmove/07-14-bedroom-house-of-mult.webp",
+      "/brandimg/rightmove/07-14-bedroom-house-of-mult-1.webp",
+      "/brandimg/rightmove/07-14-bedroom-house-of-mult-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Houses"
+     ],
+     "v": true
+    },
+    {
+     "name": "6 bedroom town house",
+     "sub": "Upper Brook Street, London, W1K",
+     "price": "£42,500,000",
+     "per": "",
+     "desc": "Grade II Listed, seven floor Georgian Townhouse on one of Mayfairs most exclusive addresses An architectural masterpiece in the heart of Mayfair, 50 Upper Brook Street is a fully refurbished Grade II Listed Georgian townhouse blending timeless heritage with sleek contemporar...",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "6"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "7"
+      },
+      {
+       "label": "Property type",
+       "value": "Town House"
+      },
+      {
+       "label": "Tenure",
+       "value": "Freehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "CBRE Residential, Central London"
+      }
+     ],
+     "image": "/brandimg/rightmove/08-6-bedroom-town-house.webp",
+     "images": [
+      "/brandimg/rightmove/08-6-bedroom-town-house.webp",
+      "/brandimg/rightmove/08-6-bedroom-town-house-1.webp",
+      "/brandimg/rightmove/08-6-bedroom-town-house-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Houses"
+     ],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "New homes for sale",
+   "sub": "London",
+   "items": [
+    {
+     "name": "2 bedroom apartment",
+     "sub": "High Road, North Finchley, London, N120DA",
+     "price": "£480,000",
+     "per": "",
+     "desc": "A stunning apartment on the ground floor in the popular location of Finchley with a sociable kitchen-dining area.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "2"
+      },
+      {
+       "label": "Property type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Tenure",
+       "value": "Leasehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Taylor Wimpey"
+      }
+     ],
+     "image": "/brandimg/rightmove/09-2-bedroom-apartment.webp",
+     "images": [
+      "/brandimg/rightmove/09-2-bedroom-apartment.webp",
+      "/brandimg/rightmove/09-2-bedroom-apartment-1.webp",
+      "/brandimg/rightmove/09-2-bedroom-apartment-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "5 bedroom apartment",
+     "sub": "Park Modern, 123 Bayswater Road, Hyde Park, London W2 3JH",
+     "price": "£42,000,000",
+     "per": "",
+     "desc": "Park Modern, a spectacular sub-penthouse offering unparalleled, uninterrupted views over Hyde Park and Kensington Gardens. An exceptional opportunity to purchase a lateral five-bedroom sub-penthouse with breathtaking, uninterrupted views over Hyde Park. Located on the 8th floor of the exclusive ...",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "5"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "5"
+      },
+      {
+       "label": "Property type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Tenure",
+       "value": "Leasehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Knight Frank - New Homes, Prime Central London Developments"
+      }
+     ],
+     "image": "/brandimg/rightmove/11-5-bedroom-apartment.webp",
+     "images": [
+      "/brandimg/rightmove/11-5-bedroom-apartment.webp",
+      "/brandimg/rightmove/11-5-bedroom-apartment-1.webp",
+      "/brandimg/rightmove/11-5-bedroom-apartment-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "4 bedroom apartment",
+     "sub": "The OWO Residences by Raffles, Whitehall, London, SW1A 2EU",
+     "price": "£37,500,000",
+     "per": "",
+     "desc": "A fully furnished four-bedroom duplex by Banda Design Studio, offering 3,804 sq ft of living space and 1,765 sq ft of private terraces at The OWO Residences by Raffles - In the World's 50 Best Hotels. The Westminster Residence. • Four-bedroom duplex residence\n• 3,804 sq ft / 353.3 sq m internal...",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "4"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "4"
+      },
+      {
+       "label": "Property type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Tenure",
+       "value": "Leasehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Knight Frank - New Homes, Prime Central London Developments"
+      }
+     ],
+     "image": "/brandimg/rightmove/12-4-bedroom-apartment.webp",
+     "images": [
+      "/brandimg/rightmove/12-4-bedroom-apartment.webp",
+      "/brandimg/rightmove/12-4-bedroom-apartment-1.webp",
+      "/brandimg/rightmove/12-4-bedroom-apartment-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "4 bedroom penthouse",
+     "sub": "The Westminster Residence, The OWO, 6 Horse Guards Avenue, London, SW1A",
+     "price": "£37,500,000",
+     "per": "Guide Price",
+     "desc": "An exceptional 4 bedroom duplex penthouse at The OWO, offering 3,804 sq ft of Banda designed interiors, 1,765 sq ft of terraces, 3.15m ceilings, London views and Raffles services.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "4"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "4"
+      },
+      {
+       "label": "Property type",
+       "value": "Penthouse"
+      },
+      {
+       "label": "Tenure",
+       "value": "Leasehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Savills Residential Developments, Margaret Street"
+      }
+     ],
+     "image": "/brandimg/rightmove/13-4-bedroom-penthouse.webp",
+     "images": [
+      "/brandimg/rightmove/13-4-bedroom-penthouse.webp",
+      "/brandimg/rightmove/13-4-bedroom-penthouse-1.webp",
+      "/brandimg/rightmove/13-4-bedroom-penthouse-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Houses"
+     ],
+     "v": true
+    },
+    {
+     "name": "5 bedroom penthouse",
+     "sub": "Holland Park Gate, 261 Kensington High Street, London, W8 6NA",
+     "price": "£35,000,000",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "5"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "5"
+      },
+      {
+       "label": "Property type",
+       "value": "Penthouse"
+      },
+      {
+       "label": "Tenure",
+       "value": "Leasehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Knight Frank - New Homes, Prime Central London Developments"
+      }
+     ],
+     "image": "/brandimg/rightmove/14-5-bedroom-penthouse.webp",
+     "images": [
+      "/brandimg/rightmove/14-5-bedroom-penthouse.webp",
+      "/brandimg/rightmove/14-5-bedroom-penthouse-1.webp",
+      "/brandimg/rightmove/14-5-bedroom-penthouse-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Houses"
+     ],
+     "v": true
+    },
+    {
+     "name": "4 bedroom penthouse",
+     "sub": "Holland Park Gate, Penthouse, 257 Kensington High St, London, W8",
+     "price": "£32,500,000",
+     "per": "",
+     "desc": "Exceptional duplex penthouse, 4 bed, 4 bath, study, 5,498 sq ft with a 2,117 sq ft wraparound terrace across the 6th & 7th floors. Iconic scale, views and world-class London living.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "4"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "4"
+      },
+      {
+       "label": "Property type",
+       "value": "Penthouse"
+      },
+      {
+       "label": "Tenure",
+       "value": "Leasehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Savills Residential Developments, Margaret Street"
+      }
+     ],
+     "image": "/brandimg/rightmove/15-4-bedroom-penthouse.webp",
+     "images": [
+      "/brandimg/rightmove/15-4-bedroom-penthouse.webp",
+      "/brandimg/rightmove/15-4-bedroom-penthouse-1.webp",
+      "/brandimg/rightmove/15-4-bedroom-penthouse-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Houses"
+     ],
+     "v": true
+    },
+    {
+     "name": "4 bedroom apartment",
+     "sub": "60 Curzon, Mayfair, London, W1J 8PG",
+     "price": "£24,950,000",
+     "per": "",
+     "desc": "A grand lateral apartment by Christian Bense, combining proportion, craftsmanship and comfort. This residence occupies a prominent position on the fourth floor and offers four bedrooms and four bathrooms across 4,133 sq ft, with a private terrace of 108 sq ft. Designed by Christian Bense, the ap...",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "4"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "4"
+      },
+      {
+       "label": "Property type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Tenure",
+       "value": "Leasehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Knight Frank - New Homes, Prime Central London Developments"
+      }
+     ],
+     "image": "/brandimg/rightmove/16-4-bedroom-apartment.webp",
+     "images": [
+      "/brandimg/rightmove/16-4-bedroom-apartment.webp",
+      "/brandimg/rightmove/16-4-bedroom-apartment-1.webp",
+      "/brandimg/rightmove/16-4-bedroom-apartment-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Flats"
+     ],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Property to rent",
+   "sub": "London",
+   "items": [
+    {
+     "name": "1 bedroom apartment",
+     "sub": "Eades Apartments, Selborne Road, London, E17 7GD",
+     "price": "£2,750",
+     "per": "pcm",
+     "desc": "Enjoy 2 or 4 Weeks Rent Free on selected units Terms and Conditions apply Introducing The Eades, Walthamstow. Discover our luxury ready-to-move-in studio, 1-bed, and 2-bed apartments all thoughtfully designed for easy living no matter your style. Living at The Eades is eff...",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "1"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Way of Life - The Eades, The Eades"
+      }
+     ],
+     "image": "/brandimg/rightmove/17-1-bedroom-apartment.webp",
+     "images": [
+      "/brandimg/rightmove/17-1-bedroom-apartment.webp",
+      "/brandimg/rightmove/17-1-bedroom-apartment-1.webp",
+      "/brandimg/rightmove/17-1-bedroom-apartment-2.webp"
+     ],
+     "tags": [
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "2 bedroom house",
+     "sub": "Evesham Road, Stratford, E15",
+     "price": "£1,950",
+     "per": "pcm",
+     "desc": "Situated on a quiet residential road, this two-bedroom end of terrace house offers an excellent opportunity for tenants seeking a comfortable home in a highly convenient Stratford location. The ground floor features a bright open-plan lounge and kitchen with contemporary grey laminate flooring fl...",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "2"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "House"
+      },
+      {
+       "label": "Marketed by",
+       "value": "David Daniels, Stratford Lettings"
+      }
+     ],
+     "image": "/brandimg/rightmove/18-2-bedroom-house.webp",
+     "images": [
+      "/brandimg/rightmove/18-2-bedroom-house.webp",
+      "/brandimg/rightmove/18-2-bedroom-house-1.webp",
+      "/brandimg/rightmove/18-2-bedroom-house-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Houses"
+     ],
+     "v": true
+    },
+    {
+     "name": "4 bedroom apartment",
+     "sub": "Knightsbridge, London",
+     "price": "£9,499",
+     "per": "pcm",
+     "desc": "Situated in the heart of prestigious Knightsbridge, this elegant furnished apartment offers an exceptional standard of London living.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "4"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "4"
+      },
+      {
+       "label": "Property type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Champions, London"
+      }
+     ],
+     "image": "/brandimg/rightmove/19-4-bedroom-apartment.webp",
+     "images": [
+      "/brandimg/rightmove/19-4-bedroom-apartment.webp",
+      "/brandimg/rightmove/19-4-bedroom-apartment-1.webp",
+      "/brandimg/rightmove/19-4-bedroom-apartment-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "1 bedroom flat",
+     "sub": "Sutton Court Road, Chiswick",
+     "price": "£2,100",
+     "per": "pcm",
+     "desc": "An immaculately presented ground floor period conversion comprising a well-proportioned double bedroom, impressive high ceilings, direct access to a substantial west-facing communal garden.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "1"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "Flat"
+      },
+      {
+       "label": "Tenure",
+       "value": "Leasehold"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Dexters, Chiswick"
+      }
+     ],
+     "image": "/brandimg/rightmove/20-1-bedroom-flat.webp",
+     "images": [
+      "/brandimg/rightmove/20-1-bedroom-flat.webp",
+      "/brandimg/rightmove/20-1-bedroom-flat-1.webp",
+      "/brandimg/rightmove/20-1-bedroom-flat-2.webp"
+     ],
+     "tags": [
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "1 bedroom flat",
+     "sub": "Chichester Road, Queens Park, London, NW6",
+     "price": "£2,500",
+     "per": "pcm",
+     "desc": "* Short Let * A rare opportunity to let this stunning one bedroom garden flat on Chichester Road.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "1"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "Flat"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Kinleigh Folkard & Hayward - Lettings, Queens Park"
+      }
+     ],
+     "image": "/brandimg/rightmove/21-1-bedroom-flat.webp",
+     "images": [
+      "/brandimg/rightmove/21-1-bedroom-flat.webp",
+      "/brandimg/rightmove/21-1-bedroom-flat-1.webp",
+      "/brandimg/rightmove/21-1-bedroom-flat-2.webp"
+     ],
+     "tags": [
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "1 bedroom flat",
+     "sub": "High Street, Walthamstow, Waltham Forest",
+     "price": "£1,200",
+     "per": "Offers in Region of pcm",
+     "desc": "Clean and modern studio apartment in a prime Walthamstow, E17 high-street location. Featuring an open-plan living space, separate shower room, WC and double glazing, with shops, amenities and transport links on the doorstep. Ideal for professionals.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "1"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "Flat"
+      },
+      {
+       "label": "Marketed by",
+       "value": "McBryer Beg, London"
+      }
+     ],
+     "image": "/brandimg/rightmove/22-1-bedroom-flat.webp",
+     "images": [
+      "/brandimg/rightmove/22-1-bedroom-flat.webp",
+      "/brandimg/rightmove/22-1-bedroom-flat-1.webp",
+      "/brandimg/rightmove/22-1-bedroom-flat-2.webp"
+     ],
+     "tags": [
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "2 bedroom flat",
+     "sub": "West Parkside, Greenwich, London, SE10",
+     "price": "£2,200",
+     "per": "pcm",
+     "desc": "ZERO DEPOSIT AVAILABLE. LONG LET. A wonderful 2 bedroom ground floor flat, offering a spacious open plan living area finished to a contemporary standard, with 2 sizable double bedrooms, 1 Ensuite and a fantastic private Terrace Garden.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "2"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "2"
+      },
+      {
+       "label": "Property type",
+       "value": "Flat"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Foxtons, Greenwich"
+      }
+     ],
+     "image": "/brandimg/rightmove/23-2-bedroom-flat.webp",
+     "images": [
+      "/brandimg/rightmove/23-2-bedroom-flat.webp",
+      "/brandimg/rightmove/23-2-bedroom-flat-1.webp",
+      "/brandimg/rightmove/23-2-bedroom-flat-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "1 bedroom flat",
+     "sub": "Manor Vale, Brentford",
+     "price": "£1,475",
+     "per": "pcm",
+     "desc": "This lovely one double bedroom ground floor flat benefits from a private private entrance, large living room with space for dining and doors opening onto a secluded communal garden. The bedroom has plenty of storage space and the property has off street parking.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "1"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "Flat"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Robertson Smith & Kempson, Northfields"
+      }
+     ],
+     "image": "/brandimg/rightmove/24-1-bedroom-flat.webp",
+     "images": [
+      "/brandimg/rightmove/24-1-bedroom-flat.webp",
+      "/brandimg/rightmove/24-1-bedroom-flat-1.webp",
+      "/brandimg/rightmove/24-1-bedroom-flat-2.webp"
+     ],
+     "tags": [
+      "Flats"
+     ],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Student property to rent",
+   "sub": "London",
+   "items": [
+    {
+     "name": "Flat",
+     "sub": "Princes Square, W2",
+     "price": "£2,000",
+     "per": "pcm",
+     "desc": " *ALL BILLS INCLUDED* EC Residential is delighted to introduce this bright and spacious newly renovated studio apartment, with bills included, available in Prince`s Square.",
+     "specs": [
+      {
+       "label": "Bathrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "Flat"
+      },
+      {
+       "label": "Marketed by",
+       "value": "EC Residential LTD, London"
+      }
+     ],
+     "image": "/brandimg/rightmove/25-flat.webp",
+     "images": [
+      "/brandimg/rightmove/25-flat.webp",
+      "/brandimg/rightmove/25-flat-1.webp",
+      "/brandimg/rightmove/25-flat-2.webp"
+     ],
+     "tags": [
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "1 bedroom apartment",
+     "sub": "East Acton Lane, London, W3",
+     "price": "£2,000",
+     "per": "pcm",
+     "desc": "Regent are pleased to present this modern one-bedroom apartment located in the Western Circus development, Ealing, W3.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "1"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Regent Letting and Property Management, West London and Home Counties"
+      }
+     ],
+     "image": "/brandimg/rightmove/26-1-bedroom-apartment.webp",
+     "images": [
+      "/brandimg/rightmove/26-1-bedroom-apartment.webp",
+      "/brandimg/rightmove/26-1-bedroom-apartment-1.webp",
+      "/brandimg/rightmove/26-1-bedroom-apartment-2.webp"
+     ],
+     "tags": [
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "1 bedroom flat",
+     "sub": "Rotherfield Street, De Beauvoir N1",
+     "price": "£2,574",
+     "per": "pcm",
+     "desc": "**BILLS INCLUDED** Perfectly placed in a highly sought-after location on a quiet nbsp;tree-lined residential street, this delightful one bedroom flat offers high ceilings, very bright and airy lounge, neutral decor and modern designs throughout. The property comprises reception room, modern kitch...",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "Flat"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Black Katz, Islington"
+      }
+     ],
+     "image": "/brandimg/rightmove/27-1-bedroom-flat.webp",
+     "images": [
+      "/brandimg/rightmove/27-1-bedroom-flat.webp",
+      "/brandimg/rightmove/27-1-bedroom-flat-1.webp",
+      "/brandimg/rightmove/27-1-bedroom-flat-2.webp"
+     ],
+     "tags": [
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "2 bedroom flat",
+     "sub": "Pelham Court, Chelsea, SW3",
+     "price": "£4,013",
+     "per": "pcm",
+     "desc": "A spacious two-bedroom, second-floor apartment (688 sq ft), a few moments' walk from South Kensington Tube station and the area's many attractions. Set at the rear of Pelham Court, the apartment looks directly over the communal gardens, which residents can use. There are two bathrooms: a shower r...",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "2"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "2"
+      },
+      {
+       "label": "Property type",
+       "value": "Flat"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Curtis And Parker, Hammersmith"
+      }
+     ],
+     "image": "/brandimg/rightmove/28-2-bedroom-flat.webp",
+     "images": [
+      "/brandimg/rightmove/28-2-bedroom-flat.webp",
+      "/brandimg/rightmove/28-2-bedroom-flat-1.webp",
+      "/brandimg/rightmove/28-2-bedroom-flat-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "1 bedroom flat",
+     "sub": "Chester Court, Albany Street, Regents Park / Camden  NW1",
+     "price": "£2,297",
+     "per": "pcm",
+     "desc": "A great one bedroomed property located in central location just minutes from Great Portland Street Tube and Regents Park. Set within a private portered block the property has a fully fitted kitchen, neutral decor and ample storage space.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "Flat"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Black Katz, Camden"
+      }
+     ],
+     "image": "/brandimg/rightmove/29-1-bedroom-flat.webp",
+     "images": [
+      "/brandimg/rightmove/29-1-bedroom-flat.webp",
+      "/brandimg/rightmove/29-1-bedroom-flat-1.webp",
+      "/brandimg/rightmove/29-1-bedroom-flat-2.webp"
+     ],
+     "tags": [
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "1 bedroom flat",
+     "sub": "Mornington Terrace, Camden / Regents Park NW1",
+     "price": "£1,842",
+     "per": "pcm",
+     "desc": "Located on Mornington Terrace and within minutes to Camden Town Tube and Regents Park this fantastic one bedroom flat has an open plan kitchen lounge, double bedroom with storage, tiled bathroom with shower and access to a private patio area.",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "Flat"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Black Katz, Camden"
+      }
+     ],
+     "image": "/brandimg/rightmove/30-1-bedroom-flat.webp",
+     "images": [
+      "/brandimg/rightmove/30-1-bedroom-flat.webp"
+     ],
+     "tags": [
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "3 bedroom flat",
+     "sub": "Beeston House",
+     "price": "£2,600",
+     "per": "pcm",
+     "desc": "Spacious 3-Bedroom Flat with Living Room – Beeston House, SE1 4ER | Available Now Deposit- £3000 Ability Estate Agents are pleased to present this well-located three-bedroom flat in Beeston House, Burbage Clos...",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "3"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "Flat"
+      },
+      {
+       "label": "Marketed by",
+       "value": "1 Ability Estate Agents, London"
+      }
+     ],
+     "image": "/brandimg/rightmove/31-3-bedroom-flat.webp",
+     "images": [
+      "/brandimg/rightmove/31-3-bedroom-flat.webp",
+      "/brandimg/rightmove/31-3-bedroom-flat-1.webp",
+      "/brandimg/rightmove/31-3-bedroom-flat-2.webp"
+     ],
+     "tags": [
+      "2+ bedrooms",
+      "Flats"
+     ],
+     "v": true
+    },
+    {
+     "name": "1 bedroom flat",
+     "sub": "Rear, Pemberton Road, Haringey, N4",
+     "price": "£1,350",
+     "per": "pcm",
+     "desc": "Home & Away Estates are happy to offer this unusual one bedroom ground floor flat in the heart of \"Cosmopolitan\" Haringey. The flat offers open plan kitchen/living room, separate sleeping area and fully fitted shower room. Council Tax included. Must be seen to be appreciated. ...",
+     "specs": [
+      {
+       "label": "Bedrooms",
+       "value": "1"
+      },
+      {
+       "label": "Bathrooms",
+       "value": "1"
+      },
+      {
+       "label": "Property type",
+       "value": "Flat"
+      },
+      {
+       "label": "Marketed by",
+       "value": "Home And Away Estates, London"
+      }
+     ],
+     "image": "/brandimg/rightmove/32-1-bedroom-flat.webp",
+     "images": [
+      "/brandimg/rightmove/32-1-bedroom-flat.webp",
+      "/brandimg/rightmove/32-1-bedroom-flat-1.webp",
+      "/brandimg/rightmove/32-1-bedroom-flat-2.webp"
+     ],
+     "tags": [
+      "Flats"
+     ],
+     "v": true
+    }
+   ]
+  }
+ ],
+ "services": {
+  "title": "",
+  "items": []
+ },
+ "places": {
+  "title": "",
+  "items": []
+ },
+ "faq": {
+  "title": "Help",
+  "items": []
+ },
+ "enquiry": {
+  "title": "Contact the agent",
+  "sub": "Send your details and the agent will reply.",
+  "cta": "Send enquiry",
+  "fields": [
+   {
+    "label": "Full name",
+    "placeholder": "Full name",
+    "bind": "enq-name"
+   },
+   {
+    "label": "Email address",
+    "placeholder": "Email address",
+    "bind": "enq-email"
+   },
+   {
+    "label": "Phone number",
+    "placeholder": "Phone number",
+    "bind": "enq-phone"
+   },
+   {
+    "label": "Message",
+    "placeholder": "Message",
+    "bind": "enq-msg"
+   }
+  ],
+  "note": "Sending is switched off in this build."
+ },
+ "done": {
+  "title": "Enquiry sent",
+  "sub": "The agent will be in touch."
+ },
+ "about": {
+  "title": "Rightmove",
+  "body": "UK's number one property website for properties for sale and to rent",
+  "points": []
+ },
+ "labels": {
+  "noun": "property",
+  "saveCta": "Save",
+  "savedCta": "Saved",
+  "enquireCta": "Contact agent",
+  "savedTitle": "Saved properties",
+  "emptySaved": "You have not saved any properties yet.",
+  "photoFit": "contain",
+  "browseTitle": "Search properties",
+  "specsTitle": "Property details",
+  "descTitle": "Description"
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "homepage, header logo svg, computed styles",
+    "url": "https://www.rightmove.co.uk/"
+   },
+   {
+    "what": "Property for sale search results (London)",
+    "url": "https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=REGION%5E87490"
+   },
+   {
+    "what": "New homes for sale search results (London)",
+    "url": "https://www.rightmove.co.uk/new-homes-for-sale/find.html?locationIdentifier=REGION%5E87490"
+   },
+   {
+    "what": "Property to rent search results (London)",
+    "url": "https://www.rightmove.co.uk/property-to-rent/find.html?locationIdentifier=REGION%5E87490"
+   },
+   {
+    "what": "Student property to rent search results (London)",
+    "url": "https://www.rightmove.co.uk/student-accommodation/find.html?locationIdentifier=REGION%5E87490"
+   },
+   {
+    "what": "hero headline, sub and About text: the site's own h1 and meta description, read live 2026-12-01",
+    "url": "https://www.rightmove.co.uk/"
+   }
+  ],
+  "missing": [
+   "hero photo: the live hero is a CSS background photo with text composited in the design; not used",
+   "font Effra: commercial typeface, no file shipped; Nunito Sans (OFL, unmodified) is the open stand-in named after it in the stack",
+   "header nav labels with no screen in this build (hidden, not faked): House Prices, Mortgages, Find Agent, Commercial, Inspire, Overseas",
+   "hero photo and search form of the live home: hero photo not used (not sharp and text-free); our search card filters departments, it does not search the site",
+   "agents list (Find Agent): left out, no locations shipped",
+   "New homes for sale: the Whistler Square 7 bedroom town house is already shown in Property for sale, so it is not repeated (same photo)"
+  ]
+ }
+}

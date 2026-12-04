@@ -1,0 +1,388 @@
+{
+  "id": "discord",
+  "domain": "chat",
+  "name": "Discord",
+  "country": "United States",
+  "site": "https://discord.com",
+  "blurb": "Discord is great for playing games and chilling with friends, or even building a worldwide community.",
+  "mode": "workspace",
+  "verified": "partial",
+  "note": "Prices ($2.99 Nitro Basic, $9.99 Nitro), feature copy, server names, descriptions and member counts were seen on discord.com on 2026-12-01. Every Nitro perk string appears on discord.com/nitro; the split of perks between the two tiers is simplified. Member names and the lines in the channel feed are the app's own users, not Discord content.",
+  "theme": {
+    "bg": "#313338",
+    "ink": "#F2F3F5",
+    "mute": "#B5BAC1",
+    "line": "#1E1F22",
+    "card": "#2B2D31",
+    "accent": "#5865F2",
+    "accentFg": "#FFFFFF",
+    "navBg": "#1E1F22",
+    "navInk": "#FFFFFF",
+    "heroBg": "#404EED",
+    "heroInk": "#FFFFFF",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center"
+  },
+  "logo": {
+    "text": "Discord",
+    "image": "/brandlogos/discord.svg"
+  },
+  "hero": {
+    "headline": "GROUP CHAT THAT'S ALL FUN & GAMES",
+    "sub": "Discord is great for playing games and chilling with friends, or even building a worldwide community. Customize your own space to talk, play, and hang out.",
+    "cta": "Open Discord in your browser",
+    "cta2": "Download"
+  },
+  "nav": [
+    {
+      "label": "Download",
+      "page": "download"
+    },
+    {
+      "label": "Nitro",
+      "page": "plans"
+    },
+    {
+      "label": "Discover",
+      "page": "explore"
+    },
+    {
+      "label": "Safety",
+      "page": "safety"
+    }
+  ],
+  "app": {
+    "product": "Discord",
+    "space": "Game Lounge",
+    "membersLabel": "Members",
+    "composer": "Message",
+    "groups": [
+      {
+        "label": "Text channels",
+        "channels": [
+          {
+            "name": "general",
+            "topic": "General chat and intros",
+            "messages": [
+              {
+                "author": "Maya",
+                "role": "Admin",
+                "text": "Welcome to the lounge. Say hi and grab a role in intros.",
+                "time": "09:12"
+              },
+              {
+                "author": "Theo",
+                "role": "Member",
+                "text": "Morning all. Anyone up for ranked later?",
+                "time": "09:14"
+              },
+              {
+                "author": "Priya",
+                "role": "Mod",
+                "text": "Game night poll closes at 6, get your votes in.",
+                "time": "09:20"
+              },
+              {
+                "author": "Jonas",
+                "role": "Member",
+                "text": "Voted. Last week was chaos, in a good way.",
+                "time": "09:23"
+              }
+            ]
+          },
+          {
+            "name": "announcements",
+            "topic": "News and updates from the team",
+            "messages": [
+              {
+                "author": "Maya",
+                "role": "Admin",
+                "text": "Movie night moves to Saturday this week. Same voice channel.",
+                "time": "08:02"
+              },
+              {
+                "author": "Priya",
+                "role": "Mod",
+                "text": "New emotes are live in the picker. Thanks for the suggestions.",
+                "time": "08:15"
+              }
+            ]
+          },
+          {
+            "name": "clips-and-media",
+            "topic": "Share your best moments",
+            "messages": [
+              {
+                "author": "Theo",
+                "role": "Member",
+                "text": "Clip from last night is up, check the final minute.",
+                "time": "10:41"
+              },
+              {
+                "author": "Sara",
+                "role": "Member",
+                "text": "That ending was unreal. Saving this one.",
+                "time": "10:44"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Community",
+        "channels": [
+          {
+            "name": "introductions",
+            "topic": "New here? Introduce yourself",
+            "messages": [
+              {
+                "author": "Lena",
+                "role": "Member",
+                "text": "Hi everyone, found this server through Discover. Mostly play co-op games.",
+                "time": "11:05"
+              },
+              {
+                "author": "Maya",
+                "role": "Admin",
+                "text": "Welcome Lena. Grab the co-op role and jump in voice any time.",
+                "time": "11:07"
+              }
+            ]
+          },
+          {
+            "name": "off-topic",
+            "topic": "Anything else on your mind",
+            "messages": [
+              {
+                "author": "Jonas",
+                "role": "Member",
+                "text": "Coffee debate: light roast or dark roast?",
+                "time": "12:30"
+              },
+              {
+                "author": "Sara",
+                "role": "Member",
+                "text": "Dark. No contest.",
+                "time": "12:33"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": [
+      {
+        "name": "Maya",
+        "role": "Admin",
+        "state": "online"
+      },
+      {
+        "name": "Priya",
+        "role": "Mod",
+        "state": "online"
+      },
+      {
+        "name": "Theo",
+        "role": "Member",
+        "state": "online"
+      },
+      {
+        "name": "Sara",
+        "role": "Member",
+        "state": "idle"
+      },
+      {
+        "name": "Jonas",
+        "role": "Member",
+        "state": "busy"
+      },
+      {
+        "name": "Lena",
+        "role": "Member",
+        "state": "online"
+      },
+      {
+        "name": "Omar",
+        "role": "Member",
+        "state": "offline"
+      },
+      {
+        "name": "Nia",
+        "role": "Member",
+        "state": "offline"
+      }
+    ]
+  },
+  "features": [
+    {
+      "title": "Make your group chats more fun",
+      "body": "Use custom emoji, stickers, soundboard effects and more to add your personality to your voice, video, or text chat. Set your avatar and a custom status.",
+      "v": true
+    },
+    {
+      "title": "Play games and chill with friends",
+      "body": "Discord is great for playing games and chilling with friends, or even building a worldwide community.",
+      "v": true
+    },
+    {
+      "title": "Customize your own space",
+      "body": "Customize your own space to talk, play, and hang out.",
+      "v": true
+    }
+  ],
+  "plans": [
+    {
+      "name": "Nitro Basic",
+      "price": "$2.99",
+      "per": "/month",
+      "blurb": "Nitro Basic includes a selection of the most-loved Nitro perks.",
+      "feats": [
+        "Custom emoji anywhere",
+        "50 MB uploads"
+      ],
+      "cta": "Subscribe",
+      "v": true
+    },
+    {
+      "name": "Nitro",
+      "price": "$9.99",
+      "per": "/month",
+      "blurb": "The full Nitro experience.",
+      "feats": [
+        "Custom emoji anywhere",
+        "Super Reactions",
+        "HD streaming",
+        "Custom profiles and per-server profiles",
+        "Server Boosting"
+      ],
+      "cta": "Subscribe",
+      "hot": true,
+      "v": true
+    }
+  ],
+  "faq": [
+    {
+      "q": "How does Discord keep people safe?",
+      "a": "The Discord Safety Center explains the policies, tools and resources Discord uses to keep people safe on the platform."
+    },
+    {
+      "q": "Where can I get Discord?",
+      "a": "Get Discord for any device: Windows, macOS, Linux, Android and iOS, or open it in your browser."
+    }
+  ],
+  "communities": [
+    {
+      "name": "Midjourney",
+      "blurb": "The official server for Midjourney, a text-to-image AI where your imagination is the only limit.",
+      "members": "18,126,920 Members",
+      "online": "599,560 Online",
+      "image": "/brandimg/discord/midjourney.webp",
+      "v": true
+    },
+    {
+      "name": "Marvel Rivals",
+      "blurb": "The official Discord server for Marvel Rivals. Find the latest news and discuss the game!",
+      "members": "4,617,950 Members",
+      "online": "1,095,308 Online",
+      "image": "/brandimg/discord/marvel-rivals.webp",
+      "v": true
+    },
+    {
+      "name": "MINECRAFT",
+      "blurb": "The official Minecraft Discord!",
+      "members": "4,337,177 Members",
+      "online": "455,822 Online",
+      "image": "/brandimg/discord/minecraft.webp",
+      "v": true
+    },
+    {
+      "name": "VALORANT",
+      "blurb": "The official VALORANT Discord server. Find the latest news and talk about the game!",
+      "members": "3,094,636 Members",
+      "online": "335,317 Online",
+      "image": "/brandimg/discord/valorant.webp",
+      "v": true
+    },
+    {
+      "name": "Genshin Impact Official",
+      "blurb": "Welcome to Teyvat, Traveler! This is the place to discuss with others about your favorite game: Genshin Impact!",
+      "members": "2,723,839 Members",
+      "online": "448,275 Online",
+      "image": "/brandimg/discord/genshin.webp",
+      "v": true
+    },
+    {
+      "name": "Official Fortnite",
+      "blurb": "The Official Fortnite Discord Server! Join to follow news & updates, LFG, and chat about all things Fortnite!",
+      "members": "2,310,086 Members",
+      "online": "363,672 Online",
+      "image": "/brandimg/discord/fortnite.webp",
+      "v": true
+    }
+  ],
+  "download": [
+    {
+      "platform": "Windows",
+      "note": "Get Discord for any device. The desktop app for Windows."
+    },
+    {
+      "platform": "macOS",
+      "note": "Get Discord for any device. The desktop app for macOS."
+    },
+    {
+      "platform": "Linux",
+      "note": "Get Discord for any device. Available as deb, rpm and tar.gz."
+    },
+    {
+      "platform": "Android",
+      "note": "Get Discord for any device. The mobile app for Android."
+    },
+    {
+      "platform": "iOS",
+      "note": "Get Discord for any device. The mobile app for iOS."
+    }
+  ],
+  "about": {
+    "title": "The Discord Safety Center",
+    "body": "The Discord Safety Center is the home of Discord's safety policies, tools and resources, covering how Discord works to keep people safe on the platform."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Homepage hero copy and feature text",
+        "url": "https://discord.com/"
+      },
+      {
+        "what": "Nitro plan names, prices and perks",
+        "url": "https://discord.com/nitro"
+      },
+      {
+        "what": "Discoverable server names, descriptions, member counts, splash images",
+        "url": "https://discord.com/servers"
+      },
+      {
+        "what": "Download platforms",
+        "url": "https://discord.com/download"
+      },
+      {
+        "what": "Safety Center",
+        "url": "https://discord.com/safety"
+      },
+      {
+        "what": "logo mark",
+        "url": "https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e90ab9506850e8a5dd48e3_Discrod_MainLogo.svg"
+      }
+    ],
+    "missing": [
+      "QR-code sign-in art",
+      "Per-server icon images for community cards (splashes used instead)"
+    ]
+  },
+  "home": {
+    "exploreTitle": "Discover",
+    "plansTitle": "Nitro",
+    "communitiesTitle": "Discover"
+  }
+}

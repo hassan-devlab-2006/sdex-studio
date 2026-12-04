@@ -1,0 +1,266 @@
+{
+  "id": "papa_johns",
+  "domain": "fastfood",
+  "name": "Papa John's",
+  "country": "US",
+  "site": "https://www.papajohns.com/",
+  "blurb": "Papa John's: fast food brand page with menu and locations links to the official site.",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names, descriptions and photos were read from the official menu page of the brand site (https://www.papajohns.com/) in Dec 2026. The page shows no prices without a selected location, so price is blank.",
+  "theme": {
+    "bg": "#f9f9f9",
+    "ink": "#1d1d1d",
+    "mute": "#6b6b6b",
+    "line": "#e6e6e6",
+    "card": "#ffffff",
+    "accent": "#2d5d2a",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#1d1d1d",
+    "heroBg": "#2d5d2a",
+    "heroInk": "#ffffff",
+    "radius": "10px",
+    "font": "sans",
+    "caps": true,
+    "variant": "dark",
+    "fontFamily": "Sarabun, Helvetica, sans-serif",
+    "headFont": "papaSansFont, Montserrat, system-ui, sans-serif",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "PAPA JOHNS",
+    "image": "/brandlogos/papa_johns.svg"
+  },
+  "hero": {
+    "headline": "The Grand Papa Pizza",
+    "sub": "",
+    "cta": "See menu",
+    "cta2": "Find a location"
+  },
+  "categories": [
+    {
+      "title": "Menu",
+      "items": [
+        {
+          "name": "Pepperoni Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/01-pepperoni-pizza.webp"
+        },
+        {
+          "name": "Sausage Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/02-sausage-pizza.webp"
+        },
+        {
+          "name": "Create Your Own Pan Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/03-create-your-own-pan-pizza.webp"
+        },
+        {
+          "name": "The Grand Papa Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/04-the-grand-papa-pizza.webp"
+        },
+        {
+          "name": "The Works Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/05-the-works-pizza.webp"
+        },
+        {
+          "name": "The Meats Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/06-the-meats-pizza.webp"
+        },
+        {
+          "name": "Super Hawaiian Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/07-super-hawaiian-pizza.webp"
+        },
+        {
+          "name": "Ultimate Pepperoni Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/08-ultimate-pepperoni-pizza.webp"
+        },
+        {
+          "name": "BBQ Chicken Bacon Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/09-bbq-chicken-bacon-pizza.webp"
+        },
+        {
+          "name": "Fiery Buffalo Chicken Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/10-fiery-buffalo-chicken-pizza.webp"
+        },
+        {
+          "name": "Philly Cheesesteak Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/11-philly-cheesesteak-pizza.webp"
+        },
+        {
+          "name": "Fresh Spinach & Tomato Alfredo Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/12-fresh-spinach-tomato-alfredo-pizza.webp"
+        },
+        {
+          "name": "Garden Fresh Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/13-garden-fresh-pizza.webp"
+        },
+        {
+          "name": "Tuscan Six Cheese Pizza",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/14-tuscan-six-cheese-pizza.webp"
+        },
+        {
+          "name": "Create Your Own Gluten-Free Crust",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/15-create-your-own-gluten-free-crust.webp"
+        },
+        {
+          "name": "New York Style Crust",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/papa_johns/16-new-york-style-crust.webp"
+        }
+      ]
+    }
+  ],
+  "locations": [],
+  "about": {
+    "title": "About Papa John's",
+    "body": "Papa John's is a fast food brand from US. For menu, prices and restaurant details use the official site at www.papajohns.com."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu item names, descriptions and photos (official site, Dec 2026)",
+        "url": "https://www.papajohns.com/order/menu"
+      },
+      {
+        "what": "logo and colours (official site)",
+        "url": "https://www.papajohns.com/"
+      },
+      {
+        "what": "colours, fonts and nav labels read from the live site computed styles and header links, Dec 2026",
+        "url": "https://www.papajohns.com/"
+      },
+      {
+        "what": "Sarabun (OFL) latin woff2 shipped in public/brandfonts/papa_johns/ with its OFL text, from Google Fonts",
+        "url": "https://fonts.google.com/"
+      },
+      {
+        "what": "hero copy, live page heading (Dec 2026)",
+        "url": "https://www.papajohns.com/"
+      },
+      {
+        "what": "accent #2d5d2a: computed button background-color on the live home/menu page; hero band #2d5d2a; individual stylesheet files not captured, values read with getComputedStyle",
+        "url": "https://www.papajohns.com/"
+      },
+      {
+        "what": "landing section order, headings and copy from the live home page (Papa Pairings, The Grand Papa Pizza, The Sauce, Now More Rewarding, Join the Papa Johns Team), Dec 2026",
+        "url": "https://www.papajohns.com/"
+      }
+    ],
+    "missing": [
+      "prices (the site shows none without a selected location)",
+      "logo centring: the live nav centres the logo, the template nav is left-aligned (generator layout)",
+      "font: papaSansFont (headings) is proprietary, no file shipped, Montserrat named next as the closest open font",
+      "hidden nav entries (no screen built): Track my order, Deals, Join Papa Rewards",
+      "location list (not published without a selected location)"
+    ]
+  },
+  "nav": [
+    {
+      "label": "Start your order",
+      "go": "menu"
+    },
+    {
+      "label": "Track my order",
+      "go": "track"
+    },
+    {
+      "label": "Menu",
+      "go": "menu"
+    },
+    {
+      "label": "Deals",
+      "go": "deals"
+    },
+    {
+      "label": "Join Papa Rewards",
+      "go": "rewards"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "hero",
+      "variant": "split"
+    },
+    {
+      "kind": "cards",
+      "variant": "late",
+      "title": "Papa Pairings",
+      "count": 4
+    },
+    {
+      "kind": "menu_tabs",
+      "title": "The Grand Papa Pizza"
+    },
+    {
+      "kind": "band",
+      "variant": "tint",
+      "title": "The Sauce – News & Stories",
+      "body": "Go behind the pizza, meet our people and learn how we bring Better Ingredients. Better Pizza.® to the world.",
+      "cta": "Read All About It",
+      "cta2": "menu"
+    },
+    {
+      "kind": "band",
+      "variant": "dark",
+      "title": "Now More Rewarding",
+      "body": "Papa Rewards® now lets you earn more than free pizza.",
+      "cta": "Learn More",
+      "cta2": "menu"
+    },
+    {
+      "kind": "band",
+      "variant": "tint",
+      "title": "Join the Papa Johns Team",
+      "body": "You love pizza, we love pizza - it's a perfect fit.",
+      "cta": "Learn More",
+      "cta2": "menu"
+    }
+  ]
+}

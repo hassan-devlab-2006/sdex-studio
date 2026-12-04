@@ -1,0 +1,434 @@
+"use client";
+
+import { addLine, bumpLine, cartCount, cartTotal, fmtMoney, type Cart } from "@/lib/cartUtil";
+import { safeImageSrc } from "@/lib/ast/validate";
+import { Component, createContext, memo, useContext, useEffect, useMemo, useRef, useState } from "react";
+import type { DragEvent, ReactNode } from "react";
+import { ELEMENTS } from "@/lib/ast/registry";
+import { ICON_MAP } from "@/lib/ast/icons";
+import { LazyMascot } from "@/components/mascot/LazyMascot";
+import { styleToCss } from "@/lib/ast/style";
+import { responsiveHooks } from "@/lib/ast/responsive";
+import type { ForgeNode } from "@/lib/ast/types";
+import { collectFonts, fontFaceCss, googleFontsHref, onGoogleFonts } from "@/lib/fonts";
+
+const fontRefs = new Map<string, number>();
+
+/** Loads every named brand font in the tree: @font-face from the brand's own woff2 files when the generator shipped them, else a Google Fonts link per family. Drops fonts the tree no longer uses. */
+function useFontLinks(node: ForgeNode) {
+  const families = useMemo(() => collectFonts(node), [node]);
+  useEffect(() => {
+    // Fonts are shared across every preview on the page (gallery shows dozens at once):
+    // count users per family and only remove a font when no frame needs it anymore.
+    families.forEach((f) => {
+      fontRefs.set(f, (fontRefs.get(f) ?? 0) + 1);
+      const exists = Array.from(document.head.querySelectorAll<HTMLElement>("[data-forge-font]")).some((el) => el.dataset.forgeFont === f);
+      if (exists) return;
+      const css = fontFaceCss(f);
+      if (css) {
+        const style = document.createElement("style");
+        style.textContent = css;
+        style.dataset.forgeFont = f;
+        document.head.appendChild(style);
+      } else if (onGoogleFonts(f)) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = googleFontsHref(f);
+        link.dataset.forgeFont = f;
+        document.head.appendChild(link);
+      }
+    });
+    return () => {
+      families.forEach((f) => {
+        const left = (fontRefs.get(f) ?? 1) - 1;
+        if (left <= 0) {
+          fontRefs.delete(f);
+          document.head.querySelectorAll<HTMLElement>("[data-forge-font]").forEach((el) => {
+            if (el.dataset.forgeFont === f) el.remove();
+          });
+        } else fontRefs.set(f, left);
+      });
+    };
+  }, [families]);
+}
+import { canContain } from "@/lib/ast/ops";
+
+export type Place = "before" | "inside" | "after";
+
+/** Where in the target the pointer is: top/bottom edge means before/after, the middle means inside. */
+export function placeFor(event: { clientY: number; currentTarget: Element }, canContainKids: boolean): Place {
+  const r = event.currentTarget.getBoundingClientRect();
+  const y = event.clientY - r.top;
+  if (!canContainKids) return y < r.height / 2 ? "before" : "after";
+  const edge = Math.min(Math.max(r.height * 0.28, 14), 70);
+  if (y < edge) return "before";
+  if (y > r.height - edge) return "after";
+  return "inside";
+}
+
+export type PreviewHandlers = {
+  selectedId: string | null;
+  dropTargetId: string | null;
+  dropPlace?: Place;
+  onSelect: (id: string) => void;
+  onNodeDragStart: (id: string) => void;
+  onNodeDragOver: (id: string, shiftKey: boolean, place: Place) => void;
+  onNodeDrop: (id: string, shiftKey: boolean, dataTransfer: DataTransfer, place: Place) => void;
+  onDragEnd: () => void;
+};
+
+type Runtime = {
+  interactive: boolean;
+  view: string;
+  setView: (v: string) => void;
+  flags: Record<string, string>;
+  setFlag: (k: string, v: string) => void;
+  drafts: Record<string, string>;
+  setDraft: (k: string, v: string) => void;
+  feeds: Record<string, string[]>;
+  send: (feed: string) => void;
+  cart: Cart;
+  cartAdd: (spec: string) => void;
+  cartBump: (name: string, d: number) => void;
+  cartClear: () => void;
+};
+const RT = createContext<Runtime | null>(null);
+
+function textOf(n: ForgeNode): string {
+  return [n.props.text ?? "", n.props.placeholder ?? "", ...n.children.map(textOf)].join(" ").toLowerCase();
+}
+function visible(node: ForgeNode, rt: Runtime | null): boolean {
+  if (!rt) return true;
+  const p = node.props;
+  if (p.view && p.view.split("|").indexOf(rt.view) < 0) return false;
+  if (p.searchKey) {
+    const q = (rt.drafts[p.searchKey] ?? "").trim().toLowerCase();
+    if (q && !textOf(node).includes(q)) return false;
+  }
+  if (p.showIf) {
+    return p.showIf.split("&").every((c) => {
+      const neg = c.startsWith("!");
+      const k = neg ? c.slice(1) : c;
+      const [key, val] = k.split("=");
+      const cur = key === "cart" ? (cartCount(rt.cart) > 0 ? "1" : rt.flags.cart ?? "") : rt.flags[key] ?? "";
+      const ok = val === undefined ? cur !== "" : cur === val;
+      return neg ? !ok : ok;
+    });
+  }
+  return true;
+}
+
+function runActions(node: ForgeNode, rt: Runtime) {
+  const p = node.props;
+  if (p.go) rt.setView(p.go);
+  if (p.toggle) rt.setFlag(p.toggle, rt.flags[p.toggle] ? "" : "1");
+  if (p.set) {
+    p.set.split(";").forEach((pair) => {
+      const [k, v] = pair.split("=");
+      rt.setFlag(k, v ?? "1");
+    });
+  }
+  if (p.cartAdd) rt.cartAdd(p.cartAdd);
+  if (p.cartClear) rt.cartClear();
+  if (p.sendFeed) rt.send(p.sendFeed);
+  if (p.fill) { const i = p.fill.indexOf("="); if (i > 0) rt.setDraft(p.fill.slice(0, i), p.fill.slice(i + 1)); }
+}
+
+function hasAction(node: ForgeNode) {
+  const p = node.props;
+  return !!(p.go || p.toggle || p.set || p.sendFeed || p.fill || p.cartAdd || p.cartClear);
+}
+
+/** Always-current handlers for event callbacks, so memoized nodes that skipped a render never call a stale closure. */
+const HandlersRef = createContext<{ current: PreviewHandlers } | null>(null);
+
+function hasId(n: ForgeNode, id: string): boolean {
+  if (n.id === id) return true;
+  for (const c of n.children) if (hasId(c, id)) return true;
+  return false;
+}
+
+/** A node re-renders only when it, or something inside it, gained or lost selection / drop-target state. */
+function nodeViewEqual(a: { node: ForgeNode; handlers: PreviewHandlers }, b: { node: ForgeNode; handlers: PreviewHandlers }) {
+  if (a.node !== b.node) return false;
+  const n = a.node;
+  const ah = a.handlers, bh = b.handlers;
+  if (ah.selectedId !== bh.selectedId) {
+    if ((ah.selectedId && hasId(n, ah.selectedId)) || (bh.selectedId && hasId(n, bh.selectedId))) return false;
+  }
+  if (ah.dropTargetId !== bh.dropTargetId || ah.dropPlace !== bh.dropPlace) {
+    if ((ah.dropTargetId && hasId(n, ah.dropTargetId)) || (bh.dropTargetId && hasId(n, bh.dropTargetId))) return false;
+  }
+  return true;
+}
+
+const NodeView = memo(NodeViewImpl, nodeViewEqual);
+
+function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; handlers: PreviewHandlers }): ReactNode {
+  const hr = useContext(HandlersRef);
+  const handlers = (hr ? new Proxy({} as PreviewHandlers, { get: (_t, k) => (k === "selectedId" || k === "dropTargetId" || k === "dropPlace" ? renderHandlers[k as "selectedId"] : hr.current[k as keyof PreviewHandlers]) }) : renderHandlers);
+  const def = ELEMENTS[node.type];
+  const tag = node.type === "Heading" ? (/^h[1-6]$/.test(node.props.level ?? "") ? node.props.level : "h2") : def?.tag ?? "div";
+  const Tag = tag as unknown as React.ElementType;
+  const style = styleToCss(node.style);
+  const isSelected = handlers.selectedId === node.id;
+  const isDropTarget = handlers.dropTargetId === node.id;
+  const rt = useContext(RT);
+  if (!visible(node, rt)) return null;
+  const live = !!rt?.interactive;
+
+  const dragProps = {
+    // Only the selected element can be dragged. A plain click or tap never starts a drag, so no drag ghost box and no selection flicker.
+    draggable: node.type !== "Page" && !live && isSelected,
+    onDragStart: (event: DragEvent<Element>) => {
+      event.stopPropagation();
+      event.dataTransfer.effectAllowed = "copyMove";
+      event.dataTransfer.setData("application/x-forge-node", node.id);
+      handlers.onNodeDragStart(node.id);
+    },
+    onDragEnd: () => handlers.onDragEnd(),
+    onDragOver: (event: DragEvent<Element>) => {
+      if (node.type === "Page") return;
+      event.preventDefault();
+      event.stopPropagation();
+      handlers.onNodeDragOver(node.id, event.shiftKey, placeFor(event, canContain(node.type)));
+    },
+    onDrop: (event: DragEvent<Element>) => {
+      if (node.type === "Page") return;
+      event.preventDefault();
+      event.stopPropagation();
+      handlers.onNodeDrop(node.id, event.shiftKey, event.dataTransfer, placeFor(event, canContain(node.type)));
+    },
+  };
+
+  const common = {
+    "data-forge-id": node.id,
+    "data-forge-type": node.type,
+    ...responsiveHooks(node),
+    "data-selected": isSelected ? "true" : undefined,
+    "data-drop": isDropTarget ? (handlers.dropPlace ?? "inside") : undefined,
+    onClick: (event: React.MouseEvent<Element>) => {
+      if (live && rt) {
+        if (hasAction(node)) {
+          event.stopPropagation();
+          runActions(node, rt);
+        }
+        return;
+      }
+      event.stopPropagation();
+      handlers.onSelect(node.id);
+    },
+    ...(live && hasAction(node) ? { style: { cursor: "pointer" } } : {}),
+    ...dragProps,
+  };
+
+  if (node.type === "Input" && live && rt) {
+    const feed = node.props.chat || node.props.search || node.props.bind || node.id;
+    return (
+      <Tag
+        {...common}
+        value={rt.drafts[feed] ?? ""}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) => rt.setDraft(feed, e.target.value)}
+        onKeyDown={(e: React.KeyboardEvent) => { if (e.key === "Enter" && node.props.chat) { rt.send(feed); if (node.props.goAfter) node.props.goAfter.split(";").forEach((x) => { if (x.includes("=")) { const [k, v] = x.split("="); rt.setFlag(k, v); } else rt.setView(x); }); } }}
+        placeholder={node.props.placeholder ?? ""}
+        aria-label={node.props.placeholder ?? "input"}
+        style={{ ...style, outline: "none" }}
+      />
+    );
+  }
+
+  if (node.type === "Input") {
+    return (
+      <Tag
+        {...common}
+        readOnly
+        tabIndex={-1}
+        placeholder={node.props.placeholder ?? ""}
+        aria-label={node.props.placeholder ?? "input"}
+        style={style}
+      />
+    );
+  }
+
+  if (node.type === "Image") {
+    if (node.props.src) {
+      return <img {...(common as object)} src={safeImageSrc(node.props.src)} alt={node.props.alt ?? "Image"} referrerPolicy="no-referrer" loading="lazy" decoding="async" style={{ ...style, objectFit: ((style as Record<string, unknown>).objectFit as "cover" | "contain" | undefined) || "cover" }} />;
+    }
+    return (
+      <Tag {...common} role="img" aria-label={node.props.alt ?? "Image"} style={style}>
+
+      </Tag>
+    );
+  }
+
+  if (node.type === "Character") {
+    return (
+      <div {...(common as object)} role="img" aria-label={`${node.name}. 3D character, drag to rotate.`} style={{ ...style, minHeight: 120 }}>
+        <LazyMascot props={node.props} />
+      </div>
+    );
+  }
+
+  if (node.type === "Icon") {
+    const icon = ICON_MAP[node.props.name] ?? ICON_MAP.star;
+    return (
+      <svg
+        {...common}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        style={style}
+        dangerouslySetInnerHTML={{ __html: icon.inner }}
+      />
+    );
+  }
+
+  if (node.type === "Divider") {
+    return <Tag {...common} style={style} />;
+  }
+
+  const hasText = ["Text", "Heading", "Button", "Badge"].includes(node.type);
+  const children = node.children.map((child) => <NodeView key={child.id} node={child} handlers={handlers} />);
+  if (rt && node.props.feed) {
+    (rt.feeds[node.props.feed] ?? []).forEach((raw, i) => {
+      const bot = raw.startsWith("\u0001");
+      const m = bot ? raw.slice(1) : raw;
+      children.push(
+        <div key={`m${i}`} style={{ alignSelf: bot ? "flex-start" : "flex-end", maxWidth: "70%", padding: "10px 16px", borderRadius: "18px", background: bot ? "#1b1b20" : node.props.bubbleBg || "#2b2b2b", color: node.props.bubbleFg || "#fff", fontSize: "15px", lineHeight: 1.45, margin: "6px 0", whiteSpace: "pre-wrap" }}>{m}</div>,
+      );
+    });
+  }
+
+  const liveCart = !!(rt && rt.interactive);
+  if (liveCart && rt && node.props.cartList) {
+    const ink = node.props.cartInk || "#111", line = node.props.cartLine || "#ddd", acc = node.props.cartAccent || "#111";
+    const btn = { width: 26, height: 26, borderRadius: 13, border: `1px solid ${line}`, background: "transparent", color: ink, cursor: "pointer", lineHeight: "22px" } as const;
+    return (
+      <Tag {...common} style={style}>
+        {Object.entries(rt.cart).map(([name, l]) => (
+          <div key={name} data-cart-line style={{ display: "flex", alignItems: "center", gap: 14, padding: 14, borderRadius: 12, border: `1px solid ${line}`, color: ink }}>
+            {l.img ? <img src={safeImageSrc(l.img)} alt="" referrerPolicy="no-referrer" loading="lazy" decoding="async" style={{ width: 52, height: 52, borderRadius: 8, objectFit: "cover" }} /> : null}
+            <div style={{ flex: 1, fontWeight: 700, fontSize: 15 }}>{name}</div>
+            <button type="button" aria-label="Less" data-cart-dec style={btn} onClick={(e) => { e.stopPropagation(); rt.cartBump(name, -1); }}>-</button>
+            <span style={{ minWidth: 18, textAlign: "center" }}>{l.q}</span>
+            <button type="button" aria-label="More" data-cart-inc style={btn} onClick={(e) => { e.stopPropagation(); rt.cartBump(name, 1); }}>+</button>
+            <div style={{ minWidth: 70, textAlign: "right", fontWeight: 700, color: acc }}>{l.has ? fmtMoney(l.p * l.q, l.pre, l.suf) : null}</div>
+          </div>
+        ))}
+      </Tag>
+    );
+  }
+  if (node.props.cartList) {
+    return <Tag {...common} style={style}><span style={{ opacity: 0.6, fontSize: 13, padding: 8 }}>Items added to the cart appear here.</span></Tag>;
+  }
+  const liveText = liveCart && rt ? (node.props.cartCount ? String(cartCount(rt.cart)) : node.props.cartTotal ? (cartCount(rt.cart) ? cartTotal(rt.cart) : "0.00") : null) : null;
+  return (
+    <Tag {...common} type={node.type === "Button" ? "button" : undefined} style={style}>
+      {children}
+      {hasText ? liveText ?? node.props.text ?? "" : null}
+    </Tag>
+  );
+}
+
+function collectViews(node: ForgeNode, out: Set<string>) {
+  if (node.props.view) node.props.view.split("|").forEach((v) => out.add(v));
+  node.children.forEach((c) => collectViews(c, out));
+}
+
+function PreviewFrameInner({
+  node,
+  handlers,
+  zoom = 1,
+  maxWidth,
+  interactive = false,
+  showViews = false,
+}: {
+  node: ForgeNode;
+  handlers: PreviewHandlers;
+  zoom?: number;
+  maxWidth?: string;
+  interactive?: boolean;
+  showViews?: boolean;
+}) {
+  const views = useMemo(() => { const o = new Set<string>(); collectViews(node, o); return Array.from(o); }, [node]);
+  useFontLinks(node);
+  const first = node.props.view0 || views[0] || "";
+  const [view, setViewRaw] = useState(first);
+  const [flags, setFlags] = useState<Record<string, string>>(() => Object.fromEntries((node.props.init ?? "").split(";").filter(Boolean).map((kv) => { const [k, v] = kv.split("="); return [k, v ?? "1"]; })));
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [feeds, setFeeds] = useState<Record<string, string[]>>({});
+  const [cart, setCart] = useState<Cart>({});
+  const handlersRef = useRef(handlers);
+  handlersRef.current = handlers;
+  const rt: Runtime = useMemo(() => ({
+    cart,
+    cartAdd: (spec) => setCart((c) => addLine(c, spec)),
+    cartBump: (name, d) => setCart((c) => bumpLine(c, name, d)),
+    cartClear: () => setCart({}),
+    interactive,
+    view: views.includes(view) || !views.length ? view : first,
+    setView: (v) => setViewRaw(v),
+    flags,
+    setFlag: (k, v) => setFlags((f) => ({ ...f, [k]: v })),
+    drafts,
+    setDraft: (k, v) => setDrafts((d) => ({ ...d, [k]: v })),
+    feeds,
+    send: (feed) => {
+      const text = (drafts[feed] ?? "").trim();
+      if (!text) return;
+      setFeeds((f) => ({ ...f, [feed]: [...(f[feed] ?? []), text] }));
+      setDrafts((d) => ({ ...d, [feed]: "" }));
+      const replies = ["Got it.", "Noted, thanks.", "Sure. I have that: \"" + text.slice(0, 40) + "\"."];
+      window.setTimeout(() => setFeeds((f) => ({ ...f, [feed]: [...(f[feed] ?? []), "\u0001" + replies[text.length % replies.length]] })), 650);
+    },
+  }), [cart, interactive, view, views, first, flags, drafts, feeds]);
+  return (
+    <div className="forge-keep forge-exact relative h-full w-full">
+      {showViews && views.length > 1 && !interactive ? (
+        <div className="absolute bottom-2 right-3 z-10 opacity-80 hover:opacity-100 flex gap-1 rounded-md border border-[#2a2a30] bg-[#1a1a1d]/90 p-1 text-[10px] text-[#aaa]" onClick={(e) => e.stopPropagation()}>
+          {views.map((v) => (
+            <button type="button" key={v} onClick={() => setViewRaw(v)} className={`rounded px-1.5 py-0.5 ${rt.view === v ? "bg-[#26262c] text-white" : ""}`}>{v}</button>
+          ))}
+        </div>
+      ) : null}
+      <HandlersRef.Provider value={handlersRef}><RT.Provider value={rt}>
+        <div
+          tabIndex={0} aria-label="Canvas preview" className="forge-canvas-root h-full w-full overflow-auto bg-[#18181b]"
+          style={{ zoom, maxWidth, margin: "0 auto" }}
+          onClick={() => !interactive && handlers.onSelect(node.id)}
+        >
+          <NodeView node={node} handlers={handlers} />
+        </div>
+      </RT.Provider></HandlersRef.Provider>
+    </div>
+  );
+}
+
+/** One bad tree must not take the whole editor down: render errors stay inside the frame. */
+class PreviewErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  constructor(props: { children: ReactNode }) { super(props); this.state = { failed: false }; }
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error: unknown) { console.error("preview render failed", error); }
+  render() {
+    if (this.state.failed) return <div style={{ padding: 24, fontSize: 13, color: "#8b8b96" }}>This preview could not be drawn. Edit or remove the last element you changed.</div>;
+    return this.props.children;
+  }
+}
+
+export function PreviewFrame(props: {
+  node: ForgeNode;
+  handlers: PreviewHandlers;
+  zoom?: number;
+  maxWidth?: string;
+  interactive?: boolean;
+  showViews?: boolean;
+}) {
+  return (
+    <PreviewErrorBoundary>
+      <PreviewFrameInner {...props} />
+    </PreviewErrorBoundary>
+  );
+}

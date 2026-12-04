@@ -1,0 +1,557 @@
+{
+ "id": "barratt",
+ "family": "booking",
+ "kind": "property",
+ "name": "Barratt Homes",
+ "country": "United Kingdom",
+ "site": "https://www.barratthomes.co.uk/",
+ "blurb": "Energy-Efficient New Build Homes for Sale",
+ "verified": "yes",
+ "note": "Developments, prices and photos from barratthomes.co.uk.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#40454b",
+  "mute": "#6b7178",
+  "line": "#dfe2e5",
+  "card": "#f3f4f5",
+  "accent": "#ce3017",
+  "accentFg": "#ffffff",
+  "navBg": "#40454b",
+  "navInk": "#ffffff",
+  "heroBg": "#40454b",
+  "heroInk": "#ffffff",
+  "radius": "2px",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Barlow, system-ui, sans-serif"
+ },
+ "logo": {
+  "text": "Barratt Homes",
+  "image": "/brandlogos/barratt.png"
+ },
+ "nav": [
+  {
+   "label": "Find a Home",
+   "go": "results"
+  },
+  {
+   "label": "Schemes & Offers",
+   "go": "offers"
+  },
+  {
+   "label": "Buying with Barratt",
+   "go": "about"
+  },
+  {
+   "label": "Buying Guides",
+   "go": "help"
+  },
+  {
+   "label": "Owners Hub",
+   "go": "account"
+  }
+ ],
+ "promo": "Large Housebuilder of the Year at the Housebuilder Awards 2026",
+ "hero": {
+  "eyebrow": "New homes",
+  "headline": "Energy-Efficient New Build Homes for Sale",
+  "sub": "There are many benefits to buying a brand-new home",
+  "cta": "Search for homes",
+  "cta2": "Schemes & Offers",
+  "image": "/brandimg/barratt/hero.webp"
+ },
+ "homeSections": [
+  "search",
+  "offers",
+  "story",
+  "listings"
+ ],
+ "labels": {
+  "noun": "home",
+  "placeCta": "View development",
+  "continueCta": "Book an appointment",
+  "placesLabel": "Location",
+  "nightsLabel": "Bedrooms",
+  "guestsLabel": "Price range",
+  "stayTitle": "Book an appointment",
+  "hotelLabel": "Development",
+  "unitLabel": "Scheme",
+  "unitHint": "Choose on the development page",
+  "stayLabel": "Bedrooms",
+  "arriveLabel": "Appointment time",
+  "arriveTitle": "Appointment time",
+  "guestTitle": "Your details",
+  "addonsLabel": "Your enquiry",
+  "addonsTotal": "Total"
+ },
+ "search": {
+  "title": "Find a Home",
+  "fields": [
+   {
+    "label": "Location",
+    "placeholder": "Enter a location or postcode",
+    "bind": "place"
+   }
+  ],
+  "places": [
+   "Manchester",
+   "Liverpool",
+   "Newcastle",
+   "Preston"
+  ],
+  "nights": [
+   "Any"
+  ],
+  "guests": [
+   "Any"
+  ],
+  "cta": "Search for homes"
+ },
+ "filters": [
+  {
+   "label": "2 bedroom houses",
+   "flag": "two"
+  }
+ ],
+ "listings": {
+  "title": "New homes for sale",
+  "sub": "Energy-Efficient New Build Homes for Sale",
+  "items": [
+   {
+    "id": "bernets_nook",
+    "name": "Bernets Nook",
+    "area": "Blackburn, Lancashire",
+    "address": "Brokenstone Road, Feniscowles, Blackburn, Lancashire, BB3 0LL",
+    "phone": "03301738862",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£244,000",
+    "per": "Prices from",
+    "tags": [
+     "3, 4 and 5 bedroom homes",
+     "Your new home, ready for 2027",
+     "Part Exchange options"
+    ],
+    "lacks": [
+     "two"
+    ],
+    "about": "Click here to view all available new homes in Blackburn, Lancashire at Barratt Homes Bernets Nook. Book your appointment today!",
+    "policy": "Deposit gifts available / Key worker deposit scheme / Award winning sales arena",
+    "images": [
+     "/brandimg/barratt/bernets-nook-1.webp",
+     "/brandimg/barratt/bernets-nook-2.webp",
+     "/brandimg/barratt/bernets-nook-3.webp"
+    ],
+    "image": "/brandimg/barratt/bernets-nook-1.webp",
+    "v": true
+   },
+   {
+    "id": "old_durham_gate",
+    "name": "Old Durham Gate",
+    "area": "Durham, County Durham",
+    "address": "Bent House Lane, Durham, County Durham, DH1 2DX",
+    "phone": "03301621186",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£234,995",
+    "per": "Prices from",
+    "tags": [
+     "3, 4 and 5 bedroom homes",
+     "Deposit Boost",
+     "Stamp Duty Paid"
+    ],
+    "lacks": [
+     "two"
+    ],
+    "about": "Click here to view all available new homes in Durham, at Barratt Homes Old Durham Gate. Book your appointment today!",
+    "policy": "HOMES READY NOW / Part Exchange available / We could pay your Stamp Duty",
+    "images": [
+     "/brandimg/barratt/old-durham-gate-1.webp",
+     "/brandimg/barratt/old-durham-gate-2.webp",
+     "/brandimg/barratt/old-durham-gate-3.webp"
+    ],
+    "image": "/brandimg/barratt/old-durham-gate-1.webp",
+    "v": true
+   },
+   {
+    "id": "woodland_gait",
+    "name": "Woodland Gait",
+    "area": "Livingston, West Lothian",
+    "address": "Houstoun Road, Livingston, West Lothian, EH54 7AA",
+    "phone": "03300290788",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£327,995",
+    "per": "Prices from",
+    "tags": [
+     "3 and 4 bedroom homes",
+     "Deposit Boost",
+     "LBTT Paid"
+    ],
+    "lacks": [
+     "two"
+    ],
+    "about": "Click here to view all available new homes in Livingston, West Lothian at Barratt Homes Woodland Gait. Book your appointment today!",
+    "policy": "Part Exchange Xtra / Homes ready to move into / Take a tour",
+    "images": [
+     "/brandimg/barratt/woodland-gait-1.webp",
+     "/brandimg/barratt/woodland-gait-2.webp",
+     "/brandimg/barratt/woodland-gait-3.webp"
+    ],
+    "image": "/brandimg/barratt/woodland-gait-1.webp",
+    "v": true
+   },
+   {
+    "id": "cot_hill_rise",
+    "name": "Cot Hill Rise",
+    "area": "Llanwern, Newport",
+    "address": "Rhodfa'r Hen Chwarel, Llanwern, Newport, NP18 2FB",
+    "phone": "03333558476",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£300,000",
+    "per": "Prices from",
+    "tags": [
+     "3 and 4 bedroom homes",
+     "Help to Buy - Wales",
+     "Schemes available to help you move"
+    ],
+    "lacks": [
+     "two"
+    ],
+    "about": "Click here to view all available new homes in Newport, Newport at Barratt Homes Cot Hill Rise. Book your appointment today!",
+    "policy": "5 star builder for 17 years / High specification show homes / Efficient, modern design",
+    "images": [
+     "/brandimg/barratt/cot-hill-rise-1.webp",
+     "/brandimg/barratt/cot-hill-rise-2.webp",
+     "/brandimg/barratt/cot-hill-rise-3.webp"
+    ],
+    "image": "/brandimg/barratt/cot-hill-rise-1.webp",
+    "v": true
+   },
+   {
+    "id": "the_spires",
+    "name": "The Spires",
+    "area": "Chesterfield, Derbyshire",
+    "address": "Inkersall Green Road, Inkersall, Chesterfield, Derbyshire, S43 3YJ",
+    "phone": "03300293903",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£212,995",
+    "per": "Prices from",
+    "tags": [
+     "2, 3 and 4 bedroom homes",
+     "Deposit Boost",
+     "Part Exchange Xtra"
+    ],
+    "lacks": [],
+    "about": "Click here to view all available new homes in Chesterfield, Derbyshire at Barratt Homes The Spires. Book your appointment today!",
+    "policy": "Deals worth up to £34,600 / Move in early 2027 / Part Exchange available",
+    "images": [
+     "/brandimg/barratt/the-spires-1.webp",
+     "/brandimg/barratt/the-spires-2.webp",
+     "/brandimg/barratt/the-spires-3.webp"
+    ],
+    "image": "/brandimg/barratt/the-spires-1.webp",
+    "v": true
+   },
+   {
+    "id": "the_skylarks",
+    "name": "The Skylarks",
+    "area": "Halifax, West Yorkshire",
+    "address": "Brighouse Road, Calderdale, Halifax, West Yorkshire, HX3 8FY",
+    "phone": "03300295282",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£385,000",
+    "per": "Prices from",
+    "tags": [
+     "3 and 4 bedroom homes",
+     "Part Exchange Xtra",
+     "We could be your guaranteed buyer"
+    ],
+    "lacks": [
+     "two"
+    ],
+    "about": "Click here to view all available new homes in Halifax, West Yorkshire at Barratt Homes The Skylarks. Book your appointment today!",
+    "policy": "Ask us about Part Exchange / Deals worth up to £26,000 / DEPOSIT CONTRIBUTION AVAILABLE",
+    "images": [
+     "/brandimg/barratt/the-skylarks-1.webp",
+     "/brandimg/barratt/the-skylarks-2.webp",
+     "/brandimg/barratt/the-skylarks-3.webp"
+    ],
+    "image": "/brandimg/barratt/the-skylarks-1.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "Schemes to help you move",
+  "sub": "Make your move possible with our schemes and offers",
+  "items": [
+   {
+    "id": "movemaker",
+    "name": "Movemaker",
+    "desc": "With our Movemaker Scheme, you will be able to find a home with no estate agent fees. Read more about the Movemaker Scheme online at Barratt Homes now.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "image": "/brandimg/barratt/unit-movemaker.webp",
+    "v": true
+   },
+   {
+    "id": "part_exchange",
+    "name": "Part Exchange",
+    "desc": "Sell your property faster with our Part Exchange Scheme here. With Part Exchange, we could buy your home so that you can get moving faster. Find out more now.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "image": "/brandimg/barratt/unit-part-exchange.webp",
+    "v": true
+   },
+   {
+    "id": "deposit_boost",
+    "name": "Deposit Boost",
+    "desc": "Looking to boost your deposit for buying a new home? Find out about our Deposit Boost scheme and boost your deposit from 5% to 10% with Barratt Homes.\n",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "image": "/brandimg/barratt/unit-deposit-boost.webp",
+    "v": true
+   }
+  ]
+ },
+ "extras": {
+  "title": "Lower energy bills",
+  "sub": "You could also benefit from lower energy bills.",
+  "items": [
+   {
+    "name": "NHBC warranty and insurance",
+    "price": "",
+    "desc": "From the range of schemes and offers to lower energy bills and the reassurance of an NHBC warranty and insurance policy, buying a brand-new Barratt home comes with many benefits.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Book an appointment",
+  "sub": "Your details.",
+  "arrivals": [
+   "09:00",
+   "11:00",
+   "13:00",
+   "15:00",
+   "17:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Appointment requested",
+  "sub": "Barratt Homes will be in touch to arrange your appointment."
+ },
+ "offers": {
+  "title": "Make your move possible with our schemes and offers",
+  "items": [
+   {
+    "title": "Movemaker",
+    "body": "With our Movemaker Scheme, you will be able to find a home with no estate agent fees. Read more about the Movemaker Scheme online at Barratt Homes now.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Part Exchange",
+    "body": "Sell your property faster with our Part Exchange Scheme here. With Part Exchange, we could buy your home so that you can get moving faster. Find out more now.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Low deposit schemes",
+    "body": "Our low deposit schemes could help you buy a new build home with a lower deposit.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Deposit Boost",
+    "body": "Looking to boost your deposit for buying a new home? Find out about our Deposit Boost scheme and boost your deposit from 5% to 10% with Barratt Homes.\n",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Help to Sell Schemes",
+    "body": "Find out how we can help you sell your current home and make a smooth transition to your new home.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Your First Home",
+    "body": "Exciting news for first time buyers. The Government has confirmed plans for a new Government-backed equity loan scheme to help more people buy their first home in England.",
+    "cta": "Find out more",
+    "go": "results"
+   }
+  ]
+ },
+ "places": {
+  "title": "Browse by Location",
+  "items": [
+   {
+    "id": "bernets_nook",
+    "name": "Bernets Nook",
+    "address": "Brokenstone Road, Feniscowles, Blackburn, Lancashire, BB3 0LL",
+    "meta": "Blackburn, Lancashire"
+   },
+   {
+    "id": "old_durham_gate",
+    "name": "Old Durham Gate",
+    "address": "Bent House Lane, Durham, County Durham, DH1 2DX",
+    "meta": "Durham, County Durham"
+   },
+   {
+    "id": "woodland_gait",
+    "name": "Woodland Gait",
+    "address": "Houstoun Road, Livingston, West Lothian, EH54 7AA",
+    "meta": "Livingston, West Lothian"
+   },
+   {
+    "id": "cot_hill_rise",
+    "name": "Cot Hill Rise",
+    "address": "Rhodfa'r Hen Chwarel, Llanwern, Newport, NP18 2FB",
+    "meta": "Llanwern, Newport"
+   },
+   {
+    "id": "the_spires",
+    "name": "The Spires",
+    "address": "Inkersall Green Road, Inkersall, Chesterfield, Derbyshire, S43 3YJ",
+    "meta": "Chesterfield, Derbyshire"
+   },
+   {
+    "id": "the_skylarks",
+    "name": "The Skylarks",
+    "address": "Brighouse Road, Calderdale, Halifax, West Yorkshire, HX3 8FY",
+    "meta": "Halifax, West Yorkshire"
+   }
+  ]
+ },
+ "help": {
+  "title": "Buying Guides",
+  "items": [
+   {
+    "q": "Is Buying a New Home Stressful?",
+    "a": "Read the Barratt buying guides for first time buyers, investors and anyone moving up."
+   },
+   {
+    "q": "How Does a Property Chain Work?",
+    "a": "Part Exchange and Movemaker can help you avoid the hassle of selling your current home."
+   }
+  ]
+ },
+ "about": {
+  "title": "Buying with Barratt",
+  "body": "From the range of schemes and offers to lower energy bills and the reassurance of an NHBC warranty and insurance policy, buying a brand-new Barratt home comes with many benefits.",
+  "points": [
+   "Explore the benefits of buying new",
+   "Large Housebuilder of the Year",
+   "NHBC warranty and insurance"
+  ],
+  "image": "/brandimg/barratt/unit-movemaker.webp"
+ },
+ "account": {
+  "title": "Owners Hub",
+  "sub": "Log in to your Barratt Owners Hub."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "homepage copy, nav and logo",
+    "url": "https://www.barratthomes.co.uk/"
+   },
+   {
+    "what": "font and colour: computed styles on the home page: body and headings Din Next W01, buttons #ce3017 on white text, header #40454b, accent green #529132. Din Next W01 is a commercial font, so Barlow stands in.",
+    "url": "https://www.barratthomes.co.uk/"
+   },
+   {
+    "what": "development page: Bernets Nook",
+    "url": "https://www.barratthomes.co.uk/new-homes/dev-001136-bernets-nook/"
+   },
+   {
+    "what": "development page: Old Durham Gate",
+    "url": "https://www.barratthomes.co.uk/new-homes/dev002581-old-durham-gate/"
+   },
+   {
+    "what": "development page: Woodland Gait",
+    "url": "https://www.barratthomes.co.uk/new-homes/dev002674-woodland-gait/"
+   },
+   {
+    "what": "development page: Cot Hill Rise",
+    "url": "https://www.barratthomes.co.uk/new-homes/dev003180-cot-hill-rise/"
+   },
+   {
+    "what": "development page: The Spires",
+    "url": "https://www.barratthomes.co.uk/new-homes/dev002568-the-spires/"
+   },
+   {
+    "what": "development page: The Skylarks",
+    "url": "https://www.barratthomes.co.uk/new-homes/dev002807-the-skylarks/"
+   },
+   {
+    "what": "scheme page: Movemaker",
+    "url": "https://www.barratthomes.co.uk/offers/movemaker/"
+   },
+   {
+    "what": "scheme page: Part Exchange",
+    "url": "https://www.barratthomes.co.uk/offers/part-exchange/"
+   },
+   {
+    "what": "scheme page: Low deposit schemes",
+    "url": "https://www.barratthomes.co.uk/offers/low-deposit/"
+   },
+   {
+    "what": "scheme page: Deposit Boost",
+    "url": "https://www.barratthomes.co.uk/offers/deposit-boost/"
+   },
+   {
+    "what": "scheme page: Help to Sell Schemes",
+    "url": "https://www.barratthomes.co.uk/offers/help-to-sell-schemes/"
+   },
+   {
+    "what": "scheme page: Your First Home",
+    "url": "https://www.barratthomes.co.uk/offers/your-first-home-equity-loan-scheme/"
+   },
+   {
+    "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/barratt: Barlow 400/500/600/700 (stand-in for Din Next W01)",
+    "url": "https://fontsource.org/"
+   }
+  ],
+  "missing": [
+   "Din Next W01 (proprietary Monotype face): no files shipped, Barlow is next in the stack"
+  ]
+ }
+}

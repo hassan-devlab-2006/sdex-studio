@@ -1,0 +1,245 @@
+{
+  "id": "olx",
+  "domain": "marketplace",
+  "name": "OLX",
+  "country": "Poland",
+  "site": "https://www.olx.pl/",
+  "blurb": "Online marketplace for local classifieds",
+  "currency": "PLN",
+  "verified": "yes",
+  "note": "All 18 listings with names, prices and photos captured from olx.pl category pages (phones, laptops) on 2026-12-01 with the declared ForgeBot UA; logo from Wikimedia Commons; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#f2f4f5",
+    "ink": "#02282c",
+    "mute": "#55686a",
+    "line": "#d8dfe0",
+    "card": "#ffffff",
+    "accent": "#23e5db",
+    "accentFg": "#02282c",
+    "navBg": "#02282c",
+    "navInk": "#ffffff",
+    "heroBg": "#02282c",
+    "heroInk": "#ffffff",
+    "deal": "#f71111",
+    "stock": "#1e7e34",
+    "radius": "4px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Geomanist",
+    "fontFallback": "Figtree, Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "text": "OLX",
+    "image": "/brandlogos/olx.svg"
+  },
+  "hero": {
+    "headline": "Online marketplace for local classifieds",
+    "sub": "Buy and sell in your neighbourhood, in over 30 countries.",
+    "cta": "Browse listings",
+    "cta2": "About OLX"
+  },
+  "departments": [
+    {
+      "title": "Phones",
+      "products": [
+        {
+          "name": "Iphone 18 pro max Nowy NIEROZPAKOWANY",
+          "price": "5900 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/iphone-18-pro-max-nowy-nierozpakowany-CID99-ID1dpond.html",
+          "image": "/brandimg/olx/pho01-iphone-18-pro-max-nowy-nierozpakow.webp"
+        },
+        {
+          "name": "Smartfon Motorola Signature 16GB / 512GB Gwarancja Plomba / Toruń / telefon",
+          "price": "3099 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/smartfon-motorola-signature-16gb-512gb-gwarancja-plomba-torun-telefon-CID99-ID1dj7Xh.html",
+          "image": "/brandimg/olx/pho02-smartfon-motorola-signature-16gb-5.webp"
+        },
+        {
+          "name": "Motorola Signature 5G 16/512GB Dark Blue Sklep Górna Wilda 72",
+          "price": "2949 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/motorola-signature-5g-16-512gb-dark-blue-sklep-gorna-wilda-72-CID99-ID1dj4sY.html",
+          "image": "/brandimg/olx/pho03-motorola-signature-5g-16-512gb-dar.webp"
+        },
+        {
+          "name": "iPhone 17 promax 256 12 razy ładowany bat 100% gwarancja",
+          "price": "4400 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/iphone-17-promax-256-12-razy-ladowany-bat-100-gwarancja-CID99-ID1dj1SK.html",
+          "image": "/brandimg/olx/pho04-iphone-17-promax-256-12-razy-adowa.webp"
+        },
+        {
+          "name": "Samsung Galaxy S23 8/128GB Green – pudełko, etui, stan dobry",
+          "price": "900 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/samsung-galaxy-s23-8-128gb-green-pudelko-etui-stan-dobry-CID99-ID1dpLFh.html",
+          "image": "/brandimg/olx/pho05-samsung-galaxy-s23-8-128gb-green-p.webp"
+        },
+        {
+          "name": "Iphone 14 pro 128gb",
+          "price": "1300 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/iphone-14-pro-128gb-CID99-ID1dnIIW.html",
+          "image": "/brandimg/olx/pho06-iphone-14-pro-128gb.webp"
+        },
+        {
+          "name": "Apple iPhone 14 128 GB Midnight – bardzo dobry stan + Pitaka + Spigen",
+          "price": "999 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/apple-iphone-14-128-gb-midnight-bardzo-dobry-stan-pitaka-spigen-CID99-ID1diKri.html",
+          "image": "/brandimg/olx/pho07-apple-iphone-14-128-gb-midnight-ba.webp"
+        },
+        {
+          "name": "iPhone 15pro 128 GB",
+          "price": "1750 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/iphone-15pro-128-gb-CID99-ID1djkV2.html",
+          "image": "/brandimg/olx/pho08-iphone-15pro-128-gb.webp"
+        },
+        {
+          "name": "Samsung S25 ULTRA 12GB  256GB  6 ładowań",
+          "price": "3200 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/samsung-s25-ultra-12gb-256gb-6-ladowan-CID99-ID1dtnbm.html",
+          "image": "/brandimg/olx/pho09-samsung-s25-ultra-12gb-256gb-6-ado.webp"
+        }
+      ],
+      "icon": "phone"
+    },
+    {
+      "title": "Laptops",
+      "products": [
+        {
+          "name": "Laptop Apple MacBook AIR M5 • Starlight • 16/512 GB • bateria 100% • GWARANCJA • raty",
+          "price": "4999 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/laptop-apple-macbook-air-m5-starlight-16-512-gb-bateria-100-gwarancja-raty-CID99-ID1dq34e.html",
+          "image": "/brandimg/olx/lap01-laptop-apple-macbook-air-m5-starli.webp"
+        },
+        {
+          "name": "MacBook Pro 15” mid 2015",
+          "price": "1099 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/macbook-pro-15-mid-2015-CID99-ID1diAJh.html",
+          "image": "/brandimg/olx/lap02-macbook-pro-15-mid-2015.webp"
+        },
+        {
+          "name": "Etui Asus ZenBook Duo 2026 oryginał!",
+          "price": "145 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/etui-asus-zenbook-duo-2026-oryginal-CID99-ID1dhTFg.html",
+          "image": "/brandimg/olx/lap03-etui-asus-zenbook-duo-2026-orygina.webp"
+        },
+        {
+          "name": "Laptop Dell Latitude Dotyk 7210 2-in-1 i5 10310U ram 16GB dysk 256SSD FHD IPS Aluminiowy jak Tablet Gwarancja Windows",
+          "price": "1499 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/laptop-dell-latitude-dotyk-7210-2-in-1-i5-10310u-ram-16gb-dysk-256ssd-fhd-ips-aluminiowy-jak-tablet-gwarancja-windows-11-do-domu-pracy-nauki-biznesowy-CID99-ID1dnVdz.html",
+          "image": "/brandimg/olx/lap04-laptop-dell-latitude-dotyk-7210-2.webp"
+        },
+        {
+          "name": "APPLE Laptop APPLE MacBook Pro 16 (2026) M5 Pro 18C / 24 GB RAM / 1 TB SSD / 20C GPU / macOS Gwiezdna czerń MGEA4ZE/A",
+          "price": "10599 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/apple-laptop-apple-macbook-pro-16-2026-m5-pro-18c-24-gb-ram-1-tb-ssd-20c-gpu-macos-gwiezdna-czern-mgea4ze-a-media-markt-marki-CID99-ID1dpXp2.html",
+          "image": "/brandimg/olx/lap05-apple-laptop-apple-macbook-pro-16.webp"
+        },
+        {
+          "name": "FV23%! Macbook Air 13 2019/ Intel Core i5 1.60 GHz/ 8GB DDR3/ 128GB SSD/ 13.3&quot; Retina/ 124 cykle/ Grade A-/ +",
+          "price": "799 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/fv23-macbook-air-13-2019-intel-core-i5-1-60-ghz-8gb-ddr3-128gb-ssd-13-3-retina-124-cykle-grade-a-zasilacz-technicznie-ok-gw-6-msc-CID99-ID1dpRtO.html",
+          "image": "/brandimg/olx/lap06-fv23-macbook-air-13-2019-intel-cor.webp"
+        },
+        {
+          "name": "Laptop Gamingowy Lenovo Legion 5-15ITH",
+          "price": "2850 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/laptop-gamingowy-lenovo-legion-5-15ith-CID99-ID1dhiH5.html",
+          "image": "/brandimg/olx/lap07-laptop-gamingowy-lenovo-legion-5-1.webp"
+        },
+        {
+          "name": "Lenovo ThinkPad T14 Gen 1.  Ryzen 5 PRO. 24 GB RAM. SSD 512 GB",
+          "price": "1300 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/lenovo-thinkpad-t14-gen-1-ryzen-5-pro-24-gb-ram-ssd-512-gb-CID99-ID1dpOd5.html",
+          "image": "/brandimg/olx/lap08-lenovo-thinkpad-t14-gen-1-ryzen-5.webp"
+        },
+        {
+          "name": "Laptop Lenovo Legion Pro 7 oled 240hz 16IAX10H Ultra 9 275HX / 64 GB Ram / 1 TB / RTX 5070 Ti 140 TGP",
+          "price": "10899 PLN",
+          "desc": "",
+          "v": true,
+          "url": "https://www.olx.pl/d/oferta/laptop-lenovo-legion-pro-7-oled-240hz-16iax10h-ultra-9-275hx-64-gb-ram-1-tb-rtx-5070-ti-140-tgp-CID99-ID1dgPIP.html",
+          "image": "/brandimg/olx/lap09-laptop-lenovo-legion-pro-7-oled-24.webp"
+        }
+      ],
+      "icon": "keyboard"
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Warsaw",
+      "Kraków",
+      "Gdańsk",
+      "Wrocław"
+    ]
+  },
+  "stores": [
+    {
+      "name": "OLX Group",
+      "address": "Amsterdam, Netherlands",
+      "detail": "OLX brand originated as OnLine eXchange in 2006; owned by Prosus"
+    }
+  ],
+  "about": {
+    "title": "About OLX",
+    "body": "OLX Group is a Dutch-domiciled online marketplace headquartered in Amsterdam. The OLX consumer brand originated as OnLine eXchange in 2006. OLX Group is owned by Prosus, the international assets division of Naspers, and operates in more than 30 countries."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Listings, prices and photos: phones",
+        "url": "https://www.olx.pl/elektronika/telefony/smartfony-telefony-komorkowe/"
+      },
+      {
+        "what": "Listings, prices and photos: laptops",
+        "url": "https://www.olx.pl/elektronika/komputery/laptopy/"
+      },
+      {
+        "what": "Logo",
+        "url": "https://commons.wikimedia.org/wiki/File:OLX_blue_logo.svg"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/OLX"
+      }
+    ],
+    "missing": [
+      "Font: Geomanist is the site's proprietary typeface, so no files are shipped; Figtree is the closest open match, next in the font stack."
+    ]
+  },
+  "labels": {
+    "search": "Znajdź coś dla siebie"
+  }
+}

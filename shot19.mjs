@@ -1,0 +1,40 @@
+import fs from 'node:fs';
+import pptr from 'puppeteer-core';
+const code = fs.readFileSync('/tmp/last-code.txt', 'utf8').trim();
+const b = await pptr.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 900 });
+await p.goto('https://sdex-studio.vercel.app/', { waitUntil: 'networkidle2' });
+await new Promise(r => setTimeout(r, 900));
+await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find(y => /Open with a code/i.test(y.textContent || '')); x && x.click(); });
+await new Promise(r => setTimeout(r, 400));
+const i = await p.$('input[aria-label="Connection code"]');
+if (i) await i.type(code);
+await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find(y => /Open project/i.test(y.textContent || '')); x && x.click(); });
+await new Promise(r => setTimeout(r, 2600));
+await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find(y => /Start building/i.test(y.textContent || '')); x && x.click(); });
+await new Promise(r => setTimeout(r, 1200));
+await p.evaluate(() => { const x = document.querySelector('button[aria-label="Show components panel"]'); x && x.click(); });
+await new Promise(r => setTimeout(r, 600));
+await p.screenshot({ path: '/downloads/rg-1440-both-panels.png' });
+const info = await p.evaluate(() => {
+  const frames = [...document.querySelectorAll('[data-preview-body]')];
+  const dirs = frames.map(f => { const c = f.querySelector('[data-forge-cols]'); return c ? getComputedStyle(c).flexDirection : null; });
+  const stat = [...document.querySelectorAll('[data-forge-id]')].filter(e => /24\.8k|\$48k/.test(e.textContent || '')).length;
+  return { frames: frames.length, devices: frames.map(f => f.getAttribute('data-forge-device')), firstColsDirections: dirs, statCards: stat };
+});
+console.log('desktop', JSON.stringify(info));
+// now explicitly choose the mobile device and check that the rules engage
+await p.evaluate(() => { const x = document.querySelector('button[title="mobile"]'); x && x.click(); });
+await new Promise(r => setTimeout(r, 700));
+const mob = await p.evaluate(() => {
+  const f = document.querySelector('[data-preview-body]');
+  const c = f ? f.querySelector('[data-forge-cols]:not([data-forge-nav])') : null;
+  return { device: f ? f.getAttribute('data-forge-device') : null, dir: c ? getComputedStyle(c).flexDirection : null };
+});
+console.log('mobile device', JSON.stringify(mob));
+await p.screenshot({ path: '/downloads/rg-1440-mobile-device.png' });
+await p.evaluate(() => { const x = document.querySelector('button[title="desktop"]'); x && x.click(); });
+await new Promise(r => setTimeout(r, 500));
+await b.close();
+console.log('ok');

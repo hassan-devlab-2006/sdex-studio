@@ -1,0 +1,981 @@
+{
+ "id": "village_inn",
+ "domain": "restaurants",
+ "name": "Village Inn",
+ "country": "US",
+ "site": "https://www.villageinn.com/",
+ "blurb": "Village Inn: American family restaurant known for pies and breakfast.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://fastfoodmenuprices.com/village-inn-menu-prices/ (2019-11-15), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#7a1f2b",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#faf0f1",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "VILLAGE INN"
+ },
+ "hero": {
+  "headline": "American family restaurant known for pies and breakfast",
+  "sub": "Prices from a 2026 menu capture; they vary by location.",
+  "cta": "Order now",
+  "cta2": "Find a location"
+ },
+ "categories": [
+  {
+   "title": "How Village Inn Compares",
+   "items": [
+    {
+     "name": "Eggslut",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Perkins Restaurant & Bakery",
+     "price": "$8.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "First Watch",
+     "price": "$8.80",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Le Peep",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Snooze",
+     "price": "$9.20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Keke's Breakfast Cafe",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Black Walnut Cafe",
+     "price": "$9.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Village Inn",
+     "price": "$17.59",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Seasonal Pie",
+   "items": [
+    {
+     "name": "Whole Blueberry Cheesecake Pie A blueberry lattice pie topped with creamy cheesecake filling, finished with whipped cream and fresh blueberries",
+     "price": "$26.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blueberry Cheesecake Pie Slice A blueberry lattice pie topped with creamy cheesecake filling, finished with whipped cream and fresh blueberries",
+     "price": "$7.59",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Whole Pies",
+   "items": [
+    {
+     "name": "Whole French Silk Pie Velvety smooth chocolate silk covered with real whipped cream and milk chocolate curls, inside our award-winning pastry crust.",
+     "price": "$23.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Southern Pecan Pie Toasted Texas pecans and a luxurious caramel filling are baked inside our golden, flaky pie crust.",
+     "price": "$23.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Caramel Pecan Silk Supreme Pie A rich and decadent pie featuring a layer of our classic French Silk, a creamy supreme filling, and a layer of caramel and Texas pecans. Topped with real whipped cream and drizzled with chocolate sauce, caramel and pecans.",
+     "price": "$23.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Chocolate Peanut Butter Cup Pie Layers of our dark chocolate French Silk and chunky peanut butter cup silk inside our own, unique peanut-graham cracker crust. Topped with real whipped cream, chocolate peanut butter cups and roasted peanuts, then drizzled with chocolate ganache and caramel.",
+     "price": "$23.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Country Apple Pie Sweet, crisp Michigan Northern Spy apples seasoned to perfection with Saigon cinnamon and baked in our flaky, award-winning pastry crust.",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole No-Sugar-Added Apple Pie Sweet, crisp Michigan Northern Spy apples seasoned to perfection with Saigon cinnamon and covered in our flaky, award-winning pastry crust, with no added sugar. Made with NutraSweet®.",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Cherry Pie Juicy, tart Michigan red cherries inside our award-winning pastry crust.",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Strawberry Rhubarb Pie We created the perfect combination of sweet and tart with strawberries and rhubarb baked together inside our light, flaky pastry crust.",
+     "price": "$20.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Triple Berry Pie Tart raspberries, plump, wild Maine blueberries, and juicy Pacific Northwest blackberries blend together to create a pie that's bursting with flavor.",
+     "price": "$20.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Peach Lattice Pie Treat yourself to the pick of the crop with a taste of deliciously sweet, tree-ripened peaches piled high inside our delectably flaky lattice crust.",
+     "price": "$20.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Key Lime Pie Cool and refreshing! Tangy Key limes are blended with sweetened condensed milk and eggs, baked inside a graham cracker crust, then topped with real whipped cream and a fresh slice of lime for the perfect balance of tart and sweet.",
+     "price": "$23.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Lemon Supreme Pie Tangy lemon filling over cool, creamy supreme filling inside our flaky golden pie crust, then topped with real whipped cream.",
+     "price": "$22.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Lemon Meringue Pie Whipped and baked egg whites are toasted to golden brown to make the light, fluffy meringue that sits on top of an irresistible, tangy lemon filling inside our flaky pastry crust.",
+     "price": "$22.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Banana Cream Pie A delicious vanilla cream filling layered with fresh, ripe banana slices inside our award-winning pastry crust. Topped with real whipped cream and toasted almonds.",
+     "price": "$23.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Coconut Cream Pie A buttery vanilla cream filling blended with shredded coconut, then topped with real whipped cream and toasted coconut shavings inside our award-winning pastry crust.",
+     "price": "$22.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole New York-Style Cheesecake A classic, New York-style cheesecake made with rich PHILADELPHIA® cream cheese, baked inside a graham cracker crust.",
+     "price": "$50.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whole Carrot Cake Two-layer cake with shredded carrots, pineapple, sweetened coconut and pecan pieces, covered in cream cheese frosting and garnished with walnuts.",
+     "price": "$81.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "INN-Credible V.I.B.",
+   "items": [
+    {
+     "name": "V.I.B. Choose 4 different items to create your own Village Inn breakfast.",
+     "price": "$17.19",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Quick Breakfasts",
+   "items": [
+    {
+     "name": "Breakfast Sandwich Scrambled eggs, covered in american cheese, stacked and topped w/ choice of bacon, sausage or ham on a toasted brioche bun.",
+     "price": "$15.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Avocado Toast Freshly smashed avocado and zesty pico de gallo, sliced avocado layered over hearty wheat toast, lightly seasoned and paired with fresh fruit and two eggs, any style.",
+     "price": "$17.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Very-Berry Banana Bowl Strawberries, blueberries and banana slices all atop our creamy vanilla yogurt, sprinkled w/ pecans & drizzled w/ sweet supreme cream.",
+     "price": "$16.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Skillets & Omelettes",
+   "items": [
+    {
+     "name": "Ultimate Skillet Country potatoes topped with scrambled eggs, two bacon strips, two sausage links, diced ham, mushrooms, green peppers, onions, tomatoes and melted cheeses.",
+     "price": "$19.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken-Fried Steak Skillet Country potatoes topped with scrambled eggs, savory chicken-fried steak and onions topped with country sausage gravy.",
+     "price": "$19.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Create Your Own Omelette Made with three eggs, Monterey Jack and Cheddar cheeses.",
+     "price": "$14.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rio Grande Skillet Country potatoes topped with scrambled eggs, and your choice of meat, red peppers, onions, pork green chili, Pepper Jack, Monterey Jack and Cheddar cheeses, sour cream, fresh pico de gallo and jalapeño slices.",
+     "price": "$19.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Country Music Star Omelette House-made sausage, diced ham and onions, topped with Cheddar and Monterey Jack cheeses, country sausage gravy and bacon.",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Denver Omelette Diced ham, fresh green peppers and onions, topped with melted cheese.",
+     "price": "$18.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garden Veggie Omelette Onions, green peppers, tomatoes and mushrooms. Topped with Mozzarella cheese. Served with a fruit cup and choice of toast or pancakes.",
+     "price": "$17.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Spinach & Bacon Omelette Fresh spinach, bacon and diced onions, topped with Swiss cheese and Hollandaise sauce.",
+     "price": "$18.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "California Skillet Country potatoes topped with scrambled eggs, bacon, mushrooms, tomatoes, onions, fresh spinach, Swiss cheese, Hollandaise sauce and avocado slices.",
+     "price": "$19.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garden Fresh Skillet Country potatoes topped with scrambled eggs, onions, green peppers, mushrooms, broccoli, and tomatoes with Monterey Jack and Cheddar cheeses.",
+     "price": "$18.19",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Classic Breakfasts",
+   "items": [
+    {
+     "name": "1/2 lb. Chicken-Fried Steak & Eggs Smothered in savory country sausage gravy, served with scrambled eggs.",
+     "price": "$19.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ultimate Breakfast Two bacon strips, two sausage links and grilled ham steak. Served with scrambled eggs.",
+     "price": "$19.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Corned Beef Hash & Eggs Served with scrambled eggs.",
+     "price": "$18.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Biscuits & Gravy with Eggs House-made sausage patties inside two buttermilk biscuits, topped with savory country sausage gravy. Served with scrambled eggs.",
+     "price": "$17.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "2-2-2 Breakfast Scrambled eggs, two bacon strips or two sausage links and two made-from-scratch buttermilk pancakes.",
+     "price": "$14.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Four Sausage Links & Eggs Four sausage links, served with scrambled eggs",
+     "price": "$16.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Eggs Benedict Two poached eggs & smoked ham over a toasted English muffin, topped w/ Hollandaise sauce.",
+     "price": "$18.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Two House-Made Sausage Patties & Eggs Two house-made sausage patties, served with scrambled eggs",
+     "price": "$16.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Four Bacon Strips & Eggs Four bacon strips, served with scrambled eggs",
+     "price": "$16.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smothered Breakfast Burrito Choice of chicken or pork with country potatoes, scrambled eggs, cheese, onion, tomato, corn and jalapeños. Topped with chili, sour cream and fresh pico de gallo.",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Top Sirloin & Eggs Served with scrambled eggs, hash browns and your choice of toast or scratch-made buttermilk pancakes",
+     "price": "$23.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tres Huevos Rancheros Three fresh scrambled eggs, choice of roasted chickenbreast or smoked pork carnitas with pepper jack cheese,refried beans and corn tortillas. Topped with pork greenchili, sour cream and fresh pico de gallo.",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Griddle Favorites",
+   "items": [
+    {
+     "name": "Strawberry Crêpes Combo Two strawberries and cream crêpes, served with hash browns and two bacon strips or two sausage links.",
+     "price": "$17.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Toast Combo Scrambled eggs, four slices of vanilla-battered French toast with two bacon strips or two sausage links.",
+     "price": "$17.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry-Banana Supreme French Toast Four slices of vanilla-battered French toast topped with sweet supreme cream, fresh strawberries and sliced bananas.",
+     "price": "$18.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buttermilk Pancake Combo Scrambled eggs, three scratch-made buttermilk pancakes with two bacon strips or two sausage links.",
+     "price": "$17.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Belgian Waffle Combo Scrambled eggs, and a Belgian waffle with two bacon strips or two sausage links.",
+     "price": "$17.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Blueberry Pancakes Three buttermilk pancakes with blueberries, topped with blueberry sauce and whipped cream. Served with two cherrywood-smoked bacon strips or two sausage links.",
+     "price": "$16.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Burgers & Sandwiches",
+   "items": [
+    {
+     "name": "Turkey Bacon Avocado Melt Hand-carved turkey breast with bacon, avocado, Pepper Jack cheese, red onion, tomato and mayo on grilled wheat bread.",
+     "price": "$19.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Decker Club Hand-carved turkey breast, ham, bacon and American cheese, with tomato, lettuce and mayo on toasted bread.",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Ranch Sandwich Chicken-fried chicken breast, Cheddar and Monterey Jack cheeses and two bacon strips on a grilled brioche bun with ranch.",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grown-Up Grilled Cheese American, Cheddar, Monterey Jack and Mozzarella cheeses, bacon and grilled tomato slices on Parmesan-crusted bread.",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon Lover's BLT Bacon, lettuce, tomato and mayo on toasted bread.",
+     "price": "$17.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Marbled Rye Reuben Hand-shredded corned beef, sauerkraut, Swiss cheese and Thousand Island on grilled rye.",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "All-World Cheeseburger 1/2 lb. burger topped with American and Swiss cheeses, bacon, onion rings and Thousand Island dressing.",
+     "price": "$20.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "All-American Cheeseburger 1/3 lb. burger topped with choice of American, Swiss, Pepper Jack, Cheddar, Mozzarella, or crumbled Bleu cheese.",
+     "price": "$17.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Patty Melt 1/3 lb. burger with sautéed onions and American and Swiss cheeses on grilled marbled rye bread.",
+     "price": "$17.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Avocado Swiss Chicken Grilled chicken breast, sautéed onions, green peppers, mushrooms, sliced avocado, tomato and Swiss cheese on a grilled brioche bun.",
+     "price": "$19.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon Cheeseburger Topped with two bacon strips and your choice of cheese.",
+     "price": "$19.69",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Entrees",
+   "items": [
+    {
+     "name": "1/2-lb. Chicken-Fried Steak Smothered in country sausage gravy.",
+     "price": "$20.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pot Roast Served with mashed potatoes and gravy, choice of side and Texas toast.",
+     "price": "$20.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fish & Chips Golden-fried white fish with tartar sauce.",
+     "price": "$20.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Roasted Turkey Hand-carved and served with cornbread stuffing, mashed potatoes and turkey gravy, cranberry sauce and a buttermilk biscuit.",
+     "price": "$20.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chopped Steak Chopped steak with onions, served with mashed potatoes and smothered in mushrooms and brown gravy, choice of one side and Texas toast.",
+     "price": "$20.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Top Sirloin Grilled in steak butter.",
+     "price": "$23.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smothered Chicken Grilled chicken breasts topped with Swiss, sautéed onions, peppers and mushrooms. Served with rice pilaf, one side and Texas toast.",
+     "price": "$20.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Tenders & Fries Chicken tenders served with French fries and your choice of side and a biscuit.",
+     "price": "$19.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemon Butter Tilapia served with rice pilaf, 1 dinner vegetable choice and Texas toast.",
+     "price": "$21.89",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Fresh Salads & More",
+   "items": [
+    {
+     "name": "Classy Cobb Salad Grilled chicken breast, bacon, avocado, hard-boiled egg, tomato, crumbled Bleu cheese on mixed greens. (680-1010 cal)",
+     "price": "$18.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Celebrity Chef Salad Hand-carved turkey breast, ham, Cheddar cheese, tomato, hard-boiled egg and seasoned croutons on mixed greens. (620-950 cal)",
+     "price": "$17.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Green Chili",
+     "price": "$6.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Southwest Salad Grilled chicken, Southwest veggies, corn, avocado,tomato and tortilla strips, with chipotle ranch on mixedgreens.",
+     "price": "$18.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Perfect Pairings",
+   "items": [
+    {
+     "name": "Mix & Match: Perfect Pairings Pick 2",
+     "price": "$16.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sliced Pies",
+   "items": [
+    {
+     "name": "Key Lime Pie Slice Cool and refreshing, this is a summer seasonal favorite. Tangy Key limes are blended with sweetened condensed milk and eggs, baked inside a graham cracker crust, then topped with real whipped cream and a fresh slice of lime for the perfect balance of tart and sweet.",
+     "price": "$6.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Banana Cream Pie Slice A delicious vanilla cream filling layered with fresh, ripe banana slices inside our award-winning pastry crust. Topped with real whipped cream and toasted almonds.",
+     "price": "$6.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Southern Pecan Pie Slice Toasted Texas pecans and a luxurious caramel filling are baked inside our golden, flaky pie crust. One of our most award winning pies!",
+     "price": "$6.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coconut Cream Pie Slice A buttery vanilla cream filling blended with shredded coconut, then topped with real whipped cream and toasted coconut shavings inside our award-winning pastry crust.",
+     "price": "$6.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemon Meringue Pie Slice Whipped and baked egg whites are toasted to golden brown to make the light, fluffy meringue that sits on top of an irresistible, tangy lemon filling inside our flaky pastry crust.",
+     "price": "$6.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Silk Pie Slice Velvety smooth chocolate silk covered with real whipped cream and milk chocolate curls, inside our award-winning pastry crust.",
+     "price": "$6.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caramel Pecan Silk Supreme Pie Slice A rich and decadent pie featuring a layer of our classic French Silk, a creamy supreme filling, and a layer of caramel and Texas pecans. Topped with real whipped cream and drizzled with chocolate sauce, caramel and pecans.",
+     "price": "$6.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Peanut Butter Cup Pie Slice Layers of our dark chocolate French Silk and chunky peanut butter cup silk inside our own, unique peanut graham cracker crust. Topped with real whipped cream, chocolate peanut butter cups and roasted peanuts, then drizzled with chocolate ganache and caramel.",
+     "price": "$6.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Country Apple Pie Slice Sweet, crisp Michigan Northern Spy apples seasoned to perfection with Saigon cinnamon and baked in our flaky, award-winning pastry crust.",
+     "price": "$6.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "No-Sugar-Added Apple Pie Slice Sweet, crisp Michigan Northern Spy apples seasoned to perfection with Saigon cinnamon and baked in our flaky, award-winning pastry crust. Made with NutraSweet®",
+     "price": "$6.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cherry Pie Slice Juicy, tart Michigan red cherries inside our award-winning pastry crust.",
+     "price": "$6.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Triple Berry Pie Slice Tart raspberries, plump, wild Maine blueberries, and juicy Pacific Northwest blackberries blend together to create a pie that's bursting with flavor.",
+     "price": "$6.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Rhubarb Pie Slice It's a marriage of sweetness and tartness as strawberries and rhubarb come together to form a most perfect pie.",
+     "price": "$6.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemon Supreme Pie Slice Tangy lemon filling over cool, creamy supreme filling inside our flaky, golden pie crust, then topped with real whipped cream.",
+     "price": "$6.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Peach Lattice Pie Slice Deliciously sweet, tree-ripened peaches piled high inside our delectably flaky lattice crust and baked to perfection.",
+     "price": "$6.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York-Style Cheesecake Slice A rich and creamy New York-style cheesecake baked inside a honey-graham crust.",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carrot Cake Slice Two-layer cake with shredded carrots, pineapple, sweetened coconut and pecan pieces, covered in cream cheese frosting and garnished with walnuts.",
+     "price": "$9.39",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "A La Carte",
+   "items": [
+    {
+     "name": "Breakfast Sides",
+     "price": "$3.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kids",
+   "items": [
+    {
+     "name": "French Toast Grilled French toast sprinkled with powdered sugar, served with syrup.",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Belgian Waffle Half of a Belgian waffle served with syrup.",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Clucker Dunkers Crispy chicken tenders served with ranch dressing.",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids' Crush Cheeseburger Quarter pound crush burger with American cheese, tomato and pickles.",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bucky's Mini-Pancakes Six mini-pancakes served with syrup.",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Junior Breakfast One fresh egg, choice of one strip of bacon or sausage link and toast with jelly.",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Funny Face Three buttermilk pancakes, one fresh egg, and a choice of two bacon strips, two sausage links, or one sausage patty.",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Cheese Sandwich Grilled cheese sandwich with melted American cheese.",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Beverages",
+     "price": "$2.59",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Beverages",
+   "items": [
+    {
+     "name": "Soft Drink fountain soda",
+     "price": "$5.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Juice",
+     "price": "$6.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Iced Coffee",
+     "price": "$6.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shakes",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Premium Roast Coffee",
+     "price": "$5.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Lemonade",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Iced Tea",
+     "price": "$5.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Chocolate",
+     "price": "$4.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Iced Tea & Lemonade",
+     "price": "$5.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemonade",
+     "price": "$5.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Tea",
+     "price": "$5.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Raspberry Iced Tea",
+     "price": "$5.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blueberry Pomegranate Limeade",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Limeade",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Decaf Coffee",
+     "price": "$5.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Milk",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Milk",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Family Meals",
+   "items": [
+    {
+     "name": "Build-Your-Own Breakfast Start with scrambled eggs, and then choose your potato, breakfast meat and bread. The following items are available: crispy hash browns or country potatoes, twelve bacon strips or sausage links, a combination of both or 4 chicken-fried steaks, and twelve buttermilk pancakes or twelve slices of French toast. (Serves 4 – 6)",
+     "price": "$48.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Big Breakfast Start with scrambled eggs, twelve bacon strips or sausage links or a combination of both, country potatoes, plus twelve buttermilk pancakes. (Serves 4 – 6)Substitutions not available on the Big Breakfast",
+     "price": "$50.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Roasted Turkey Hand-carved and served with cornbread stuffing, mashed potatoes and turkey gravy, and cranberry sauce. (Serves 4 – 6)",
+     "price": "$61.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pot Roast Served with mashed potatoes and brown gravy, and your choice of one additional side. (Serves 4 – 6)",
+     "price": "$65.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Fried Steak Smothered in country sausage gravy, served with mashed potatoes and gravy, and your choice of one additional side. (Serves 4 – 6)",
+     "price": "$48.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cobb Salad Grilled chicken breast, bacon, avocado, hard-boiled egg, tomato, crumbled Bleu cheese on mixed greens with your choice of dressing. (Serves 4)",
+     "price": "$41.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Locations",
+   "address": "See the brand site for restaurants and local prices",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Village Inn is a US restaurant chain. Prices below come from a 2026 menu-price capture (July 2026) and can vary by location."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (July 2026)",
+    "url": "https://fastfoodmenuprices.com/village-inn-menu-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.villageinn.com/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/village-inn-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/village-inn-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/village-inn-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/village-inn-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/village-inn-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/village-inn-menu-prices/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (neutral palette used)",
+   "official price list"
+  ]
+ }
+}

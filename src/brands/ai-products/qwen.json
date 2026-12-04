@@ -1,0 +1,276 @@
+{
+  "id": "qwen",
+  "domain": "ai-products",
+  "name": "Qwen",
+  "country": "China",
+  "site": "https://qwen.ai/",
+  "blurb": "Qwen offers comprehensive functionality spanning chatbot, image and video understanding, image generation, document processing, web search integration, tool utilization, and artifacts.",
+  "mode": "assistant",
+  "verified": "yes",
+  "note": "Screened 2026-12-01 bot UA: qwen.ai 200, chat.qwen.ai 200 SSR (model Qwen3.7-Plus, composer 'How can I help you?'), alicdn CDN images downloadable at 1590x954.",
+  "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#232326",
+    "mute": "#797B89",
+    "line": "#E1E3EA",
+    "card": "#F7F8FC",
+    "accent": "#082DFF",
+    "accentFg": "#FFFFFF",
+    "navBg": "#FFFFFF",
+    "navInk": "#232326",
+    "heroBg": "#F4F6FF",
+    "heroInk": "#232326",
+    "radius": "14px",
+    "font": "system-ui, ui-sans-serif, -apple-system, BlinkMacSystemFont, Inter, NotoSansHans, sans-serif",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "system-ui, ui-sans-serif, -apple-system, BlinkMacSystemFont, Inter, NotoSansHans, sans-serif"
+  },
+  "logo": {
+    "text": "Qwen",
+    "image": "/brandlogos/qwen.svg",
+    "wide": true,
+    "ratio": 3.75
+  },
+  "hero": {
+    "headline": "Ask Qwen, Know More",
+    "sub": "Qwen is an AI assistant for everyone, powered by the Qwen series models. It’s free to use, open to all, and ready to help with creativity, collaboration, and endless possibilities.",
+    "cta": "Try Qwen",
+    "ctaPage": "app",
+    "cta2": "Download",
+    "cta2Page": "download"
+  },
+  "home": {
+    "layout": "rows"
+  },
+  "nav": [
+    {
+      "label": "Research",
+      "page": "safety",
+      "go": "safety"
+    },
+    {
+      "label": "API Platform",
+      "page": "plans",
+      "go": "plans"
+    },
+    {
+      "label": "Download",
+      "page": "download",
+      "go": "download"
+    }
+  ],
+  "app": {
+    "product": "Qwen",
+    "space": "Qwen",
+    "membersLabel": "Members",
+    "prefix": "",
+    "composerPlain": true,
+    "composer": "How can I help you today?",
+    "models": [
+      {
+        "name": "Auto",
+        "note": ""
+      },
+      {
+        "name": "Qwen3.7-Plus",
+        "note": ""
+      },
+      {
+        "name": "Qwen4-Max",
+        "note": "Release 2026/11/16"
+      }
+    ],
+    "prompts": [
+      "Deep Research",
+      "Image Generation",
+      "Search",
+      "Web Dev"
+    ],
+    "groups": [
+      {
+        "label": "Recent",
+        "channels": [
+          {
+            "name": "deep-research",
+            "topic": "Deep Research",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "What is Qwen4-Max?",
+                "time": ""
+              },
+              {
+                "author": "Qwen",
+                "role": "",
+                "text": "Today, we are introducing Qwen4-Max, your new AI teammate for work, creativity, and discovery. Qwen4-Max is built on the new Qwen4 architecture, with a 2.4-trillion-parameter backbone, native vision capabilities, and a one-million-token context window.",
+                "time": ""
+              },
+              {
+                "author": "You",
+                "role": "",
+                "text": "How big is the context window?",
+                "time": ""
+              },
+              {
+                "author": "Qwen",
+                "role": "",
+                "text": "Native vision capabilities and a one-million-token context window.",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "image-generation",
+            "topic": "Image Generation",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "Which Qwen image model is open source?",
+                "time": ""
+              },
+              {
+                "author": "Qwen",
+                "role": "",
+                "text": "We are excited to open-source Qwen-Image-2.1, an image model in the Qwen family that balances generation quality, inference efficiency, and cost. Qwen-Image-2.1 unifies text-to-image generation and image editing in a single model, with just 7B parameters in its visual generation component and native support for generating and editing transparent images.",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "search",
+            "topic": "Search",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "What can Qwen do?",
+                "time": ""
+              },
+              {
+                "author": "Qwen",
+                "role": "",
+                "text": "Qwen offers comprehensive functionality spanning chatbot, image and video understanding, image generation, document processing, web search integration, tool utilization, and artifacts.",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "web-dev",
+            "topic": "Web Dev",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "Is the Qwen API compatible with the OpenAI API?",
+                "time": ""
+              },
+              {
+                "author": "Qwen",
+                "role": "",
+                "text": "Qwen API, which uses an API format compatible with the OpenAI API.",
+                "time": ""
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": []
+  },
+  "features": [
+    {
+      "title": "Image Generation",
+      "body": "We are excited to open-source Qwen-Image-2.1, an image model in the Qwen family that balances generation quality, inference efficiency, and cost. Qwen-Image-2.1 unifies text-to-image generation and image editing in a single model.",
+      "v": true,
+      "image": "/brandimg/qwen/imggen.webp"
+    },
+    {
+      "title": "Multimodal Understanding",
+      "body": "Today, we are launching Qwen3.8-Omni-Flash, our next-generation native omnimodal model. Its core objective is to strengthen agent capabilities in real-world productivity scenarios.",
+      "v": true,
+      "image": "/brandimg/qwen/multimodal.webp"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Qwen",
+      "price": "Free",
+      "per": "",
+      "blurb": "Qwen is an AI assistant for everyone, powered by the Qwen series models.",
+      "feats": [
+        "Chatbot",
+        "Image and video understanding",
+        "Image generation",
+        "Document processing",
+        "Web search integration",
+        "Tool utilization",
+        "Artifacts"
+      ],
+      "cta": "Try Qwen",
+      "v": true
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qwen4-Max",
+      "a": "Release 2026/11/16. Today, we are introducing Qwen4-Max, your new AI teammate for work, creativity, and discovery. Qwen4-Max is built on the new Qwen4 architecture, with a 2.4-trillion-parameter backbone, native vision capabilities, and a one-million-token context window."
+    },
+    {
+      "q": "Qwen-Image-2.1",
+      "a": "Open-Source 2026/09/20. We are excited to open-source Qwen-Image-2.1, an image model in the Qwen family that balances generation quality, inference efficiency, and cost, with just 7B parameters in its visual generation component and native support for generating and editing transparent images."
+    },
+    {
+      "q": "Qwen3.8-LiveTranslate",
+      "a": "2026/09/18. Qwen3.8-LiveTranslate rebuilds real-time simultaneous interpretation with an Interleave architecture, improving faithfulness, fluency, and conciseness across the board, while average lagging (LAAL) drops from 2.8 seconds to 2.3 seconds."
+    },
+    {
+      "q": "Qwen3.8-Omni-Flash",
+      "a": "Today, we are launching Qwen3.8-Omni-Flash, our next-generation native omnimodal model, advancing omnimodal models from understanding omnimodal content to planning tasks, calling tools, and completing creative work."
+    }
+  ],
+  "communities": [],
+  "download": [
+    {
+      "platform": "Phone",
+      "note": "Designed for mobile devices, offering better experience and more features"
+    },
+    {
+      "platform": "Desktop",
+      "note": "Use Qwen on your phone or desktop."
+    }
+  ],
+  "about": {
+    "title": "Research",
+    "body": "Today, we are introducing Qwen4-Max, your new AI teammate for work, creativity, and discovery."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Home page: hero 'Ask Qwen, Know More', chips, cards, model announcements, feature covers",
+        "url": "https://qwen.ai/"
+      },
+      {
+        "what": "Product shell: model Qwen3.7-Plus, composer greeting, Log in / Sign up, meta description",
+        "url": "https://chat.qwen.ai/"
+      },
+      {
+        "what": "Qwen logo SVG (dark lockup)",
+        "url": "https://assets.alicdn.com/g/qwenweb/qwen-chat-fe/0.3.55/static/images/qwen-logo.svg"
+      },
+      {
+        "what": "Feature covers 1590x954 (Image Generation, Search, Multimodal Understanding)",
+        "url": "https://img.alicdn.com/imgextra/i1/O1CN01nxZmSz1KIAbU3JDNG_!!6000000001140-2-tps-1590-954.png"
+      },
+      {
+        "what": "Fidelity: accent #082DFF and ink/mute/line hexes from qwen.ai main.css (#082DFF 18x, ink #232326, mute #797B89, line #E1E3EA, card #F7F8FC); font = verbatim body stack from qwen.ai/chat.qwen.ai CSS (system-ui, ui-sans-serif, -apple-system, BlinkMacSystemFont, Inter, NotoSansHans, sans-serif); structure mirrors qwen.ai home + chat.qwen.ai app shell",
+        "url": "https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.93/css/main.css"
+      }
+    ],
+    "missing": [
+      "Font file: none needed - site uses a system-ui/Inter fallback stack verbatim; Inter is SIL OFL if a build later embeds it"
+    ]
+  }
+}

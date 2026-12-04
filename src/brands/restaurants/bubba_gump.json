@@ -1,0 +1,518 @@
+{
+ "id": "bubba_gump",
+ "domain": "restaurants",
+ "name": "Bubba Gump Shrimp Co.",
+ "country": "US",
+ "site": "https://www.bubbagump.com/",
+ "blurb": "Bubba Gump Shrimp Co.: Forrest Gump-themed seafood restaurants - shrimp every way, po'boys and gumbo.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://realmenuprices.com/bubba-gump-menu-prices/ (Updated November 2026) — realmenuprices.com), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#44403c",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#eef2f2",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "BUBBA GUMP"
+ },
+ "hero": {
+  "headline": "Shrimp is the fruit of the sea",
+  "sub": "Peel n' eat shrimp, po'boys, gumbo and crab cakes.",
+  "cta": "Order now",
+  "cta2": "Find a location"
+ },
+ "categories": [
+  {
+   "title": "Menu",
+   "items": [
+    {
+     "name": "Mama Gumps Garlic Bread Basket",
+     "price": "$5.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Popcorn Shrimp",
+     "price": "$9.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Traditional Shrimp Cocktail",
+     "price": "$13.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Forrests Crab Cakes",
+     "price": "$18.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Run Across America Sampler",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crab Stuffed Mushrooms",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bubbas Far Out Dip",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bubbas Far Out Dip with Tender Shrimp",
+     "price": "$10.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp Shack Mac & Cheese",
+     "price": "$10.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimpers Net Catch",
+     "price": "$2.30",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimpers Net Catch - Pound",
+     "price": "$13.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Crab Dip",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cajun Shrimp",
+     "price": "$10.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Frizzled Onion Strings",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seafood Hush Pups",
+     "price": "$9.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mama Blues Seafood Gumbo",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Old Fashioned New England Clam Chowder",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Caesar Salad",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "BLT Shrimp Salad",
+     "price": "$14.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pear & Berry Salad",
+     "price": "$1.30",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Soup & Salad Combo",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp Po Boy",
+     "price": "$13.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dixie Fishwich",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Forrests Crab Cake Sandwich",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Texas Cajun Chicken Sandwich",
+     "price": "$12.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Cordon Bleu Sandwich",
+     "price": "$12.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Veggie Mushroom Burger",
+     "price": "$21.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "1/2 lb. All-American Burgers & Fries",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Forrests Seafood Feast",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bubbas After the Storm Bucket of Boat Trash",
+     "price": "$20.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Captains Fish & Chips",
+     "price": "$3.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mamas Southern Fried Chicken",
+     "price": "$17.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Jambalaya",
+     "price": "$17.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dixie Style Baby Back Ribs",
+     "price": "$21.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lt. Dans Surf & Turf",
+     "price": "$24.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Certified Angus Top Sirloin",
+     "price": "$22.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Forrests Surf & Turf",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Forrests Surf & Turf",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Jennys Catch with Lobster Butter Sauce",
+     "price": "$18.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Salmon & Veggie Skillet",
+     "price": "$19.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bourbon Street Mahi Mahi",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chipotle Crusted Tilapia",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Accidental Fish & Shrimp",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mama Blues Southern Charmed Fried Shrimp (Small)",
+     "price": "$15.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mama Blues Southern Charmed Fried Shrimp (Medium)",
+     "price": "$17.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mama Blues Southern Charmed Fried Shrimp (Large)",
+     "price": "$19.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Im Stuffed Shrimp",
+     "price": "$18.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lt. Dans Drunken Shrimp",
+     "price": "$17.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp New Orleans",
+     "price": "$18.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dumb Luck Coconut Shrimp",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seafood Pasta",
+     "price": "$18.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Of Course We Have Scampi",
+     "price": "$18.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimpers Heaven",
+     "price": "$21.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Net Catch Entree",
+     "price": "$21.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp & Veggie Skewers",
+     "price": "$18.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bubbas Far Out Dip",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Frizzled Onion Strings",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hush Pups",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Popcorn Shrimp",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Greenbow Tenders",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cajun Shrimp",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Fries",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Boat Size Basket o Fries",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Skewer of Shrimp",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mashed Potatoes",
+     "price": "$3.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "House or Caesar Salad",
+     "price": "$5.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steamed Broccoli",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Alabama Brownie",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Best of the Best Sampler the Hook, Line and Sinker",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mamas Best Strawberry Shortcake with Mamas Homemade Biscuits",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mamas Best Strawberry Shortcake",
+     "price": "$7.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Key Lime Pie",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Chip Cookie Sundae",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mamas Bread Pudding",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "US locations",
+   "address": "Seafood restaurants across the US and worldwide",
+   "hours": "See bubbagump.com for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Bubba Gump Shrimp Co. is a seafood restaurant chain inspired by the film Forrest Gump."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (Nov 2026 capture)",
+    "url": "https://realmenuprices.com/bubba-gump-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://realmenuprices.com/bubba-gump-menu-prices/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (neutral palette used)",
+   "full location list",
+   "hero photo"
+  ]
+ }
+}

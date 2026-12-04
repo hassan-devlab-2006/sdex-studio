@@ -1,0 +1,407 @@
+{
+  "id": "jumbo",
+  "domain": "supermarket",
+  "name": "Jumbo",
+  "country": "Netherlands",
+  "site": "https://www.jumbo.com/",
+  "blurb": "Boodschappen bestellen",
+  "currency": "EUR",
+  "verified": "yes",
+  "note": "Products, EUR prices, details and photos from jumbo.com category and product pages fetched on 2026-12-01 with the ForgeBot user agent; logo is Jumbo's own inline svg; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#fbf8ee",
+    "ink": "#161616",
+    "mute": "#5f5a48",
+    "line": "#e8e1c8",
+    "card": "#ffffff",
+    "accent": "#161616",
+    "accentFg": "#eeb717",
+    "navBg": "#ffffff",
+    "navInk": "#161616",
+    "heroBg": "#eeb717",
+    "heroInk": "#161616",
+    "deal": "#d4161c",
+    "stock": "#2e7d32",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Jumbo The Sans",
+    "fontFallback": "Figtree, Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "text": "Jumbo",
+    "image": "/brandlogos/jumbo.svg"
+  },
+  "hero": {
+    "headline": "Boodschappen bestellen",
+    "sub": "De 7 Zekerheden van Jumbo.",
+    "cta": "Aanbiedingen",
+    "cta2": "Groente & fruit"
+  },
+  "departments": [
+    {
+      "title": "Brood & gebak",
+      "products": [
+        {
+          "name": "Fijn Volkoren Half",
+          "price": "€0.99",
+          "desc": "Dit brood bevat 7,6 g voedingsvezels per 100 g. Ingrediënten: volkorenTARWEmeel, water, bakkersgist, TARWEgluten, bakkerszout, volkoren moutmeel (GERST, TARWE), emulgator: lecithinen, geïnactiveerd TARWEdesempoeder, enzymen (TARWE), meelverbeteraar: E300. Bewaren: Droog en donker bewaren. Herkomst: Nederland. €2.48 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/bro05.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-fijn-volkoren-half-779500STK"
+        },
+        {
+          "name": "Kaiserbroodjes 4 Stuks",
+          "price": "€0.46",
+          "desc": "Dit brood bevat 2,4 g voedingsvezels per 100 g. Ingrediënten: TARWEbloem, water, bakkersgist, gejodeerd zout, geïnactiveerd roggezuurdesem (ROGGEbloem, water, startercultuur), rijstmeel, TARWEmoutmeel, meelverbeteraar: E300. Bewaren: Koel, droog en donker bewaren. Na openen nog 2 dagen houdbaar in de koelkast (max. 7°C). 200 g, €2.30 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/bro04.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-kaiserbroodjes-4-stuks-188501PAK"
+        },
+        {
+          "name": "Roomboter Croissant 4 Stuks",
+          "price": "€1.45",
+          "desc": "Dit product bevat 1,3 g voedingsvezels per 100 g. Ingrediënten: TARWEbloem, roomboter 25,2% (MELK), glucose-fructosestroop, water, gist, zuurdesem (water, TARWEbloem, startercultuur [speltTARWE]), suiker, gejodeerd zout, raapzaadolie. Bewaren: Koel, droog en donker bewaren. Na openen nog 2 dagen houdbaar in de koelkast (max. 7°C). Herkomst: Nederland. 180 g, €0.36 per stuk.",
+          "v": true,
+          "image": "/brandimg/jumbo/bro12.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-roomboter-croissant-4-stuks-188503PAK"
+        },
+        {
+          "name": "Waldkorn Volkoren Brood Half",
+          "price": "€1.39",
+          "desc": "Ingrediënten: volkorenTARWEmeel 46%, water, TARWEgluten, SOJAstukjes, volkorenROGGEmeel 2,7%, bakkersgist, lijnzaad 2,2%, zonnebloempitten 1,9%, HAVERkorrels 1,7%, volkoren moutmeel (GERST 1,2%, TARWE 0,4%). Bewaren: Droog en donker bewaren. Herkomst: Nederland. €2.78 per stuk.",
+          "v": true,
+          "image": "/brandimg/jumbo/bro10.webp",
+          "url": "https://www.jumbo.com/producten/waldkorn-volkoren-brood-half-779542STK"
+        }
+      ]
+    },
+    {
+      "title": "Groente & fruit",
+      "products": [
+        {
+          "name": "Jumbo Dole Bananen 5 Stuks",
+          "price": "€1.99",
+          "desc": "€0.40 per stuk.",
+          "v": true,
+          "image": "/brandimg/jumbo/agf01.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-dole-bananen-5-stuks-532148ZK"
+        },
+        {
+          "name": "Jumbo Broccoli 500 g",
+          "price": "€1.35",
+          "desc": "€2.70 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/agf06.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-broccoli-500-g-479521STK"
+        },
+        {
+          "name": "Jumbo Bloemkool",
+          "price": "€1.79",
+          "desc": "€1.79 per stuk.",
+          "v": true,
+          "image": "/brandimg/jumbo/agf09.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-bloemkool-302249STK"
+        },
+        {
+          "name": "Jumbo Jonagold Appels 1,5 kg",
+          "price": "€1.95",
+          "desc": "Van volzoet tot friszuur; elk ras heeft zijn eigen smaak en bite. Daarom heeft Jumbo haar appels met behulp van kleuren ingedeeld. Zo heb je jouw favoriete appel snel te pakken. Niet alle varianten zijn jaarrond verkrijgbaar. Ingrediënten: appel.. Bewaren: Na aankoop bewaren in de koelkast. 1.5 KG, €1.30 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/agf20.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-jonagold-appels-1,5-kg-772466ZK"
+        }
+      ]
+    },
+    {
+      "title": "Vlees",
+      "products": [
+        {
+          "name": "Jumbo Braadworst Varken 390 g",
+          "price": "€2.65",
+          "desc": "Ingrediënten: varkensvlees Beter Leven 1 ster 82,5%, eiwitbinding 7,6% (water, tuinboneneiwitisolaat 1,1%, raapzaadolie, geleermiddel: E401), varkensdarm, water, zout, varkenseiwit, gefractioneerd erwtenmeel. Bewaren: Zo spoedig mogelijk na aankoop consumeren, uiterlijk op de vermelde houdbaarheidsdatum, mits gekoeld bewaard (max. 7°C). 390 g, €6.79 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/vlv07.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-braadworst-varken-390-g-412061BAK"
+        },
+        {
+          "name": "Jumbo Varkens Saucijzen 10 Stuks",
+          "price": "€6.09",
+          "desc": "Ingrediënten: Varkensvlees Beter Leven 1 ster 91,6%, varkensdarm, water, zout, specerijen (paprikapoeder, gember, witte peper, foelie, kardemom, chilipeper, fenegriekzaad), citrusextract, zonnebloemolie, azijn. Bewaren: Gekoeld bewaren (max. 7°C). 800 g, €7.61 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/vlv05.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-varkens-saucijzen-10-stuks-163322TRA"
+        },
+        {
+          "name": "Jumbo Rundervink 4 Stuks",
+          "price": "€5.98",
+          "desc": "Ingrediënten: rundvlees 70,5%, eiwitbinding 10,2% (water, tuinboneneiwitisolaat 1,5%, raapzaadolie, geleermiddel: E401), water, paneermeel (TARWEbloem, zout, gist), rundereiwit, gefractioneerd erwtenmeel, zeezout. Bewaren: Gekoeld bewaren (max. 7°C). Zo spoedig mogelijk na aankoop consumeren, uiterlijk op de vermelde houdbaarheidsdatum, mits gekoeld bewaard (max. 7°C). 400 g, €14.95 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/vlv18.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-rundervink-4-stuks-684613TRA"
+        },
+        {
+          "name": "Jumbo Angus Burger Premium Rundvlees 2 Stuks",
+          "price": "€4.39",
+          "desc": "Ingrediënten: Rundvlees 81,5%, eiwitbinding 9,1% (water, tuinboneneiwit 1,3%, raapzaadolie, geleermiddel: E401), water, zout, zeezout, gedroogde groenten (ui, tomaat, knoflook), gistextract. Bewaren: Zo spoedig mogelijk na aankoop consumeren uiterlijk op de vermelde houdbaarheidsdatum mits gekoeld bewaard (max. 7°C). Te gebruiken tot en met: zie bovenetiket. 200 g, €21.95 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/vlv22.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-angus-burger-premium-rundvlees-2-stuks-680651TRA"
+        }
+      ]
+    },
+    {
+      "title": "Zuivel",
+      "products": [
+        {
+          "name": "Jumbo Verse Halfvolle Melk 1 L",
+          "price": "€1.29",
+          "desc": "Halfvolle melk, lekker en gezond! Halfvolle melk is van nature rijk aan calcium en eiwit. Calcium is van belang voor het behoud van sterke botten en sterke tanden en eiwitten voor het herstel van de spieren na fysieke inspanning. Ingrediënten: Halfvolle MELK. Bewaren: Gekoeld bewaren (max. 7°C). Na openen beperkt houdbaar. 1 L, €1.29 per l.",
+          "v": true,
+          "image": "/brandimg/jumbo/zui01.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-verse-halfvolle-melk-1-l-498518PAK"
+        },
+        {
+          "name": "Jumbo Yoghurt Griekse Stijl Naturel 10% Vet 1KG",
+          "price": "€1.55",
+          "desc": "Lekker creamy! Lekker als ontbijt met noten en honing of voor het maken van tzatziki. Yoghurt Griekse stijl is dikgeroerd en lekker vol en romig van smaak. Ingrediënten: Yoghurt (MELK). Bewaren: Ten minste houdbaar tot en met: zie deksel. Na deze datum: kijk, ruik, proef.  Gekoeld bewaren (max. 7°C). Na openen beperkt houdbaar. 1000 g, €1.55 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/zui09.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-yoghurt-griekse-stijl-naturel-10-vet-1kg-293850EM"
+        },
+        {
+          "name": "Jumbo Franse Kwark Mager 1000 g",
+          "price": "€1.59",
+          "desc": "Kwark is een ideale basis voor je ontbijt, toetje of tussendoortje. Daarnaast is kwark uitermate geschikt om taarten mee te maken. Ook lekker: fruit met kwark! Met Jumbo kwark is het elke dag puur genieten! Ingrediënten: Magere kwark (MELK). Bewaren: Gekoeld bewaren (max. 7°C). Na openen beperkt houdbaar. 1000 g, €1.59 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/zui21.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-franse-kwark-mager-1000-g-394270CUP"
+        },
+        {
+          "name": "Jumbo Goed Begin 500 g",
+          "price": "€0.92",
+          "desc": "Ingrediënten: Water, plantaardige oliën (zonnebloem 15,2%, raapzaad 6%, lijnzaad 4,8%, palm, palmpit, geheel geharde palmpit, geheel geharde palm), mineraal: calciumzouten van orthofosforzuur. Bewaren: Ten minste houdbaar tot en met: zie deksel. Gekoeld bewaren (max. 7℃). Herkomst: Nederland. 500 g, €1.84 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/zui03.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-goed-begin-500-g-383449CUP"
+        }
+      ]
+    },
+    {
+      "title": "Diepvries",
+      "products": [
+        {
+          "name": "Jumbo Aardappel Kroketjes 600 g",
+          "price": "€0.95",
+          "desc": "Ingrediënten: Aardappel 80,2%, gedroogde aardappel, zonnebloemolie 8,7%, zout, dextrose, aardappelzetmeel, stabilisator: E464, specerijen (uienpoeder, kurkuma), kruidenextract (peper, ui, nootmuskaat, zout. Bewaren: -6°C (*): 1 week/weken. Na ontdooiing niet opnieuw invriezen. -12°C (**): 1 maand/maanden. Na ontdooiing niet opnieuw invriezen. 600 g, €1.58 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/dvr01.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-aardappel-kroketjes-600-g-612604ZK"
+        },
+        {
+          "name": "Jumbo Kip Nuggets 500 g",
+          "price": "€2.99",
+          "desc": "Ingrediënten: Kippenseparatorvlees 54%, TARWEbloem, maïsmeel, water, raapzaadolie, TARWEgluten, TARWEzetmeel, zout, rijsmiddelen: E450 en E500, specerijen (zwarte peper, witte peper), natuurlijk aroma (SELDERIJ). Bewaren: Ten minste houdbaar tot en met: zie zijkant.  In de koelkast (max. 7°C): 1 dag. In het vriesvak of de diepvriezer: * -6°C: 1 week. ** -12°C: 1 maand. 500 g, €5.98 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/dvr04.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-kip-nuggets-500-g-477239DS"
+        },
+        {
+          "name": "Jumbo Pizza Salami 320 g",
+          "price": "€2.49",
+          "desc": "Nog even in de oven en smullen maar... krokant tot de laatste punt! Pizza met de authentieke krokante bodem zoals de Italiaanse pizza bakkers het ooit bedoeld hebben. Ingrediënten: TARWEbloem, tomatenpuree, salami 12,2% (varkensvlees, varkensvet, zout, specerijenextract [knoflook, witte peper], dextrose, glucosestroop, specerijen [koriander, foelie, nootmuskaat], suiker. Bewaren: Ten minste houdbaar tot en met: zie zijkant. In de koelkast (max 7°C): 1 dag. In het vriesvak of de diepvriezer: * -6 °C: 1 week. ** -12 °C: 2 weken. 320 g, €7.78 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/dvr21.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-pizza-salami-320-g-73888DS"
+        },
+        {
+          "name": "Jumbo Patat Frites 1kg",
+          "price": "€1.48",
+          "desc": "De aardappel De aardappel is vanuit Zuid-Amerika naar Europa gebracht door Spaanse ontdekkingsreizigers. Waarschijnlijk nam Diego de Amalya de eerste plant in 1536 mee uit Peru of Chili. Deze aardappel werd chunu genoemd. Ingrediënten: Aardappel 97%, zonnebloemolie 3%. Bewaren: Ten minste houdbaar tot en met Zie achterzijde. In de koelkast: 1 dag. In het vriesvak of de diepvriezer:  * -6°C: 1 week. ** -12°C: 1 maand. 1000 g, €1.48 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/dvr03.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-patat-frites-1kg-180726ZK"
+        }
+      ]
+    },
+    {
+      "title": "Frisdrank",
+      "products": [
+        {
+          "name": "Jumbo Sinas 1,5 L",
+          "price": "€0.67",
+          "desc": "Ingrediënten: Koolzuurhoudend water, suiker, sinaasappelsap uit concentraat 4%, voedingszuren: citroenzuur en appelzuur, zuurteregelaar: E331, zoetstoffen: cyclamaten, acesulfaam-K en sucralose, antioxidant: E300. Bewaren: Koel, droog en donker bewaren. Na openen gekoeld bewaren (max. 7°C) en beperkt houdbaar. 1.5 L, €0.45 per l.",
+          "v": true,
+          "image": "/brandimg/jumbo/fri03.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-sinas-1,5-l-634973FLS"
+        },
+        {
+          "name": "Jumbo Cola Zero Sugar 1,5 L",
+          "price": "€0.87",
+          "desc": "Koolzuurhoudende frisdrank met colasmaak, met zoetstoffen Echte smaak, geen suiker! Jumbo Cola zit bomvol vertrouwde cola smaak maar bevat geen suiker. Net zo lekker en natuurlijk dorstlessend. Proossssst! Ingrediënten: Koolzuurhoudend water, kleurstof: E150d, voedingszuren: E338 en citroenzuur, zoetstoffen: aspartaam^1 en acesulfaam-K, zuurteregelaar: E331, conserveermiddel: E211, stabilisator: E414, cafeïne. Bewaren: Ten minste houdbaar tot en met: zie bovenzijde. Koel, droog en donker bewaren. Na openen gekoeld bewaren (max. 7°C) en beperkt houdbaar. Herkomst: Nederland. 1.5 L, €0.58 per l.",
+          "v": true,
+          "image": "/brandimg/jumbo/fri10.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-cola-zero-sugar-1,5-l-427785FLS"
+        },
+        {
+          "name": "Jumbo Sinaasappel Sap 1,5 L",
+          "price": "€1.14",
+          "desc": "Ingrediënten: Sinaasappelsap uit concentraat, vitamine: C. Bewaren: Koel en droog bewaren. Na openen gekoeld bewaren (max. 7°C) en beperkt houdbaar. Herkomst: Nederland. 1.5 L, €0.76 per l.",
+          "v": true,
+          "image": "/brandimg/jumbo/fri09.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-sinaasappel-sap-1,5-l-658844PAK"
+        },
+        {
+          "name": "Jumbo Tintelfris Appel-Perzik 1,5L",
+          "price": "€1.09",
+          "desc": "Geniet van de smaak van appel en perzik in een spetterend geheel met een klein beetje koolzuur! Ingrediënten: Licht koolzuurhoudend water, vruchtensap uit concentraat (appel 1%, perzik 1%), voedingszuur: citroenzuur, natuurlijke aroma's, zuurteregelaar: E331, zoetstof: sucralose. Bewaren: Koel en droog bewaren. Na openen gekoeld bewaren (max. 7°C) en beperkt houdbaar. Herkomst: Nederland. 1.5 L, €0.73 per l.",
+          "v": true,
+          "image": "/brandimg/jumbo/fri04.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-tintelfris-appel-perzik-1,5l-592435PAK"
+        }
+      ]
+    },
+    {
+      "title": "Koffie & thee",
+      "products": [
+        {
+          "name": "Jumbo's Beste Koffiebonen Aroma 1 kg",
+          "price": "€14.99",
+          "desc": "Zetadvies: volg nauwlettend de instructies van uw koffiezetapparaat. Voor een goede koffie adviseren wij 6-8 gram bonen en 110 ml water te gebruiken. Ingrediënten: Koffiebonen (Arabica, Robusta). Bewaren: Droog en donker bewaren. Ten minste houdbaar tot en met: zie onderzijde. Herkomst: Nederland. 1 kg, €14.99 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/kof12.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-s-beste-koffiebonen-aroma-1-kg-637316ZK"
+        },
+        {
+          "name": "Jumbo's Dolce Koffiebonen 500 g",
+          "price": "€9.99",
+          "desc": "Wat lichter gebrand voor een zachte, complexe smaak bijzonder lekker als lungo. Ingrediënten: Koffiebonen¹ (Arabica). ¹Rainforest Alliance Certified. Lees meer op ra.org. Bewaren: Na openen goed afsluiten en op een donkere plaats bewaren. 500 g, €19.98 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/kof03.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-s-dolce-koffiebonen-500-g-711243ZK"
+        },
+        {
+          "name": "Douwe Egberts Aroma Rood Filterkoffie 500 g",
+          "price": "€9.59",
+          "desc": "Douwe Egberts Aroma Rood is met zijn ronde, harmonieuze smaak en geurige karakteristieke aroma al jaren een begrip in Nederland. Je vertrouwde Douwe Egberts koffie sinds 1753. Bewaren: De koffie smaakt het beste tot 2 weken na opening als je deze koel en droog bewaart in de dichtgevouwen, originele verpakking. Herkomst: Nederland. 500 g, €19.18 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/kof07.webp",
+          "url": "https://www.jumbo.com/producten/douwe-egberts-aroma-rood-filterkoffie-500-g-220752PAK"
+        },
+        {
+          "name": "NESQUIK Chocoladepoeder 500 g",
+          "price": "€4.19",
+          "desc": "NESQUIK® maakt je melk wakker met heerlijke cacao en vitamine D wat bijdraagt tot de instandhouding van normale botten en de normale werking van het immuunsysteem. NESQUIK® maakt van melk een uniek verwenmoment! Ingrediënten: suiker, mager cacaopoeder* (23%), emulgator (SOJAlecithine), zout, vitaminen (C, D), natuurlijk aroma, kaneel *Rainforest Alliance gecertificeerd. Meer informatie op ra.org.. Bewaren: Bewaren op een koele en droge plaats. Herkomst: Frankrijk. €8.38 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/kof29.webp",
+          "url": "https://www.jumbo.com/producten/nesquik-chocoladepoeder-500-g-685904DS"
+        }
+      ]
+    },
+    {
+      "title": "Conserven",
+      "products": [
+        {
+          "name": "Jumbo Tomatensoep met Soepballetjes 800ML",
+          "price": "€1.48",
+          "desc": "Tip Voeg wat room toe aan je soep voor een zachte romige smaak. Ingrediënten: Tomatenpuree 50%, water, tomaten 9,2%, gekookte vermicelli 8,5% (water, harde TARWEGRIES, vrije uitloopEIwitpoeder), soepballen 4,7% (varkensvlees Beter Leven 1 ster 3,2%. Bewaren: Ten minste houdbaar tot einde: zie onderzijde. Na deze datum: kijk, ruik, proef. Na openen gekoeld bewaren (max. Herkomst: Nederland. 800 ml, €1.85 per l.",
+          "v": true,
+          "image": "/brandimg/jumbo/con09.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-tomatensoep-met-soepballetjes-800ml-517741BLK"
+        },
+        {
+          "name": "Jumbo Tomatenketchup 500ML",
+          "price": "€0.46",
+          "desc": "Ingrediënten: Water, tomaat (25% tomatenconcentraat), suiker, alcoholazijn, gemodificeerd maïszetmeel, zout en gemengde specerijen. Voor 100 g tomatenketchup is 148 g tomaat gebruikt. Bewaren: Voor de opslag zijn geen speciale omstandigheden nodig, vermijd alleen stoten, vochtigheid en plotselinge temperatuurschommelingen. Herkomst: Spanje. 560 g, €0.92 per l.",
+          "v": true,
+          "image": "/brandimg/jumbo/con16.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-tomatenketchup-500ml-222818FLS"
+        },
+        {
+          "name": "Jumbo Mayonaise Romig 650 ml",
+          "price": "€0.45",
+          "desc": "Ingrediënten: Raapzaadolie 68,3%, water, azijn, vrije uitloopEIgeel 5%, suiker, mosterd (water, MOSTERDzaad, azijn, kurkuma), zout, conserveermiddel: E202, verdikkingsmiddel: E415, kleurstof: carotenen. Bewaren: Na openen gekoeld bewaren (max. 7℃). Herkomst: Nederland. 650 ml, €0.69 per l.",
+          "v": true,
+          "image": "/brandimg/jumbo/con11.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-mayonaise-romig-650-ml-535580POT"
+        },
+        {
+          "name": "Jumbo Pastasaus Traditioneel 510 g",
+          "price": "€0.71",
+          "desc": "Ingrediënten: Tomaat (tomaat 37%, voedingszuur: citroenzuur), water, geconcentreerde tomatenpuree 12,7%, gemodificeerd maïszetmeel, ui, suiker, raapzaadolie, basilicum, specerijen (uienpoeder, knoflookpoeder). Bewaren: Koel en droog bewaren. Na openen gekoeld bewaren (max. 7°C) en beperkt houdbaar. 510 g, €1.39 per kg.",
+          "v": true,
+          "image": "/brandimg/jumbo/con13.webp",
+          "url": "https://www.jumbo.com/producten/jumbo-pastasaus-traditioneel-510-g-646183POT"
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Veghel",
+      "Tilburg",
+      "Amsterdam",
+      "Rotterdam"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Jumbo",
+      "address": "Veghel, Netherlands",
+      "detail": "First store opened 18 October 1979 in Tilburg"
+    }
+  ],
+  "about": {
+    "title": "Over Jumbo",
+    "body": "Jumbo is a supermarket chain in the Netherlands and Belgium. It is part of the privately owned Van Eerd Group, a grocery wholesale company established in 1921. The first Jumbo opened on 18 October 1979 in a former church building in Tilburg, and the chain is headquartered in Veghel. With about 740 stores it is the second largest supermarket chain in the Netherlands."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, EUR prices, details and photos",
+        "url": "https://www.jumbo.com/producten/"
+      },
+      {
+        "what": "Logo",
+        "url": "https://www.jumbo.com/"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Jumbo_(supermarket)"
+      }
+    ],
+    "missing": [
+      "Font: Jumbo The Sans is the site's proprietary typeface, so no files are shipped; Figtree is the closest open match, next in the font stack."
+    ]
+  },
+  "labels": {
+    "shop": "Winkelen",
+    "about": "Over Jumbo",
+    "signIn": "Inloggen",
+    "cart": "Winkelwagen",
+    "viewProduct": "Bekijk product",
+    "addToCart": "In winkelwagen",
+    "buyNow": "Nu bestellen",
+    "shopByDept": "Winkelen per categorie",
+    "featured": "Uitgelichte producten",
+    "shopAll": "Alles bekijken",
+    "viewCart": "Bekijk winkelwagen",
+    "itemsInCart": "artikelen in je winkelwagen",
+    "backToResults": "Terug naar resultaten",
+    "moreAbout": "Meer over",
+    "products": "producten",
+    "privacy": "Privacyverklaring",
+    "terms": "Voorwaarden",
+    "specs": "Productinformatie",
+    "specCol": "Kenmerk",
+    "valueCol": "Waarde",
+    "search": "Welke boodschappen zoek je?"
+  },
+  "nav": [
+    {
+      "label": "Producten",
+      "go": "shop"
+    }
+  ]
+}

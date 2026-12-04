@@ -1,0 +1,499 @@
+{
+ "id": "lemmy",
+ "family": "social",
+ "layout": "forum",
+ "name": "Lemmy",
+ "country": "Netherlands",
+ "site": "https://join-lemmy.org",
+ "blurb": "A decentralised discussion platform for communities.",
+ "verified": "partial",
+ "note": "Colours from the lemmy.ml Darkly theme stylesheet. Labels from the lemmy-ui client bundle on lemmy.ml. Posts, communities, comments, counts and photos from the public lemmy.ml API. Logo from simple-icons.",
+ "theme": {
+  "bg": "#222222",
+  "ink": "#DEE2E6",
+  "mute": "#ADB5BD",
+  "line": "#444444",
+  "card": "#292929",
+  "accent": "#00BC8C",
+  "accentFg": "#000000",
+  "navBg": "#292929",
+  "navInk": "#DEE2E6",
+  "heroBg": "#00BC8C",
+  "heroInk": "#000000",
+  "radius": "6px",
+  "font": "sans",
+  "variant": "dark"
+ },
+ "logo": {
+  "text": "Lemmy",
+  "image": "/brandlogos/lemmy.svg"
+ },
+ "avatars": [
+  {
+   "name": "MisterBen",
+   "image": "/brandimg/lemmy/avatar-MisterBen.webp"
+  },
+  {
+   "name": "Szorfein",
+   "image": "/brandimg/lemmy/avatar-Szorfein.webp"
+  },
+  {
+   "name": "marcie",
+   "image": "/brandimg/lemmy/avatar-marcie.webp"
+  },
+  {
+   "name": "tracyspcy",
+   "image": "/brandimg/lemmy/avatar-tracyspcy.webp"
+  },
+  {
+   "name": "Linux",
+   "image": "/brandimg/lemmy/community-linux.webp"
+  },
+  {
+   "name": "Open Source",
+   "image": "/brandimg/lemmy/community-opensource.webp"
+  },
+  {
+   "name": "Technology",
+   "image": "/brandimg/lemmy/community-technology.webp"
+  },
+  {
+   "name": "Fediverse",
+   "image": "/brandimg/lemmy/community-fediverse.webp"
+  },
+  {
+   "name": "Firefox",
+   "image": "/brandimg/lemmy/community-firefox.webp"
+  },
+  {
+   "name": "Science",
+   "image": "/brandimg/lemmy/community-science.webp"
+  },
+  {
+   "name": "Self Hosted",
+   "image": "/brandimg/lemmy/community-selfhost.webp"
+  },
+  {
+   "name": "Mechanical Keyboards",
+   "image": "/brandimg/lemmy/community-mechanicalkeyboards.webp"
+  },
+  {
+   "name": "Books",
+   "image": "/brandimg/lemmy/community-books.webp"
+  },
+  {
+   "name": "Android",
+   "image": "/brandimg/lemmy/community-android.webp"
+  },
+  {
+   "name": "DeGoogle Yourself",
+   "image": "/brandimg/lemmy/community-degoogle.webp"
+  }
+ ],
+ "photos": [],
+ "hero": {
+  "headline": "Lemmy",
+  "sub": "A decentralised discussion platform for communities.",
+  "cta": "Sign up",
+  "cta2": "Login"
+ },
+ "labels": {
+  "home": "Home",
+  "explore": "Communities",
+  "notifications": "Inbox",
+  "messages": "Messages",
+  "profile": "Profile",
+  "settings": "Settings",
+  "bookmarks": "Saved",
+  "feeds": "Communities",
+  "lists": "Communities",
+  "network": "Users",
+  "jobs": "Posts",
+  "post": "Create Post",
+  "postPage": "Comments",
+  "composer": "Create Post",
+  "reply": "Reply",
+  "like": "Upvote",
+  "repost": "Share",
+  "share": "Share",
+  "save": "Save",
+  "follow": "Subscribe",
+  "following": "Subscribed",
+  "followers": "subscribers",
+  "editProfile": "Settings",
+  "search": "Search",
+  "trending": "Trending communities",
+  "discoverFeeds": "Explore Communities",
+  "homeTabs": [
+   "Hot",
+   "New"
+  ],
+  "profileTabs": [
+   "Posts",
+   "Comments"
+  ],
+  "signIn": "Login",
+  "join": "Subscribe",
+  "joined": "Subscribed",
+  "community": "Communities",
+  "signUp": "Sign up"
+ },
+ "nav": [
+  "home",
+  "explore",
+  "profile",
+  "settings"
+ ],
+ "posts": [
+  {
+   "author": "MisterBen",
+   "handle": "MisterBen",
+   "time": "Nov 21",
+   "text": "What happened to the docker logo?",
+   "likes": "271",
+   "replies": "70",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-55567782.webp"
+  },
+  {
+   "author": "MisterBen",
+   "handle": "MisterBen",
+   "time": "Nov 23",
+   "text": "AzPainter is an open source lightweight drawing program that I've only recently learned about.",
+   "likes": "65",
+   "replies": "2",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-55639080.webp"
+  },
+  {
+   "author": "avdept",
+   "handle": "avdept",
+   "time": "Nov 20",
+   "text": "[Release] JellyBox v2.12",
+   "likes": "14",
+   "replies": "7",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-55546579.webp"
+  },
+  {
+   "author": "Szorfein",
+   "handle": "Szorfein",
+   "time": "Nov 18",
+   "text": "[SwayFX/EWW] Familiar",
+   "likes": "39",
+   "replies": "2",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-55469303.webp"
+  },
+  {
+   "author": "marcie (she/her)",
+   "handle": "marcie",
+   "time": "Aug 1",
+   "text": "Linux desktop use spikes to over 10% in North America for the first time. There is also a corresponding drop in Windows and OSX use.",
+   "likes": "806",
+   "replies": "177",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-50837564.webp"
+  },
+  {
+   "author": "Dingaling",
+   "handle": "digdilem",
+   "time": "Feb 2",
+   "text": "42 years ago, this was state of the art copy protection",
+   "likes": "250",
+   "replies": "29",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-42570885.webp"
+  },
+  {
+   "author": "jellykey",
+   "handle": "jellykey",
+   "time": "Feb 7",
+   "text": "[GB] The Patisserie Tales artisan keycaps",
+   "likes": "58",
+   "replies": "5",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-42842609.webp"
+  },
+  {
+   "author": "NowhereX",
+   "handle": "NowhereX",
+   "time": "May 5",
+   "text": "Just finished building my Matrix NooS — and I’m honestly blown away by how solid it feels",
+   "likes": "40",
+   "replies": "2",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-46885460.webp"
+  },
+  {
+   "author": "jellykey",
+   "handle": "jellykey",
+   "time": "Jul 2",
+   "text": "[mini GB] Pastry Symphony artisan keycaps",
+   "likes": "30",
+   "replies": "3",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-49540311.webp"
+  },
+  {
+   "author": "jellykey",
+   "handle": "jellykey",
+   "time": "May 28",
+   "text": "[Groupbuy] 8-bit series – Ferocious Forest",
+   "likes": "15",
+   "replies": "3",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-47943706.webp"
+  },
+  {
+   "author": "Szorfein",
+   "handle": "Szorfein",
+   "time": "Dec 12",
+   "text": "[Swayfx] Jinx",
+   "likes": "99",
+   "replies": "22",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-40221589.webp"
+  },
+  {
+   "author": "tracyspcy",
+   "handle": "tracyspcy",
+   "time": "Mar 11",
+   "text": "Open Circuits by E. Schlaepfer and W. Oskay",
+   "likes": "49",
+   "replies": "2",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-44357176.webp"
+  },
+  {
+   "author": "tracyspcy",
+   "handle": "tracyspcy",
+   "time": "Feb 25",
+   "text": "A Connecticut Yankee in King Arthur's Court by Mark Twain. One of the favorite books from my childhood",
+   "likes": "29",
+   "replies": "5",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-43677719.webp"
+  },
+  {
+   "author": "tracyspcy",
+   "handle": "tracyspcy",
+   "time": "Sep 11",
+   "text": "Poetics by Aristotle",
+   "likes": "19",
+   "replies": "0",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-52585786.webp"
+  },
+  {
+   "author": "Szorfein",
+   "handle": "Szorfein",
+   "time": "Feb 18",
+   "text": "[Swayfx] Abyss: Emerging from Depths",
+   "likes": "68",
+   "replies": "6",
+   "reposts": "0",
+   "image": "/brandimg/lemmy/post-43342952.webp"
+  }
+ ],
+ "thread": {
+  "title": "What happened to the docker logo?",
+  "community": "Open Source",
+  "author": "MisterBen",
+  "handle": "MisterBen",
+  "time": "Nov 21",
+  "body": "Why change something that already looked good?",
+  "votes": "271",
+  "comments": [
+   {
+    "author": "czardestructo",
+    "handle": "",
+    "time": "Nov 21",
+    "text": "Business people ruin everything.",
+    "likes": "78"
+   },
+   {
+    "author": "NotSteve_",
+    "handle": "",
+    "time": "Nov 21",
+    "text": "Oh my god it's because they're leaning into AI instead of containers apparently so they decided to nuke the whale's shipping containers... I mean I think? I can't tell if there's supposed to be containers on that new logo or not because its just a blob. I'm happy I started using Podman on my servers instead of Docker\n\nhttps://containersecurity.dev/blog/docker-rebrand-2026",
+    "likes": "44"
+   },
+   {
+    "author": "MoonMelon",
+    "handle": "",
+    "time": "Nov 21",
+    "text": "They spent 250k on consulting for this and then sent out an email saying, \"this rebrand represents who we are.\"",
+    "likes": "33"
+   },
+   {
+    "author": "BestBouclettes",
+    "handle": "",
+    "time": "Nov 21",
+    "text": "Removed the one thing that gave sense to their logo",
+    "likes": "32"
+   },
+   {
+    "author": "tensorpudding",
+    "handle": "",
+    "time": "Nov 21",
+    "text": "I look forward to ornamentation to be en vogue again. I hate how every logo is being reduced to its barest signifiers or beyond in order to appeal to minimalists who associate that with modernity.",
+    "likes": "28"
+   },
+   {
+    "author": "fr0g",
+    "handle": "",
+    "time": "Nov 21",
+    "text": "This looks more like some kind of fruit to me than a whale.",
+    "likes": "19"
+   },
+   {
+    "author": "ABetterTomorrow",
+    "handle": "",
+    "time": "Nov 21",
+    "text": "Where are the containers?",
+    "likes": "14"
+   },
+   {
+    "author": "TrickDacy",
+    "handle": "",
+    "time": "Nov 21",
+    "text": "Yeah, this one looks like an okay draft to brainstorm new ideas, but it should not have been the one they actually chose... Though I agree the old one was already good. And not even that old.",
+    "likes": "9"
+   }
+  ]
+ },
+ "profile": {
+  "name": "Linux",
+  "handle": "!linux@lemmy.ml",
+  "bio": "Linux is a family of open source Unix-like operating systems based on the Linux kernel.",
+  "location": "",
+  "joined": "Created Jun 1, 2019",
+  "followers": "68,970",
+  "following": "",
+  "postCount": "11,725"
+ },
+ "notifications": [],
+ "chats": [],
+ "conversation": [],
+ "trends": [
+  {
+   "title": "Linux",
+   "meta": "2,182 active users this week"
+  },
+  {
+   "title": "Open Source",
+   "meta": "2,195 active users this week"
+  },
+  {
+   "title": "Technology",
+   "meta": "554 active users this week"
+  },
+  {
+   "title": "Firefox",
+   "meta": "61 active users this week"
+  },
+  {
+   "title": "Android",
+   "meta": "4 active users this week"
+  }
+ ],
+ "feeds": [],
+ "lists": [],
+ "suggestions": [],
+ "communities": [
+  {
+   "name": "Linux",
+   "members": "68,970 subscribers",
+   "desc": "From Wikipedia, the free encyclopedia"
+  },
+  {
+   "name": "Open Source",
+   "members": "50,328 subscribers",
+   "desc": "All about open source! Feel free to ask questions, and share news, and interesting stuff!"
+  },
+  {
+   "name": "Technology",
+   "members": "43,648 subscribers",
+   "desc": "This is the official technology community of Lemmy.ml for all news related to creation and use of technology, and to facilitate civil, meani"
+  },
+  {
+   "name": "Fediverse",
+   "members": "26,457 subscribers",
+   "desc": "A community dedicated to fediverse news and discussion."
+  },
+  {
+   "name": "Firefox",
+   "members": "23,203 subscribers",
+   "desc": "/c/firefox"
+  },
+  {
+   "name": "Science",
+   "members": "22,808 subscribers",
+   "desc": "Subscribe to see new publications and popular science coverage of current research on your homepage"
+  },
+  {
+   "name": "Self Hosted",
+   "members": "21,638 subscribers",
+   "desc": "A place to share alternatives to popular online services that can be self hosted without giving up privacy or locking you into a service you"
+  },
+  {
+   "name": "Mechanical Keyboards",
+   "members": "14,779 subscribers",
+   "desc": "Are you addicted to the clicking sounds of your beautiful and impressive mechanical keyboard?"
+  },
+  {
+   "name": "Books",
+   "members": "14,483 subscribers",
+   "desc": "Book reader community."
+  },
+  {
+   "name": "Android",
+   "members": "11,608 subscribers",
+   "desc": "A place to discuss anything related to Android or Android adjacent."
+  },
+  {
+   "name": "DeGoogle Yourself",
+   "members": "18,316 subscribers",
+   "desc": "A community for those that would like to get away from Google."
+  }
+ ],
+ "jobs": [],
+ "about": {
+  "title": "About Lemmy",
+  "body": "Lemmy is a discussion platform that is truly free. You choose which communities to be a part of and which posts to see. You can use extensive blocking and filtering tools to sort and curate your feed."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Tagline, about text",
+    "url": "https://join-lemmy.org/"
+   },
+   {
+    "what": "Darkly theme colours",
+    "url": "https://lemmy.ml/css/themes/darkly.css"
+   },
+   {
+    "what": "UI labels",
+    "url": "https://lemmy.ml/static/7cb4cd8c/js/client.js"
+   },
+   {
+    "what": "Posts, counts, photos",
+    "url": "https://lemmy.ml/api/v3/post/list"
+   },
+   {
+    "what": "Communities, icons, subscriber counts",
+    "url": "https://lemmy.ml/api/v3/community/list"
+   },
+   {
+    "what": "Thread comments",
+    "url": "https://lemmy.ml/api/v3/comment/list?post_id=55567782"
+   },
+   {
+    "what": "Logo",
+    "url": "https://simpleicons.org/?q=Lemmy"
+   }
+  ],
+  "missing": []
+ }
+}

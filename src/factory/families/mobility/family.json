@@ -1,0 +1,10 @@
+{
+  "id": "mobility",
+  "label": "Mobility: autos, property, marketplaces, travel",
+  "domains": {
+    "autos": "Autos",
+    "homes": "Property listings",
+    "classifieds": "Marketplaces",
+    "trips": "Car rental and travel"
+  }
+}

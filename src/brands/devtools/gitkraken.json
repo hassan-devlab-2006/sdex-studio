@@ -1,0 +1,221 @@
+{
+ "id": "gitkraken",
+ "domain": "devtools",
+ "name": "GitKraken",
+ "country": "US",
+ "site": "https://www.gitkraken.com/",
+ "blurb": "Spend less time switching tools with GitKraken. Keep your code, context and agent work in view so you can focus on building.",
+ "kind": "host",
+ "verified": "partial",
+ "note": "Home, product pages and pricing page of gitkraken.com. Plans and prices from /pricing (listed prices do not include tax). Card images and taglines are the product columns on the home page.",
+ "theme": {
+  "bg": "#1c1c1c",
+  "ink": "#ffffff",
+  "mute": "#c9c9c9",
+  "line": "#3a3a3a",
+  "card": "#262626",
+  "accent": "#c170ff",
+  "accentFg": "#1c1c1c",
+  "navBg": "#1c1c1c",
+  "navInk": "#ffffff",
+  "heroBg": "#1c1c1c",
+  "heroInk": "#ffffff",
+  "radius": "6px",
+  "font": "inter",
+  "fontNote": "Inter (OFL, shipped with its own licence), read from the computed body font on gitkraken.com",
+  "fontFamily": "Inter, system-ui, sans-serif",
+  "headFont": "Inter, system-ui, sans-serif",
+  "headWeight": "700",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "GitKraken",
+  "image": "/brandlogos/gitkraken.svg",
+  "wide": true,
+  "ratio": 4
+ },
+ "hero": {
+  "headline": "From Plan To Main, GitKraken Keeps Your Code Flowing",
+  "sub": "Spend less time switching tools with GitKraken. Keep your code, context and agent work in view so you can focus on building.",
+  "cta": "Download GitKraken Desktop Free",
+  "ctaPage": "signup"
+ },
+ "nav": [
+  {
+   "label": "Code Flow Tools",
+   "page": "products",
+   "go": "products"
+  },
+  {
+   "label": "Pricing",
+   "page": "pricing",
+   "go": "pricing"
+  }
+ ],
+ "auth": {
+  "login": "Sign In",
+  "signup": "Download GitKraken Desktop Free"
+ },
+ "categories": [
+  {
+   "title": "Code Flow Tools",
+   "items": [
+    {
+     "name": "GitKraken Desktop",
+     "price": "",
+     "desc": "Visualize & Simplify Git, Oversee Agents",
+     "v": true,
+     "image": "/brandimg/gitkraken/01-gitkraken-desktop.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "GitLens",
+     "price": "",
+     "desc": "Track Agents, Changes & Parallel Work In Your IDE",
+     "v": true,
+     "image": "/brandimg/gitkraken/02-gitlens.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Kepler",
+     "price": "",
+     "desc": "The Delivery Engine For Agent-Driven Devs",
+     "v": true,
+     "image": "/brandimg/gitkraken/03-kepler.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "GitKraken Insights",
+     "price": "",
+     "desc": "Agent Impact, Quantified",
+     "v": true,
+     "image": "/brandimg/gitkraken/04-gitkraken-insights.webp",
+     "cta": "Learn more"
+    }
+   ]
+  }
+ ],
+ "features": [],
+ "plans": [
+  {
+   "name": "Community",
+   "price": "Free",
+   "per": "",
+   "blurb": "Basic GitKraken Desktop, CLI & GitLens for OSS development",
+   "feats": [
+    "GitKraken Desktop",
+    "GitLens",
+    "GitKraken CLI",
+    "Kepler",
+    "GitKraken.dev",
+    "Free 14-day trial of Advanced plan",
+    "Unlimited cloud Git integrations"
+   ],
+   "cta": "Download GitKraken Desktop",
+   "v": true
+  },
+  {
+   "name": "Pro",
+   "price": "$10",
+   "per": "per seat per month, paid annually",
+   "blurb": "Robust productivity & private repo access for solo devs. LIMITED TIME: 60% OFF YOUR FIRST YEAR, $4 for the first seat, then $10 per seat per month",
+   "feats": [
+    "Works with private repos",
+    "Cloud issue tracker integrations",
+    "Conflict Detection",
+    "Launchpad",
+    "Shared Cloud Workspaces",
+    "Up to 2 seats",
+    "GitKraken MCP"
+   ],
+   "cta": "Buy Pro",
+   "hot": true,
+   "v": true
+  },
+  {
+   "name": "Advanced",
+   "price": "$14",
+   "per": "per seat per month, paid annually",
+   "blurb": "More integrations, powerful features & enhanced AI to supercharge devs + teams",
+   "feats": [
+    "Self-hosted Git integrations",
+    "Enterprise integrations (incl. self-hosted)",
+    "Single domain SSO",
+    "Team Launchpad",
+    "Up to 10 seats",
+    "AI security controls",
+    "Private AI model providers"
+   ],
+   "cta": "Buy Advanced",
+   "v": true
+  }
+ ],
+ "about": {
+  "title": "About GitKraken",
+  "body": "Spend less time switching tools with GitKraken. Keep your code, context and agent work in view so you can focus on building."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://www.gitkraken.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://www.gitkraken.com/pricing"
+   },
+   {
+    "what": "product",
+    "url": "https://www.gitkraken.com/git-client"
+   },
+   {
+    "what": "logo",
+    "url": "https://www.gitkraken.com/wp-content/uploads/2025/03/gitkraken-logo-stencil-monochrome-light.svg"
+   },
+   {
+    "what": "accent #c170ff = computed background of the primary Download button on gitkraken.com (rgb(193,112,255)) with text #1c1c1c; page background #1c1c1c = computed body background rgb(28,28,28); body text rgb(201,201,201). Read with Chrome on gitkraken.com",
+    "url": "https://www.gitkraken.com/"
+   },
+   {
+    "what": "colours (page background #1c1c1c, ink #ffffff, accent #c170ff, nav #1c1c1c) and font read from the site's CSS",
+    "url": "https://www.gitkraken.com/"
+   }
+  ],
+  "missing": [
+   "font: Inter (OFL, shipped with its own licence), read from the computed body font on gitkraken.com",
+   "nav label not built, no screen (dropdown): Features",
+   "nav label not built, no screen (dropdown): Solutions",
+   "nav label not built, no screen (dropdown): Resources"
+  ]
+ },
+ "home": {
+  "productsTitle": "Code Flow Tools",
+  "plansTitle": "Plans & Pricing",
+  "closingTitle": "Download GitKraken Desktop Free",
+  "closingCta": "Download GitKraken Desktop Free",
+  "order": [
+   "products",
+   "plans"
+  ]
+ },
+ "docs": {
+  "title": "Docs",
+  "searchLabel": "Search docs",
+  "sections": [
+   {
+    "title": "Get started",
+    "pages": [
+     {
+      "title": "How Can We Help You?",
+      "body": [
+       "Find Kepler, GitKraken Desktop, GitLens and Git Integration for Jira support, onboarding, and training resources, as well as documentation.",
+       "All Products GitKraken Insights Kepler Insights Exploration General git-integration-for-cloud GitKraken Desktop GitLens for VS Code GitKraken.dev GitKraken Browser Extension GitKraken CLI Git Integration for Jira Cloud Git Integration for Jira Data Center Team Insights for Jira GitKraken Client MCP",
+       "Agentic development environment to run agents from issue to PR"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

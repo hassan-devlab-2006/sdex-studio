@@ -1,0 +1,448 @@
+{
+  "id": "carsales",
+  "domain": "automotive",
+  "name": "carsales",
+  "country": "Australia",
+  "site": "https://www.carsales.com.au/",
+  "blurb": "Australia's go-to online automotive marketplace",
+  "currency": "AUD",
+  "verified": "yes",
+  "note": "All 6 listings with names, prices, specs and photos captured from carsales.com.au search results on 2026-12-01 (declared access, no block bypass); logo is the site's own header SVG from its csnstatic CDN; hero and category copy from the carsales homepage; company facts from public company records.",
+  "theme": {
+    "bg": "#f4f5f6",
+    "ink": "#17242e",
+    "mute": "#55636e",
+    "line": "#dde2e6",
+    "card": "#ffffff",
+    "accent": "#0077c8",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#17242e",
+    "heroBg": "#0077c8",
+    "heroInk": "#ffffff",
+    "deal": "#c4002f",
+    "stock": "#0a7d4f",
+    "radius": "6px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Manrope",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/carsales/Manrope-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/carsales/Manrope-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "carsales",
+    "image": "/brandlogos/carsales.svg"
+  },
+  "hero": {
+    "headline": "Find your next car",
+    "sub": "Australia's Go-To for Cars. Buy It. Sell It. Love It.",
+    "cta": "Search cars",
+    "cta2": "Sell my car"
+  },
+  "departments": [
+    {
+      "title": "SUV",
+      "products": [
+        {
+          "name": "2025 Mazda CX-5 G35 Akera Auto i-ACTIV AWD",
+          "price": "$46,990",
+          "desc": "Dealer • VIC",
+          "v": true,
+          "specs": [
+            [
+              "Body",
+              "SUV"
+            ],
+            [
+              "Transmission",
+              "Automatic"
+            ],
+            [
+              "Engine",
+              "4cyl 2.5L T Petrol"
+            ],
+            [
+              "Odometer",
+              "2,001 km"
+            ]
+          ],
+          "url": "https://www.carsales.com.au/cars/details/2025-mazda-cx-5-g35-akera-kf-series-auto-i-activ-awd/OAG-AD-25413529/",
+          "image": "/brandimg/carsales/suv01-2025-mazda-cx-5-g35-akera-auto-i-a.webp"
+        },
+        {
+          "name": "2026 Volvo XC90 Plus B5 Bright Auto AWD MY26",
+          "price": "$78,440",
+          "desc": "Dealer • ACT",
+          "v": true,
+          "specs": [
+            [
+              "Body",
+              "SUV"
+            ],
+            [
+              "Transmission",
+              "Automatic"
+            ],
+            [
+              "Engine",
+              "4cyl 2.0L T Petrol"
+            ],
+            [
+              "Odometer",
+              "2,350 km"
+            ]
+          ],
+          "url": "https://www.carsales.com.au/cars/details/2026-volvo-xc90-plus-b5-bright-auto-awd-my26/OAG-AD-26012095/",
+          "image": "/brandimg/carsales/suv02-2026-volvo-xc90-plus-b5-bright-aut.webp"
+        },
+        {
+          "name": "2024 Ford Everest Trend Auto FullTime 4WD DR MY24.50",
+          "price": "$47,990",
+          "desc": "Dealer used • SA",
+          "v": true,
+          "specs": [
+            [
+              "Body",
+              "SUV"
+            ],
+            [
+              "Transmission",
+              "Automatic"
+            ],
+            [
+              "Engine",
+              "4cyl 2.0L T Diesel"
+            ],
+            [
+              "Odometer",
+              "48,105 km"
+            ]
+          ],
+          "url": "https://www.carsales.com.au/cars/details/2024-ford-everest-trend-auto-fulltime-4wd-dr-my24-50/OAG-AD-26111699/",
+          "image": "/brandimg/carsales/suv03-2024-ford-everest-trend-auto-fullt.webp"
+        },
+        {
+          "name": "2026 Toyota Landcruiser Prado VX Auto 4x4",
+          "price": "$95,990",
+          "desc": "Dealer • VIC",
+          "v": true,
+          "specs": [
+            [
+              "Body",
+              "SUV"
+            ],
+            [
+              "Transmission",
+              "Automatic"
+            ],
+            [
+              "Engine",
+              "4cyl 2.8L T Diesel"
+            ],
+            [
+              "Odometer",
+              "2,059 km"
+            ]
+          ],
+          "url": "https://www.carsales.com.au/cars/details/2026-toyota-landcruiser-prado-vx-auto-4x4/OAG-AD-26522889/",
+          "image": "/brandimg/carsales/suv04-2026-toyota-landcruiser-prado-vx-a.webp"
+        },
+        {
+          "name": "2025 Hyundai Tucson Auto 2WD MY25",
+          "price": "$35,990",
+          "desc": "Dealer used • TAS",
+          "v": true,
+          "specs": [
+            [
+              "Body",
+              "SUV"
+            ],
+            [
+              "Transmission",
+              "Automatic"
+            ],
+            [
+              "Engine",
+              "4cyl 2.0L Petrol"
+            ],
+            [
+              "Odometer",
+              "14,046 km"
+            ]
+          ],
+          "url": "https://www.carsales.com.au/cars/details/2025-hyundai-tucson-auto-2wd-my25/OAG-AD-26048721/",
+          "image": "/brandimg/carsales/suv05-2025-hyundai-tucson-auto-2wd-my25.webp"
+        }
+      ],
+      "icon": "car"
+    },
+    {
+      "title": "Ute",
+      "products": [
+        {
+          "name": "2025 Ford Ranger Super Duty Auto FullTime 4WD DR",
+          "price": "$99,990",
+          "desc": "Dealer used • VIC",
+          "v": true,
+          "specs": [
+            [
+              "Body",
+              "Cab Chassis"
+            ],
+            [
+              "Transmission",
+              "Automatic"
+            ],
+            [
+              "Engine",
+              "6cyl 3.0L T Diesel"
+            ],
+            [
+              "Odometer",
+              "4,750 km"
+            ]
+          ],
+          "url": "https://www.carsales.com.au/cars/details/2025-ford-ranger-super-duty-auto-fulltime-4wd-dr-2026-00my/OAG-AD-25573871/",
+          "image": "/brandimg/carsales/ute01-2025-ford-ranger-super-duty-auto-f.webp"
+        },
+        {
+          "name": "2026 Isuzu D-MAX LS-U Auto 4x4 MY25.5",
+          "price": "$59,888",
+          "desc": "Dealer • WA",
+          "v": true,
+          "specs": [
+            [
+              "Body",
+              "Ute"
+            ],
+            [
+              "Transmission",
+              "Automatic"
+            ],
+            [
+              "Engine",
+              "4cyl 3.0L T Diesel"
+            ],
+            [
+              "Odometer",
+              "35 km"
+            ]
+          ],
+          "url": "https://www.carsales.com.au/cars/details/2026-isuzu-d-max-ls-u-auto-4x4-my25-5/OAG-AD-25971653/",
+          "image": "/brandimg/carsales/ute02-2026-isuzu-d-max-ls-u-auto-4x4-my2.webp"
+        },
+        {
+          "name": "2023 Mitsubishi Triton GLX-R Auto 4x4 MY23",
+          "price": "$34,705",
+          "desc": "Dealer used • VIC",
+          "v": true,
+          "specs": [
+            [
+              "Body",
+              "Ute"
+            ],
+            [
+              "Transmission",
+              "Automatic"
+            ],
+            [
+              "Engine",
+              "4cyl 2.4L T Diesel"
+            ],
+            [
+              "Odometer",
+              "94,744 km"
+            ]
+          ],
+          "url": "https://www.carsales.com.au/cars/details/2023-mitsubishi-triton-glx-r-mr-auto-4x4-my23-double-cab/OAG-AD-26540139/",
+          "image": "/brandimg/carsales/ute03-2023-mitsubishi-triton-glx-r-auto.webp"
+        },
+        {
+          "name": "2025 Ford Ranger Raptor Auto FullTime 4WD DR MY26.00",
+          "price": "$79,990",
+          "desc": "Private • VIC",
+          "v": true,
+          "specs": [
+            [
+              "Body",
+              "Ute"
+            ],
+            [
+              "Transmission",
+              "Automatic"
+            ],
+            [
+              "Engine",
+              "6cyl 3.0L T Petrol"
+            ],
+            [
+              "Odometer",
+              "7,800 km"
+            ]
+          ],
+          "url": "https://www.carsales.com.au/cars/details/2025-ford-ranger-raptor-auto-fulltime-4wd-dr-my26-00-double-cab/SSE-AD-21165746/",
+          "image": "/brandimg/carsales/ute04-2025-ford-ranger-raptor-auto-fullt.webp"
+        }
+      ],
+      "icon": "box"
+    },
+    {
+      "title": "Hatch",
+      "products": [
+        {
+          "name": "2021 Hyundai i30 Special Edition Auto F MY21",
+          "price": "$16,990",
+          "desc": "Dealer used • NSW",
+          "v": true,
+          "specs": [
+            [
+              "Body",
+              "Hatch"
+            ],
+            [
+              "Transmission",
+              "Automatic"
+            ],
+            [
+              "Engine",
+              "4cyl 2.0L Petrol"
+            ],
+            [
+              "Odometer",
+              "114,833 km"
+            ]
+          ],
+          "url": "https://www.carsales.com.au/cars/details/2021-hyundai-i30-special-edition-auto-my21/OAG-AD-26536082/",
+          "image": "/brandimg/carsales/hat01-2021-hyundai-i30-special-edition-a.webp"
+        },
+        {
+          "name": "2022 Mazda 3 G25 Astina Auto F",
+          "price": "$29,990",
+          "desc": "Dealer used • VIC",
+          "v": true,
+          "specs": [
+            [
+              "Body",
+              "Hatch"
+            ],
+            [
+              "Transmission",
+              "Automatic"
+            ],
+            [
+              "Engine",
+              "4cyl 2.5L Petrol"
+            ],
+            [
+              "Odometer",
+              "43,454 km"
+            ]
+          ],
+          "url": "https://www.carsales.com.au/cars/details/2022-mazda-3-g25-astina-bp-series-auto/OAG-AD-26287046/",
+          "image": "/brandimg/carsales/hat02-2022-mazda-3-g25-astina-auto-f.webp"
+        },
+        {
+          "name": "2021 Kia Picanto GT-Line Auto F MY21",
+          "price": "$15,950",
+          "desc": "Dealer used • VIC",
+          "v": true,
+          "specs": [
+            [
+              "Body",
+              "Hatch"
+            ],
+            [
+              "Transmission",
+              "Automatic"
+            ],
+            [
+              "Engine",
+              "4cyl 1.25L Petrol"
+            ],
+            [
+              "Odometer",
+              "25,897 km"
+            ]
+          ],
+          "url": "https://www.carsales.com.au/cars/details/2021-kia-picanto-gt-line-auto-my21/OAG-AD-26515301/",
+          "image": "/brandimg/carsales/hat03-2021-kia-picanto-gt-line-auto-f-my.webp"
+        },
+        {
+          "name": "2024 Kia Cerato Sport Auto F MY24",
+          "price": "$22,885",
+          "desc": "Dealer used • WA",
+          "v": true,
+          "specs": [
+            [
+              "Body",
+              "Hatch"
+            ],
+            [
+              "Transmission",
+              "Automatic"
+            ],
+            [
+              "Engine",
+              "4cyl 2.0L Petrol"
+            ],
+            [
+              "Odometer",
+              "32,868 km"
+            ]
+          ],
+          "url": "https://www.carsales.com.au/cars/details/2024-kia-cerato-sport-auto-my24/OAG-AD-26263304/",
+          "image": "/brandimg/carsales/hat04-2024-kia-cerato-sport-auto-f-my24.webp"
+        }
+      ],
+      "icon": "package"
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Sydney",
+      "Melbourne",
+      "Brisbane",
+      "Perth"
+    ]
+  },
+  "stores": [
+    {
+      "name": "carsales.com Ltd",
+      "address": "Melbourne, Australia",
+      "detail": "Founded 1997; Australia's largest online automotive marketplace, listed on the ASX"
+    }
+  ],
+  "about": {
+    "title": "About carsales",
+    "body": "carsales.com Ltd is an Australian online automotive classifieds company headquartered in Melbourne. Founded in 1997, it grew into Australia's largest automotive marketplace, where dealers and private sellers list new and used cars, and is listed on the Australian Securities Exchange."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Homepage hero copy and categories",
+        "url": "https://www.carsales.com.au/"
+      },
+      {
+        "what": "Listings, prices and photos",
+        "url": "https://www.carsales.com.au/cars/"
+      }
+    ],
+    "missing": []
+  },
+  "nav": [
+    {
+      "label": "Buy",
+      "go": "shop"
+    }
+  ]
+}

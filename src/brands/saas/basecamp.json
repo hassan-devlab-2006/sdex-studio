@@ -1,0 +1,335 @@
+{
+ "id": "basecamp",
+ "kind": "saas",
+ "name": "Basecamp",
+ "country": "United States",
+ "site": "https://basecamp.com",
+ "blurb": "The famously straightforward, easiest-to-use project management platform.",
+ "verified": "yes",
+ "note": "Plans, FAQ and features from basecamp.com/pricing, basecamp.com/features and basecamp.com. Screenshots are the site's own product images.",
+ "theme": {
+  "bg": "#fff9f5",
+  "ink": "#29353c",
+  "mute": "#5f6f77",
+  "line": "#dbe3e0",
+  "card": "#ffffff",
+  "accent": "#117af3",
+  "accentFg": "#ffffff",
+  "navBg": "#fff9f5",
+  "navInk": "#146dc7",
+  "heroBg": "#fff9f5",
+  "heroInk": "#2b3c44",
+  "radius": "14px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Public Sans, system-ui, sans-serif",
+  "headFont": "Public Sans, system-ui, sans-serif",
+  "headWeight": "800"
+ },
+ "logo": {
+  "text": "Basecamp",
+  "image": "/brandlogos/basecamp.svg"
+ },
+ "hero": {
+  "headline": "Manage any project, coordinate every team.",
+  "sub": "The famously straightforward, easiest-to-use project management platform.",
+  "cta": "Try Basecamp free",
+  "cta2": "See how Basecamp works",
+  "image": "/brandimg/basecamp/hero.webp"
+ },
+ "stats": [
+  {
+   "label": "Profitable years in business",
+   "value": "27"
+  },
+  {
+   "label": "Historical uptime",
+   "value": "99.99%"
+  },
+  {
+   "label": "Free trial",
+   "value": "30 days"
+  }
+ ],
+ "features": [
+  {
+   "title": "Risk-free, cancel anytime, no long-term lock-in",
+   "body": "Cancellation is entirely self-serve, no questions asked, no retention specialists trying to talk you out of it.",
+   "icon": "check"
+  },
+  {
+   "title": "Unlimited users",
+   "body": "An all-inclusive, unlimited users package for one fixed, capped price.",
+   "icon": "users"
+  },
+  {
+   "title": "Works with AI agents",
+   "body": "Connect your AI agents, Claude, ChatGPT, Muse, Grok Bot, and others.",
+   "icon": "box"
+  },
+  {
+   "title": "Rock-solid reliability",
+   "body": "99.99% historical uptime, with full transparency.",
+   "icon": "shield"
+  }
+ ],
+ "items": [
+  {
+   "name": "The project page",
+   "kind": "Features",
+   "meta": "Features",
+   "desc": "Every project in Basecamp gets its own page. Add the tools you need (to-dos, message boards, chat, a calendar, card tables), then invite co-workers, clients, even AI agents.",
+   "price": "",
+   "image": "/brandimg/basecamp/01-the-project-page.webp",
+   "v": true
+  },
+  {
+   "name": "Message Boards",
+   "kind": "Features",
+   "meta": "Features",
+   "desc": "Message Boards replace email. Announcements and discussions live as posts, with every reply attached right below.",
+   "price": "",
+   "image": "/brandimg/basecamp/02-message-boards.webp",
+   "v": true
+  },
+  {
+   "name": "To-do Lists",
+   "kind": "Features",
+   "meta": "Features",
+   "desc": "Make a list, or ten lists. Assign items, set due dates, attach files, even create subtasks.",
+   "price": "",
+   "image": "/brandimg/basecamp/03-to-do-lists.webp",
+   "v": true
+  },
+  {
+   "name": "Hill Charts",
+   "kind": "Features",
+   "meta": "Features",
+   "desc": "Is the project going to be done on time? Are people stuck? Basecamp's Hill Charts let you know exactly where things really stand.",
+   "price": "",
+   "image": "/brandimg/basecamp/04-hill-charts.webp",
+   "v": true
+  },
+  {
+   "name": "Card Tables",
+   "kind": "Features",
+   "meta": "Features",
+   "desc": "Card Tables are our take on kanban boards. Add cards, set up columns, and move work through phases.",
+   "price": "",
+   "image": "/brandimg/basecamp/05-card-tables.webp",
+   "v": true
+  },
+  {
+   "name": "Campfire chats",
+   "kind": "Features",
+   "meta": "Features",
+   "desc": "With Basecamp you don't need Slack, WhatsApp, or another chat app. Just chat in Basecamp instead.",
+   "price": "",
+   "image": "/brandimg/basecamp/06-campfire-chats.webp",
+   "v": true
+  },
+  {
+   "name": "Calendar",
+   "kind": "Features",
+   "meta": "Features",
+   "desc": "Add a built-in calendar to your project for deadlines, milestones, events, and meetings.",
+   "price": "",
+   "image": "/brandimg/basecamp/07-calendar.webp",
+   "v": true
+  },
+  {
+   "name": "Automatic Check-ins",
+   "kind": "Features",
+   "meta": "Features",
+   "desc": "Basecamp asks your team questions on a schedule, like “What are you working on this week?” every Monday at 9am, and saves everyone's answers in one place.",
+   "price": "",
+   "image": "/brandimg/basecamp/08-automatic-check-ins.webp",
+   "v": true
+  },
+  {
+   "name": "Docs & Files",
+   "kind": "Features",
+   "meta": "Features",
+   "desc": "Docs & Files keeps images, documents, PDFs, even cloud files from Figma, Google Docs, and Dropbox neatly organized inside your projects.",
+   "price": "",
+   "image": "/brandimg/basecamp/09-docs-files.webp",
+   "v": true
+  },
+  {
+   "name": "Reports",
+   "kind": "Features",
+   "meta": "Features",
+   "desc": "Get an instant read on where things stand with Basecamp's Reports.",
+   "price": "",
+   "image": "/brandimg/basecamp/10-reports.webp",
+   "v": true
+  }
+ ],
+ "itemLabels": {
+  "list": "Core features",
+  "one": "Feature",
+  "cta": "Try Basecamp free"
+ },
+ "groups": [
+  "Features"
+ ],
+ "plans": [
+  {
+   "name": "Free",
+   "price": "$0",
+   "per": "/mo",
+   "blurb": "One free project for personal use.",
+   "feats": [
+    "1 project",
+    "1 GB storage space",
+    "3 users max",
+    "Bring your own AI agents",
+    "ChatGPT and Claude AI connectors"
+   ],
+   "cta": "Sign up free",
+   "v": true
+  },
+  {
+   "name": "Freelancer",
+   "price": "$29",
+   "per": "/mo",
+   "blurb": "Get organized, impress your clients.",
+   "feats": [
+    "Up to 3 active projects",
+    "10 GB storage space",
+    "5 users max, no per-user fees",
+    "Bring your own AI agents",
+    "ChatGPT and Claude AI connectors",
+    "24/7/365 support"
+   ],
+   "cta": "Start a 30-day free trial",
+   "v": true
+  },
+  {
+   "name": "Pro",
+   "price": "$79",
+   "per": "/mo",
+   "blurb": "A great place to start with room to grow.",
+   "feats": [
+    "Up to 8 active projects",
+    "25 GB storage space",
+    "Up to 10 users, no per-user fees",
+    "Multiple tools per project",
+    "Project templates",
+    "24/7/365 support"
+   ],
+   "cta": "Start a 30-day free trial",
+   "v": true
+  },
+  {
+   "name": "Pro Plus",
+   "price": "$99",
+   "per": "/mo",
+   "blurb": "Just about everything for just about everyone.",
+   "feats": [
+    "Up to 12 active projects",
+    "100 GB storage space",
+    "Up to 15 users, no per-user fees",
+    "Multiple tools per project",
+    "Project templates",
+    "Time tracking"
+   ],
+   "cta": "Start a 30-day free trial",
+   "v": true
+  },
+  {
+   "name": "Pro Unlimited",
+   "price": "$199",
+   "per": "/mo, billed annually",
+   "blurb": "Top-of-the-line for those who want the best.",
+   "feats": [
+    "UNLIMITED projects",
+    "1000 GB storage space",
+    "UNLIMITED users, no per-user fees",
+    "Enhanced admin features",
+    "Priority 24/7/365 support",
+    "Personalized onboarding"
+   ],
+   "cta": "Start a 30-day free trial",
+   "v": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can we upgrade, downgrade, switch packages, or cancel whenever we want?",
+   "a": "Yes, you can upgrade whenever you'd like. You can downgrade from one paid package to another paid package as long as your usage fits on the lower package. You can cancel any time, no questions asked, no forms to fill out, no person to talk to."
+  },
+  {
+   "q": "Do you offer non-profit or educational discounts?",
+   "a": "Basecamp is 10% off for registered 501(c)(3) non-profits, and 100% free for K-12, homeschoolers, or universities as long as it's used for class work only."
+  },
+  {
+   "q": "Do I need a credit card to try Basecamp?",
+   "a": "Nope. We don't require a credit card on the Free account, or for any of the free trials."
+  },
+  {
+   "q": "Will I automatically be charged when my free trial is up?",
+   "a": "No. We don't ask for a credit card to try Basecamp, so we couldn't charge you even if we wanted to."
+  },
+  {
+   "q": "Are clients or contractors or guests included in the user count?",
+   "a": "Yes, every person you add is counted, but Pro Unlimited includes unlimited users."
+  }
+ ],
+ "about": {
+  "title": "Basecamp",
+  "body": "We needed something capable, but also straightforward, easy, and reliable. Nothing fit. So we invented Basecamp, and have been improving it ever since."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "plans, FAQ",
+    "url": "https://basecamp.com/pricing"
+   },
+   {
+    "what": "features, screenshots",
+    "url": "https://basecamp.com/features"
+   },
+   {
+    "what": "home, hero",
+    "url": "https://basecamp.com/"
+   },
+   {
+    "what": "computed styles (oklch converted to sRGB): page bg #fff9f5, text #29353c, nav links #146dc7 Graphik 500, Sign up button #117af3, h1 weight 800",
+    "url": "https://basecamp.com/"
+   },
+   {
+    "what": "logo: the Basecamp wordmark SVG from basecamp.com",
+    "url": "https://basecamp.com/"
+   }
+  ],
+  "missing": [
+   "Font: Graphik (Commercial Type, proprietary) not shipped; Public Sans (OFL) shipped as the open match",
+   "Nav labels Paths, Works with AI agents, Rock-solid reliability have no screen here so they are hidden",
+   "Logo: the file fills its paths with #1d2d35, the site's text-colour style for currentColor; paths unchanged"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Pricing & trial",
+   "go": "pricing"
+  },
+  {
+   "label": "Features",
+   "go": "product"
+  },
+  {
+   "label": "Paths",
+   "go": "paths"
+  },
+  {
+   "label": "Works with AI agents",
+   "go": "agents"
+  },
+  {
+   "label": "Rock-solid reliability",
+   "go": "reliability"
+  }
+ ]
+}

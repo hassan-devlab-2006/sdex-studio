@@ -1,0 +1,652 @@
+{
+ "id": "savills",
+ "family": "booking",
+ "kind": "property",
+ "name": "Savills",
+ "country": "United Kingdom",
+ "site": "https://www.savills.co.uk/",
+ "blurb": "We know what it means to move.",
+ "verified": "yes",
+ "note": "Listings from search.savills.com London for-sale results and each property page; copy and images from savills.co.uk home page. Search chips use areas from the six listings; the \"from Savills\" service lines and the thank-you line are builder-chosen.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#252839",
+  "mute": "#5d6072",
+  "line": "#e0e1e6",
+  "card": "#ffffff",
+  "accent": "#252839",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#252839",
+  "heroBg": "#35384b",
+  "heroInk": "#ffffff",
+  "radius": "0px",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Gotham, Figtree, system-ui, sans-serif",
+  "headFont": "Domine, Georgia, serif",
+  "headWeight": 400
+ },
+ "logo": {
+  "text": "Savills",
+  "image": "/brandlogos/savills.svg"
+ },
+ "nav": [
+  {
+   "label": "Find a property",
+   "go": "places"
+  },
+  {
+   "label": "Market your property",
+   "go": "account"
+  },
+  {
+   "label": "Find a service",
+   "go": "offers"
+  },
+  {
+   "label": "Why Savills",
+   "go": "about"
+  },
+  {
+   "label": "Insight & Opinion",
+   "go": "help"
+  }
+ ],
+ "promo": "Here to help you thrive",
+ "hero": {
+  "eyebrow": "Savills",
+  "headline": "We know what it means to move",
+  "sub": "Moving with us means local insight, honest advice and exceptional service – every step of the way.",
+  "cta": "Book a valuation",
+  "cta2": "Find out more",
+  "image": "/brandimg/savills/hero.webp"
+ },
+ "homeSections": [
+  "search",
+  "listings",
+  "story",
+  "offers"
+ ],
+ "labels": {
+  "noun": "property",
+  "placeCta": "View property",
+  "continueCta": "Contact an agent",
+  "placesLabel": "Search",
+  "nightsLabel": "Buy or rent",
+  "guestsLabel": "Property types",
+  "stayTitle": "Contact an agent",
+  "hotelLabel": "Property",
+  "unitLabel": "Savills",
+  "unitHint": "Choose a card on the property page",
+  "stayLabel": "Buy or rent",
+  "arriveLabel": "Viewing time",
+  "arriveTitle": "Viewing time",
+  "guestTitle": "Your details",
+  "addonsLabel": "Services in your basket",
+  "addonsTotal": "Total"
+ },
+ "search": {
+  "title": "Find a property",
+  "fields": [
+   {
+    "label": "Search",
+    "placeholder": "Search by location, postcode or development name...",
+    "bind": "place"
+   },
+   {
+    "label": "Buy or rent",
+    "placeholder": "Buy",
+    "bind": "checkin"
+   }
+  ],
+  "places": [
+   "Balham",
+   "Pimlico",
+   "Wandsworth",
+   "Fulham",
+   "Wimbledon",
+   "Teddington"
+  ],
+  "nights": [
+   "Buy",
+   "Rent"
+  ],
+  "guests": [
+   "Flat / Apartment",
+   "House"
+  ],
+  "cta": "Go"
+ },
+ "filters": [
+  {
+   "label": "Houses",
+   "flag": "house"
+  }
+ ],
+ "listings": {
+  "title": "Property for sale in London",
+  "sub": "A selection of homes from Savills.",
+  "items": [
+   {
+    "id": "pgbndrsndr260336",
+    "name": "Lavender Sweep",
+    "area": "London, SW11 1HA",
+    "address": "Lavender Sweep, London, SW11 1HA",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£900,000",
+    "per": "",
+    "tags": [
+     "Flat / Apartment",
+     "Guide price",
+     "2 Bedrooms",
+     "1 Bathrooms",
+     "1 Receptions"
+    ],
+    "lacks": [
+     "house"
+    ],
+    "about": "Beautifully refurbished by the current owners, this ground floor apartment offers stylish living space, two bedrooms and a private patio garden.",
+    "policy": "The property is located between Lavender Hill and Battersea Rise, just 0.3 miles from Clapham Junction Station offering services to London Victoria and Waterloo.",
+    "images": [
+     "/brandimg/savills/gbndrsndr260336-1.webp",
+     "/brandimg/savills/gbndrsndr260336-2.webp",
+     "/brandimg/savills/gbndrsndr260336-3.webp"
+    ],
+    "image": "/brandimg/savills/gbndrsndr260336-1.webp",
+    "v": true
+   },
+   {
+    "id": "pgbwprswss240130",
+    "name": "Cambridge Street",
+    "area": "London, SW1V 4QH",
+    "address": "Cambridge Street, London, SW1V 4QH",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£1,950,000",
+    "per": "",
+    "tags": [
+     "House",
+     "Guide price",
+     "5 Bedrooms",
+     "2 Bathrooms",
+     "2 Receptions"
+    ],
+    "lacks": [],
+    "about": "This spacious family home offers circa 2,560 sq.ft. of accommodation, and is packed with period charm. There are two grand reception rooms complete with feature fireplaces and ornate cornicing.",
+    "policy": "Located on the corner of Cambridge Street and Warwick Way, the property is well-placed for accessing for the amenities of Pimlico.",
+    "images": [
+     "/brandimg/savills/gbwprswss240130-1.webp",
+     "/brandimg/savills/gbwprswss240130-2.webp",
+     "/brandimg/savills/gbwprswss240130-3.webp"
+    ],
+    "image": "/brandimg/savills/gbwprswss240130-1.webp",
+    "v": true
+   },
+   {
+    "id": "pgbwarswas250182",
+    "name": "East Hill",
+    "area": "London, SW18 2HH",
+    "address": "East Hill, London, SW18 2HH",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£575,000",
+    "per": "",
+    "tags": [
+     "Flat / Apartment",
+     "Guide price",
+     "3 Bedrooms",
+     "1 Bathrooms",
+     "1 Receptions"
+    ],
+    "lacks": [
+     "house"
+    ],
+    "about": "This well presented three bedroom ground floor garden flat offers generous living space, excellent natural light, and superb indoor outdoor living.",
+    "policy": "East Hill is close to the open green spaces of Wandsworth Common, just 0.4 miles away. The Common offers a number of attractions, including playgrounds, tennis courts, and a café, as well as popular walking and cycling routes. Local amenities are excellent.",
+    "images": [
+     "/brandimg/savills/gbwarswas250182-1.webp",
+     "/brandimg/savills/gbwarswas250182-2.webp",
+     "/brandimg/savills/gbwarswas250182-3.webp"
+    ],
+    "image": "/brandimg/savills/gbwarswas250182-1.webp",
+    "v": true
+   },
+   {
+    "id": "pgbbzrsbgs220115",
+    "name": "Kilmarsh Road",
+    "area": "London, W6 0PL",
+    "address": "Kilmarsh Road, London, W6 0PL",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£650,000",
+    "per": "",
+    "tags": [
+     "Flat / Apartment",
+     "Guide price",
+     "2 Bedrooms",
+     "1 Bathrooms",
+     "1 Receptions"
+    ],
+    "lacks": [
+     "house"
+    ],
+    "about": "The property offers well proportioned accommodation which is arranged over the lower two floors of an end of terrace Victorian building, with the ground floor offering an open plan reception room/kitchen and cloakroom; the lower floor offers two double bedrooms and bathroom.",
+    "policy": "Kilmarsh Road runs between Overstone Road and Iffley Road, with the apartment found on the corner of Overstone Road.",
+    "images": [
+     "/brandimg/savills/gbbzrsbgs220115-1.webp",
+     "/brandimg/savills/gbbzrsbgs220115-2.webp",
+     "/brandimg/savills/gbbzrsbgs220115-3.webp"
+    ],
+    "image": "/brandimg/savills/gbbzrsbgs220115-1.webp",
+    "v": true
+   },
+   {
+    "id": "pgbfursfus260269",
+    "name": "Ferrymans Quay",
+    "area": "William Morris Way, Fulham, London, SW6 2UT",
+    "address": "Ferrymans Quay, William Morris Way, Fulham, London, SW6 2UT",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£950,000",
+    "per": "",
+    "tags": [
+     "Flat / Apartment",
+     "Guide price",
+     "2 Bedrooms",
+     "2 Bathrooms",
+     "1 Receptions"
+    ],
+    "lacks": [
+     "house"
+    ],
+    "about": "This beautifully presented two-bedroom apartment offers almost 1,000 sq ft of well-proportioned, light-filled accommodation, situated on the second floor of the Regent on the River development with lift access.",
+    "policy": "Ferrymans Quay, set within the contemporary Regent on the River development, is ideally positioned to enjoy riverside living, with direct access to the river and Thames Path, where you can enjoy walks along the river.",
+    "images": [
+     "/brandimg/savills/gbfursfus260269-1.webp",
+     "/brandimg/savills/gbfursfus260269-2.webp",
+     "/brandimg/savills/gbfursfus260269-3.webp"
+    ],
+    "image": "/brandimg/savills/gbfursfus260269-1.webp",
+    "v": true
+   },
+   {
+    "id": "pgbbqrsclv265071",
+    "name": "Oyster Wharf",
+    "area": "18 Lombard Road, London, SW11 3RT",
+    "address": "Oyster Wharf, 18 Lombard Road, London, SW11 3RT",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£950,000",
+    "per": "",
+    "tags": [
+     "Flat / Apartment",
+     "Guide price",
+     "3 Bedrooms",
+     "2 Bathrooms",
+     "2 Receptions"
+    ],
+    "lacks": [
+     "house"
+    ],
+    "about": "This impressive three-bedroom duplex apartment is arranged over the sixth and seventh floors of the sought-after Oyster Wharf development.",
+    "policy": "Oyster Wharf is ideally positioned near the independent cafés, restaurants and boutique shops of Battersea Square. This peaceful pocket of the neighbourhood has a village feel, yet remains close to the heart of the city.",
+    "images": [
+     "/brandimg/savills/gbbqrsclv265071-1.webp",
+     "/brandimg/savills/gbbqrsclv265071-2.webp",
+     "/brandimg/savills/gbbqrsclv265071-3.webp"
+    ],
+    "image": "/brandimg/savills/gbbqrsclv265071-1.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "Savills",
+  "sub": "Home, valuation, Portfolio and services.",
+  "items": [
+   {
+    "id": "home",
+    "name": "Put your home in expert hands",
+    "desc": "Moving with us means local insight, honest advice and exceptional service – every step of the way.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Savills"
+    ],
+    "image": "/brandimg/savills/unit_home.webp",
+    "v": true
+   },
+   {
+    "id": "value",
+    "name": "Wondering what your property is worth?",
+    "desc": "Get specialist advice for residential, commercial or rural properties, grounded in our local, regional and international market knowledge.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Savills"
+    ],
+    "image": "/brandimg/savills/unit_value.webp",
+    "v": true
+   },
+   {
+    "id": "port",
+    "name": "Portfolio by Savills",
+    "desc": "Portfolio by Savills seamlessly blends the latest trends, inspirational lifestyle content, and the world’s finest properties with the expert insight and analysis you would expect from Savills.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Savills"
+    ],
+    "image": "/brandimg/savills/unit_port.webp",
+    "v": true
+   },
+   {
+    "id": "life",
+    "name": "Servicing the full real estate life cycle",
+    "desc": "Discover our wide range of specialist services, from real estate investment banking and investment advice to valuation, planning and property management.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Savills"
+    ],
+    "image": "/brandimg/savills/unit_life.webp",
+    "v": true
+   }
+  ]
+ },
+ "extras": {
+  "title": "Services",
+  "sub": "From Savills.",
+  "items": [
+   {
+    "name": "Valuation",
+    "price": "",
+    "desc": "Valuation from Savills.",
+    "v": true
+   },
+   {
+    "name": "Planning",
+    "price": "",
+    "desc": "Planning from Savills.",
+    "v": true
+   },
+   {
+    "name": "Property management",
+    "price": "",
+    "desc": "Property management from Savills.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Contact an agent",
+  "sub": "Your details for the agent.",
+  "arrivals": [
+   "09:00",
+   "11:00",
+   "13:00",
+   "15:00",
+   "17:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Thank you",
+  "sub": "Savills will be in touch."
+ },
+ "offers": {
+  "title": "Find a service",
+  "items": [
+   {
+    "title": "Servicing the full real estate life cycle",
+    "body": "Discover our wide range of specialist services, from real estate investment banking and investment advice to valuation, planning and property management.",
+    "cta": "Explore all services",
+    "go": "about"
+   },
+   {
+    "title": "Portfolio by Savills",
+    "body": "Portfolio by Savills seamlessly blends the latest trends, inspirational lifestyle content, and the world’s finest properties with the expert insight and analysis you would expect from Savills.",
+    "cta": "Explore Portfolio by Savills",
+    "go": "places"
+   },
+   {
+    "title": "Empowering you with world-class research",
+    "body": "You make the best decisions when you have the right strategic information. We’ll arm you with pioneering data and expert advice from across the industry.",
+    "cta": "Explore our latest research",
+    "go": "help"
+   }
+  ]
+ },
+ "places": {
+  "title": "Find a property",
+  "items": [
+   {
+    "id": "pgbndrsndr260336",
+    "name": "Lavender Sweep",
+    "address": "Lavender Sweep, London, SW11 1HA",
+    "meta": "£900,000"
+   },
+   {
+    "id": "pgbwprswss240130",
+    "name": "Cambridge Street",
+    "address": "Cambridge Street, London, SW1V 4QH",
+    "meta": "£1,950,000"
+   },
+   {
+    "id": "pgbwarswas250182",
+    "name": "East Hill",
+    "address": "East Hill, London, SW18 2HH",
+    "meta": "£575,000"
+   },
+   {
+    "id": "pgbbzrsbgs220115",
+    "name": "Kilmarsh Road",
+    "address": "Kilmarsh Road, London, W6 0PL",
+    "meta": "£650,000"
+   },
+   {
+    "id": "pgbfursfus260269",
+    "name": "Ferrymans Quay",
+    "address": "Ferrymans Quay, William Morris Way, Fulham, London, SW6 2UT",
+    "meta": "£950,000"
+   },
+   {
+    "id": "pgbbqrsclv265071",
+    "name": "Oyster Wharf",
+    "address": "Oyster Wharf, 18 Lombard Road, London, SW11 3RT",
+    "meta": "£950,000"
+   }
+  ]
+ },
+ "help": {
+  "title": "Insight & Opinion",
+  "items": [
+   {
+    "q": "Spotlight: Food and Beverage Property Insights",
+    "a": "On the back of extraordinary macroeconomic circumstances and with volatility becoming increasingly normalised, the F&B sector has seen far more growth over the last 5-6 years than the property industry typically gives it credit for."
+   },
+   {
+    "q": "How can we help?",
+    "a": "Ready to start a conversation, or just looking for some advice? Get in touch to find out how we can help you make better property decisions."
+   },
+   {
+    "q": "Making your progress our priority",
+    "a": "We’ll always be open and honest with you, constructively challenging you and ourselves on the pursuit of the best results."
+   }
+  ]
+ },
+ "about": {
+  "title": "Why Savills",
+  "body": "Over 42,000 people work for us in more than 70 countries all over the world. Trusted relationships are at the heart of our business. We listen to your needs and aspirations to create bespoke solutions that bring your vision to life.",
+  "points": [
+   "If it matters to you, it matters to us",
+   "Here to help you thrive",
+   "Find a person or office"
+  ]
+ },
+ "account": {
+  "title": "Market your property",
+  "sub": "Get specialist advice for residential, commercial or rural properties, grounded in our local, regional and international market knowledge."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "photo gbndrsndr260336-1 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBNDRSNDR260336/NDR260336_17_l_gal.jpg"
+   },
+   {
+    "what": "photo gbndrsndr260336-2 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBNDRSNDR260336/NDR260336_14_l_gal.jpg"
+   },
+   {
+    "what": "photo gbndrsndr260336-3 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBNDRSNDR260336/NDR260336_21_l_gal.jpg"
+   },
+   {
+    "what": "photo gbwprswss240130-1 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBWPRSWSS240130/WSS240130_02_l_gal.jpg"
+   },
+   {
+    "what": "photo gbwprswss240130-2 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBWPRSWSS240130/WSS240130_03_l_gal.jpg"
+   },
+   {
+    "what": "photo gbwprswss240130-3 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBWPRSWSS240130/WSS240130_11_l_gal.jpg"
+   },
+   {
+    "what": "photo gbwarswas250182-1 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBWARSWAS250182/WAS250182_03_l_gal.jpg"
+   },
+   {
+    "what": "photo gbwarswas250182-2 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBWARSWAS250182/WAS250182_04_l_gal.jpg"
+   },
+   {
+    "what": "photo gbwarswas250182-3 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBWARSWAS250182/WAS250182_17_l_gal.jpg"
+   },
+   {
+    "what": "photo gbbzrsbgs220115-1 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBBZRSBGS220115/BGS220115_27_l_gal.jpg"
+   },
+   {
+    "what": "photo gbbzrsbgs220115-2 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBBZRSBGS220115/BGS220115_22_l_gal.jpg"
+   },
+   {
+    "what": "photo gbbzrsbgs220115-3 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBBZRSBGS220115/BGS220115_18_l_gal.jpg"
+   },
+   {
+    "what": "photo gbfursfus260269-1 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBFURSFUS260269/FUS260269_17_l_gal.jpg"
+   },
+   {
+    "what": "photo gbfursfus260269-2 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBFURSFUS260269/FUS260269_12_l_gal.jpg"
+   },
+   {
+    "what": "photo gbfursfus260269-3 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBFURSFUS260269/FUS260269_23_l_gal.jpg"
+   },
+   {
+    "what": "photo gbbqrsclv265071-1 (raw original), 1920px",
+    "url": "https://assets.savills.com/properties/GBBQRSCLV265071/CLV265071_06_l_gal.jpg"
+   },
+   {
+    "what": "photo gbbqrsclv265071-2 (raw original), 1600px",
+    "url": "https://assets.savills.com/properties/GBBQRSCLV265071/CLV265071_30_l_gal.jpg"
+   },
+   {
+    "what": "photo gbbqrsclv265071-3 (raw original), 1920px",
+    "url": "https://assets.savills.com/properties/GBBQRSCLV265071/CLV265071_02_l_gal.jpg"
+   },
+   {
+    "what": "photo hero (raw original, poster of the home page hero video), 1920px",
+    "url": "https://www.savills.co.uk/_images/istock-985359606(3)(1).jpg"
+   },
+   {
+    "what": "photo unit_home (raw original), 767px",
+    "url": "https://www.savills.co.uk/_images/uc002-savillshnw-005-web-767.jpg"
+   },
+   {
+    "what": "photo unit_value (raw original), 1247px",
+    "url": "https://www.savills.co.uk/_images/istock-648971230-modified-1247.jpg"
+   },
+   {
+    "what": "photo unit_port (raw original), 767px",
+    "url": "https://www.savills.co.uk/_images/portfolio-by-savills-767.jpg"
+   },
+   {
+    "what": "photo unit_life (raw original), 1246px",
+    "url": "https://www.savills.co.uk/_images/martin-katler-y15xwiek6ba-unsplash1-(1)-1247.jpg"
+   },
+   {
+    "what": "listings: Guide price, address, type, beds, baths, receptions, description, photos",
+    "url": "https://search.savills.com/list/property-for-sale/england/london"
+   },
+   {
+    "what": "home page copy, nav labels, hero, service cards",
+    "url": "https://www.savills.co.uk/"
+   },
+   {
+    "what": "logo: the site's own original SVG file",
+    "url": "https://www.savills.co.uk/_images/savills-square.svg"
+   },
+   {
+    "what": "font and colour: Computed styles on the home page: headings Domine (site file DomineWebRegular, open Google font), body Gotham (proprietary), navy #252839, yellow #fede07 from the logo and Search button.",
+    "url": "https://www.savills.co.uk/"
+   },
+   {
+    "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/savills: Domine 400/500/700; Figtree 400/500/700 as stand-in for Gotham",
+    "url": "https://fontsource.org/fonts/domine"
+   },
+   {
+    "what": "builder-chosen, not site strings: the six properties out of the London results; search chips are areas of those six; the \"from Savills\" extras lines; labels are title case where the site shows capitals; hero is split layout, the site's own is a full-width video",
+    "url": "https://www.savills.co.uk/"
+   }
+  ],
+  "missing": [
+   "Gotham (proprietary body face): no files shipped, Figtree is next in the stack",
+   "Live nav label with no screen in this template, left out: Contact us"
+  ]
+ }
+}

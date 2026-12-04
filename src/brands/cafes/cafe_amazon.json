@@ -1,0 +1,246 @@
+{
+ "id": "cafe_amazon",
+ "domain": "cafes",
+ "name": "Café Amazon",
+ "country": "TH",
+ "site": "https://www.cafe-amazon.com/",
+ "blurb": "Café Amazon: cafe menu with 32 items.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names and some descriptions taken from official Café Amazon products page (names, photos; no prices), captured 2026-12-01. 0 of 33 items have a price (blank means the page showed none). Photos are the official product images, 999 per category at most. Theme colours read from the brand's own site and logo; hero and about copy from its own pages.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#818181",
+  "line": "#dfdfdf",
+  "card": "#f7f7f7",
+  "accent": "#304b3c",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#e6e9e8",
+  "heroInk": "#1a1a1a",
+  "radius": "24px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "\"FC Iconic\", sans-serif",
+  "headFont": "\"FC Iconic\", sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "Café Amazon",
+  "image": "/brandlogos/cafe_amazon.jpg"
+ },
+ "hero": {
+  "headline": "แฟร์ทุกกระบวนการของขั้นตอนการผลิต",
+  "sub": "ใส่ใจในทุกรายละเอียด ตั้งแต่การคัดสรรเมล็ดกาแฟคุณภาพดี ไปจนถึงกระบวนการคั่วอย่างพิถีพิถัน เพื่อมอบรสชาติที่ดีที่สุด",
+  "cta": "Order now",
+  "cta2": "Our story"
+ },
+ "categories": [
+  {
+   "title": "อเมซอน พรีเมียม",
+   "items": [
+    {
+     "name": "เอสเปรสโซ",
+     "price": "",
+     "desc": "ร้อน",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/01-item.webp"
+    },
+    {
+     "name": "อเมริกาโน",
+     "price": "",
+     "desc": "ร้อน เย็น",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/02-item.webp"
+    },
+    {
+     "name": "คาเฟ่ ลาเต้",
+     "price": "",
+     "desc": "ร้อน เย็น",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/03-item.webp"
+    },
+    {
+     "name": "คาปูชิโน่",
+     "price": "",
+     "desc": "ร้อน เย็น",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/04-item.webp"
+    },
+    {
+     "name": "คาราเมล มัคคิอาโต",
+     "price": "",
+     "desc": "ร้อน เย็น ปั่น",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/05-item.webp"
+    }
+   ]
+  },
+  {
+   "title": "กาแฟ - ร้อน",
+   "items": [
+    {
+     "name": "อเมซอน",
+     "price": "",
+     "desc": "ร้อน",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/07-item.webp"
+    },
+    {
+     "name": "แบล็คคอฟฟี่",
+     "price": "",
+     "desc": "ร้อน",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/08-item.webp"
+    },
+    {
+     "name": "ลาเต้อเมซอน",
+     "price": "",
+     "desc": "ร้อน",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/10-item.webp"
+    },
+    {
+     "name": "มอคค่า",
+     "price": "",
+     "desc": "ร้อน",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/11-item.webp"
+    }
+   ]
+  },
+  {
+   "title": "ชา",
+   "items": [
+    {
+     "name": "ชา",
+     "price": "",
+     "desc": "ร้อน",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/17-item.webp"
+    },
+    {
+     "name": "ชาเขียวนม",
+     "price": "",
+     "desc": "ร้อน เย็น ปั่น",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/18-item.webp"
+    },
+    {
+     "name": "โฮจิฉะ บราวน์ชูการ์ ลาเต้",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/20-item.webp"
+    },
+    {
+     "name": "ชาดำ",
+     "price": "",
+     "desc": "เย็น",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/21-item.webp"
+    },
+    {
+     "name": "ชามะนาว",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/22-item.webp"
+    }
+   ]
+  },
+  {
+   "title": "น้ำผลไม้ & สมูทตี้",
+   "items": [
+    {
+     "name": "น้ำลิ้นจี่",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/25-item.webp"
+    },
+    {
+     "name": "น้ำสตรอว์เบอร์รีปั่น",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/26-item.webp"
+    },
+    {
+     "name": "น้ำกีวีปั่น",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/27-item.webp"
+    },
+    {
+     "name": "มิกซ์เบอร์รีปั่น",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/28-item.webp"
+    },
+    {
+     "name": "สตรอว์เบอร์รีโยเกิร์ตสมูทตี้",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/cafe_amazon/29-item.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "Café Amazon",
+  "body": "ใส่ใจในทุกรายละเอียด ตั้งแต่การคัดสรรเมล็ดกาแฟคุณภาพดี ไปจนถึงกระบวนการคั่วอย่างพิถีพิถัน เพื่อมอบรสชาติที่ดีที่สุด"
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "official Café Amazon products page (names, photos; no prices)",
+    "url": "https://www.cafe-amazon.com/products"
+   },
+   {
+    "what": "official website (loaded, HTTP 200 or bot-blocked 403)",
+    "url": "https://www.cafe-amazon.com/"
+   }
+  ],
+  "missing": [
+   "menu prices",
+   "font FC Iconic (proprietary Thai): no file shipped, stand-in Prompt",
+   "site is Thai; copy and nav mirror cafe-amazon.com",
+   "nav entries with no screen, hidden: งานจัดเลี้ยง, ร่วมธุรกิจกับเรา, OASYS, ตรวจสอบสถานะใบสมัคร, ค้นหาสาขา",
+   "locations list (locations is empty by convention)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "ผลิตภัณฑ์",
+   "go": "menu"
+  },
+  {
+   "label": "งานจัดเลี้ยง",
+   "go": "catering"
+  },
+  {
+   "label": "ร่วมธุรกิจกับเรา",
+   "go": "franchise"
+  },
+  {
+   "label": "OASYS",
+   "go": "oasys"
+  },
+  {
+   "label": "ตรวจสอบสถานะใบสมัคร",
+   "go": "search-status"
+  },
+  {
+   "label": "ค้นหาสาขา",
+   "go": "locations"
+  }
+ ]
+}

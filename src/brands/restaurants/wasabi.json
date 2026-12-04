@@ -1,0 +1,429 @@
+{
+  "id": "wasabi",
+  "domain": "restaurants",
+  "name": "Wasabi",
+  "country": "GB",
+  "site": "https://www.wasabi.uk.com/",
+  "blurb": "Wasabi Sushi & Bento: fresh sushi sets, hot bento, noodles and more across the UK",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names, brand-written descriptions and photos from the official menu wasabi.uk.com/menus (loaded 1 Dec 2026; WordPress originals up to 4910px). The menu publishes no prices, so all items are unpriced. Departments use the menu's own section names, merging 'Salads & Boxes' with 'Soups & Ramens' and 'Sweets & Snacks' with 'Drinks' to reach even row counts. Dropped: 'Duck Gyoza' (its site photo is the same file as Chicken Gyoza), 'Mini Tokyo Salmon Set' (near-duplicate of the Tokyo Salmon Set used as hero), 'Tsudoi Platter', 'California Dragon Roll', 'Pepsi Cola' and 'Aloe Watermelon' (near-duplicates/count). Hero is the menu's Tokyo Salmon Set photo (not used by any included item).",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#2d1a10",
+    "mute": "#5c5c5c",
+    "line": "#eeeae6",
+    "card": "#ffffff",
+    "accent": "#003f23",
+    "accentFg": "#ffffff",
+    "navBg": "#003f23",
+    "navInk": "#ffffff",
+    "heroBg": "#f6f6f6",
+    "heroInk": "#003f23",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "Wasabi-Regular, Roboto, 'Helvetica Neue', Arial, sans-serif",
+    "headFont": "Wasabi-Bold, 'Archivo Black', Roboto, sans-serif",
+    "headWeight": "400"
+  },
+  "logo": {
+    "text": "Wasabi",
+    "image": "/brandlogos/wasabi.svg"
+  },
+  "hero": {
+    "headline": "Wasabi's Favourites",
+    "sub": "Can't decide? We've done the hard part. These are our all-time favourites - sushi sets, hot bento boxes and everything in between. Life's too short for bland.",
+    "cta": "See the menu",
+    "cta2": "Find a location",
+    "image": "/brandimg/wasabi/hero.webp"
+  },
+  "about": {
+    "title": "About Wasabi",
+    "body": "Can't decide? We've done the hard part. These are our all-time favourites - sushi sets, hot bento boxes and everything in between. Life's too short for bland."
+  },
+  "nav": [
+    {
+      "label": "Menu",
+      "go": "https://www.wasabi.uk.com/menus/"
+    },
+    {
+      "label": "Find Us",
+      "go": "https://www.wasabi.uk.com/find-us/"
+    },
+    {
+      "label": "About Us",
+      "go": "https://www.wasabi.uk.com/about-us/"
+    },
+    {
+      "label": "Sustainability",
+      "go": "https://www.wasabi.uk.com/sustainability/"
+    },
+    {
+      "label": "What's New",
+      "go": "https://www.wasabi.uk.com/whats-new/"
+    },
+    {
+      "label": "Wasabi Rewards",
+      "go": "https://www.wasabi.uk.com/wasabi-rewards/"
+    },
+    {
+      "label": "Grocery",
+      "go": "https://www.wasabi.uk.com/grocery/"
+    }
+  ],
+  "locations": [],
+  "categories": [
+    {
+      "title": "Sushi Sets",
+      "items": [
+        {
+          "name": "Harmony Set",
+          "price": "",
+          "desc": "Salmon nigiri · Fried prawn chumaki · crab & cucumber chumaki · salmon, avocado & sesame chumaki · salmon hosomaki · cucumber hosomaki · wasabi sachet · soy sauce sachet",
+          "image": "/brandimg/wasabi/000.webp",
+          "v": false
+        },
+        {
+          "name": "Mixed Maki Set",
+          "price": "",
+          "desc": "Fried prawn chumaki · crab & cucumber chumaki · salmon, avocado & sesame chumaki · salmon hosomaki · avocado hosomaki cucumber hosomaki wasabi sachet · soy sauce sachet",
+          "image": "/brandimg/wasabi/001.webp",
+          "v": false
+        },
+        {
+          "name": "Salmon Nigiri Set",
+          "price": "",
+          "desc": "Salmon nigiri · wasabi · ginger · soy sauce",
+          "image": "/brandimg/wasabi/002.webp",
+          "v": false
+        },
+        {
+          "name": "Prawn Crunch Dragon Roll",
+          "price": "",
+          "desc": "Prawn crunch dragon roll chumaki · wasabi and yuzu mayo· teriyaki sauce· crispy onion· chives",
+          "image": "/brandimg/wasabi/003.webp",
+          "v": false
+        },
+        {
+          "name": "Bang Bang Chicken Dragon Roll",
+          "price": "",
+          "desc": "Spicy chicken chumaki · Sweet & spicy sauce · crispy onion",
+          "image": "/brandimg/wasabi/004.webp",
+          "v": false
+        },
+        {
+          "name": "Salmon Avocado Dragon Roll",
+          "price": "",
+          "desc": "Salmon · avocado & sesame chumaki · sriracha mayo · teriyaki sauce · crispy onion",
+          "image": "/brandimg/wasabi/005.webp",
+          "v": false
+        },
+        {
+          "name": "Spicy Tuna Onigiri",
+          "price": "",
+          "desc": "Rice · cooked tuna · spicy mayonnaise · nori seaweed",
+          "image": "/brandimg/wasabi/006.webp",
+          "v": false
+        },
+        {
+          "name": "BBQ Chicken Onigiri",
+          "price": "",
+          "desc": "Rice · chicken · Korean barbecue sauce · nori seaweed",
+          "image": "/brandimg/wasabi/007.webp",
+          "v": false
+        },
+        {
+          "name": "Spicy Salmon Handroll",
+          "price": "",
+          "desc": "Spicy cooked salmon · sushi rice · edamame bean · asian slaw · avocado cucumber · sesame seed",
+          "image": "/brandimg/wasabi/008.webp",
+          "v": false
+        },
+        {
+          "name": "Tuna Hosomaki",
+          "price": "",
+          "desc": "Tuna hosomaki · wasabi sachet · soy sauce sachet",
+          "image": "/brandimg/wasabi/009.webp",
+          "v": false
+        },
+        {
+          "name": "Salmon Hosomaki",
+          "price": "",
+          "desc": "Salmon hosomaki · wasabi sachet · soy sauce sachet",
+          "image": "/brandimg/wasabi/010.webp",
+          "v": false
+        },
+        {
+          "name": "Salmon Matsuri Platter",
+          "price": "",
+          "desc": "Sushi Selection: Salmon Nigiri, Salmon Hosomaki, Salmon & Sesame Chumaki, Wakame Seaweed, Salmon Sashimi, Chives, served with Soy Sauce and Wasabi. Serves 4. Calories calculated by portion.",
+          "image": "/brandimg/wasabi/011.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Hot Bento",
+      "items": [
+        {
+          "name": "Chicken Katsu Curry Bento",
+          "price": "",
+          "desc": "Breaded chicken · Japanese curry sauce · onion · carrot · potato · rice · kale salad",
+          "image": "/brandimg/wasabi/012.webp",
+          "v": false
+        },
+        {
+          "name": "Sweet Chilli Chicken Bento",
+          "price": "",
+          "desc": "Chicken· sweet chilli sauce · onion · green & red peppers · pineapple · rice · kale salad",
+          "image": "/brandimg/wasabi/013.webp",
+          "v": false
+        },
+        {
+          "name": "Korean BBQ Chicken Bento",
+          "price": "",
+          "desc": "Sushi Rice, Barbeque Sauce, Green and Red Peppers, Fried Chicken and Pickled Asian Slaw",
+          "image": "/brandimg/wasabi/014.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Katsu Yakisoba Bento",
+          "price": "",
+          "desc": "Breaded chicken · teriyaki sauce · yakisoba noodles · onion · carrot · cabbage · peas · kale salad",
+          "image": "/brandimg/wasabi/015.webp",
+          "v": false
+        },
+        {
+          "name": "Sweet Chilli Chicken Yakisoba Bento",
+          "price": "",
+          "desc": "Chicken · sweet chilli sauce · green & red peppers · pineapple · yakisoba noodles · onion · carrot · cabbage · peas · kale salad",
+          "image": "/brandimg/wasabi/016.webp",
+          "v": false
+        },
+        {
+          "name": "Korean BBQ Chicken Yakisoba Bento",
+          "price": "",
+          "desc": "Fried Wheat Noodles with Cabbage, Onion, Carrot and Pea, Barbeque Sauce, Green and Red Peppers, Fried Chicken and Pickled Asian Slaw",
+          "image": "/brandimg/wasabi/017.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Salads, Soups & Ramens",
+      "items": [
+        {
+          "name": "Spicy Korean Chicken Donburi",
+          "price": "",
+          "desc": "Sushi rice · Korean style chicken · spicy cucumber · sweetcorn salsa · edamame · pickled slaw · avocado · Korean style dressing.",
+          "image": "/brandimg/wasabi/018.webp",
+          "v": false
+        },
+        {
+          "name": "Salmon & Tuna Donburi",
+          "price": "",
+          "desc": "Sushi rice · raw tuna · raw salmon ·edamame · cucumber · pickled slaw · wasabi & yuzu mayo · pickled ginger · chives · donburi dressing",
+          "image": "/brandimg/wasabi/019.webp",
+          "v": false
+        },
+        {
+          "name": "Salmon Donburi",
+          "price": "",
+          "desc": "Seasoned cooked white sushi rice · raw salmon · cucumber salad · pickled Asian slaw · sweetcorn salsa · edamame bean salad · avocado · served with soy and sesame dressing.",
+          "image": "/brandimg/wasabi/020.webp",
+          "v": false
+        },
+        {
+          "name": "Korean BBQ Beef Ramen",
+          "price": "",
+          "desc": "Ramen broth · turmeric noodles · barbecue beef · mushrooms · bean sprouts · pak choi · picked ginger · sesame seeds",
+          "image": "/brandimg/wasabi/021.webp",
+          "v": false
+        },
+        {
+          "name": "Spicy Chicken Tom Yum Soup",
+          "price": "",
+          "desc": "Coconut broth · rice noodles · cooked chicken · bean sprouts · edamame · Chinese leaf pak choi · carrot · spring onion · lemon juice · red chilli · sesame oil · gochujang paste",
+          "image": "/brandimg/wasabi/022.webp",
+          "v": false
+        },
+        {
+          "name": "Prawn Tom Yum Soup",
+          "price": "",
+          "desc": "Coconut broth · rice noodles · prawns · bean sprouts · edamame · Chinese leaf · pak choi · carrot · spring onion · lemon juice · red chilli · sesame oil",
+          "image": "/brandimg/wasabi/023.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Sides",
+      "items": [
+        {
+          "name": "Korean BBQ Chicken Pops",
+          "price": "",
+          "desc": "Fried Chicken Pieces coated in Barbeque Sauce",
+          "image": "/brandimg/wasabi/024.webp",
+          "v": false
+        },
+        {
+          "name": "Spicy Korean Chicken Pops",
+          "price": "",
+          "desc": "Fried chicken pops · sweet & spicy sauce",
+          "image": "/brandimg/wasabi/025.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Katsu Box",
+          "price": "",
+          "desc": "Two breaded chicken pieces · teriyaki sauce",
+          "image": "/brandimg/wasabi/026.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Gyoza",
+          "price": "",
+          "desc": "Chicken breast · cabbage · onion · spring onion · gyoza dressing",
+          "image": "/brandimg/wasabi/027.webp",
+          "v": false
+        },
+        {
+          "name": "Salmon Teriyaki Potto",
+          "price": "",
+          "desc": "Cooked salmon · rice · cucumber · carrot · edamame · teriyaki sauce",
+          "image": "/brandimg/wasabi/028.webp",
+          "v": false
+        },
+        {
+          "name": "California Potto",
+          "price": "",
+          "desc": "Rice · crab salad · edamame · avocado · cucumber · mayo · salmon · sesame seeds · nori seaweed · soy sauce",
+          "image": "/brandimg/wasabi/029.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Sweets & Drinks",
+      "items": [
+        {
+          "name": "Little Moons Raspberry & White Chocolate Cheecake Mochi",
+          "price": "",
+          "desc": "two creamy raspberry & white chocolate filled cheesecake mochi",
+          "image": "/brandimg/wasabi/030.webp",
+          "v": false
+        },
+        {
+          "name": "Pokka Oolong Tea",
+          "price": "",
+          "desc": "This oolong tea has a deliciously rich oolong tea flavour and contains no sugar or calories.",
+          "image": "/brandimg/wasabi/031.webp",
+          "v": false
+        },
+        {
+          "name": "Pokka Japanese Green Tea",
+          "price": "",
+          "desc": "A favourite in Japan, this tea is made from selected premium green tea leaves for an intense, leafy flavour, and contains no sugar, calories, or colourings.",
+          "image": "/brandimg/wasabi/032.webp",
+          "v": false
+        },
+        {
+          "name": "ChuLo Sour Cherry",
+          "price": "",
+          "desc": "Cherry Sour flavour Chu Lo is the closest thing to sweets in a glass available - grab this lower sugar soft drink now!",
+          "image": "/brandimg/wasabi/033.webp",
+          "v": false
+        },
+        {
+          "name": "Aloe Original – Zero Sugar",
+          "price": "",
+          "desc": "Aloe vera drink with sweetener and crushed aloe gel.",
+          "image": "/brandimg/wasabi/034.webp",
+          "v": false
+        },
+        {
+          "name": "Aloe Pomegranate – Zero Sugar",
+          "price": "",
+          "desc": "Aloe vera drink with sweetener and pomegranate flavouring.",
+          "image": "/brandimg/wasabi/035.webp",
+          "v": false
+        },
+        {
+          "name": "Aloe Mango",
+          "price": "",
+          "desc": "A soft aloe vera drink with mango.",
+          "image": "/brandimg/wasabi/036.webp",
+          "v": false
+        },
+        {
+          "name": "7UP Free",
+          "price": "",
+          "desc": "Tasty twist of lemon and lime flavour, no sugar, low calorie carbonated soft drink.",
+          "image": "/brandimg/wasabi/037.webp",
+          "v": false
+        },
+        {
+          "name": "Diet Pepsi",
+          "price": "",
+          "desc": "With its light, crisp taste, Diet Pepsi gives you all the refreshment you need - with zero sugar and zero calories.",
+          "image": "/brandimg/wasabi/038.webp",
+          "v": false
+        },
+        {
+          "name": "Pepsi Max",
+          "price": "",
+          "desc": "Maximum Taste, No sugar - The long lasting hit of caramel and vanilla and the intense taste of a regular Pepsi all with no sugar.",
+          "image": "/brandimg/wasabi/039.webp",
+          "v": false
+        },
+        {
+          "name": "Still Water",
+          "price": "",
+          "desc": "Still spring water.",
+          "image": "/brandimg/wasabi/040.webp",
+          "v": false
+        },
+        {
+          "name": "Sparkling Water",
+          "price": "",
+          "desc": "Sparkling spring water.",
+          "image": "/brandimg/wasabi/041.webp",
+          "v": false
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "sources": [
+      {
+        "what": "menu item names, descriptions, per-item photos (WP originals)",
+        "url": "https://www.wasabi.uk.com/menus/"
+      },
+      {
+        "what": "item and hero photos ship as the exact bytes served by wasabi.uk.com for each menu item (no re-encode; original served formats kept)",
+        "url": "https://www.wasabi.uk.com/menus/"
+      },
+      {
+        "what": "hero photo (Tokyo Salmon Set, menu image, not an included item)",
+        "url": "https://www.wasabi.uk.com/wp-content/uploads/2024/10/Wasabi_Tokyo-Salmon.jpg"
+      },
+      {
+        "what": "hero headline (homepage 'Wasabi's Favourites' h2) + hero sub/about (verbatim homepage intro)",
+        "url": "https://www.wasabi.uk.com/"
+      },
+      {
+        "what": "logo (site header SVG, lime #CCD400)",
+        "url": "https://www.wasabi.uk.com/wp-content/uploads/2024/07/wasabi-logo.svg"
+      },
+      {
+        "what": "nav labels + links, brand green #003f23, Wasabi-Regular/Bold font stacks",
+        "url": "https://www.wasabi.uk.com/wp-content/themes/wasabi/dist/control.css"
+      }
+    ],
+    "missing": [
+      "Wasabi-Regular/Wasabi-Bold brand webfonts (proprietary brand faces, licence not verifiable as open; not shipped). Archivo Black (OFL) shipped in brandfonts as the display fallback and Roboto (Apache 2.0) as the body face; the brand faces are named first in the stacks."
+    ]
+  }
+}

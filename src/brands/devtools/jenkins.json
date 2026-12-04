@@ -1,0 +1,238 @@
+{
+ "id": "jenkins",
+ "domain": "devtools",
+ "name": "Jenkins",
+ "country": "US",
+ "site": "https://www.jenkins.io/",
+ "blurb": "Build great things at any scale.",
+ "kind": "editor",
+ "verified": "partial",
+ "note": "Home, /download, /doc and /security pages of jenkins.io. Open source and free, so no prices. The site shows no product screenshots on these pages, so cards are text-only.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#212529",
+  "mute": "#6c757d",
+  "line": "#dddddd",
+  "card": "#f8f9fa",
+  "accent": "#006cf6",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#212529",
+  "heroBg": "#f8f9fa",
+  "heroInk": "#212529",
+  "radius": "4px",
+  "font": "system",
+  "fontNote": "Open Sans (OFL, shipped)",
+  "fontFamily": "Open Sans, system-ui, sans-serif",
+  "headFont": "Open Sans, system-ui, sans-serif",
+  "headWeight": "700",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "Jenkins",
+  "image": "/brandlogos/jenkins.svg"
+ },
+ "hero": {
+  "headline": "Build great things at any scale",
+  "sub": "The leading open source automation server, Jenkins provides hundreds of plugins to support building, deploying and automating any project.",
+  "cta": "Download",
+  "cta2": "Documentation",
+  "ctaPage": "download",
+  "cta2Page": "docs"
+ },
+ "nav": [
+  {
+   "label": "Features",
+   "page": "products",
+   "go": "products"
+  },
+  {
+   "label": "Download",
+   "page": "download",
+   "go": "download"
+  },
+  {
+   "label": "Documentation",
+   "page": "docs",
+   "go": "docs"
+  }
+ ],
+ "auth": {
+  "login": "Sign in",
+  "signup": "Download",
+  "signupPage": "download"
+ },
+ "categories": [
+  {
+   "title": "Features",
+   "items": [
+    {
+     "name": "Easy installation",
+     "price": "",
+     "desc": "Jenkins is a self-contained Java-based program, ready to run out-of-the-box, with packages for Windows, Linux, macOS and other Unix-like operating systems.",
+     "v": true
+    },
+    {
+     "name": "Easy configuration",
+     "price": "",
+     "desc": "Jenkins can be easily set up and configured via its web interface, which includes on-the-fly error checks and built-in help.",
+     "v": true
+    },
+    {
+     "name": "Plugins",
+     "price": "",
+     "desc": "With 2300+ community contributed plugins, Jenkins integrates with practically every tool in the continuous integration and continuous delivery toolchain.",
+     "v": true
+    },
+    {
+     "name": "Extensible",
+     "price": "",
+     "desc": "Jenkins can be extended via its plugin architecture, providing nearly infinite possibilities for what Jenkins can do.",
+     "v": true
+    },
+    {
+     "name": "Distributed",
+     "price": "",
+     "desc": "Jenkins can easily distribute work across multiple machines, helping drive builds, tests and deployments across multiple platforms faster.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Release lines",
+   "items": [
+    {
+     "name": "Stable (LTS)",
+     "price": "",
+     "desc": "Long-Term Support (LTS) release baselines are chosen every 12 weeks from the stream of regular releases. Every 4 weeks we release stable releases which include bug and security fix backports.",
+     "v": true,
+     "specs": [
+      {
+       "label": "Version",
+       "value": "Jenkins 2.580.3 LTS"
+      }
+     ],
+     "cta": "Download"
+    },
+    {
+     "name": "Weekly releases",
+     "price": "",
+     "desc": "This release line delivers bug fixes and new features rapidly to users and plugin developers who need them. It is generally delivered on a weekly cadence.",
+     "v": true,
+     "specs": [
+      {
+       "label": "Version",
+       "value": "Jenkins 2.593"
+      }
+     ],
+     "cta": "Download"
+    },
+    {
+     "name": "Plugins Index",
+     "price": "",
+     "desc": "Discover the 2300+ community contributed Jenkins plugins to support building, deploying and automating any project.",
+     "v": true
+    },
+    {
+     "name": "Jenkins Security",
+     "price": "",
+     "desc": "Security advisories and how to report a security vulnerability.",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "features": [],
+ "plans": [],
+ "about": {
+  "title": "About Jenkins",
+  "body": "Jenkins is a community-driven project. We invite everyone to join us and move it forward. Any contribution matters: code, documentation, localization, blog posts, artwork, meetups, and anything else."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://www.jenkins.io/"
+   },
+   {
+    "what": "download",
+    "url": "https://www.jenkins.io/download/"
+   },
+   {
+    "what": "doc",
+    "url": "https://www.jenkins.io/doc/"
+   },
+   {
+    "what": "accent #006cf6 = computed text and border colour color(display-p3 0.135 0.417 0.93) of the 'Download' button on jenkins.io, converted to sRGB",
+    "url": "https://www.jenkins.io/"
+   },
+   {
+    "what": "colours (page background #ffffff, ink #212529, accent #006cf6, nav #ffffff) and font read from the site's CSS",
+    "url": "https://www.jenkins.io/"
+   }
+  ],
+  "missing": [
+   "font: Open Sans (OFL, shipped)",
+   "product screenshots"
+  ]
+ },
+ "home": {
+  "productsTitle": "Continuous Integration and Continuous Delivery",
+  "plansTitle": "Download",
+  "closingTitle": "Participate and Contribute!",
+  "closingCta": "Download",
+  "order": [
+   "products"
+  ]
+ },
+ "docs": {
+  "title": "Jenkins User Documentation",
+  "searchLabel": "Search documentation",
+  "sections": [
+   {
+    "title": "User Documentation",
+    "pages": [
+     {
+      "title": "Jenkins User Documentation",
+      "body": [
+       "Welcome to the Jenkins user documentation - for people wanting to use Jenkins’s existing functionality and plugin features.",
+       "If you want to extend the functionality of Jenkins by developing your own Jenkins plugins, please refer to the Extend Jenkins (developer documentation)."
+      ]
+     },
+     {
+      "title": "Jenkins Security",
+      "body": [
+       "The Jenkins project takes security seriously. We make every possible effort to ensure users can adequately secure their automation infrastructure. To that end, we work with Jenkins core and plugin developers, as well as security researchers, to fix security vulnerabilities in Jenkins in a timely manner, and to improve the security of Jenkins in general.",
+       "Learn more about Securing Jenkins in the Jenkins User Handbook."
+      ]
+     },
+     {
+      "title": "Participate and Contribute",
+      "body": [
+       "There are many ways to engage with the Jenkins project and community. Here are the most common ways to get you started. Welcome aboard!",
+       "Join our communication channels, discuss and help us spread the word!"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "download": {
+  "title": "Download and deploy",
+  "items": [
+   {
+    "platform": "Stable (LTS)",
+    "note": "Jenkins 2.580.3 LTS. Jenkins is distributed as WAR files, native packages, installers, and Docker images. Generic Java package (.war), Docker, Ubuntu/Debian, Red Hat Enterprise Linux and derivatives, Fedora, Windows, openSUSE and more.",
+    "cta": "Download Jenkins LTS",
+    "v": true
+   },
+   {
+    "platform": "Weekly",
+    "note": "Jenkins 2.593. Generic Java package (.war), Docker, Ubuntu/Debian, Red Hat Enterprise Linux and derivatives, Fedora, Windows, openSUSE and more.",
+    "cta": "Download Jenkins weekly",
+    "v": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--user-data-dir=/tmp/chrome-a'] });
+const p = (await b.pages())[0];
+await p.setViewport({ width: 1440, height: 900 });
+await p.goto('https://sdex-studio.vercel.app', { waitUntil: 'domcontentloaded', timeout: 45000 });
+await new Promise(r=>setTimeout(r,6000));
+await p.evaluate(() => { const t=[...document.querySelectorAll('button')].find(e=>/start building/i.test(e.textContent||'')); if(t) t.click(); });
+await new Promise(r=>setTimeout(r,700));
+await p.evaluate(() => { const t=[...document.querySelectorAll('button,[role=button]')].find(e=>/^projects/i.test((e.textContent||'').trim())); if(t) t.click(); });
+await new Promise(r=>setTimeout(r,1800));
+await p.screenshot({ path: '/downloads/sec-a-projects.png' });
+const els = await p.evaluate(() => [...document.querySelectorAll('[data-testid]')].map(e=>e.dataset.testid+':'+(e.textContent||'').trim().slice(0,30)).slice(0,20));
+console.log('testids:', JSON.stringify(els));
+console.log('ls:', await p.evaluate(() => Object.keys(localStorage).join(', ')));
+await b.close();

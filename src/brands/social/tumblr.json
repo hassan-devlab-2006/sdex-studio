@@ -1,0 +1,622 @@
+{
+  "id": "tumblr",
+  "family": "social",
+  "layout": "blog",
+  "name": "Tumblr",
+  "country": "United States",
+  "site": "https://www.tumblr.com",
+  "blurb": "Blogging network: dashboard of post cards with tags and notes, Explore with Trending and Staff Picks, blog pages, sign up and log in.",
+  "verified": "partial",
+  "note": "Colours (#001935 navy, #00B8FF accent, black on accent) come from the CSS variables on tumblr.com. Navigation, button and tab labels come from the site's own page text and scripts. Every post, blog name, tag, note count and image was read from public tumblr.com pages (the staff blog, /explore, /explore/trending, /explore/staff-picks, /tagged/*) and the images are served from 64.media.tumblr.com. Messages, Activity and replies need a signed-in session, so they are not in this brand.",
+  "theme": {
+    "bg": "#001935",
+    "ink": "#FFFFFF",
+    "mute": "#99A3AE",
+    "line": "#1B3550",
+    "card": "#122943",
+    "accent": "#00B8FF",
+    "accentFg": "#000000",
+    "navBg": "#001935",
+    "navInk": "#FFFFFF",
+    "heroBg": "#00B8FF",
+    "heroInk": "#000000",
+    "radius": "8px",
+    "font": "sans",
+    "variant": "dark"
+  },
+  "logo": {
+    "text": "Tumblr",
+    "image": "/brandlogos/tumblr.svg"
+  },
+  "hero": {
+    "headline": "Tumblr",
+    "sub": "",
+    "cta": "Sign up",
+    "cta2": "Log in"
+  },
+  "labels": {
+    "home": "Home",
+    "explore": "Explore",
+    "notifications": "Activity",
+    "messages": "Messages",
+    "profile": "Posts",
+    "settings": "Settings",
+    "bookmarks": "Likes",
+    "feeds": "Communities",
+    "lists": "Lists",
+    "network": "Network",
+    "jobs": "Jobs",
+    "post": "New post",
+    "composer": "New post",
+    "reply": "Reply",
+    "like": "Like",
+    "repost": "Reblog",
+    "share": "Share",
+    "save": "Save",
+    "follow": "Follow",
+    "following": "Following",
+    "followers": "followers",
+    "editProfile": "Edit appearance",
+    "search": "Search Tumblr",
+    "trending": "Trending",
+    "discoverFeeds": "Staff Picks",
+    "homeTabs": [
+      "Trending",
+      "Staff Picks"
+    ],
+    "profileTabs": [
+      "Posts"
+    ],
+    "signIn": "Log in",
+    "join": "Sign up",
+    "joined": "Joined",
+    "community": "Communities"
+  },
+  "nav": [
+    "home",
+    "explore",
+    "profile"
+  ],
+  "posts": [
+    {
+      "author": "expressions-of-nature",
+      "handle": "expressions-of-nature.tumblr.com",
+      "time": "Nov 25",
+      "text": "by Jerry Wei",
+      "likes": "5,084",
+      "replies": "0",
+      "reposts": "2,485",
+      "notes": "7,569",
+      "tags": [
+        "cherry blossoms",
+        "trees",
+        "nature",
+        "landscape"
+      ],
+      "image": "/brandimg/tumblr/post-834263022809776128.webp"
+    },
+    {
+      "author": "Tumblr Staff",
+      "handle": "staff.tumblr.com",
+      "time": "Nov 6",
+      "text": "AO3 is down for now, and we know a lot of fanfic writers here are worried about their work. We see you, and we’re with you.\nA few safety tips to always keep in mind:\n• Be careful with blogs or links claiming to be AO3, an “AO3 mirror,” or an official replacement. Check AO3’s official blog and follow @ao3org for updates.",
+      "likes": "23,438",
+      "replies": "304",
+      "reposts": "3,331",
+      "notes": "27,073",
+      "tags": [
+        "tumblr"
+      ],
+      "title": "AO3 is down: a few safety tips"
+    },
+    {
+      "author": "Pizza the Cat",
+      "handle": "pizza-thecat.tumblr.com",
+      "time": "Nov 28",
+      "text": "the type of photo you'd find in a 1997 family album",
+      "likes": "878",
+      "replies": "1",
+      "reposts": "155",
+      "notes": "1,034",
+      "tags": [
+        "Pizza the Cat",
+        "catblr",
+        "cat",
+        "kitty"
+      ],
+      "image": "/brandimg/tumblr/post-834525415603355648.webp"
+    },
+    {
+      "author": "Misplaced Lens Cap",
+      "handle": "matthewgrantanson.tumblr.com",
+      "time": "Feb 14",
+      "text": "Mirror Image, New York City -- September 17th, 2025",
+      "likes": "377",
+      "replies": "0",
+      "reposts": "237",
+      "notes": "614",
+      "tags": [
+        "streetphotography",
+        "streetphotos",
+        "street photos",
+        "street photography"
+      ],
+      "image": "/brandimg/tumblr/post-808550489934462976.webp"
+    },
+    {
+      "author": "Tumblr Staff",
+      "handle": "staff.tumblr.com",
+      "time": "Jun 3",
+      "text": "Hello Tumblr!\n@jubs here, today, to tell you about a feature we're building: Comments by author!\nComments (or replies) have been around for a while, but they have always been tucked away from your regular feed, and so we're working on a few ways to integrate them into the rest of our experience.",
+      "likes": "5,212",
+      "replies": "1,198",
+      "reposts": "1,185",
+      "notes": "7,595",
+      "tags": [
+        "radical speed month",
+        "rsm",
+        "radicalspeedmonth",
+        "tumblr update"
+      ],
+      "title": "Where's that comment?",
+      "image": "/brandimg/tumblr/post-818408523445731328.webp"
+    },
+    {
+      "author": "SLEEPY TRAIN",
+      "handle": "sleepytrain.tumblr.com",
+      "time": "Nov 30",
+      "text": "Blue Medina\nChefchaouen, Morocco 2026",
+      "likes": "36",
+      "replies": "0",
+      "reposts": "13",
+      "notes": "49",
+      "tags": [
+        "chefchaouen",
+        "tangier-tetouan-alhoceima",
+        "morocco",
+        "sonya7cii"
+      ],
+      "image": "/brandimg/tumblr/post-834748486736052224.webp"
+    },
+    {
+      "author": "写真帖",
+      "handle": "eternallykakurenbo.tumblr.com",
+      "time": "Sep 28",
+      "text": "Otuka 2026",
+      "likes": "402",
+      "replies": "0",
+      "reposts": "233",
+      "notes": "635",
+      "tags": [
+        "photo",
+        "photography",
+        "by me",
+        "ricoh gr"
+      ],
+      "image": "/brandimg/tumblr/post-829040082682068992.webp"
+    },
+    {
+      "author": "Tumblr Staff",
+      "handle": "staff.tumblr.com",
+      "time": "Mar 16",
+      "text": "The reblog chain is one of the things that makes Tumblr unlike anywhere else. All the notes on reblogs are attributed to the original post, no matter which branch people actually liked or reblogged. We want to keep encouraging conversations, and give contributors the recognition they deserve.",
+      "likes": "101,324",
+      "replies": "49,702",
+      "reposts": "168,729",
+      "notes": "319,755",
+      "tags": [],
+      "title": "Reblogs in a chain now get their own notes"
+    }
+  ],
+  "explore": {
+    "tabs": [
+      "Trending",
+      "Staff Picks"
+    ],
+    "first": [
+      {
+        "author": "typewriter monkey",
+        "handle": "tpwrtrmnky.tumblr.com",
+        "time": "Nov 28",
+        "text": "Pears are like if apples had a Luigi",
+        "likes": "21,993",
+        "replies": "23",
+        "reposts": "14,551",
+        "notes": "36,567",
+        "tags": []
+      },
+      {
+        "author": "silly little guy",
+        "handle": "swagvo1d.tumblr.com",
+        "time": "Nov 29",
+        "text": "small silly kittens",
+        "likes": "11,505",
+        "replies": "27",
+        "reposts": "3,262",
+        "notes": "14,794",
+        "tags": [
+          "my art",
+          "illustration",
+          "digital art",
+          "art"
+        ],
+        "image": "/brandimg/tumblr/post-834654498147401728.webp"
+      },
+      {
+        "author": "dream SUBMISSION blog",
+        "handle": "one-time-i-dreamt.tumblr.com",
+        "time": "Nov 30",
+        "text": "Sumer, Autumn, Winter and Jessica just sent me into the orbit",
+        "likes": "6,435",
+        "replies": "116",
+        "reposts": "2,586",
+        "notes": "9,137",
+        "tags": [
+          "not a dream",
+          "tiktok"
+        ],
+        "image": "/brandimg/tumblr/post-834726790193922048.webp"
+      },
+      {
+        "author": "7foot with the horns",
+        "handle": "skarchomp.tumblr.com",
+        "time": "Nov 29",
+        "text": "it's crazy how restrained john wick 1 feels in hindsight. that movie is mostly about john wick killing people with guns and martial arts. in 3 he shoots a man with a horse.",
+        "likes": "13,338",
+        "replies": "41",
+        "reposts": "7,728",
+        "notes": "21,107",
+        "tags": []
+      }
+    ],
+    "second": [
+      {
+        "author": "niq vassie art",
+        "handle": "niqvassieart.tumblr.com",
+        "time": "Nov 6",
+        "text": "Finished pastel drawing of the lovely woodpigeons enjoying the berries of a huge hawthorn tree. Must have been 20 or more birds feasting (and annoying each other as usual)!\nThis print and others available on my INPRNT shop.",
+        "likes": "3,401",
+        "replies": "9",
+        "reposts": "1,486",
+        "notes": "4,896",
+        "tags": [
+          "woodpigeon",
+          "pigeon",
+          "hawthorn",
+          "british wildlife"
+        ],
+        "image": "/brandimg/tumblr/post-832532791176658944.webp"
+      },
+      {
+        "author": "Amour",
+        "handle": "cloudtrumpets.tumblr.com",
+        "time": "Oct 29",
+        "text": "Over the Garden Wall",
+        "likes": "4,702",
+        "replies": "7",
+        "reposts": "1,829",
+        "notes": "6,538",
+        "tags": [
+          "pixel art",
+          "isometric",
+          "animation",
+          "otgw"
+        ],
+        "image": "/brandimg/tumblr/post-831819225535512576.webp"
+      },
+      {
+        "author": "farah.exe",
+        "handle": "farahpxl.tumblr.com",
+        "time": "Feb 27",
+        "text": "no matter how much time has passed.. i still find myself reminiscing about you.",
+        "likes": "3,361",
+        "replies": "4",
+        "reposts": "1,698",
+        "notes": "5,064",
+        "tags": [
+          "pixelart",
+          "art",
+          "gif",
+          "illustration"
+        ],
+        "image": "/brandimg/tumblr/post-809704649765634048.webp"
+      },
+      {
+        "author": "it’s whitney",
+        "handle": "pixel-bluewit.tumblr.com",
+        "time": "Jan 23",
+        "text": "Looks like even witches get bored when studying.",
+        "likes": "2,034",
+        "replies": "3",
+        "reposts": "663",
+        "notes": "2,700",
+        "tags": [
+          "pixel bluwit",
+          "pixel art",
+          "pixel-bluwit",
+          "pixel illustration"
+        ],
+        "image": "/brandimg/tumblr/post-806535590297403392.webp"
+      }
+    ]
+  },
+  "thread": {
+    "title": "expressions-of-nature",
+    "community": "",
+    "author": "expressions-of-nature",
+    "handle": "expressions-of-nature.tumblr.com",
+    "time": "Nov 25",
+    "body": "by Jerry Wei",
+    "votes": "",
+    "comments": []
+  },
+  "profile": {
+    "name": "Tumblr Staff",
+    "handle": "staff.tumblr.com",
+    "bio": "",
+    "location": "",
+    "joined": "",
+    "followers": "",
+    "following": "",
+    "postCount": "",
+    "posts": [
+      {
+        "author": "Tumblr Staff",
+        "handle": "staff.tumblr.com",
+        "time": "Sep 17",
+        "text": "Your feedback matters. Tumblr Premium now includes a few brand new, top-requested features.\nSaved Posts & Collections\nNever lose a post again. Use the bookmark icon to save any post you want to come back to, and sort them into private Collections. This is available on web right now, and coming to the apps soon.\nGift Premium",
+        "likes": "5,313",
+        "replies": "791",
+        "reposts": "647",
+        "notes": "6,751",
+        "tags": [
+          "tumblr premium",
+          "new features"
+        ],
+        "title": "Premium just got better",
+        "image": "/brandimg/tumblr/post-828009069026721792.webp"
+      },
+      {
+        "author": "Tumblr Staff",
+        "handle": "staff.tumblr.com",
+        "time": "Apr 10",
+        "text": "Once again, it was Hack Day at Tumblr, our favorite excuse to pause the roadmap for a moment and build something weird, useful, or ideally both. Here is a sneak peek of what the team built.\nUnified Inbox",
+        "likes": "3,796",
+        "replies": "716",
+        "reposts": "1,154",
+        "notes": "5,666",
+        "tags": [
+          "tumblr engineering",
+          "tumblr hack day",
+          "tumblr hack week",
+          "tumblr poll"
+        ],
+        "title": "Tumblr Hack Day, March 2026 Edition",
+        "image": "/brandimg/tumblr/post-813491247714074624.webp"
+      },
+      {
+        "author": "Tumblr Staff",
+        "handle": "staff.tumblr.com",
+        "time": "Mar 24",
+        "text": "wellllllll...that happened. hjsakldfhl. pls enjoy some of the astounding #tadc art being created in its wake <3\nepisode 8 spoilers ahead! spoilers, we tell you! heed this warning!\n@doggamia:\n@adorbsfox:\n@antisquare:\n@pixlokita:\n@scinnahunbun:\n@8bitpostit:\n@squilko:\n@pariambod:\n@chocolatodafirst:\n@captainsquiddd:\n@zhuchara33:",
+        "likes": "11,340",
+        "replies": "467",
+        "reposts": "1,318",
+        "notes": "13,125",
+        "tags": [
+          "tumblr tuesday",
+          "the amazing digital circus",
+          "tadc",
+          "hjsakldfhl"
+        ],
+        "title": "tumblr tuesday: the amazing digital circus",
+        "image": "/brandimg/tumblr/post-811987751056605184.webp"
+      },
+      {
+        "author": "Tumblr Staff",
+        "handle": "staff.tumblr.com",
+        "time": "Feb 13",
+        "text": "It’s the final day of ships week and we’re celebrating the top 20 ships on Tumblr with some homegrown fanart. Please enjoy these artful depictions of the art of shipping!\n@furbetii:\n@officialspec:\n@cinnabarfangs:\n@bobbibitybob:\n@the-everlasting-ash:\n@polartss:\n@sylairaa-commsopen:\n@marz-rm:\n@pbeeanjay:\n@skipppppy:\n@simplytomh:",
+        "likes": "18,557",
+        "replies": "487",
+        "reposts": "1,817",
+        "notes": "20,861",
+        "tags": [
+          "ships week 2026",
+          "fanart edit",
+          "ships art",
+          "artists on tumblr"
+        ],
+        "title": "Ships Week Fanart: #1 – #20",
+        "image": "/brandimg/tumblr/post-808457999532326912.webp"
+      },
+      {
+        "author": "Tumblr Staff",
+        "handle": "staff.tumblr.com",
+        "time": "Mar 30",
+        "text": "This place matters, and our goal is to keep Tumblr thriving for a long time. That means Tumblr has to keep evolving. There are things we know could be better. You probably have a list too. Some of it will be easy to fix. Some won't. That's exactly why we want to work with you.",
+        "likes": "9,180",
+        "replies": "1,726",
+        "reposts": "6,419",
+        "notes": "17,325",
+        "tags": [
+          "tumblr",
+          "research"
+        ],
+        "title": "We meant it. Let's work together"
+      }
+    ]
+  },
+  "notifications": [],
+  "chats": [],
+  "conversation": [],
+  "trends": [
+    {
+      "title": "#photography",
+      "meta": "44M followers"
+    },
+    {
+      "title": "#art",
+      "meta": "39M followers"
+    },
+    {
+      "title": "#nature",
+      "meta": "27M followers"
+    },
+    {
+      "title": "#illustration",
+      "meta": "17M followers"
+    },
+    {
+      "title": "#architecture",
+      "meta": "14M followers"
+    },
+    {
+      "title": "#cats",
+      "meta": "9.6M followers"
+    },
+    {
+      "title": "#pixel art",
+      "meta": "1.7M followers"
+    }
+  ],
+  "feeds": [],
+  "lists": [],
+  "suggestions": [
+    {
+      "name": "expressions-of-nature",
+      "handle": "expressions-of-nature.tumblr.com",
+      "desc": ""
+    },
+    {
+      "name": "Pizza the Cat",
+      "handle": "pizza-thecat.tumblr.com",
+      "desc": ""
+    },
+    {
+      "name": "SLEEPY TRAIN",
+      "handle": "sleepytrain.tumblr.com",
+      "desc": ""
+    },
+    {
+      "name": "Amour",
+      "handle": "cloudtrumpets.tumblr.com",
+      "desc": ""
+    },
+    {
+      "name": "niq vassie art",
+      "handle": "niqvassieart.tumblr.com",
+      "desc": ""
+    }
+  ],
+  "communities": [],
+  "jobs": [],
+  "about": {
+    "title": "Tumblr",
+    "body": ""
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Colours: navy, accent blue, accent text colour (CSS variables)",
+        "url": "https://www.tumblr.com/explore"
+      },
+      {
+        "what": "Logo (site favicon svg)",
+        "url": "https://assets.tumblr.com/pop/manifest/favicon-cfddd25f.svg"
+      },
+      {
+        "what": "Navigation labels Home, Explore, Communities, Activity, Settings, and Reply, Like, Reblog, Share, Follow, Following, Search Tumblr, Log in, Sign up (site scripts)",
+        "url": "https://assets.tumblr.com/pop/js/fallback/6965-b1d6ad13.js"
+      },
+      {
+        "what": "Explore tabs Trending and Staff Picks, and Sign up, Log in, New post, Change palette",
+        "url": "https://www.tumblr.com/explore/trending"
+      },
+      {
+        "what": "Staff blog posts, counts and images",
+        "url": "https://www.tumblr.com/staff"
+      },
+      {
+        "what": "Staff Picks posts",
+        "url": "https://www.tumblr.com/explore/staff-picks"
+      },
+      {
+        "what": "Trending posts",
+        "url": "https://www.tumblr.com/explore/trending"
+      },
+      {
+        "what": "Photography posts and follower count of #photography",
+        "url": "https://www.tumblr.com/tagged/photography"
+      },
+      {
+        "what": "Tag follower counts for #art, #nature, #illustration, #architecture, #cats, #pixel art",
+        "url": "https://www.tumblr.com/tagged/art"
+      },
+      {
+        "what": "Posts by expressions-of-nature, pizza-thecat, matthewgrantanson, sleepytrain, eternallykakurenbo",
+        "url": "https://www.tumblr.com/explore"
+      }
+    ],
+    "missing": []
+  },
+  "avatars": [
+    {
+      "name": "expressions-of-nature",
+      "image": "/brandimg/tumblr/avatar-expressions-of-nature.webp"
+    },
+    {
+      "name": "Tumblr Staff",
+      "image": "/brandimg/tumblr/avatar-staff.webp"
+    },
+    {
+      "name": "Pizza the Cat",
+      "image": "/brandimg/tumblr/avatar-pizza-thecat.webp"
+    },
+    {
+      "name": "Misplaced Lens Cap",
+      "image": "/brandimg/tumblr/avatar-matthewgrantanson.webp"
+    },
+    {
+      "name": "SLEEPY TRAIN",
+      "image": "/brandimg/tumblr/avatar-sleepytrain.webp"
+    },
+    {
+      "name": "写真帖",
+      "image": "/brandimg/tumblr/avatar-eternallykakurenbo.webp"
+    },
+    {
+      "name": "typewriter monkey",
+      "image": "/brandimg/tumblr/avatar-tpwrtrmnky.webp"
+    },
+    {
+      "name": "silly little guy",
+      "image": "/brandimg/tumblr/avatar-swagvo1d.webp"
+    },
+    {
+      "name": "7foot with the horns",
+      "image": "/brandimg/tumblr/avatar-skarchomp.webp"
+    },
+    {
+      "name": "niq vassie art",
+      "image": "/brandimg/tumblr/avatar-niqvassieart.webp"
+    },
+    {
+      "name": "Amour",
+      "image": "/brandimg/tumblr/avatar-cloudtrumpets.webp"
+    },
+    {
+      "name": "farah.exe",
+      "image": "/brandimg/tumblr/avatar-farahpxl.webp"
+    },
+    {
+      "name": "it’s whitney",
+      "image": "/brandimg/tumblr/avatar-pixel-bluewit.webp"
+    },
+    {
+      "name": "dream SUBMISSION blog",
+      "image": "/brandimg/tumblr/avatar-one-time-i-dreamt.webp"
+    }
+  ],
+  "photos": []
+}

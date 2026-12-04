@@ -1,0 +1,338 @@
+{
+ "id": "ponderosa",
+ "domain": "restaurants",
+ "name": "Ponderosa Steakhouse",
+ "country": "US",
+ "site": "https://ponderosasteakhouses.com/",
+ "blurb": "Ponderosa Steakhouse: American buffet-and-grill chain - steaks, chicken and an all-you-can-eat buffet.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://fastfoodmenuprices.com/ponderosa-menu-prices/ (2020-03-18), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#1f5c3a",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#ecf4ef",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "PONDEROSA STEAKHOUSE"
+ },
+ "hero": {
+  "headline": "American buffet-and-grill chain - steaks, chicken and an all-you-can-eat buffet",
+  "sub": "Prices from a 2026 menu capture; they vary by location.",
+  "cta": "Order now",
+  "cta2": "Find a location"
+ },
+ "categories": [
+  {
+   "title": "How Ponderosa Compares",
+   "items": [
+    {
+     "name": "LongHorn Steakhouse",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ponderosa",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Outback Steakhouse",
+     "price": "$15.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sizzler",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Logan's Roadhouse",
+     "price": "$16.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ruth's Chris Steakhouse",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Saltgrass",
+     "price": "$17.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ted's Montana Grill",
+     "price": "$19.75",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Chicken",
+   "items": [
+    {
+     "name": "Baked Chicken",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wings Choice of 12, 25, or 50 Fried Chicken Wings",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Let Freedom Wing – Mondays Only Buy 25 Wings Get 12 Free",
+     "price": "$29.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Tenders 4 breaded chicken tenders fried to perfection with your choice of dipping sauce. includes choice of potato, fresh garden salad and hot roll.",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken 6oz grilled chicken breast. includes choice of potato, fresh garden salad and hot roll.",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Monterey 6oz chargrilled chicken breast marinated and glazed in a sweet and tangy sauce. includes choice of potato, fresh garden salad and hot roll.",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Beverages",
+   "items": [
+    {
+     "name": "Soda Beverage 32 oz. soft drink of choice",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Iced Tea Fresh brewed and certain to quench your thirst.",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Rolls Our signature yeast roll.",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slice of Cheesecake",
+     "price": "$2.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Burger",
+   "items": [
+    {
+     "name": "1/2 Pound Cheeseburger Half Pound Cheeseburger Cooked to your liking topped with lettuce, tomato and pickle.",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Salads",
+   "items": [
+    {
+     "name": "Deluxe Garden Salad Lettuce, tomato, cucumber, red onion, pepper, ham, eggs, cheese, croutons and choice of bacon bits, sunflower seeds and Dressing",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Menu",
+   "items": [
+    {
+     "name": "Meatloaf Dinner 1/2 lb meatloaf topped with brown sugar ketchup glaze. includes 2 sides and hot roll.",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "10oz Sirloin 10 ounces of Juicy Center Cut Top Sirloin. A Lean Cut ready to be enjoyed! Cooked to your specific Degree of Doneness.",
+     "price": "$23.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Petite Top Sirloin 6 oz of Center Cut Top Sirloin Grilled to your liking! Served with choice of 2 Homestyle Sides",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sirloin Tips 6 ounces of Cut Sirloin Tips topped with Sauteed Onions and Mushrooms for a Steakhouse Classic Meal. Now decide if you want to double your portion!",
+     "price": "$16.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "16 oz T-Bone 1 lb. of a Ponderosa Signature Steak…a hearty steak for the big eater!",
+     "price": "$25.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sirloin Combo with Grilled Shrimp 6oz Sirloin cooked to order with a Skewer of Grilled Shrimp",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Shrimp Your choice of 7 or 14 pieces of Jumbo Fried Shrimp.",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Liver and Onions Liver and Onions with choice of 2 sides",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sirloin Combo with Chicken Monterey Petite Sirloin cooked to order with Grilled Chicken Breast!",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Salmon 7oz Salmon grilled over an open flame.",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seafood Feast Includes Grilled Salmon, 4 pieces of Fried Shrimp and 1 skewer of Grilled Shrimp.",
+     "price": "$24.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Shrimp 2 skewers of Grilled Shrimp seasoned with cheesy butter blend.",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sirloin Combo with Fried Shrimp 6oz Sirloin cooked to order with 4 Jumbo Fried Shrimp",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sirloin Combo with Chicken Petite Sirloin cooked to order with Grilled Chicken Breast!",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "10 Ounce Ribeye",
+     "price": "$23.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Locations",
+   "address": "See the brand site for restaurants and local prices",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Ponderosa Steakhouse is a US restaurant chain. Prices below come from a 2026 menu-price capture (August 2026) and can vary by location."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (August 2026)",
+    "url": "https://fastfoodmenuprices.com/ponderosa-menu-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://ponderosasteakhouses.com/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/ponderosa-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/ponderosa-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/ponderosa-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/ponderosa-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/ponderosa-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/ponderosa-menu-prices/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (neutral palette used)",
+   "official price list",
+   "buffet price (varies by location)"
+  ]
+ }
+}

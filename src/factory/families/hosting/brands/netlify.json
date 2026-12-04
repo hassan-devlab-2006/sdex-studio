@@ -1,0 +1,311 @@
+{
+ "id": "netlify",
+ "domain": "hosting",
+ "name": "Netlify",
+ "country": "United States",
+ "site": "https://www.netlify.com/",
+ "blurb": "Web platform for deploying sites and apps with previews, functions and a global CDN.",
+ "verified": "partial",
+ "note": "Prices in USD as listed on netlify.com/pricing 2026-12-01. Personal and Pro: see pricing in the dashboard for credit tiers.",
+ "theme": {
+  "bg": "#f7f6f4",
+  "ink": "#131619",
+  "mute": "#56534c",
+  "line": "#e7e5e0",
+  "card": "#ffffff",
+  "accent": "#01d4e5",
+  "accentFg": "#131619",
+  "navBg": "#f7f6f4",
+  "navInk": "#131619",
+  "heroBg": "#f7f6f4",
+  "heroInk": "#131619",
+  "radius": "20px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Systemia"
+ },
+ "logo": {
+  "text": "Netlify",
+  "image": "/brandlogos/netlify.svg"
+ },
+ "nav": [
+  {
+   "label": "Pricing",
+   "go": "dept-0"
+  },
+  {
+   "label": "Usage credits",
+   "go": "dept-1"
+  },
+  {
+   "label": "Credit packs",
+   "go": "dept-2"
+  },
+  {
+   "label": "FAQ",
+   "go": "support"
+  }
+ ],
+ "hero": {
+  "headline": "Start free. Pay for what your app actually uses.",
+  "sub": "From your first prototype to the platform your whole company runs on. We don’t train AI models on your code, ever, unless you say so.",
+  "cta": "Sign up",
+  "ctaGo": "dept-0"
+ },
+ "departments": [
+  {
+   "title": "Plans",
+   "items": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "desc": "Free forever. Build and deploy free forever.",
+     "v": true,
+     "per": "/forever",
+     "features": [
+      "Private until you share",
+      "Unlimited deploy previews",
+      "Your own domain, fast and secure",
+      "Built-in database, storage, and AI",
+      "Global CDN"
+     ],
+     "cta": "Select plan"
+    },
+    {
+     "name": "Personal",
+     "price": "$9",
+     "desc": "Billed monthly. Top up your credits as needed.",
+     "v": true,
+     "per": "/month",
+     "features": [
+      "Everything in Free, plus:",
+      "Your passwords and keys stay private",
+      "Look back a day to fix what broke",
+      "Priority support from us"
+     ],
+     "cta": "Select plan"
+    },
+    {
+     "name": "Pro",
+     "price": "$20",
+     "desc": "Billed monthly. Pick your level of credits.",
+     "v": true,
+     "per": "/month with unlimited members",
+     "features": [
+      "Everything in Personal, plus:",
+      "Share settings and secrets as a team",
+      "Look back a month to fix what broke",
+      "Work at the same time without waiting"
+     ],
+     "badge": "Popular",
+     "cta": "Select plan"
+    },
+    {
+     "name": "Enterprise",
+     "price": "",
+     "desc": "Billed annually. Customized for you. Custom pricing.",
+     "v": false,
+     "features": [
+      "Everything in Pro, plus:",
+      "Control who does what, company-wide",
+      "A 99.99% uptime guarantee",
+      "Someone answers when you need them"
+     ],
+     "cta": "Select plan"
+    }
+   ],
+   "blurb": "Start free. Pay for what your app actually uses."
+  },
+  {
+   "title": "Usage credits",
+   "items": [
+    {
+     "name": "Production deploys",
+     "price": "",
+     "desc": "Monthly usage: 10 production deploys",
+     "v": false,
+     "specs": [
+      {
+       "k": "Usage credits",
+       "v": "15 credits each"
+      }
+     ],
+     "features": [
+      "15 credits each"
+     ]
+    },
+    {
+     "name": "Compute",
+     "price": "",
+     "desc": "Monthly usage: 5 GB-hours",
+     "v": false,
+     "specs": [
+      {
+       "k": "Usage credits",
+       "v": "10 credits per GB-hour"
+      }
+     ],
+     "features": [
+      "10 credits per GB-hour"
+     ]
+    },
+    {
+     "name": "Bandwidth",
+     "price": "",
+     "desc": "Monthly usage: 1 GB",
+     "v": false,
+     "specs": [
+      {
+       "k": "Usage credits",
+       "v": "20 credits per GB"
+      }
+     ],
+     "features": [
+      "20 credits per GB"
+     ]
+    },
+    {
+     "name": "Web requests",
+     "price": "",
+     "desc": "Monthly usage: 100k",
+     "v": false,
+     "specs": [
+      {
+       "k": "Usage credits",
+       "v": "2 credits per 10k requests"
+      }
+     ],
+     "features": [
+      "2 credits per 10k requests"
+     ]
+    },
+    {
+     "name": "AI inference",
+     "price": "",
+     "desc": "Monthly usage: $1",
+     "v": false,
+     "specs": [
+      {
+       "k": "Usage credits",
+       "v": "180 credits per $1 of model usage"
+      }
+     ],
+     "features": [
+      "180 credits per $1 of model usage"
+     ]
+    }
+   ],
+   "blurb": "One credit pool covers deploys, compute, bandwidth, and requests, so you don’t have to watch multiple cost meters."
+  },
+  {
+   "title": "Credit packs",
+   "items": [
+    {
+     "name": "500 additional credits",
+     "price": "$5",
+     "desc": "Add-on credits for the Personal plan. Additional credits are available when you enable auto recharge (disabled by default).",
+     "v": true,
+     "specs": [
+      {
+       "k": "Credits",
+       "v": "500"
+      }
+     ],
+     "features": [
+      "500 additional credits",
+      "Auto recharge is disabled by default"
+     ]
+    },
+    {
+     "name": "1,500 additional credits",
+     "price": "$10",
+     "desc": "Add-on credits for the Pro plan. Additional credits are available when you enable auto recharge (disabled by default).",
+     "v": true,
+     "specs": [
+      {
+       "k": "Credits",
+       "v": "1,500"
+      }
+     ],
+     "features": [
+      "1,500 additional credits",
+      "Auto recharge is disabled by default"
+     ]
+    },
+    {
+     "name": "Included credits: Free",
+     "price": "",
+     "desc": "300 credit limit",
+     "v": false,
+     "features": [
+      "300 credit limit"
+     ]
+    },
+    {
+     "name": "Included credits: Personal",
+     "price": "",
+     "desc": "1,000 credits included",
+     "v": false,
+     "features": [
+      "1,000 credits included"
+     ]
+    }
+   ],
+   "blurb": "Included credits per month and add-on credits."
+  }
+ ],
+ "about": {
+  "title": "About Netlify",
+  "body": "Meet the new Netlify, where developers, agents, and now anyone with an idea build together."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Plans, usage credits, credit packs, FAQ, copy",
+    "url": "https://www.netlify.com/pricing/"
+   },
+   {
+    "what": "Logo: the site's own header logo SVG (data URI of the .netlify-logo element), paths unmodified; black mask fill set to the header ink #131619",
+    "url": "https://www.netlify.com/pricing/"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01: page bg #f7f6f4, card #ffffff, text #131619, muted #56534c, border #e7e5e0, primary button bg #01d4e5 text #131619 fully rounded (360px), card radius 20px; h1 Systemia 600, labels IBM Plex Mono; header labels Enterprise, Pricing, Contact, Log in, Sign up",
+    "url": "https://www.netlify.com/pricing/"
+   }
+  ],
+  "missing": [
+   "no photo: the pricing page's only images are blurred colour gradients used as backdrops, so no hero image is used",
+   "font Systemia is the site's own variable font served from /_astro/ and is not copied (no open licence found); the name is declared first in the stack and the system sans shows instead",
+   "IBM Plex Mono (small labels on the site) is not used",
+   "the live header has Product, Solutions, Developers, Resources menus and an announcement bar; they are not built, the nav uses the pricing page's own section labels (Pricing, Usage credits as the site's 'Usage credits' block, FAQ); Credit packs are the add-on credit rows of the plan comparison",
+   "plan Pro tier credits (3,000 to 20,000) and the cost calculator are not built",
+   "badge 'Popular' is the word shown on the Pro card"
+  ]
+ },
+ "support": {
+  "title": "FAQ",
+  "faq": [
+   {
+    "q": "Can I set a hard spending limit and have it shut off?",
+    "a": "The free plan is always free, with hard monthly limits that cannot be exceeded or incur any costs. Paid plans have spend control using the auto recharge setting for credits, which automatically refills your credit balance in small increments based on your plan. Auto recharge is turned off by default so you just need to keep it off. Only Team Owners can enable auto recharge."
+   },
+   {
+    "q": "Are new projects public as soon as I deploy?",
+    "a": "No. On new credit-based pricing accounts, every new project starts private by default. You can build, review, and refine your work without making it public, then publish it when you’re ready."
+   },
+   {
+    "q": "How do credits work for bandwidth, compute, AI inference, web requests, and production deploys?",
+    "a": "Each metered feature consumes a certain number of credits based on how much your projects use."
+   },
+   {
+    "q": "Can I pay with PayPal, wire transfer, crypto, or any method other than credit card?",
+    "a": "Netlify only accepts credit cards unless you have a Netlify Enterprise plan, in which case we do accept payment via ACH or wire transfer."
+   },
+   {
+    "q": "Do you offer discounts for open source projects?",
+    "a": "Of course. Our Netlify Open Source plan includes generous monthly credits, free production deploys, and unlimited team members for qualifying projects."
+   }
+  ]
+ }
+}

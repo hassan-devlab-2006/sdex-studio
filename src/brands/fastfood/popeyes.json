@@ -1,0 +1,607 @@
+{
+ "id": "popeyes",
+ "domain": "fastfood",
+ "name": "Popeyes",
+ "country": "US",
+ "site": "https://www.popeyes.com/",
+ "blurb": "Popeyes: fast food brand page with menu and locations links to the official site.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names, descriptions and photos were read from the official menu page of the brand site (https://www.popeyes.com/) in Dec 2026. The page shows no prices without a selected location, so price is blank.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#111111",
+  "mute": "#6b6b6b",
+  "line": "#e1dcd9",
+  "card": "#f5f1ef",
+  "accent": "#f25600",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#111111",
+  "heroBg": "#f25600",
+  "heroInk": "#ffffff",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Chicken Sans, Nunito, system-ui, sans-serif",
+  "headFont": "Chicken Sans, Nunito, system-ui, sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "POPEYES",
+  "image": "/brandlogos/popeyes.svg"
+ },
+ "hero": {
+  "headline": "Honey, We Brought Chicken",
+  "sub": "",
+  "cta": "See menu",
+  "cta2": "Find a location"
+ },
+ "categories": [
+  {
+   "title": "Menu",
+   "items": [
+    {
+     "name": "$20 Family Style Meal Deal",
+     "price": "",
+     "desc": "5Pc signature chicken, 5Pc tenders, 1 large side & 4 biscuits.",
+     "v": false,
+     "image": "/brandimg/popeyes/01-20-family-style-meal-deal.webp"
+    },
+    {
+     "name": "$7 Chicken Sandwich Big Box",
+     "price": "",
+     "desc": "Get a Chicken Sandwich, 2 regular sides, can swap a side for a biscuit.",
+     "v": false,
+     "image": "/brandimg/popeyes/02-7-chicken-sandwich-big-box.webp"
+    },
+    {
+     "name": "12Pc Family Meal",
+     "price": "",
+     "desc": "12Pc signature chicken or tenders. Your choice of sides and biscuits.",
+     "v": false,
+     "image": "/brandimg/popeyes/03-12pc-family-meal.webp"
+    },
+    {
+     "name": "12Pc Wings",
+     "price": "",
+     "desc": "Bone-in wings in 2 flavors of your choice with 2 dipping sauces. Available as wings only or a combo.",
+     "v": false,
+     "image": "/brandimg/popeyes/04-12pc-wings.webp"
+    },
+    {
+     "name": "16Pc Family Meal",
+     "price": "",
+     "desc": "16Pc signature chicken or tenders. Your choice of sides and biscuits.",
+     "v": false,
+     "image": "/brandimg/popeyes/05-16pc-family-meal.webp"
+    },
+    {
+     "name": "16Pc Signature Chicken",
+     "price": "",
+     "desc": "16Pc crispy chicken. Available as a Box or any Bundle Size.",
+     "v": false,
+     "image": "/brandimg/popeyes/06-16pc-signature-chicken.webp"
+    },
+    {
+     "name": "1Pc Leg Kid's Meal",
+     "price": "",
+     "desc": "The 1Pc Leg Kid's Meal features our 1Pc signature chicken leg marinated in our Louisiana herbs and seasonings, and served with Minute Maid® Apple Juice, sweet GoGo squeeZ® apple sa",
+     "v": false,
+     "image": "/brandimg/popeyes/07-1pc-leg-kid-s-meal.webp"
+    },
+    {
+     "name": "1Pc Tender Kid's Meal",
+     "price": "",
+     "desc": "The 1Pc Tender Kid's Meal features 1pc of our famous chicken tenders marinated in Louisiana herbs and seasonings, and served with Minute Maid® Apple Juice, sweet GoGo squeeZ® apple",
+     "v": false,
+     "image": "/brandimg/popeyes/08-1pc-tender-kid-s-meal.webp"
+    },
+    {
+     "name": "2 Regular Sides",
+     "price": "",
+     "desc": "Pick 2 of your favorite sides.",
+     "v": false,
+     "image": "/brandimg/popeyes/09-2-regular-sides.webp"
+    },
+    {
+     "name": "24Pc Wings",
+     "price": "",
+     "desc": "Wings in 4 flavor of your choice with 4 dipping sauces. Wings only.",
+     "v": false,
+     "image": "/brandimg/popeyes/10-24pc-wings.webp"
+    },
+    {
+     "name": "2Pc Signature Chicken & Biscuit",
+     "price": "",
+     "desc": "2Pc crispy chicken & a biscuit",
+     "v": false,
+     "image": "/brandimg/popeyes/11-2pc-signature-chicken-biscuit.webp"
+    },
+    {
+     "name": "2Pc Signature Chicken",
+     "price": "",
+     "desc": "2Pc crispy chicken with Louisiana seasoning and a warm buttermilk biscuit.",
+     "v": false,
+     "image": "/brandimg/popeyes/12-2pc-signature-chicken.webp"
+    },
+    {
+     "name": "3Pc Signature Chicken",
+     "price": "",
+     "desc": "3Pc crispy chicken with Louisiana seasoning and a warm buttermilk biscuit.",
+     "v": false,
+     "image": "/brandimg/popeyes/13-3pc-signature-chicken.webp"
+    },
+    {
+     "name": "3Pc Tenders",
+     "price": "",
+     "desc": "3Pc Louisiana-style tenders and 1 dipping sauce.",
+     "v": false,
+     "image": "/brandimg/popeyes/14-3pc-tenders.webp"
+    },
+    {
+     "name": "4Pc Butterfly Shrimp & 2Pc Tenders",
+     "price": "",
+     "desc": "Surf & turf meal with butterfly shrimp, tenders and a dipping sauce. Available as a Combo meal.",
+     "v": false,
+     "image": "/brandimg/popeyes/15-4pc-butterfly-shrimp-2pc-tenders.webp"
+    },
+    {
+     "name": "5Pc Tenders",
+     "price": "",
+     "desc": "5Pc Louisiana-style tenders and 2 dipping sauces.",
+     "v": false,
+     "image": "/brandimg/popeyes/16-5pc-tenders.webp"
+    },
+    {
+     "name": "6Pc Wings",
+     "price": "",
+     "desc": "Wings in 1 flavor of your choice with a dipping sauce. Available as wings only or a combo.",
+     "v": false,
+     "image": "/brandimg/popeyes/17-6pc-wings.webp"
+    },
+    {
+     "name": "8Pc Butterfly Shrimp Meal",
+     "price": "",
+     "desc": "Our classic crispy butterfly shrimp with a dipping sauce. Available as a Combo meal.",
+     "v": false,
+     "image": "/brandimg/popeyes/18-8pc-butterfly-shrimp-meal.webp"
+    },
+    {
+     "name": "8Pc Family Meal",
+     "price": "",
+     "desc": "8Pc signature chicken or tenders. Your choice of sides and biscuits.",
+     "v": false,
+     "image": "/brandimg/popeyes/19-8pc-family-meal.webp"
+    },
+    {
+     "name": "8Pc Signature Chicken",
+     "price": "",
+     "desc": "8Pc crispy chicken. Available as a Box or any Bundle Size.",
+     "v": false,
+     "image": "/brandimg/popeyes/20-8pc-signature-chicken.webp"
+    },
+    {
+     "name": "8Pc Tenders",
+     "price": "",
+     "desc": "8Pc Louisiana style tenders and 4 dipping sauces. Available as a Box or any Bundle Size.",
+     "v": false,
+     "image": "/brandimg/popeyes/21-8pc-tenders.webp"
+    },
+    {
+     "name": "Apple Crisp Cup",
+     "price": "",
+     "desc": "Baked cinnamon apple filling topped with a sweet and crispy oat topping ​",
+     "v": false,
+     "image": "/brandimg/popeyes/22-apple-crisp-cup.webp"
+    },
+    {
+     "name": "Bacon & Cheese Chicken Sandwich",
+     "price": "",
+     "desc": "Classic crispy chicken fillet on brioche with bacon & cheese. Available with classic, spicy, or honey bbq spread.",
+     "v": false,
+     "image": "/brandimg/popeyes/23-bacon-cheese-chicken-sandwich.webp"
+    },
+    {
+     "name": "Bayou Buffalo Sauce",
+     "price": "",
+     "desc": "Buffalo sauce with Cajun heat.",
+     "v": false,
+     "image": "/brandimg/popeyes/24-bayou-buffalo-sauce.webp"
+    },
+    {
+     "name": "Blackened Ranch Sauce",
+     "price": "",
+     "desc": "Ranch with bold blackened spice.",
+     "v": false,
+     "image": "/brandimg/popeyes/25-blackened-ranch-sauce.webp"
+    },
+    {
+     "name": "Blueberry Lemon Cheesecake Cup",
+     "price": "",
+     "desc": "Creamy Cheesecake with Blueberry Lemon & Graham Crust",
+     "v": false,
+     "image": "/brandimg/popeyes/26-blueberry-lemon-cheesecake-cup.webp"
+    },
+    {
+     "name": "BoldBQ Sauce",
+     "price": "",
+     "desc": "Smoky-sweet barbecue sauce.",
+     "v": false,
+     "image": "/brandimg/popeyes/27-boldbq-sauce.webp"
+    },
+    {
+     "name": "Build Your Own Bundle",
+     "price": "",
+     "desc": "Pick 3 proteins and 2 regular sides for a special price.",
+     "v": false,
+     "image": "/brandimg/popeyes/28-build-your-own-bundle.webp"
+    },
+    {
+     "name": "Buttermilk Biscuit",
+     "price": "",
+     "desc": "No Popeyes meal is complete without our hearty and flaky buttermilk biscuits.",
+     "v": false,
+     "image": "/brandimg/popeyes/29-buttermilk-biscuit.webp"
+    },
+    {
+     "name": "Buttermilk Ranch Sauce",
+     "price": "",
+     "desc": "Classic creamy ranch.",
+     "v": false,
+     "image": "/brandimg/popeyes/30-buttermilk-ranch-sauce.webp"
+    },
+    {
+     "name": "Cajun Fries",
+     "price": "",
+     "desc": "Crispy seasoned Cajun fries.",
+     "v": false,
+     "image": "/brandimg/popeyes/31-cajun-fries.webp"
+    },
+    {
+     "name": "Cajun Gravy Side",
+     "price": "",
+     "desc": "Cajun Gravy",
+     "v": false,
+     "image": "/brandimg/popeyes/32-cajun-gravy-side.webp"
+    },
+    {
+     "name": "Cajun Onion Rings",
+     "price": "",
+     "desc": "Crispy Cajun-spiced onion rings with buttermilk ranch.",
+     "v": false,
+     "image": "/brandimg/popeyes/33-cajun-onion-rings.webp"
+    },
+    {
+     "name": "Cajun Rice",
+     "price": "",
+     "desc": "Seasoned Cajun-style rice.",
+     "v": false,
+     "image": "/brandimg/popeyes/34-cajun-rice.webp"
+    },
+    {
+     "name": "Cane Sweeeet Lemonade",
+     "price": "",
+     "desc": "Classic premium lemonade made with cane sugar.",
+     "v": false,
+     "image": "/brandimg/popeyes/35-cane-sweeeet-lemonade.webp"
+    },
+    {
+     "name": "Caramel Apple Cheesecake Cup",
+     "price": "",
+     "desc": "Rich cheesecake swirled with a sweet and tangy caramel apple filling over a buttery graham cracker crust.",
+     "v": false,
+     "image": "/brandimg/popeyes/36-caramel-apple-cheesecake-cup.webp"
+    },
+    {
+     "name": "Chicken Wrap",
+     "price": "",
+     "desc": "Available with a crispy or blackened tender. Your choice of classic or spicy spread.",
+     "v": false,
+     "image": "/brandimg/popeyes/37-chicken-wrap.webp"
+    },
+    {
+     "name": "Cinnamon Apple Pie",
+     "price": "",
+     "desc": "Cinnamon & apple filled pie.",
+     "v": false,
+     "image": "/brandimg/popeyes/38-cinnamon-apple-pie.webp"
+    },
+    {
+     "name": "Classic Chicken Sandwich",
+     "price": "",
+     "desc": "Classic crispy chicken fillet on brioche, with pickles & mayo.",
+     "v": false,
+     "image": "/brandimg/popeyes/39-classic-chicken-sandwich.webp"
+    },
+    {
+     "name": "Cocktail Sauce",
+     "price": "",
+     "desc": "Zesty cocktail dipping sauce.",
+     "v": false,
+     "image": "/brandimg/popeyes/40-cocktail-sauce.webp"
+    },
+    {
+     "name": "Coleslaw",
+     "price": "",
+     "desc": "A crisp and tangy cabbage and carrot coleslaw.",
+     "v": false,
+     "image": "/brandimg/popeyes/41-coleslaw.webp"
+    },
+    {
+     "name": "Homestyle Mac & Cheese",
+     "price": "",
+     "desc": "Creamy mac & cheese with baked topping.",
+     "v": false,
+     "image": "/brandimg/popeyes/42-homestyle-mac-cheese.webp"
+    },
+    {
+     "name": "Honey BBQ Chicken Sandwich",
+     "price": "",
+     "desc": "Classic crispy chicken fillet with sweet honey BBQ & pickles.",
+     "v": false,
+     "image": "/brandimg/popeyes/43-honey-bbq-chicken-sandwich.webp"
+    },
+    {
+     "name": "Honey BBQ Wing Sauce",
+     "price": "",
+     "desc": "Sweet & smoky BBQ wing sauce.",
+     "v": false,
+     "image": "/brandimg/popeyes/44-honey-bbq-wing-sauce.webp"
+    },
+    {
+     "name": "Honey Chicken Biscuit",
+     "price": "",
+     "desc": "Crispy chicken breast on a buttermilk biscuit with honey.",
+     "v": false,
+     "image": "/brandimg/popeyes/45-honey-chicken-biscuit.webp"
+    },
+    {
+     "name": "Jalapeño Pepper",
+     "price": "",
+     "desc": "Whole jalapeño for extra heat.",
+     "v": false,
+     "image": "/brandimg/popeyes/46-jalape-o-pepper.webp"
+    },
+    {
+     "name": "Large Fountain Drink",
+     "price": "",
+     "desc": "32oz fountain drink.",
+     "v": false,
+     "image": "/brandimg/popeyes/47-large-fountain-drink.webp"
+    },
+    {
+     "name": "Mac & Cheese Kids Meal",
+     "price": "",
+     "desc": "The Mac & Cheese Kids meal features the golden-brown Homestyle Mac & Cheese, served with Minute Maid® Apple Juice, sweet GoGo squeeZ® apple sauce, and a fun kids activity to keep t",
+     "v": false,
+     "image": "/brandimg/popeyes/48-mac-cheese-kids-meal.webp"
+    },
+    {
+     "name": "Mango Cane Sweeeet Lemonade",
+     "price": "",
+     "desc": "Premium lemonade with real mango flavor and cane sugar.",
+     "v": false,
+     "image": "/brandimg/popeyes/49-mango-cane-sweeeet-lemonade.webp"
+    },
+    {
+     "name": "Mardi Gras Mustard",
+     "price": "",
+     "desc": "Sweetened traditional creole mustard dipping sauce",
+     "v": false,
+     "image": "/brandimg/popeyes/50-mardi-gras-mustard.webp"
+    },
+    {
+     "name": "Mashed Potatoes with Cajun Gravy",
+     "price": "",
+     "desc": "Creamy potatoes topped with Cajun gravy.",
+     "v": false,
+     "image": "/brandimg/popeyes/51-mashed-potatoes-with-cajun-gravy.webp"
+    },
+    {
+     "name": "Pineapple Cane Sweeeet Lemonade",
+     "price": "",
+     "desc": "Premium lemonade with tropical pineapple and cane sugar.",
+     "v": false,
+     "image": "/brandimg/popeyes/52-pineapple-cane-sweeeet-lemonade.webp"
+    },
+    {
+     "name": "Pineapple Cane Sweeeet Tea",
+     "price": "",
+     "desc": "Iced tea with pineapple flavor and cane sugar.",
+     "v": false,
+     "image": "/brandimg/popeyes/53-pineapple-cane-sweeeet-tea.webp"
+    },
+    {
+     "name": "Red Beans & Rice",
+     "price": "",
+     "desc": "Seasoned rice & smooth red beans.",
+     "v": false,
+     "image": "/brandimg/popeyes/54-red-beans-rice.webp"
+    },
+    {
+     "name": "Regular Fountain Drink",
+     "price": "",
+     "desc": "20oz fountain drink.",
+     "v": false,
+     "image": "/brandimg/popeyes/55-regular-fountain-drink.webp"
+    },
+    {
+     "name": "Seltzer Water",
+     "price": "",
+     "desc": "Refreshing sparkling water.",
+     "v": false,
+     "image": "/brandimg/popeyes/56-seltzer-water.webp"
+    },
+    {
+     "name": "Small Fountain Drink",
+     "price": "",
+     "desc": "16oz fountain drink.",
+     "v": false,
+     "image": "/brandimg/popeyes/57-small-fountain-drink.webp"
+    },
+    {
+     "name": "Spice City Sandwich",
+     "price": "",
+     "desc": "Two crispy chicken fillets, on a buttery toasted brioche. Valid from 11/19-11/22 Only.",
+     "v": false,
+     "image": "/brandimg/popeyes/58-spice-city-sandwich.webp"
+    },
+    {
+     "name": "Spicy Chicken Sandwich",
+     "price": "",
+     "desc": "Classic crispy chicken fillet on brioche, with pickles & spicy mayo.",
+     "v": false,
+     "image": "/brandimg/popeyes/59-spicy-chicken-sandwich.webp"
+    },
+    {
+     "name": "Strawberry Cane Sweeeet Lemonade",
+     "price": "",
+     "desc": "Premium Lemonade blended with strawberry flavor and cane sugar.",
+     "v": false,
+     "image": "/brandimg/popeyes/60-strawberry-cane-sweeeet-lemonade.webp"
+    },
+    {
+     "name": "Strawberry Cheesecake Cup",
+     "price": "",
+     "desc": "This cupped dessert features a classic, creamy cheesecake mixed with strawberries on top of a graham cracker crust",
+     "v": false,
+     "image": "/brandimg/popeyes/61-strawberry-cheesecake-cup.webp"
+    },
+    {
+     "name": "Strawberry Cream Cheese Pie",
+     "price": "",
+     "desc": "Strawberry & cream cheese filled pie.",
+     "v": false,
+     "image": "/brandimg/popeyes/62-strawberry-cream-cheese-pie.webp"
+    },
+    {
+     "name": "Strawberry Cupcake Cup",
+     "price": "",
+     "desc": "Sweet strawberry cake topped with rosettes of pink strawberry flavored icing and white sprinkles.",
+     "v": false,
+     "image": "/brandimg/popeyes/63-strawberry-cupcake-cup.webp"
+    },
+    {
+     "name": "Sweet 'N Spicy Wing Sauce",
+     "price": "",
+     "desc": "A sweet and spicy blend of chili, garlic, and ginger. Served in soufflé cup.",
+     "v": false,
+     "image": "/brandimg/popeyes/64-sweet-n-spicy-wing-sauce.webp"
+    },
+    {
+     "name": "Sweet Heat® Sauce",
+     "price": "",
+     "desc": "Sweet sauce with mild heat.",
+     "v": false,
+     "image": "/brandimg/popeyes/65-sweet-heat-sauce.webp"
+    },
+    {
+     "name": "Tartar Sauce",
+     "price": "",
+     "desc": "Creamy tartar sauce.",
+     "v": false,
+     "image": "/brandimg/popeyes/66-tartar-sauce.webp"
+    },
+    {
+     "name": "Wild Honey Mustard",
+     "price": "",
+     "desc": "Sweet honey mustard sauce.",
+     "v": false,
+     "image": "/brandimg/popeyes/67-wild-honey-mustard.webp"
+    },
+    {
+     "name": "Wraps Bundle",
+     "price": "",
+     "desc": "Comes with 2 chicken wraps & lemonade. Your choice of tender and spread.",
+     "v": false,
+     "image": "/brandimg/popeyes/68-wraps-bundle.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "About Popeyes",
+  "body": "Popeyes is a fast food brand from US. For menu, prices and restaurant details use the official site at www.popeyes.com."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu item names, descriptions and photos (official site, Dec 2026)",
+    "url": "https://www.popeyes.com/menu"
+   },
+   {
+    "what": "logo and colours (official site)",
+    "url": "https://www.popeyes.com/"
+   },
+   {
+    "what": "colours, fonts and nav labels read from the live site computed styles and header links, Dec 2026",
+    "url": "https://www.popeyes.com/"
+   },
+   {
+    "what": "hero copy, live page heading (Dec 2026)",
+    "url": "https://www.popeyes.com/"
+   },
+   {
+    "what": "accent #f25600: computed button background-color on the live home/menu page; hero band #f25600; individual stylesheet files not captured, values read with getComputedStyle",
+    "url": "https://www.popeyes.com/"
+   },
+   {
+    "what": "landing section order, headings and copy from the live home page, Dec 2026 (read in order)",
+    "url": "https://www.popeyes.com/"
+   }
+  ],
+  "missing": [
+   "prices (the site shows none without a selected location)",
+   "font: Chicken Sans is the brand's own proprietary face, no file shipped, Nunito named next as the closest open font",
+   "hidden nav entries (no screen built): Offers, Catering",
+   "location list (not published without a selected location)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Menu",
+   "go": "menu"
+  },
+  {
+   "label": "Restaurants",
+   "go": "locations"
+  },
+  {
+   "label": "Offers",
+   "go": "offers"
+  },
+  {
+   "label": "Catering",
+   "go": "catering"
+  }
+ ],
+ "sections": [
+  {
+   "kind": "hero",
+   "variant": "reverse"
+  },
+  {
+   "kind": "cards",
+   "variant": "6-up",
+   "title": "Menu",
+   "count": 6
+  },
+  {
+   "kind": "band",
+   "variant": "tint",
+   "title": "Our Catering is Delicious",
+   "body": "And convenient! Order ahead by 9 PM the day before your event with our partner, ezCater (minimum $100), and enjoy.",
+   "cta": "Order Ahead",
+   "cta2": "menu"
+  },
+  {
+   "kind": "band",
+   "variant": "dark",
+   "title": "Popeyes Foundation",
+   "body": "Through our Serving with Love initiative, we are strengthening communities with food and support during times of need."
+  }
+ ]
+}

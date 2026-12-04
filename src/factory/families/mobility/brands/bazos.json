@@ -1,0 +1,1047 @@
+{
+ "id": "bazos",
+ "family": "mobility",
+ "domain": "classifieds",
+ "mode": "classified",
+ "name": "Bazoš.cz",
+ "country": "Česká republika",
+ "site": "https://www.bazos.cz/",
+ "blurb": "Inzerce zdarma, internetový bazar - kup si nový byt nebo prodej staré auto, to vše zvládne náš Bazos - Vaše inzeráty.",
+ "verified": "partial",
+ "note": "Listings read from public category pages; robots rules respected. Only ads with a published price and a photo of 720 px or more are shown, titles as posted. Logo is the site's own SVG. Colours read from the live site.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#000000",
+  "mute": "#555555",
+  "line": "#ffd9bf",
+  "card": "#ffecbf",
+  "accent": "#ff6600",
+  "accentFg": "#ffffff",
+  "linkInk": "#000000",
+  "navBg": "#ffffff",
+  "navInk": "#000000",
+  "heroBg": "#ffecbf",
+  "heroInk": "#000000",
+  "radius": "3px",
+  "font": "Verdana",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Verdana, Arial, Helvetica, sans-serif"
+ },
+ "logo": {
+  "text": "Bazoš.cz",
+  "image": "/brandlogos/bazos.svg"
+ },
+ "nav": [
+  {
+   "label": "Oblíbené inzeráty",
+   "go": "saved"
+  }
+ ],
+ "hero": {
+  "headline": "Inzerce, inzeráty, bazar",
+  "sub": "Inzerce zdarma, internetový bazar - kup si nový byt nebo prodej staré auto, to vše zvládne náš Bazos - Vaše inzeráty.",
+  "cta": "Hledat",
+  "cta2": "Kontakt"
+ },
+ "search": {
+  "title": "Inzeráty",
+  "cta": "Hledat",
+  "chipsLabel": "Rubrika"
+ },
+ "filters": [],
+ "departments": [
+  {
+   "title": "Auto",
+   "sub": "Česká republika",
+   "items": [
+    {
+     "name": "Škoda Superb III Combi 1.6TDI DSG STYLE TAŽNÉ CANTON PANORAM",
+     "sub": "Ostrava",
+     "price": "199 900 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Ostrava"
+      },
+      {
+       "label": "PSČ",
+       "value": "710 00"
+      }
+     ],
+     "image": "/brandimg/bazos/01-227214524.webp",
+     "images": [
+      "/brandimg/bazos/01-227214524.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "NOVÝ Volkswagen Multivan T7 FACELIFT 180kw eHybrid 4MOTION",
+     "sub": "Beroun",
+     "price": "1 699 990 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Beroun"
+      },
+      {
+       "label": "PSČ",
+       "value": "267 51"
+      }
+     ],
+     "image": "/brandimg/bazos/02-227213505.webp",
+     "images": [
+      "/brandimg/bazos/02-227213505.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Peugeot 5008 2.0HDi MAN 1.MAJITEL SENZORY",
+     "sub": "Brno",
+     "price": "199 900 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Brno"
+      },
+      {
+       "label": "PSČ",
+       "value": "625 00"
+      }
+     ],
+     "image": "/brandimg/bazos/03-227100830.webp",
+     "images": [
+      "/brandimg/bazos/03-227100830.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Audi A4 2.0TDI MANUÁL 130 kW SENZORY TAŽNÉ VÝHŘEV",
+     "sub": "Brno",
+     "price": "188 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Brno"
+      },
+      {
+       "label": "PSČ",
+       "value": "625 00"
+      }
+     ],
+     "image": "/brandimg/bazos/04-227019044.webp",
+     "images": [
+      "/brandimg/bazos/04-227019044.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "VW Multivan T6.1 150kw 4x4 4Motion 03/2021 GEN 6 HORKOVZDUCH",
+     "sub": "Beroun",
+     "price": "1 199 990 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Beroun"
+      },
+      {
+       "label": "PSČ",
+       "value": "267 51"
+      }
+     ],
+     "image": "/brandimg/bazos/05-227210080.webp",
+     "images": [
+      "/brandimg/bazos/05-227210080.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "VW T6.1 MULTIVAN 2.0TDI 110kw DSG, r.2021, FULL LED, WEBASTO",
+     "sub": "Zlín",
+     "price": "699 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Zlín"
+      },
+      {
+       "label": "PSČ",
+       "value": "763 51"
+      }
+     ],
+     "image": "/brandimg/bazos/06-227209343.webp",
+     "images": [
+      "/brandimg/bazos/06-227209343.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "FORD KUGA 1.5 ECOBOOST 110KW, 2016, TITANIUM, TAŽNÉ, ZÁRUKA",
+     "sub": "Kroměříž",
+     "price": "239 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Kroměříž"
+      },
+      {
+       "label": "PSČ",
+       "value": "769 01"
+      }
+     ],
+     "image": "/brandimg/bazos/07-227210195.webp",
+     "images": [
+      "/brandimg/bazos/07-227210195.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Škoda Superb 3 Combi 2.0TDI 110kW 2022 ČR DPH Style",
+     "sub": "Mladá Boleslav",
+     "price": "379 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Mladá Boleslav"
+      },
+      {
+       "label": "PSČ",
+       "value": "293 01"
+      }
+     ],
+     "image": "/brandimg/bazos/08-227210149.webp",
+     "images": [
+      "/brandimg/bazos/08-227210149.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Reality",
+   "sub": "Česká republika",
+   "items": [
+    {
+     "name": "Kersko – stavební pozemek s vlastním lesem | 4 693 m²",
+     "sub": "Nymburk",
+     "price": "9 980 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Nymburk"
+      },
+      {
+       "label": "PSČ",
+       "value": "289 12"
+      }
+     ],
+     "image": "/brandimg/bazos/101-226708874.webp",
+     "images": [
+      "/brandimg/bazos/101-226708874.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Pronájem 1+1 Brno za 9000kč+ ink. bez kauce bez provize",
+     "sub": "Brno",
+     "price": "9 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Brno"
+      },
+      {
+       "label": "PSČ",
+       "value": "615 00"
+      }
+     ],
+     "image": "/brandimg/bazos/102-226952804.webp",
+     "images": [
+      "/brandimg/bazos/102-226952804.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Altán 4x4m s kuchyní",
+     "sub": "Kolín",
+     "price": "160 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Kolín"
+      },
+      {
+       "label": "PSČ",
+       "value": "280 02"
+      }
+     ],
+     "image": "/brandimg/bazos/103-227056507.webp",
+     "images": [
+      "/brandimg/bazos/103-227056507.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Prodej 1+kk,skvělá investiční příležitost Velká nad Veličkou",
+     "sub": "Hodonín",
+     "price": "2 390 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Hodonín"
+      },
+      {
+       "label": "PSČ",
+       "value": "696 74"
+      }
+     ],
+     "image": "/brandimg/bazos/104-226625955.webp",
+     "images": [
+      "/brandimg/bazos/104-226625955.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Chatička - 4 lůžka",
+     "sub": "Kolín",
+     "price": "200 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Kolín"
+      },
+      {
+       "label": "PSČ",
+       "value": "280 02"
+      }
+     ],
+     "image": "/brandimg/bazos/105-227056279.webp",
+     "images": [
+      "/brandimg/bazos/105-227056279.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Dům 2kk, na podvozku - bez stavebního povolení",
+     "sub": "Kolín",
+     "price": "1 199 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Kolín"
+      },
+      {
+       "label": "PSČ",
+       "value": "280 02"
+      }
+     ],
+     "image": "/brandimg/bazos/106-226621632.webp",
+     "images": [
+      "/brandimg/bazos/106-226621632.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Zahradní domek 6x4 m s terasou",
+     "sub": "Kolín",
+     "price": "268 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Kolín"
+      },
+      {
+       "label": "PSČ",
+       "value": "280 02"
+      }
+     ],
+     "image": "/brandimg/bazos/107-227055719.webp",
+     "images": [
+      "/brandimg/bazos/107-227055719.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Chatička - izolovaná",
+     "sub": "Kolín",
+     "price": "165 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Kolín"
+      },
+      {
+       "label": "PSČ",
+       "value": "280 02"
+      }
+     ],
+     "image": "/brandimg/bazos/108-227055189.webp",
+     "images": [
+      "/brandimg/bazos/108-227055189.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Motorky",
+   "sub": "Česká republika",
+   "items": [
+    {
+     "name": "Honda CB 750 K Four",
+     "sub": "Mělník",
+     "price": "99 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Mělník"
+      },
+      {
+       "label": "PSČ",
+       "value": "278 01"
+      }
+     ],
+     "image": "/brandimg/bazos/201-226672076.webp",
+     "images": [
+      "/brandimg/bazos/201-226672076.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Honda CRF 300 rally",
+     "sub": "Zlín",
+     "price": "120 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Zlín"
+      },
+      {
+       "label": "PSČ",
+       "value": "763 17"
+      }
+     ],
+     "image": "/brandimg/bazos/202-226652114.webp",
+     "images": [
+      "/brandimg/bazos/202-226652114.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "ČZ 350 Tourist 1938",
+     "sub": "Hradec Králové",
+     "price": "770 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Hradec Králové"
+      },
+      {
+       "label": "PSČ",
+       "value": "500 02"
+      }
+     ],
+     "image": "/brandimg/bazos/203-226391795.webp",
+     "images": [
+      "/brandimg/bazos/203-226391795.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "SKI-DOO Skandic WT 600 E-tec",
+     "sub": "Trutnov",
+     "price": "180 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Trutnov"
+      },
+      {
+       "label": "PSČ",
+       "value": "542 21"
+      }
+     ],
+     "image": "/brandimg/bazos/204-227163948.webp",
+     "images": [
+      "/brandimg/bazos/204-227163948.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Harley - Davidson, Street Glide 105´th.",
+     "sub": "Pardubice",
+     "price": "265 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Pardubice"
+      },
+      {
+       "label": "PSČ",
+       "value": "530 03"
+      }
+     ],
+     "image": "/brandimg/bazos/205-226439416.webp",
+     "images": [
+      "/brandimg/bazos/205-226439416.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Suzuki RE5 Wankel",
+     "sub": "Mělník",
+     "price": "249 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Mělník"
+      },
+      {
+       "label": "PSČ",
+       "value": "278 01"
+      }
+     ],
+     "image": "/brandimg/bazos/206-226672167.webp",
+     "images": [
+      "/brandimg/bazos/206-226672167.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Ktm exc-f 350 2024",
+     "sub": "Benešov",
+     "price": "160 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Benešov"
+      },
+      {
+       "label": "PSČ",
+       "value": "257 65"
+      }
+     ],
+     "image": "/brandimg/bazos/207-227103920.webp",
+     "images": [
+      "/brandimg/bazos/207-227103920.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Sym Jet 14 125i L/C",
+     "sub": "Rychnov nad Kněžnou",
+     "price": "45 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Rychnov nad Kněžnou"
+      },
+      {
+       "label": "PSČ",
+       "value": "517 21"
+      }
+     ],
+     "image": "/brandimg/bazos/208-227198599.webp",
+     "images": [
+      "/brandimg/bazos/208-227198599.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Stroje",
+   "sub": "Česká republika",
+   "items": [
+    {
+     "name": "Pásový minibagr Gorila G12S Lite 2 (2026) s příslušenstvím",
+     "sub": "Žďár nad Sázavou",
+     "price": "189 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Žďár nad Sázavou"
+      },
+      {
+       "label": "PSČ",
+       "value": "594 01"
+      }
+     ],
+     "image": "/brandimg/bazos/301-226942151.webp",
+     "images": [
+      "/brandimg/bazos/301-226942151.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "CNC Holz-Her 7018K",
+     "sub": "Žďár nad Sázavou",
+     "price": "530 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Žďár nad Sázavou"
+      },
+      {
+       "label": "PSČ",
+       "value": "593 01"
+      }
+     ],
+     "image": "/brandimg/bazos/302-227192854.webp",
+     "images": [
+      "/brandimg/bazos/302-227192854.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Velkoformátové 5osé CNC obráběcí centrum SAHOS/BRAY POWER FC",
+     "sub": "Pardubice",
+     "price": "4 950 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Pardubice"
+      },
+      {
+       "label": "PSČ",
+       "value": "533 51"
+      }
+     ],
+     "image": "/brandimg/bazos/303-227032386.webp",
+     "images": [
+      "/brandimg/bazos/303-227032386.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "3osé CNC obráběcí centrum SAHOS – MACH FC 4800 CNC 3X",
+     "sub": "Pardubice",
+     "price": "590 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Pardubice"
+      },
+      {
+       "label": "PSČ",
+       "value": "533 51"
+      }
+     ],
+     "image": "/brandimg/bazos/304-227031665.webp",
+     "images": [
+      "/brandimg/bazos/304-227031665.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "HON Detvan UNO 180 4x4",
+     "sub": "Pardubice",
+     "price": "285 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Pardubice"
+      },
+      {
+       "label": "PSČ",
+       "value": "530 02"
+      }
+     ],
+     "image": "/brandimg/bazos/305-226987401.webp",
+     "images": [
+      "/brandimg/bazos/305-226987401.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "CNC obráběcí stroj SAHOS / BRAY BRAL FC4015 HIGH, 5X",
+     "sub": "Pardubice",
+     "price": "3 650 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Pardubice"
+      },
+      {
+       "label": "PSČ",
+       "value": "533 51"
+      }
+     ],
+     "image": "/brandimg/bazos/306-226860334.webp",
+     "images": [
+      "/brandimg/bazos/306-226860334.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Prodejní automat Evend Solid 8 s Nayax terminálem",
+     "sub": "Frýdek - Místek",
+     "price": "90 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Frýdek - Místek"
+      },
+      {
+       "label": "PSČ",
+       "value": "738 01"
+      }
+     ],
+     "image": "/brandimg/bazos/307-227100691.webp",
+     "images": [
+      "/brandimg/bazos/307-227100691.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "DUMPER MECALAC TA 3 ČESKÉ SPZ TECHNIČÁK",
+     "sub": "Příbram",
+     "price": "389 000 Kč",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Lokalita",
+       "value": "Příbram"
+      },
+      {
+       "label": "PSČ",
+       "value": "264 01"
+      }
+     ],
+     "image": "/brandimg/bazos/308-227193203.webp",
+     "images": [
+      "/brandimg/bazos/308-227193203.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  }
+ ],
+ "services": {
+  "title": "",
+  "items": []
+ },
+ "places": {
+  "title": "",
+  "items": []
+ },
+ "faq": {
+  "title": "Nápověda",
+  "items": []
+ },
+ "enquiry": {
+  "title": "Kontakt",
+  "sub": "Napište prodejci.",
+  "cta": "Odeslat",
+  "fields": [
+   {
+    "label": "Jméno",
+    "placeholder": "Jméno",
+    "bind": "enq-name"
+   },
+   {
+    "label": "E-mail",
+    "placeholder": "E-mail",
+    "bind": "enq-email"
+   },
+   {
+    "label": "Zpráva",
+    "placeholder": "Zpráva",
+    "bind": "enq-msg"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Zpráva odeslána",
+  "sub": "Prodejce se vám ozve."
+ },
+ "about": {
+  "title": "Bazoš.cz",
+  "body": "Inzerce zdarma, internetový bazar - kup si nový byt nebo prodej staré auto, to vše zvládne náš Bazos - Vaše inzeráty.",
+  "points": []
+ },
+ "labels": {
+  "noun": "inzerát",
+  "saveCta": "Oblíbené",
+  "savedCta": "V oblíbených",
+  "enquireCta": "Kontakt",
+  "savedTitle": "Oblíbené inzeráty",
+  "emptySaved": "Nemáte žádné oblíbené inzeráty.",
+  "photoFit": "contain",
+  "browseTitle": "Inzeráty",
+  "specsTitle": "Údaje",
+  "descTitle": "Popis",
+  "ui": {
+   "view": "Zobrazit",
+   "seeAll": "Zobrazit vše",
+   "aboutMore": "Více o Bazoši",
+   "signIn": "Moje inzeráty",
+   "signInOff": "Přihlášení je vypnuté.",
+   "backHome": "Hlavní stránka",
+   "home": "Hlavní stránka",
+   "reviewSaved": "Oblíbené inzeráty",
+   "filter": "Filtr",
+   "clear": "Zrušit",
+   "moreIn": "Další: ",
+   "keepBrowsing": "Pokračovat v prohlížení",
+   "email": "E-mail",
+   "password": "Heslo",
+   "total": "Celkem"
+  }
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "homepage, meta description, tagline, logo SVG, colours",
+    "url": "https://www.bazos.cz/"
+   },
+   {
+    "what": "Auto category page",
+    "url": "https://auto.bazos.cz/"
+   },
+   {
+    "what": "Reality category page",
+    "url": "https://reality.bazos.cz/"
+   },
+   {
+    "what": "Motorky category page",
+    "url": "https://motorky.bazos.cz/"
+   },
+   {
+    "what": "Stroje category page",
+    "url": "https://stroje.bazos.cz/"
+   },
+   {
+    "what": "listing: Škoda Superb III Combi 1.6TDI DSG STYLE TAŽNÉ CANTON PANORAM",
+    "url": "https://auto.bazos.cz/inzerat/227214524/skoda-superb-iii-combi-16tdi-dsg-style-tazne-canton-panoram.php"
+   },
+   {
+    "what": "listing: NOVÝ Volkswagen Multivan T7 FACELIFT 180kw eHybrid 4MOTION",
+    "url": "https://auto.bazos.cz/inzerat/227213505/novy-volkswagen-multivan-t7-180kw-ehybrid-4motion-facelift.php"
+   },
+   {
+    "what": "listing: Peugeot 5008 2.0HDi MAN 1.MAJITEL SENZORY",
+    "url": "https://auto.bazos.cz/inzerat/227100830/peugeot-5008-20hdi-man-1majitel-senzory.php"
+   },
+   {
+    "what": "listing: Audi A4 2.0TDI MANUÁL 130 kW SENZORY TAŽNÉ VÝHŘEV",
+    "url": "https://auto.bazos.cz/inzerat/227019044/audi-a4-20tdi-manual-130-kw-senzory-tazne-vyhrev.php"
+   },
+   {
+    "what": "listing: VW Multivan T6.1 150kw 4x4 4Motion 03/2021 GEN 6 HORKOVZDUCH",
+    "url": "https://auto.bazos.cz/inzerat/227210080/vw-multivan-t61-150kw-4x4-4motion-032021-gen-6-horkovzduch.php"
+   },
+   {
+    "what": "listing: VW T6.1 MULTIVAN 2.0TDI 110kw DSG, r.2021, FULL LED, WEBASTO",
+    "url": "https://auto.bazos.cz/inzerat/227209343/vw-t61-multivan-20tdi-110kw-dsg-r2021-full-led-webasto.php"
+   },
+   {
+    "what": "listing: FORD KUGA 1.5 ECOBOOST 110KW, 2016, TITANIUM, TAŽNÉ, ZÁRUKA",
+    "url": "https://auto.bazos.cz/inzerat/227210195/ford-kuga-15-ecoboost-110kw-2016-titanium-tazne-zaruka.php"
+   },
+   {
+    "what": "listing: Škoda Superb 3 Combi 2.0TDI 110kW 2022 ČR DPH Style",
+    "url": "https://auto.bazos.cz/inzerat/227210149/skoda-superb-3-combi-20tdi-110kw-2022-cr-dph-style.php"
+   },
+   {
+    "what": "listing: Kersko – stavební pozemek s vlastním lesem | 4 693 m²",
+    "url": "https://reality.bazos.cz/inzerat/226708874/kersko-stavebni-pozemek-s-vlastnim-lesem-4-693-m.php"
+   },
+   {
+    "what": "listing: Pronájem 1+1 Brno za 9000kč+ ink. bez kauce bez provize",
+    "url": "https://reality.bazos.cz/inzerat/226952804/nabidka-pronajem-11-brno-zidenice-za-9000kcmesicne-inkaso.php"
+   },
+   {
+    "what": "listing: Altán 4x4m s kuchyní",
+    "url": "https://reality.bazos.cz/inzerat/227056507/altan-4x4m-s-kuchyni.php"
+   },
+   {
+    "what": "listing: Prodej 1+kk,skvělá investiční příležitost Velká nad Veličkou",
+    "url": "https://reality.bazos.cz/inzerat/226625955/prodej-bytu-1kk.php"
+   },
+   {
+    "what": "listing: Chatička - 4 lůžka",
+    "url": "https://reality.bazos.cz/inzerat/227056279/chaticka-4-luzka.php"
+   },
+   {
+    "what": "listing: Dům 2kk, na podvozku - bez stavebního povolení",
+    "url": "https://reality.bazos.cz/inzerat/226621632/dum-2kk-na-podvozku-bez-stavebniho-povoleni.php"
+   },
+   {
+    "what": "listing: Zahradní domek 6x4 m s terasou",
+    "url": "https://reality.bazos.cz/inzerat/227055719/zahradni-domek-6x4-m-s-terasou.php"
+   },
+   {
+    "what": "listing: Chatička - izolovaná",
+    "url": "https://reality.bazos.cz/inzerat/227055189/chaticka-izolovana.php"
+   },
+   {
+    "what": "listing: Honda CB 750 K Four",
+    "url": "https://motorky.bazos.cz/inzerat/226672076/honda-cb-750-k-four.php"
+   },
+   {
+    "what": "listing: Honda CRF 300 rally",
+    "url": "https://motorky.bazos.cz/inzerat/226652114/honda-crf-300-rally.php"
+   },
+   {
+    "what": "listing: ČZ 350 Tourist 1938",
+    "url": "https://motorky.bazos.cz/inzerat/226391795/cz-350-tourist-1938.php"
+   },
+   {
+    "what": "listing: SKI-DOO Skandic WT 600 E-tec",
+    "url": "https://motorky.bazos.cz/inzerat/227163948/ski-doo-skandic-wt-600-e-tec.php"
+   },
+   {
+    "what": "listing: Harley - Davidson, Street Glide 105´th.",
+    "url": "https://motorky.bazos.cz/inzerat/226439416/harley-davidson-street-glide-105th.php"
+   },
+   {
+    "what": "listing: Suzuki RE5 Wankel",
+    "url": "https://motorky.bazos.cz/inzerat/226672167/suzuki-re5-wankel.php"
+   },
+   {
+    "what": "listing: Ktm exc-f 350 2024",
+    "url": "https://motorky.bazos.cz/inzerat/227103920/ktm-exc-f-350-2024.php"
+   },
+   {
+    "what": "listing: Sym Jet 14 125i L/C",
+    "url": "https://motorky.bazos.cz/inzerat/227198599/sym-jet-14-125i-lc.php"
+   },
+   {
+    "what": "listing: Pásový minibagr Gorila G12S Lite 2 (2026) s příslušenstvím",
+    "url": "https://stroje.bazos.cz/inzerat/226942151/pasovy-minibagr-gorila-g12s-lite-2-2026-s-prislusenstvim.php"
+   },
+   {
+    "what": "listing: CNC Holz-Her 7018K",
+    "url": "https://stroje.bazos.cz/inzerat/227192854/cnc-holz-her-7018k.php"
+   },
+   {
+    "what": "listing: Velkoformátové 5osé CNC obráběcí centrum SAHOS/BRAY POWER FC",
+    "url": "https://stroje.bazos.cz/inzerat/227032386/velkoformatove-5ose-cnc-obrabeci-centrum-sahosbray-power-fc.php"
+   },
+   {
+    "what": "listing: 3osé CNC obráběcí centrum SAHOS – MACH FC 4800 CNC 3X",
+    "url": "https://stroje.bazos.cz/inzerat/227031665/3ose-cnc-obrabeci-centrum-sahos-mach-fc-4800-cnc-3x.php"
+   },
+   {
+    "what": "listing: HON Detvan UNO 180 4x4",
+    "url": "https://stroje.bazos.cz/inzerat/226987401/hon-un-03-4x4.php"
+   },
+   {
+    "what": "listing: CNC obráběcí stroj SAHOS / BRAY BRAL FC4015 HIGH, 5X",
+    "url": "https://stroje.bazos.cz/inzerat/226860334/cnc-obrabeci-stroj-sahos-bray-bral-fc4015-high-5x.php"
+   },
+   {
+    "what": "listing: Prodejní automat Evend Solid 8 s Nayax terminálem",
+    "url": "https://stroje.bazos.cz/inzerat/227100691/prodejni-automat-evend-solid-8-s-nayax-terminalem.php"
+   },
+   {
+    "what": "listing: DUMPER MECALAC TA 3 ČESKÉ SPZ TECHNIČÁK",
+    "url": "https://stroje.bazos.cz/inzerat/227193203/dumper-mecalac-ta-3-ceske-spz-technicak.php"
+   }
+  ],
+  "missing": [
+   "font Verdana: system font, not shipped",
+   "hero photo: none used",
+   "ad descriptions: left out (they carry phone numbers)",
+   "header labels Moje inzeráty, Přidat inzerát: no matching screen, hidden (Hlavní stránka is the logo link)",
+   "UI words not read on the public pages (card button, contact form, filter, total, password): plain Czech used"
+  ]
+ }
+}

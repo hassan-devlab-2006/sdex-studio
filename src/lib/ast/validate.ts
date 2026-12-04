@@ -1,0 +1,198 @@
+import type { ForgeNode, ForgeProject } from "./types";
+import { ELEMENTS } from "./registry";
+
+/**
+ * AST validation and sanitising. The editor is the only writer today, but the
+ * MCP/REST bridge will accept trees from outside, and imported JSON is the
+ * easiest place to smuggle something into generated code. Everything that
+ * leaves the editor (export, zip, bridge responses) goes through here first.
+ */
+
+export const LIMITS = {
+  maxNodes: 20000,
+  maxDepth: 64,
+  maxChildren: 2000,
+  maxString: 4000,
+  maxName: 120,
+};
+
+// Double quotes are excluded on purpose: a style value lands inside class="..." in exported code, and a quote there breaks out.
+const SAFE_STYLE_VALUE = /^[a-zA-Z0-9#%.,()/\-+*\s_:'[\]]*$/;
+const DANGEROUS_VALUE = /javascript:|vbscript:|expression\s*\(|url\s*\(|<\/?script|on[a-z]+\s*=/i;
+const SAFE_SRC = /^(\/(brandimg|brandlogos|emoji|mascots|characters|api\/img)\/[^\s"'<>`\\]{1,400}|data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]{8,})$/i;
+
+const SAFE_KEY = /^(?!__proto__$|constructor$|prototype$)[A-Za-z][A-Za-z0-9_-]{0,40}$/;
+
+export type ValidationIssue = { path: string; problem: string };
+
+function clip(value: string, max = LIMITS.maxString): string {
+  return value.length > max ? value.slice(0, max) : value;
+}
+
+/** A style value that cannot break out of a class string or inline style. */
+export function safeStyleValue(value: string): string {
+  if (!value) return "";
+  if (DANGEROUS_VALUE.test(value)) return "";
+  if (!SAFE_STYLE_VALUE.test(value)) {
+    return value.replace(/[^a-zA-Z0-9#%.,()/\-+*\s_:'[\]]/g, "");
+  }
+  return value;
+}
+
+/** Image sources are limited to real image transports. */
+export function safeImageSrc(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  return SAFE_SRC.test(trimmed) ? trimmed : "";
+}
+
+/**
+ * Sanitise a tree in place-ish (returns a new tree). Unknown node types are
+ * dropped, over-long strings clipped, dangerous style values cleared.
+ */
+export function sanitizeNode(node: ForgeNode, depth = 0, counter = { count: 0 }): ForgeNode | null {
+  if (depth > LIMITS.maxDepth) return null;
+  counter.count += 1;
+  if (counter.count > LIMITS.maxNodes) return null;
+  if (!node || typeof node !== "object") return null;
+  const def = ELEMENTS[node.type];
+  if (!def) return null;
+
+  const props: Record<string, string> = {};
+  for (const [key, value] of Object.entries(node.props ?? {})) {
+    if (typeof value !== "string" || !SAFE_KEY.test(key)) continue;
+    props[key] = clip(value, key === "src" ? 2048 : node.type === "Character" && (key === "topTex" || key === "bottomTex") ? 60000 : LIMITS.maxString);
+  }
+  // Navigation props end up in links and exported code: keep them to plain route ids and safe URLs.
+  for (const key of ["go", "toggle", "sendFeed", "chat"]) if (key in props && !/^[A-Za-z0-9_\-:./ ]{0,80}$/.test(props[key])) props[key] = "";
+  // set is "key=value;key2=value2" and showIf is "key=value&!key2": they need = ; & ! so they get their own safe patterns.
+  if ("set" in props && !/^[A-Za-z0-9_\-:./ =;]{0,160}$/.test(props.set)) props.set = "";
+  if ("init" in props && !/^[A-Za-z0-9_\-:./ =;]{0,300}$/.test(props.init)) props.init = "";
+  if ("search" in props && !/^[A-Za-z0-9_\-]{0,60}$/.test(props.search)) props.search = "";
+  if ("searchKey" in props && !/^[A-Za-z0-9_\-]{0,60}$/.test(props.searchKey)) props.searchKey = "";
+  if ("bind" in props && !/^[A-Za-z0-9_\-]{0,60}$/.test(props.bind)) props.bind = "";
+  if ("showIf" in props && !/^[A-Za-z0-9_\-:./ =&!]{0,160}$/.test(props.showIf)) props.showIf = "";
+  if ("href" in props && !/^(https?:\/\/[^\s"'<>`]{1,500}|\/(?!\/)[^\s"'<>`]{0,200}|#[A-Za-z0-9_\-]{0,80}|mailto:[^\s"'<>`]{1,200})$/i.test(props.href)) props.href = "";
+  if (node.type === "Image") props.src = safeImageSrc(props.src ?? "");
+  if (node.type === "Heading" && "level" in props && !/^h[1-6]$/.test(props.level)) props.level = "h2";
+  if (node.type === "Character") {
+    for (const key of Object.keys(props)) {
+      if (key === "topTex" || key === "bottomTex") {
+        if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]*$/.test(props[key])) props[key] = "";
+      } else if (/color$|^skin$|^hair$/i.test(key)) {
+        if (!/^#[0-9a-fA-F]{3,8}$/.test(props[key])) props[key] = "";
+      } else {
+        props[key] = props[key].replace(/[^a-zA-Z0-9.\-]/g, "");
+      }
+    }
+  }
+
+  const style: Record<string, string> = {};
+  for (const [key, value] of Object.entries(node.style ?? {})) {
+    if (typeof value !== "string" || !SAFE_KEY.test(key)) continue;
+    style[key] = safeStyleValue(clip(value, 400));
+  }
+
+  const children: ForgeNode[] = [];
+  for (const child of (node.children ?? []).slice(0, LIMITS.maxChildren)) {
+    const clean = sanitizeNode(child, depth + 1, counter);
+    if (clean) children.push(clean);
+  }
+
+  return {
+    id: clip(String(node.id ?? ""), 80) || `n_${counter.count}`,
+    type: node.type,
+    name: clip(String(node.name ?? def.label), LIMITS.maxName),
+    props,
+    style,
+    children,
+  };
+}
+
+export function sanitizeProject(project: ForgeProject): ForgeProject {
+  const ast = sanitizeNode(project.ast);
+  return {
+    ...project,
+    ast: ast ?? {
+      id: "page_root",
+      type: "Page",
+      name: "Page",
+      props: {},
+      style: { width: "100%", minHeight: "100%", background: "#0a0a0d", color: "#f2f2f4" },
+      children: [],
+    },
+  };
+}
+
+/** Structural check, for the bridge and for import. Returns human-readable issues. */
+export function validateNode(node: unknown, path = "root", depth = 0, issues: ValidationIssue[] = []): ValidationIssue[] {
+  if (depth > LIMITS.maxDepth) {
+    issues.push({ path, problem: `deeper than ${LIMITS.maxDepth} levels` });
+    return issues;
+  }
+  if (!node || typeof node !== "object") {
+    issues.push({ path, problem: "not an object" });
+    return issues;
+  }
+  const candidate = node as Partial<ForgeNode>;
+  if (typeof candidate.type !== "string" || !ELEMENTS[candidate.type]) {
+    issues.push({ path, problem: `unknown node type ${String(candidate.type)}` });
+  }
+  if (typeof candidate.id !== "string" || !candidate.id) {
+    issues.push({ path, problem: "missing id" });
+  }
+  for (const [key, value] of Object.entries(candidate.style ?? {})) {
+    if (typeof value !== "string") {
+      issues.push({ path: `${path}.style.${key}`, problem: "style value is not a string" });
+      continue;
+    }
+    if (DANGEROUS_VALUE.test(value)) {
+      issues.push({ path: `${path}.style.${key}`, problem: "dangerous style value" });
+    }
+    if (value.length > 400) {
+      issues.push({ path: `${path}.style.${key}`, problem: "style value too long" });
+    }
+  }
+  if (candidate.type === "Image" && candidate.props?.src && !SAFE_SRC.test(candidate.props.src)) {
+    issues.push({ path: `${path}.props.src`, problem: "image source not allowed" });
+  }
+  if (!Array.isArray(candidate.children)) {
+    issues.push({ path, problem: "children is not an array" });
+    return issues;
+  }
+  if (candidate.children.length > LIMITS.maxChildren) {
+    issues.push({ path, problem: `more than ${LIMITS.maxChildren} children` });
+  }
+  candidate.children.forEach((child, index) => validateNode(child, `${path}.children[${index}]`, depth + 1, issues));
+  return issues;
+}
+
+export function validateProject(project: unknown): { ok: boolean; issues: ValidationIssue[]; nodes: number } {
+  const issues: ValidationIssue[] = [];
+  if (!project || typeof project !== "object") {
+    return { ok: false, issues: [{ path: "root", problem: "project is not an object" }], nodes: 0 };
+  }
+  const candidate = project as Partial<ForgeProject>;
+  if (typeof candidate.name !== "string" || !candidate.name.trim()) {
+    issues.push({ path: "name", problem: "missing project name" });
+  }
+  if (!candidate.ast) {
+    issues.push({ path: "ast", problem: "missing ast" });
+    return { ok: false, issues, nodes: 0 };
+  }
+  validateNode(candidate.ast, "ast", 0, issues);
+  const nodes = countNodesSafe(candidate.ast);
+  if (nodes > LIMITS.maxNodes) {
+    issues.push({ path: "ast", problem: `more than ${LIMITS.maxNodes} nodes` });
+  }
+  return { ok: issues.length === 0, issues, nodes };
+}
+
+function countNodesSafe(node: unknown, seen = { count: 0 }): number {
+  if (!node || typeof node !== "object") return seen.count;
+  seen.count += 1;
+  if (seen.count > LIMITS.maxNodes * 2) return seen.count;
+  const children = (node as Partial<ForgeNode>).children;
+  if (Array.isArray(children)) children.forEach((child) => countNodesSafe(child, seen));
+  return seen.count;
+}

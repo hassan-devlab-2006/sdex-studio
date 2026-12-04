@@ -1,0 +1,260 @@
+{
+ "id": "paramountplus",
+ "domain": "media",
+ "kind": "video",
+ "mode": "subscribe",
+ "name": "Paramount+",
+ "country": "United States",
+ "site": "https://www.paramountplus.com",
+ "blurb": "Stream exclusive originals, blockbuster movies, live sports and more.",
+ "verified": "2026-12-01",
+ "note": "Plan names, prices and value props verified in the plan data on paramountplus.com (2026-12-01): Paramount+ Essential $8.99/mo ($89.99/yr), Paramount+ Premium $13.99/mo ($139.99/yr), no free trial. Show titles, years, descriptions and marquee art verified on paramountplus.com/shows pages. Logo SVG and brand blue #0064FF from paramountplus.com assets. 2026-12-02 fidelity tool: heroBg #0064ff -> #121212 (matches the live homepage hero's computed background; only affects the no-image fallback, the rendered hero is image+scrim).",
+ "theme": {
+  "bg": "#1d1d1d",
+  "ink": "#ffffff",
+  "mute": "#9b9b9b",
+  "line": "#333333",
+  "card": "#262626",
+  "accent": "#0064ff",
+  "accentFg": "#ffffff",
+  "navBg": "#141414",
+  "navInk": "#ffffff",
+  "heroBg": "#121212",
+  "heroInk": "#ffffff",
+  "radius": 8,
+  "font": "sans",
+  "caps": false,
+  "variant": "dark",
+  "fontFamily": "Proxima Nova A, Montserrat, system-ui, sans-serif",
+  "headFont": "Proxima Nova A, Montserrat, system-ui, sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "Paramount+",
+  "image": "/brandlogos/paramountplus.svg"
+ },
+ "hero": {
+  "headline": "A Mountain of Entertainment",
+  "sub": "Stream exclusive originals, blockbuster movies, live sports and more.",
+  "cta": "Sign up",
+  "cta2": "Browse"
+ },
+ "rails": [
+  {
+   "title": "Paramount+ Originals",
+   "refs": [
+    "tulsa-king",
+    "1923",
+    "landman",
+    "special-ops-lioness",
+    "star-trek-strange-new-worlds"
+   ]
+  },
+  {
+   "title": "Reality",
+   "refs": [
+    "survivor"
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "id": "tulsa-king",
+   "name": "Tulsa King",
+   "artist": "Paramount+",
+   "year": "2022",
+   "meta": "2022 / Series",
+   "kind": "series",
+   "desc": "Dwight fights to legitimize his empire as corrupt politicians, dangerous new enemies, and a crushing personal loss hit from every direction.",
+   "image": "/brandimg/pplus/tulsa-king.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "1923",
+   "name": "1923",
+   "artist": "Paramount+",
+   "year": "2022",
+   "meta": "2022 / Series",
+   "kind": "series",
+   "desc": "This Yellowstone origin story introduces a generation of the Dutton family as they explore the early 20th century in the Mountain West.",
+   "image": "/brandimg/pplus/1923.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "landman",
+   "name": "Landman",
+   "artist": "Paramount+",
+   "year": "2024",
+   "meta": "2024 / Series",
+   "kind": "series",
+   "desc": "Set in the boomtowns of Texas, Landman is a modern tale of fortune seeking amongst roughnecks and billionaires in the world of oil.",
+   "image": "/brandimg/pplus/landman.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "special-ops-lioness",
+   "name": "Lioness",
+   "artist": "Paramount+",
+   "year": "2023",
+   "meta": "2023 / Series",
+   "kind": "series",
+   "desc": "Joe reckons with a war that now reaches into every part of her life.",
+   "image": "/brandimg/pplus/special-ops-lioness.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "star-trek-strange-new-worlds",
+   "name": "Star Trek: Strange New Worlds",
+   "artist": "Paramount+",
+   "year": "2022",
+   "meta": "2022 / Series",
+   "kind": "series",
+   "desc": "Captain Pike, Spock, Number One and the USS Enterprise crew venture into the unknown a decade before Captain Kirk\u2019s legendary mission.",
+   "image": "/brandimg/pplus/star-trek-strange-new-worlds.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "survivor",
+   "name": "Survivor",
+   "artist": "Paramount+",
+   "year": "2000",
+   "meta": "2000 / Series",
+   "kind": "series",
+   "desc": "SURVIVOR 51 introduces The Open Era and 21 new castaways to battle for the title of Sole Survivor and $1 million prize.",
+   "image": "/brandimg/pplus/survivor.webp",
+   "tracks": [],
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "id": "essential",
+   "name": "Paramount+ Essential",
+   "price": "8.99",
+   "per": "/mo",
+   "blurb": "Ad supported. $8.99/month or save with an annual plan.",
+   "feats": [
+    "Watch 40,000+ episodes & movies",
+    "Stream on 3 devices at once",
+    "Catch NFL on CBS & UEFA Champions League",
+    "Watch all UFC live fights & more",
+    "Ad supported"
+   ],
+   "cta": "Sign up",
+   "v": true
+  },
+  {
+   "id": "premium",
+   "name": "Paramount+ Premium",
+   "price": "13.99",
+   "per": "/mo",
+   "blurb": "Ad free, except Live TV. $13.99/month or save with an annual plan.",
+   "feats": [
+    "Ad free, except Live TV",
+    "Access SHOWTIME Originals",
+    "Download movies & shows",
+    "Stream CBS live, with more sports and events",
+    "Watch 40,000+ episodes & movies"
+   ],
+   "cta": "Sign up",
+   "hot": true,
+   "v": true
+  }
+ ],
+ "features": [
+  {
+   "title": "Originals, movies & more",
+   "body": "Watch 40,000+ episodes & movies."
+  },
+  {
+   "title": "Live sports",
+   "body": "Catch NFL on CBS & UEFA Champions League. Watch all UFC live fights & more."
+  },
+  {
+   "title": "SHOWTIME Originals",
+   "body": "Access SHOWTIME Originals with Paramount+ Premium."
+  },
+  {
+   "title": "Downloads",
+   "body": "Download movies & shows with Paramount+ Premium."
+  },
+  {
+   "title": "Live TV",
+   "body": "Stream CBS live, with more sports and events."
+  }
+ ],
+ "about": {
+  "title": "A Mountain of Entertainment",
+  "body": "Stream exclusive originals, blockbuster movies, live sports and more. Watch 40,000+ episodes & movies and stream on 3 devices at once."
+ },
+ "assets": {
+  "sources": [
+   {
+    "label": "Plans, prices and value props",
+    "url": "https://www.paramountplus.com/"
+   },
+   {
+    "label": "Logo SVG",
+    "url": "https://www.paramountplus.com/assets/pplus/pplus-logo.svg",
+    "local": "/brandlogos/paramountplus.svg"
+   },
+   {
+    "label": "Show page: Tulsa King",
+    "url": "https://www.paramountplus.com/shows/tulsa-king/",
+    "local": "/brandimg/pplus/tulsa-king.webp"
+   },
+   {
+    "label": "Show page: 1923",
+    "url": "https://www.paramountplus.com/shows/1923/",
+    "local": "/brandimg/pplus/1923.webp"
+   },
+   {
+    "label": "Show page: Landman",
+    "url": "https://www.paramountplus.com/shows/landman/",
+    "local": "/brandimg/pplus/landman.webp"
+   },
+   {
+    "label": "Show page: Lioness",
+    "url": "https://www.paramountplus.com/shows/special-ops-lioness/",
+    "local": "/brandimg/pplus/special-ops-lioness.webp"
+   },
+   {
+    "label": "Show page: Star Trek: Strange New Worlds",
+    "url": "https://www.paramountplus.com/shows/star-trek-strange-new-worlds/",
+    "local": "/brandimg/pplus/star-trek-strange-new-worlds.webp"
+   },
+   {
+    "label": "Show page: Survivor",
+    "url": "https://www.paramountplus.com/shows/survivor/",
+    "local": "/brandimg/pplus/survivor.webp"
+   },
+   {
+    "label": "Fonts: --font-family-primary: Proxima Nova A per paramountplus.com CSS; Montserrat v31 var (OFL, unmodified) shipped",
+    "url": "https://www.paramountplus.com/_next/static/css/18d4b98cc34e6b90.css",
+    "local": "/brandfonts/paramountplus/Montserrat-var.woff2"
+   },
+   {
+    "label": "Nav labels Shows / Movies from paramountplus.com content links",
+    "url": "https://www.paramountplus.com/"
+   }
+  ],
+  "missing": [
+   "Proxima Nova A (commercial, Adobe) - real UI font per site CSS var --font-family-primary; no file shipped, open OFL Montserrat is the shipped fallback"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Shows",
+   "go": "browse"
+  },
+  {
+   "label": "Movies",
+   "go": "browse"
+  }
+ ]
+}

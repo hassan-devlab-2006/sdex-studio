@@ -1,0 +1,161 @@
+{
+ "domain": "chat",
+ "mode": "workspace",
+ "plans": [],
+ "communities": [],
+ "faq": [
+  {
+   "q": "Your partners are not forced to switch.",
+   "a": "Native Matrix and XMPP federation, server to server. Nobody changes systems, nothing sits in the middle, and no second server needs accrediting."
+  },
+  {
+   "q": "Take command of your data.",
+   "a": "Decide where your data lives, who can reach it and which jurisdiction governs it. Then let your own auditors verify it."
+  },
+  {
+   "q": "AI that works inside your perimeter",
+   "a": "Answers from your own records, on the models you choose, inside your perimeter."
+  }
+ ],
+ "download": [],
+ "id": "rocketchat",
+ "name": "Rocket.Chat",
+ "country": "United States",
+ "site": "https://rocket.chat",
+ "blurb": "One secure platform for messaging, voice, video and governed AI. Work across agencies and allies without anyone switching systems.",
+ "verified": "yes",
+ "note": "Copy, photos and logo seen on rocket.chat on 2026-12-01.",
+ "theme": {
+  "bg": "#0B0D10",
+  "ink": "#FFFFFF",
+  "mute": "#9AA0AB",
+  "line": "#1E222B",
+  "card": "#12151A",
+  "accent": "#F5455C",
+  "accentFg": "#0B0D10",
+  "navBg": "#0B0D10",
+  "navInk": "#FFFFFF",
+  "heroBg": "#0B0D10",
+  "heroInk": "#FFFFFF",
+  "ctaBg": "#F5455C",
+  "ctaFg": "#0B0D10",
+  "radius": "2px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "Rocket.Chat",
+  "image": "/brandlogos/rocketchat.svg",
+  "wide": true,
+  "ratio": 5.93
+ },
+ "hero": {
+  "headline": "Interoperable by design. Governed by you.",
+  "sub": "One secure platform for messaging, voice, video and governed AI. Work across agencies and allies without anyone switching systems.",
+  "cta": "Talk to Sales",
+  "cta2": "Product Tour",
+  "ctaPage": "app",
+  "cta2Page": "safety",
+  "image": "/brandimg/rocketchat/hero-ops.webp",
+  "imageH": 380,
+  "imageFit": "cover"
+ },
+ "home": {
+  "order": [
+   "features"
+  ],
+  "layout": "rows",
+  "featuresTitle": "Built for every mission-critical conversation."
+ },
+ "nav": [
+  {
+   "label": "Solutions",
+   "page": "safety"
+  }
+ ],
+ "app": {
+  "product": "Rocket.Chat",
+  "space": "Rocket.Chat",
+  "prefix": "#",
+  "membersLabel": "Members",
+  "composer": "Message",
+  "groups": [
+   {
+    "label": "Channels",
+    "channels": [
+     {
+      "name": "sector-bravo",
+      "topic": "",
+      "messages": [
+       {
+        "author": "",
+        "role": "",
+        "text": "Relays in Sector Bravo are dropping in and out again, same pattern as last week.",
+        "time": ""
+       },
+       {
+        "author": "",
+        "role": "",
+        "text": "Found it: failover config on the backup relay was wrong. Reverted, links stable.",
+        "time": ""
+       },
+       {
+        "author": "",
+        "role": "",
+        "text": "Hardware checks came back clean. Closing the assessment as a configuration issue.",
+        "time": ""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "members": []
+ },
+ "features": [
+  {
+   "title": "Sovereign collaboration",
+   "body": "Keep European government collaboration free from foreign jurisdiction.",
+   "v": true,
+   "image": "/brandimg/rocketchat/sco-hero.webp"
+  },
+  {
+   "title": "Assured C2",
+   "body": "Rapid decision-making and situational awareness, integrated with TAK and ATAK.",
+   "v": true,
+   "image": "/brandimg/rocketchat/ac-hero-phone.webp"
+  },
+  {
+   "title": "Assured mission partner collaboration",
+   "body": "Work with allies and partner agencies while keeping control of your data and policies.",
+   "v": true,
+   "image": "/brandimg/rocketchat/ampc-hero.webp"
+  },
+  {
+   "title": "Out-of-band comms",
+   "body": "Keep operating when primary networks are down, compromised or under cyber threat.",
+   "v": true,
+   "image": "/brandimg/rocketchat/oob-hero4.webp"
+  },
+  {
+   "title": "Emergency preparedness",
+   "body": "Fast, secure communication across agencies during disasters and emergencies.",
+   "v": true,
+   "image": "/brandimg/rocketchat/oob-hero2.webp"
+  }
+ ],
+ "about": {
+  "title": "One platform. One security model.",
+  "body": "Every capability runs inside your boundary, under the same policy. Messaging, voice, video and files in one workspace. Native Matrix and XMPP federation, plus low-side bridges. Access, data protection and audit under one policy. Resilient in DDIL environments, from HQ to ATAK. AI on your models, scoped to each user's access. On-premises, secure cloud or air-gapped."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Homepage copy, photos, logo",
+    "url": "https://rocket.chat/"
+   }
+  ],
+  "missing": []
+ }
+}

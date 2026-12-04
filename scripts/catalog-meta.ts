@@ -1,0 +1,134 @@
+// Generates the LIGHT template catalog: metadata only, no build functions.
+// Run after any brand or hand-made template change: npx tsx scripts/catalog-meta.ts
+// Emits:
+//   src/lib/ast/templates/catalog-meta.gen.ts  - pure data, safe to import anywhere
+//   src/factory/loaders.gen.ts                 - per-family/domain dynamic import maps
+import { writeFileSync } from "node:fs";
+import { REFERENCE_BUILDERS, CATEGORY_LABELS, type TemplateCategory } from "../src/lib/ast/templates/composer";
+import { DESIGN_BUILDS } from "../src/lib/ast/templates/design3";
+import { BRAND_BUILDS } from "../src/lib/ast/templates/brands";
+import { FAMILIES } from "../src/factory/families/registry.gen";
+import HIDDEN from "../src/factory/hidden-brands.json";
+
+type Meta = {
+  id: string;
+  name: string;
+  category: string;
+  categoryLabel: string;
+  blurb: string;
+  archetype: string;
+  src: string; // "ref" | "ai2:<exportName>" | "des" | "brand3" | "factory:<family>:<domain>:<brandId>"
+};
+
+const HIDDEN_SET = new Set<string>(HIDDEN as string[]);
+
+const AI2: Record<string, string> = {
+  ref_openai_platform: "openaiPlatform",
+  ref_anthropic_console: "anthropicConsole",
+  ref_ai_studio: "aiStudio",
+  ref_replicate: "replicate",
+  ref_midjourney: "midjourney",
+  ref_elevenlabs: "elevenlabs",
+};
+const AI2_BLURBS: Record<string, [string, string]> = {
+  ref_openai_platform: ["OpenAI Platform (playground)", "platform.openai.com: sidebar, prompts playground, chat panel, dashboard, API keys, docs, billing."],
+  ref_anthropic_console: ["Anthropic Console (workbench)", "console.anthropic.com: workbench with system prompt and settings, usage, API keys, limits."],
+  ref_ai_studio: ["Google AI Studio", "aistudio.google.com: dark nav, home, chat with run settings, stream, media, build, API key."],
+  ref_replicate: ["Replicate", "replicate.com: Run AI with an API hero, model grid, explore, model page, pricing."],
+  ref_midjourney: ["Midjourney", "midjourney.com: dark sidebar, imagine bar, masonry explore, create, plans."],
+  ref_elevenlabs: ["ElevenLabs", "elevenlabs.io: voice hero, text to speech playground, pricing, developers."],
+};
+
+const REFERENCES: Meta[] = REFERENCE_BUILDERS.map((r) => ({
+  id: r.id,
+  name: r.name,
+  category: (r.cat ?? "agents") as string,
+  categoryLabel: (CATEGORY_LABELS as Record<string, string>)[(r.cat ?? "agents") as string],
+  blurb: r.blurb,
+  archetype: "workspace",
+  src: "ref",
+}));
+
+const REAL2: Meta[] = Object.entries(AI2).map(([id, exp]) => ({
+  id,
+  name: AI2_BLURBS[id][0],
+  category: "ai",
+  categoryLabel: CATEGORY_LABELS.ai,
+  blurb: AI2_BLURBS[id][1],
+  archetype: "workspace",
+  src: `ai2:${exp}`,
+}));
+
+const FACTORY: Meta[] = FAMILIES.flatMap((f) =>
+  Object.entries(f.brands).flatMap(([domain, list]) =>
+    (list as any[])
+      .filter((b) => !HIDDEN_SET.has(b.id))
+      .map((b) => ({
+        id: "brand_" + b.id,
+        name: b.name as string,
+        category: domain,
+        categoryLabel: f.domains[domain],
+        blurb: b.blurb as string,
+        archetype: "menu",
+        src: `factory:${f.id}:${domain}:${b.id}`,
+      })),
+  ),
+);
+
+const DES: Meta[] = DESIGN_BUILDS.map((r) => ({
+  id: r.id, name: r.name, category: "design", categoryLabel: CATEGORY_LABELS.design, blurb: r.blurb, archetype: "landing", src: "des",
+}));
+const BRANDS: Meta[] = BRAND_BUILDS.map((r) => ({
+  id: r.id, name: r.name, category: "brands", categoryLabel: CATEGORY_LABELS.brands, blurb: r.blurb, archetype: "landing", src: "brand3",
+}));
+
+/** One section per kind of product. AI models and agent platforms live together; restaurants and fast food live together. */
+const SECTION: Record<string, string> = {
+  ref_spotify: "media", ref_netflix: "media",
+  ref_airbnb: "travel",
+  ref_stripe: "finance",
+  ref_notion: "productivity", ref_dropbox: "productivity",
+  ref_slack: "social",
+  ref_shopify: "products", ref_nike: "products",
+  ref_duolingo: "education",
+};
+const FOLD: Record<string, string> = { agents: "ai", "ai-products": "ai", saas: "productivity", brands: "products", autos: "automotive", homes: "realestate", classifieds: "marketplace", trips: "travel" };
+const place = (t: Meta): Meta => {
+  const c = SECTION[t.id] ?? FOLD[t.category] ?? t.category;
+  const factory = t.id.startsWith("brand_");
+  return { ...t, category: c, categoryLabel: factory ? (t.categoryLabel ?? (CATEGORY_LABELS as Record<string, string>)[c] ?? t.category) : ((CATEGORY_LABELS as Record<string, string>)[c] ?? t.categoryLabel ?? t.category) };
+};
+
+const ALL = [...REFERENCES, ...REAL2, ...FACTORY, ...DES, ...BRANDS].map(place).filter((t, _i, all) => {
+  // One entry per company: when a data-driven brand template exists, the older hand-made one of the same company is dropped.
+  const key = (n: string) => n.toLowerCase().replace(/\s*\(.*\)\s*$/, "").replace(/[^a-z0-9]/g, "");
+  return t.id.startsWith("brand_") || !all.some((o) => o.id.startsWith("brand_") && key(o.name) === key(t.name));
+});
+
+const metaOut = `// GENERATED by scripts/catalog-meta.ts. Do not edit.
+export type CatalogMeta = { id: string; name: string; category: string; categoryLabel: string; blurb: string; archetype: string; src: string };
+export const CATALOG_META: CatalogMeta[] = ${JSON.stringify(ALL, null, 1)};
+`;
+writeFileSync("src/lib/ast/templates/catalog-meta.gen.ts", metaOut);
+
+// Loader maps with literal import paths so the bundler can split chunks.
+const famLines: string[] = [];
+const domLines: string[] = [];
+for (const f of FAMILIES) {
+  famLines.push(`  ${JSON.stringify(f.id)}: () => import("./families/${f.id}/gen"),`);
+  for (const domain of Object.keys(f.brands)) {
+    domLines.push(`  ${JSON.stringify(domain)}: () => import("@/brands/${domain}"),`);
+  }
+}
+const loadersOut = `// GENERATED by scripts/catalog-meta.ts. Do not edit.
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export const FAMILY_GENS: Record<string, () => Promise<any>> = {
+${famLines.join("\n")}
+};
+export const DOMAIN_BRANDS: Record<string, () => Promise<any>> = {
+${domLines.join("\n")}
+};
+`;
+writeFileSync("src/factory/loaders.gen.ts", loadersOut);
+
+console.log(`catalog-meta.gen.ts: ${ALL.length} templates (${FACTORY.length} factory); loaders.gen.ts: ${FAMILIES.length} families, ${new Set(FAMILIES.flatMap((f) => Object.keys(f.brands))).size} domains`);

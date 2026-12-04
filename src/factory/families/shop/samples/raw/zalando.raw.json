@@ -1,0 +1,291 @@
+{
+  "id": "zalando",
+  "domain": "fashion",
+  "name": "Zalando",
+  "country": "Germany",
+  "site": "https://www.zalando.de/",
+  "blurb": "Europe's largest online fashion retailer",
+  "currency": "EUR",
+  "verified": "yes",
+  "note": "All 18 products with names, brands, prices and photos captured from zalando.de catalogue pages (women's dresses, men's trainers) on 2026-12-01 via the cloud browser (catalogue pages return 404 to bots); logo is Zalando's own header SVG; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#1a1a1a",
+    "mute": "#6a6a6a",
+    "line": "#e5e5e5",
+    "card": "#ffffff",
+    "accent": "#ff4c00",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#1a1a1a",
+    "heroBg": "#1a1a1a",
+    "heroInk": "#ffffff",
+    "deal": "#d0021b",
+    "stock": "#1e7e34",
+    "radius": "4px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split"
+  },
+  "logo": {
+    "text": "Zalando",
+    "image_url": "file://public/brandlogos/zalando.svg"
+  },
+  "hero": {
+    "headline": "Europe's largest online fashion retailer",
+    "sub": "Fashion, beauty and footwear across 30 European markets.",
+    "cta": "Shop now",
+    "cta2": "About Zalando"
+  },
+  "promo": "Free delivery over a minimum spend, free returns",
+  "departments": [
+    {
+      "title": "Women's Dresses",
+      "icon": "star",
+      "products": [
+        {
+          "name": "JJXX JXEFFIE DIVERSE V-NECK - Jumper dress - peyote",
+          "brand": "JJXX",
+          "price": "€33.95",
+          "oldPrice": "€39.95",
+          "discount": "-15%",
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/00c0b3dab35d4692be0a49b9aeaaed42/c591e34e7ac049aabefd9aa56f60e81f.jpg?imwidth=300",
+          "url": "https://en.zalando.de/jjxx-jxeffie-diverse-v-neck-dress-jumper-dress-peyote-jj621c039-b11.html"
+        },
+        {
+          "name": "Anna Field by Zalando Day dress - black/white",
+          "brand": "Anna",
+          "price": "€38.89",
+          "oldPrice": "€42.99",
+          "discount": "-10%",
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/2f784ae94a54419b9b50580f6273d8e2/3e0a6eee9dde462b82fdcacf3728c4a7.jpg?imwidth=300",
+          "url": "https://en.zalando.de/anna-field-day-dress-blackwhite-an621c2bd-q11.html"
+        },
+        {
+          "name": "Anna Field by Zalando Cocktail dress/party dress - black",
+          "brand": "Anna",
+          "price": "€44.99",
+          "oldPrice": null,
+          "discount": null,
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/242f856338064372b29e93b961fa58b1/b4087593aa664a02bc3b2ac1dfecd2e9.jpg?imwidth=300",
+          "url": "https://en.zalando.de/anna-field-cocktail-dress-party-dress-black-an621c1og-q11.html"
+        },
+        {
+          "name": "WAL G. SAMMY MAXI DRESS - Occasionwear - navy blue",
+          "brand": "WAL",
+          "price": "€54.99",
+          "oldPrice": null,
+          "discount": null,
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/79cd16e69f5640359f09150d958d4483/c25fbe782ca34588afe7913d31baafa7.jpg?imwidth=300",
+          "url": "https://en.zalando.de/wal-g-sammy-maxi-dress-occasion-wear-navy-blue-wg021c0ny-k11.html"
+        },
+        {
+          "name": "Culture CUCARLY - Day dress - black",
+          "brand": "Culture",
+          "price": "€69.95",
+          "oldPrice": null,
+          "discount": null,
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/b8e414ed042a4abd8d936b922261e849/2dcd528d256c42049af38e4a09ed742c.jpg?imwidth=300",
+          "url": "https://en.zalando.de/culture-cucarly-jumper-dress-black-cu221c0ge-q11.html"
+        },
+        {
+          "name": "lululemon DEFINE NULU™ - Training jacket - cypress forest-",
+          "brand": "lululemon",
+          "price": "€85.00",
+          "oldPrice": "€128.00",
+          "discount": "-34%",
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/ecaf91b7dc074e9db6ff6431c0c52d3c/bb8a59c421914db792b7638f187e34fa.jpg?imwidth=300",
+          "url": "https://en.zalando.de/lululemon-define-nulu-training-jacket-cypress-forest-lls41f04h-b11.html"
+        },
+        {
+          "name": "lululemon DEFINE CROPPED NULU™ - Training jacket - rumble crumble-",
+          "brand": "lululemon",
+          "price": "€85.00",
+          "oldPrice": "€128.00",
+          "discount": "-34%",
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/70bf9e980d1346378167e0efae5d298e/6696e6f393054fde8cfc1c44d934125e.jpg?imwidth=300",
+          "url": "https://en.zalando.de/lululemon-define-cropped-nulu-training-jacket-rumble-crumble-lls41d0c5-k13.html"
+        },
+        {
+          "name": "lululemon GROOVE NULU™ HIGH-RISE FLARED REGULAR - Trousers - black",
+          "brand": "lululemon",
+          "price": "€118.00",
+          "oldPrice": null,
+          "discount": null,
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/1a2c256c40f44697b259368ef1a0c2d9/d937d4dd18b44831a248d5a996cdce11.jpg?imwidth=300",
+          "url": "https://en.zalando.de/lululemon-regular-pant-flared-trousers-black-lls41e0i7-q11.html"
+        },
+        {
+          "name": "lululemon ALIGN™ HIGH-RISE 63CM - Leggings - black",
+          "brand": "lululemon",
+          "price": "€98.00",
+          "oldPrice": null,
+          "discount": null,
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/b9303e8c3b074a2fa3596f26295db885/7952e8424a864237925445e7aa103be5.jpg?imwidth=300",
+          "url": "https://en.zalando.de/lululemon-align-hr-25-leggings-black-lls41e02n-q12.html"
+        }
+      ]
+    },
+    {
+      "title": "Men's Trainers",
+      "icon": "zap",
+      "products": [
+        {
+          "name": "Puma TRINITY 2 SNEAKERS UNISEX - Trainers - birch-alpine snow- black",
+          "brand": "Puma",
+          "price": "€52.95",
+          "oldPrice": "€84.95",
+          "discount": "-38%",
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/cbc1353bf0664302bf102d9350b6a2fc/af26d7b1195b4fe697ac1f05b309950d.jpg?imwidth=300&filter=packshot",
+          "url": "https://en.zalando.de/puma-trainers-birch-alpine-snow-black-pu115p0dc-b11.html"
+        },
+        {
+          "name": "Puma COURT CLASSICO - Trainers - puma black puma black puma gold",
+          "brand": "Puma",
+          "price": "€48.95",
+          "oldPrice": "€64.95",
+          "discount": "-25%",
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/3b68cc8cbf5348e78e496c2ac677e3bc/a2986cf9e5674dd38815273b197f5a66.jpg?imwidth=300&filter=packshot",
+          "url": "https://en.zalando.de/puma-court-classico-trainers-puma-black-puma-black-puma-gold-zzo32y924-a00.html"
+        },
+        {
+          "name": "Nike Sportswear AIR FORCE 1 07 - Trainers - white",
+          "brand": "Nike",
+          "price": "€89.95",
+          "oldPrice": "€119.95",
+          "discount": "-25%",
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/ee262a4679a847f9bc32bf3433bb8cad/d43ed158aec14def8d94397b24152911.jpg?imwidth=300&filter=packshot",
+          "url": "https://en.zalando.de/nike-sportswear-air-force-1-07-trainers-white-ni112n022-a11.html"
+        },
+        {
+          "name": "adidas Originals CAMPUS 00S UNISEX - Trainers - core black/footwear white/off-white",
+          "brand": "adidas",
+          "price": "€83.95",
+          "oldPrice": "€119.95",
+          "discount": "-30%",
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/ff455cd72f354cd49205f7ada3f9e168/c5ca7d9e80e646acb4052d6136b9ee03.jpg?imwidth=300&filter=packshot",
+          "url": "https://en.zalando.de/adidas-originals-campus-00s-unisex-trainers-core-blackfootwear-whiteoff-white-ad115o1j7-q11.html"
+        },
+        {
+          "name": "Vans MTE SK8 HI WATERPROOF INSULATED UNISEX - High-top trainers - black",
+          "brand": "Vans",
+          "price": "€87.00",
+          "oldPrice": "€145.00",
+          "discount": "-40%",
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/390f44363e9548f4a32f11ce934d5567/2d3e0fd8ef1d4e5db19dc484941b77b3.jpg?imwidth=300&filter=packshot",
+          "url": "https://en.zalando.de/vans-mte-sk8-hi-unisex-high-top-trainers-black-va215p01e-q11.html"
+        },
+        {
+          "name": "Vans KNU SKOOL UNISEX - Skate shoes - black/raspberry radiance",
+          "brand": "Vans",
+          "price": "€79.95",
+          "oldPrice": "€99.95",
+          "discount": "-20%",
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/246064945d364bee8011a86bc0b2962d/2f1435f728e048cbae15e2bb8e7a488b.png?imwidth=300",
+          "url": "https://en.zalando.de/vans-knu-skool-unisex-trainers-blackraspberry-radiance-va215p020-q14.html"
+        },
+        {
+          "name": "Vans MTE OLD SKOOL UNISEX - Trainers - black/white",
+          "brand": "Vans",
+          "price": "€108.00",
+          "oldPrice": "€135.00",
+          "discount": "-20%",
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/1b5020b74ec04b25b2a771d1b899b52c/557d15a114c64fab9890476f76ed41b7.png?imwidth=300",
+          "url": "https://en.zalando.de/vans-mte-old-skool-waterproof-insulated-unisex-trainers-blackwhite-va215p01f-q11.html"
+        },
+        {
+          "name": "Vans SK8-HI WATERPROOF INSULATED MTE UNISEX - High-top trainers - ripstop demitasse",
+          "brand": "Vans",
+          "price": "€129.95",
+          "oldPrice": "€144.95",
+          "discount": "-10%",
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/1dd8109d690343fdbffde293f9207c09/e145696f6efb4bf09a98fbfbaded6f43.jpg?imwidth=300&filter=packshot",
+          "url": "https://en.zalando.de/vans-sk8-hi-waterproof-insulated-mte-unisex-high-top-trainers-ripstop-demitasse-va215p03q-o11.html"
+        },
+        {
+          "name": "Vans U AUTHENTIC - Trainers - black",
+          "brand": "Vans",
+          "price": "€37.50",
+          "oldPrice": "€75.00",
+          "discount": "-50%",
+          "specs": [],
+          "desc": "",
+          "image_url": "https://img01.ztat.net/article/spp-media-p1/25d562f106d64833aaa1166b48182d81/1b7615a3af144dd68ca9f4d0e7b75b6e.jpg?imwidth=300",
+          "url": "https://en.zalando.de/vans-authentic-trainers-black-va212z002-802.html"
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Berlin",
+      "Munich",
+      "Hamburg",
+      "Cologne"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Zalando SE",
+      "address": "Berlin, Germany",
+      "detail": "Founded 2008 by Robert Gentz and David Schneider"
+    }
+  ],
+  "about": {
+    "title": "About Zalando",
+    "body": "Zalando SE is a German multinational e-commerce company headquartered in Berlin, specializing in fashion, beauty, and footwear. It is Europe's largest online fashion retailer. Founded in 2008 by Robert Gentz and David Schneider, the company has expanded its operations to 30 European markets, currently serving a customer base of 62 million active users."
+  },
+  "sources": [
+    {
+      "what": "Product list, prices and photos: dresses",
+      "url": "https://en.zalando.de/womens-clothing-dresses/"
+    },
+    {
+      "what": "Product list, prices and photos: trainers",
+      "url": "https://en.zalando.de/mens-shoes-trainers/"
+    },
+    {
+      "what": "Logo",
+      "url": "https://en.zalando.de/ (own header SVG)"
+    },
+    {
+      "what": "Company facts",
+      "url": "https://en.wikipedia.org/wiki/Zalando"
+    }
+  ],
+  "missing": []
+}

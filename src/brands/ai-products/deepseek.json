@@ -1,0 +1,244 @@
+{
+  "id": "deepseek",
+  "domain": "ai-products",
+  "name": "DeepSeek",
+  "country": "CN",
+  "site": "https://www.deepseek.com/",
+  "blurb": "Build with DeepSeek. Let your imagination lead.",
+  "mode": "assistant",
+  "verified": "yes",
+  "note": "www.deepseek.com and chat.deepseek.com answer bots with an AWS WAF challenge, so all grounding comes from DeepSeek's own API docs site (api-docs.deepseek.com), its news pages and the official assets it serves. Copy is verbatim from those pages; the app conversation is the verbatim exchange shown in DeepSeek's own annotated product capture.",
+  "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#111827",
+    "mute": "#6B7280",
+    "line": "#E8EAF0",
+    "card": "#F9FAFB",
+    "accent": "#4D6BFE",
+    "accentFg": "#FFFFFF",
+    "navBg": "#FFFFFF",
+    "navInk": "#111827",
+    "heroBg": "#FFFFFF",
+    "heroInk": "#111827",
+    "ctaBg": "#4D6BFE",
+    "ctaFg": "#FFFFFF",
+    "radius": "12px",
+    "font": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif"
+  },
+  "logo": {
+    "text": "DeepSeek",
+    "image": "/brandlogos/deepseek.svg"
+  },
+  "hero": {
+    "headline": "Wish-Driven Programming Made Real",
+    "sub": "DeepSeek-V4.1-Flash-1017: stronger benchmark performance, faster task completion, and shorter outputs than the previous version. Now live on our website, app, and API.",
+    "cta": "New chat",
+    "ctaPage": "app",
+    "cta2": "Models & Pricing",
+    "cta2Page": "plans",
+    "image": "/brandimg/deepseek/social-card.webp",
+    "imageH": 470,
+    "imageFit": "cover"
+  },
+  "home": {
+    "layout": "rows",
+    "featuresTitle": "News",
+    "plansTitle": "Models & Pricing"
+  },
+  "nav": [
+    {
+      "label": "Overview",
+      "page": "home",
+      "go": "home"
+    },
+    {
+      "label": "Models & Pricing",
+      "page": "plans",
+      "go": "plans"
+    },
+    {
+      "label": "FAQ",
+      "page": "safety",
+      "go": "safety"
+    }
+  ],
+  "app": {
+    "product": "DeepSeek",
+    "space": "DeepSeek",
+    "membersLabel": "Members",
+    "prefix": "",
+    "composerPlain": true,
+    "composer": "Message DeepSeek",
+    "groups": [
+      {
+        "label": "Conversations",
+        "channels": [
+          {
+            "name": "deepseek-docs-overview",
+            "label": "DeepSeek docs overview",
+            "topic": "Web search with citations",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "time": "",
+                "text": "What information is covered on the official DeepSeek documentation website?"
+              },
+              {
+                "author": "DeepSeek",
+                "role": "",
+                "time": "",
+                "text": "Thought for 5 seconds. Found 28 web pages. Read 2 pages: DeepSeek API | DeepSeek API Docs."
+              },
+              {
+                "author": "DeepSeek",
+                "role": "",
+                "time": "",
+                "text": "Core Documentation Sections. Based on the site's structure, here is the information it covers: Getting Started & Quick Start: essential details like obtaining an API key, authentication methods (Bearer Auth), base URLs, and the initial setup process. Models & Pricing. API Reference (Chat Completions, Responses API, etc.)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": [],
+    "prompts": [
+      "What information is covered on the official DeepSeek documentation website?"
+    ]
+  },
+  "features": [
+    {
+      "title": "The full DeepSeek App experience, now via API",
+      "body": "Search, files, links, safety, and voice. The capabilities behind the DeepSeek App are now available through the DeepSeek API. Enable built-in features with a few parameters, or call standalone APIs such as OCR, ASR, and TTS.",
+      "v": true,
+      "image": "/brandimg/deepseek/app-api.webp"
+    },
+    {
+      "title": "DeepSeek-V4.1-Flash-1017",
+      "body": "DeepSeek-V4.1-Flash-1017 uses reinforcement learning with self-feedback to improve end-to-end project development - from game creation to 3D modeling. DeepSWE v1.1: 77.0% Pass@1.",
+      "v": true,
+      "image": "/brandimg/deepseek/deepswe.webp"
+    },
+    {
+      "title": "DeepSeek-V4-Pro GA",
+      "body": "Major Agent upgrades with strong production gains. V4 Pro is now available on app and web via Expert Mode. With the V4 lineup release, we're updating our API pricing and introducing peak and off-peak rates. Off-peak rates are 50% lower than peak.",
+      "v": true,
+      "image": "/brandimg/deepseek/pricing.webp"
+    }
+  ],
+  "plans": [
+    {
+      "name": "DeepSeek V4.1 Flash",
+      "price": "$0.30",
+      "per": "per 1M input tokens (peak)",
+      "blurb": "deepseek-flash · DeepSeek-V4.1-Flash-1017",
+      "feats": [
+        "1M context length, 384K max output",
+        "Thinking and non-thinking modes",
+        "JSON Output, Tool Calls, Vision",
+        "Off-peak: $0.15 in / $0.60 out per 1M",
+        "Output: $1.20 per 1M tokens (peak)",
+        "Cache hit input: $0.006 per 1M (peak)"
+      ],
+      "cta": "Create an API key",
+      "v": true
+    },
+    {
+      "name": "DeepSeek V4 Pro",
+      "price": "$1.32",
+      "per": "per 1M input tokens (peak)",
+      "blurb": "deepseek-v4-pro · DeepSeek-V4-Pro-0813",
+      "feats": [
+        "1M context length, 384K max output",
+        "Thinking and non-thinking modes",
+        "Major Agent upgrades with strong production gains",
+        "Off-peak: $0.66 in / $1.98 out per 1M",
+        "Output: $3.96 per 1M tokens (peak)",
+        "Cache hit input: $0.044 per 1M (peak)"
+      ],
+      "cta": "Create an API key",
+      "v": true
+    },
+    {
+      "name": "Search & Fetch API",
+      "price": "$0.75",
+      "per": "per 1,000 successful requests",
+      "blurb": "Search the web or images with citations",
+      "feats": [
+        "Powered by our in-house search engine",
+        "Serving hundreds of millions of requests daily worldwide",
+        "Search, Fetch, OCR, ASR, and TTS standalone APIs"
+      ],
+      "cta": "Create an API key",
+      "v": true
+    }
+  ],
+  "faq": [
+    {
+      "q": "How is DeepSeek billed?",
+      "a": "Model usage is billed based on the total number of input and output tokens by the model. The expense = number of tokens x price."
+    },
+    {
+      "q": "When are off-peak hours?",
+      "a": "Peak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays. All other hours are off-peak, including weekends and Chinese public holidays in full."
+    },
+    {
+      "q": "What are the context and output limits?",
+      "a": "DeepSeek-V4.1-Flash-1017 and DeepSeek-V4-Pro-0813 support a 1M token context length and a maximum output of 384K tokens."
+    },
+    {
+      "q": "Can I call the DeepSeek App's features over API?",
+      "a": "Yes: web search, file input, URL reading, model safety, ASR, TTS and more are available through the DeepSeek API, including as standalone Search, Fetch, OCR, ASR, and TTS APIs."
+    }
+  ],
+  "communities": [],
+  "download": [],
+  "about": {
+    "title": "Build with DeepSeek",
+    "body": "The DeepSeek App is just one way to interact with AI. Its capabilities are now yours to call and combine freely. Spend less time rebuilding the basics and more time creating something new. Build with DeepSeek. Let your imagination lead."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Models, features, pricing tables (verbatim)",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing"
+      },
+      {
+        "what": "App API suite copy + hero/about lines",
+        "url": "https://api-docs.deepseek.com/news/news261113/"
+      },
+      {
+        "what": "V4.1-Flash-1017 release copy + DeepSWE chart",
+        "url": "https://api-docs.deepseek.com/news/news261017/"
+      },
+      {
+        "what": "V4-Pro GA copy + pricing chart",
+        "url": "https://api-docs.deepseek.com/news/news260813/"
+      },
+      {
+        "what": "Official annotated app capture (app conversation + UI chrome)",
+        "url": "https://api-docs.deepseek.com/img/chatbot_response_blocks_en.webp"
+      },
+      {
+        "what": "Official whale logo (favicon.svg, unmodified)",
+        "url": "https://api-docs.deepseek.com/img/favicon.svg"
+      },
+      {
+        "what": "Colours + font: accent #4D6BFE from official favicon.svg; surfaces #FFFFFF/#F9FAFB sampled from the official app capture; font Inter per api-docs stylesheet --ifm-font-family-base",
+        "url": "https://api-docs.deepseek.com/assets/css/styles.514ea873.css"
+      },
+      {
+        "what": "Fidelity: accent #4D6BFE from the official favicon.svg gradient and api-docs link colour; surfaces #FFFFFF/#F9FAFB from api-docs --ifm vars; font = Inter stack from api-docs.deepseek.com styles.514ea873.css; structure mirrors www.deepseek.com marketing + chat.deepseek.com app shell",
+        "url": "https://api-docs.deepseek.com/"
+      }
+    ],
+    "missing": [
+      "www.deepseek.com and chat.deepseek.com serve AWS WAF challenges to automated access; marketing nav and home copy could not be read, so the nav mirrors the docs structure (Overview / Models & Pricing / FAQ).",
+      "Font: the site's computed font is Inter (open, SIL OFL) with PingFang SC/Hiragino Sans GB/Microsoft YaHei fallbacks. The template runtime cannot embed font files, so the exact stack is declared and rendered with local fallbacks.",
+      "No download page: DeepSeek publishes app availability ('now live on our website, app, and API') but no grounded platform/version details, so none are listed."
+    ]
+  }
+}

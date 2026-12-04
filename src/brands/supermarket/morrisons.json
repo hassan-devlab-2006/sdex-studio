@@ -1,0 +1,327 @@
+{
+  "id": "morrisons",
+  "domain": "supermarket",
+  "name": "Morrisons",
+  "country": "United Kingdom",
+  "site": "https://groceries.morrisons.com/",
+  "blurb": "The online supermarket",
+  "currency": "GBP",
+  "verified": "yes",
+  "note": "Products, GBP prices and pack photos from groceries.morrisons.com category pages (bakery-cakes, fruit-veg, meat-fish, frozen-food, food-cupboard, drinks) fetched on 2026-12-01 with the ForgeBot user agent; photos from groceries.morrisons.com/images-v3; logo is Morrisons' own logo from images.morrisons.com; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#fafaf5",
+    "ink": "#1b2a1f",
+    "mute": "#5d695f",
+    "line": "#dfe4da",
+    "card": "#ffffff",
+    "accent": "#008031",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#1b2a1f",
+    "heroBg": "#008031",
+    "heroInk": "#ffffff",
+    "deal": "#d4262c",
+    "stock": "#008031",
+    "radius": "10px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Source Sans Pro",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/morrisons/Source-Sans-Pro-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/morrisons/Source-Sans-Pro-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "Morrisons",
+    "image": "/brandlogos/morrisons.svg"
+  },
+  "hero": {
+    "headline": "The online supermarket",
+    "sub": "Fresh groceries, wines and spirits, household, toys, and more.",
+    "cta": "Shop now",
+    "cta2": "Bakery & Cakes"
+  },
+  "departments": [
+    {
+      "title": "Bakery & Cakes",
+      "icon": "package",
+      "products": [
+        {
+          "name": "Warburtons Crumpet Thins 8 Pack",
+          "price": "£1.00",
+          "desc": "Aisle: Bakery & Cakes > Breakfast Bakery > Crumpets. Guaranteed life on delivery: 4 days. Customer rating 4.8 out of 5 from 17 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/bak08.webp",
+          "url": "https://groceries.morrisons.com/products/warburtons-crumpet-thins-8-pack/113099406"
+        },
+        {
+          "name": "Hovis Best Of Both Medium 800g",
+          "price": "£1.00",
+          "desc": "Aisle: Bakery & Cakes > Bread > Half & Half Bread. £1.25 per kg. Guaranteed life on delivery: 2 days. Customer rating 4.4 out of 5 from 60 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/bak03.webp",
+          "url": "https://groceries.morrisons.com/products/hovis-best-of-both-medium-800g/113303374"
+        },
+        {
+          "name": "Soreen Sliced Loaf",
+          "price": "£1.25",
+          "desc": "Aisle: Bakery & Cakes > Fruited Loaves, Scones & Hot Cross Buns > Fruit Loaves. £4.31 per kg. Guaranteed life on delivery: 1 week. Customer rating 4.0 out of 5 from 42 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/bak23.webp",
+          "url": "https://groceries.morrisons.com/products/soreen-sliced-loaf/111231899"
+        },
+        {
+          "name": "Mission Original Tortilla Wraps",
+          "price": "£1.40",
+          "desc": "Aisle: Bakery & Cakes > Wraps, Pittas & Thins > Wraps. Guaranteed life on delivery: 1 week. Customer rating 3.3 out of 5 from 3 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/bak11.webp",
+          "url": "https://groceries.morrisons.com/products/mission-original-tortilla-wraps/111040953"
+        }
+      ]
+    },
+    {
+      "title": "Fruit & Veg",
+      "icon": "leaf",
+      "products": [
+        {
+          "name": "Morrisons Loose Braeburn Apples",
+          "price": "£0.45",
+          "desc": "Aisle: Fresh Fruit & Veg > Fruit > Apples > Braeburn Apples. Customer rating 5.0 out of 5 from 1 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/veg34.webp",
+          "url": "https://groceries.morrisons.com/products/morrisons-loose-braeburn-apples/109861605"
+        },
+        {
+          "name": "Morrisons Loose Pink Lady Apple",
+          "price": "£0.50",
+          "desc": "Aisle: Fresh Fruit & Veg > Fruit > Apples > Pink Lady Apples. Customer rating 2.4 out of 5 from 5 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/veg12.webp",
+          "url": "https://groceries.morrisons.com/products/morrisons-loose-pink-lady-apple/109861787"
+        },
+        {
+          "name": "Morrisons Loose Conference Pears",
+          "price": "£0.50",
+          "desc": "Aisle: Fresh Fruit & Veg > Fruit > Pears. Customer rating 3.8 out of 5 from 13 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/veg14.webp",
+          "url": "https://groceries.morrisons.com/products/morrisons-loose-conference-pears/109861816"
+        },
+        {
+          "name": "Morrisons Walnuts 180g",
+          "price": "£2.12",
+          "desc": "Aisle: Fruit & Veg > Nuts, Seeds & Dried Fruit > Nuts. £11.78 per kg. Guaranteed life on delivery: 4 weeks. Customer rating 3.6 out of 5 from 5 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/veg20.webp",
+          "url": "https://groceries.morrisons.com/products/morrisons-walnuts-180g/112437557"
+        }
+      ]
+    },
+    {
+      "title": "Meat & Fish",
+      "icon": "box",
+      "products": [
+        {
+          "name": "Morrisons 2 Sea Bass Fillets 180g",
+          "price": "£5.50",
+          "desc": "Aisle: Meat & Fish > Fish & Seafood > Fresh Fish Fillets > Other Fish Fillets. £30.56 per kg. Guaranteed life on delivery: 2 days. Customer rating 4.0 out of 5 from 29 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/mea29.webp",
+          "url": "https://groceries.morrisons.com/products/morrisons-2-sea-bass-fillets-180g/109804336"
+        },
+        {
+          "name": "Morrisons Smoked Salmon Slices 120g",
+          "price": "£4.50",
+          "desc": "Aisle: Meat & Fish > Fish & Seafood > Smoked Fish > Smoked Salmon. £37.50 per kg. Guaranteed life on delivery: 1 week. Customer rating 2.1 out of 5 from 21 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/mea16.webp",
+          "url": "https://groceries.morrisons.com/products/morrisons-smoked-salmon-slices-120g/111897113"
+        },
+        {
+          "name": "Richmond 8 Thick Pork Sausages 410g",
+          "price": "£1.50",
+          "desc": "Aisle: Meat & Fish > Pork & Gammon > Sausage. £3.66 per kg. Guaranteed life on delivery: 5 days. Customer rating 3.6 out of 5 from 52 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/mea08.webp",
+          "url": "https://groceries.morrisons.com/products/richmond-8-thick-pork-sausages-410g/111071477"
+        },
+        {
+          "name": "Morrisons The Best Pork Chipolatas 12 Pack 375g",
+          "price": "£3.25",
+          "desc": "Aisle: Meat & Fish > The Best Meat, Fish & Poultry > The Best Pork & Gammon > The Best Pork Sausages. £8.67 per kg. Guaranteed life on delivery: 1 week. Customer rating 3.4 out of 5 from 33 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/mea09.webp",
+          "url": "https://groceries.morrisons.com/products/morrisons-the-best-pork-chipolatas-12-pack-375g/109033201"
+        }
+      ]
+    },
+    {
+      "title": "Frozen Food",
+      "icon": "droplet",
+      "products": [
+        {
+          "name": "Morrisons Beef & Pork Lasagne 400g",
+          "price": "£2.00",
+          "desc": "Aisle: Frozen Food > Ready Meals > Italian Meals. £5.00 per kg. Customer rating 3.1 out of 5 from 15 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/fro09.webp",
+          "url": "https://groceries.morrisons.com/products/morrisons-beef-pork-lasagne-400g/108261958"
+        },
+        {
+          "name": "Morrisons Spaghetti Bolognese",
+          "price": "£2.00",
+          "desc": "Aisle: Frozen Food > Ready Meals > Italian Meals. £5.00 per kg. Customer rating 4.5 out of 5 from 16 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/fro20.webp",
+          "url": "https://groceries.morrisons.com/products/morrisons-spaghetti-bolognese/108262213"
+        },
+        {
+          "name": "Morrisons Steak Cut Chips",
+          "price": "£1.59",
+          "desc": "Aisle: Frozen Food > Chips & Potatoes > Chips, Fries & Wedges > Chips. £1.33 per kg. Customer rating 2.5 out of 5 from 61 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/fro07.webp",
+          "url": "https://groceries.morrisons.com/products/morrisons-steak-cut-chips/108043774"
+        },
+        {
+          "name": "McCain Crispy French Fries",
+          "price": "£2.50",
+          "desc": "Aisle: Frozen Food > Chips & Potatoes > Chips, Fries & Wedges > Fries. £2.78 per kg. Customer rating 4.5 out of 5 from 30 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/fro27.webp",
+          "url": "https://groceries.morrisons.com/products/mccain-crispy-french-fries/106506069"
+        }
+      ]
+    },
+    {
+      "title": "Food Cupboard",
+      "icon": "tag",
+      "products": [
+        {
+          "name": "Heinz Cream of Tomato Soup 400g",
+          "price": "£1.70",
+          "desc": "Aisle: Food Cupboard > Tins, Cans & Packets > Soup > Everyday Soup. £4.25 per kg. Customer rating 4.3 out of 5 from 20 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/foo13.webp",
+          "url": "https://groceries.morrisons.com/products/heinz-cream-of-tomato-soup-400g/100392857"
+        },
+        {
+          "name": "Ambrosia Devon Custard Dessert Can 400g",
+          "price": "£2.00",
+          "desc": "Aisle: Food Cupboard > Rice Pudding & Desserts > Custard > Ready Made Custard. £5.00 per kg. Customer rating 4.8 out of 5 from 63 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/foo11.webp",
+          "url": "https://groceries.morrisons.com/products/ambrosia-devon-custard-dessert-can-400g/104141123"
+        },
+        {
+          "name": "Ambrosia Rice Pudding Dessert Can 400g",
+          "price": "£2.00",
+          "desc": "Aisle: Food Cupboard > Rice Pudding & Desserts > Rice Pudding. £5.00 per kg. Customer rating 4.6 out of 5 from 80 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/foo12.webp",
+          "url": "https://groceries.morrisons.com/products/ambrosia-rice-pudding-dessert-can-400g/103274055"
+        },
+        {
+          "name": "Heinz Tomato Ketchup 700g",
+          "price": "£3.90",
+          "desc": "Aisle: Food Cupboard > Table Sauces, Condiments & Dressings > Ketchup. £5.57 per kg. Customer rating 4.3 out of 5 from 4 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/foo34.webp",
+          "url": "https://groceries.morrisons.com/products/heinz-tomato-ketchup-700g/100379249"
+        }
+      ]
+    },
+    {
+      "title": "Drinks",
+      "icon": "speaker",
+      "products": [
+        {
+          "name": "Highland Spring Still Spring Water 6 x 1.5L",
+          "price": "£3.85",
+          "desc": "Aisle: Drinks > Water > Still Water. 42.8p per litre. Customer rating 4.4 out of 5 from 14 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/dri33.webp",
+          "url": "https://groceries.morrisons.com/products/highland-spring-still-spring-water-6-x-1-5l/109636715"
+        },
+        {
+          "name": "Morrisons No Added Sugar Orange Crush",
+          "price": "£0.95",
+          "desc": "Aisle: Drinks > Fizzy Drinks > Orangeade & Fruit Flavours > Orange. 47.5p per litre. Customer rating 4.6 out of 5 from 24 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/dri22.webp",
+          "url": "https://groceries.morrisons.com/products/morrisons-no-added-sugar-orange-crush/106247870"
+        },
+        {
+          "name": "Morrisons Diet Lemonade 2L",
+          "price": "£0.85",
+          "desc": "Aisle: Drinks > Fizzy Drinks > Lemonade > Diet & Sugar Free. 42.5p per litre. Customer rating 3.0 out of 5 from 25 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/dri10.webp",
+          "url": "https://groceries.morrisons.com/products/morrisons-diet-lemonade-2l/105151331"
+        },
+        {
+          "name": "Vimto No Added Sugar Real Fruit Squash 1L",
+          "price": "£1.25",
+          "desc": "Aisle: Drinks > Squash > Apple, Blackcurrant & Summerfruit. £1.25 per litre. Customer rating 4.0 out of 5 from 15 reviews.",
+          "v": true,
+          "image": "/brandimg/morrisons/dri18.webp",
+          "url": "https://groceries.morrisons.com/products/vimto-no-added-sugar-real-fruit-squash-1l/105379299"
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Bradford",
+      "Leeds",
+      "Manchester",
+      "Sheffield"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Wm Morrison Supermarkets Limited",
+      "address": "Bradford, England",
+      "detail": "Founded 1899 by William Morrison"
+    }
+  ],
+  "about": {
+    "title": "About Morrisons",
+    "body": "Wm Morrison Supermarkets Limited, trading as Morrisons, is the fifth largest supermarket chain in the United Kingdom. Founded in 1899 by William Morrison, it began as an egg and butter stall in Rawson Market, Bradford."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, GBP prices and photos",
+        "url": "https://groceries.morrisons.com/categories/bakery-cakes/102210 (plus fruit-veg, meat-fish, frozen-food, food-cupboard, drinks)"
+      },
+      {
+        "what": "Logo",
+        "url": "https://images.morrisons.com/logo/osp-logo.svg"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Morrisons"
+      }
+    ],
+    "missing": []
+  },
+  "labels": {
+    "search": "Find a product"
+  },
+  "nav": [
+    {
+      "label": "Groceries",
+      "go": "shop"
+    }
+  ]
+}

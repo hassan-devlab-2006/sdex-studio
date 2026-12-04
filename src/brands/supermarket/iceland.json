@@ -1,0 +1,321 @@
+{
+  "id": "iceland",
+  "domain": "supermarket",
+  "name": "Iceland",
+  "country": "United Kingdom",
+  "site": "https://www.iceland.co.uk/",
+  "blurb": "UK frozen food and grocery retailer",
+  "currency": "GBP",
+  "verified": "yes",
+  "note": "Products, GBP prices and pack photos from iceland.co.uk category pages (bakery, frozen, fresh, food-cupboard, drinks, treats-and-snacks) fetched on 2026-12-01 with the ForgeBot user agent; photos from assets.iceland.co.uk; logo is Iceland's own header logo (inline SVG); company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#1d1d1d",
+    "mute": "#666666",
+    "line": "#e5e5e5",
+    "card": "#ffffff",
+    "accent": "#cc092f",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#1d1d1d",
+    "heroBg": "#cc092f",
+    "heroInk": "#ffffff",
+    "deal": "#cc092f",
+    "stock": "#1e7e34",
+    "radius": "4px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Instrument Sans",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/iceland/Instrument-Sans-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/iceland/Instrument-Sans-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "Iceland",
+    "image": "/brandlogos/iceland.svg"
+  },
+  "hero": {
+    "headline": "Iceland Foods",
+    "sub": "Frozen foods and groceries",
+    "cta": "Shop now",
+    "cta2": "Frozen"
+  },
+  "departments": [
+    {
+      "title": "Bakery",
+      "icon": "package",
+      "products": [
+        {
+          "name": "Iceland Thick White Sliced Bread 800g",
+          "price": "£1.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/bak02.webp",
+          "url": "https://www.iceland.co.uk/p/iceland-thick-white-sliced-bread-800g/68905.html"
+        },
+        {
+          "name": "Warburtons 4 Fruity Teacakes",
+          "price": "£1.40",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/bak03.webp",
+          "url": "https://www.iceland.co.uk/p/warburtons-4-fruity-teacakes/52246.html"
+        },
+        {
+          "name": "Warburtons 6 Soft & Sliced White Rolls",
+          "price": "£1.20",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/bak06.webp",
+          "url": "https://www.iceland.co.uk/p/warburtons-6-soft-and-sliced-white-rolls/5727.html"
+        },
+        {
+          "name": "Warburtons Original Toastie Soft & Sliced White Loaf 800g",
+          "price": "£1.40",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/bak15.webp",
+          "url": "https://www.iceland.co.uk/p/warburtons-original-toastie-soft-and-sliced-white-loaf-800g/7056.html"
+        }
+      ]
+    },
+    {
+      "title": "Frozen",
+      "icon": "box",
+      "products": [
+        {
+          "name": "Iceland Battered Onion Rings 600g",
+          "price": "£2.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/fro03.webp",
+          "url": "https://www.iceland.co.uk/p/iceland-battered-onion-rings-600g/35841.html"
+        },
+        {
+          "name": "Iceland Thin & Crispy French Fries 1.25kg",
+          "price": "£2.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/fro07.webp",
+          "url": "https://www.iceland.co.uk/p/iceland-thin-and-crispy-french-fries-1.25kg/66216.html"
+        },
+        {
+          "name": "Iceland Honey Glazed Parsnips 750g",
+          "price": "£3.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/fro08.webp",
+          "url": "https://www.iceland.co.uk/p/iceland-honey-glazed-parsnips-750g/44708.html"
+        },
+        {
+          "name": "Iceland Hash Brown Bites 1kg",
+          "price": "£2.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/fro15.webp",
+          "url": "https://www.iceland.co.uk/p/iceland-hash-brown-bites-1kg/24540.html"
+        }
+      ]
+    },
+    {
+      "title": "Fresh",
+      "icon": "leaf",
+      "products": [
+        {
+          "name": "Iceland 10 Large Class A British Eggs",
+          "price": "£2.40",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/fre05.webp",
+          "url": "https://www.iceland.co.uk/p/iceland-british-10-large-eggs/55841.html"
+        },
+        {
+          "name": "Iceland British Semi-Skimmed Milk 2 Litres",
+          "price": "£1.75",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/fre12.webp",
+          "url": "https://www.iceland.co.uk/p/iceland-british-semi-skimmed-milk-2-litres-2l/19492.html"
+        },
+        {
+          "name": "Iceland Grated Mature Cheddar 250g",
+          "price": "£2.50",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/fre13.webp",
+          "url": "https://www.iceland.co.uk/p/iceland-grated-mature-cheddar-250g/53724.html"
+        },
+        {
+          "name": "Iceland White Potatoes 1.6kg",
+          "price": "£2.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/fre15.webp",
+          "url": "https://www.iceland.co.uk/p/iceland-white-potatoes-1.6kg/68406.html"
+        }
+      ]
+    },
+    {
+      "title": "Food Cupboard",
+      "icon": "tag",
+      "products": [
+        {
+          "name": "Whitworths Granulated Sugar 1kg",
+          "price": "£1.20",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/foo01.webp",
+          "url": "https://www.iceland.co.uk/p/whitworths-granulated-sugar-1kg/53845.html"
+        },
+        {
+          "name": "Ritz Original Crackers Box 150 g",
+          "price": "£1.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/foo05.webp",
+          "url": "https://www.iceland.co.uk/p/ritz-original-crackers-box-150-g/101610.html"
+        },
+        {
+          "name": "Heinz Original Mayonnaise 395g",
+          "price": "£2.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/foo14.webp",
+          "url": "https://www.iceland.co.uk/p/heinz-original-mayonnaise-395g/65633.html"
+        },
+        {
+          "name": "Ragu Authentic Italian Fusilli Wheat Pasta 750g",
+          "price": "£1.25",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/foo18.webp",
+          "url": "https://www.iceland.co.uk/p/ragu-authentic-italian-fusilli-wheat-pasta-750g/90951.html"
+        }
+      ]
+    },
+    {
+      "title": "Drinks",
+      "icon": "droplet",
+      "products": [
+        {
+          "name": "Vimto Real Fruit Squash 3L",
+          "price": "£3.50",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/dri17.webp",
+          "url": "https://www.iceland.co.uk/p/vimto-real-fruit-squash-3l/63984.html"
+        },
+        {
+          "name": "R.White's Lemonade Bottle 2L",
+          "price": "£1.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/dri24.webp",
+          "url": "https://www.iceland.co.uk/p/r.whites-lemonade-bottle-2l/14832.html"
+        },
+        {
+          "name": "Nestle Pure Life Still Spring Water 12x500ml",
+          "price": "£2.50",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/dri26.webp",
+          "url": "https://www.iceland.co.uk/p/nestle-pure-life-still-spring-water-12x500ml/68207.html"
+        },
+        {
+          "name": "Tango Strawberry 2 Litres",
+          "price": "£2.15",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/dri27.webp",
+          "url": "https://www.iceland.co.uk/p/tango-strawberry-2-litres/107142.html"
+        }
+      ]
+    },
+    {
+      "title": "Treats & Snacks",
+      "icon": "heart",
+      "products": [
+        {
+          "name": "OREO Mini Biscuit 6 Bag Snack Pack 114 g",
+          "price": "£1.25",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/tre07.webp",
+          "url": "https://www.iceland.co.uk/p/oreo-mini-biscuit-6-bag-snack-pack-114-g/91038.html"
+        },
+        {
+          "name": "Pringles Sour Cream & Onion Sharing Crisps 165g",
+          "price": "£1.75",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/tre26.webp",
+          "url": "https://www.iceland.co.uk/p/pringles-sour-cream-and-onion-sharing-crisps-165g/93188.html"
+        },
+        {
+          "name": "Paterson's Classic Shortbread Fingers Biscuits 300g",
+          "price": "£1.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/tre27.webp",
+          "url": "https://www.iceland.co.uk/p/patersons-classic-shortbread-fingers-biscuits-300g/91187.html"
+        },
+        {
+          "name": "Papita Caramel 6 Biscuits x 20g (120g)",
+          "price": "£1.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/iceland/tre19.webp",
+          "url": "https://www.iceland.co.uk/p/papita-caramel-20g-x-6-%28120g%29/100322.html"
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "London",
+      "Manchester",
+      "Cardiff",
+      "Birmingham"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Iceland Foods Limited",
+      "address": "Deeside, Wales, United Kingdom",
+      "detail": "Founded 1970 in Oswestry, England"
+    }
+  ],
+  "about": {
+    "title": "About Iceland",
+    "body": "Iceland Foods Limited is a British supermarket chain best known for frozen foods and groceries. It was founded on 18 November 1970 in Oswestry, England, and is headquartered in Deeside, Wales."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, GBP prices and photos",
+        "url": "https://www.iceland.co.uk/bakery (plus frozen, fresh, food-cupboard, drinks, treats-and-snacks)"
+      },
+      {
+        "what": "Logo (own header logo)",
+        "url": "https://www.iceland.co.uk/"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Iceland_(supermarket)"
+      }
+    ],
+    "missing": []
+  },
+  "labels": {
+    "search": "Search Groceries..."
+  }
+}

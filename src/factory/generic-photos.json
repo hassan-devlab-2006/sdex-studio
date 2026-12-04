@@ -1,0 +1,164 @@
+{
+ "burger": {
+  "file": "/brandimg/_generic/burger.jpg",
+  "source": "https://www.pexels.com/photo/close-up-of-a-delicious-cheeseburger-30500760",
+  "title": "Close-up of a Delicious Cheeseburger \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "fries": {
+  "file": "/brandimg/_generic/fries.jpg",
+  "source": "https://www.pexels.com/photo/french-fries-on-basket-strainer-9328478",
+  "title": "French Fries on Basket Strainer \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "shake": {
+  "file": "/brandimg/_generic/shake.jpg",
+  "source": "https://www.pexels.com/photo/chocolate-milkshake-3727250",
+  "title": "Chocolate Milkshake \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "pizza": {
+  "file": "/brandimg/_generic/pizza.jpg",
+  "source": "https://www.pexels.com/photo/close-up-shot-of-a-slice-of-pizza-on-a-plate-9708719",
+  "title": "Close-Up Shot of a Slice of Pizza on a Plate \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "chicken": {
+  "file": "/brandimg/_generic/chicken.jpg",
+  "source": "https://www.pexels.com/photo/fried-chicken-1860202",
+  "title": "Fried Chicken \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "coffee": {
+  "file": "/brandimg/_generic/coffee.jpg",
+  "source": "https://www.pexels.com/photo/cup-of-coffee-23224076",
+  "title": "Cup of Coffee \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "dessert": {
+  "file": "/brandimg/_generic/dessert.jpg",
+  "source": "https://www.pexels.com/photo/a-delicious-glazed-donut-with-sprinkles-in-close-up-shot-7034128",
+  "title": "A Delicious Glazed Donut with Sprinkles in Close-up Shot \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "icecream": {
+  "file": "/brandimg/_generic/icecream.jpg",
+  "source": "https://www.pexels.com/photo/close-up-of-ice-cream-cone-dripping-in-warm-light-38987554",
+  "title": "Close-up of Ice Cream Cone Dripping in Warm Light \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "salad": {
+  "file": "/brandimg/_generic/salad.jpg",
+  "source": "https://www.pexels.com/photo/fresh-salad-in-white-ceramic-bowl-5191825",
+  "title": "Fresh Salad in White Ceramic Bowl \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "sandwich": {
+  "file": "/brandimg/_generic/sandwich.jpg",
+  "source": "https://www.pexels.com/photo/delicious-sub-sandwich-with-fresh-garnish-on-plate-28396813",
+  "title": "Delicious Sub Sandwich with Fresh Garnish on Plate \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "tacos": {
+  "file": "/brandimg/_generic/tacos.jpg",
+  "source": "https://www.pexels.com/photo/tacos-on-the-plate-8448169",
+  "title": "Tacos on the Plate \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "burrito": {
+  "file": "/brandimg/_generic/burrito.jpg",
+  "source": "https://www.pexels.com/photo/gourmet-vegetarian-burrito-with-sauces-32291149",
+  "title": "Gourmet Vegetarian Burrito with Sauces \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "noodles": {
+  "file": "/brandimg/_generic/noodles.jpg",
+  "source": "https://www.pexels.com/photo/asian-noodles-served-in-a-bowl-13020723",
+  "title": "Asian Noodles Served in a Bowl  \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "sushi": {
+  "file": "/brandimg/_generic/sushi.jpg",
+  "source": "https://www.pexels.com/photo/assorted-sushi-on-a-platter-11783273",
+  "title": "Assorted Sushi on a Platter \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "pasta": {
+  "file": "/brandimg/_generic/pasta.jpg",
+  "source": "https://www.pexels.com/photo/a-plate-of-pasta-with-sauce-and-parmesan-cheese-14930728",
+  "title": "A plate of pasta with sauce and parmesan cheese \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "steak": {
+  "file": "/brandimg/_generic/steak.jpg",
+  "source": "https://www.pexels.com/photo/juicy-grilled-steak-on-bbq-grill-36981128",
+  "title": "Juicy Grilled Steak on BBQ Grill \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "breakfast": {
+  "file": "/brandimg/_generic/breakfast.jpg",
+  "source": "https://www.pexels.com/photo/stack-of-delicious-pancakes-on-a-plate-6947186",
+  "title": "Stack of Delicious Pancakes on a Plate \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "pastry": {
+  "file": "/brandimg/_generic/pastry.jpg",
+  "source": "https://www.pexels.com/photo/close-up-of-artisan-croissant-pastries-38975930",
+  "title": "Close-up of Artisan Croissant Pastries \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "drink": {
+  "file": "/brandimg/_generic/drink.jpg",
+  "source": "https://www.pexels.com/photo/a-drink-in-a-plastic-cup-with-a-straw-18499594",
+  "title": "A Drink in a Plastic Cup with a Straw \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "wings": {
+  "file": "/brandimg/_generic/wings.jpg",
+  "source": "https://www.pexels.com/photo/crispy-chicken-wings-with-dipping-sauces-36617209",
+  "title": "Crispy Chicken Wings with Dipping Sauces \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "hotdog": {
+  "file": "/brandimg/_generic/hotdog.jpg",
+  "source": "https://www.pexels.com/photo/close-up-of-hot-dog-4113456",
+  "title": "Close up of Hot Dog \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "tea": {
+  "file": "/brandimg/_generic/tea.jpg",
+  "source": "https://www.pexels.com/photo/cup-of-bubble-tea-27126830",
+  "title": "Cup of Bubble Tea \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "soup": {
+  "file": "/brandimg/_generic/soup.jpg",
+  "source": "https://www.pexels.com/photo/bowl-of-soup-21625359",
+  "title": "Bowl of Soup \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "rice": {
+  "file": "/brandimg/_generic/rice.jpg",
+  "source": "https://www.pexels.com/photo/traditional-indian-chicken-curry-and-rice-34159112",
+  "title": "Traditional Indian Chicken Curry and Rice \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "heroburger": {
+  "file": "/brandimg/_generic/heroburger.jpg",
+  "source": "https://www.pexels.com/photo/cheeseburger-and-fries-on-fast-food-tray-36007382",
+  "title": "Cheeseburger and Fries on Fast Food Tray \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "herorestaurant": {
+  "file": "/brandimg/_generic/herorestaurant.jpg",
+  "source": "https://www.pexels.com/photo/various-dishes-on-table-in-restaurant-7624679",
+  "title": "Various dishes on table in restaurant \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ },
+ "herocafe": {
+  "file": "/brandimg/_generic/herocafe.jpg",
+  "source": "https://www.pexels.com/photo/interior-of-a-modern-cafe-18462791",
+  "title": "Interior of a Modern Cafe  \u00b7 Free Stock Photo",
+  "licence": "Pexels licence (free to use, no attribution required)"
+ }
+}

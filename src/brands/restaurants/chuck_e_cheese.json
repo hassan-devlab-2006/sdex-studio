@@ -1,0 +1,281 @@
+{
+ "id": "chuck_e_cheese",
+ "domain": "restaurants",
+ "name": "Chuck E. Cheese",
+ "country": "US",
+ "site": "https://www.chuckecheese.com/",
+ "blurb": "Chuck E. Cheese: family entertainment restaurant with pizza, games and shows.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the realmenuprices.com Chuck E. Cheese page (November 2026 capture), loaded 1 Dec 2026; prices stay in the data and vary by location.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#5c5c5c",
+  "line": "#e8e4de",
+  "card": "#ffffff",
+  "accent": "#e2231a",
+  "accentFg": "#ffffff",
+  "navBg": "#1a1a1a",
+  "navInk": "#ffffff",
+  "heroBg": "#e2231a",
+  "heroInk": "#ffffff",
+  "radius": "14px",
+  "font": "sans",
+  "caps": true,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "CHUCK E. CHEESE"
+ },
+ "hero": {
+  "headline": "family entertainment restaurant with pizza, games and shows",
+  "sub": "Full menu with prices.",
+  "cta": "Order now",
+  "cta2": "See the menu"
+ },
+ "categories": [
+  {
+   "title": "Menu",
+   "items": [
+    {
+     "name": "Buffalo Wings",
+     "price": "$7.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mozzarella Sticks",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Italian Breadsticks",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Large French Fries",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Salad Bar",
+   "items": [
+    {
+     "name": "All You Can Eat",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Small Salad",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Oven Toasted Sandwiches",
+   "items": [
+    {
+     "name": "Chicken Ciabatta",
+     "price": "$6.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ham & Cheese Ciabatta",
+     "price": "$6.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Italian Sub",
+     "price": "$6.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Dog",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Apple Dessert Pizza",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cinnamon Sticks",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Oven Fresh Pizzas",
+   "items": [
+    {
+     "name": "Cheese",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Each Extra Topping",
+     "price": "$0.89",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Specialty Pizzas",
+   "items": [
+    {
+     "name": "Super Combo",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "All Meat Combo",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bbq Chicken",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Vegetarian",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Beverages",
+   "items": [
+    {
+     "name": "Soft Drinks, Iced Tea",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Cup",
+     "price": "$1.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bottled Water",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Milk, Apple Juice",
+     "price": "$1.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coffee, Hot Tea",
+     "price": "$1.39",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Savers",
+   "items": [
+    {
+     "name": "Munch N' Play Saver",
+     "price": "$2.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fun Saver",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Family Saver",
+     "price": "$11.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Token Savers",
+     "price": "$2.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Token Savers",
+     "price": "$6.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Token Savers",
+     "price": "$10.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Chuck E. Cheese",
+   "address": "See the brand site for restaurants",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Chuck E. Cheese is a restaurant chain serving the menu listed below."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (November 2026)",
+    "url": "https://realmenuprices.com/chuck-e-cheese-menu-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.chuckecheese.com/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (site palette used)"
+  ]
+ }
+}

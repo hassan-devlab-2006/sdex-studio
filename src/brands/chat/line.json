@@ -1,0 +1,198 @@
+{
+  "domain": "chat",
+  "mode": "workspace",
+  "plans": [],
+  "communities": [],
+  "faq": [],
+  "download": [
+    {
+      "platform": "App Store",
+      "note": ""
+    },
+    {
+      "platform": "Google Play",
+      "note": ""
+    },
+    {
+      "platform": "Desktop",
+      "note": ""
+    },
+    {
+      "platform": "Windows Store",
+      "note": ""
+    },
+    {
+      "platform": "Chrome",
+      "note": ""
+    },
+    {
+      "platform": "APK",
+      "note": ""
+    }
+  ],
+  "id": "line",
+  "name": "LINE",
+  "country": "Japan",
+  "site": "https://line.me",
+  "blurb": "More than just a messenger app. LINE is new level of communication, and the very infrastructure of your life.",
+  "verified": "yes",
+  "note": "All copy and images seen on line.me/en on 2026-12-01.",
+  "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#1A1B1E",
+    "mute": "#5C6470",
+    "line": "#E8EAED",
+    "card": "#F6F7F9",
+    "accent": "#059F44",
+    "accentFg": "#FFFFFF",
+    "navBg": "#FFFFFF",
+    "navInk": "#1A1B1E",
+    "heroBg": "#F4F5F7",
+    "heroInk": "#1A1B1E",
+    "ctaBg": "#059F44",
+    "ctaFg": "#FFFFFF",
+    "radius": "18px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split"
+  },
+  "logo": {
+    "text": "LINE",
+    "image": "/brandlogos/line.png",
+    "wide": true,
+    "ratio": 1.0
+  },
+  "hero": {
+    "headline": "Life on LINE",
+    "sub": "More than just a messenger app. LINE is new level of communication, and the very infrastructure of your life.",
+    "cta": "Download",
+    "ctaPage": "download",
+    "image": "/brandimg/line/hero.webp",
+    "imageH": 400,
+    "imageFit": "cover",
+    "cta2": "Messenger APP",
+    "cta2Page": "app"
+  },
+  "home": {
+    "order": [
+      "features"
+    ],
+    "layout": "rows",
+    "featuresTitle": "Messenger APP"
+  },
+  "nav": [
+    {
+      "label": "Life on LINE",
+      "page": "home"
+    },
+    {
+      "label": "Messenger APP",
+      "page": "app"
+    },
+    {
+      "label": "Download",
+      "page": "download"
+    }
+  ],
+  "app": {
+    "product": "LINE",
+    "space": "LINE",
+    "prefix": "",
+    "composerPlain": true,
+    "membersLabel": "Members",
+    "composer": "Message",
+    "groups": [
+      {
+        "label": "Chats",
+        "channels": [
+          {
+            "name": "james",
+            "topic": "",
+            "messages": [
+              {
+                "author": "James",
+                "role": "",
+                "text": "What time should we meet up today?",
+                "time": "8:23 PM"
+              },
+              {
+                "author": "You",
+                "role": "",
+                "text": "Around 12! I want to eat this!",
+                "time": "8:23 PM"
+              }
+            ]
+          },
+          {
+            "name": "anna",
+            "topic": "",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "Why don't we throw a birthday party for Liv tomorrow?",
+                "time": "8:23 PM"
+              },
+              {
+                "author": "Anna",
+                "role": "",
+                "text": "Sounds good! Let's do it at my place!",
+                "time": "8:23 PM"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": []
+  },
+  "features": [
+    {
+      "title": "Texts, Voice & Video Calls",
+      "body": "You can send one-on-one and group texts, and use international voice and video calls with your friends.",
+      "v": true,
+      "image": "/brandimg/line/texts.webp"
+    },
+    {
+      "title": "Stickers, Emoji, Themes",
+      "body": "You can share you feelings with stickers or emoji, and wrap your app with colorful themes.",
+      "v": true,
+      "image": "/brandimg/line/stickers.webp"
+    },
+    {
+      "title": "OpenChat",
+      "body": "You can meet new friends with similar interests and share fun news and information.",
+      "v": true,
+      "image": "/brandimg/line/openchat.webp"
+    },
+    {
+      "title": "Hometab",
+      "body": "You can access to various information, services, contents like LINE family services, stickers, etc.",
+      "v": true,
+      "image": "/brandimg/line/hometab.webp"
+    },
+    {
+      "title": "MINI Apps tab",
+      "body": "From points and coupons to reservations and orders, all available in one MINI Apps tab, no extra app required.",
+      "v": true,
+      "image": "/brandimg/line/mini.webp"
+    }
+  ],
+  "about": {
+    "title": "LINE, always at your side.",
+    "body": "New communication app which allows you to make FREE voice calls and send FREE messages whenever and wherever you are, 24 hours a day!"
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Homepage copy, hero photos and feature screenshots",
+        "url": "https://line.me/en/"
+      },
+      {
+        "what": "App icon (apple-touch-icon)",
+        "url": "https://www.line.me/icon180x180.png"
+      }
+    ],
+    "missing": []
+  }
+}

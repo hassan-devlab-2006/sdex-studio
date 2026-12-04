@@ -1,0 +1,528 @@
+{
+ "id": "red_lobster",
+ "domain": "restaurants",
+ "name": "Red Lobster",
+ "country": "US",
+ "site": "https://www.redlobster.com/",
+ "blurb": "Red Lobster: American seafood chain - lobster, crab legs, shrimp and Cheddar Bay Biscuits.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://fastfoodmenuprices.com/red-lobster-menu-prices/ (Red Lobster Menu & Prices — fastfoodmenuprices.com), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#44403c",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#f3ecec",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "RED LOBSTER"
+ },
+ "hero": {
+  "headline": "Seafood differently",
+  "sub": "Lobster, crab legs, shrimp and warm Cheddar Bay Biscuits.",
+  "cta": "Order now",
+  "cta2": "Find a restaurant"
+ },
+ "categories": [
+  {
+   "title": "Seafood Boils",
+   "items": [
+    {
+     "name": "Mariner's Seafood Boil Sailor's Seafood Boil",
+     "price": "$52.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Starters",
+   "items": [
+    {
+     "name": "Seafood-Stuffed Mushrooms",
+     "price": "$15.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lobster Dip",
+     "price": "$19.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Dragon Shrimp®",
+     "price": "$16.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lobster Flatbread",
+     "price": "$21.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Parrot Isle Coconut Shrimp Appetizer",
+     "price": "$15.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon-Wrapped Sea Scallops",
+     "price": "$20.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mozzarella Cheesesticks",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hand-Breaded Calamari",
+     "price": "$19.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Popcorn Shrimp",
+     "price": "$16.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Bowls & Sandwiches",
+   "items": [
+    {
+     "name": "Sesame-Soy Salmon** Bowl",
+     "price": "$25.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Southwest Shrimp Bowl",
+     "price": "$20.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheeseburger**",
+     "price": "$16.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New! Grilled Chicken Sandwich",
+     "price": "$16.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New! Chicken Caesar Bowl",
+     "price": "$19.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Caesar Salad",
+     "price": "$13.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crunch-Fried Flounder Sandwich",
+     "price": "$17.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Shrimp Classics",
+   "items": [
+    {
+     "name": "Parrot Isle Coconut Shrimp",
+     "price": "$22.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Walt's Favorite Shrimp",
+     "price": "$21.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Shrimp",
+     "price": "$21.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seaside Shrimp Trio",
+     "price": "$28.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garlic Shrimp Scampi",
+     "price": "$20.39",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Land & Sea Classics",
+   "items": [
+    {
+     "name": "Lobster Lover's Duo",
+     "price": "$53.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "7 oz. Sirloin**",
+     "price": "$25.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New! Garlic Lover's 7 oz. Sirloin",
+     "price": "$25.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Atlantic Salmon**",
+     "price": "$29.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wild-Caught Crunch-Fried Flounder (full portion)",
+     "price": "$22.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "6 oz. Filet Mignon**",
+     "price": "$35.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Parmesan-Crusted Chicken",
+     "price": "$23.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Chicken Tenders",
+     "price": "$20.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New! Garlic Lover's 6 oz. Filet",
+     "price": "$36.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Today's Catch - Salmon New Orleans**",
+     "price": "$34.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fish and Chips (full portion)",
+     "price": "$23.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Pastas",
+   "items": [
+    {
+     "name": "Cajun Chicken Linguini Alfredo (full portion)",
+     "price": "$23.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp Linguini Alfredo (full portion)",
+     "price": "$25.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lobster & Shrimp Linguini (full portion)",
+     "price": "$32.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Chicken Linguini Alfredo (full portion)",
+     "price": "$23.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Soups & Sides",
+   "items": [
+    {
+     "name": "Half Dozen Cheddar Bay Biscuits®",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Signature Feasts",
+   "items": [
+    {
+     "name": "Surf & Turf Maine Lobster Tail & 6 oz. Filet Mignon** Sailor's Platter",
+     "price": "$57.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Lobster, Shrimp and Salmon**",
+     "price": "$50.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Surf & Turf Maine Lobster Tail & 7 oz. Sirloin**",
+     "price": "$46.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ultimate Feast®",
+     "price": "$55.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Admiral's Feast",
+     "price": "$34.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Biscuits & Extras",
+   "items": [
+    {
+     "name": "Garlic Linguini Alfredo",
+     "price": "$8.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Maine Lobster Tail",
+     "price": "$25.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Snow Crab Legs (1/2 lb.)",
+     "price": "$19.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Maine Lobster Tail",
+     "price": "$25.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rock Lobster Tail",
+     "price": "$29.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garlic Shrimp Scampi",
+     "price": "$10.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Walt's Favorite Shrimp",
+     "price": "$10.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Shrimp",
+     "price": "$10.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Popcorn Shrimp",
+     "price": "$10.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Limited Edition Red Lobster Shaker Cup",
+     "price": "$6.09",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Chocolate Wave",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Cheesecake Bliss",
+     "price": "$14.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Brownie Overboard®",
+     "price": "$13.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Cheesecake",
+     "price": "$13.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Key Lime Pie",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kids",
+   "items": [
+    {
+     "name": "Grilled Chicken",
+     "price": "$9.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Chicken Tenders",
+     "price": "$9.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Golden-Fried Fish",
+     "price": "$10.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Shrimp",
+     "price": "$9.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Popcorn Shrimp",
+     "price": "$9.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Macaroni & Cheese",
+     "price": "$8.39",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "US locations",
+   "address": "Seafood restaurants across the US",
+   "hours": "See redlobster.com for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Red Lobster is an American seafood restaurant chain known for lobster and crab dishes and its Cheddar Bay Biscuits."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and Nov 2026 prices",
+    "url": "https://menusprices.us/red-lobster-menu/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/red-lobster-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/red-lobster-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/red-lobster-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/red-lobster-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/red-lobster-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/red-lobster-menu-prices/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (neutral palette used)",
+   "full location list",
+   "hero photo"
+  ]
+ }
+}

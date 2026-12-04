@@ -1,0 +1,738 @@
+{
+ "id": "chick_fil_a",
+ "domain": "fastfood",
+ "name": "Chick-fil-A",
+ "country": "US",
+ "site": "https://www.chick-fil-a.com/",
+ "blurb": "Chick-fil-A: fast food brand page with menu and locations links to the official site.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names, descriptions and photos were read from the official menu page of the brand site (https://www.chick-fil-a.com/) in Dec 2026. The page shows no prices without a selected location, so price is blank.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1b1b1b",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#f7f3f1",
+  "accent": "#dd0031",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1b1b1b",
+  "heroBg": "#dd0031",
+  "heroInk": "#ffffff",
+  "radius": "10px",
+  "font": "sans",
+  "caps": true,
+  "variant": "split",
+  "fontFamily": "Apercu, Inter, system-ui, sans-serif",
+  "headFont": "Gooper Condensed, Oswald, system-ui, sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "Chick-fil-A",
+  "image": "/brandlogos/chick_fil_a.svg"
+ },
+ "hero": {
+  "headline": "Dip into our new Spicy Chick-fil-A® Sauce",
+  "sub": "",
+  "cta": "See menu",
+  "cta2": "Find a location"
+ },
+ "categories": [
+  {
+   "title": "Menu",
+   "items": [
+    {
+     "name": "Chick-fil-A® Chicken Biscuit",
+     "price": "",
+     "desc": "460 Cal per Biscuit",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/01-chick-fil-a-chicken-biscuit.webp"
+    },
+    {
+     "name": "Hash Brown Scramble Burrito",
+     "price": "",
+     "desc": "700 Cal per Burrito",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/02-hash-brown-scramble-burrito.webp"
+    },
+    {
+     "name": "Hash Brown Scramble Bowl",
+     "price": "",
+     "desc": "470 Cal per Bowl",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/03-hash-brown-scramble-bowl.webp"
+    },
+    {
+     "name": "Bacon, Egg & Cheese Biscuit",
+     "price": "",
+     "desc": "420 Cal per Biscuit",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/04-bacon-egg-cheese-biscuit.webp"
+    },
+    {
+     "name": "Chick-fil-A® Deluxe Sandwich",
+     "price": "",
+     "desc": "490 Cal per Sandwich",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/05-chick-fil-a-deluxe-sandwich.webp"
+    },
+    {
+     "name": "Hash Browns",
+     "price": "",
+     "desc": "270 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/06-hash-browns.webp"
+    },
+    {
+     "name": "Fruit Cup",
+     "price": "",
+     "desc": "70 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/07-fruit-cup.webp"
+    },
+    {
+     "name": "Chick-fil-A Chick-n-Minis®",
+     "price": "",
+     "desc": "360 Cal per 4 Chick-n-Minis",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/08-chick-fil-a-chick-n-minis.webp"
+    },
+    {
+     "name": "Honest Kids® Apple Juice",
+     "price": "",
+     "desc": "35 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/09-honest-kids-apple-juice.webp"
+    },
+    {
+     "name": "Coca-Cola®",
+     "price": "",
+     "desc": "170 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/10-coca-cola.webp"
+    },
+    {
+     "name": "Sausage, Egg & Cheese Biscuit",
+     "price": "",
+     "desc": "620 Cal per Biscuit",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/11-sausage-egg-cheese-biscuit.webp"
+    },
+    {
+     "name": "Chick-fil-A® Icedream® Cone",
+     "price": "",
+     "desc": "180 Cal per Cone",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/12-chick-fil-a-icedream-cone.webp"
+    },
+    {
+     "name": "Chicken Tortilla Soup",
+     "price": "",
+     "desc": "350 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/13-chicken-tortilla-soup.webp"
+    },
+    {
+     "name": "Grilled Chicken Sandwich",
+     "price": "",
+     "desc": "390 Cal per Sandwich",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/14-grilled-chicken-sandwich.webp"
+    },
+    {
+     "name": "Spicy Deluxe Sandwich",
+     "price": "",
+     "desc": "540 Cal per Sandwich",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/15-spicy-deluxe-sandwich.webp"
+    },
+    {
+     "name": "Cookies & Cream Milkshake",
+     "price": "",
+     "desc": "630 Cal per Milkshake",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/16-cookies-cream-milkshake.webp"
+    },
+    {
+     "name": "Chocolate Milkshake",
+     "price": "",
+     "desc": "600 Cal per Milkshake",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/17-chocolate-milkshake.webp"
+    },
+    {
+     "name": "Strawberry Milkshake",
+     "price": "",
+     "desc": "560 Cal per Milkshake",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/18-strawberry-milkshake.webp"
+    },
+    {
+     "name": "Vanilla Milkshake",
+     "price": "",
+     "desc": "580 Cal per Milkshake",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/19-vanilla-milkshake.webp"
+    },
+    {
+     "name": "1% Chocolate Milk",
+     "price": "",
+     "desc": "140 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/20-1-chocolate-milk.webp"
+    },
+    {
+     "name": "1% Milk",
+     "price": "",
+     "desc": "90 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/21-1-milk.webp"
+    },
+    {
+     "name": "Avocado Lime Ranch Dressing",
+     "price": "",
+     "desc": "310 Cal per Packet",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/22-avocado-lime-ranch-dressing.webp"
+    },
+    {
+     "name": "Creamy Salsa Dressing",
+     "price": "",
+     "desc": "290 Cal per Packet",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/23-creamy-salsa-dressing.webp"
+    },
+    {
+     "name": "Fat-Free Honey Mustard Dressing",
+     "price": "",
+     "desc": "90 Cal per Packet",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/24-fat-free-honey-mustard-dressing.webp"
+    },
+    {
+     "name": "Garden Herb Ranch Dressing",
+     "price": "",
+     "desc": "280 Cal per Packet",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/25-garden-herb-ranch-dressing.webp"
+    },
+    {
+     "name": "Light Balsamic Vinaigrette Dressing",
+     "price": "",
+     "desc": "80 Cal per Packet",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/26-light-balsamic-vinaigrette-dressing.webp"
+    },
+    {
+     "name": "Light Italian Dressing",
+     "price": "",
+     "desc": "25 Cal per Packet",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/27-light-italian-dressing.webp"
+    },
+    {
+     "name": "Zesty Apple Cider Vinaigrette Dressing",
+     "price": "",
+     "desc": "230 Cal per Packet",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/28-zesty-apple-cider-vinaigrette-dressing.webp"
+    },
+    {
+     "name": "Bacon, Egg & Cheese Muffin",
+     "price": "",
+     "desc": "300 Cal per Sandwich",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/29-bacon-egg-cheese-muffin.webp"
+    },
+    {
+     "name": "Chicken, Egg & Cheese Biscuit",
+     "price": "",
+     "desc": "550 Cal per Biscuit",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/30-chicken-egg-cheese-biscuit.webp"
+    },
+    {
+     "name": "Buddy Fruits® Apple Sauce",
+     "price": "",
+     "desc": "45 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/31-buddy-fruits-apple-sauce.webp"
+    },
+    {
+     "name": "Chicken, Egg & Cheese Muffin",
+     "price": "",
+     "desc": "410 Cal per Sandwich",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/32-chicken-egg-cheese-muffin.webp"
+    },
+    {
+     "name": "Spicy Chicken Sandwich",
+     "price": "",
+     "desc": "450 Cal per Sandwich",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/33-spicy-chicken-sandwich.webp"
+    },
+    {
+     "name": "Seasonal Gallon Beverages",
+     "price": "",
+     "desc": "210 Cal per 12oz serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/34-seasonal-gallon-beverages.webp"
+    },
+    {
+     "name": "Chick-fil-A Chick-n-Strips® Family Style Meal",
+     "price": "",
+     "desc": "430 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/35-chick-fil-a-chick-n-strips-family-style-.webp"
+    },
+    {
+     "name": "Chicken Noodle Soup",
+     "price": "",
+     "desc": "190 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/36-chicken-noodle-soup.webp"
+    },
+    {
+     "name": "Chocolate Fudge Brownie",
+     "price": "",
+     "desc": "370 Cal per Brownie",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/37-chocolate-fudge-brownie.webp"
+    },
+    {
+     "name": "DASANI® Bottled Water",
+     "price": "",
+     "desc": "0 Cal per Bottle",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/38-dasani-bottled-water.webp"
+    },
+    {
+     "name": "Egg White Grill",
+     "price": "",
+     "desc": "300 Cal per Sandwich",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/39-egg-white-grill.webp"
+    },
+    {
+     "name": "Frosted Lemonade",
+     "price": "",
+     "desc": "350 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/40-frosted-lemonade.webp"
+    },
+    {
+     "name": "Grilled Nuggets Family Style Meal",
+     "price": "",
+     "desc": "430 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/41-grilled-nuggets-family-style-meal.webp"
+    },
+    {
+     "name": "Chick-fil-A® Icedream® Cup",
+     "price": "",
+     "desc": "140 Cal per Cup",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/42-chick-fil-a-icedream-cup.webp"
+    },
+    {
+     "name": "Chick-fil-A® Chicken Sandwich",
+     "price": "",
+     "desc": "420 Cal per Sandwich",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/43-chick-fil-a-chicken-sandwich.webp"
+    },
+    {
+     "name": "Berry Parfait",
+     "price": "",
+     "desc": "270 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/44-berry-parfait.webp"
+    },
+    {
+     "name": "Mac & Cheese",
+     "price": "",
+     "desc": "450 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/45-mac-cheese.webp"
+    },
+    {
+     "name": "Chick-fil-A Waffle Potato Fries®",
+     "price": "",
+     "desc": "420 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/46-chick-fil-a-waffle-potato-fries.webp"
+    },
+    {
+     "name": "Chick-fil-A® Nuggets Family Style Meal",
+     "price": "",
+     "desc": "430 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/47-chick-fil-a-nuggets-family-style-meal.webp"
+    },
+    {
+     "name": "Chocolate Chunk Cookie",
+     "price": "",
+     "desc": "370 Cal per Cookie",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/48-chocolate-chunk-cookie.webp"
+    },
+    {
+     "name": "Spicy Southwest Salad",
+     "price": "",
+     "desc": "680 Cal per Salad (includes toppings and dressing)",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/49-spicy-southwest-salad.webp"
+    },
+    {
+     "name": "Sausage, Egg & Cheese Muffin",
+     "price": "",
+     "desc": "490 Cal per Sandwich",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/50-sausage-egg-cheese-muffin.webp"
+    },
+    {
+     "name": "Cobb Salad",
+     "price": "",
+     "desc": "830 Cal per Salad (includes toppings and dressing)",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/51-cobb-salad.webp"
+    },
+    {
+     "name": "Honey Roasted BBQ Sauce",
+     "price": "",
+     "desc": "60 Cal per Packet",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/52-honey-roasted-bbq-sauce.webp"
+    },
+    {
+     "name": "Hot Coffee",
+     "price": "",
+     "desc": "80 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/53-hot-coffee.webp"
+    },
+    {
+     "name": "Chick-fil-A® Grilled Chicken Club Sandwich",
+     "price": "",
+     "desc": "520 Cal per Sandwich",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/54-chick-fil-a-grilled-chicken-club-sandwic.webp"
+    },
+    {
+     "name": "Grilled Nuggets",
+     "price": "",
+     "desc": "130 Cal per Entree",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/55-grilled-nuggets.webp"
+    },
+    {
+     "name": "Kale Crunch Side",
+     "price": "",
+     "desc": "170 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/56-kale-crunch-side.webp"
+    },
+    {
+     "name": "Gallon Beverages",
+     "price": "",
+     "desc": "190 Cal per 12oz serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/57-gallon-beverages.webp"
+    },
+    {
+     "name": "Market Salad",
+     "price": "",
+     "desc": "550 Cal per Salad (includes toppings and dressing)",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/58-market-salad.webp"
+    },
+    {
+     "name": "Chick-fil-A® Nuggets",
+     "price": "",
+     "desc": "250 Cal per Entree",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/59-chick-fil-a-nuggets.webp"
+    },
+    {
+     "name": "Zesty Buffalo Sauce",
+     "price": "",
+     "desc": "25 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/60-zesty-buffalo-sauce.webp"
+    },
+    {
+     "name": "Barbeque Sauce",
+     "price": "",
+     "desc": "45 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/61-barbeque-sauce.webp"
+    },
+    {
+     "name": "Chick-fil-A® Sauce",
+     "price": "",
+     "desc": "140 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/62-chick-fil-a-sauce.webp"
+    },
+    {
+     "name": "Garden Herb Ranch Sauce",
+     "price": "",
+     "desc": "100 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/63-garden-herb-ranch-sauce.webp"
+    },
+    {
+     "name": "Honey Mustard Sauce",
+     "price": "",
+     "desc": "50 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/64-honey-mustard-sauce.webp"
+    },
+    {
+     "name": "Polynesian Sauce",
+     "price": "",
+     "desc": "110 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/65-polynesian-sauce.webp"
+    },
+    {
+     "name": "Sweet & Spicy Sriracha Sauce",
+     "price": "",
+     "desc": "45 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/66-sweet-spicy-sriracha-sauce.webp"
+    },
+    {
+     "name": "Side Salad",
+     "price": "",
+     "desc": "470 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/67-side-salad.webp"
+    },
+    {
+     "name": "Simply Orange®",
+     "price": "",
+     "desc": "160 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/68-simply-orange.webp"
+    },
+    {
+     "name": "Chick-fil-A Chick-n-Strips®",
+     "price": "",
+     "desc": "310 Cal per Entree",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/69-chick-fil-a-chick-n-strips.webp"
+    },
+    {
+     "name": "Chick-fil-A Cool Wrap®",
+     "price": "",
+     "desc": "660 Cal per Entree",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/70-chick-fil-a-cool-wrap.webp"
+    },
+    {
+     "name": "Original Flavor Waffle Potato Chips",
+     "price": "",
+     "desc": "220 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/71-original-flavor-waffle-potato-chips.webp"
+    },
+    {
+     "name": "Chick-fil-A® Sauce Flavored Waffle Potato Chips",
+     "price": "",
+     "desc": "210 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/72-chick-fil-a-sauce-flavored-waffle-potato.webp"
+    },
+    {
+     "name": "Peppermint Hot Coffee",
+     "price": "",
+     "desc": "80 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/73-peppermint-hot-coffee.webp"
+    },
+    {
+     "name": "Frosted Sodas",
+     "price": "",
+     "desc": "320 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/74-frosted-sodas.webp"
+    },
+    {
+     "name": "Floats",
+     "price": "",
+     "desc": "320 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/75-floats.webp"
+    },
+    {
+     "name": "Dr Pepper®",
+     "price": "",
+     "desc": "170 Cal per Container",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/76-dr-pepper.webp"
+    },
+    {
+     "name": "Frosted Coffee",
+     "price": "",
+     "desc": "410 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/77-frosted-coffee.webp"
+    },
+    {
+     "name": "2 Ct Chick-n-Strips® Kid’s Meal",
+     "price": "",
+     "desc": "200 Cal per Entree",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/78-2-ct-chick-n-strips-kid-s-meal.webp"
+    },
+    {
+     "name": "5 Ct Grilled Nuggets Kid’s Meal",
+     "price": "",
+     "desc": "80 Cal per Entree",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/79-5-ct-grilled-nuggets-kid-s-meal.webp"
+    },
+    {
+     "name": "Mac & Cheese Kid’s Meal",
+     "price": "",
+     "desc": "450 Cal per Entree",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/80-mac-cheese-kid-s-meal.webp"
+    },
+    {
+     "name": "5 Ct Nuggets Kid’s Meal",
+     "price": "",
+     "desc": "160 Cal per Entree",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/81-5-ct-nuggets-kid-s-meal.webp"
+    },
+    {
+     "name": "Cream Cold Brew",
+     "price": "",
+     "desc": "480 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/82-cream-cold-brew.webp"
+    },
+    {
+     "name": "Iced Coffee",
+     "price": "",
+     "desc": "240 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/83-iced-coffee.webp"
+    },
+    {
+     "name": "Peppermint Chip Frosted Coffee",
+     "price": "",
+     "desc": "410 Cal per Serving",
+     "v": false,
+     "image": "/brandimg/chick_fil_a/84-peppermint-chip-frosted-coffee.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "About Chick-fil-A",
+  "body": "Chick-fil-A is a fast food brand from US. For menu, prices and restaurant details use the official site at www.chick-fil-a.com."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu item names, descriptions and photos (official site, Dec 2026)",
+    "url": "https://www.chick-fil-a.com/menu"
+   },
+   {
+    "what": "logo and colours (official site)",
+    "url": "https://www.chick-fil-a.com/"
+   },
+   {
+    "what": "colours, fonts and nav labels read from the live site computed styles and header links, Dec 2026",
+    "url": "https://www.chick-fil-a.com/"
+   },
+   {
+    "what": "hero copy, live page heading (Dec 2026)",
+    "url": "https://www.chick-fil-a.com/"
+   },
+   {
+    "what": "accent #dd0031: computed button background-color on the live home/menu page; hero band #dd0031; individual stylesheet files not captured, values read with getComputedStyle",
+    "url": "https://www.chick-fil-a.com/"
+   },
+   {
+    "what": "landing section order, headings and copy from the live home page, Dec 2026 (read in order)",
+    "url": "https://www.chick-fil-a.com/"
+   }
+  ],
+  "missing": [
+   "prices (the site shows none without a selected location)",
+   "font: Apercu and Gooper Condensed are proprietary, no files shipped; Inter and Oswald are named next in the stacks as the closest open fonts",
+   "hidden nav entries (no screen built): Catering, Rewards, Shop, Chick-fil-A Play",
+   "location list (not published without a selected location)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Menu",
+   "go": "menu"
+  },
+  {
+   "label": "Catering",
+   "go": "catering"
+  },
+  {
+   "label": "Rewards",
+   "go": "rewards"
+  },
+  {
+   "label": "Shop",
+   "go": "shop"
+  },
+  {
+   "label": "Chick-fil-A Play",
+   "go": "play"
+  }
+ ],
+ "sections": [
+  {
+   "kind": "hero",
+   "variant": "split"
+  },
+  {
+   "kind": "band",
+   "variant": "tint",
+   "title": "Spicy Chick-fil-A® Sauce",
+   "body": "Spice up the season with the new Spicy Chick-fil-A® Sauce and the warm and crispy Chick-fil-A Chick-n-Strips® meal. Heat up your holidays with this spicy spin on a fan fave.",
+   "cta": "Order now",
+   "cta2": "menu"
+  },
+  {
+   "kind": "band",
+   "variant": "light",
+   "title": "Peppermint sips",
+   "body": "Minty season is so back, and it brought a cool new brew. Sip on a Peppermint Cream Cold Brew, Peppermint Chip Milkshake, Peppermint Iced Coffee and Peppermint Chip Frosted Coffee for a limited time.",
+   "cta": "View products",
+   "cta2": "menu"
+  },
+  {
+   "kind": "band",
+   "variant": "dark",
+   "title": "Choose Chick-fil-A® Catering",
+   "body": "From the night before Christmas to the holiday office party, order Chick-fil-A® Catering to make get-togethers easy and guests pleased.",
+   "cta": "Order catering",
+   "cta2": "menu"
+  },
+  {
+   "kind": "cards",
+   "title": "Explore the full menu",
+   "count": 4
+  },
+  {
+   "kind": "band",
+   "variant": "tint",
+   "title": "Life is sweeter with rewards",
+   "body": "When you join the Chick-fil-A One® rewards program you can start earning points to redeem for the food you love."
+  }
+ ]
+}

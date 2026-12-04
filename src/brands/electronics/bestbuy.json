@@ -1,0 +1,407 @@
+{
+  "id": "bestbuy",
+  "domain": "electronics",
+  "name": "Best Buy",
+  "country": "United States",
+  "site": "https://www.bestbuy.com/",
+  "blurb": "Consumer electronics retailer",
+  "currency": "USD",
+  "verified": "yes",
+  "note": "All 18 products with names, prices, ratings and photos captured from bestbuy.com category pages (TVs, laptops) on 2026-12-01 via the cloud browser (client-rendered pages; bot fetch returns skeletons); logo is Best Buy's own header SVG; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#f5f5f5",
+    "ink": "#1d252c",
+    "mute": "#5a6570",
+    "line": "#e0e0e0",
+    "card": "#ffffff",
+    "accent": "#0046be",
+    "accentFg": "#ffffff",
+    "navBg": "#0046be",
+    "navInk": "#ffffff",
+    "heroBg": "#0046be",
+    "heroInk": "#ffffff",
+    "deal": "#bb0628",
+    "stock": "#1e7e34",
+    "radius": "4px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Human BBY Digital",
+    "fontFallback": "Figtree, Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "text": "Best Buy",
+    "image": "/brandlogos/bestbuy.svg"
+  },
+  "hero": {
+    "headline": "Expert service. Unbeatable price.",
+    "sub": "Consumer electronics, computers, appliances and more, in stores and online.",
+    "cta": "Shop now",
+    "cta2": "About Best Buy"
+  },
+  "promo": "Cyber Week Deals",
+  "departments": [
+    {
+      "title": "TVs",
+      "products": [
+        {
+          "name": "Hisense - 65\" Class U7 MiniLED QLED UHD 4K HDR Glare-Free Smart Google TV with Gemini (2026)",
+          "price": "$799.99",
+          "desc": "",
+          "v": true,
+          "rating": "4.8",
+          "ratingCount": "126",
+          "specs": [
+            [
+              "Customer rating",
+              "4.8 out of 5 stars (126 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/hisense-65-class-u7-miniled-qled-uhd-4k-hdr-glare-free-smart-google-tv-with-gemini-2026/J3Z9Z42HT2/sku/6672762",
+          "image": "/brandimg/bestbuy/tvs01-hisense-65-class-u7-miniled-qled-u.webp"
+        },
+        {
+          "name": "Hisense - 75\" Class UR9 RGB MiniLED UHD 4K HDR Smart Google TV with Gemini and Anti-Reflection Screen (2026)",
+          "price": "$1,999.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$3,299.99",
+          "rating": "4.5",
+          "discount": "-39%",
+          "ratingCount": "4",
+          "specs": [
+            [
+              "Customer rating",
+              "4.5 out of 5 stars (4 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/hisense-75-class-ur9-rgb-miniled-uhd-4k-hdr-smart-google-tv-with-gemini-and-anti-reflection-screen-2026/J3Z9Z42TQJ/sku/6673153",
+          "image": "/brandimg/bestbuy/tvs02-hisense-75-class-ur9-rgb-miniled-u.webp"
+        },
+        {
+          "name": "Hisense - 65\" Class UR8 RGB MiniLED UHD 4K HDR Smart Google TV with Gemini and Anti-Reflection Screen (2026)",
+          "price": "$899.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$1,999.99",
+          "rating": "4.5",
+          "discount": "-55%",
+          "ratingCount": "18",
+          "specs": [
+            [
+              "Customer rating",
+              "4.5 out of 5 stars (18 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/hisense-65-class-ur8-rgb-miniled-uhd-4k-hdr-smart-google-tv-with-gemini-and-anti-reflection-screen-2026/J3Z9Z42KXF/sku/6673609",
+          "image": "/brandimg/bestbuy/tvs03-hisense-65-class-ur8-rgb-miniled-u.webp"
+        },
+        {
+          "name": "Hisense - 55\" Class U6 MiniLED QLED UHD 4K HDR Glare-Free Smart Fire TV with Alexa+ (2026)",
+          "price": "$429.99",
+          "desc": "",
+          "v": true,
+          "rating": "4.8",
+          "ratingCount": "118",
+          "specs": [
+            [
+              "Customer rating",
+              "4.8 out of 5 stars (118 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/hisense-55-class-u6-miniled-qled-uhd-4k-hdr-glare-free-smart-fire-tv-with-alexa-2026/J3Z9Z42Q5W/sku/6673651",
+          "image": "/brandimg/bestbuy/tvs04-hisense-55-class-u6-miniled-qled-u.webp"
+        },
+        {
+          "name": "Insignia™ - 55\" Class F50 Series LED 4K UHD Smart Fire TV",
+          "price": "$199.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$349.99",
+          "rating": "4.6",
+          "discount": "-43%",
+          "ratingCount": "4150",
+          "specs": [
+            [
+              "Customer rating",
+              "4.6 out of 5 stars (4150 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/insignia-55-class-f50-series-led-4k-uhd-smart-fire-tv/J2FPJKSV76",
+          "image": "/brandimg/bestbuy/tvs05-insignia-55-class-f50-series-led-4.webp"
+        },
+        {
+          "name": "Insignia™ - 40\" Class F40 Series LED Full HD (1080p) Smart Fire TV",
+          "price": "$109.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$149.99",
+          "rating": "4.4",
+          "discount": "-27%",
+          "ratingCount": "2294",
+          "specs": [
+            [
+              "Customer rating",
+              "4.4 out of 5 stars (2294 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/insignia-40-class-f40-series-led-full-hd-1080p-smart-fire-tv/J2FPJK67CQ",
+          "image": "/brandimg/bestbuy/tvs06-insignia-40-class-f40-series-led-f.webp"
+        },
+        {
+          "name": "Samsung - 65” Class U8000H Series Crystal UHD 4K Smart Tizen TV (2026)",
+          "price": "$299.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$399.99",
+          "rating": "4.8",
+          "discount": "-25%",
+          "ratingCount": "201",
+          "specs": [
+            [
+              "Customer rating",
+              "4.8 out of 5 stars (201 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/samsung-65-class-u8000h-series-crystal-uhd-4k-smart-tizen-tv-2026/JJGRF3QTGR",
+          "image": "/brandimg/bestbuy/tvs07-samsung-65-class-u8000h-series-cry.webp"
+        },
+        {
+          "name": "Insignia™ - 50\" Class F50 Series LED 4K UHD Smart Fire TV",
+          "price": "$179.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$299.99",
+          "rating": "4.6",
+          "discount": "-40%",
+          "ratingCount": "2870",
+          "specs": [
+            [
+              "Customer rating",
+              "4.6 out of 5 stars (2870 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/insignia-50-class-f50-series-led-4k-uhd-smart-fire-tv/J2FPJKSFVR",
+          "image": "/brandimg/bestbuy/tvs08-insignia-50-class-f50-series-led-4.webp"
+        },
+        {
+          "name": "Hisense - 100\" Class U7 MiniLED QLED UHD 4K HDR Glare-Free Smart Google TV with Gemini (2026)",
+          "price": "$2,499.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$4,499.99",
+          "rating": "4.5",
+          "discount": "-44%",
+          "ratingCount": "4",
+          "specs": [
+            [
+              "Customer rating",
+              "4.5 out of 5 stars (4 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/hisense-100-class-u7-miniled-qled-uhd-4k-hdr-glare-free-smart-google-tv-with-gemini-2026/J3Z9Z42WVK/sku/6672763",
+          "image": "/brandimg/bestbuy/tvs09-hisense-100-class-u7-miniled-qled.webp"
+        }
+      ],
+      "icon": "video"
+    },
+    {
+      "title": "Laptops",
+      "products": [
+        {
+          "name": "Acer - Swift 16 AI - Copilot+ PC - 16\" 3K OLED Touchscreen Laptop - Intel Core Ultra X7 358H 2026 - 16GB Memory - 1TB",
+          "price": "$1,099.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$1,549.99",
+          "rating": "4.5",
+          "discount": "-29%",
+          "ratingCount": "113",
+          "specs": [
+            [
+              "Customer rating",
+              "4.5 out of 5 stars (113 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/acer-swift-16-ai-copilot-pc-16-3k-oled-touchscreen-laptop-intel-core-ultra-x7-358h-2026-16gb-memory-1tb-storage-basalt-gray/JJ8V8HLFX9/sku/6671806",
+          "image": "/brandimg/bestbuy/lap01-acer-swift-16-ai-copilot-pc-16-3k.webp"
+        },
+        {
+          "name": "Acer - Swift Go 16 AI – Copilot+ PC – 16” 2K OLED Laptop – Intel Core Ultra 5 Series 3 2026 – 16GB Memory – 512GB",
+          "price": "$699.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$999.99",
+          "rating": "4.7",
+          "discount": "-30%",
+          "ratingCount": "217",
+          "specs": [
+            [
+              "Customer rating",
+              "4.7 out of 5 stars (217 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/acer-swift-go-16-ai-copilot-pc-16-2k-oled-laptop-intel-core-ultra-5-series-3-2026-16gb-memory-512gb-storage-vapor-silver/JJ8V8QFST6/sku/6671809",
+          "image": "/brandimg/bestbuy/lap02-acer-swift-go-16-ai-copilot-pc-16.webp"
+        },
+        {
+          "name": "Acer - Swift Air 14 - 14\" 2k LCD Laptop - Intel Core 5 Series 3 2026 - 8GB Memory – 512GB Storage - Sage",
+          "price": "$699.99",
+          "desc": "",
+          "v": true,
+          "rating": "4.3",
+          "ratingCount": "16",
+          "specs": [
+            [
+              "Customer rating",
+              "4.3 out of 5 stars (16 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/acer-swift-air-14-14-2k-lcd-laptop-intel-core-5-series-3-2026-8gb-memory-512gb-storage-sage/JJ8V8HYC65/sku/6686662",
+          "image": "/brandimg/bestbuy/lap03-acer-swift-air-14-14-2k-lcd-laptop.webp"
+        },
+        {
+          "name": "HP - Omnibook 5 - 14” 2K OLED Touchscreen Laptop - Intel Core 5 Series 3 (2026) - 8GB Memory - 512GB Storage - Smoke",
+          "price": "$749.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$849.99",
+          "rating": "4.6",
+          "discount": "-12%",
+          "ratingCount": "25",
+          "specs": [
+            [
+              "Customer rating",
+              "4.6 out of 5 stars (25 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/hp-omnibook-5-14-2k-oled-touchscreen-laptop-intel-core-5-series-3-2026-8gb-memory-512gb-storage-smoke-silver/J3KSW748KK/sku/6690109",
+          "image": "/brandimg/bestbuy/lap04-hp-omnibook-5-14-2k-oled-touchscre.webp"
+        },
+        {
+          "name": "Lenovo - IdeaPad Slim 3i 15.3\" 2K Touchscreen Laptop - Intel Core 5 Processor 320 (2026) - 8GB Memory - 256GB Storage",
+          "price": "$729.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$664.99",
+          "rating": "4.8",
+          "ratingCount": "9",
+          "specs": [
+            [
+              "Customer rating",
+              "4.8 out of 5 stars (9 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/lenovo-ideapad-slim-3i-15-3-2k-touchscreen-laptop-intel-core-5-processor-320-2026-8gb-memory-256gb-storage-cosmic-blue/JJGH3FHYC6",
+          "image": "/brandimg/bestbuy/lap05-lenovo-ideapad-slim-3i-15-3-2k-tou.webp"
+        },
+        {
+          "name": "HP - 15.6\" Laptop - Intel N100 Processor (2023) - 4GB Memory - 128GB Storage - Natural Silver",
+          "price": "$288.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$379.99",
+          "rating": "4.9",
+          "discount": "-24%",
+          "ratingCount": "9",
+          "specs": [
+            [
+              "Customer rating",
+              "4.9 out of 5 stars (9 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/hp-15-6-laptop-intel-n100-processor-2023-4gb-memory-128gb-storage-natural-silver/J3PPHF7KP6",
+          "image": "/brandimg/bestbuy/lap06-hp-15-6-laptop-intel-n100-processo.webp"
+        },
+        {
+          "name": "Lenovo - Yoga 7i 2-in-1 16\" 2K OLED Touchscreen Laptop - Intel Core Ultra 5 Processor 322 (2026) - 8GB Memory - 512GB",
+          "price": "$649.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$1,049.99",
+          "discount": "-38%",
+          "url": "https://www.bestbuy.com/product/lenovo-yoga-7i-2-in-1-16-2k-oled-touchscreen-laptop-intel-core-ultra-5-processor-322-2026-8gb-memory-512gb-storage-luna-grey/J3PT7K8V57/sku/6688420",
+          "image": "/brandimg/bestbuy/lap07-lenovo-yoga-7i-2-in-1-16-2k-oled-t.webp"
+        },
+        {
+          "name": "HP - OmniBook 3 - 16\" 2K Touchscreen Laptop - AMD Ryzen 5 40 (2025) - 16GB Memory - 256GB Storage - Glacier Silver",
+          "price": "$629.00",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$250.99",
+          "rating": "4.7",
+          "ratingCount": "234",
+          "specs": [
+            [
+              "Customer rating",
+              "4.7 out of 5 stars (234 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/hp-omnibook-3-16-2k-touchscreen-laptop-amd-ryzen-5-40-2025-16gb-memory-256gb-storage-glacier-silver/JJGWKLZ8PK",
+          "image": "/brandimg/bestbuy/lap08-hp-omnibook-3-16-2k-touchscreen-la.webp"
+        },
+        {
+          "name": "Apple - Geek Squad Refurbished Good - MacBook Air - 13.3\" Retina Display - Intel Core i5 - 8GB Memory - 128GB Flash",
+          "price": "$589.99",
+          "desc": "",
+          "v": true,
+          "oldPrice": "$1,199.99",
+          "rating": "4.4",
+          "discount": "-51%",
+          "ratingCount": "119",
+          "specs": [
+            [
+              "Customer rating",
+              "4.4 out of 5 stars (119 reviews)"
+            ]
+          ],
+          "url": "https://www.bestbuy.com/product/apple-macbook-air-13-3-retina-display-intel-core-i5-8gb-memory-128gb-flash-storage-gold/JJ8XJLT2K6",
+          "image": "/brandimg/bestbuy/lap09-apple-geek-squad-refurbished-good.webp"
+        }
+      ],
+      "icon": "keyboard"
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "New York",
+      "Los Angeles",
+      "Chicago",
+      "Houston"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Best Buy Co., Inc.",
+      "address": "Richfield, Minnesota, United States",
+      "detail": "Founded 1966 as Sound of Music; 1,117 stores (2025)"
+    }
+  ],
+  "about": {
+    "title": "About Best Buy",
+    "body": "Best Buy Co., Inc. is an American multinational consumer electronics retailer headquartered in Richfield, Minnesota. Originally founded by Richard M. Schulze and James Wheeler in 1966 as an audio specialty store called Sound of Music, it was rebranded under its current name with an emphasis on consumer electronics in 1983. Its subsidiaries include Geek Squad, Magnolia Audio Video, and Pacific Sales."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Product list, prices, ratings and photos: TVs",
+        "url": "https://www.bestbuy.com/site/tvs/all-flat-panel-tvs/abcat0101001.c?id=abcat0101001"
+      },
+      {
+        "what": "Product list, prices, ratings and photos: laptops",
+        "url": "https://www.bestbuy.com/site/laptop-computers/all-laptops/pcmcat138500050001.c?id=pcmcat138500050001"
+      },
+      {
+        "what": "Logo",
+        "url": "https://www.bestbuy.com/ (own header SVG)"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Best_Buy"
+      }
+    ],
+    "missing": [
+      "Font: Human BBY Digital is the site's proprietary typeface, so no files are shipped; Figtree is the closest open match, next in the font stack."
+    ]
+  }
+}

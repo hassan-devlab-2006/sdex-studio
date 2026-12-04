@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import pptr from 'puppeteer-core';
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const url = fs.readFileSync('/tmp/pv6.txt','utf8').trim();
+const b = await pptr.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 900 });
+await p.goto(url, { waitUntil: 'networkidle2' });
+await sleep(800);
+await p.evaluate(() => window.scrollTo(0, 900));
+await sleep(500);
+await p.evaluate(() => { const d=[...document.querySelectorAll('details')].find(x=>getComputedStyle(x).position==='fixed'); if(d) d.open=true; });
+await sleep(400);
+await p.screenshot({ path: '/downloads/switcher-opaque.png', clip: { x: 960, y: 620, width: 480, height: 280 } });
+await b.close(); console.log('ok');

@@ -1,0 +1,467 @@
+{
+ "id": "brex",
+ "family": "fintech",
+ "kind": "bank",
+ "name": "Brex",
+ "country": "US",
+ "site": "https://www.brex.com",
+ "blurb": "Brex",
+ "verified": "partial",
+ "note": "Copy read from brex.com home, pricing, business account, corporate card, security and about pages.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#111111",
+  "mute": "#555560",
+  "line": "#e3e3e0",
+  "card": "#f6f6f3",
+  "accent": "#111111",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#111111",
+  "heroBg": "#f4f3ef",
+  "heroInk": "#111111",
+  "cardArt": [
+   "#111111",
+   "#555560"
+  ],
+  "radius": "6px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center"
+ },
+ "lang": "en-US",
+ "nav": [
+  {
+   "label": "Corporate card",
+   "go": "cards"
+  },
+  {
+   "label": "Business banking",
+   "go": "products"
+  },
+  {
+   "label": "Compare plans",
+   "go": "pricing"
+  },
+  {
+   "label": "Security",
+   "go": "security"
+  },
+  {
+   "label": "About Brex",
+   "go": "company"
+  }
+ ],
+ "navCta": {
+  "label": "Get started",
+  "go": "products"
+ },
+ "footer": [
+  {
+   "title": "Product",
+   "links": [
+    {
+     "label": "Corporate card",
+     "go": "cards"
+    },
+    {
+     "label": "Business banking",
+     "go": "products"
+    },
+    {
+     "label": "Expense management"
+    },
+    {
+     "label": "Accounting automation"
+    },
+    {
+     "label": "Bill pay"
+    },
+    {
+     "label": "Travel"
+    },
+    {
+     "label": "Startups"
+    },
+    {
+     "label": "Release notes"
+    }
+   ]
+  },
+  {
+   "title": "Platform",
+   "links": [
+    {
+     "label": "Intelligence"
+    },
+    {
+     "label": "Global ready"
+    },
+    {
+     "label": "Native integrations"
+    },
+    {
+     "label": "Live Budgets"
+    },
+    {
+     "label": "Reporting"
+    },
+    {
+     "label": "Mobile app"
+    },
+    {
+     "label": "API"
+    }
+   ]
+  },
+  {
+   "title": "Company",
+   "links": [
+    {
+     "label": "About Brex",
+     "go": "company"
+    },
+    {
+     "label": "Careers"
+    },
+    {
+     "label": "Contact"
+    },
+    {
+     "label": "Partner portal"
+    },
+    {
+     "label": "Press"
+    },
+    {
+     "label": "Security",
+     "go": "security"
+    }
+   ]
+  },
+  {
+   "title": "Resources",
+   "links": [
+    {
+     "label": "Customer Hub"
+    },
+    {
+     "label": "Help center"
+    },
+    {
+     "label": "Resource center & blog"
+    },
+    {
+     "label": "Spend trends"
+    },
+    {
+     "label": "Accounting services"
+    },
+    {
+     "label": "Status"
+    },
+    {
+     "label": "Implementation services"
+    }
+   ]
+  },
+  {
+   "title": "Legal",
+   "links": [
+    {
+     "label": "Privacy"
+    },
+    {
+     "label": "Your Privacy Choices"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "kind": "stats",
+   "title": "Save and earn more, only with Brex.",
+   "style": "inline",
+   "source": "brex.com/"
+  },
+  {
+   "kind": "products",
+   "title": "Find the right plan for your needs.",
+   "link": {
+    "label": "Compare plans",
+    "go": "pricing"
+   },
+   "style": "cols2",
+   "count": 4,
+   "source": "brex.com/pricing"
+  },
+  {
+   "kind": "cards",
+   "title": "Centralize your spend on one global card platform.",
+   "source": "brex.com/product/corporate-card"
+  },
+  {
+   "kind": "security",
+   "title": "How Brex protects you",
+   "style": "list",
+   "source": "brex.com/security"
+  },
+  {
+   "kind": "cta",
+   "title": "See what Brex can do for you.",
+   "link": {
+    "label": "Get started",
+    "go": "products"
+   },
+   "source": "brex.com/"
+  }
+ ],
+ "pages": {
+  "products": {
+   "title": "Find the right plan for your needs.",
+   "sub": ""
+  },
+  "pricing": {
+   "title": "Compare plans",
+   "sub": "Find the right plan for your needs."
+  },
+  "cards": {
+   "title": "The corporate card every growing business deserves.",
+   "sub": "Where higher spending power meets smarter controls — and expense reports do themselves."
+  },
+  "security": {
+   "title": "Stay secure with advanced protection from Brex.",
+   "sub": "Discover all the ways that Brex protects your data and keeps your enterprise safe."
+  },
+  "company": {
+   "title": "We’re empowering employees anywhere to make better financial decisions.",
+   "sub": ""
+  },
+  "help": {
+   "title": "",
+   "sub": ""
+  }
+ },
+ "logo": {
+  "text": "Brex",
+  "image": "/brandlogos/brex.svg"
+ },
+ "hero": {
+  "headline": "Finance built for speed and control.",
+  "sub": "Modern cards, banking, expenses, accounting, and more — in 120+ countries.",
+  "cta": {
+   "label": "Get started",
+   "go": "products"
+  },
+  "cta2": {
+   "label": "Compare plans",
+   "go": "pricing"
+  },
+  "image": "/brandimg/brex/hero.webp",
+  "shape": "split"
+ },
+ "products": [
+  {
+   "name": "Essentials",
+   "price": "$0 user/month",
+   "blurb": "For startups and growing companies",
+   "features": [
+    "Global card acceptance and 1 local card program",
+    "AI-powered custom rules",
+    "Up to two entities (1 global entity)",
+    "Accounting integrations",
+    "Local currency wires",
+    "Travel booking (free on Essentials)",
+    "Real-time reporting",
+    "Brex API access",
+    "Bill pay",
+    "Reimbursements"
+   ],
+   "v": true
+  },
+  {
+   "name": "Premium",
+   "price": "$12 user/month",
+   "blurb": "For mid-sized companies looking to scale",
+   "features": [
+    "Multiple, customizable expense policies (category rules, role-based policy exceptions, and auto-approval rules)",
+    "Dynamic expense review chains",
+    "AI-powered compliance audit detection and insights",
+    "Advanced approvals with dynamic Spend Limit approval chains",
+    "Multi-entity (US & International)",
+    "Customizable ERP integrations and HRIS integrations",
+    "VAT documentation",
+    "Group travel and advanced travel rules",
+    "Live budgets"
+   ],
+   "v": true
+  },
+  {
+   "name": "Enterprise",
+   "price": "Custom pricing",
+   "blurb": "For global enterprises with custom needs",
+   "features": [
+    "Unlimited US or global entities",
+    "Local card issuance, collections, reimbursements, and policies",
+    "Named account manager for personalized support",
+    "Admin center",
+    "Fully customizable implementation services"
+   ],
+   "v": true
+  },
+  {
+   "name": "Smart Card",
+   "price": "Custom pricing",
+   "blurb": "For companies that want to simplify procurement",
+   "features": [
+    "Global cards accepted worldwide",
+    "Local-currency cards in 50+ countries",
+    "Merchant card controls and custom approvals"
+   ],
+   "v": true
+  }
+ ],
+ "cards": [
+  {
+   "name": "Corporate cards",
+   "network": "Mastercard",
+   "blurb": "Spend smart globally with powerful cards and built-in controls.",
+   "fee": "",
+   "features": [
+    "Control spend before it happens with built-in card controls."
+   ],
+   "image": "/brandimg/brex/card.webp",
+   "v": true
+  },
+  {
+   "name": "Local cards in 50+ countries and growing.",
+   "network": "Mastercard",
+   "blurb": "Brex cards can be issued in more countries and currencies than any other, enabling local operations anywhere.",
+   "fee": "",
+   "features": [
+    "Local currency cards and statements."
+   ],
+   "image": "/brandimg/brex/card2.webp",
+   "v": true
+  }
+ ],
+ "fees": [
+  {
+   "title": "Plans",
+   "items": [
+    {
+     "label": "Essentials",
+     "value": "$0 user/month",
+     "v": true
+    },
+    {
+     "label": "Premium",
+     "value": "$12 user/month",
+     "v": true
+    },
+    {
+     "label": "Enterprise",
+     "value": "Custom pricing",
+     "v": true
+    },
+    {
+     "label": "Smart Card",
+     "value": "Custom pricing",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "security": {
+  "title": "How Brex protects you",
+  "points": [
+   {
+    "title": "Account security",
+    "body": "We ensure secure browsing and authentication with encryption, idle lockouts, 2FA, and more.",
+    "icon": "shield"
+   },
+   {
+    "title": "Data privacy",
+    "body": "Protecting your privacy is core to how we’re building Brex.",
+    "icon": "shield"
+   },
+   {
+    "title": "24/7 fraud protection",
+    "body": "Spend with confidence thanks to Brex's advanced fraud monitoring, industry-leading AI technology, and 24/7 support.",
+    "icon": "shield"
+   },
+   {
+    "title": "Fraud prevention",
+    "body": "Brex can prevent fraud before it happens by ensuring that only authorized users can access accounts and make changes.",
+    "icon": "shield"
+   }
+  ]
+ },
+ "faq": [],
+ "stats": [
+  {
+   "value": "756 hours",
+   "label": "Average time saved per year by automating expenses and accounting"
+  },
+  {
+   "value": "71%",
+   "label": "of all expenses prepared on Brex are handled entirely by automations"
+  },
+  {
+   "value": "Up to 4.01%†",
+   "label": "Same-hour liquidity and built-in treasury that helps you make money"
+  },
+  {
+   "value": "35,000+",
+   "label": "top companies"
+  }
+ ],
+ "about": {
+  "title": "Our mission",
+  "body": "We're here to empower employees anywhere to make better financial decisions.",
+  "mission": "More than 35,000 companies use Brex to manage their finances."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://www.brex.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://www.brex.com/pricing"
+   },
+   {
+    "what": "cards",
+    "url": "https://www.brex.com/product/corporate-card"
+   },
+   {
+    "what": "banking",
+    "url": "https://www.brex.com/product/business-account"
+   },
+   {
+    "what": "security",
+    "url": "https://www.brex.com/security"
+   },
+   {
+    "what": "about",
+    "url": "https://www.brex.com/about"
+   },
+   {
+    "what": "logo",
+    "url": "https://www.brex.com/ (header logo, inline SVG)"
+   },
+   {
+    "what": "images",
+    "url": "https://brand.brex.com/"
+   }
+  ],
+  "missing": [
+   "app screenshots"
+  ]
+ },
+ "pageStyle": {
+  "security": "split",
+  "pricing": "compare"
+ }
+}

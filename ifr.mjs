@@ -1,0 +1,12 @@
+import pptr from 'puppeteer-core';
+const sl=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b=await pptr.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:1200,height:800});
+p.on('requestfailed',r=>console.log('FAIL',r.url().slice(0,80),r.failure()?.errorText));
+p.on('response',r=>{if(r.url().includes('vercel.run'))console.log('RES',r.status(),r.url().slice(0,60))});
+await p.setContent('<iframe src="https://sb-2a3lrnly6bfi.vercel.run" width="900" height="600"></iframe>');
+await sl(4000);
+const txt=await p.evaluate(()=>{const f=document.querySelector('iframe');try{return f.contentDocument?.body?.innerText?.slice(0,80)||'no-access'}catch(e){return 'cross-origin'}});
+console.log('FRAME', txt);
+await p.screenshot({path:'/downloads/ifr-test.png'});
+await b.close();

@@ -1,0 +1,24 @@
+import {launch,sleep,clickText} from './lib.mjs';
+import fs from 'fs';
+const d=JSON.parse(fs.readFileSync('/tmp/orbit.json'));
+const proj=[{id:'p_orbit',name:'ORBIT',ast:d.ast}];
+const {b,p}=await launch(1440,900);
+p.on('pageerror',e=>console.log('PAGEERR',e.message));
+p.on('console',m=>{if(['error','warning'].includes(m.type()))console.log('CONSOLE',m.type(),m.text().slice(0,200))});
+await p.goto('https://sdex-studio.vercel.app',{waitUntil:'networkidle2'});
+await p.evaluate((pr)=>{const sid=localStorage.getItem('forge.session');localStorage.setItem(`forge.${sid}.projects.v1`,JSON.stringify(pr))},proj);
+const t0=Date.now();
+await p.reload({waitUntil:'networkidle2'});await sleep(600);
+await clickText(p,'Start building');
+await sleep(1500);await p.mouse.click(170,640);await sleep(3500);
+console.log('first node ms',Date.now()-t0);
+await sleep(1000);await clickText(p,'Got it');await sleep(500);
+const info=await p.evaluate(()=>{const n=[...document.querySelectorAll('[data-forge-type]')];const c={};n.forEach(e=>c[e.dataset.forgeType]=(c[e.dataset.forgeType]||0)+1);return {total:n.length,c}});
+console.log(JSON.stringify(info));
+const perf=await p.evaluate(async()=>{const t=performance.now();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return performance.now()-t});
+console.log('2 frames ms',perf|0);
+await p.screenshot({path:'/downloads/orbit-4.png'});
+// scroll preview
+const sc=await p.evaluate(()=>{const el=[...document.querySelectorAll('*')].filter(e=>e.scrollHeight>e.clientHeight+200&&getComputedStyle(e).overflowY!=='visible').sort((a,b)=>b.scrollHeight-a.scrollHeight)[0];return el?{h:el.scrollHeight,c:el.clientHeight,cls:el.className.toString().slice(0,60)}:null});
+console.log(JSON.stringify(sc));
+await p.screenshot({path:'/downloads/orbit-5.png',fullPage:true});await b.close();

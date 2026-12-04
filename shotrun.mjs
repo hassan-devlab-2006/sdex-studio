@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import pptr from 'puppeteer-core';
+const sl=(ms)=>new Promise(r=>setTimeout(r,ms));
+const base=fs.readFileSync('/tmp/forge-build/project.txt','utf8').trim().split('\n')[1];
+const b=await pptr.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:1440,height:1000});
+await p.goto(`${base}&screen=run`,{waitUntil:'networkidle2'}); await sl(1200);
+await p.addStyleTag({content:'[style*="position:fixed"]{display:none!important}'});
+await p.screenshot({path:'/downloads/forge-run-fixed.png'});
+console.log('ok');
+await b.close();

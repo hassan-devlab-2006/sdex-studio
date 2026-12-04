@@ -1,0 +1,307 @@
+{
+  "id": "boohoo",
+  "domain": "fashion",
+  "name": "boohoo",
+  "country": "United Kingdom",
+  "site": "https://www.boohoo.com/",
+  "blurb": "British online fast-fashion retailer",
+  "currency": "GBP",
+  "verified": "yes",
+  "note": "Names, prices, was-prices, discount badges and photos from boohoo.com category grids (women's dresses, women's shoes) on 2026-12-01 via cloud browser session (product grid is client-rendered); logo is the brand's black wordmark from Wikimedia Commons (the mediahub.boohoo.com header asset flattens to a solid black JPEG); company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#000000",
+    "mute": "#6e6e6e",
+    "line": "#e5e5e5",
+    "card": "#ffffff",
+    "accent": "#000000",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#000000",
+    "heroBg": "#000000",
+    "heroInk": "#ffffff",
+    "deal": "#d80027",
+    "stock": "#1e7e34",
+    "radius": "0px",
+    "font": "sans",
+    "caps": true,
+    "variant": "split",
+    "fontFamily": "Montserrat",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/boohoo/Montserrat-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/boohoo/Montserrat-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "boohoo",
+    "image": "/brandlogos/boohoo.png"
+  },
+  "hero": {
+    "headline": "British online fast-fashion retailer",
+    "sub": "Own-label dresses, shoes and accessories, designed in Manchester since 2006.",
+    "cta": "Shop dresses",
+    "cta2": "About boohoo"
+  },
+  "departments": [
+    {
+      "title": "Dresses",
+      "products": [
+        {
+          "name": "V Neck Satin Maxi Slip Dress",
+          "price": "£16.75",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£25.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-v-neck-satin-maxi-slip-dress_hzz64085",
+          "image": "/brandimg/boohoo/dre01-v-neck-satin-maxi-slip-dress.webp"
+        },
+        {
+          "name": "Lace Cape Detail Mini Dress",
+          "price": "£21.44",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£32.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-lace-cape-detail-mini-dress_hzz51011",
+          "image": "/brandimg/boohoo/dre02-lace-cape-detail-mini-dress.webp"
+        },
+        {
+          "name": "Burnout Ruffle Strap Slip Dress",
+          "price": "£18.76",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£28.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-burnout-ruffle-strap-slip-dress_hzz60468",
+          "image": "/brandimg/boohoo/dre03-burnout-ruffle-strap-slip-dress.webp"
+        },
+        {
+          "name": "Chiffon Godet Hem Mini Dress",
+          "price": "£18.76",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£28.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-chiffon-godet-hem-mini-dress_hzz67920",
+          "image": "/brandimg/boohoo/dre04-chiffon-godet-hem-mini-dress.webp"
+        },
+        {
+          "name": "Leopard Print Bandeau Corset Maxi Dress",
+          "price": "£23.45",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£35.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-leopard-print-bandeau-corset-maxi-dress_hzz63683",
+          "image": "/brandimg/boohoo/dre05-leopard-print-bandeau-corset-maxi.webp"
+        },
+        {
+          "name": "One Shoulder Woven Ruched Mini Dress",
+          "price": "£18.76",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£28.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-one-shoulder-woven-ruched-mini-dress_hzz52200",
+          "image": "/brandimg/boohoo/dre06-one-shoulder-woven-ruched-mini-dre.webp"
+        },
+        {
+          "name": "Abstract Mesh Flare Sleeve Mini Dress",
+          "price": "£16.75",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£25.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-abstract-mesh-flare-sleeve-mini-dress_hzz37796",
+          "image": "/brandimg/boohoo/dre07-abstract-mesh-flare-sleeve-mini-dr.webp"
+        },
+        {
+          "name": "Tall Sculpt Corset Maxi Dress",
+          "price": "£30.15",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£45.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-tall-sculpt-corset-maxi-dress_hzz63733",
+          "image": "/brandimg/boohoo/dre08-tall-sculpt-corset-maxi-dress.webp"
+        },
+        {
+          "name": "Structured Button Down Cinched Waist Shirt Dress",
+          "price": "£23.45",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£35.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-structured-button-down-cinched-waist-shirt-dress_hzz63118",
+          "image": "/brandimg/boohoo/dre09-structured-button-down-cinched-wai.webp"
+        }
+      ],
+      "icon": "tag"
+    },
+    {
+      "title": "Shoes",
+      "products": [
+        {
+          "name": "Embroidered Cosy Mules",
+          "price": "£14.74",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£22.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-embroidered-cosy-mules_gzz74204",
+          "image": "/brandimg/boohoo/sho01-embroidered-cosy-mules.webp"
+        },
+        {
+          "name": "Patent Stiletto Court Heels",
+          "price": "£14.74",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£22.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-patent-stiletto-court-heels_hzz35639",
+          "image": "/brandimg/boohoo/sho02-patent-stiletto-court-heels.webp"
+        },
+        {
+          "name": "Wide Fit Buckled Block Heel Ballet",
+          "price": "£20.40",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£24.00",
+          "discount": "-15%",
+          "url": "https://www.boohoo.com/product/boohoo-wide-fit-buckled-block-heel-ballet_gzz28065",
+          "image": "/brandimg/boohoo/sho03-wide-fit-buckled-block-heel-ballet.webp"
+        },
+        {
+          "name": "Ajvani Comfortable Open Back Mules Loafers_p Ea16131e A916 4113 9ac6 F81b4b80d88e",
+          "price": "£21.99",
+          "desc": "",
+          "v": true,
+          "brand": "Ajvani",
+          "oldPrice": "£26.99",
+          "discount": "-19%",
+          "url": "https://www.boohoo.com/product/ajvani-comfortable-open-back-mules-loafers_p-ea16131e-a916-4113-9ac6-f81b4b80d88e",
+          "image": "/brandimg/boohoo/sho04-ajvani-comfortable-open-back-mules.webp"
+        },
+        {
+          "name": "Wide Fit Low Stiletto Slingback Court Shoe",
+          "price": "£17.00",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£20.00",
+          "discount": "-15%",
+          "url": "https://www.boohoo.com/product/boohoo-wide-fit-low-stiletto-slingback-court-shoe_hzz12637",
+          "image": "/brandimg/boohoo/sho05-wide-fit-low-stiletto-slingback-co.webp"
+        },
+        {
+          "name": "Black Stretch Panel Chunky Chelsea Boots",
+          "price": "£23.45",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£35.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-black-stretch-panel-chunky-chelsea-boots_gzz69258",
+          "image": "/brandimg/boohoo/sho06-black-stretch-panel-chunky-chelsea.webp"
+        },
+        {
+          "name": "Black Faux Suede Low Block Pull On Knee High Boots",
+          "price": "£30.15",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£45.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-black-faux-suede-low-block-pull-on-knee-high-boots_gzz71033",
+          "image": "/brandimg/boohoo/sho07-black-faux-suede-low-block-pull-on.webp"
+        },
+        {
+          "name": "Chunky Heeled Mary Janes",
+          "price": "£16.75",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£25.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-chunky-heeled-mary-janes_gzz83155",
+          "image": "/brandimg/boohoo/sho08-chunky-heeled-mary-janes.webp"
+        },
+        {
+          "name": "Black Knee High Heeled Boots",
+          "price": "£30.15",
+          "desc": "",
+          "v": true,
+          "brand": "boohoo",
+          "oldPrice": "£45.00",
+          "discount": "-33%",
+          "url": "https://www.boohoo.com/product/boohoo-black-knee-high-heeled-boots_gzz20815",
+          "image": "/brandimg/boohoo/sho09-black-knee-high-heeled-boots.webp"
+        }
+      ],
+      "icon": "package"
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "London",
+      "Manchester",
+      "Birmingham",
+      "Leeds"
+    ]
+  },
+  "stores": [
+    {
+      "name": "boohoo (Debenhams Group)",
+      "address": "Dale Street, Manchester, United Kingdom",
+      "detail": "Founded 2006 by Mahmud Kamani and Carol Kane"
+    }
+  ],
+  "about": {
+    "title": "About boohoo",
+    "body": "boohoo is a British online fashion retailer founded in Manchester in 2006 by Mahmud Kamani and Carol Kane. It designs and sells own-label women's and men's clothing, shoes and accessories, shipping to customers worldwide. The brand is part of Debenhams Group, formerly Boohoo Group plc."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, prices and photos: dresses",
+        "url": "https://www.boohoo.com/categories/womens-dresses"
+      },
+      {
+        "what": "Products, prices and photos: shoes",
+        "url": "https://www.boohoo.com/categories/womens-shoes"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Boohoo.com"
+      },
+      {
+        "what": "Logo",
+        "url": "https://commons.wikimedia.org/wiki/File:BoohooLogoBlack.png"
+      }
+    ],
+    "missing": []
+  },
+  "labels": {
+    "search": "Search Products and Brands"
+  }
+}

@@ -1,0 +1,590 @@
+{
+  "id": "warner",
+  "family": "booking",
+  "kind": "stay",
+  "name": "Warner Hotels",
+  "country": "GB",
+  "site": "https://www.warnerleisurehotels.co.uk/",
+  "blurb": "Hundreds of breaks to choose from across January & February",
+  "verified": "yes",
+  "note": "Hotels and photos from warnerleisurehotels.co.uk.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#121212",
+    "mute": "#4f6a78",
+    "line": "#dde6ea",
+    "card": "#fff5ec",
+    "accent": "#0f3448",
+    "accentFg": "#fff5ec",
+    "navBg": "#ffffff",
+    "navInk": "#121212",
+    "heroBg": "#0f3448",
+    "heroInk": "#fff5ec",
+    "radius": "24px",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Azo Sans, Figtree, system-ui, sans-serif",
+    "headFont": "Alverata, Lora, Georgia, serif",
+    "headWeight": 500
+  },
+  "logo": {
+    "text": "Warner Hotels",
+    "image": "/brandlogos/warner.svg"
+  },
+  "nav": [
+    {
+      "label": "Hotels",
+      "go": "places"
+    },
+    {
+      "label": "Deals",
+      "go": "offers"
+    },
+    {
+      "label": "About us",
+      "go": "about"
+    }
+  ],
+  "promo": "January & February breaks from £109pp",
+  "hero": {
+    "eyebrow": "Warner Hotels",
+    "headline": "January & February breaks from £109pp",
+    "sub": "Hundreds of breaks to choose from across January & February",
+    "cta": "Saver breaks",
+    "cta2": "All breaks",
+    "image": "/brandimg/warner/hero.webp"
+  },
+  "homeSections": [
+    "offers",
+    "listings",
+    "search",
+    "story"
+  ],
+  "labels": {
+    "noun": "hotel",
+    "placeCta": "View hotel",
+    "continueCta": "Continue",
+    "nightsLabel": "Type of break",
+    "guestsLabel": "Who",
+    "placesLabel": "Where",
+    "unitLabel": "Break"
+  },
+  "search": {
+    "title": "Where",
+    "fields": [
+      {
+        "label": "Where",
+        "placeholder": "Any hotel",
+        "bind": "place"
+      },
+      {
+        "label": "When",
+        "placeholder": "Any time",
+        "bind": "checkin"
+      }
+    ],
+    "places": [
+      "Heythrop Park",
+      "Studley Castle",
+      "Thoresby Hall",
+      "Littlecote House"
+    ],
+    "nights": [
+      "Last minute breaks",
+      "Drinks inclusive breaks"
+    ],
+    "guests": [
+      "2 Guests, 1 room"
+    ],
+    "cta": "Search"
+  },
+  "filters": [
+    {
+      "label": "Seaside",
+      "flag": "seaside"
+    }
+  ],
+  "listings": {
+    "title": "Hotels",
+    "sub": "Adult-only UK breaks",
+    "items": [
+      {
+        "id": "heythrop_park",
+        "name": "Heythrop Park",
+        "area": "Oxfordshire",
+        "address": "Heythrop Park, Oxfordshire, OX7 5UE",
+        "phone": "",
+        "checkIn": "",
+        "checkOut": "",
+        "rating": "",
+        "reviews": "",
+        "price": "",
+        "per": "",
+        "tags": [
+          "Oxfordshire",
+          "Adults only"
+        ],
+        "lacks": [
+          "seaside"
+        ],
+        "about": "Set in 440 acres of private Oxfordshire parkland near Chipping Norton, Heythrop Park is a Grade II listed country house hotel in the Cotswolds designed exclusively for adults. Heythrop Park is our largest hotel with more than 300 rooms, so allow time to get around and explore.",
+        "policy": "Breakfast, dinner and a live show every night, exclusively for adults",
+        "images": [
+          "/brandimg/warner/heythrop-park-1.webp",
+          "/brandimg/warner/heythrop-park-2.webp",
+          "/brandimg/warner/heythrop-park-3.webp"
+        ],
+        "image": "/brandimg/warner/heythrop-park-1.webp",
+        "v": true
+      },
+      {
+        "id": "studley_castle",
+        "name": "Studley Castle",
+        "area": "Warwickshire",
+        "address": "Studley Castle, Warwickshire, B80 7AJ",
+        "phone": "",
+        "checkIn": "",
+        "checkOut": "",
+        "rating": "",
+        "reviews": "",
+        "price": "",
+        "per": "",
+        "tags": [
+          "Warwickshire",
+          "Adults only"
+        ],
+        "lacks": [
+          "seaside"
+        ],
+        "about": "Step into a reinvented castle that blends Victorian splendour with a modern heartbeat, close to Shakespeare’s birthplace in the heart of rural Warwickshire.",
+        "policy": "Breakfast, dinner and a live show every night, exclusively for adults",
+        "images": [
+          "/brandimg/warner/studley-castle-1.webp",
+          "/brandimg/warner/studley-castle-2.webp",
+          "/brandimg/warner/studley-castle-3.webp"
+        ],
+        "image": "/brandimg/warner/studley-castle-1.webp",
+        "v": true
+      },
+      {
+        "id": "thoresby_hall",
+        "name": "Thoresby Hall",
+        "area": "Nottinghamshire",
+        "address": "Thoresby Hall, Nottinghamshire, NG22 9WH",
+        "phone": "",
+        "checkIn": "",
+        "checkOut": "",
+        "rating": "",
+        "reviews": "",
+        "price": "",
+        "per": "",
+        "tags": [
+          "Nottinghamshire",
+          "Adults only"
+        ],
+        "lacks": [
+          "seaside"
+        ],
+        "about": "Discover the magic of Sherwood Forest from your very own stately home at our flagship hotel, where centuries of stories blend with sparkling entertainment and moments of pure indulgence.",
+        "policy": "Breakfast, dinner and a live show every night, exclusively for adults",
+        "images": [
+          "/brandimg/warner/thoresby-hall-1.webp",
+          "/brandimg/warner/thoresby-hall-2.webp",
+          "/brandimg/warner/thoresby-hall-3.webp"
+        ],
+        "image": "/brandimg/warner/thoresby-hall-1.webp",
+        "v": true
+      },
+      {
+        "id": "littlecote_house",
+        "name": "Littlecote House",
+        "area": "Berkshire",
+        "address": "Littlecote House, Berkshire, RG17 0SU",
+        "phone": "",
+        "checkIn": "",
+        "checkOut": "",
+        "rating": "",
+        "reviews": "",
+        "price": "",
+        "per": "",
+        "tags": [
+          "Berkshire",
+          "Adults only"
+        ],
+        "lacks": [
+          "seaside"
+        ],
+        "about": "Embrace centuries of history at this Grade I listed Tudor manor, nestled in the heart of the beautiful Berkshire countryside.",
+        "policy": "Breakfast, dinner and a live show every night, exclusively for adults",
+        "images": [
+          "/brandimg/warner/littlecote-house-1.webp",
+          "/brandimg/warner/littlecote-house-2.webp",
+          "/brandimg/warner/littlecote-house-3.webp"
+        ],
+        "image": "/brandimg/warner/littlecote-house-1.webp",
+        "v": true
+      },
+      {
+        "id": "sinah_warren",
+        "name": "Sinah Warren",
+        "area": "Hampshire",
+        "address": "Sinah Warren, Hampshire, PO11 0BZ",
+        "phone": "",
+        "checkIn": "",
+        "checkOut": "",
+        "rating": "",
+        "reviews": "",
+        "price": "",
+        "per": "",
+        "tags": [
+          "Hampshire",
+          "Adults only",
+          "Seaside"
+        ],
+        "lacks": [],
+        "about": "Soak up the stunning seaside views from this elegant hotel in an exclusive inlet on picturesque Hayling Island.",
+        "policy": "Breakfast, dinner and a live show every night, exclusively for adults",
+        "images": [
+          "/brandimg/warner/sinah-warren-1.webp",
+          "/brandimg/warner/sinah-warren-2.webp",
+          "/brandimg/warner/sinah-warren-3.webp"
+        ],
+        "image": "/brandimg/warner/sinah-warren-1.webp",
+        "v": true
+      },
+      {
+        "id": "cricket_st_thomas",
+        "name": "Cricket St. Thomas",
+        "area": "Somerset",
+        "address": "Cricket St. Thomas, Somerset",
+        "phone": "",
+        "checkIn": "",
+        "checkOut": "",
+        "rating": "",
+        "reviews": "",
+        "price": "",
+        "per": "",
+        "tags": [
+          "Somerset",
+          "Adults only"
+        ],
+        "lacks": [
+          "seaside"
+        ],
+        "about": "Soak up the rich history of this 18th century manor house, set on a stunning Somerset estate, formerly a wildlife park and location for the TV sitcom To The Manor Born.",
+        "policy": "Breakfast, dinner and a live show every night, exclusively for adults",
+        "images": [
+          "/brandimg/warner/cricket-st-thomas-1.webp",
+          "/brandimg/warner/cricket-st-thomas-2.webp",
+          "/brandimg/warner/cricket-st-thomas-3.webp"
+        ],
+        "image": "/brandimg/warner/cricket-st-thomas-1.webp",
+        "v": true
+      }
+    ]
+  },
+  "units": {
+    "title": "Types of break",
+    "sub": "Warner Hotels",
+    "items": [
+      {
+        "id": "last_minute",
+        "name": "Last minute breaks",
+        "desc": "Dinner, breakfast and a live show every night",
+        "price": "",
+        "per": "",
+        "feats": [],
+        "v": true
+      },
+      {
+        "id": "drinks",
+        "name": "Drinks inclusive breaks",
+        "desc": "Drinks included 6pm-midnight, every night",
+        "price": "",
+        "per": "",
+        "feats": [],
+        "v": true
+      }
+    ]
+  },
+  "extras": {
+    "title": "Exclusively for adults",
+    "sub": "Warner Hotels",
+    "items": [
+      {
+        "name": "Breakfast & dinner",
+        "price": "",
+        "desc": "Breakfast & dinner, live entertainment and spa access included",
+        "v": true
+      }
+    ]
+  },
+  "book": {
+    "title": "Complete your booking",
+    "sub": "Guest details for your stay.",
+    "arrivals": [
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00"
+    ],
+    "fields": [
+      {
+        "label": "First name",
+        "placeholder": "First name",
+        "bind": "first"
+      },
+      {
+        "label": "Last name",
+        "placeholder": "Last name",
+        "bind": "last"
+      },
+      {
+        "label": "Email",
+        "placeholder": "you@example.com",
+        "bind": "email"
+      }
+    ],
+    "note": ""
+  },
+  "done": {
+    "title": "Booking requested",
+    "sub": "Warner Hotels will confirm your break by email."
+  },
+  "offers": {
+    "title": "Deals",
+    "items": [
+      {
+        "title": "January & February breaks from £109pp",
+        "body": "Hundreds of breaks to choose from across January & February",
+        "cta": "Find hotels",
+        "go": "results"
+      },
+      {
+        "title": "The calm after Christmas",
+        "body": "Time away, time for yourself",
+        "cta": "Find hotels",
+        "go": "results"
+      },
+      {
+        "title": "Exclusively for adults",
+        "body": "Breakfast, dinner and a live show every night",
+        "cta": "Find hotels",
+        "go": "results"
+      },
+      {
+        "title": "Get £50 off",
+        "body": "Sign up to receive e-mails and you'll be the first to hear the very latest from Warner Hotels. You'll also get £50 off your next booking as our way of saying thank you.",
+        "cta": "Find hotels",
+        "go": "results"
+      }
+    ]
+  },
+  "places": {
+    "title": "Hotels",
+    "items": [
+      {
+        "id": "heythrop_park",
+        "name": "Heythrop Park",
+        "address": "Heythrop Park, Oxfordshire, OX7 5UE",
+        "meta": "Oxfordshire"
+      },
+      {
+        "id": "studley_castle",
+        "name": "Studley Castle",
+        "address": "Studley Castle, Warwickshire, B80 7AJ",
+        "meta": "Warwickshire"
+      },
+      {
+        "id": "thoresby_hall",
+        "name": "Thoresby Hall",
+        "address": "Thoresby Hall, Nottinghamshire, NG22 9WH",
+        "meta": "Nottinghamshire"
+      },
+      {
+        "id": "littlecote_house",
+        "name": "Littlecote House",
+        "address": "Littlecote House, Berkshire, RG17 0SU",
+        "meta": "Berkshire"
+      },
+      {
+        "id": "sinah_warren",
+        "name": "Sinah Warren",
+        "address": "Sinah Warren, Hampshire, PO11 0BZ",
+        "meta": "Hampshire"
+      },
+      {
+        "id": "cricket_st_thomas",
+        "name": "Cricket St. Thomas",
+        "address": "Cricket St. Thomas, Somerset",
+        "meta": "Somerset"
+      }
+    ]
+  },
+  "help": {
+    "title": "About us",
+    "items": [
+      {
+        "q": "Last minute breaks",
+        "a": "Coast or countryside, England and Wales"
+      },
+      {
+        "q": "Drinks inclusive breaks",
+        "a": "Drinks included 6pm-midnight, every night"
+      }
+    ]
+  },
+  "about": {
+    "title": "Adult-only UK breaks",
+    "body": "Breakfast, dinner and a live show every night, exclusively for adults",
+    "points": [
+      "Hundreds of breaks to choose from",
+      "The calm after Christmas: time away, time for yourself",
+      "Dinner, breakfast and a live show every night",
+      "Drinks included 6pm-midnight, every night"
+    ],
+    "image": "/brandimg/warner/about.webp"
+  },
+  "account": {
+    "title": "Sign in",
+    "sub": "Sign in to your Warner Hotels account."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "homepage copy, nav and colours (computed styles: navy #0f3448, coral #ff5b42, cream #fff5ec, light blue #6dacc4, Azo Sans body, Alverata headings)",
+        "url": "https://www.warnerleisurehotels.co.uk/"
+      },
+      {
+        "what": "logo: the svg-warner-logo symbol from the site's own sprite, wrapped as a standalone svg with its path data unchanged",
+        "url": "https://www.warnerleisurehotels.co.uk/static/images/svg.svg"
+      },
+      {
+        "what": "break copy: last minute and drinks inclusive breaks pages",
+        "url": "https://www.warnerleisurehotels.co.uk/offers/last-minute-breaks"
+      },
+      {
+        "what": "drinks inclusive breaks",
+        "url": "https://www.warnerleisurehotels.co.uk/offers/drinks-inclusive-breaks"
+      },
+      {
+        "what": "hotel page: Heythrop Park",
+        "url": "https://www.warnerleisurehotels.co.uk/hotels/heythrop-park-hotel"
+      },
+      {
+        "what": "hotel page: Studley Castle",
+        "url": "https://www.warnerleisurehotels.co.uk/hotels/studley-castle-hotel"
+      },
+      {
+        "what": "hotel page: Thoresby Hall",
+        "url": "https://www.warnerleisurehotels.co.uk/hotels/thoresby-hall-hotel"
+      },
+      {
+        "what": "hotel page: Littlecote House",
+        "url": "https://www.warnerleisurehotels.co.uk/hotels/littlecote-house-hotel"
+      },
+      {
+        "what": "hotel page: Sinah Warren",
+        "url": "https://www.warnerleisurehotels.co.uk/hotels/sinah-warren-hotel"
+      },
+      {
+        "what": "hotel page: Cricket St. Thomas",
+        "url": "https://www.warnerleisurehotels.co.uk/hotels/cricket-st-thomas-hotel"
+      },
+      {
+        "what": "photo heythrop-park-1.jpg, Heythrop Park (original 5000x3333, resized to 2000 wide)",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/1-reserve/heythrop-park/external-manor-house/hey_mainbuilding_06_21.jpg"
+      },
+      {
+        "what": "photo heythrop-park-2.jpg, Heythrop Park",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/1-reserve/heythrop-park/external-manor-house/hey_grounds_25_25-hotel-signposting.jpg"
+      },
+      {
+        "what": "photo heythrop-park-3.jpg, Heythrop Park",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/1-reserve/heythrop-park/rooms/hey_superiorbedroom.jpg"
+      },
+      {
+        "what": "photo studley-castle-1.jpg, Studley Castle",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/studley-castle/gallery/sc_exterior_18_24.jpg"
+      },
+      {
+        "what": "photo studley-castle-2.jpg, Studley Castle (original 4000x2667, resized to 2000 wide)",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/studley-castle/stu_pool_20_23.jpg"
+      },
+      {
+        "what": "photo studley-castle-3.jpg, Studley Castle (original 5000x3333, resized to 2000 wide)",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/studley-castle/stu_studleyroom_06_23.jpg"
+      },
+      {
+        "what": "photo thoresby-hall-1.jpg, Thoresby Hall",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/1-reserve/thoresby-hall/tho_grounds_57_20.jpg"
+      },
+      {
+        "what": "photo thoresby-hall-2.jpg, Thoresby Hall",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/1-reserve/thoresby-hall/gallery/tho_grounds_07_25.jpg"
+      },
+      {
+        "what": "photo thoresby-hall-3.jpg, Thoresby Hall",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/1-reserve/thoresby-hall/thoresby-spa/tho_spa_01_26.jpg"
+      },
+      {
+        "what": "photo littlecote-house-1.jpg, Littlecote House",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/littlecote/extlittlecote.jpg"
+      },
+      {
+        "what": "photo littlecote-house-2.jpg, Littlecote House",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/littlecote/gallery/lit_grounds_37_13.jpg"
+      },
+      {
+        "what": "photo littlecote-house-3.jpg, Littlecote House",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/littlecote/lit_signatureroom_344_03_25-1.jpg"
+      },
+      {
+        "what": "photo sinah-warren-1.jpg, Sinah Warren",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/sinah-warren/exterior_sinah.jpg"
+      },
+      {
+        "what": "photo sinah-warren-2.jpg, Sinah Warren",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/sinah-warren/sinah-main-building.jpg"
+      },
+      {
+        "what": "photo sinah-warren-3.jpg, Sinah Warren (original 4240x2832, resized to 2000 wide)",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/sinah-warren/new-sinah-warren/sin_outdoorpool_03_22.jpg"
+      },
+      {
+        "what": "photo cricket-st-thomas-1.jpg, Cricket St. Thomas (original 5858x3905, resized to 2000 wide)",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/cricket-st-thomas/cri_mainbuilding_09_25.jpg"
+      },
+      {
+        "what": "photo cricket-st-thomas-2.jpg, Cricket St. Thomas",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/cricket-st-thomas/gallery/cri_exterior_03_24.jpg"
+      },
+      {
+        "what": "photo cricket-st-thomas-3.jpg, Cricket St. Thomas",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/cricket-st-thomas/cri_contemporaryroyaleroom_02_25.jpg"
+      },
+      {
+        "what": "photo hero.jpg, home hero, Studley Castle main building (original 4488x2992, resized to 2000 wide)",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/studley-castle/stu_mainbuilding_09_19.jpg"
+      },
+      {
+        "what": "photo about.jpg, about photo, Littlecote House",
+        "url": "https://www.warnerhotels.co.uk/globalassets/001-hotels/2-warner-hotels/littlecote/lit_historic_popham_06_25-1.jpg"
+      },
+      {
+        "what": "builder-chosen, not site strings: the search chips (hotel names, break types, '2 Guests, 1 room' are the site's own labels but the selection of four hotels is mine); the Seaside filter and tag (Sinah Warren is the hotel the site describes with seaside views); hero is a split layout, the site's own is full-width",
+        "url": "https://www.warnerleisurehotels.co.uk/"
+      },
+      {
+        "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/warner: Figtree 400/500/600/700 (stand-in for Azo Sans), Lora 500/700 (stand-in for Alverata)",
+        "url": "https://fontsource.org/"
+      }
+    ],
+    "missing": [
+      "Azo Sans (proprietary body face): no files shipped, Figtree is next in the stack",
+      "Alverata (proprietary heading face): no files shipped, Lora is next in the stack",
+      "Nav labels Entertainment, Dining, Spa & Wellness and Activities have no matching section in the template, so they are not shown"
+    ]
+  }
+}

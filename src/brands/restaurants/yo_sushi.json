@@ -1,0 +1,472 @@
+{
+  "id": "yo_sushi",
+  "domain": "restaurants",
+  "name": "YO!",
+  "country": "GB",
+  "site": "https://yosushi.com/",
+  "blurb": "YO!: sushi, street food, katsu, ramen, fried rice bowls and desserts.",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names, descriptions and photos come from the official menu at yosushi.com/restaurants/our-menu, loaded 1 Dec 2026. The site lists no prices.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#161616",
+    "mute": "#5f5f5f",
+    "line": "#e6e6e6",
+    "card": "#ffffff",
+    "accent": "#e84e0f",
+    "accentFg": "#ffffff",
+    "navBg": "#161616",
+    "navInk": "#ffffff",
+    "heroBg": "#f6f1ea",
+    "heroInk": "#161616",
+    "radius": "14px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "'Mark for YO', Roboto, Arial, sans-serif",
+    "headFont": "'Mark for YO', 'Archivo Black', Roboto, sans-serif",
+    "headWeight": "400"
+  },
+  "logo": {
+    "text": "YO!",
+    "image": "/brandimg/yo_sushi/logo.svg"
+  },
+  "hero": {
+    "headline": "YO! restaurant menu",
+    "sub": "",
+    "cta": "Order now",
+    "cta2": "Find a restaurant",
+    "image": "/brandimg/yo_sushi/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "Street Food",
+      "items": [
+        {
+          "name": "classic edamame",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/yo_sushi/000.webp",
+          "v": false
+        },
+        {
+          "name": "spicy pepper squid",
+          "price": "",
+          "desc": "Crispy squid, dusted in a spicy seasoning, dished up with a chilli & ginger dipping sauce.",
+          "image": "/brandimg/yo_sushi/001.webp",
+          "v": false
+        },
+        {
+          "name": "pak choi with chilli + ginger",
+          "price": "",
+          "desc": "Tender pak choi with a Vietnamese style chilli and ginger dressing",
+          "image": "/brandimg/yo_sushi/002.webp",
+          "v": false
+        },
+        {
+          "name": "miso corn ribs",
+          "price": "",
+          "desc": "Charred corn ribs drizzled with miso vegan mayo and a sprinkle of chilli powder",
+          "image": "/brandimg/yo_sushi/003.webp",
+          "v": false
+        },
+        {
+          "name": "korean chicken bao",
+          "price": "",
+          "desc": "Pulled chicken in a Korean bbq sauce with a subtle chilli and ginger slaw, coriander, sesame seeds and pickled red onion",
+          "image": "/brandimg/yo_sushi/004.webp",
+          "v": false
+        },
+        {
+          "name": "mega teriyaki gyoza chicken",
+          "price": "",
+          "desc": "Chicken gyoza topped with teriyaki, mayo, crispy & spring onions",
+          "image": "/brandimg/yo_sushi/005.webp",
+          "v": false
+        },
+        {
+          "name": "popcorn shrimp",
+          "price": "",
+          "desc": "Tempura shrimp drizzled with a sweet shiro miso & chilli sauce.",
+          "image": "/brandimg/yo_sushi/006.webp",
+          "v": false
+        },
+        {
+          "name": "vegetable gyoza",
+          "price": "",
+          "desc": "Spinach dumplings filled with cabbage, carrots, edamame & more veggies. Served with soy vinegar.",
+          "image": "/brandimg/yo_sushi/007.webp",
+          "v": false
+        },
+        {
+          "name": "japanese fried chicken",
+          "price": "",
+          "desc": "Fried chicken breast, marinated in soy & sake; served with mayo.",
+          "image": "/brandimg/yo_sushi/008.webp",
+          "v": false
+        },
+        {
+          "name": "pulled shiitake teriyaki",
+          "price": "",
+          "desc": "Pulled shiitake teriyaki served in a tempting, sticky soy glaze, topped with sesame and a fresh chilli garnish. Served with a citrus slaw",
+          "image": "/brandimg/yo_sushi/010.webp",
+          "v": false
+        },
+        {
+          "name": "mighty duck fries",
+          "price": "",
+          "desc": "Crispy fries loaded with duck, Korean ketchup, mayo & furikake",
+          "image": "/brandimg/yo_sushi/011.webp",
+          "v": false
+        },
+        {
+          "name": "sesame tender stem broccoli",
+          "price": "",
+          "desc": "Lightly blanched tender stem broccoli tossed in a sesame dressing, topped with sesame seeds",
+          "image": "/brandimg/yo_sushi/013.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Sushi",
+      "items": [
+        {
+          "name": "konbini tuna onigiri",
+          "price": "",
+          "desc": "Tuna chunks coated in mayonnaise with freshly cut spring onion, wrapped up in sticky rice and seasoned with our famous furikake mix.",
+          "image": "/brandimg/yo_sushi/014.webp",
+          "v": false
+        },
+        {
+          "name": "hoisin duck roll",
+          "price": "",
+          "desc": "Hoisin duck and cucumber, wrapped in sushi rice. All rolled up in crispy onions & sprinkled with spring onion.",
+          "image": "/brandimg/yo_sushi/015.webp",
+          "v": false
+        },
+        {
+          "name": "tuna nigiri",
+          "price": "",
+          "desc": "2 seasoned sushi rice blocks draped in yellowfin tuna. Best eaten upside down!",
+          "image": "/brandimg/yo_sushi/016.webp",
+          "v": false
+        },
+        {
+          "name": "nigiri + maki mix",
+          "price": "",
+          "desc": "2 classic salmon nigiri, 1 yellowfin tuna nigiri, 1 avocado maki & 2 cucumber maki.",
+          "image": "/brandimg/yo_sushi/017.webp",
+          "v": false
+        },
+        {
+          "name": "yasai handroll",
+          "price": "",
+          "desc": "Cucumber, inari and avocado with mayo & toasted sesame seeds in a nori rice cone.",
+          "image": "/brandimg/yo_sushi/019.webp",
+          "v": false
+        },
+        {
+          "name": "veggie volcano roll",
+          "price": "",
+          "desc": "Kaiso, cucumber, carrots & chives roll, topped with sweet chilli sauce, smashed avocado and crispy onions.",
+          "image": "/brandimg/yo_sushi/020.webp",
+          "v": false
+        },
+        {
+          "name": "popcorn prawn roll",
+          "price": "",
+          "desc": "Smashed avocado rolled in chives, topped with kimchi sauce and popcorn prawn.",
+          "image": "/brandimg/yo_sushi/021.webp",
+          "v": false
+        },
+        {
+          "name": "salmon top hits",
+          "price": "",
+          "desc": "The original selection plate. 2 salmon nigiri, 2 salmon maki, 2 salmon sashimi and 1 classic YO! roll, dished up with a zingy pak choi salad.",
+          "image": "/brandimg/yo_sushi/022.webp",
+          "v": false
+        },
+        {
+          "name": "tuna sashimi",
+          "price": "",
+          "desc": "Freshly cut thick-slices of yellowfin tuna, with a crisp pak choi salad.",
+          "image": "/brandimg/yo_sushi/023.webp",
+          "v": false
+        },
+        {
+          "name": "crunchy california roll",
+          "price": "",
+          "desc": "Surimi and avocado roll, topped with mayo, teriyaki & crunchy onion.",
+          "image": "/brandimg/yo_sushi/024.webp",
+          "v": false
+        },
+        {
+          "name": "sushi for two",
+          "price": "",
+          "desc": "Share a salmon platter of 6 salmon maki, 6 salmon nigiri, 2 YO! rolls and 4 slices of thick cut salmon sashimi",
+          "image": "/brandimg/yo_sushi/025.webp",
+          "v": false
+        },
+        {
+          "name": "kaiso seaweed",
+          "price": "",
+          "desc": "Marinated mixed seaweed, edamame and carrot in a yuzu miso ginger dressing.",
+          "image": "/brandimg/yo_sushi/027.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Fried Rice & Bowls",
+      "items": [
+        {
+          "name": "prawn katsu curry",
+          "price": "",
+          "desc": "Our much loved Japanese classic is bigger and better. Aromatic curry sauce and steamed rice, now including tangy pickled kimchi cucumber on the side",
+          "image": "/brandimg/yo_sushi/028.webp",
+          "v": false
+        },
+        {
+          "name": "pulled shiitake teriyaki fried rice",
+          "price": "",
+          "desc": "Steamed sushi rice fried with black pepper soy sauce and teriyaki glazed shiitake mushrooms, dished up with crunchy vegetables",
+          "image": "/brandimg/yo_sushi/029.webp",
+          "v": false
+        },
+        {
+          "name": "chicken teriyaki donburi",
+          "price": "",
+          "desc": "Served in a tempting, sticky soy glaze, topped with sesame and a fresh chilli kick. Dished up with steamed rice, pak choi & radish.",
+          "image": "/brandimg/yo_sushi/030.webp",
+          "v": false
+        },
+        {
+          "name": "pumpkin katsu curry",
+          "price": "",
+          "desc": "Our much loved Japanese classic is bigger and better. Aromatic curry sauce and steamed rice, now including tangy pickled kimchi cucumber on the side",
+          "image": "/brandimg/yo_sushi/031.webp",
+          "v": false
+        },
+        {
+          "name": "chicken bulgogi fried rice",
+          "price": "",
+          "desc": "Steamed sushi rice fried with black pepper soy sauce and bulgogi chicken, dished up with crunchy vegetables",
+          "image": "/brandimg/yo_sushi/032.webp",
+          "v": false
+        },
+        {
+          "name": "salmon teriyaki fried rice",
+          "price": "",
+          "desc": "Steamed sushi rice fried with black pepper soy sauce and teriyaki glazed salmon, dished up with crunchy vegetables",
+          "image": "/brandimg/yo_sushi/033.webp",
+          "v": false
+        },
+        {
+          "name": "pulled shiitake teriyaki donburi",
+          "price": "",
+          "desc": "Pulled shiitake teriyaki served in a tempting, sticky soy glaze, topped with sesame and a fresh chilli garnish. Dished up with steamed rice, pak choi and radish",
+          "image": "/brandimg/yo_sushi/034.webp",
+          "v": false
+        },
+        {
+          "name": "korean fried chicken donburi",
+          "price": "",
+          "desc": "Fried chicken, tossed in a tasty sweet & spicy Korean chilli sauce, dished up with steamed rice, pak choi & radish.",
+          "image": "/brandimg/yo_sushi/035.webp",
+          "v": false
+        },
+        {
+          "name": "beef teriyaki rice bowl",
+          "price": "",
+          "desc": "Beef served in a tempting, sticky soy glaze, topped with sesame & a fresh chilli kick. Dished up with steamed rice, pak choi & radish",
+          "image": "/brandimg/yo_sushi/036.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Noodles, Ramen & Katsu",
+      "items": [
+        {
+          "name": "pumpkin katsu",
+          "price": "",
+          "desc": "Sweet pumpkin in Japanese panko breadcrumbs; drizzled with fruity tonkatsu sauce & dished up with a fresh pak choi & ponzu salad.",
+          "image": "/brandimg/yo_sushi/037.webp",
+          "v": false
+        },
+        {
+          "name": "chicken katsu curry",
+          "price": "",
+          "desc": "Our much loved Japanese classic is bigger and better. Aromatic curry sauce and steamed rice, now including tangy pickled kimchi cucumber on the side.",
+          "image": "/brandimg/yo_sushi/038.webp",
+          "v": false
+        },
+        {
+          "name": "prawn noodles",
+          "price": "",
+          "desc": "Fresh himokawa udon noodles stir-fried in a black pepper soy sauce, dished up with prawns and crunchy vegetables",
+          "image": "/brandimg/yo_sushi/039.webp",
+          "v": false
+        },
+        {
+          "name": "pulled shiitake teriyaki noodles",
+          "price": "",
+          "desc": "Fresh himokawa udon noodles stir-fried in a black pepper soy sauce, dished up with teriyaki glazed shiitake mushrooms and crunchy vegetables",
+          "image": "/brandimg/yo_sushi/040.webp",
+          "v": false
+        },
+        {
+          "name": "spicy seafood tan tan",
+          "price": "",
+          "desc": "Dashi broth with salmon, squid, prawns, kimchi and sesame paste, ramen noodles, pak choi and beansprouts. Served with a soy-marinated egg, crispy onion, spring onion, red chilli, chilli powder, sesame and nori",
+          "image": "/brandimg/yo_sushi/041.webp",
+          "v": false
+        },
+        {
+          "name": "chicken dashi ramen",
+          "price": "",
+          "desc": "Dashi broth with ramen noodles, pak choi and beansprouts. Served with a soy-marinated egg, crispy onion, spring onion, red chilli, chilli powder, sesame and nori",
+          "image": "/brandimg/yo_sushi/042.webp",
+          "v": false
+        },
+        {
+          "name": "vegetable gyoza + shiitake ramen",
+          "price": "",
+          "desc": "Dashi broth with ramen noodles, beansprouts, pak choi, nori, spring onion, sesame, red chilli and crispy onions",
+          "image": "/brandimg/yo_sushi/043.webp",
+          "v": false
+        },
+        {
+          "name": "chashu chicken ramen",
+          "price": "",
+          "desc": "Tonkotsu broth with ramen noodles, pak choi and beansprouts. Served with a soy-marinated egg, crispy onion, spring onion, chilli powder, chive oil and nori.",
+          "image": "/brandimg/yo_sushi/044.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Desserts",
+      "items": [
+        {
+          "name": "yuzu little moons",
+          "price": "",
+          "desc": "Citrus yuzu combined with smooth mochi cheesecake",
+          "image": "/brandimg/yo_sushi/045.webp",
+          "v": false
+        },
+        {
+          "name": "strawberry matcha little moons",
+          "price": "",
+          "desc": "A creamy matcha cheesecake with bursts of strawberry sweetness",
+          "image": "/brandimg/yo_sushi/046.webp",
+          "v": false
+        },
+        {
+          "name": "chocolate mud cake",
+          "price": "",
+          "desc": "Indulgent chocolate cake topped with melted marshmallow and chocolate sauce",
+          "image": "/brandimg/yo_sushi/047.webp",
+          "v": false
+        },
+        {
+          "name": "cotton candy cheesecake",
+          "price": "",
+          "desc": "A traditional creamy cheesecake surrounded by a sweet and tangy raspberry puree.",
+          "image": "/brandimg/yo_sushi/048.webp",
+          "v": false
+        },
+        {
+          "name": "chocolate little moons mochi",
+          "price": "",
+          "desc": "Chocolate truffle ganache in a light mochi rice casing. A must try!",
+          "image": "/brandimg/yo_sushi/050.webp",
+          "v": false
+        },
+        {
+          "name": "blueberry matcha cream puff",
+          "price": "",
+          "desc": "Light choux pastry filled with blueberry and white chocolate cream, topped with blueberry sauce and a dusting of matcha",
+          "image": "/brandimg/yo_sushi/051.webp",
+          "v": false
+        },
+        {
+          "name": "strawberry cheesecake little moons",
+          "price": "",
+          "desc": "Bites of creamy strawberry cheesecake, in a sweet rice casing, with a raspberry drizzle.",
+          "image": "/brandimg/yo_sushi/052.webp",
+          "v": false
+        },
+        {
+          "name": "dorayaki pancakes",
+          "price": "",
+          "desc": "Japanese pancakes with a light custard centre, served with a tangy raspberry coulis.",
+          "image": "/brandimg/yo_sushi/053.webp",
+          "v": false
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "name": "YO!",
+      "address": "Restaurants across the UK",
+      "hours": "Hours vary by restaurant"
+    }
+  ],
+  "about": {
+    "title": "About YO!",
+    "body": "YO! serves sushi, street food, katsu, ramen and fried rice bowls across the UK."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu names, descriptions, photos",
+        "url": "https://yosushi.com/restaurants/our-menu"
+      },
+      {
+        "what": "logo and colours",
+        "url": "https://yosushi.com/"
+      },
+      {
+        "what": "hero photo is the brand's own menu photo for 'salmon + avocado handroll' (that item is not shipped in this kit, so the hero is distinct from every item photo)",
+        "url": "https://yosushi.com/restaurants/our-menu/salmon-avocado-handroll"
+      },
+      {
+        "what": "item photos are re-encoded to 1000x1000 JPG from the brand's own 1480x1480 PNG originals served at assets.yosushi.com (hero ships as the raw 1480x1480 PNG); raw originals are linked per item on the live menu",
+        "url": "https://yosushi.com/restaurants/our-menu"
+      },
+      {
+        "what": "live menu groups 'noodles', 'katsu' and 'ramen' ship merged as one department 'Noodles, Ramen & Katsu'; the live 'highlights' group is not shipped because its items already appear in the other departments",
+        "url": "https://yosushi.com/restaurants/our-menu"
+      }
+    ],
+    "missing": [
+      "\"Mark for YO\" brand typeface (commercial, weights 400/500/700/900, from yosushi.com/build/app.css) - not shipped; Archivo Black + Roboto (OFL/Apache) shipped as fallbacks"
+    ]
+  },
+  "nav": [
+    {
+      "label": "our menu",
+      "go": "https://yosushi.com/restaurants/our-menu"
+    },
+    {
+      "label": "restaurants",
+      "go": "https://yosushi.com/restaurants"
+    },
+    {
+      "label": "kiosks",
+      "go": "https://yosushi.com/kiosks"
+    },
+    {
+      "label": "rewards",
+      "go": "https://yosushi.com/rewards"
+    },
+    {
+      "label": "grocery",
+      "go": "https://yosushi.com/grocery"
+    }
+  ]
+}

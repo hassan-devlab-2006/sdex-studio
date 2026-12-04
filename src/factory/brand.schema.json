@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["id", "domain", "name", "country", "site", "blurb", "mode", "verified", "note", "theme", "logo", "hero", "categories", "about", "assets"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" }, "domain": { "enum": ["fastfood", "restaurants", "cafes"] },
+    "name": { "type": "string", "minLength": 1 }, "country": { "type": "string", "minLength": 2 }, "site": { "type": "string", "pattern": "^(https://|/brandimg/)" },
+    "blurb": { "type": "string", "minLength": 5 }, "mode": { "enum": ["order", "reserve"] }, "verified": { "enum": ["yes", "partial", "no"] }, "note": { "type": "string", "minLength": 5 },
+    "promo": { "type": "string" },
+    "theme": { "type": "object", "additionalProperties": false, "required": ["bg", "ink", "mute", "line", "card", "accent", "accentFg", "navBg", "navInk", "heroBg", "heroInk", "radius", "font", "caps", "variant"],
+      "properties": {
+        "bg": { "$ref": "#/definitions/hex" }, "ink": { "$ref": "#/definitions/hex" }, "mute": { "$ref": "#/definitions/hex" }, "line": { "$ref": "#/definitions/hex" }, "card": { "$ref": "#/definitions/hex" },
+        "accent": { "$ref": "#/definitions/hex" }, "accentFg": { "$ref": "#/definitions/hex" }, "navBg": { "$ref": "#/definitions/hex" }, "navInk": { "$ref": "#/definitions/hex" }, "heroBg": { "$ref": "#/definitions/hex" }, "heroInk": { "$ref": "#/definitions/hex" },
+        "radius": { "type": "string", "pattern": "^\\d+px$" }, "font": { "enum": ["sans", "serif"] }, "caps": { "type": "boolean" }, "variant": { "enum": ["split", "center", "dark"] }, "fontFamily": { "type": "string" }, "headFont": { "type": "string" }, "headWeight": { "type": "string" } } },
+    "logo": { "type": "object", "additionalProperties": false, "required": ["text"], "properties": { "text": { "type": "string", "minLength": 1 }, "image": { "type": "string", "pattern": "^(https://|/brandlogos/|/brandimg/|data:image/svg\\+xml;base64,)" } } },
+    "hero": { "type": "object", "additionalProperties": false, "required": ["headline", "sub", "cta", "cta2"], "properties": { "headline": { "type": "string" }, "sub": { "type": "string" }, "cta": { "type": "string" }, "cta2": { "type": "string" }, "image": { "type": "string", "pattern": "^(https://|/brandimg/)" } } },
+    "categories": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["title", "items"], "properties": { "title": { "type": "string", "minLength": 1 }, "items": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["name", "price", "desc", "v"],
+      "properties": { "name": { "type": "string", "minLength": 1 }, "price": { "type": "string", "pattern": "^$|^[^\\d\\s-]{0,4}\\s?\\d[\\d,]*(\\.\\d+)?(\\s?[A-Za-z]{2,4})?$" }, "desc": { "type": "string" }, "image": { "type": "string", "pattern": "^(https://|/brandimg/)" }, "v": { "type": "boolean" } } } } } } },
+    "nav": { "type": "array", "items": { "type": "object", "required": ["label", "go"], "properties": { "label": { "type": "string" }, "go": { "type": "string" } } } },
+    "locations": { "type": "array", "minItems": 0, "items": { "type": "object", "additionalProperties": false, "required": ["name", "address", "hours"], "properties": { "name": { "type": "string", "minLength": 1 }, "address": { "type": "string", "minLength": 1 }, "hours": { "type": "string", "minLength": 1 } } } },
+    "about": { "type": "object", "additionalProperties": false, "required": ["title", "body"], "properties": { "title": { "type": "string", "minLength": 1 }, "body": { "type": "string", "minLength": 1 } } },
+    "assets": { "type": "object", "additionalProperties": false, "required": ["sources", "missing"], "properties": {
+      "sources": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["what", "url"], "properties": { "what": { "type": "string", "minLength": 1 }, "url": { "type": "string", "pattern": "^(https://|/brandimg/)" } } } },
+      "missing": { "type": "array", "items": { "type": "string" } } } }
+  },
+  "definitions": { "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" } }
+}

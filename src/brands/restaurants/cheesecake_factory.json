@@ -1,0 +1,1847 @@
+{
+ "id": "cheesecake_factory",
+ "domain": "restaurants",
+ "name": "The Cheesecake Factory",
+ "country": "US",
+ "site": "https://www.thecheesecakefactory.com/",
+ "blurb": "The Cheesecake Factory: huge American menu - 250+ dishes, small plates, flatbreads and cheesecakes.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://realmenuprices.com/the-cheesecake-factory-menu-prices/ (Updated August 2026) — realmenuprices.com), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#4A1A16",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#f5efe4",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "serif",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "THE CHEESECAKE FACTORY",
+  "image": "/brandlogos/cheesecake_factory.svg"
+ },
+ "hero": {
+  "headline": "250+ dishes, endless cheesecake",
+  "sub": "Small plates, flatbreads, pastas and famous cheesecakes.",
+  "cta": "Order now",
+  "cta2": "Find a restaurant"
+ },
+ "categories": [
+  {
+   "title": "Small Plates & Snacks",
+   "items": [
+    {
+     "name": "Stuffed Mushrooms",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Greek Salad",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Loaded Baked Potato Tots",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Little House Salad",
+     "price": "$4.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Beets With Goat Cheese",
+     "price": "$6.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Samosas",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Arugula Salad",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Kale Salad",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Santorini Farro Salad",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Cuban Rolls",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Warm Asparagus Salad",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Zucchini",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Fried Cheese",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Soy-Glazed Edamame",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mini Corn Dogs",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Crab Bites",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dynamite Shrimp",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pretzel Crusted Chicken",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ahi Tartare",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "FRESH BAKED FLATBREADS menu",
+   "items": [
+    {
+     "name": "Sausage And Ricotta",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Roasted Pear And Blue Cheese",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Appetizers",
+   "items": [
+    {
+     "name": "Parmesan-Garlic Cheese Bread",
+     "price": "$8.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Roadside Sliders",
+     "price": "$9.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Pot Stickers",
+     "price": "$10.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Avocado Eggrolls",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Quesadilla",
+     "price": "$10.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Quesadilla with Chicken",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Macaroni And Cheese",
+     "price": "$10.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Southern Fried Chicken Sliders",
+     "price": "$10.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Spinach And Cheese Dip",
+     "price": "$11.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tex Mex Eggrolls",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Calamari",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buffalo Blasts",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fire-Roasted Fresh Artichoke",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Warm Crab & Artichoke Dip",
+     "price": "$11.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sweet Corn Tamale Cakes",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ahi Carpaccio",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Thai Lettuce Wraps",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Soup Of The Day (Cup)",
+     "price": "$5.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Soup Of The Day (Bowl)",
+     "price": "$7.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Factory Nachos",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Factory Nachos with Spicy Chicken",
+     "price": "$13.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Crab Wontons",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Guacamole Made-To-Order",
+     "price": "$11.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buffalo Wings",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buffalo Wings with Buffalo Chicken Strips",
+     "price": "$10.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Vietnamese Shrimp Summer Rolls",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Firecracker Salmon",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crabcakes",
+     "price": "$13.55",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "APPETIZER SALADS menu",
+   "items": [
+    {
+     "name": "Tossed Green Salad",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caesar Salad",
+     "price": "$10.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Country Salad",
+     "price": "$10.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Vegetable Salad",
+     "price": "$10.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Vegetable Salad with Chicken",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Boston House Salad",
+     "price": "$9.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kale And Quinoa Salad",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Factory Chopped Salad",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Factory LUNCH Menu SPECIALS menu",
+   "items": [
+    {
+     "name": "Renee’s Special",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Renee’s Special with Small Caesar Salad",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheesecake Factory Lunch Salads",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheesecake Factory Lunch Chicken Specials",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lunch Soup And Salad",
+     "price": "$9.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lunch Pizza And Salad",
+     "price": "$12.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lunch Pizza And Salad with Small Caesar Salad",
+     "price": "$13.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lunch Pasta",
+     "price": "$12.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lunch Favorites",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lunch Salmon",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "PIZZA",
+   "items": [
+    {
+     "name": "Cheese Pizza",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pepperoni Pizza",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Calabrian Pizza",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Margherita Pizza",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "B.B.Q. Chicken Pizza",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Portofino Pizza",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Everything Pizza",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Glamburgers menu",
+   "items": [
+    {
+     "name": "Old Fashioned Burger",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Factory Burger",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Burger",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kobe Burger",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smokehouse B.B.Q. Burger",
+     "price": "$12.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mushroom Burger",
+     "price": "$12.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "“Buffalo” Burger",
+     "price": "$12.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Americana Cheeseburger",
+     "price": "$12.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Macaroni And Cheese Burger",
+     "price": "$12.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Veggie Burger",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spicy Crispy Chicken Sandwich",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "B.B.Q. Pulled Pork Sandwich",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Turkey Burger",
+     "price": "$12.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Bellagio",
+     "price": "$15.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Katsu",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "White Chicken Chili",
+     "price": "$13.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Enchiladas",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Stuffed Chicken Tortillas",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cajun Chicken “Littles”",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shepherd’s Pie",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baja Chicken Tacos",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fish Tacos",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Di Pana",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Factory Burrito Grande",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Famous Factory Meatloaf",
+     "price": "$16.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fish & Chips",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Madeira",
+     "price": "$18.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken & Biscuits",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crusted Chicken Romano",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Orange Chicken",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Chicken Costoletta",
+     "price": "$17.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Piccata",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spicy Cashew Chicken",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Teriyaki Chicken",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemon-Herb Roasted Chicken",
+     "price": "$18.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Marsala And Mushrooms",
+     "price": "$18.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bang-Bang Chicken And Shrimp",
+     "price": "$18.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Fish & Seafood menu",
+   "items": [
+    {
+     "name": "Fried Shrimp Platter",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Southern Fried Catfish",
+     "price": "$17.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp Scampi",
+     "price": "$20.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp And Chicken Gumbo",
+     "price": "$18.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Jamaican Black Pepper Shrimp",
+     "price": "$19.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Jamaican Black Pepper Shrimp with Chicken",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Jamaican Black Pepper with Chicken and Shrimp",
+     "price": "$19.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Salmon Genovese",
+     "price": "$20.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Grilled Salmon",
+     "price": "$20.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Herb Crusted Filet Of Salmon",
+     "price": "$20.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Herb Crusted Filet Of Salmon",
+     "price": "$20.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Miso Salmon",
+     "price": "$20.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Pasta",
+   "items": [
+    {
+     "name": "Tomato Basil Pasta",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fettuccini Alfredo",
+     "price": "$15.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fettuccini Alfredo with Chicken",
+     "price": "$18.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ligurian Pesto Pasta",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Four Cheese Pasta",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Four Cheese Pasta with Chicken",
+     "price": "$18.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pasta Carbonara",
+     "price": "$15.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pasta Carbonara with Chicken",
+     "price": "$18.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spaghetti And Meatballs",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pasta With Chicken And Scampi Sauce",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Evelyn’s Favorite Pasta",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Louisiana Chicken Pasta",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pasta Da Vinci",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fearful With Chicken And Roasted Garlic",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garlic Noodles",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garlic Noodles with Chicken",
+     "price": "$18.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garlic Noodles with Shrimp",
+     "price": "$19.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spicy Chicken Chipotle Pasta",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bistro Shrimp Pasta",
+     "price": "$18.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp With Angel Hair",
+     "price": "$18.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cajun Jambalaya Pasta",
+     "price": "$18.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Steaks & Chops menu",
+   "items": [
+    {
+     "name": "Chargrilled Coulotte Steak",
+     "price": "$20.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Pork Chop",
+     "price": "$20.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak Diane",
+     "price": "$20.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hibachi Steak",
+     "price": "$20.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Rib-Eye Steak",
+     "price": "$26.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Filet Mignon",
+     "price": "$30.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Factory Combinations",
+   "items": [
+    {
+     "name": "Shrimp Scampi And Steak Dian",
+     "price": "$20.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Madeira And Steak Diane",
+     "price": "$20.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak Diane And Herb Crusted Salmon",
+     "price": "$20.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Herb Crusted Salmon And Shrimp Scampi",
+     "price": "$21.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Side Dishes menu",
+   "items": [
+    {
+     "name": "French Fries",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Green Beans",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sweet Potato Fries",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Corn Succotash",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mashed Potatoes",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sauteed Spinach",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Broccoli",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Asparagus",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hand Battered Onion Rings",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Macaroni & Cheese",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Meatballs",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Salads",
+   "items": [
+    {
+     "name": "Caesar Salad",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caesar Salad with Chicken",
+     "price": "$16.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sheila’s Cashew Chicken Salad",
+     "price": "$14.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chinese Chicken Salad",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Luau Salad",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Tostada Salad",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Barbeque Ranch Chicken Salad",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Santa Fe Salad",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cobb Salad",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Herb Crusted Salmon Salad",
+     "price": "$18.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seared Tuna Tataki Salad",
+     "price": "$18.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sandwiches menu",
+   "items": [
+    {
+     "name": "Renee’s Special",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Renee’s Special with a Small Caesar Salad",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Salad Sandwich",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Club",
+     "price": "$13.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken And Avocado Club",
+     "price": "$13.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Italian",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken And Avocado Club",
+     "price": "$13.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Italian",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mediterranean Flatbread Sandwich",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cuban Sandwich",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Parmesan Sandwich",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Southwest Chicken Sandwich",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "California Cheesesteak",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pit Beef Dip",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Shrimp & Bacon Club",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farm Fresh Eggs",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farm Fresh Eggs with Old Smokehouse Bacon",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farm Fresh Eggs with Grilled Ham",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Factory Huevos Rancheros",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Brioche Breakfast Sandwich",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Factory Create An Omelette",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farmhouse Omelette",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chorizo And Avocado Omelette",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "California Omelette",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spinach,Sautéed Spinach (Cheesecake Factory), Mushroom, 170 Sunrise Fiesta Burrito “",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Giant Belgian Waffle",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buttermilk Pancakes",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buttermilk Pancakes with Strawberries",
+     "price": "$9.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemon-Ricotta Pancakes",
+     "price": "$10.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheesecake Factory Brunch Combo",
+     "price": "$9.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bruleed French Toast",
+     "price": "$10.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bruleed French Toast with Bacon or Grilled Ham",
+     "price": "$13.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Toast Napoleon",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Eggs Benedict with Canadian Bacon and Hollandaise",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Green Chilaquiles With Carnitas And Eggs",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Monte Cristo Sandwich",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baja Chicken Hash",
+     "price": "$13.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crab Hash",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheesecake Factory Kids’ Brunch",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Original",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Strawberry",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Toasted Marshmallow S’Mores Galore",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dream Extreme Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hershey’s Chocolate Bar Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ultimate Red Velvet Cake Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Reese’s Peanut Butter Chocolate Cake Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "30th Anniversary Chocolate Cake Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dulce De Leche Caramel Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "White Chocolate Raspberry Truffle",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chris’ Outrageous Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mango Key Lime Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Banana Cream Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Adam’s Peanut Butter Cup Fudge Ripple",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "White Chocolate Caramel Macadamia Nut Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemon Raspberry Cream Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tiramisu Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Mousse Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Vanilla Bean Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Tuxedo Cream Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Chip Cookie-Dough Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Factory Dessert menu",
+   "items": [
+    {
+     "name": "Kahlua Cocoa Coffee Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dutch Apple Caramel Streusel",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Key Lime Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Low Carb Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wild Blueberry White Chocolate Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pineapple Upside-Down Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caramel Pecan Turtle Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Snickers Bar Chunks And Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cherry Cheesecake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pumpkin & Pumpkin Pecan",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Linda’s Fudge Cake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Black-Out Cake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carrot Cake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Warm Apple Crisp",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemoncello Cream Torte",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tiramisu",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Tower Truffle Cake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Strawberry Shortcake",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bowl Of Fresh Strawberries",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Fudge Sundae",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rocky Road Sundae",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Godiva Chocolate Brownie Sundae",
+     "price": "$9.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bow Of Ice Cream",
+     "price": "$5.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dulce De Leche Shake",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Milkshake",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Fruit Smoothie",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tropical Smoothie",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Peach Smoothie",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Frozen Iced Mango",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cafe Latte",
+     "price": "$4.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cafe Mocha",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cappuccino",
+     "price": "$4.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Expresso",
+     "price": "$3.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caramel Royale Macchiato",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Factory Hot Chocolate",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dulce De Leche Hot Chocolate",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Freshly Brewed Coffee",
+     "price": "$3.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Certified Organic Black And Herb Teas",
+     "price": "$3.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fiji Natural Artesian Water",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Orange Juice",
+     "price": "$3.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "San Pellegrino Water",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Housemade Lemonade",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Soft Drinks",
+     "price": "$3.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Lemonade",
+     "price": "$4.80",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Raspberry Lemonade",
+     "price": "$4.80",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cold Apple Cider",
+     "price": "$3.55",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "US locations",
+   "address": "Restaurants across the US",
+   "hours": "See thecheesecakefactory.com for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "The Cheesecake Factory is an American restaurant chain known for its very large menu and its cheesecake bakery."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (Aug 2026 capture)",
+    "url": "https://realmenuprices.com/the-cheesecake-factory-menu-prices/"
+   },
+   {
+    "what": "logo (Wikimedia Commons)",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Cheesecake_Factory_(logo).svg"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://realmenuprices.com/the-cheesecake-factory-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://realmenuprices.com/the-cheesecake-factory-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://realmenuprices.com/the-cheesecake-factory-menu-prices/"
+   }
+  ],
+  "missing": [
+   "product photos",
+   "full location list",
+   "hero photo"
+  ]
+ }
+}

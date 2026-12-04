@@ -1,0 +1,305 @@
+{
+  "id": "zed",
+  "domain": "ai-products",
+  "name": "Zed",
+  "country": "United States",
+  "site": "https://zed.dev/",
+  "blurb": "Zed is a minimal code editor crafted for speed and collaboration with humans and AI.",
+  "mode": "assistant",
+  "verified": "yes",
+  "note": "Screened 2026-12-01 bot UA: zed.dev 200 (heavy SPA, needs domcontentloaded), /pricing 200, /download 200. Own CDN images.zed.dev originals up to 5760x3240.",
+  "theme": {
+    "bg": "#F7F7F4",
+    "ink": "#16181D",
+    "mute": "#5C6066",
+    "line": "#E7E8E5",
+    "card": "#FFFFFF",
+    "accent": "#1348DC",
+    "accentFg": "#FFFFFF",
+    "navBg": "#F7F7F4",
+    "navInk": "#16181D",
+    "heroBg": "#F0F1EE",
+    "heroInk": "#16181D",
+    "radius": "12px",
+    "font": "'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif",
+    "headFont": "'IBM Plex Serif', Georgia, 'Times New Roman', serif",
+    "headWeight": "400"
+  },
+  "logo": {
+    "text": "Zed",
+    "image": "/brandlogos/zed.webp"
+  },
+  "hero": {
+    "headline": "Tools for building software together",
+    "sub": "Zed is a minimal code editor crafted for speed and collaboration with humans and AI.",
+    "cta": "Download Now",
+    "ctaPage": "download",
+    "cta2": "Get Started",
+    "cta2Page": "plans",
+    "image": "/brandimg/zed/hero-review.webp",
+    "imageH": 340,
+    "imageFit": "cover"
+  },
+  "home": {
+    "layout": "rows",
+    "featuresTitle": "A code forge built for agents"
+  },
+  "nav": [
+    {
+      "label": "Pricing",
+      "page": "plans",
+      "go": "plans"
+    },
+    {
+      "label": "Open Tech",
+      "page": "safety",
+      "go": "safety"
+    },
+    {
+      "label": "Download",
+      "page": "download",
+      "go": "download"
+    }
+  ],
+  "app": {
+    "product": "Zed",
+    "space": "Zed",
+    "membersLabel": "Members",
+    "prefix": "",
+    "composer": "Ask Zed to review your agent's work",
+    "models": [
+      {
+        "name": "GPT-6 Luna",
+        "note": "Zed hosted model"
+      }
+    ],
+    "prompts": [
+      "Code Review",
+      "Edit Predictions",
+      "Remote Development",
+      "Multibuffer Editing"
+    ],
+    "groups": [
+      {
+        "label": "Recent",
+        "channels": [
+          {
+            "name": "delta",
+            "label": "Delta",
+            "topic": "A code forge built for agents",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "What is Delta?",
+                "time": ""
+              },
+              {
+                "author": "Zed",
+                "role": "",
+                "text": "Ship code with confidence again. Give your team the context behind your agents' work.",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "deltadb",
+            "label": "DeltaDB",
+            "topic": "Code and context together",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "How does DeltaDB store my work?",
+                "time": ""
+              },
+              {
+                "author": "Zed",
+                "role": "",
+                "text": "DeltaDB stores code and conversations together in a causal history, so your team can see what changed and why.",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "review",
+            "label": "Review in Context",
+            "topic": "Feedback stays anchored",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "Where does my review feedback live?",
+                "time": ""
+              },
+              {
+                "author": "Zed",
+                "role": "",
+                "text": "Comment on the conversation or any line of code. Your feedback stays anchored as the work evolves.",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "anywhere",
+            "label": "Pick Up Work on Any Machine",
+            "topic": "Desktop, web, and cloud runners",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "Can I pick up a thread on another machine?",
+                "time": ""
+              },
+              {
+                "author": "Zed",
+                "role": "",
+                "text": "Your thread stays synchronized as you move between desktop, web, and cloud runners.",
+                "time": ""
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": []
+  },
+  "features": [
+    {
+      "title": "Share Agents Instead of Diffs",
+      "body": "Invite teammates into the same thread to review, comment, and work alongside the agent in real time.",
+      "v": true,
+      "image": "/brandimg/zed/share-agents.webp"
+    },
+    {
+      "title": "Keep Code and Context Together with DeltaDB",
+      "body": "DeltaDB stores code and conversations together in a causal history, so your team can see what changed and why.",
+      "v": true,
+      "image": "/brandimg/zed/deltadb.webp"
+    },
+    {
+      "title": "Pick Up Work on Any Machine",
+      "body": "Your thread stays synchronized as you move between desktop, web, and cloud runners.",
+      "v": true,
+      "image": "/brandimg/zed/any-machine.webp"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Personal",
+      "price": "Free",
+      "per": "forever",
+      "blurb": "The next-generation code editor. Free forever.",
+      "feats": [
+        "Fast performance",
+        "Multiplayer collaboration",
+        "Weekly releases"
+      ],
+      "cta": "Download Now"
+    },
+    {
+      "name": "Pro",
+      "price": "$10",
+      "per": "per month",
+      "blurb": "The next-generation code editor + AI. Supercharge your development.",
+      "feats": [
+        "Zed-hosted AI models",
+        "Unlimited edit predictions",
+        "$5 monthly token credits"
+      ],
+      "cta": "Get Started",
+      "hot": true
+    },
+    {
+      "name": "Business",
+      "price": "$30",
+      "per": "per seat, per month",
+      "blurb": "The editor your team loves, with the org-level controls you need.",
+      "feats": [
+        "Org-wide controls over AI features",
+        "Data sharing policies",
+        "Unified billing across every seat"
+      ],
+      "cta": "Get started"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Agent Client Protocol",
+      "a": "Connect any client to any agent."
+    },
+    {
+      "q": "GPUI",
+      "a": "A fast, GPU-accelerated UI framework for Rust."
+    },
+    {
+      "q": "Tree-sitter",
+      "a": "Incremental parsing for programming languages."
+    },
+    {
+      "q": "Zed",
+      "a": "A minimal code editor crafted for speed and collaboration with humans and AI."
+    }
+  ],
+  "communities": [],
+  "download": [
+    {
+      "platform": "macOS",
+      "note": "Version 1.30.2, November 25, 2026. Requires version 12.0 or later."
+    },
+    {
+      "platform": "Linux",
+      "note": "Check other ways to install Zed on Linux."
+    },
+    {
+      "platform": "Windows",
+      "note": "Available for macOS, Linux, and Windows."
+    }
+  ],
+  "about": {
+    "title": "Open technologies",
+    "body": "We build and maintain open technologies that the wider developer ecosystem relies on."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Home: hero 'Tools for building software together', Delta feature copy, open tech (ACP/GPUI/Tree-sitter)",
+        "url": "https://zed.dev/"
+      },
+      {
+        "what": "Pricing: Personal free forever, Pro $10/mo, Business $30/seat/mo with real plan copy and FAQ",
+        "url": "https://zed.dev/pricing"
+      },
+      {
+        "what": "Download: version 1.30.2 (November 25, 2026), macOS 12.0+, Linux, Windows",
+        "url": "https://zed.dev/download"
+      },
+      {
+        "what": "Hero: Delta review thread UI (delta-public-beta thumbnail, 5760x3240 original)",
+        "url": "https://images.zed.dev/blog/delta-public-beta/thumbnail.webp"
+      },
+      {
+        "what": "Feature art: introducing-delta tree (5760x3240), cloud-runners picker (5400x2700), clouds (5400x2700)",
+        "url": "https://images.zed.dev/blog/introducing-delta/xanadu-thumb.webp"
+      },
+      {
+        "what": "Zed Z icon (brand blue #084CCF)",
+        "url": "https://zed.dev/_next/static/media/logo_icon.0-tj1lufhpk1c.webp"
+      },
+      {
+        "what": "Fidelity: accent #1348DC from zed.dev --color-accent-blue; ink/mute from --color-offgray scale; font = IBM Plex Sans (site-served @font-face) with system fallbacks; structure mirrors zed.dev home/pricing/download + editor agent-panel UI",
+        "url": "https://zed.dev/"
+      },
+      {
+        "what": "Fonts: IBM Plex Sans Regular and IBM Plex Serif Variable woff2, unmodified from the site, with the SIL OFL 1.1 text (public/brandfonts/zed/). Body is IBM Plex Sans; the home h1 uses IBM Plex Serif italic (class font-plex-serif).",
+        "url": "https://zed.dev/"
+      }
+    ],
+    "missing": [
+      "Fonts not shipped: Lilex (code mono) and iA Writer Quattro S (used in editor demos only; not part of this template)."
+    ]
+  }
+}

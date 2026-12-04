@@ -1,0 +1,441 @@
+{
+ "id": "puregym",
+ "kind": "gym",
+ "name": "PureGym",
+ "country": "United Kingdom",
+ "site": "https://www.puregym.com",
+ "blurb": "24 hour gyms across the UK with no contract, group classes included at most gyms and three membership tiers.",
+ "verified": "partial",
+ "note": "Class names, descriptions and photos from puregym.com/classes. Membership tiers, prices and features from the Aberdeen Kittybrewster page on puregym.com/gyms; prices differ by gym. Gym names, addresses and starting prices from puregym.com/gyms. Class timetables are not published on the site and are left out.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#212121",
+  "mute": "#5f6368",
+  "line": "#e3e5e8",
+  "card": "#ffffff",
+  "accent": "#00999e",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#212121",
+  "heroBg": "#f3f6f6",
+  "heroInk": "#231f20",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Inter, system-ui, sans-serif",
+  "headFont": "Poppins, Inter, system-ui, sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "PureGym",
+  "image": "/brandlogos/puregym.svg"
+ },
+ "hero": {
+  "headline": "Be part of the UK's biggest fitness class community",
+  "sub": "Choose from a wide range of fitness classes to suit every ability and every goal. Book your spot with the PureGym app.",
+  "cta": "Explore classes",
+  "cta2": "Memberships",
+  "image": "/brandimg/puregym/hero.webp"
+ },
+ "stats": [
+  {
+   "label": "Gyms",
+   "value": "497",
+   "sub": "Listed on puregym.com/gyms"
+  },
+  {
+   "label": "Class formats",
+   "value": "21",
+   "sub": "On the classes page"
+  },
+  {
+   "label": "Contract",
+   "value": "None",
+   "sub": "Cancel any time"
+  }
+ ],
+ "features": [
+  {
+   "title": "No contract",
+   "body": "All plans have no contract. Cancel any time.",
+   "icon": "check"
+  },
+  {
+   "title": "Classes included",
+   "body": "Classes are included at most gyms. Core members book 8 days in advance and Plus members 14 days.",
+   "icon": "layers"
+  },
+  {
+   "title": "Multi-gym access",
+   "body": "Plus gives access to all PureGyms that are the same price or lower than your home gym.",
+   "icon": "globe"
+  },
+  {
+   "title": "Bring a guest",
+   "body": "Plus members can visit their home gym with a nominated friend up to 4 times a month.",
+   "icon": "box"
+  }
+ ],
+ "items": [
+  {
+   "name": "Strength",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Our Strength classes, held in a dedicated functional training space, are designed to build full body strength through circuit style workouts inspired by exercises similar to Hyrox and CrossFit.",
+   "price": "",
+   "image": "/brandimg/puregym/01-strength.webp",
+   "v": true
+  },
+  {
+   "name": "Mind",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Our new Mind classes are designed to improve flexibility, mobility, stability, and strength while improving mind-body connection and wellbeing.",
+   "price": "",
+   "image": "/brandimg/puregym/02-mind.webp",
+   "v": true
+  },
+  {
+   "name": "Ride",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "If traditional spin classes aren't your style, our Ride class provides an alternative indoor cycling experience with high-intensity interval training.",
+   "price": "",
+   "image": "/brandimg/puregym/03-ride.webp",
+   "v": true
+  },
+  {
+   "name": "Step",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "For both beginners and advanced steppers this great cardio workout is choreographed.",
+   "price": "",
+   "image": "/brandimg/puregym/04-step.webp",
+   "v": true
+  },
+  {
+   "name": "Circuits",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "If you're looking for a high intensity workout that will help tone your body and shed fat, this is a great class to attend.",
+   "price": "",
+   "image": "/brandimg/puregym/05-circuits.webp",
+   "v": true
+  },
+  {
+   "name": "Pilates",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "A system of physical conditioning involving low-impact exercises and stretches designed to strengthen muscles of the torso and often performed using specialised equipment.",
+   "price": "",
+   "image": "/brandimg/puregym/06-pilates.webp",
+   "v": true
+  },
+  {
+   "name": "Zumba",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "It's time to ditch the dull routines and join the party with this fusion of Latin international rhythms and easy-to-follow moves.",
+   "price": "",
+   "image": "/brandimg/puregym/07-zumba.webp",
+   "v": true
+  },
+  {
+   "name": "Burn",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Get ready to transform your fitness with our Burn class, including full-body exercises designed to push you to your limit and deliver powerful results!",
+   "price": "",
+   "image": "/brandimg/puregym/08-burn.webp",
+   "v": true
+  },
+  {
+   "name": "Cycle",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Get ready to burn calories and boost your fitness level in this moderate to high intensity class, which is sometimes referred to as 'spin'.",
+   "price": "",
+   "image": "/brandimg/puregym/09-cycle.webp",
+   "v": true
+  },
+  {
+   "name": "Combat",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Combat is a cardio class inspired by martial arts where you can punch, kick and strike your way through a total body workout to motivating music.",
+   "price": "",
+   "image": "/brandimg/puregym/10-combat.webp",
+   "v": true
+  },
+  {
+   "name": "Running Club",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Joining a running club is more than just a way to boost your fitness - it's an opportunity to connect with a team of supportive, like-minded people.",
+   "price": "",
+   "image": "/brandimg/puregym/11-running-club.webp",
+   "v": true
+  },
+  {
+   "name": "Lift",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Lift is a weight training class which helps you to get the benefits of weightlifting in the comfort of our studios.",
+   "price": "",
+   "image": "/brandimg/puregym/12-lift.webp",
+   "v": true
+  },
+  {
+   "name": "Yoga",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Experience mind and body connection through a series of disciplined physical postures, breathing exercises and relaxation.",
+   "price": "",
+   "image": "/brandimg/puregym/13-yoga.webp",
+   "v": true
+  },
+  {
+   "name": "Glutes, Legs and Core",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Our new GLC (Glutes, Legs, and Core) class offers a modern twist on the classic Legs, Bums, and Tums workout, specifically designed to tone and define these key muscle groups.",
+   "price": "",
+   "image": "/brandimg/puregym/14-glutes-legs-and-core.webp",
+   "v": true
+  },
+  {
+   "name": "Hyrox",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Hyrox is a fitness competition that combines 8 x 1km runs with eight functional workout stations.",
+   "price": "",
+   "image": "/brandimg/puregym/15-hyrox.webp",
+   "v": true
+  },
+  {
+   "name": "Pump",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "If you're looking to tone up, build muscle or burn fat, this Pump class using weights will give you an all over, total body workout.",
+   "price": "",
+   "image": "/brandimg/puregym/16-pump.webp",
+   "v": true
+  },
+  {
+   "name": "Aerobics",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Join the party with this energetic, upbeat aerobics class - a great workout designed to suit all fitness levels.",
+   "price": "",
+   "image": "/brandimg/puregym/17-aerobics.webp",
+   "v": true
+  },
+  {
+   "name": "Get Started",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Our Get Started sessions are more than just an induction.",
+   "price": "",
+   "image": "/brandimg/puregym/18-get-started.webp",
+   "v": true
+  },
+  {
+   "name": "HIIT",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Our high energy HIIT class will build your athletic fitness and have you sweating whilst developing your speed, balance and agility using bodyweight exercises!",
+   "price": "",
+   "image": "/brandimg/puregym/19-hiit.webp",
+   "v": true
+  },
+  {
+   "name": "Core",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "If you're looking to strengthen your core, improve posture or work on your abs, this class is perfect.",
+   "price": "",
+   "image": "/brandimg/puregym/20-core.webp",
+   "v": true
+  },
+  {
+   "name": "Hybrid",
+   "kind": "Classes",
+   "meta": "Included with membership at most gyms",
+   "desc": "Get ready to train with purpose. Hybrid is our race style conditioning class that blends high intensity intervals, sled pushes and pulls, carries and erg work to build strength, speed and resilience - all in one time-efficient session.",
+   "price": "",
+   "image": "/brandimg/puregym/21-hybrid.webp",
+   "v": true
+  }
+ ],
+ "itemLabels": {
+  "list": "Classes",
+  "one": "Class",
+  "cta": "View class"
+ },
+ "groups": [
+  "Classes"
+ ],
+ "plans": [
+  {
+   "name": "Off-Peak",
+   "price": "£19.99",
+   "per": "per month at Aberdeen Kittybrewster",
+   "blurb": "Limited access hours.",
+   "feats": [
+    "Limited access hours",
+    "Book classes 8 days in advance",
+    "Joining fee £10"
+   ],
+   "v": true,
+   "cta": "Join now"
+  },
+  {
+   "name": "Core",
+   "price": "£24.99",
+   "per": "per month at Aberdeen Kittybrewster",
+   "blurb": "Access the gym anytime.",
+   "feats": [
+    "Access the gym anytime",
+    "Book classes 8 days in advance",
+    "Joining fee £10"
+   ],
+   "v": true,
+   "cta": "Join now"
+  },
+  {
+   "name": "Plus",
+   "price": "£32.99",
+   "per": "per month at Aberdeen Kittybrewster",
+   "blurb": "Everything in Core, plus multi-gym access.",
+   "feats": [
+    "Multi-gym Access",
+    "Book classes 14 days in advance",
+    "Bring a guest up to 4 times a month",
+    "Freeze your membership any time",
+    "Unlimited flavoured water with vitamins",
+    "Discounts on top brands"
+   ],
+   "v": true,
+   "cta": "Join now",
+   "hot": true,
+   "badge": "Best value"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is there a contract?",
+   "a": "No. All plans have no contract and you can cancel any time."
+  },
+  {
+   "q": "How far ahead can I book classes?",
+   "a": "Core and Off-Peak members can book 8 days in advance and Plus members 14 days. Members under 18 cannot book classes."
+  },
+  {
+   "q": "What are the Off-Peak hours?",
+   "a": "At Aberdeen Kittybrewster, Monday to Friday 00:00 to 15:30 and 20:30 to 23:59, and all day on Saturday and Sunday. Off-Peak times can vary at other gyms."
+  },
+  {
+   "q": "Can I bring a guest?",
+   "a": "Plus members can visit their home gym with a nominated friend at no extra cost up to 4 times a month. Friends can only visit at the same time as the Plus member."
+  }
+ ],
+ "about": {
+  "title": "Be part of the UK's biggest fitness class community",
+  "body": "PureGym runs 24 hour gyms across the UK. Choose from a wide range of fitness classes to suit every ability and every goal."
+ },
+ "locations": [
+  {
+   "name": "Aberdeen Kittybrewster",
+   "address": "Kittybrewster Retail Park, Bedford Road, AB24 3LJ",
+   "hours": "Open 24 hours, 7 days · from £19.99 a month"
+  },
+  {
+   "name": "Birmingham City Centre",
+   "address": "Fiveways Entertainment, Centre, B15 1DA",
+   "hours": "Open 24 hours, 7 days · from £17.99 a month"
+  },
+  {
+   "name": "Bristol Harbourside",
+   "address": "Explore Lane, BS1 5TY",
+   "hours": "Open 24 hours, 7 days · from £20.99 a month"
+  },
+  {
+   "name": "Cardiff Central",
+   "address": "Stadium Plaza, Wood Street, CF10 1LA",
+   "hours": "Open 24 hours, 7 days · from £19.99 a month"
+  },
+  {
+   "name": "Edinburgh Quartermile",
+   "address": "Quartermile One, 15 Lauriston Place, EH3 9EN",
+   "hours": "Open 24 hours, 7 days · from £26.99 a month"
+  },
+  {
+   "name": "Glasgow Bath Street",
+   "address": "140 Bath Street, G2 3ER",
+   "hours": "Open 24 hours, 7 days · from £16.99 a month"
+  },
+  {
+   "name": "Leeds Bramley",
+   "address": "Elmfield Way, Bramley, LS13 4UD",
+   "hours": "Open 24 hours, 7 days · from £25.99 a month"
+  },
+  {
+   "name": "Liverpool Brunswick",
+   "address": "Sefton Street, L8 5SN",
+   "hours": "Open 24 hours, 7 days · from £18.99 a month"
+  },
+  {
+   "name": "Manchester Cheetham Hill Retail Park",
+   "address": "Unit C, Cheetham Hill Retail Park, Cheetham Hill Road, M8 8BB",
+   "hours": "Open 24 hours, 7 days · from £16.99 a month"
+  },
+  {
+   "name": "Newcastle Eldon Garden",
+   "address": "Eldon Garden Shopping Centre, Percy Street, NE1 7RA",
+   "hours": "Open 24 hours, 7 days · from £16.99 a month"
+  },
+  {
+   "name": "Sheffield City Centre South",
+   "address": "9-15 Manton Street, Sheaf Gardens, S2 4BA",
+   "hours": "Open 24 hours, 7 days · from £20.99 a month"
+  }
+ ],
+ "assets": {
+  "sources": [
+   {
+    "what": "class names, descriptions, photos, hero",
+    "url": "https://www.puregym.com/classes/"
+   },
+   {
+    "what": "gym names, addresses, starting prices",
+    "url": "https://www.puregym.com/gyms/"
+   },
+   {
+    "what": "membership tiers, prices, features, opening hours",
+    "url": "https://www.puregym.com/gyms/aberdeen-kittybrewster/"
+   },
+   {
+    "what": "UK site: header nav labels Find a gym, Equipment & Facilities, Join now; text #212121; Inter body and Poppins headings (computed font-family); accent #00999e is the logo dot fill",
+    "url": "https://www.puregym.com/"
+   }
+  ],
+  "missing": [
+   "Class timetables: not published on the site",
+   "Fonts Inter and Poppins (OFL) shipped in public/brandfonts/puregym",
+   "Nav label Equipment & Facilities has no screen here so it is hidden",
+   "The UK site's logo is inline SVG with currentColor, drawn white on its teal hero by CSS; no light logo file is served, so the dark logo file is used on a white nav",
+   "UK header is transparent over a teal gradient hero (#00999d to #17575b) with a Menu button and a light-teal Join pill (#bbe1e2); not mirrored"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Find a gym",
+   "go": "clubs"
+  },
+  {
+   "label": "Equipment & Facilities",
+   "go": "equipment"
+  }
+ ]
+}

@@ -1,0 +1,392 @@
+{
+ "id": "contabo",
+ "domain": "hosting",
+ "name": "Contabo",
+ "country": "Germany",
+ "site": "https://contabo.com/en/vps/",
+ "blurb": "Cloud VPS provider with Core and Performance VPS plans and unlimited traffic.",
+ "verified": "partial",
+ "note": "Prices in USD per month as listed on contabo.com/en/vps 2026-12-01 for the first 24 months.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#111010",
+  "mute": "#2d343d",
+  "line": "#e7ecf1",
+  "card": "#f2f3f7",
+  "accent": "#246db7",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#111010",
+  "heroBg": "#f2f3f7",
+  "heroInk": "#000000",
+  "radius": "16px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Inter"
+ },
+ "logo": {
+  "text": "Contabo",
+  "image": "/brandlogos/contabo.svg"
+ },
+ "nav": [
+  {
+   "label": "Core VPS",
+   "go": "dept-0"
+  },
+  {
+   "label": "Use cases",
+   "go": "dept-1"
+  },
+  {
+   "label": "Help",
+   "go": "support"
+  }
+ ],
+ "hero": {
+  "headline": "Core VPS",
+  "sub": "The Best Value Cloud VPS on Earth",
+  "cta": "Get Started",
+  "ctaGo": "dept-0"
+ },
+ "departments": [
+  {
+   "title": "Core VPS",
+   "items": [
+    {
+     "name": "Cloud VPS 4",
+     "price": "$5.28",
+     "desc": "Regular price $6.60 / month",
+     "v": true,
+     "per": "/ month, for the first 24 months",
+     "specs": [
+      {
+       "k": "Cores",
+       "v": "4 vCPU Cores"
+      },
+      {
+       "k": "Memory",
+       "v": "8 GB RAM"
+      },
+      {
+       "k": "Storage",
+       "v": "100 GB SSD"
+      },
+      {
+       "k": "Snapshots",
+       "v": "1 Snapshot"
+      },
+      {
+       "k": "Port Speeds",
+       "v": "200 Mbit/s Port"
+      },
+      {
+       "k": "Traffic",
+       "v": "Unlimited Traffic"
+      }
+     ],
+     "features": [
+      "4 vCPU Cores",
+      "8 GB RAM",
+      "100 GB SSD",
+      "1 Snapshot",
+      "200 Mbit/s Port",
+      "Unlimited Traffic",
+      "Free Firewall & DDoS Protection"
+     ],
+     "cta": "Get Started"
+    },
+    {
+     "name": "Cloud VPS 6",
+     "price": "$7.20",
+     "desc": "Regular price $9.00 / month",
+     "v": true,
+     "per": "/ month, for the first 24 months",
+     "specs": [
+      {
+       "k": "Cores",
+       "v": "6 vCPU Cores"
+      },
+      {
+       "k": "Memory",
+       "v": "12 GB RAM"
+      },
+      {
+       "k": "Storage",
+       "v": "200GB SSD / 100GB NVMe"
+      },
+      {
+       "k": "Snapshots",
+       "v": "2 Snapshots"
+      },
+      {
+       "k": "Port Speeds",
+       "v": "300 Mbit/s Port"
+      },
+      {
+       "k": "Traffic",
+       "v": "Unlimited Traffic"
+      }
+     ],
+     "features": [
+      "6 vCPU Cores",
+      "12 GB RAM",
+      "200GB SSD / 100GB NVMe",
+      "2 Snapshots",
+      "300 Mbit/s Port",
+      "Unlimited Traffic",
+      "Free Firewall & DDoS Protection"
+     ],
+     "cta": "Get Started"
+    },
+    {
+     "name": "Cloud VPS 8",
+     "price": "$13.44",
+     "desc": "Regular price $16.80 / month",
+     "v": true,
+     "per": "/ month, for the first 24 months",
+     "specs": [
+      {
+       "k": "Cores",
+       "v": "8 vCPU Cores"
+      },
+      {
+       "k": "Memory",
+       "v": "24 GB RAM"
+      },
+      {
+       "k": "Storage",
+       "v": "300GB SSD / 150GB NVMe"
+      },
+      {
+       "k": "Snapshots",
+       "v": "3 Snapshots"
+      },
+      {
+       "k": "Port Speeds",
+       "v": "600 Mbit/s Port"
+      },
+      {
+       "k": "Traffic",
+       "v": "Unlimited Traffic"
+      }
+     ],
+     "features": [
+      "8 vCPU Cores",
+      "24 GB RAM",
+      "300GB SSD / 150GB NVMe",
+      "3 Snapshots",
+      "600 Mbit/s Port",
+      "Unlimited Traffic",
+      "Free Firewall & DDoS Protection"
+     ],
+     "cta": "Get Started"
+    },
+    {
+     "name": "Cloud VPS 12",
+     "price": "$24.00",
+     "desc": "Regular price $30.00 / month",
+     "v": true,
+     "per": "/ month, for the first 24 months",
+     "specs": [
+      {
+       "k": "Cores",
+       "v": "12 vCPU Cores"
+      },
+      {
+       "k": "Memory",
+       "v": "48 GB RAM"
+      },
+      {
+       "k": "Storage",
+       "v": "400GB SSD / 200GB NVMe"
+      },
+      {
+       "k": "Snapshots",
+       "v": "3 Snapshots"
+      },
+      {
+       "k": "Port Speeds",
+       "v": "800 Mbit/s Port"
+      },
+      {
+       "k": "Traffic",
+       "v": "Unlimited Traffic"
+      }
+     ],
+     "features": [
+      "12 vCPU Cores",
+      "48 GB RAM",
+      "400GB SSD / 200GB NVMe",
+      "3 Snapshots",
+      "800 Mbit/s Port",
+      "Unlimited Traffic",
+      "Free Firewall & DDoS Protection"
+     ],
+     "cta": "Get Started"
+    },
+    {
+     "name": "Cloud VPS 16",
+     "price": "$35.60",
+     "desc": "Regular price $44.50 / month",
+     "v": true,
+     "per": "/ month, for the first 24 months",
+     "specs": [
+      {
+       "k": "Cores",
+       "v": "16 vCPU Cores"
+      },
+      {
+       "k": "Memory",
+       "v": "64 GB RAM"
+      },
+      {
+       "k": "Storage",
+       "v": "500GB SSD / 250GB NVMe"
+      },
+      {
+       "k": "Snapshots",
+       "v": "3 Snapshots"
+      },
+      {
+       "k": "Port Speeds",
+       "v": "1 Gbit/s Port"
+      },
+      {
+       "k": "Traffic",
+       "v": "Unlimited Traffic"
+      }
+     ],
+     "features": [
+      "16 vCPU Cores",
+      "64 GB RAM",
+      "500GB SSD / 250GB NVMe",
+      "3 Snapshots",
+      "1 Gbit/s Port",
+      "Unlimited Traffic",
+      "Free Firewall & DDoS Protection"
+     ],
+     "cta": "Get Started"
+    },
+    {
+     "name": "Cloud VPS 18",
+     "price": "$47.04",
+     "desc": "Regular price $58.80 / month",
+     "v": true,
+     "per": "/ month, for the first 24 months",
+     "specs": [
+      {
+       "k": "Cores",
+       "v": "18 vCPU Cores"
+      },
+      {
+       "k": "Memory",
+       "v": "96 GB RAM"
+      },
+      {
+       "k": "Storage",
+       "v": "600GB SSD / 300GB NVMe"
+      },
+      {
+       "k": "Snapshots",
+       "v": "3 Snapshots"
+      },
+      {
+       "k": "Port Speeds",
+       "v": "1 Gbit/s Port"
+      },
+      {
+       "k": "Traffic",
+       "v": "Unlimited Traffic"
+      }
+     ],
+     "features": [
+      "18 vCPU Cores",
+      "96 GB RAM",
+      "600GB SSD / 300GB NVMe",
+      "3 Snapshots",
+      "1 Gbit/s Port",
+      "Unlimited Traffic",
+      "Free Firewall & DDoS Protection"
+     ],
+     "cta": "Get Started"
+    }
+   ],
+   "blurb": "The Best Value Cloud VPS on Earth"
+  },
+  {
+   "title": "Use cases",
+   "items": [
+    {
+     "name": "VPS for Web Hosting and CMS",
+     "price": "",
+     "desc": "WordPress sites, Joomla installs, Drupal builds, and static-site stacks run reliably on Core VPS. Plans from 8 GB RAM and 100 GB storage handle multiple sites with room to grow, and your server stays stable through traffic peaks with 99.9% uptime.",
+     "v": false
+    },
+    {
+     "name": "Private Email and File Server VPS",
+     "price": "",
+     "desc": "Self-hosted email stacks like Mailcow, Mail-in-a-Box, and Postfix run well on Core VPS plans with 12 to 24 GB RAM. The same applies to Nextcloud, Seafile, and Samba file servers. Reliable uptime, predictable resources, and full root access.",
+     "v": false
+    },
+    {
+     "name": "Backup, Archive, and Storage VPS",
+     "price": "",
+     "desc": "Core VPS plans include the option to double capacity through Storage Extension, up to 1.2 TB on the top tier. Backup jobs, off-site archives, and cold-storage workloads benefit most from storage capacity and stable bandwidth.",
+     "v": false
+    },
+    {
+     "name": "VPS for Development Environments",
+     "price": "",
+     "desc": "Use Core VPS for a feature branch, a staging environment, or a CI/CD runner. Custom images, cloud-init, and SSH keys keep setup simple. Low prices mean dev teams can run more environments in parallel rather than spending on unnecessary hardware.",
+     "v": false
+    }
+   ],
+   "blurb": "Cloud VPS Built for what Your Workload Actually Needs"
+  }
+ ],
+ "about": {
+  "title": "About Contabo",
+  "body": "With over two decades in the business, we've built a reputation that speaks for itself. 300,000+ customers worldwide, 575,000+ servers running, 23 years in business."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Cloud VPS 4 to 18 prices, specs, use cases, copy",
+    "url": "https://contabo.com/en/vps/"
+   },
+   {
+    "what": "Logo: the site's own served file contabo-logo-2.svg, unedited",
+    "url": "https://cdn.contabo.com/contabo-logo-2.svg"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01: page bg #ffffff, text #111010, h1 #000000, secondary text #2d343d, panels #f2f3f7, border #e7ecf1, dark footer #323c46, buttons #246db7 text #ffffff radius 24px, other buttons #0a78c3; Inter 400-800",
+    "url": "https://contabo.com/en/vps/"
+   },
+   {
+    "what": "Font files Inter v12 400/600/700 woff2 served by contabo.com, copied unmodified to public/brandfonts/contabo with the OFL text",
+    "url": "https://contabo.com/assets/fonts/inter-v12/inter-v12-400.fb8fc54f.woff2"
+   }
+  ],
+  "missing": [
+   "no photo: the VPS page has no product photos",
+   "prices shown are the site's price for the first 24 months; the regular prices are in each item's description",
+   "only the Core VPS tab is built; Performance VPS, Max Performance VPS and VPS with Auto Backup tabs are not",
+   "the storage line of Cloud VPS 4 reads 100 GB SSD on the page; the others list SSD and NVMe",
+   "nav uses the page's own sections plus Help"
+  ]
+ },
+ "support": {
+  "title": "Help",
+  "faq": [
+   {
+    "q": "What comes with every Core VPS plan?",
+    "a": "DDoS protection, Firewall, dedicated IPv4 and IPv6, and the Customer Control Panel come standard, with Auto Backup as an affordable Add-On."
+   },
+   {
+    "q": "Are there hidden costs?",
+    "a": "One monthly price covers the resources, the network, and the platform. Save even more with long-term subscriptions. Setup Fees apply to selected plans."
+   }
+  ]
+ }
+}

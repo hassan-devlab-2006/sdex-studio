@@ -1,0 +1,262 @@
+{
+  "id": "cohere",
+  "domain": "ai-products",
+  "name": "Cohere",
+  "country": "Canada",
+  "site": "https://cohere.com/",
+  "blurb": "Cohere builds powerful models and AI solutions enabling enterprises to automate processes, empower employees, and turn fragmented data into actionable insights.",
+  "mode": "agent",
+  "verified": "yes",
+  "note": "Screened 2026-12-01 bot UA: cohere.com 200, Sanity CDN images downloadable at 720px+, logo.svg served. North Agents UI and Model Vault UI captured from home page featured graphics.",
+  "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#152717",
+    "mute": "#5C6B62",
+    "line": "#E4E2DB",
+    "card": "#F7F6F2",
+    "accent": "#355146",
+    "accentFg": "#FFFFFF",
+    "navBg": "#FFFFFF",
+    "navInk": "#152717",
+    "heroBg": "#F0EEE9",
+    "heroInk": "#152717",
+    "radius": "12px",
+    "font": "'CohereText', 'Unica77 Cohere Web', Inter, Arial, ui-sans-serif, system-ui, sans-serif",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "'CohereText', 'Unica77 Cohere Web', Inter, Arial, ui-sans-serif, system-ui, sans-serif",
+    "headFont": "'CohereHeadline', 'CohereText', Inter, Arial, sans-serif",
+    "headWeight": "400"
+  },
+  "logo": {
+    "text": "Cohere",
+    "image": "/brandlogos/cohere.svg",
+    "wide": true,
+    "ratio": 5.9
+  },
+  "hero": {
+    "headline": "Your AI. Your rules.",
+    "sub": "North by Cohere is a complete agentic enterprise AI platform that you control and deploy on your terms.",
+    "cta": "Explore North",
+    "ctaPage": "agents",
+    "cta2": "See deployment options",
+    "cta2Page": "safety",
+    "image": "/brandimg/cohere/north-ui.webp",
+    "imageH": 340,
+    "imageFit": "cover"
+  },
+  "home": {
+    "layout": "cards"
+  },
+  "nav": [
+    {
+      "label": "Products",
+      "page": "agents",
+      "go": "agents"
+    },
+    {
+      "label": "Research",
+      "page": "safety",
+      "go": "safety"
+    }
+  ],
+  "app": {
+    "product": "North",
+    "space": "North",
+    "membersLabel": "Members",
+    "prefix": "",
+    "composer": "Message",
+    "tools": [
+      {
+        "name": "Automations",
+        "on": true
+      },
+      {
+        "name": "Sources",
+        "on": true
+      },
+      {
+        "name": "Libraries",
+        "on": false
+      }
+    ],
+    "models": [
+      {
+        "name": "North Mini Code - L",
+        "note": "Chat"
+      },
+      {
+        "name": "Embed v4 - L",
+        "note": "Embed"
+      },
+      {
+        "name": "North Bundle - V2",
+        "note": "Bundle"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Company agents",
+        "channels": [
+          {
+            "name": "seo-content-optimizer",
+            "label": "SEO content optimizer",
+            "topic": "Optimizes content for search engines",
+            "messages": [
+              {
+                "author": "Gan",
+                "role": "",
+                "text": "Optimizes content for search engines",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "email-marketing-specialist",
+            "label": "Email marketing specialist",
+            "topic": "Crafts compelling email campaigns to engage your audience",
+            "messages": [
+              {
+                "author": "Jim",
+                "role": "",
+                "text": "Crafts compelling email campaigns to engage your audience",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "product-descriptor",
+            "label": "Product descriptor",
+            "topic": "Writes clear and concise product descriptions",
+            "messages": [
+              {
+                "author": "Amy",
+                "role": "",
+                "text": "Writes clear and concise product descriptions",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "code-translator",
+            "label": "Code translator",
+            "topic": "Creates clear and concise documentation for any codebase",
+            "messages": [
+              {
+                "author": "Chris",
+                "role": "",
+                "text": "Creates clear and concise documentation for any codebase",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "product-roadmap",
+            "label": "Product Roadmap",
+            "topic": "Answers questions about the product roadmap",
+            "messages": [
+              {
+                "author": "Kate",
+                "role": "",
+                "text": "Answers questions about the product roadmap",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "code-debugging-assistant",
+            "label": "Code debugging assistant",
+            "topic": "Helps you debug code faster",
+            "messages": [
+              {
+                "author": "Shubham",
+                "role": "",
+                "text": "Helps you debug code faster",
+                "time": ""
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": []
+  },
+  "features": [
+    {
+      "title": "North: Enterprise AI Without Compromises",
+      "body": "A fully ownable agentic platform built to bring peak security, intelligence, cost efficiency, and control together.",
+      "v": true,
+      "image": "/brandimg/cohere/north-agents.webp"
+    },
+    {
+      "title": "Model Vault",
+      "body": "Model Vault provides fully-isolated performance inference with end-to-end encryption.",
+      "v": true,
+      "image": "/brandimg/cohere/model-vault.webp"
+    },
+    {
+      "title": "Ada finds the right ingredients for faster, more efficient AI agents",
+      "body": "Trusted by industry leaders and developers worldwide.",
+      "v": true,
+      "image": "/brandimg/cohere/ada.webp"
+    }
+  ],
+  "plans": [],
+  "faq": [
+    {
+      "q": "Private deployments",
+      "a": "On-prem or isolated VPCs."
+    },
+    {
+      "q": "Security",
+      "a": "Protect your data at every stage."
+    },
+    {
+      "q": "Standards",
+      "a": "SOC2, GDPR, CCPA, ISO 27001, Cyber Essentials."
+    }
+  ],
+  "communities": [],
+  "download": [],
+  "about": {
+    "title": "Industry-leading AI security and data protection",
+    "body": "Our platform and models meet rigorous standards across security, availability, processing integrity, confidentiality, and privacy."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Home page: hero, product and model copy, industries, customer stories, security badges",
+        "url": "https://cohere.com/"
+      },
+      {
+        "what": "North Agents UI screenshot (six real agents with authors and versions)",
+        "url": "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/1a41717be695e315b008b080ff3ae9e10c43060c-2720x1120.png"
+      },
+      {
+        "what": "North Agents UI square crop",
+        "url": "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/d6caa02cd2aefe2f9cfa34a2f733cd2b883306b5-1472x1472.png"
+      },
+      {
+        "what": "Model Vault UI screenshot (North Mini Code - L, Embed v4 - L, North Bundle - V2)",
+        "url": "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/3f1db8e99ed4357fec8a099b3efeb067beedbdca-1244x960.png"
+      },
+      {
+        "what": "Cohere logo lockup SVG",
+        "url": "https://cohere.com/logo.svg"
+      },
+      {
+        "what": "Ada customer story featured artwork",
+        "url": "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/355edf263d3fcfb67ccb61fc84b938e5714ba44c-1136x876.png"
+      },
+      {
+        "what": "Fidelity: accent #355146, coral #FF7759, dark #17171C, purple #D18EE2 from cohere.com chunk CSS; font = verbatim stack from cohere.com CSS (CohereText / Unica77 Cohere Web, Inter fallback); structure mirrors cohere.com home + North agents UI",
+        "url": "https://cohere.com/"
+      }
+    ],
+    "missing": [
+      "Font files: CohereText/CohereHeadline (Cohere Variable woff2, custom) and Unica77 Cohere Web (licensed Lineto cut) are served on cohere.com but cannot be embedded by the codegen; closest open match declared in stack: Inter (their own 2nd fallback, SIL OFL)",
+      "Nav labels Solutions: no matching screen, hidden (no stand-in)",
+      "Nav labels Resources, Blog, Company: no matching screen, hidden"
+    ]
+  }
+}

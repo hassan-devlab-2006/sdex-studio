@@ -1,0 +1,322 @@
+{
+ "id": "codecademy",
+ "kind": "education",
+ "name": "Codecademy",
+ "country": "United States",
+ "site": "https://www.codecademy.com",
+ "blurb": "Interactive coding courses, career paths and live bootcamps in programming, data, AI and web development.",
+ "verified": "partial",
+ "note": "Bootcamps, courses and paths from codecademy.com/catalog. Plans, prices and FAQ from codecademy.com/pricing. Homepage statistic from codecademy.com. Courses and paths are shown as text because the catalog lists them without photos.",
+ "theme": {
+  "bg": "#10162F",
+  "ink": "#ffffff",
+  "mute": "#b7bbd0",
+  "line": "#2f3658",
+  "card": "#1D2340",
+  "accent": "#FFD300",
+  "accentFg": "#10162F",
+  "navBg": "#0A0D1C",
+  "navInk": "#ffffff",
+  "heroBg": "#0A0D1C",
+  "heroInk": "#ffffff",
+  "radius": "4px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "Codecademy",
+  "image": "/brandlogos/codecademy.png"
+ },
+ "hero": {
+  "headline": "Develop your skills",
+  "sub": "Build in-demand technical skills for work or a personal project",
+  "cta": "Explore the catalog",
+  "cta2": "Pricing",
+  "image": "/brandimg/codecademy/hero.webp"
+ },
+ "stats": [
+  {
+   "label": "People choosing Codecademy",
+   "value": "50 million",
+   "sub": "To start a new career or advance in their current one"
+  }
+ ],
+ "features": [
+  {
+   "title": "Structured learning",
+   "body": "Find a standalone course for whatever tech topics you'd like to learn, or follow a skill path or career path.",
+   "icon": "layers"
+  },
+  {
+   "title": "Learn by building",
+   "body": "Turn ideas into working prototypes in seconds and edit just by describing what you want.",
+   "icon": "code"
+  },
+  {
+   "title": "Land a job",
+   "body": "Get interview-ready with guided lessons, code challenges, and simulations.",
+   "icon": "check"
+  }
+ ],
+ "items": [
+  {
+   "name": "Building AI applications in the cloud",
+   "kind": "Bootcamp",
+   "meta": "Sohbet Dovranov · Senior Data Scientist @Microsoft · Next cohort starts Dec 15 · With certificate",
+   "desc": "",
+   "price": "",
+   "image": "/brandimg/codecademy/01-building-ai-applications-in-the-cloud.webp",
+   "v": true
+  },
+  {
+   "name": "Building Agentic AI Applications",
+   "kind": "Bootcamp",
+   "meta": "Satyajit Pattnaik · Lead AI and Data Consultant at PALO IT · Next cohort starts Dec 19 · With certificate",
+   "desc": "",
+   "price": "",
+   "image": "/brandimg/codecademy/02-building-agentic-ai-applications.webp",
+   "v": true
+  },
+  {
+   "name": "SQL Zero to Hero",
+   "kind": "Bootcamp",
+   "meta": "Abhishek Gupta · Ex-Data Science Consultant Microsoft · Next cohort starts Dec 19 · With certificate",
+   "desc": "",
+   "price": "",
+   "image": "/brandimg/codecademy/03-sql-zero-to-hero.webp",
+   "v": true
+  },
+  {
+   "name": "Full-Stack Developer",
+   "kind": "Bootcamp",
+   "meta": "Tyler Lemke · Software Engineering Manager and Full-Stack Instructor · Next cohort starts Jan 13 · With certificate",
+   "desc": "",
+   "price": "",
+   "image": "/brandimg/codecademy/04-full-stack-developer.webp",
+   "v": true
+  },
+  {
+   "name": "Data Science with AI",
+   "kind": "Bootcamp",
+   "meta": "Jeff Herman · Senior Data Scientist @ H&R Block · Next cohort starts Jan 16 · With certificate",
+   "desc": "",
+   "price": "",
+   "image": "/brandimg/codecademy/05-data-science-with-ai.webp",
+   "v": true
+  },
+  {
+   "name": "AI at Work: 10x productivity with Claude",
+   "kind": "Bootcamp",
+   "meta": "Yash Thakker · Founder of AISOLO Technologies, AI Entreprenuer · Next cohort starts Feb 2 · With certificate",
+   "desc": "",
+   "price": "",
+   "image": "/brandimg/codecademy/06-ai-at-work-10x-productivity-with-claude.webp",
+   "v": true
+  },
+  {
+   "name": "Introduction to Cybersecurity",
+   "kind": "Free course",
+   "meta": "Beginner friendly · 3 hours",
+   "desc": "Learn about the fast-growing field of cybersecurity and how to protect your data and information from digital attacks.",
+   "price": "",
+   "v": true
+  },
+  {
+   "name": "Full-Stack Engineer",
+   "kind": "Career path",
+   "meta": "Beginner friendly · Includes 51 courses · 150 hours · With professional certification",
+   "desc": "A full-stack engineer can get a project done from start to finish, back-end to front-end.",
+   "price": "",
+   "v": true
+  },
+  {
+   "name": "Code Foundations",
+   "kind": "Skill path",
+   "meta": "Beginner friendly · Includes 5 courses · 4 hours · With certificate",
+   "desc": "Start your programming journey with an introduction to the world of code and basic concepts.",
+   "price": "",
+   "v": true
+  },
+  {
+   "name": "Learn HTML",
+   "kind": "Free course",
+   "meta": "Beginner friendly · 7 hours",
+   "desc": "Start at the beginning by learning HTML basics — an important foundation for building and editing web pages.",
+   "price": "",
+   "v": true
+  },
+  {
+   "name": "Computer Science",
+   "kind": "Career path",
+   "meta": "Beginner friendly · Includes 6 courses · 75 hours · With professional certification",
+   "desc": "Looking for an introduction to the theory behind programming? Master Python while learning data structures, algorithms, and more!",
+   "price": "",
+   "v": true
+  },
+  {
+   "name": "Build a Website with HTML, CSS, and GitHub Pages",
+   "kind": "Skill path",
+   "meta": "Beginner friendly · Includes 9 courses · 14 hours · With certificate",
+   "desc": "Learn the basics of web development to build your own website.",
+   "price": "",
+   "v": true
+  },
+  {
+   "name": "Learn How to Use ChatGPT",
+   "kind": "Free course",
+   "meta": "Beginner friendly · 1 hour",
+   "desc": "Ready to dive into the world of Generative AI? Learn how ChatGPT works, how to use ChatGPT in your everyday life, and how to write effective ChatGPT prompts.",
+   "price": "",
+   "v": true
+  },
+  {
+   "name": "Business Intelligence Data Analyst",
+   "kind": "Career path",
+   "meta": "Beginner friendly · Includes 18 courses · 50 hours · With certificate",
+   "desc": "BI Data Analysts use Python and SQL to query, analyze, and visualize data — and Tableau and Excel to communicate findings.",
+   "price": "",
+   "v": true
+  },
+  {
+   "name": "Analyze Data with SQL",
+   "kind": "Skill path",
+   "meta": "Beginner friendly · Includes 9 courses · 17 hours · With certificate",
+   "desc": "Learn to analyze data with SQL and prepare for technical interviews.",
+   "price": "",
+   "v": true
+  },
+  {
+   "name": "Learn JavaScript",
+   "kind": "Free course",
+   "meta": "Beginner friendly · 15 hours",
+   "desc": "Learn how to use JavaScript — a powerful and flexible programming language for adding website interactivity.",
+   "price": "",
+   "v": true
+  },
+  {
+   "name": "Front-End Engineer",
+   "kind": "Career path",
+   "meta": "Beginner friendly · Includes 34 courses · 115 hours · With professional certification",
+   "desc": "Front-end engineers work closely with designers to make websites beautiful, functional, and fast.",
+   "price": "",
+   "v": true
+  },
+  {
+   "name": "Data and Programming Foundations for AI",
+   "kind": "Skill path",
+   "meta": "Beginner friendly · Includes 9 courses · 39 hours · With certificate",
+   "desc": "Learn the coding, data science, and math you need to get started as a Machine Learning or AI engineer.",
+   "price": "",
+   "v": true
+  }
+ ],
+ "itemLabels": {
+  "list": "Catalog",
+  "one": "Course",
+  "cta": "View details"
+ },
+ "groups": [
+  "Bootcamp",
+  "Free course",
+  "Skill path",
+  "Career path"
+ ],
+ "billing": {
+  "annual": "Billed annually",
+  "monthly": "Billed monthly",
+  "note": ""
+ },
+ "plans": [
+  {
+   "name": "Basic",
+   "price": "$0",
+   "per": "Always free",
+   "monthly": "$0",
+   "monthlyPer": "Always free",
+   "blurb": "Start learning something new with basic access",
+   "feats": [],
+   "cta": "Sign up",
+   "v": true
+  },
+  {
+   "name": "Plus",
+   "price": "$14.99",
+   "per": "a month, billed annually",
+   "monthly": "$29.99",
+   "monthlyPer": "a month, billed monthly",
+   "blurb": "Build in-demand technical skills for work or a personal project",
+   "feats": [
+    "Everything in Basic and more",
+    "Annual plans include 1 complimentary workshop"
+   ],
+   "cta": "Try Plus for free",
+   "v": true
+  },
+  {
+   "name": "Pro",
+   "price": "$19.99",
+   "per": "a month, billed annually",
+   "monthly": "$39.99",
+   "monthlyPer": "a month, billed monthly",
+   "blurb": "Develop the experience to land a job and move up in your career",
+   "feats": [
+    "Everything in Plus and more",
+    "Annual plans include 1 complimentary workshop"
+   ],
+   "hot": true,
+   "badge": "Recommended",
+   "cta": "Try Pro for free",
+   "v": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do I need to have experience before signing up?",
+   "a": "Whether you're already experienced in your career, looking to make a change, or just starting out, we have lessons for whatever level you're at. Our curriculum is designed to teach anyone in-demand tech skills to reach their career goals."
+  },
+  {
+   "q": "What are Codecademy bootcamps?",
+   "a": "Bootcamps give you live, expert-led sessions anywhere in the world. They're designed to help you build in-demand skills (like AI, data, or full stack), develop real-world projects, and give you personalized career mentorship. If you miss a session, don't worry — recordings are available to watch on-demand on your bootcamp dashboard."
+  },
+  {
+   "q": "How many bootcamps can I take?",
+   "a": "When you enroll in individual bootcamps, you pay per bootcamp. With an All Access annual plan, you can take as many bootcamps as you want (one at a time) throughout your plan's duration."
+  },
+  {
+   "q": "Do you offer a student discount?",
+   "a": "Yes! Eligible high school and college students can join Codecademy Pro Student. It's an annual membership with all the same features as Codecademy Pro, but for over 35% off the regular price. Click here to join Codecademy Pro Student."
+  },
+  {
+   "q": "How do I cancel my subscription?",
+   "a": "You may cancel your subscription at any time in your payment settings. When you cancel, your subscription ends at the end of the current billing cycle. You can also pause your subscription if you need to take a break. Learn more in our Terms of Service."
+  },
+  {
+   "q": "Can I cancel or switch my bootcamp enrollment?",
+   "a": "It's ok to change your mind. Just make sure you request to switch before your bootcamp starts. If you're an All Access member and cancel your bootcamp enrollment after the start date, you'll have to wait until that bootcamp ends before you can sign up for another."
+  }
+ ],
+ "about": {
+  "title": "Learn to code with Codecademy",
+  "body": "Codecademy offers courses, skill paths and career paths, plus live expert-led bootcamps in AI, data and full-stack development. Bootcamps give you live sessions, real-world projects and personalized career mentorship."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "bootcamps, courses, paths",
+    "url": "https://www.codecademy.com/catalog"
+   },
+   {
+    "what": "plans, prices, FAQ",
+    "url": "https://www.codecademy.com/pricing"
+   },
+   {
+    "what": "hero, statistic",
+    "url": "https://www.codecademy.com/"
+   }
+  ],
+  "missing": [
+   "Courses and paths: no photos in the catalog"
+  ]
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "id": "frankie_bennys",
+ "domain": "restaurants",
+ "name": "Frankie & Benny's",
+ "country": "GB",
+ "site": "https://www.frankieandbennys.com/",
+ "blurb": "Frankie & Benny's: New York-Italian restaurant with pizza, pasta, burgers and brunch.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the highstreetmenus.co.uk Frankie & Benny's page (November 2026 capture), loaded 1 Dec 2026; prices stay in the data and vary by site.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1d1d1d",
+  "mute": "#5c5c5c",
+  "line": "#e8e4de",
+  "card": "#ffffff",
+  "accent": "#c8102e",
+  "accentFg": "#ffffff",
+  "navBg": "#14213d",
+  "navInk": "#ffffff",
+  "heroBg": "#14213d",
+  "heroInk": "#ffffff",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "FRANKIE & BENNY'S"
+ },
+ "hero": {
+  "headline": "Pizza, pasta and burgers",
+  "sub": "Full menu with prices.",
+  "cta": "Order now",
+  "cta2": "See the menu"
+ },
+ "categories": [
+  {
+   "title": "Starters and Sharers",
+   "items": [
+    {
+     "name": "Garlic Pizza Bread",
+     "price": "£6.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Cauli Bites",
+     "price": "£7.80",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Giant Mozzarella Stick",
+     "price": "£8.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "NY Dippers",
+     "price": "£8.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buttermilk Chicken Tenders",
+     "price": "£9.45",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Frankie's Classic Meatballs",
+     "price": "£9.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Calamari",
+     "price": "£9.60",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Pizza (10 inch)",
+   "items": [
+    {
+     "name": "Margherita",
+     "price": "£13.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pepperoni",
+     "price": "£15.45",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "BBQ Chicken",
+     "price": "£15.65",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spicy New Yorker",
+     "price": "£16.65",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Meat Medley",
+     "price": "£17.95",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Pasta",
+   "items": [
+    {
+     "name": "Arrabbiata",
+     "price": "£13.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "House Mac 'n' Cheese",
+     "price": "£15.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bolognese",
+     "price": "£15.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Beef Lasagne",
+     "price": "£15.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carbonara",
+     "price": "£16.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Frankie's Spaghetti & Meatballs",
+     "price": "£18.25",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Burgers and Wraps",
+   "items": [
+    {
+     "name": "Beef Brisket, Cajun Chicken or Halloumi Wrap",
+     "price": "£12.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Chicken Burger",
+     "price": "£15.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Beef Burger",
+     "price": "£15.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Central Park Burger",
+     "price": "£16.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Little Italy Burger",
+     "price": "£17.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy BBQ Chicken Burger",
+     "price": "£18.65",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Double Stack",
+     "price": "£19.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Steakhouse",
+     "price": "£19.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Salads and All-Day Brunch",
+   "items": [
+    {
+     "name": "The Veggie Brunch",
+     "price": "£11.45",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Caesar",
+     "price": "£13.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cobb Salad",
+     "price": "£13.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Go Large Locals' Favourite Brunch",
+     "price": "£13.95",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sides and Loaded Fries",
+   "items": [
+    {
+     "name": "Cajun Halloumi Fries",
+     "price": "£4.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Skin-on Fries",
+     "price": "£4.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Onion Rings",
+     "price": "£5.40",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sweet Potato Fries",
+     "price": "£5.80",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon & Cheese Loaded Fries",
+     "price": "£7.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buffalo Chicken Loaded Fries",
+     "price": "£8.65",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "BBQ Beef Brisket Loaded Fries",
+     "price": "£9.35",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Ice cream, 2 / 3 scoops",
+     "price": "£4.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ice Cream Shake",
+     "price": "£5.40",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Apple & Blueberry Pie",
+     "price": "£8.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York Cheesecake",
+     "price": "£8.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Fudge Cake",
+     "price": "£9.75",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Frankie & Benny's",
+   "address": "See the brand site for restaurants",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Frankie & Benny's is a restaurant brand serving the menu listed below."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (November 2026)",
+    "url": "https://highstreetmenus.co.uk/frankie-and-bennys-menu/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.frankieandbennys.com/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (site palette used)"
+  ]
+ }
+}

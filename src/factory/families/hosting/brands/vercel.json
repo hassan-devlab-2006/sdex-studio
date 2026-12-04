@@ -1,0 +1,460 @@
+{
+ "id": "vercel",
+ "domain": "hosting",
+ "name": "Vercel",
+ "country": "United States",
+ "site": "https://vercel.com/pricing",
+ "blurb": "Frontend cloud: deployments, CDN, functions and firewall priced by usage.",
+ "verified": "partial",
+ "note": "Prices in USD as listed on vercel.com/pricing 2026-12-01. Usage items show the included amount in the description.",
+ "theme": {
+  "bg": "#fafafa",
+  "ink": "#171717",
+  "mute": "#4d4d4d",
+  "line": "#ebebeb",
+  "card": "#ffffff",
+  "accent": "#171717",
+  "accentFg": "#ffffff",
+  "navBg": "#fafafa",
+  "navInk": "#171717",
+  "heroBg": "#fafafa",
+  "heroInk": "#171717",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Geist"
+ },
+ "logo": {
+  "text": "Vercel",
+  "image": "/brandlogos/vercel.svg"
+ },
+ "nav": [
+  {
+   "label": "Compute",
+   "go": "dept-0"
+  },
+  {
+   "label": "Content & Caching",
+   "go": "dept-1"
+  },
+  {
+   "label": "Build Minutes",
+   "go": "dept-2"
+  },
+  {
+   "label": "Firewall",
+   "go": "dept-3"
+  }
+ ],
+ "hero": {
+  "headline": "Scale your app, control your costs",
+  "sub": "Everything you need to build and scale your app.",
+  "cta": "Start deploying",
+  "ctaGo": "dept-0"
+ },
+ "departments": [
+  {
+   "title": "Vercel Compute",
+   "items": [
+    {
+     "name": "Fluid Active CPU",
+     "price": "$0.128",
+     "desc": "4 hours / month included",
+     "v": true,
+     "per": "per hour, starting at",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "4 hours / month included"
+      }
+     ]
+    },
+    {
+     "name": "Fluid Provisioned Memory",
+     "price": "$0.0106",
+     "desc": "360 GB-hrs / month included",
+     "v": true,
+     "per": "per GB-hr, starting at",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "360 GB-hrs / month included"
+      }
+     ]
+    },
+    {
+     "name": "Function Invocations",
+     "price": "$0.60",
+     "desc": "1M / month included",
+     "v": true,
+     "per": "per 1M",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "1M / month included"
+      }
+     ]
+    },
+    {
+     "name": "Service Requests",
+     "price": "$0.50",
+     "desc": "1M requests / month included. Beta",
+     "v": true,
+     "per": "per 1M, starting at",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "1M requests / month included"
+      }
+     ]
+    },
+    {
+     "name": "Sandbox Active CPU",
+     "price": "$0.128",
+     "desc": "5 hours / month included",
+     "v": true,
+     "per": "per hour, starting at",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "5 hours / month included"
+      }
+     ]
+    },
+    {
+     "name": "Sandbox Provisioned Memory",
+     "price": "$0.0212",
+     "desc": "420 GB-hrs / month included",
+     "v": true,
+     "per": "per GB-hr, starting at",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "420 GB-hrs / month included"
+      }
+     ]
+    },
+    {
+     "name": "Sandbox Creations",
+     "price": "$0.60",
+     "desc": "5K / month included",
+     "v": true,
+     "per": "per 1,000,000 creations",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "5K / month included"
+      }
+     ]
+    },
+    {
+     "name": "Snapshot Storage",
+     "price": "$0.08",
+     "desc": "15 GB",
+     "v": true,
+     "per": "per GB-month",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "15 GB"
+      }
+     ]
+    }
+   ],
+   "blurb": "Dynamic, scalable functions to power your framework of choice. Now available with Fluid compute with Active CPU pricing."
+  },
+  {
+   "title": "Content, Caching & Optimization",
+   "items": [
+    {
+     "name": "ISR Reads",
+     "price": "$0.40",
+     "desc": "1M / month included",
+     "v": true,
+     "per": "per 1M, starting at",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "1M / month included"
+      }
+     ]
+    },
+    {
+     "name": "ISR Writes",
+     "price": "$4",
+     "desc": "200k / month included",
+     "v": true,
+     "per": "per 1M, starting at",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "200k / month included"
+      }
+     ]
+    },
+    {
+     "name": "Bulk Redirects",
+     "price": "$50",
+     "desc": "1K included per project",
+     "v": true,
+     "per": "/ month per 25K redirects",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "1K included per project"
+      }
+     ]
+    },
+    {
+     "name": "Blob Storage Size",
+     "price": "$0.023",
+     "desc": "1 GB / month included",
+     "v": true,
+     "per": "per GB, starting at",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "1 GB / month included"
+      }
+     ]
+    },
+    {
+     "name": "Blob Simple Operations",
+     "price": "$0.35",
+     "desc": "10K / month included",
+     "v": true,
+     "per": "per 1M, starting at",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "10K / month included"
+      }
+     ]
+    },
+    {
+     "name": "Blob Advanced Operations",
+     "price": "$4.50",
+     "desc": "2K / month included",
+     "v": true,
+     "per": "per 1M, starting at",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "2K / month included"
+      }
+     ]
+    },
+    {
+     "name": "Image Optimization Transformation",
+     "price": "$0.05",
+     "desc": "5K / month included",
+     "v": true,
+     "per": "per 1K, starting at",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "5K / month included"
+      }
+     ]
+    },
+    {
+     "name": "Global Config Reads",
+     "price": "$3",
+     "desc": "100K / month included",
+     "v": true,
+     "per": "per 1M reads",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "100K / month included"
+      }
+     ]
+    }
+   ],
+   "blurb": "Store and cache content close to your customers."
+  },
+  {
+   "title": "Build Minutes",
+   "items": [
+    {
+     "name": "Basic machines",
+     "price": "",
+     "desc": "Included",
+     "v": false,
+     "specs": [
+      {
+       "k": "Included",
+       "v": "Included"
+      }
+     ]
+    },
+    {
+     "name": "Standard machines",
+     "price": "$0.014",
+     "desc": "",
+     "v": true,
+     "per": "per minute"
+    },
+    {
+     "name": "Enhanced machines",
+     "price": "$0.028",
+     "desc": "",
+     "v": true,
+     "per": "per minute"
+    },
+    {
+     "name": "Turbo machines",
+     "price": "$0.105",
+     "desc": "",
+     "v": true,
+     "per": "per minute"
+    },
+    {
+     "name": "Elastic machines",
+     "price": "$0.0035",
+     "desc": "",
+     "v": true,
+     "per": "per CPU minute"
+    }
+   ],
+   "blurb": "Workflows from code to production."
+  },
+  {
+   "title": "Vercel Firewall",
+   "items": [
+    {
+     "name": "Firewall Rate Limit Requests",
+     "price": "$0.50",
+     "desc": "1M allowed requests / month included",
+     "v": true,
+     "per": "per 1M allowed requests, starting at",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "1M allowed requests / month included"
+      }
+     ]
+    },
+    {
+     "name": "BotID",
+     "price": "$1",
+     "desc": "Basic checks included",
+     "v": true,
+     "per": "per 1,000 Deep Analysis checks",
+     "specs": [
+      {
+       "k": "Included",
+       "v": "Basic checks included"
+      }
+     ]
+    },
+    {
+     "name": "Custom Firewall Rules",
+     "price": "",
+     "desc": "Hobby: up to 3. Pro: up to 40. Enterprise: up to 250.",
+     "v": false,
+     "specs": [
+      {
+       "k": "Hobby",
+       "v": "Up to 3"
+      },
+      {
+       "k": "Pro",
+       "v": "Up to 40"
+      },
+      {
+       "k": "Enterprise",
+       "v": "Up to 250"
+      }
+     ]
+    },
+    {
+     "name": "IP Blocking",
+     "price": "",
+     "desc": "Hobby: up to 10. Pro: up to 40. Enterprise: up to 250.",
+     "v": false,
+     "specs": [
+      {
+       "k": "Hobby",
+       "v": "Up to 10"
+      },
+      {
+       "k": "Pro",
+       "v": "Up to 40"
+      },
+      {
+       "k": "Enterprise",
+       "v": "Up to 250"
+      }
+     ]
+    },
+    {
+     "name": "System Bypass Rules",
+     "price": "",
+     "desc": "Pro: up to 10. Enterprise: up to 75.",
+     "v": false,
+     "specs": [
+      {
+       "k": "Pro",
+       "v": "Up to 10"
+      },
+      {
+       "k": "Enterprise",
+       "v": "Up to 75"
+      }
+     ]
+    }
+   ],
+   "blurb": "Customizable security to protect your applications."
+  }
+ ],
+ "about": {
+  "title": "About Vercel",
+  "body": "All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Plans, compute, content and firewall prices, copy",
+    "url": "https://vercel.com/pricing"
+   },
+   {
+    "what": "Logo: the site's own header logo SVG (triangle and wordmark), paths unmodified, fill #171717 as drawn",
+    "url": "https://vercel.com/pricing"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01: page bg #fafafa, text #171717, muted #4d4d4d, border #ebebeb, cards #ffffff, primary buttons bg #171717 text #ffffff fully rounded; Geist Sans 400/450; header labels Enterprise, Pricing, Get a Demo, Log In, Sign Up",
+    "url": "https://vercel.com/pricing"
+   },
+   {
+    "what": "Font file Geist variable (woff2) copied unmodified to public/brandfonts/vercel with the OFL text",
+    "url": "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/media/Geist_Variable-s.p.2wz-lhd5-5z0-.woff2"
+   }
+  ],
+  "missing": [
+   "no photo: the pricing page has no images",
+   "the site has only 3 plans (Hobby, Pro, Enterprise), fewer than the 4-item rule, so the plan cards are not built",
+   "only part of the usage table is built (Compute, Content and Caching, Firewall); AI, Build & Deploy, Observability, Storage rows are not",
+   "header: the live header also has Product, Resources and Solutions menus, not built; nav uses the pricing page's own section names",
+   "prices are USD as shown, 'starting at' kept in the per line"
+  ]
+ },
+ "support": {
+  "title": "Support",
+  "faq": [
+   {
+    "q": "Which taxes apply?",
+    "a": "All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes. Taxes are calculated based on your billing address and added to your invoice where required by law."
+   },
+   {
+    "q": "What is Fluid compute?",
+    "a": "No idle, no waste. Only pay for actual execution time, not idle resources."
+   },
+   {
+    "q": "What does Spend Management do?",
+    "a": "Control your spending. Set a limit, get alerts, and we'll stop usage before you go over budget."
+   }
+  ]
+ }
+}

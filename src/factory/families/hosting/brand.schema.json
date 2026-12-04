@@ -1,0 +1,503 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "type": "object",
+ "required": [
+  "id",
+  "domain",
+  "name",
+  "country",
+  "site",
+  "blurb",
+  "verified",
+  "note",
+  "theme",
+  "logo",
+  "nav",
+  "hero",
+  "departments",
+  "about",
+  "assets"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9_-]+$"
+  },
+  "domain": {
+   "const": "hosting"
+  },
+  "name": {
+   "type": "string"
+  },
+  "country": {
+   "type": "string"
+  },
+  "site": {
+   "type": "string",
+   "pattern": "^https://"
+  },
+  "blurb": {
+   "type": "string"
+  },
+  "verified": {
+   "enum": [
+    "yes",
+    "partial",
+    "no"
+   ]
+  },
+  "note": {
+   "type": "string"
+  },
+  "theme": {
+   "type": "object",
+   "required": [
+    "bg",
+    "ink",
+    "mute",
+    "line",
+    "card",
+    "accent",
+    "accentFg",
+    "navBg",
+    "navInk",
+    "heroBg",
+    "heroInk",
+    "radius",
+    "font",
+    "caps",
+    "variant"
+   ],
+   "properties": {
+    "bg": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "ink": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "mute": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "line": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "card": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "accent": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "accentFg": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "navBg": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "navInk": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "heroBg": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "heroInk": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "radius": {
+     "type": "string"
+    },
+    "fontFamily": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9 ]+$"
+    },
+    "font": {
+     "enum": [
+      "sans",
+      "serif"
+     ]
+    },
+    "caps": {
+     "type": "boolean"
+    },
+    "variant": {
+     "enum": [
+      "split",
+      "center",
+      "dark"
+     ]
+    },
+    "headFont": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9 ]+$",
+     "description": "Real heading font family computed on h1/h2"
+    },
+    "headWeight": {
+     "type": "string",
+     "pattern": "^[1-9]00$",
+     "description": "Real heading font weight"
+    }
+   }
+  },
+  "logo": {
+   "type": "object",
+   "required": [
+    "text"
+   ],
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "image": {
+     "type": "string",
+     "pattern": "^(https://|/brandlogos/|/brandimg/)"
+    }
+   }
+  },
+  "nav": {
+   "type": "array",
+   "minItems": 3,
+   "items": {
+    "type": "object",
+    "required": [
+     "label",
+     "go"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "go": {
+      "type": "string",
+      "pattern": "^(dept-\\d+|domains|regions|support|about|signin|cart)$"
+     }
+    }
+   }
+  },
+  "hero": {
+   "type": "object",
+   "required": [
+    "headline",
+    "sub",
+    "cta"
+   ],
+   "properties": {
+    "headline": {
+     "type": "string"
+    },
+    "sub": {
+     "type": "string"
+    },
+    "cta": {
+     "type": "string"
+    },
+    "ctaGo": {
+     "type": "string"
+    },
+    "cta2": {
+     "type": "string"
+    },
+    "cta2Go": {
+     "type": "string"
+    },
+    "image": {
+     "type": "string",
+     "pattern": "^(https://|/brandlogos/|/brandimg/)"
+    },
+    "imageW": {
+     "type": "number"
+    },
+    "imageH": {
+     "type": "number"
+    }
+   }
+  },
+  "promo": {
+   "type": "string"
+  },
+  "departments": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "title",
+     "items"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "blurb": {
+      "type": "string"
+     },
+     "image": {
+      "type": "string",
+      "pattern": "^(https://|/brandlogos/|/brandimg/)"
+     },
+     "items": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+       "type": "object",
+       "required": [
+        "name",
+        "price",
+        "desc",
+        "v"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "price": {
+         "type": "string",
+         "pattern": "^$|^[^\\d\\s-]{0,4}\\s?\\d[\\d,]*(\\.\\d+)?(\\s?[A-Za-z]{2,4})?$"
+        },
+        "per": {
+         "type": "string"
+        },
+        "desc": {
+         "type": "string"
+        },
+        "specs": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "k",
+           "v"
+          ],
+          "properties": {
+           "k": {
+            "type": "string"
+           },
+           "v": {
+            "type": "string"
+           }
+          }
+         }
+        },
+        "features": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "badge": {
+         "type": "string"
+        },
+        "cta": {
+         "type": "string"
+        },
+        "image": {
+         "type": "string",
+         "pattern": "^(https://|/brandlogos/|/brandimg/)"
+        },
+        "v": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "domains": {
+   "type": "object",
+   "required": [
+    "title",
+    "tlds"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "sub": {
+     "type": "string"
+    },
+    "cta": {
+     "type": "string"
+    },
+    "tlds": {
+     "type": "array",
+     "minItems": 4,
+     "items": {
+      "type": "object",
+      "required": [
+       "tld",
+       "price"
+      ],
+      "properties": {
+       "tld": {
+        "type": "string"
+       },
+       "price": {
+        "type": "string"
+       },
+       "per": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "sections": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "title"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "title"
+       ],
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "text": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "regions": {
+   "type": "object",
+   "required": [
+    "items"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "place"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "place": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "support": {
+   "type": "object",
+   "required": [
+    "title"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "blurb": {
+     "type": "string"
+    },
+    "faq": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "q",
+       "a"
+      ],
+      "properties": {
+       "q": {
+        "type": "string"
+       },
+       "a": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "about": {
+   "type": "object",
+   "required": [
+    "title",
+    "body"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "body": {
+     "type": "string"
+    }
+   }
+  },
+  "assets": {
+   "type": "object",
+   "required": [
+    "sources",
+    "missing"
+   ],
+   "properties": {
+    "sources": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "what",
+       "url"
+      ],
+      "properties": {
+       "what": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string",
+        "pattern": "^https://"
+       }
+      }
+     }
+    },
+    "missing": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

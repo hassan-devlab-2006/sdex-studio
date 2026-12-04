@@ -1,0 +1,1142 @@
+{
+ "id": "black_bear_diner",
+ "domain": "restaurants",
+ "name": "Black Bear Diner",
+ "country": "US",
+ "site": "https://www.blackbeardiner.com/",
+ "blurb": "Black Bear Diner: American diner serving hearty comfort food all day.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the realmenuprices.com Black Bear Diner page (October 2026 capture), loaded 1 Dec 2026; prices stay in the data and vary by location.",
+ "theme": {
+  "bg": "#fffaf3",
+  "ink": "#32373c",
+  "mute": "#5f6368",
+  "line": "#e8e0d5",
+  "card": "#ffffff",
+  "accent": "#ff6900",
+  "accentFg": "#ffffff",
+  "navBg": "#32373c",
+  "navInk": "#ffffff",
+  "heroBg": "#32373c",
+  "heroInk": "#ffffff",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "BLACK BEAR DINER"
+ },
+ "hero": {
+  "headline": "American diner serving hearty comfort food all day",
+  "sub": "Full menu with prices.",
+  "cta": "Order now",
+  "cta2": "See the menu"
+ },
+ "categories": [
+  {
+   "title": "Menu",
+   "items": [
+    {
+     "name": "The Grizz!",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bigfoot Chicken Fried Steak & Eggs*",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Classic 2-Egg Combos",
+   "items": [
+    {
+     "name": "Chicken Fried Steak",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Patty Sausage",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Portuguese Linguica Sausage",
+     "price": "$10.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Apple Sausage",
+     "price": "$10.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Link Sausage",
+     "price": "$9.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York Steak*",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hickory Smoked Ham",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Thick-Cut Smoked Bacon",
+     "price": "$9.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Corned Beef Hash",
+     "price": "$10.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "No Meat, Just the Eggs Please",
+     "price": "$8.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Pancakes & More",
+   "items": [
+    {
+     "name": "Orange Juice",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pineapple Upside-Down Cakes",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Trail Cakes",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hearty Party Cakes",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cinnamon Roll French Toast*",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Thick-Cut French Toast",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bear's Choice",
+     "price": "$1.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Volcano",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Omelettes & Scrambles",
+   "items": [
+    {
+     "name": "Fiesta Scramble",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Southern Scramble",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shasta Scramble",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chorizo Scramble",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bruce's Meat Lover's Omelette",
+     "price": "$11.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Joe's Hobo Omelette",
+     "price": "$11.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "California Omelette",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Denver Omelette",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Vegetarian Omelette",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Scram Bowl",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Breakfast Burrito",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Huevos Rancheros",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Bear's Benedicts",
+   "items": [
+    {
+     "name": "Mushroom Spinach",
+     "price": "$11.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "California Bacon",
+     "price": "$11.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Fit & Focused",
+   "items": [
+    {
+     "name": "Fit & Focused Chicken Apple Sausage Scramble",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fit & Focused Acapulco Scramble",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fit & Focused Veggie Delite Omelette",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Little Less",
+   "items": [
+    {
+     "name": "The Mini Volcano",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "1 Biscuit & Country Gravy with 2 Slices of Bacon",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ham & Cheese Omelette",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "1 Egg* & 2 Slices of Bacon",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Patty* Melt",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tuna Melt",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Small Club Sandwich",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "B.L.T.",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Cheese",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "½ Sandwich & Bowl of Soup",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Soup of the Day",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bear Paw Chicken Fried Steak",
+     "price": "$12.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Housemade Meatloaf",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "BBQ Pork Ribs",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tri-Tip*",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Cooked Pot Roast",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bear-BQ Chicken",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Breakfast Extras",
+   "items": [
+    {
+     "name": "Biscuits & Gravy",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Oatmeal",
+     "price": "$5.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fruit Bowl",
+     "price": "$5.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Specialty Meat",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Toast or English Muffin",
+     "price": "$2.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Housemade Bear Claw",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Lunch",
+   "items": [
+    {
+     "name": "Bob's Big Bear Burger*",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Specialty Bear Burgers",
+   "items": [
+    {
+     "name": "California Burger*",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon & Cheddar Burger*",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Western BBQ Burger*",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Parmesan Sourdough Cheeseburger*",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Honey Dijon Chicken Burger",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Old-Fashioned Basket Combos",
+   "items": [
+    {
+     "name": "Classic Burger*",
+     "price": "$8.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic American Cheeseburger*",
+     "price": "$8.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon Cheeseburger*",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Strips",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sandwiches",
+   "items": [
+    {
+     "name": "Turkey Club Sandwich",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Avocado Club",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Gobbler",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Bacon B.L.A.S.T.",
+     "price": "$10.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Reuben",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Turkey Sandwich",
+     "price": "$10.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tri-Tip Dip*",
+     "price": "$11.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sourdough Melt",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Cubano",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fish Tacos",
+     "price": "$10.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Blazin' Bear Sandwich",
+   "items": [
+    {
+     "name": "Crispy Chicken Tenders, Fire-Roasted Pulled Pork OR Seasoned Tri-Tip*",
+     "price": "$11.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Fresh Salads",
+   "items": [
+    {
+     "name": "Bacon Cheeseburger Salad",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Asian Chicken Cabbage Salad",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Caesar Salad",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fit & Focused Tuna Chef Salad (Under 550 Calories)",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fit & Focused Chicken Mediterranean Salad (Under 550 Calories)",
+     "price": "$11.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Taco Salad",
+     "price": "$11.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Homestyle Dinners",
+   "items": [
+    {
+     "name": "Bigfoot Chicken Fried Steak",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Housemade Meatloaf",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Cooked Pot Roast",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Chicken",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Parmesan",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dijon-Crusted Salmon",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "All our steaks are USDA Choice.",
+   "items": [
+    {
+     "name": "Roadhouse Tri-Tip* Platter",
+     "price": "$17.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tri-Tip* Combos",
+     "price": "$17.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "BBQ Pork Ribs",
+     "price": "$16.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rib Eye Steak*",
+     "price": "$17.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York Steak*",
+     "price": "$16.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Top Sirloin* & Breaded Shrimp",
+     "price": "$17.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Diner Deals",
+   "items": [
+    {
+     "name": "Chicken & Waffle",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spaghetti & Meatballs",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Turkey Plate",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Creamy Chicken On A Biscuit",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Deep-Fried Shrimp",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fish & Chips",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Herb-Crusted Trout",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Available anytime!",
+   "items": [
+    {
+     "name": "Onion Rings",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baked Potato",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dinner Salad",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Fries",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasonal Vegetable",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Italian Green Beans",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Corn Bread Muffin",
+     "price": "$1.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Beverages",
+   "items": [
+    {
+     "name": "Java City Coffee",
+     "price": "$2.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Assorted Juices",
+     "price": "$2.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh O.J.",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemonade",
+     "price": "$2.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Arnold Palmer",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pepsi Soft Drinks",
+     "price": "$2.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Iced Tea",
+     "price": "$2.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Peach Iced Tea",
+     "price": "$2.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Tea",
+     "price": "$2.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Chocolate",
+     "price": "$2.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "2% Milk",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Triple Chocolate Brownie Sundae",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cinnamon Apple Cream Pie",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Olga's Bread Pudding",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Milkshakes & Malts",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Frozen Treats",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sugar Bear's Lava Cake",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Apple Crumb Cobbler",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grandma's Famous Cobbler",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Cream Pie",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Banana Cream Pie",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coconut Cream Pie",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Served all day long!",
+   "items": [
+    {
+     "name": "Cubs' Mini Volcano*",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cubs' Chocolate Chip Pancakes",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cinnamon Apple French Toast Sticks",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cubs' Strawberry Waffle",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cubs' Scrambler*",
+     "price": "$4.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mini Grizz*",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Cubs' Pigs in a Blanket*",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Cubs' Bear Choice*",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Lunch & Dinner",
+   "items": [
+    {
+     "name": "Cubs' Chicken Strips* 2 pcs",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Biscuit Bear's Best Burger** 4 oz",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Granny Bear's Mini Corn Dogs 6 pcs",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cubs' Grilled Cheese Sandwich",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Brandi's Favorite Macaroni & Cheese",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Papa Bear's Cheese Pizza",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cubs' Spaghetti",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Paws-ibly the Best Fish & Chips Around*",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp & Chips",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York Steak",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cubs' Tri-Tip Steak Dinner",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kids Drinks",
+   "items": [
+    {
+     "name": "Fresh Squeezed O.J.",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Apple, Cranberry, or Lemonade",
+     "price": "$1.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Soft Drink",
+     "price": "$1.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Milk",
+     "price": "$1.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Milk",
+     "price": "$1.69",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Black Bear Diner",
+   "address": "See the brand site for restaurants",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Black Bear Diner is a restaurant chain serving the menu listed below."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (October 2026)",
+    "url": "https://realmenuprices.com/black-bear-diner-menu-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.blackbeardiner.com/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (site palette used)"
+  ]
+ }
+}

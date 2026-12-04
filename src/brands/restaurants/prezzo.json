@@ -1,0 +1,552 @@
+{
+ "id": "prezzo",
+ "domain": "restaurants",
+ "name": "Prezzo",
+ "country": "GB",
+ "site": "https://www.prezzo.co.uk/",
+ "blurb": "Prezzo: Italian restaurant chain serving pizza, pasta, burgers and desserts.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names and prices come from Prezzo's official main food menu PDF (prezzo.co.uk, February 2026 edition), read 1 Dec 2026; the PDF has no section labels that survive text extraction, so items sit in one list; prices vary by restaurant and Club Prezzo member prices are not included.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1d1d1d",
+  "mute": "#5c5c5c",
+  "line": "#e8e4de",
+  "card": "#ffffff",
+  "accent": "#b01e2d",
+  "accentFg": "#ffffff",
+  "navBg": "#1a1a1a",
+  "navInk": "#ffffff",
+  "heroBg": "#b01e2d",
+  "heroInk": "#ffffff",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "PREZZO"
+ },
+ "hero": {
+  "headline": "Pizza, pasta and gelato",
+  "sub": "Full menu with prices.",
+  "cta": "Order now",
+  "cta2": "See the menu"
+ },
+ "categories": [
+  {
+   "title": "Menu",
+   "items": [
+    {
+     "name": "Pepperoni",
+     "price": "£11.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Margherita",
+     "price": "£9.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Four Cheese",
+     "price": "£11.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Olives",
+     "price": "£3.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Prezzo Burger",
+     "price": "£10.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spaghetti Carbonara",
+     "price": "£12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ham & Mushroom",
+     "price": "£12.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spaghetti Bolognese",
+     "price": "£12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken & Roasted Peppers",
+     "price": "£12.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Plant-Based Spaghetti Bolognese",
+     "price": "£12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Marry Me Chicken",
+     "price": "£13.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Warm Focaccia Bread",
+     "price": "£3.45",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garlic Bread",
+     "price": "£4.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Veggie One",
+     "price": "£12.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Spicy One",
+     "price": "£13.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tomato Bruschetta",
+     "price": "£6.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Honey Glazed Mozzarella Sticks",
+     "price": "£6.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tuscan Bbq Chicken",
+     "price": "£13.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hummus & Flatbread",
+     "price": "£6.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Meat Lovers",
+     "price": "£14.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garlic King Prawn & Pesto",
+     "price": "£14.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Oven-Baked Creamy Mushrooms",
+     "price": "£6.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Italian Meatballs",
+     "price": "£7.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Oven-Baked King Prawns",
+     "price": "£7.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garlic Chicken Pastacini",
+     "price": "£7.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ham & Mozzarella Pastacini",
+     "price": "£7.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Prezzo’s Sharing Board",
+     "price": "£12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Very Meaty",
+     "price": "£15.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Very Veggie",
+     "price": "£15.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Chicken Milanese Burger",
+     "price": "£11.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Milanese",
+     "price": "£16.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spaghetti With King Prawns",
+     "price": "£14.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Signature N’duja Roasted Chicken",
+     "price": "£16.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Creamy King Prawn & Salmon",
+     "price": "£15.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Salmon Rustico",
+     "price": "£16.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crab & Lobster",
+     "price": "£16.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "House Fries",
+     "price": "£4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chilli Garlic Cheese Fries",
+     "price": "£4.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Truffle Fries",
+     "price": "£4.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Italian Sausage",
+     "price": "£15.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wild Mushroom",
+     "price": "£15.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tuscan Beef & Mash",
+     "price": "£16.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garlic Bread Sticks",
+     "price": "£3.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Arrabbiata Al Forno",
+     "price": "£11.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tenderstem Broccoli",
+     "price": "£4.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mixed Leaf Salad",
+     "price": "£3.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Goat’s Cheese & Roasted Peppers",
+     "price": "£12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken, Bacon & Avocado",
+     "price": "£12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Spaghetti Carbonara Al Forno",
+     "price": "£15.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baby Caesar Salad",
+     "price": "£3.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garlic Roasted Potatoes",
+     "price": "£3.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spinach & Ricotta Cannelloni",
+     "price": "£14.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lasagne",
+     "price": "£14.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Calabrese",
+     "price": "£15.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Calamari",
+     "price": "£7.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken, Mushroom & Garlic",
+     "price": "£13.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Grande Cheese Burger",
+     "price": "£11.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Arrabbiata",
+     "price": "£9.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Chicken Caesar",
+     "price": "£12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Chocolate Fudge Cake",
+     "price": "£6.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Quadruple Chocolate Cookie Dough",
+     "price": "£6.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Affogato",
+     "price": "£5.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Billionaire Banoffee Sundae",
+     "price": "£5.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lotus Biscoff Cheesecake",
+     "price": "£6.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cookies and Cream Sundae",
+     "price": "£5.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sticky Toffee Pudding",
+     "price": "£6.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Shortbread Sundae",
+     "price": "£5.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tiramisu",
+     "price": "£6.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sicilian Lemon Meringue Pie",
+     "price": "£6.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Nutella Doughnut Balls",
+     "price": "£5.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Espresso",
+     "price": "£3.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Espresso",
+     "price": "£3.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Americano",
+     "price": "£3.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caffe Latte",
+     "price": "£3.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Flat White",
+     "price": "£3.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cappuccino",
+     "price": "£3.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Macchiato",
+     "price": "£3.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mocha",
+     "price": "£3.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Chocolate",
+     "price": "£3.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Selection Of Teas",
+     "price": "£3.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Prezzo",
+   "address": "See the brand site for restaurants",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Prezzo is a restaurant brand serving the menu listed below."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (February 2026)",
+    "url": "https://www.prezzo.co.uk/media/pcpot33p/prezzo_main-food-menu_feb26_t5.pdf"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.prezzo.co.uk/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (site palette used)"
+  ]
+ }
+}

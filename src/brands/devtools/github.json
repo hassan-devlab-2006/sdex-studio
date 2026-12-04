@@ -1,0 +1,442 @@
+{
+ "id": "github",
+ "domain": "devtools",
+ "name": "GitHub",
+ "country": "US",
+ "site": "https://github.com/",
+ "blurb": "Repository hosting, code review, and collaboration.",
+ "kind": "host",
+ "verified": "partial",
+ "note": "Copy, plans and prices from github.com home and /pricing, nav descriptions from the site header, docs text from docs.github.com, repos from api.github.com. Product photos are the site's own feature images where the site shows one.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1f2328",
+  "mute": "#59636e",
+  "line": "#d1d9e0",
+  "card": "#f6f8fa",
+  "accent": "#08872b",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1f2328",
+  "heroBg": "#f6f8fa",
+  "heroInk": "#1f2328",
+  "radius": "6px",
+  "font": "inter",
+  "fontNote": "Mona Sans (OFL, shipped)",
+  "fontFamily": "Mona Sans, system-ui, sans-serif",
+  "headFont": "Mona Sans, system-ui, sans-serif",
+  "headWeight": "700",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "GitHub",
+  "image": "/brandlogos/github.svg"
+ },
+ "hero": {
+  "headline": "Software still starts with you",
+  "sub": "Join the world's most widely adopted, AI-powered developer platform where millions of developers, businesses, and the largest open source community build software that advances humanity.",
+  "cta": "Sign up for GitHub",
+  "cta2": "See plans and pricing",
+  "ctaPage": "signup",
+  "cta2Page": "pricing",
+  "image": "/brandimg/github/hero.webp"
+ },
+ "nav": [
+  {
+   "label": "Platform",
+   "page": "products",
+   "go": "products"
+  },
+  {
+   "label": "Docs",
+   "page": "docs",
+   "go": "docs"
+  },
+  {
+   "label": "Explore",
+   "page": "projects",
+   "go": "projects"
+  },
+  {
+   "label": "Pricing",
+   "page": "pricing",
+   "go": "pricing"
+  }
+ ],
+ "auth": {
+  "login": "Sign in",
+  "signup": "Sign up"
+ },
+ "categories": [
+  {
+   "title": "Products",
+   "items": [
+    {
+     "name": "Copilot",
+     "price": "",
+     "desc": "AI coding agent for tasks, projects, and automated work",
+     "v": true,
+     "image": "/brandimg/github/02-copilot.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Actions",
+     "price": "",
+     "desc": "CI/CD and automation",
+     "v": true,
+     "image": "/brandimg/github/03-actions.webp"
+    },
+    {
+     "name": "Code Quality",
+     "price": "",
+     "desc": "Quality analysis, fixes, and enforcement",
+     "v": true,
+     "image": "/brandimg/github/04-code-quality.webp"
+    },
+    {
+     "name": "Code Security",
+     "price": "",
+     "desc": "Vulnerability detection and remediation",
+     "v": true,
+     "image": "/brandimg/github/05-code-security.webp"
+    },
+    {
+     "name": "Secret Protection",
+     "price": "",
+     "desc": "Secret scanning and leak prevention",
+     "v": true,
+     "image": "/brandimg/github/06-secret-protection.webp"
+    },
+    {
+     "name": "Codespaces",
+     "price": "",
+     "desc": "Cloud development environments",
+     "v": true,
+     "image": "/brandimg/github/07-codespaces.webp"
+    }
+   ]
+  },
+  {
+   "title": "Add-ons",
+   "items": [
+    {
+     "name": "GitHub Copilot",
+     "price": "",
+     "desc": "Get started for free with up to 2,000 completions per month.",
+     "v": true
+    },
+    {
+     "name": "Premium support",
+     "price": "",
+     "desc": "Get expert help for Enterprise Cloud and Enterprise, any hour your team needs it.",
+     "v": true
+    },
+    {
+     "name": "GitHub Advanced Security",
+     "price": "",
+     "desc": "Code Security and Secret Protection together, to find and fix vulnerabilities and leaked secrets.",
+     "v": true
+    },
+    {
+     "name": "GitHub Codespaces",
+     "price": "",
+     "desc": "Starting at $0.18 per hour of compute and $0.07 per GB of storage.",
+     "v": true
+    },
+    {
+     "name": "GitHub sandbox",
+     "price": "",
+     "desc": "Run Copilot agent workflows in isolated, resumable cloud environments.",
+     "v": true
+    },
+    {
+     "name": "Git Large File Storage",
+     "price": "$5",
+     "desc": "$5 per month for 50 GB bandwidth and 50 GB of storage.",
+     "v": true,
+     "specs": [
+      {
+       "label": "Billing",
+       "value": "per month"
+      },
+      {
+       "label": "Bandwidth",
+       "value": "50 GB"
+      },
+      {
+       "label": "Storage",
+       "value": "50 GB"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "features": [],
+ "plans": [
+  {
+   "name": "Free",
+   "price": "$0",
+   "per": "USD",
+   "blurb": "The basics for individuals and organizations",
+   "feats": [
+    "Unlimited public/private repositories",
+    "Dependabot security and version updates",
+    "2,000 CI/CD minutes/month",
+    "500MB of Packages storage",
+    "Issues & Projects",
+    "Community support"
+   ],
+   "cta": "Create a free organization",
+   "v": true
+  },
+  {
+   "name": "Team",
+   "price": "$4",
+   "per": "USD per user / month",
+   "blurb": "Advanced collaboration for individuals and organizations",
+   "feats": [
+    "Access to GitHub Codespaces",
+    "Repository rules",
+    "Multiple reviewers in pull requests",
+    "Draft pull requests",
+    "Code owners",
+    "Required reviewers",
+    "Pages and Wikis",
+    "3,000 CI/CD minutes/month",
+    "2GB of Packages storage",
+    "Web-based support"
+   ],
+   "cta": "Continue with Team",
+   "hot": true,
+   "v": true
+  },
+  {
+   "name": "Enterprise",
+   "price": "$21",
+   "per": "USD per user / month",
+   "blurb": "AI-powered development, governed at enterprise scale",
+   "feats": [
+    "GitHub Copilot access",
+    "Agent governance",
+    "Data residency",
+    "Enterprise Managed Users",
+    "SAML single sign-on",
+    "Audit Log API",
+    "50,000 CI/CD minutes/month",
+    "50GB of Packages storage"
+   ],
+   "cta": "Start a free trial",
+   "v": true
+  }
+ ],
+ "about": {
+  "title": "About",
+  "body": "GitHub is where people build software. More than 225 million people use GitHub to discover, fork, and contribute to over 800 million projects."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://github.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://github.com/pricing"
+   },
+   {
+    "what": "docs",
+    "url": "https://docs.github.com/en"
+   },
+   {
+    "what": "repos",
+    "url": "https://api.github.com/"
+   },
+   {
+    "what": "colours (page background #ffffff, ink #1f2328, accent #08872b, nav #ffffff) and font read from the site's CSS",
+    "url": "https://github.com/"
+   }
+  ],
+  "missing": [
+   "font: Mona Sans (OFL, shipped)"
+  ]
+ },
+ "home": {
+  "productsTitle": "Products",
+  "featuresTitle": "Whatever you're building, you can build it on GitHub",
+  "plansTitle": "Plans & Pricing",
+  "projectsTitle": "Featured repositories",
+  "closingTitle": "Join the world's largest developer community",
+  "closingCta": "Sign up for GitHub",
+  "order": [
+   "products",
+   "projects"
+  ]
+ },
+ "docs": {
+  "title": "GitHub Docs",
+  "searchLabel": "Search GitHub Docs",
+  "sections": [
+   {
+    "title": "Get started",
+    "pages": [
+     {
+      "title": "What is GitHub?",
+      "body": [
+       "GitHub is a platform that supports your entire software development process, from planning work to deploying and operating software.",
+       "Collapse sidebar Expand sidebar In this article What is GitHub? GitHub is a platform that supports your entire software development process, from planning work to deploying and operating software.",
+       "In this article Up next Creating a repository for your project on GitHub GitHub is a platform for building software. Whether you are starting a new project or contributing to an existing one, GitHub brings together the tools and workflows you need across every stage of the software development life cycle (SDLC)."
+      ]
+     },
+     {
+      "title": "Hello World",
+      "body": [
+       "Follow this Hello World exercise to learn GitHub's pull request workflow.",
+       "Collapse sidebar Expand sidebar In this article Hello World Follow this Hello World exercise to learn GitHub's pull request workflow.",
+       "In this article Introduction This tutorial teaches you GitHub essentials like repositories, branches, commits, and pull requests. You'll create your own Hello World repository and learn GitHub's pull request workflow, a popular way to create and review code."
+      ]
+     },
+     {
+      "title": "Quickstart for repositories",
+      "body": [
+       "Learn how to create a new repository and commit your first change in 5 minutes.",
+       "Collapse sidebar Expand sidebar In this article Quickstart for repositories Learn how to create a new repository and commit your first change in 5 minutes.",
+       "In this article Create a repository GitHub repositories store a variety of projects. In this guide, you'll create a repository and commit your first change."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Build and ship",
+    "pages": [
+     {
+      "title": "Quickstart for GitHub Actions",
+      "body": [
+       "Try out the core features of GitHub Actions in minutes.",
+       "Collapse sidebar Expand sidebar In this article Quickstart for GitHub Actions Try out the core features of GitHub Actions in minutes.",
+       "In this article Introduction GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline. You can create workflows that run tests whenever you push a change to your repository, or that deploy merged pull requests to production."
+      ]
+     },
+     {
+      "title": "What are GitHub Codespaces?",
+      "body": [
+       "Learn about what GitHub Codespaces are.",
+       "Collapse sidebar Expand sidebar In this article What are GitHub Codespaces? Learn about what GitHub Codespaces are.",
+       "In this article Introduction A codespace is a development environment that's hosted in the cloud. You can customize your project for GitHub Codespaces by committing configuration files to your repository (often known as Configuration-as-Code), which creates a repeatable codespace configuration for all users of your project. See Introduction to dev containers ."
+      ]
+     },
+     {
+      "title": "Pull requests",
+      "body": [
+       "Propose, review, and merge code changes using pull requests to collaborate effectively and maintain code quality.",
+       "Collapse sidebar Expand sidebar In this article Pull requests Propose, review, and merge code changes using pull requests to collaborate effectively and maintain code quality.",
+       "In this article Pull requests are proposals to merge code changes into a project. A pull request is GitHub's key collaboration feature , letting you discuss and review changes before merging them. This helps teams work together, catch issues early, and maintain code quality."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Copilot and access",
+    "pages": [
+     {
+      "title": "About GitHub Copilot",
+      "body": [
+       "Understand how GitHub Copilot helps you ship software faster, how it works, and how to get access.",
+       "Collapse sidebar Expand sidebar In this article About GitHub Copilot Understand how GitHub Copilot helps you ship software faster, how it works, and how to get access.",
+       "In this article GitHub Copilot is an AI assistant that helps you write, understand, and ship software. It suggests code as you type, answers questions about a codebase, reviews your changes, and works on tasks you assign it."
+      ]
+     },
+     {
+      "title": "About SSH",
+      "body": [
+       "Using the SSH protocol, you can connect and authenticate to remote servers and services. With SSH keys, you can connect to GitHub without supplying your username and personal access token at each visit. You can also use an SSH key to sign commits.",
+       "Collapse sidebar Expand sidebar About SSH Using the SSH protocol, you can connect and authenticate to remote servers and services. With SSH keys, you can connect to GitHub without supplying your username and personal access token at each visit. You can also use an SSH key to sign commits.",
+       "Up next Checking for existing SSH keys You can access and write data in repositories on GitHub using SSH (Secure Shell Protocol). When you connect via SSH, you authenticate using a private key file on your local machine. For more information about SSH, see Secure Shell on Wikipedia."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "projects": {
+  "title": "Explore",
+  "searchLabel": "Search repositories",
+  "items": [
+   {
+    "name": "torvalds/linux",
+    "desc": "Linux kernel source tree",
+    "meta": [
+     "C"
+    ],
+    "v": true
+   },
+   {
+    "name": "microsoft/vscode",
+    "desc": "Visual Studio Code",
+    "meta": [
+     "TypeScript",
+     "MIT"
+    ],
+    "v": true
+   },
+   {
+    "name": "golang/go",
+    "desc": "The Go programming language",
+    "meta": [
+     "Go",
+     "BSD-3-Clause"
+    ],
+    "v": true
+   },
+   {
+    "name": "rust-lang/rust",
+    "desc": "Empowering everyone to build reliable and efficient software.",
+    "meta": [
+     "Rust",
+     "Apache-2.0"
+    ],
+    "v": true
+   },
+   {
+    "name": "python/cpython",
+    "desc": "The Python programming language",
+    "meta": [
+     "Python"
+    ],
+    "v": true
+   },
+   {
+    "name": "kubernetes/kubernetes",
+    "desc": "Production-Grade Container Scheduling and Management",
+    "meta": [
+     "Go",
+     "Apache-2.0"
+    ],
+    "v": true
+   },
+   {
+    "name": "nodejs/node",
+    "desc": "Node.js JavaScript runtime",
+    "meta": [
+     "JavaScript"
+    ],
+    "v": true
+   }
+  ],
+  "actions": [
+   {
+    "label": "Star",
+    "on": "Starred"
+   },
+   {
+    "label": "Fork",
+    "on": "Forked"
+   }
+  ]
+ },
+ "contact": {
+  "title": "Contact Sales",
+  "submit": "Contact Sales"
+ }
+}

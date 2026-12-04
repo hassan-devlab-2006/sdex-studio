@@ -1,0 +1,871 @@
+{
+ "id": "pret",
+ "domain": "cafes",
+ "name": "Pret A Manger",
+ "country": "GB",
+ "site": "https://www.pret.co.uk/",
+ "blurb": "Pret A Manger: cafe menu with 122 items.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names, prices and some descriptions taken from official Pret delivery menu (names, prices, photos), captured 2026-12-01. 77 of 167 items have a price (blank means the page showed none). Photos are the official product images, 12 per category at most. Prices are from the Pret delivery menu. Theme colours read from the brand's own site and logo; hero and about copy from its own pages.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#818181",
+  "line": "#dfdfdf",
+  "card": "#f7f7f7",
+  "accent": "#9f1b32",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#f2e0e5",
+  "heroInk": "#1a1a1a",
+  "radius": "4px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "\"Sofia Pro\", sans-serif",
+  "headFont": "\"Star Serif\", serif",
+  "headWeight": "600"
+ },
+ "logo": {
+  "text": "Pret A Manger",
+  "image": "/brandlogos/pret.png"
+ },
+ "hero": {
+  "headline": "Pret A Manger",
+  "sub": "Freshly made sandwiches, hot food, and great coffee — all prepared daily in our kitchens. Visit Pret A Manger for breakfast, lunch, and everything in between.",
+  "cta": "Order now",
+  "cta2": "Our story"
+ },
+ "categories": [
+  {
+   "title": "Breakfast platters",
+   "items": [
+    {
+     "name": "Breakfast Baguette Selection Platter",
+     "price": "£40.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/06-breakfast-baguette-selection-platter.webp"
+    },
+    {
+     "name": "Classic Breakfast Bowl Platter",
+     "price": "£38.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/07-classic-breakfast-bowl-platter.webp"
+    },
+    {
+     "name": "Cookie Platter",
+     "price": "£50.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/08-cookie-platter.webp"
+    },
+    {
+     "name": "Five Berry & Bircher Bowl Platter",
+     "price": "£35.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/09-five-berry-bircher-bowl-platter.webp"
+    },
+    {
+     "name": "Pret's Fruit Pot Platter",
+     "price": "£25.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/10-pret-s-fruit-pot-platter.webp"
+    },
+    {
+     "name": "Pret's Mixed Breakfast Ciabatta",
+     "price": "£45.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/11-pret-s-mixed-breakfast-ciabatta.webp"
+    },
+    {
+     "name": "Pret's Veggie Breakfast Ciabatta Platter",
+     "price": "£45.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/12-pret-s-veggie-breakfast-ciabatta-platter.webp"
+    },
+    {
+     "name": "Sweet Pastry Selection Box",
+     "price": "£38.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/13-sweet-pastry-selection-box.webp"
+    },
+    {
+     "name": "Triple Bacon Ciabatta Platter",
+     "price": "£45.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/14-triple-bacon-ciabatta-platter.webp"
+    },
+    {
+     "name": "Triple Sausage Ciabatta Platter",
+     "price": "£45.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/15-triple-sausage-ciabatta-platter.webp"
+    },
+    {
+     "name": "Ultimate Breakfast Ciabatta Platter",
+     "price": "£45.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/16-ultimate-breakfast-ciabatta-platter.webp"
+    }
+   ]
+  },
+  {
+   "title": "Lunch platters",
+   "items": [
+    {
+     "name": "All Time Classics Platter",
+     "price": "£38.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/17-all-time-classics-platter.webp"
+    },
+    {
+     "name": "Baguette Selection Platter",
+     "price": "£38.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/18-baguette-selection-platter.webp"
+    },
+    {
+     "name": "Best of Pret Platter",
+     "price": "£38.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/19-best-of-pret-platter.webp"
+    },
+    {
+     "name": "Butternut & Humous Mezze Platter",
+     "price": "£45.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/20-butternut-humous-mezze-platter.webp"
+    },
+    {
+     "name": "Chef's Italian Chicken Salad Platter",
+     "price": "£45.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/21-chef-s-italian-chicken-salad-platter.webp"
+    },
+    {
+     "name": "Kids Ham Triangles Platter",
+     "price": "£15.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/23-kids-ham-triangles-platter.webp"
+    },
+    {
+     "name": "Kids' Mixed Triangles Platter",
+     "price": "£15.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/24-kids-mixed-triangles-platter.webp"
+    },
+    {
+     "name": "Pret's Flatbread Selection Platter",
+     "price": "£45.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/26-pret-s-flatbread-selection-platter.webp"
+    },
+    {
+     "name": "Pret's Simple Vegan Friendly Platter",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/28-pret-s-simple-vegan-friendly-platter.webp"
+    }
+   ]
+  },
+  {
+   "title": "Sweet platters",
+   "items": [
+    {
+     "name": "Brownie Bag",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/34-brownie-bag.webp"
+    },
+    {
+     "name": "Love Bar Bag",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/37-love-bar-bag.webp"
+    },
+    {
+     "name": "Pastel De Nata Platter",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/38-pastel-de-nata-platter.webp"
+    },
+    {
+     "name": "Pret Bars Platter",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/39-pret-bars-platter.webp"
+    }
+   ]
+  },
+  {
+   "title": "Bakery",
+   "items": [
+    {
+     "name": "All Butter Croissant",
+     "price": "£2.70",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/43-all-butter-croissant.webp"
+    },
+    {
+     "name": "Almond Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/44-almond-croissant.webp"
+    },
+    {
+     "name": "Chocolate Chunk Cookie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/45-chocolate-chunk-cookie.webp"
+    },
+    {
+     "name": "Chocolate Croissant",
+     "price": "£3.40",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/46-chocolate-croissant.webp"
+    },
+    {
+     "name": "Chocolate Hazelnut Praline Cookie",
+     "price": "£3.70",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/47-chocolate-hazelnut-praline-cookie.webp"
+    },
+    {
+     "name": "Chocolate Pistachio Croissant Roll",
+     "price": "£4.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/48-chocolate-pistachio-croissant-roll.webp"
+    },
+    {
+     "name": "Cinnamon Danish",
+     "price": "£3.40",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/49-cinnamon-danish.webp"
+    },
+    {
+     "name": "Pain aux Raisins",
+     "price": "£3.40",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/51-pain-aux-raisins.webp"
+    },
+    {
+     "name": "Triple Chocolate Cookie",
+     "price": "£3.70",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/52-triple-chocolate-cookie.webp"
+    },
+    {
+     "name": "Very Berry Croissant",
+     "price": "£3.40",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/53-very-berry-croissant.webp"
+    }
+   ]
+  },
+  {
+   "title": "Sandwiches",
+   "items": [
+    {
+     "name": "Chicken Salad",
+     "price": "£4.85",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/57-chicken-salad.webp"
+    },
+    {
+     "name": "Chicken, Avocado & Basil",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/58-chicken-avocado-basil.webp"
+    },
+    {
+     "name": "Chicken, Avocado & Basil Half Sandwich.",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/59-chicken-avocado-basil-half-sandwich.webp"
+    },
+    {
+     "name": "Coronation Chicken",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/60-coronation-chicken.webp"
+    },
+    {
+     "name": "Egg Florentine",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/61-egg-florentine.webp"
+    },
+    {
+     "name": "Free-Range Egg Mayo",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/62-free-range-egg-mayo.webp"
+    },
+    {
+     "name": "Mature Cheddar & Pret Pickle",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/63-mature-cheddar-pret-pickle.webp"
+    },
+    {
+     "name": "Pret's Christmas Half Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/64-pret-s-christmas-half-sandwich.webp"
+    },
+    {
+     "name": "Pret's Christmas Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/65-pret-s-christmas-sandwich.webp"
+    },
+    {
+     "name": "Scottish Smoked Salmon",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/66-scottish-smoked-salmon.webp"
+    }
+   ]
+  },
+  {
+   "title": "Baguettes",
+   "items": [
+    {
+     "name": "Pret's Christmas Baguette",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/67-pret-s-christmas-baguette.webp"
+    },
+    {
+     "name": "Avo, Olive & Toms Baguette",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/68-avo-olive-toms-baguette.webp"
+    },
+    {
+     "name": "Avo, Olive & Toms Half Baguette",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/69-avo-olive-toms-half-baguette.webp"
+    },
+    {
+     "name": "Brie, Pistachio & Cranberry Baguette",
+     "price": "£6.25",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/70-brie-pistachio-cranberry-baguette.webp"
+    },
+    {
+     "name": "Brie, Pistachio & Cranberry Half Baguette",
+     "price": "£3.49",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/71-brie-pistachio-cranberry-half-baguette.webp"
+    },
+    {
+     "name": "Brie, Tomato & Basil Baguette",
+     "price": "£5.65",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/72-brie-tomato-basil-baguette.webp"
+    },
+    {
+     "name": "Chicken Caesar & Bacon Half Baguette",
+     "price": "£3.75",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/73-chicken-caesar-bacon-half-baguette.webp"
+    },
+    {
+     "name": "Chicken Caesar Bacon Baguette",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/74-chicken-caesar-bacon-baguette.webp"
+    },
+    {
+     "name": "Chicken Salad Baguette",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/75-chicken-salad-baguette.webp"
+    },
+    {
+     "name": "Coronation Chicken Baguette",
+     "price": "£6.25",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/76-coronation-chicken-baguette.webp"
+    },
+    {
+     "name": "Coronation Chicken Half Baguette",
+     "price": "£3.49",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/77-coronation-chicken-half-baguette.webp"
+    },
+    {
+     "name": "Italian Prosciutto Baguette",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/78-italian-prosciutto-baguette.webp"
+    }
+   ]
+  },
+  {
+   "title": "Wraps and flatbreads",
+   "items": [
+    {
+     "name": "Avo & Herb Wrap",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/86-avo-herb-wrap.webp"
+    },
+    {
+     "name": "Chicken Pesto & Rocket Wrap",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/87-chicken-pesto-rocket-wrap.webp"
+    },
+    {
+     "name": "Falafel, Avo & Chipotle Half Flatbread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/89-falafel-avo-chipotle-half-flatbread.webp"
+    },
+    {
+     "name": "Hoisin Duck Wrap",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/90-hoisin-duck-wrap.webp"
+    },
+    {
+     "name": "Humous & Chipotle Wrap",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/91-humous-chipotle-wrap.webp"
+    },
+    {
+     "name": "Mediterranean Style Tuna Half Flatbread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/93-mediterranean-style-tuna-half-flatbread.webp"
+    },
+    {
+     "name": "Shawarma Spiced Chicken Half Flatbread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/95-shawarma-spiced-chicken-half-flatbread.webp"
+    }
+   ]
+  },
+  {
+   "title": "Salads and protein pots",
+   "items": [
+    {
+     "name": "Butternut & Humous Mezze Bowl",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/96-butternut-humous-mezze-bowl.webp"
+    },
+    {
+     "name": "Butternut & Humous Side Salad",
+     "price": "£4.75",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/97-butternut-humous-side-salad.webp"
+    },
+    {
+     "name": "Chicken & Edamame Protein Pot",
+     "price": "£3.95",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/99-chicken-edamame-protein-pot.webp"
+    },
+    {
+     "name": "Chipotle Chicken",
+     "price": "£12.95",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/100-chipotle-chicken.webp"
+    },
+    {
+     "name": "Classic Green Side Salad",
+     "price": "£4.25",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/101-classic-green-side-salad.webp"
+    },
+    {
+     "name": "Egg & Spinach Protein Pot",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/102-egg-spinach-protein-pot.webp"
+    },
+    {
+     "name": "Korean BBQ Tofu",
+     "price": "£11.95",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/103-korean-bbq-tofu.webp"
+    },
+    {
+     "name": "Miso Chicken Rice Bowl",
+     "price": "£8.30",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/104-miso-chicken-rice-bowl.webp"
+    },
+    {
+     "name": "Miso Salmon",
+     "price": "£14.95",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/105-miso-salmon.webp"
+    },
+    {
+     "name": "Shawarma Chicken",
+     "price": "£12.95",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/106-shawarma-chicken.webp"
+    }
+   ]
+  },
+  {
+   "title": "Sweet pots",
+   "items": [
+    {
+     "name": "Acai & Almond Butter Bowl",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/113-acai-almond-butter-bowl.webp"
+    },
+    {
+     "name": "Bircher Muesli",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/114-bircher-muesli.webp"
+    },
+    {
+     "name": "Blueberry Balance Bowl",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/115-blueberry-balance-bowl.webp"
+    },
+    {
+     "name": "Five Berry Bowl",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/116-five-berry-bowl.webp"
+    },
+    {
+     "name": "Mango & Banana Sunshine Bowl",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/117-mango-banana-sunshine-bowl.webp"
+    },
+    {
+     "name": "The Big Apple Bowl",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/118-the-big-apple-bowl.webp"
+    }
+   ]
+  },
+  {
+   "title": "Sweet treats",
+   "items": [
+    {
+     "name": "Choc Bar",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/119-choc-bar.webp"
+    },
+    {
+     "name": "Jaffa Cake",
+     "price": "£4.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/124-jaffa-cake.webp"
+    },
+    {
+     "name": "Jolly Good Tiffin",
+     "price": "£3.50",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/125-jolly-good-tiffin.webp"
+    },
+    {
+     "name": "Loaded Chocolate Chunk Banana Bread",
+     "price": "£4.75",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/126-loaded-chocolate-chunk-banana-bread.webp"
+    },
+    {
+     "name": "Triple Chocolate Crunch Loaf Cake",
+     "price": "£4.00",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/131-triple-chocolate-crunch-loaf-cake.webp"
+    }
+   ]
+  },
+  {
+   "title": "Snacks",
+   "items": [
+    {
+     "name": "Salt & Cider Vinegar Crisps",
+     "price": "£2.10",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/132-salt-cider-vinegar-crisps.webp"
+    },
+    {
+     "name": "Mature Cheddar & Red Onion Crisps",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/135-mature-cheddar-red-onion-crisps.webp"
+    },
+    {
+     "name": "Salted Popcorn",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/139-salted-popcorn.webp"
+    },
+    {
+     "name": "Sea Salt Crisps",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/140-sea-salt-crisps.webp"
+    },
+    {
+     "name": "Smoky Chipotle Crisps",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/141-smoky-chipotle-crisps.webp"
+    },
+    {
+     "name": "Sweet & Salt Popcorn",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/142-sweet-salt-popcorn.webp"
+    }
+   ]
+  },
+  {
+   "title": "Cold drinks",
+   "items": [
+    {
+     "name": "Apple Juice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/143-apple-juice.webp"
+    },
+    {
+     "name": "Coke Bottle",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/144-coke-bottle.webp"
+    },
+    {
+     "name": "Coke Can",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/145-coke-can.webp"
+    },
+    {
+     "name": "Coke Zero Bottle",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/146-coke-zero-bottle.webp"
+    },
+    {
+     "name": "Coke Zero Can",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/147-coke-zero-can.webp"
+    },
+    {
+     "name": "Diet Coke Bottle",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/148-diet-coke-bottle.webp"
+    },
+    {
+     "name": "Diet Coke Can",
+     "price": "£2.30",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/149-diet-coke-can.webp"
+    },
+    {
+     "name": "Easy Greens",
+     "price": "£5.80",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/150-easy-greens.webp"
+    },
+    {
+     "name": "Ginger Kombucha",
+     "price": "£3.80",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/151-ginger-kombucha.webp"
+    },
+    {
+     "name": "Ginger Shot",
+     "price": "£3.70",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/pret/152-ginger-shot.webp"
+    },
+    {
+     "name": "Orange Juice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/153-orange-juice.webp"
+    },
+    {
+     "name": "poppi Cranberry Fizz",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/pret/154-poppi-cranberry-fizz.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "About",
+  "body": "Freshly made sandwiches, hot food, and great coffee — all prepared daily in our kitchens. Visit Pret A Manger for breakfast, lunch, and everything in between."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "official Pret delivery menu (names, prices, photos)",
+    "url": "https://www.pret.co.uk/en-GB/pret-delivers/menu"
+   },
+   {
+    "what": "official website (loaded, HTTP 200 or bot-blocked 403)",
+    "url": "https://www.pret.co.uk/"
+   },
+   {
+    "what": "official logo from the brand's own website header",
+    "url": "https://www.pret.co.uk/"
+   }
+  ],
+  "missing": [
+   "photos for every item",
+   "font Sofia Pro (proprietary): no file shipped, stand-in Montserrat",
+   "heading font Star Serif (proprietary): no file shipped, stand-in Playfair Display",
+   "nav entries with no screen, hidden: Find A Pret, Platters, Club Pret",
+   "locations list (locations is empty by convention)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Order Online",
+   "go": "menu"
+  },
+  {
+   "label": "Menu",
+   "go": "menu"
+  },
+  {
+   "label": "Find A Pret",
+   "go": "shop-finder"
+  },
+  {
+   "label": "About",
+   "go": "about"
+  },
+  {
+   "label": "Platters",
+   "go": "platters"
+  },
+  {
+   "label": "Club Pret",
+   "go": "club-pret"
+  }
+ ]
+}

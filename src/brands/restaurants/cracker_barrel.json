@@ -1,0 +1,606 @@
+{
+ "id": "cracker_barrel",
+ "domain": "restaurants",
+ "name": "Cracker Barrel",
+ "country": "US",
+ "site": "https://www.crackerbarrel.com/",
+ "blurb": "Cracker Barrel Old Country Store: Southern comfort food - all-day breakfast, chicken n' dumplins, country sides.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://fastfoodmenuprices.com/cracker-barrel-menu-prices/ (Cracker Barrel Menu & Prices — fastfoodmenuprices.com), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#2b1d10",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#f5efe4",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "CRACKER BARREL",
+  "image": "/brandlogos/cracker_barrel.svg"
+ },
+ "hero": {
+  "headline": "Homestyle cooking, country store",
+  "sub": "All-day breakfast and Southern comfort classics.",
+  "cta": "Order now",
+  "cta2": "Find a location"
+ },
+ "categories": [
+  {
+   "title": "Daily Features",
+   "items": [
+    {
+     "name": "**WEDNESDAY ONLY** Broccoli Cheddar Chicken",
+     "price": "$17.24",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Breakfast - All Day",
+   "items": [
+    {
+     "name": "Momma's Pancake Breakfast®",
+     "price": "$15.46",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Momma's French Toast Breakfast®",
+     "price": "$16.53",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Two Buttermilk Pancakes",
+     "price": "$7.13",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry-Stuffed Cheesecake Pancakes",
+     "price": "$18.43",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak & Eggs",
+     "price": "$23.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Chip Pancake Plate",
+     "price": "$16.05",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak & Egg Hashbrown Casserole",
+     "price": "$18.43",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grandma's Sampler Pancake Breakfast",
+     "price": "$17.24",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grandma's Sampler French Toast Breakfast",
+     "price": "$17.84",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Chicken",
+   "items": [
+    {
+     "name": "Chicken n' Dumplins",
+     "price": "$13.08",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Tenders",
+     "price": "$17.24",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Homestyle Chicken",
+     "price": "$18.91",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Tender Dippers",
+     "price": "$17.24",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Fried Chicken",
+     "price": "$18.91",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smokehouse Grilled Chicken",
+     "price": "$17.24",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wednesday Broccoli Cheddar Chicken",
+     "price": "$17.24",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Beef & Pork",
+   "items": [
+    {
+     "name": "The Best Classic Meatloaf",
+     "price": "$16.65",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Country Fried Steak",
+     "price": "$18.43",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York Strip Steak",
+     "price": "$23.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hamburger Steak",
+     "price": "$14.86",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Braised Pot Roast",
+     "price": "$20.22",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Seafood",
+   "items": [
+    {
+     "name": "Grilled Catfish",
+     "price": "$20.22",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Catfish",
+     "price": "$20.22",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Louisiana-Style Shrimp Skillet",
+     "price": "$19.62",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemon Pepper Grilled Rainbow Trout",
+     "price": "$17.84",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Country Fried Shrimp",
+     "price": "$18.43",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Burgers, Salads & More",
+   "items": [
+    {
+     "name": "Barrel Bacon Cheeseburger",
+     "price": "$17.01",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Barrel Cheeseburger",
+     "price": "$15.22",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Homestyle Grilled Chicken Salad",
+     "price": "$14.27",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "House Salad",
+     "price": "$6.65",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Homestyle Fried Chicken Salad",
+     "price": "$14.27",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Homestyle Fried Chicken Sandwich",
+     "price": "$16.65",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Homestyle Grilled Chicken Sandwich",
+     "price": "$16.65",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Samplers",
+   "items": [
+    {
+     "name": "Classics Country Sampler - Choose 2",
+     "price": "$17.24",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classics Country Sampler - All Three",
+     "price": "$22.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak & Shrimp Combo",
+     "price": "$28.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Easy Steak & Shrimp",
+     "price": "$28.55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak & Chicken Combo",
+     "price": "$28.55",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Family Meals",
+   "items": [
+    {
+     "name": "Corn Muffins",
+     "price": "$10.10",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Biscuits and Corn Muffins",
+     "price": "$10.10",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Peach Tea (Half Gallon)",
+     "price": "$10.58",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Unsweet Tea (Half Gallon)",
+     "price": "$6.53",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Freshly Brewed Premium Coffee (96 oz.)",
+     "price": "$19.03",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Freshly Brewed Premium Decaf Coffee (96 oz.)",
+     "price": "$19.03",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "100% Pure Florida Orange Juice (Half Gallon)",
+     "price": "$9.98",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemonade (Half Gallon)",
+     "price": "$7.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cracker Barrel Classics Family Meal",
+     "price": "$51.16",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sides & Shareables",
+   "items": [
+    {
+     "name": "Turnip Greens",
+     "price": "$3.68",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mashed Potatoes",
+     "price": "$3.68",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pinto Beans",
+     "price": "$3.68",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cole Slaw",
+     "price": "$3.68",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Brown Gravy",
+     "price": "$2.37",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Biscuit Beignets",
+     "price": "$6.65",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Broccoli",
+     "price": "$3.68",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon Mac & Cheese",
+     "price": "$4.15",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hashbrown Casserole Tots",
+     "price": "$8.32",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Onion Petals",
+     "price": "$7.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasoned Rice",
+     "price": "$3.68",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Loaded Mashed Potatoes",
+     "price": "$4.15",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Noodle Soup Cup",
+     "price": "$5.34",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kid's Menu",
+   "items": [
+    {
+     "name": "Lil' Barrel Cheeseburgers",
+     "price": "$7.84",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mini Buttermilk Pancakes",
+     "price": "$7.13",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Biscuit Breakfast Sandwich",
+     "price": "$6.41",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mmmm Mac & Cheese",
+     "price": "$7.13",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Cheese Sandwich",
+     "price": "$7.13",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Rockin' Shrimp",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Scrambled Egg & Biscuit",
+     "price": "$5.70",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Veggie Plate",
+     "price": "$6.53",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheesy Mini Dumplins",
+     "price": "$7.13",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mini Chocolate Chip Pancakes",
+     "price": "$7.13",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mini Confetti Pancakes",
+     "price": "$7.13",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Beverages - All Day",
+   "items": [
+    {
+     "name": "Diet Coke",
+     "price": "$4.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Orange Juice (Large)",
+     "price": "$4.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Iced Mocha",
+     "price": "$6.53",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Iced Caramel Latte",
+     "price": "$6.53",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cherry Coke",
+     "price": "$4.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coca-Cola®",
+     "price": "$4.39",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sweets - All Day",
+   "items": [
+    {
+     "name": "Double Chocolate Fudge Coca-Cola® Cake",
+     "price": "$7.72",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "US locations",
+   "address": "Old Country Store restaurants across the US",
+   "hours": "See crackerbarrel.com for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Cracker Barrel Old Country Store pairs a Southern homestyle restaurant with a country store, serving breakfast all day."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and 2026 prices",
+    "url": "https://menusprices.us/cracker-barrel-menu/"
+   },
+   {
+    "what": "logo and colour (Wikimedia Commons)",
+    "url": "https://commons.wikimedia.org/wiki/File:Cracker_Barrel_logo_2025.svg"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/cracker-barrel-menu-prices/"
+   }
+  ],
+  "missing": [
+   "product photos",
+   "full location list",
+   "hero photo"
+  ]
+ }
+}

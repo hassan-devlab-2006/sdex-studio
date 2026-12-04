@@ -1,0 +1,560 @@
+{
+ "id": "dexters",
+ "family": "booking",
+ "kind": "property",
+ "name": "Dexters",
+ "country": "United Kingdom",
+ "site": "https://www.dexters.co.uk/",
+ "blurb": "Altogether better across London. London's leading estate agency with over 90 offices.",
+ "verified": "yes",
+ "note": "Listings and collections from dexters.co.uk property and collection pages; homepage copy.",
+ "theme": {
+  "bg": "#fafafa",
+  "ink": "#17263f",
+  "mute": "#5b6577",
+  "line": "#dfe2e8",
+  "card": "#ffffff",
+  "accent": "#17263f",
+  "accentFg": "#ffffff",
+  "navBg": "#17263f",
+  "navInk": "#ffffff",
+  "heroBg": "#17263f",
+  "heroInk": "#ffffff",
+  "radius": "0px",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Roboto, system-ui, sans-serif",
+  "headFont": "DM Serif Display, system-ui, serif",
+  "headWeight": 400
+ },
+ "logo": {
+  "text": "Dexters",
+  "image": "/brandlogos/dexters.svg"
+ },
+ "nav": [
+  {
+   "label": "Sellers",
+   "go": "about"
+  },
+  {
+   "label": "Landlords",
+   "go": "offers"
+  },
+  {
+   "label": "Our Offices",
+   "go": "places"
+  },
+  {
+   "label": "Contact Us",
+   "go": "help"
+  },
+  {
+   "label": "Valuation",
+   "go": "account"
+  }
+ ],
+ "promo": "Be the first to hear about new and off market properties",
+ "hero": {
+  "eyebrow": "Dexters",
+  "headline": "Altogether better across London",
+  "sub": "With 50 offices in Central London and over 90 across London, Dexters is London's leading Estate Agency.",
+  "cta": "Free valuation",
+  "cta2": "Our Offices",
+  "image": "/brandimg/dexters/hero.webp"
+ },
+ "homeSections": [
+  "search",
+  "listings",
+  "story",
+  "offers"
+ ],
+ "labels": {
+  "noun": "property",
+  "placeCta": "View property",
+  "continueCta": "Request a Viewing",
+  "placesLabel": "Search",
+  "nightsLabel": "Quick Search",
+  "guestsLabel": "Popular Searches",
+  "stayTitle": "Request a Viewing",
+  "hotelLabel": "Property",
+  "unitLabel": "Collection",
+  "unitHint": "Choose a collection on the property page",
+  "stayLabel": "Quick Search",
+  "arriveLabel": "Viewing time",
+  "arriveTitle": "Viewing time",
+  "guestTitle": "Your details",
+  "addonsLabel": "Services in your basket",
+  "addonsTotal": "Total"
+ },
+ "search": {
+  "title": "Quick Search",
+  "fields": [
+   {
+    "label": "Search",
+    "placeholder": "London",
+    "bind": "place"
+   },
+   {
+    "label": "Quick Search",
+    "placeholder": "Buy",
+    "bind": "checkin"
+   }
+  ],
+  "places": [
+   "Chelsea",
+   "Belgravia",
+   "Notting Hill",
+   "South Kensington",
+   "Knightsbridge",
+   "Balham"
+  ],
+  "nights": [
+   "Buy",
+   "Rent"
+  ],
+  "guests": [
+   "Property for sale in London",
+   "Houses for sale in London",
+   "Flats for sale in London"
+  ],
+  "cta": "Go"
+ },
+ "filters": [
+  {
+   "label": "Houses",
+   "flag": "house"
+  }
+ ],
+ "listings": {
+  "title": "Property for sale in London",
+  "sub": "A selection of homes from Dexters.",
+  "items": [
+   {
+    "id": "p233776",
+    "name": "Betterton Street",
+    "area": "Covent Garden, WC2H",
+    "address": "Betterton Street, Covent Garden, WC2H",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£2,350,000",
+    "per": "",
+    "tags": [
+     "Flat for sale",
+     "3 Bedrooms",
+     "3 Bathrooms",
+     "2 Receptions"
+    ],
+    "lacks": [
+     "house"
+    ],
+    "about": "A contemporary styled duplex apartment with three double en suite bedrooms and a luxurious living area. Situated moments from the world class amenities of Covent Garden the property works equally as a home or rental investment.",
+    "policy": "Betterton Street is ideally located in Covent Garden moments from the attractions of the area. The Royal Opera House, theatres, shops and restaurants are all moments away.",
+    "images": [
+     "/brandimg/dexters/233776-1.webp",
+     "/brandimg/dexters/233776-2.webp",
+     "/brandimg/dexters/233776-3.webp"
+    ],
+    "image": "/brandimg/dexters/233776-1.webp",
+    "v": true
+   },
+   {
+    "id": "p228064",
+    "name": "Ennismore Gardens",
+    "area": "South Kensington, SW7",
+    "address": "Ennismore Gardens, South Kensington, SW7",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£5,000,000",
+    "per": "",
+    "tags": [
+     "Flat for sale",
+     "3 Bedrooms",
+     "3 Bathrooms",
+     "1 Reception"
+    ],
+    "lacks": [
+     "house"
+    ],
+    "about": "Having undergone a high standard refurbishment, this stunning lateral apartment is accessed through a direct lift up to the fifth floor. There is plenty of natural light throughout the property with high ceilings, further adding to its charm.",
+    "policy": "Ennismore Gardens is a tranquil, private, residents-only square located in Knightsbridge with easy access to South Kensington and Hyde Park.",
+    "images": [
+     "/brandimg/dexters/228064-1.webp",
+     "/brandimg/dexters/228064-2.webp",
+     "/brandimg/dexters/228064-3.webp"
+    ],
+    "image": "/brandimg/dexters/228064-1.webp",
+    "v": true
+   },
+   {
+    "id": "p250425",
+    "name": "Montagu Mansions",
+    "area": "Marylebone, W1U",
+    "address": "Montagu Mansions, Marylebone, W1U",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£2,900,000",
+    "per": "",
+    "tags": [
+     "Flat for sale",
+     "4 Bedrooms",
+     "3 Bathrooms",
+     "4 Receptions"
+    ],
+    "lacks": [
+     "house"
+    ],
+    "about": "A large apartment arranged over two floors of a Marylebone red brick block. Currently arranged as four bedrooms, four reception rooms and a grand private entrance from the street.",
+    "policy": "Located South of Regents Park, accessible to Baker Street and Marylebone High Street. A rare opportunity to purchase a property of this size.",
+    "images": [
+     "/brandimg/dexters/250425-1.webp",
+     "/brandimg/dexters/250425-2.webp",
+     "/brandimg/dexters/250425-3.webp"
+    ],
+    "image": "/brandimg/dexters/250425-1.webp",
+    "v": true
+   },
+   {
+    "id": "p280115",
+    "name": "Acacia Road",
+    "area": "St John's Wood, NW8",
+    "address": "Acacia Road, St John's Wood, NW8",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£12,000,000",
+    "per": "",
+    "tags": [
+     "House for sale",
+     "6 Bedrooms",
+     "7 Bathrooms",
+     "5 Receptions"
+    ],
+    "lacks": [],
+    "about": "An exceptional architecturally designed freehold residence extending to 5,500 sq ft, occupying a gated end-of-terrace position with off street parking and a detached garage. Offered chain free this remarkable home combines outstanding proportions with contemporary design.",
+    "policy": "Situated on one of St John's Wood's premier residential roads, the property is moments from the boutiques, cafés, and restaurants of St John's Wood High Street. Regent's Park and Lord's Cricket Ground are both within easy walking distance.",
+    "images": [
+     "/brandimg/dexters/280115-1.webp",
+     "/brandimg/dexters/280115-2.webp",
+     "/brandimg/dexters/280115-3.webp"
+    ],
+    "image": "/brandimg/dexters/280115-1.webp",
+    "v": true
+   },
+   {
+    "id": "p282923",
+    "name": "Firecrest Drive",
+    "area": "Hampstead, NW3",
+    "address": "Firecrest Drive, Hampstead, NW3",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£4,500,000",
+    "per": "",
+    "tags": [
+     "House for sale",
+     "5 Bedrooms",
+     "3 Bathrooms",
+     "1 Reception"
+    ],
+    "lacks": [],
+    "about": "A distinctive five bedroom detached freehold house with a south west facing wrap around garden and peaceful woodland views. Set on a private corner plot within a gated development, with a garage and two parking spaces.",
+    "policy": "Firecrest Drive is a peaceful and secluded setting close to Hampstead Heath and the open spaces of Golders Hill Park. Hampstead Village and Golders Green are both within easy reach, offering an excellent selection of shops, cafés, and restaurants.",
+    "images": [
+     "/brandimg/dexters/282923-1.webp",
+     "/brandimg/dexters/282923-2.webp",
+     "/brandimg/dexters/282923-3.webp"
+    ],
+    "image": "/brandimg/dexters/282923-1.webp",
+    "v": true
+   },
+   {
+    "id": "p256225",
+    "name": "Prince Albert Road",
+    "area": "Regents Park, NW1",
+    "address": "Prince Albert Road, Regents Park, NW1",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£9,000,000",
+    "per": "",
+    "tags": [
+     "House for sale",
+     "8 Bedrooms",
+     "6 Bathrooms",
+     "3 Receptions"
+    ],
+    "lacks": [],
+    "about": "A substantial Grade I Listed Nash family residence, which is beautifully presented and interior designed to an extremely high standard.",
+    "policy": "A classic Nash freehold house located at the end of Prince Albert Road right next to the outer circle of Regent's Park which enjoys quiet seclusion yet it is in easy reach of the City and West End.",
+    "images": [
+     "/brandimg/dexters/256225-1.webp",
+     "/brandimg/dexters/256225-2.webp",
+     "/brandimg/dexters/256225-3.webp"
+    ],
+    "image": "/brandimg/dexters/256225-1.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "Dexters Featured Collections",
+  "sub": "Historic houses, river views, new homes and more.",
+  "items": [
+   {
+    "id": "period_properties",
+    "name": "Historic London Houses",
+    "desc": "We specialise in selling and letting listed and historic homes. Here we showcase our pick of period properties available in the capital.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Dexters Featured Collections"
+    ],
+    "image": "/brandimg/dexters/unit_period-properties.webp",
+    "v": true
+   },
+   {
+    "id": "river_views",
+    "name": "River Views",
+    "desc": "With 90 offices across the capital, including over 30 covering the Thames, we work in partnership with riverside specialists Waterview.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Dexters Featured Collections"
+    ],
+    "image": "/brandimg/dexters/unit_river-views.webp",
+    "v": true
+   },
+   {
+    "id": "new_builds",
+    "name": "New Homes",
+    "desc": "From boutique apartments to exclusive developments with concierge and residents facilities, here we showcase our pick of new homes available in the capital.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Dexters Featured Collections"
+    ],
+    "image": "/brandimg/dexters/unit_new-builds.webp",
+    "v": true
+   },
+   {
+    "id": "london_landmarks",
+    "name": "London Landmarks",
+    "desc": "With 12 offices in Prime Central London, we handle the sale and letting of properties with spectacular views, including historic architecture, skyscrapers in the City and the iconic river Thames.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Dexters Featured Collections"
+    ],
+    "image": "/brandimg/dexters/unit_london-landmarks.webp",
+    "v": true
+   },
+   {
+    "id": "prime_central_london",
+    "name": "Prime Central London",
+    "desc": "With 12 offices in Prime Central London, we specialise in historic and listed London property. Here we share our pick of exclusive homes.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Dexters Featured Collections"
+    ],
+    "image": "/brandimg/dexters/unit_prime-central-london.webp",
+    "v": true
+   },
+   {
+    "id": "perfect_parks",
+    "name": "Parkside Property",
+    "desc": "From Regent's Park to Richmond Park and everything in between, here we share our pick of homes close to London's green open spaces.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Dexters Featured Collections"
+    ],
+    "image": "/brandimg/dexters/unit_perfect-parks.webp",
+    "v": true
+   }
+  ]
+ },
+ "extras": {
+  "title": "Other Services",
+  "sub": "From Dexters.",
+  "items": [
+   {
+    "name": "Chartered surveyors",
+    "price": "",
+    "desc": "Chartered surveyors from Dexters.",
+    "v": true
+   },
+   {
+    "name": "Mortgages",
+    "price": "",
+    "desc": "Mortgages from Dexters.",
+    "v": true
+   },
+   {
+    "name": "Leasehold extensions",
+    "price": "",
+    "desc": "Leasehold extensions from Dexters.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Request a Viewing",
+  "sub": "Your details for a viewing.",
+  "arrivals": [
+   "09:00",
+   "11:00",
+   "13:00",
+   "15:00",
+   "17:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Thank you",
+  "sub": "Dexters will be in touch to arrange your viewing."
+ },
+ "offers": {
+  "title": "Free valuation?",
+  "items": [
+   {
+    "title": "Arrange a free valuation",
+    "body": "Book a valuation. Alternatively speak to one of our local experts, call us on 020 7655 0070 from 8am - 8pm seven days a week.",
+    "cta": "Free valuation",
+    "go": "account"
+   },
+   {
+    "title": "Selling your property",
+    "body": "Why use Dexters to sell.",
+    "cta": "Sellers",
+    "go": "about"
+   },
+   {
+    "title": "Letting your property",
+    "body": "Why use Dexters to let.",
+    "cta": "Landlords",
+    "go": "places"
+   }
+  ]
+ },
+ "places": {
+  "title": "Our Offices",
+  "items": [
+   {
+    "id": "p233776",
+    "name": "Covent Garden",
+    "address": "Betterton Street, Covent Garden, WC2H",
+    "meta": "WC2H"
+   },
+   {
+    "id": "p228064",
+    "name": "South Kensington",
+    "address": "Ennismore Gardens, South Kensington, SW7",
+    "meta": "SW7"
+   },
+   {
+    "id": "p250425",
+    "name": "Marylebone",
+    "address": "Montagu Mansions, Marylebone, W1U",
+    "meta": "W1U"
+   },
+   {
+    "id": "p280115",
+    "name": "St John's Wood",
+    "address": "Acacia Road, St John's Wood, NW8",
+    "meta": "NW8"
+   },
+   {
+    "id": "p282923",
+    "name": "Hampstead",
+    "address": "Firecrest Drive, Hampstead, NW3",
+    "meta": "NW3"
+   },
+   {
+    "id": "p256225",
+    "name": "Regents Park",
+    "address": "Prince Albert Road, Regents Park, NW1",
+    "meta": "NW1"
+   }
+  ]
+ },
+ "help": {
+  "title": "Contact Us",
+  "items": [
+   {
+    "q": "When can I call?",
+    "a": "Call us on 020 7655 0070 from 8am - 8pm seven days a week."
+   },
+   {
+    "q": "Free property valuation service",
+    "a": "Please book a valuation. Alternatively to speak to one of our local experts, call us on 020 7655 0070 from 8am - 8pm seven days a week."
+   }
+  ]
+ },
+ "about": {
+  "title": "All about Dexters",
+  "body": "With 50 offices in Central London and over 90 across London, Dexters is London's leading Estate Agency.",
+  "points": [
+   "Altogether better across London",
+   "Free valuation",
+   "Be the first to hear about new and off market properties"
+  ]
+ },
+ "account": {
+  "title": "Valuation",
+  "sub": "Arrange a free valuation."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "properties, photos",
+    "url": "https://www.dexters.co.uk/property-sales/flats-for-sale-in-london"
+   },
+   {
+    "what": "collections, copy",
+    "url": "https://www.dexters.co.uk/"
+   },
+   {
+    "what": "font and colour: Computed styles on the home page: headings DM Serif Display, body Roboto (both open Google fonts), brand navy #17263f.",
+    "url": "https://www.dexters.co.uk/"
+   },
+   {
+    "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/dexters: Roboto 400/500/700 and DM Serif Display 400",
+    "url": "https://fontsource.org/"
+   }
+  ],
+  "missing": []
+ }
+}

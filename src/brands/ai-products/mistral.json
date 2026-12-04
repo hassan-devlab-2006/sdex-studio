@@ -1,0 +1,274 @@
+{
+  "id": "mistral",
+  "domain": "ai-products",
+  "name": "Mistral",
+  "country": "FR",
+  "site": "https://mistral.ai/",
+  "blurb": "Your AI agent for long-horizon tasks, fluent in your knowledge and tools.",
+  "mode": "assistant",
+  "verified": "yes",
+  "note": "All copy is verbatim from mistral.ai (Vibe product page, pricing, home). The app conversation is the demo exchange the Vibe page itself displays. Images are the Vibe graphics the site serves from /_astro.",
+  "theme": {
+    "bg": "#FBFBF8",
+    "ink": "#1A1A1E",
+    "mute": "#6D6D78",
+    "line": "#E4E3DE",
+    "card": "#F5F4EF",
+    "accent": "#FA500F",
+    "accentFg": "#FFFFFF",
+    "navBg": "#FBFBF8",
+    "navInk": "#1A1A1E",
+    "heroBg": "#F5F4EF",
+    "heroInk": "#1A1A1E",
+    "ctaBg": "#FA500F",
+    "ctaFg": "#FFFFFF",
+    "radius": "6px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "headFont": "ALTMistral, Inter, ui-sans-serif, system-ui, sans-serif",
+    "headWeight": "400"
+  },
+  "logo": {
+    "text": "Mistral",
+    "image": "/brandlogos/mistral.svg",
+    "wide": true,
+    "ratio": 4.42
+  },
+  "hero": {
+    "headline": "The coding agent for chonky codebases.",
+    "sub": "Your AI agent for long-horizon tasks, fluent in your knowledge and tools.",
+    "cta": "Try Vibe",
+    "ctaPage": "app",
+    "cta2": "Download for macOS",
+    "cta2Page": "download",
+    "image": "/brandimg/mistral/hero-vibe.webp",
+    "imageH": 420,
+    "imageFit": "cover"
+  },
+  "home": {
+    "layout": "cards",
+    "featuresTitle": "Put frontier AI to work.",
+    "plansTitle": "Get started with Vibe."
+  },
+  "nav": [
+    {
+      "label": "Try Vibe",
+      "page": "home",
+      "go": "home"
+    }
+  ],
+  "app": {
+    "product": "Vibe",
+    "space": "Mistral",
+    "membersLabel": "Members",
+    "prefix": "",
+    "composerPlain": true,
+    "composer": "Hello. Let's build something!",
+    "groups": [
+      {
+        "label": "Chats",
+        "channels": [
+          {
+            "name": "red-team-ssrf",
+            "label": "Red team SSRF on preview service",
+            "topic": "Mistral Large 4",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "time": "",
+                "text": "Our document-preview service runs on EC2 and fetches any URL a user pastes, to render thumbnails. The red team just reported they pulled the service's IAM role credentials out of it. What's the most likely attack chain, how do I confirm it in our logs, and what do I fix first?"
+              },
+              {
+                "author": "Vibe",
+                "role": "",
+                "time": "",
+                "text": "Thought for 7s. A service that fetches user-supplied URLs is an SSRF surface by design. On EC2 the only secrets reachable from inside the box are the role credentials in the metadata service, so the chain almost certainly ends at 169.254.169.254. The team will expect their egress allowlist to have stopped this, and it wouldn't have: metadata traffic is link-local and never crosses the NIC, and if the allowlist resolves domains at build time, rebinding flips the answer at fetch time. I want the current IMDSv2 defaults before I answer, and I should check whether GuardDuty would have flagged the credential use, because if it didn't, they have a detection gap beyond this one service. Searched the web aws instance metadata protection IMDSv2 enforcement default AWS docs SSRF prevention bypass egress allowlist DNS rebinding OWASP cheat sheet cloud instance metadata API attack technique MITRE ATT&CK T1552.005 The chain they most likely used has four steps. Entry through the preview fetcher. The service renders thumbnails of URLs users paste. That's server-side fetching of arbitrary input, so an SSRF is built in. They pasted a URL on a domain they control, or one that redirects to a target of their choosing. Getting past the egress allowlist. It didn't help, for two reasons. Traffic to 169.254.169.254 is link-local, it never leaves the instance, so an egress firewall never sees it. And if your allowlist resolves domains to IPs when the rule is built, DNS rebinding flips the answer at fetch time: your fetcher resolves the domain again when it connects, and the second answer is the metadata IP. Reading the role credentials. One GET to /latest/meta-data/iam/security-credentials/<role-name> returns the access key, secret key and session token of the instance role. If IMDSv1 is still allowed on that instance, that request needs no authentication. This is the single step that enforcing IMDSv2 kills. Using the role from outside. With the session token they can call anything the preview role allows, from their own machine. Your VPC never sees the traffic. CloudTrail does."
+              },
+              {
+                "author": "Vibe",
+                "role": "",
+                "time": "",
+                "text": "Fix order, most impact first: Enforce IMDSv2 across the ASG today , with hop limit 1. This stops the credential grab even if another SSRF shows up tomorrow. Revoke what they took. Invalidate current sessions for the role and rotate. Assume the credentials are still valid until you do. Patch the service. Validate the resolved IP before connecting, handle redirects manually instead of following them, and pin the connection to the IP you validated so DNS can't rebind between check and connect. Shrink the role. A thumbnail service needs almost nothing. Scope it so a stolen session is worth little."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": [],
+    "prompts": [
+      "Our document-preview service runs on EC2 and fetches any URL a user pastes, to render thumbnails. The red team just reported they pulled the service's IAM role credentials out of it. What's the most likely attack chain, how do I confirm it in our logs, and what do I fix first?"
+    ]
+  },
+  "features": [
+    {
+      "title": "Brief Vibe and move on.",
+      "body": "Think through, draft, and deliver finished work you can trust from a single conversation. Describe the outcome you need and Vibe gets you there.",
+      "v": true,
+      "image": "/brandimg/mistral/brief.webp"
+    },
+    {
+      "title": "Ship code before the standup.",
+      "body": "Vibe writes, tests, and deploys across your codebase, while your developers stay on architecture and business logic.",
+      "v": true,
+      "image": "/brandimg/mistral/ship-code.webp"
+    },
+    {
+      "title": "Automate what repeats.",
+      "body": "Build and deploy AI agents that route, resolve, and complete work across your systems. Grounded in the knowledge and tools your teams already use.",
+      "v": true,
+      "image": "/brandimg/mistral/automate.webp"
+    },
+    {
+      "title": "Intelligence you own, not rent.",
+      "body": "Customize every layer: models fine-tuned on your data, agents that sharpen with use, and full data residency in any cloud or datacenter. Your intelligence stays yours.",
+      "v": true,
+      "image": "/brandimg/mistral/own.webp"
+    },
+    {
+      "title": "Catch up across sources.",
+      "body": "Get briefed on what you missed across email, chat, calendar, and internal knowledge in a single run.",
+      "v": true,
+      "image": "/brandimg/mistral/catch-up.webp"
+    },
+    {
+      "title": "Delegate the overnight coding.",
+      "body": "Async agents write, test, and open PRs while your team is offline.",
+      "v": true,
+      "image": "/brandimg/mistral/overnight.webp"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "price": "Free",
+      "per": "",
+      "blurb": "Your personal AI agent for everyday tasks.",
+      "feats": [
+        "Test out Vibe’s capabilities",
+        "Access on web and mobile",
+        "Limited messages and web searches",
+        "Limited coding sessions",
+        "Basic image generation and editing",
+        "100+ connectors"
+      ],
+      "cta": "Start Free",
+      "v": true
+    },
+    {
+      "name": "Pro",
+      "price": "$14.99",
+      "per": "/mo",
+      "blurb": "Full access to Vibe for all-day coding and long-running tasks.",
+      "feats": [
+        "More access and usage",
+        "More messages and web searches",
+        "Faster responses",
+        "All-day coding in the CLI, IDE, or on web",
+        "Generate spreadsheets and slides",
+        "Better image generation and editing",
+        "Chat and email support"
+      ],
+      "cta": "Get Pro",
+      "v": true,
+      "hot": true
+    },
+    {
+      "name": "Team",
+      "price": "$24.99",
+      "per": "/user/mo",
+      "blurb": "Secure, collaborative workspace for teams building with AI.",
+      "feats": [
+        "Even higher limits",
+        "Even faster responses",
+        "Up to 30GB of storage /user",
+        "Domain name verification",
+        "Data export"
+      ],
+      "cta": "Get Team",
+      "v": true
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Mistral have a free plan?",
+      "a": "Yes, Mistral’s Free plan provides limited access to Vibe, including our latest models, chat, search, creation, and Vibe for code for agentic coding in your terminal. On the Free plan, you also get access to Mistral Studio."
+    },
+    {
+      "q": "Which model should I use?",
+      "a": "For most tasks and coding: Mistral Large 4. For document AI: OCR 4.1. For audio and speech intelligence: Voxtral. For cost-sensitive projects: Mistral Small."
+    },
+    {
+      "q": "Are there discounts for students?",
+      "a": "Verified students can get Mistral Pro for $5.99 / month (normally $14.99)."
+    },
+    {
+      "q": "Can I self-host Mistral’s models?",
+      "a": "Yes, you can self-host our models anywhere. Open-weight models (e.g., Mistral 7B) are Apache 2.0 licensed for research/individual use; while commercial deployments require a Mistral license with separate terms for derivatives and production use."
+    }
+  ],
+  "communities": [],
+  "download": [
+    {
+      "platform": "macOS",
+      "note": "Download for macOS"
+    },
+    {
+      "platform": "Windows",
+      "note": "Coming soon"
+    },
+    {
+      "platform": "iOS",
+      "note": "Download for iOS"
+    },
+    {
+      "platform": "Android",
+      "note": "Download for Android"
+    },
+    {
+      "platform": "Linux",
+      "note": "Coming soon"
+    }
+  ],
+  "about": {
+    "title": "Put frontier AI to work.",
+    "body": "Brief Vibe and move on. Think through, draft, and deliver finished work you can trust from a single conversation. Describe the outcome you need and Vibe gets you there."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Vibe page: hero, feature copy, graphics, app demo conversation, downloads",
+        "url": "https://mistral.ai/products/le-chat"
+      },
+      {
+        "what": "Pricing: Free / Pro / Team plans, FAQ (verbatim)",
+        "url": "https://mistral.ai/pricing"
+      },
+      {
+        "what": "Home: nav and section copy",
+        "url": "https://mistral.ai/"
+      },
+      {
+        "what": "Official Mistral logo SVG, unmodified",
+        "url": "https://mistral.ai/images/logos/logo-mistral.svg"
+      },
+      {
+        "what": "Fonts: Inter Variable woff2 as served by mistral.ai, with the SIL OFL 1.1 text (public/brandfonts/mistral/)",
+        "url": "https://mistral.ai/fonts/inter/Inter-VariableFont.woff2"
+      },
+      {
+        "what": "Fidelity: bg #FBFBF8, secondary #F5F4EF, border #E4E3DE, ink #1A1A1E, muted #6D6D78 from mistral.ai CSS tokens; accent #FA500F is the logo's orange; body font Inter, headings ALTMistral; nav Vibe / Pricing / Company mirrors the site header",
+        "url": "https://mistral.ai/_astro/astro.BU0C5z5E.css"
+      }
+    ],
+    "missing": [
+      "Font: headings use ALTMistral (served by mistral.ai but proprietary, no licence); not shipped, stack names it first and falls back to Inter.",
+      "Enterprise plan has no price ('Contact Sales'), so it is not shown as a plan card (plan price must be an amount or Free).",
+      "Free plan shows no billing period because the site shows none.",
+      "Nav labels Research, Sovereign AI, Cloud, Customers, Company, Get in touch: no matching screen, hidden. \"Vibe\" and \"Pricing\" are not labels in the live nav, so they are not used; the Pricing screen is reached from page buttons only."
+    ]
+  }
+}

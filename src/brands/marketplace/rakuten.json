@@ -1,0 +1,243 @@
+{
+  "id": "rakuten",
+  "domain": "marketplace",
+  "name": "Rakuten Ichiba",
+  "country": "Japan",
+  "site": "https://www.rakuten.co.jp/",
+  "blurb": "Japan's largest online marketplace",
+  "currency": "JPY",
+  "verified": "yes",
+  "note": "All 12 listings with names, JPY prices, ratings and photos captured from search.rakuten.co.jp JSON-LD ItemLists on 2026-12-01 with the declared ForgeBot UA; every photo eyeballed for baked-in promo text (only brand/product-identity text or game box art kept); logo is Rakuten's own r-logo SVG; hero copy is Rakuten's real tagline; company facts from public records.",
+  "theme": {
+    "bg": "#f7f7f7",
+    "ink": "#1a1a1a",
+    "mute": "#5f6368",
+    "line": "#e1e1e1",
+    "card": "#ffffff",
+    "accent": "#bf0000",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#1a1a1a",
+    "heroBg": "#bf0000",
+    "heroInk": "#ffffff",
+    "deal": "#bf0000",
+    "stock": "#0a7d4f",
+    "radius": "4px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Meiryo",
+    "fontFallback": "Figtree, Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "text": "Rakuten",
+    "image": "/brandlogos/rakuten.svg"
+  },
+  "hero": {
+    "headline": "Shopping is Entertainment!",
+    "sub": "インターネット最大級の通信販売、通販オンラインショッピングコミュニティ",
+    "cta": "検索",
+    "cta2": "楽天市場"
+  },
+  "departments": [
+    {
+      "title": "ヘッドホン",
+      "products": [
+        {
+          "name": "EDIFIER W820NB PLUS Gen2 ワイヤレスヘッドホン",
+          "price": "¥8,980",
+          "desc": "",
+          "v": true,
+          "specs": [
+            [
+              "Rating",
+              "4.6 (1,013 reviews)"
+            ]
+          ],
+          "url": "https://item.rakuten.co.jp/edifier-2022/w820nbplus/",
+          "image": "/brandimg/rakuten/ヘッド01-edifier-w820nb-plus-gen2.jpg"
+        },
+        {
+          "name": "Anker Soundcore Q30i ワイヤレスヘッドホン",
+          "price": "¥8,990",
+          "desc": "",
+          "v": true,
+          "specs": [
+            [
+              "Rating",
+              "4.68 (66 reviews)"
+            ]
+          ],
+          "url": "https://item.rakuten.co.jp/anker/a3028n/",
+          "image": "/brandimg/rakuten/ヘッド02-anker-soundcore-q30i.jpg"
+        },
+        {
+          "name": "ワイヤレスヘッドホン Bluetooth 5.4 折りたたみ マイク付き",
+          "price": "¥2,158",
+          "desc": "",
+          "v": true,
+          "specs": [
+            [
+              "Rating",
+              "4.57 (14 reviews)"
+            ]
+          ],
+          "url": "https://item.rakuten.co.jp/yanhaitech/1zf80089-a/",
+          "image": "/brandimg/rakuten/ヘッド03-bluetooth-5-4.jpg"
+        },
+        {
+          "name": "OneOdio Pro 10 オーバーイヤー ヘッドホン",
+          "price": "¥4,699",
+          "desc": "",
+          "v": true,
+          "specs": [
+            [
+              "Rating",
+              "4.62 (1,441 reviews)"
+            ]
+          ],
+          "url": "https://item.rakuten.co.jp/oneodio/pro10-new/",
+          "image": "/brandimg/rakuten/ヘッド04-oneodio-pro-10.jpg"
+        }
+      ],
+      "icon": "headphones"
+    },
+    {
+      "title": "スニーカー",
+      "products": [
+        {
+          "name": "ニューバランス W373 スニーカー レディース",
+          "price": "¥7,990",
+          "desc": "",
+          "v": true,
+          "specs": [
+            [
+              "Rating",
+              "4.61 (156 reviews)"
+            ]
+          ],
+          "url": "https://item.rakuten.co.jp/elephant-sports/nb-e/",
+          "image": "/brandimg/rakuten/スニー01-w373.jpg"
+        },
+        {
+          "name": "ニューバランス M413 スニーカー メンズ",
+          "price": "¥4,490",
+          "desc": "",
+          "v": true,
+          "specs": [
+            [
+              "Rating",
+              "4.66 (106 reviews)"
+            ]
+          ],
+          "url": "https://item.rakuten.co.jp/foot-time/nb-m413/",
+          "image": "/brandimg/rakuten/スニー02-m413.jpg"
+        },
+        {
+          "name": "プーマ V コート バルク ローカット スニーカー",
+          "price": "¥3,940",
+          "desc": "",
+          "v": true,
+          "specs": [
+            [
+              "Rating",
+              "4.53 (478 reviews)"
+            ]
+          ],
+          "url": "https://item.rakuten.co.jp/elephant-sports/389907/",
+          "image": "/brandimg/rakuten/スニー03-v.jpg"
+        },
+        {
+          "name": "ニューバランス CT30 スニーカー ホワイト",
+          "price": "¥4,570",
+          "desc": "",
+          "v": true,
+          "specs": [
+            [
+              "Rating",
+              "4.65 (533 reviews)"
+            ]
+          ],
+          "url": "https://item.rakuten.co.jp/alpen/4021645232/",
+          "image": "/brandimg/rakuten/スニー04-ct30.jpg"
+        }
+      ],
+      "icon": "tag"
+    },
+    {
+      "title": "ゲームソフト",
+      "products": [
+        {
+          "name": "リズム天国 ミラクルスターズ (Switch)",
+          "price": "¥5,760",
+          "desc": "",
+          "v": true,
+          "url": "https://item.rakuten.co.jp/yamada-denki/2821537017/",
+          "image": "/brandimg/rakuten/ゲーム01-switch.jpg"
+        },
+        {
+          "name": "世界のアソビ大全51 (Switch)",
+          "price": "¥3,980",
+          "desc": "",
+          "v": true,
+          "url": "https://item.rakuten.co.jp/jism/4902370545784-54-46585-n/",
+          "image": "/brandimg/rakuten/ゲーム02-51-switch.jpg"
+        },
+        {
+          "name": "やわらかあたま塾 いっしょにあたまのストレッチ (Switch)",
+          "price": "¥2,999",
+          "desc": "",
+          "v": true,
+          "url": "https://item.rakuten.co.jp/book/16876987/",
+          "image": "/brandimg/rakuten/ゲーム03-switch.jpg"
+        },
+        {
+          "name": "あつまれ どうぶつの森 (Switch)",
+          "price": "¥5,268",
+          "desc": "",
+          "v": true,
+          "url": "https://item.rakuten.co.jp/lcs-live/10006618/",
+          "image": "/brandimg/rakuten/ゲーム04-switch.jpg"
+        }
+      ],
+      "icon": "play"
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Tokyo",
+      "Osaka",
+      "Nagoya",
+      "Fukuoka"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Rakuten Group, Inc.",
+      "address": "Tokyo, Japan",
+      "detail": "Founded 1997 by Hiroshi Mikitani; operates Rakuten Ichiba, Japan's largest online marketplace"
+    }
+  ],
+  "about": {
+    "title": "About Rakuten Ichiba",
+    "body": "Rakuten Ichiba is Japan's largest online marketplace, launched in 1997 by Rakuten Group, Inc. of Tokyo. Tens of thousands of independent merchants sell on the platform, which anchors Rakuten's ecosystem of e-commerce, fintech and mobile services used by the majority of Japan's internet population."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Listings, prices, ratings and photos",
+        "url": "https://search.rakuten.co.jp/search/mall/headphones/"
+      },
+      {
+        "what": "Homepage hero copy and logo",
+        "url": "https://www.rakuten.co.jp/"
+      }
+    ],
+    "missing": [
+      "Font: Meiryo is the site's proprietary typeface, so no files are shipped; Figtree is the closest open match, next in the font stack."
+    ]
+  },
+  "labels": {
+    "search": "キーワード検索"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "domain": "chat",
+  "mode": "workspace",
+  "plans": [],
+  "communities": [],
+  "faq": [],
+  "download": [],
+  "id": "zoho-cliq",
+  "name": "Zoho Cliq",
+  "country": "India",
+  "site": "https://www.zoho.com/cliq/",
+  "blurb": "Work how you want from wherever you want. Zoho Cliq streamlines your business communication and fuels effortless conversations within teams and external stakeholders through organization, automation, and AI.",
+  "verified": "yes",
+  "note": "All copy and images seen on zoho.com/cliq on 2026-12-01. Chat lines from the product screenshots on zoho.com/cliq/features.html.",
+  "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#1A1A1A",
+    "mute": "#5F5F5F",
+    "line": "#F0E2DB",
+    "card": "#FFF6F2",
+    "accent": "#E42527",
+    "accentFg": "#FFFFFF",
+    "navBg": "#FFFFFF",
+    "navInk": "#1A1A1A",
+    "heroBg": "#FFECE6",
+    "heroInk": "#1A1A1A",
+    "ctaBg": "#E42527",
+    "ctaFg": "#FFFFFF",
+    "radius": "12px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split"
+  },
+  "logo": {
+    "text": "Zoho Cliq",
+    "image": "/brandlogos/zoho-cliq.svg",
+    "wide": true,
+    "ratio": 2.27
+  },
+  "hero": {
+    "headline": "Business communication software for teams",
+    "sub": "Work how you want from wherever you want. Zoho Cliq streamlines your business communication and fuels effortless conversations within teams and external stakeholders through organization, automation, and AI.",
+    "cta": "Start your 15-day free trial",
+    "ctaPage": "login",
+    "cta2": "Sign In",
+    "cta2Page": "login",
+    "image": "/brandimg/zoho-cliq/hero.webp",
+    "imageH": 420,
+    "imageFit": "contain"
+  },
+  "home": {
+    "order": [
+      "features"
+    ],
+    "layout": "rows",
+    "featuresTitle": "Your central hub for uninterrupted team collaboration"
+  },
+  "nav": [
+    {
+      "label": "Chats",
+      "page": "app"
+    }
+  ],
+  "app": {
+    "product": "Zoho Cliq",
+    "space": "Zylker",
+    "prefix": "",
+    "composerPlain": true,
+    "membersLabel": "Participants",
+    "composer": "Type \"/\" for quick commands",
+    "groups": [
+      {
+        "label": "Conversations",
+        "channels": [
+          {
+            "name": "rufus-william",
+            "topic": "Available",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "Hey Rufus!",
+                "time": ""
+              },
+              {
+                "author": "Rufus William",
+                "role": "",
+                "text": "Hi Scott!",
+                "time": ""
+              },
+              {
+                "author": "You",
+                "role": "",
+                "text": "We need to start working a new campaign with revamped pricing for our product.",
+                "time": ""
+              },
+              {
+                "author": "Rufus William",
+                "role": "",
+                "text": "Sure.",
+                "time": ""
+              },
+              {
+                "author": "Rufus William",
+                "role": "",
+                "text": "Let's do that",
+                "time": ""
+              },
+              {
+                "author": "You",
+                "role": "",
+                "text": "Can you come up with a rough idea for the campaign and pitch it to me by Friday evening? We can take it forward from there.",
+                "time": ""
+              },
+              {
+                "author": "Rufus William",
+                "role": "",
+                "text": "Sure. I've got it.",
+                "time": ""
+              },
+              {
+                "author": "You",
+                "role": "",
+                "text": "Thanks",
+                "time": ""
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": []
+  },
+  "features": [
+    {
+      "title": "Messaging: easily work together in real time",
+      "body": "Working or just catching up with co-workers across your organization is easy with Zoho Cliq. Quickly share ideas over messages, make a quick call and share screens, and follow up on tasks with reminders.",
+      "v": true,
+      "image": "/brandimg/zoho-cliq/chat.svg"
+    },
+    {
+      "title": "Connect without limitations",
+      "body": "Break down silos in your organization and connect with colleagues effortlessly. Be it internal communication or external communication with vendors and agencies, keep conversations flowing through chats, channels, and online meetings in Zoho Cliq.",
+      "v": true,
+      "image": "/brandimg/zoho-cliq/video.webp"
+    },
+    {
+      "title": "Pin messages for quick reference",
+      "body": "You no longer have to scroll through endless chats to find that one important message. Make important information visible to everyone: pin important messages to the top of a chat's header.",
+      "v": true,
+      "image": "/brandimg/zoho-cliq/channels.svg"
+    }
+  ],
+  "about": {
+    "title": "Everything that matters, all in one place",
+    "body": "Zoho Cliq supports teams of all sizes, empowering almost 500,000 users globally."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Homepage copy and illustrations",
+        "url": "https://www.zoho.com/cliq/"
+      },
+      {
+        "what": "Feature copy and product UI screenshots (chat lines)",
+        "url": "https://www.zoho.com/cliq/features.html"
+      },
+      {
+        "what": "Product logo SVG",
+        "url": "https://www.zohowebstatic.com/sites/zweb/images/productlogos/cliq.svg"
+      }
+    ],
+    "missing": []
+  }
+}

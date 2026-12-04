@@ -1,0 +1,1147 @@
+{
+ "id": "kleinanzeigen",
+ "family": "mobility",
+ "domain": "classifieds",
+ "mode": "classified",
+ "name": "Kleinanzeigen",
+ "country": "Deutschland",
+ "site": "https://www.kleinanzeigen.de/",
+ "blurb": "Kostenlose Anzeigen aufgeben mit Kleinanzeigen. Gebraucht oder Neu, Privat oder Gewerbe - Jetzt gratis inserieren auf Deutschlands meistbesuchtem Kleinanzeigen-Portal. eBay Kleinanzeigen ist jetzt Kleinanzeigen.",
+ "verified": "partial",
+ "note": "Listings read from public category pages; robots rules respected. Only ads with a published price and a photo of 720 px or more are shown, titles as posted. Logo is the site's own SVG. Colours read from computed styles.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#0c0c0b",
+  "mute": "#5f5f5c",
+  "line": "#e3e3e0",
+  "card": "#f7f7f7",
+  "accent": "#b5e941",
+  "accentFg": "#1d4b00",
+  "linkInk": "#326916",
+  "navBg": "#ffffff",
+  "navInk": "#0c0c0b",
+  "heroBg": "#f7f7f7",
+  "heroInk": "#0c0c0b",
+  "radius": "20px",
+  "font": "Helvetica Neue",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Helvetica Neue, Helvetica, Arial, sans-serif"
+ },
+ "logo": {
+  "text": "kleinanzeigen",
+  "image": "/brandlogos/kleinanzeigen.svg"
+ },
+ "nav": [
+  {
+   "label": "Merkliste",
+   "go": "saved"
+  }
+ ],
+ "hero": {
+  "headline": "Kleinanzeigen entdecken",
+  "sub": "Kostenlose Anzeigen aufgeben mit Kleinanzeigen. Gebraucht oder Neu, Privat oder Gewerbe - Jetzt gratis inserieren auf Deutschlands meistbesuchtem Kleinanzeigen-Portal. eBay Kleinanzeigen ist jetzt Kleinanzeigen.",
+  "cta": "Suchen",
+  "cta2": "Nachricht"
+ },
+ "search": {
+  "title": "Neueste Anzeigen",
+  "cta": "Suchen",
+  "chipsLabel": "Kategorie"
+ },
+ "filters": [],
+ "departments": [
+  {
+   "title": "Autos",
+   "sub": "Deutschland",
+   "items": [
+    {
+     "name": "BMW 1er 118",
+     "sub": "60528 Niederrad",
+     "price": "8.800 € VB",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Kilometerstand",
+       "value": "156.000 km"
+      },
+      {
+       "label": "Erstzulassung",
+       "value": "03/2015"
+      },
+      {
+       "label": "Ort",
+       "value": "60528 Niederrad"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/01-6123edba.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/01-6123edba.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Hyundai i 30 N *109db* *kein OPF* *unfallfrei* *nachlackierungsfr",
+     "sub": "73441 Bopfingen",
+     "price": "15.000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Kilometerstand",
+       "value": "158.000 km"
+      },
+      {
+       "label": "Erstzulassung",
+       "value": "04/2018"
+      },
+      {
+       "label": "Ort",
+       "value": "73441 Bopfingen"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/02-b7d8b1d6.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/02-b7d8b1d6.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Renault Scenic IV Intens 1,2 Ltr Klima LED AHK Tüv 06-28",
+     "sub": "66679 Losheim am See",
+     "price": "9.999 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Kilometerstand",
+       "value": "94.000 km"
+      },
+      {
+       "label": "Erstzulassung",
+       "value": "11/2017"
+      },
+      {
+       "label": "Ort",
+       "value": "66679 Losheim am See"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/03-7cb97fb4.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/03-7cb97fb4.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Volkswagen Polo V 1.2 TSI Comfortline BMT/Start-Stop DSG",
+     "sub": "20537 Hamburg Hamm",
+     "price": "11.900 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Kilometerstand",
+       "value": "93.000 km"
+      },
+      {
+       "label": "Erstzulassung",
+       "value": "10/2015"
+      },
+      {
+       "label": "Ort",
+       "value": "20537 Hamburg Hamm"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/04-b9dd7c4b.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/04-b9dd7c4b.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Nissan Qashqai 1.2 Tekna LED Pano Leder Kamera",
+     "sub": "48455 Bad Bentheim",
+     "price": "6.250 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Kilometerstand",
+       "value": "187.676 km"
+      },
+      {
+       "label": "Erstzulassung",
+       "value": "10/2018"
+      },
+      {
+       "label": "Ort",
+       "value": "48455 Bad Bentheim"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/05-14eb18f6.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/05-14eb18f6.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Opel Astra J 1.7CDTi *107Tkm *1.Hand *Finanzierung ohne Schufa*",
+     "sub": "01561 Ebersbach bei Großenhain",
+     "price": "6.400 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Kilometerstand",
+       "value": "106.550 km"
+      },
+      {
+       "label": "Erstzulassung",
+       "value": "02/2014"
+      },
+      {
+       "label": "Ort",
+       "value": "01561 Ebersbach bei Großenhain"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/06-c29d5d91.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/06-c29d5d91.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Renault Grand Scénic 1.9 dCi | TÜV 06/2028 | AHK | Navi",
+     "sub": "50129 Bergheim",
+     "price": "2.999 € VB",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Kilometerstand",
+       "value": "185.000 km"
+      },
+      {
+       "label": "Erstzulassung",
+       "value": "08/2010"
+      },
+      {
+       "label": "Ort",
+       "value": "50129 Bergheim"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/07-4b5bf031.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/07-4b5bf031.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Mercedes W212 E220d 2.Hand Tüv+Service neu",
+     "sub": "24768 Rendsburg",
+     "price": "9.000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Kilometerstand",
+       "value": "220.000 km"
+      },
+      {
+       "label": "Erstzulassung",
+       "value": "11/2011"
+      },
+      {
+       "label": "Ort",
+       "value": "24768 Rendsburg"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/08-94181615.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/08-94181615.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Eigentumswohnungen",
+   "sub": "Deutschland",
+   "items": [
+    {
+     "name": "Vermietet im Gasthof von 1902: Wohnung in Petershagen/Eggersdorf",
+     "sub": "15370 Petershagen",
+     "price": "298.000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "71 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "2"
+      },
+      {
+       "label": "Ort",
+       "value": "15370 Petershagen"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/101-06746c94.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/101-06746c94.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Sonnige Altbauwohnung in bester Lage - City West - Nahe KaDeWe",
+     "sub": "10787 Schöneberg",
+     "price": "495.000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "66,20 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "2"
+      },
+      {
+       "label": "Ort",
+       "value": "10787 Schöneberg"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/102-3a131325.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/102-3a131325.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Privatverkauf: Exklusive 4-Zimmer Gartenwohnung bei Hinterzarten",
+     "sub": "79856 Hinterzarten",
+     "price": "470.000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "124,90 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "4"
+      },
+      {
+       "label": "Ort",
+       "value": "79856 Hinterzarten"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/103-8bba79c7.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/103-8bba79c7.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Sylt-Rarität: Strandnahe 2-Zi.-FeWo in Westerland– provisionsfrei",
+     "sub": "25980 Westerland",
+     "price": "309.000 € VB",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "35,50 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "2"
+      },
+      {
+       "label": "Ort",
+       "value": "25980 Westerland"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/104-827dab0d.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/104-827dab0d.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Frisch sanierte 2 -Zmmer EGT-Wg-63 qm.St.Lorenz Süd-Balkon",
+     "sub": "23562 St. Jürgen",
+     "price": "185.000 € VB",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "63 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "2"
+      },
+      {
+       "label": "Ort",
+       "value": "23562 St. Jürgen"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/105-1f20be19.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/105-1f20be19.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Renoviertes S-Bahn-Juwel in Erding",
+     "sub": "85435 Erding",
+     "price": "249.000 € VB",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "38 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "1"
+      },
+      {
+       "label": "Ort",
+       "value": "85435 Erding"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/106-b4a213db.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/106-b4a213db.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "6 % Bruttomietrendite | Vermietete 5-Zimmer-Maisonette",
+     "sub": "97464 Niederwerrn",
+     "price": "317.000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "116 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "5"
+      },
+      {
+       "label": "Ort",
+       "value": "97464 Niederwerrn"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/107-dacd6077.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/107-dacd6077.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Modern, nachhaltig, komfortabel: 2 Zi.-Eigentumswohnung mit Balkon im Neubau",
+     "sub": "22848 Norderstedt",
+     "price": "265.000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "53 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "2"
+      },
+      {
+       "label": "Ort",
+       "value": "22848 Norderstedt"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/108-5eabf7eb.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/108-5eabf7eb.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Häuser zum Kauf",
+   "sub": "Deutschland",
+   "items": [
+    {
+     "name": "amarc21 - 3 WE mit Potential",
+     "sub": "51105 Poll",
+     "price": "679.500 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "256,75 m²"
+      },
+      {
+       "label": "Ort",
+       "value": "51105 Poll"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/201-91a74bef.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/201-91a74bef.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Ein Haus, viele Möglichkeiten – Großzügiges Zweifamilienhaus mit zusätzlicher Ausbaureserve",
+     "sub": "72411 Bodelshausen",
+     "price": "445.000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "186 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "6"
+      },
+      {
+       "label": "Ort",
+       "value": "72411 Bodelshausen"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/202-71106b91.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/202-71106b91.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Doppelhaushälfte mit Garten und Carport in Hohen Neuendorf",
+     "sub": "16540 Hohen Neuendorf",
+     "price": "489.000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "125 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "5"
+      },
+      {
+       "label": "Ort",
+       "value": "16540 Hohen Neuendorf"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/203-f35b05d8.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/203-f35b05d8.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Das perfekte Haus für die kleine Familie!",
+     "sub": "53117 Bonn-Zentrum",
+     "price": "400.000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "94,15 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "4"
+      },
+      {
+       "label": "Ort",
+       "value": "53117 Bonn-Zentrum"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/204-cb9abacf.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/204-cb9abacf.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Reihenmittelhaus mit Garten und Stellplatz",
+     "sub": "49479 Laggenbeck",
+     "price": "250.000 € VB",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "94 m²"
+      },
+      {
+       "label": "Ort",
+       "value": "49479 Laggenbeck"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/205-7e62679e.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/205-7e62679e.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Haus im Haus in der historischen Zehntscheuer – 5,5 Zi., 4 Ebenen",
+     "sub": "71154 Nufringen",
+     "price": "430.000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "108,84 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "5,5"
+      },
+      {
+       "label": "Ort",
+       "value": "71154 Nufringen"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/206-04abddcb.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/206-04abddcb.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Ramstein | 27 WE | VOLLVERMIETET | 437.064€ JNKM",
+     "sub": "65207 Wiesbaden",
+     "price": "6.900.000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "2.677 m²"
+      },
+      {
+       "label": "Ort",
+       "value": "65207 Wiesbaden"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/207-1ee85c29.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/207-1ee85c29.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Reihenmittelhaus in ruhiger und zentralen Lage",
+     "sub": "82178 Puchheim",
+     "price": "575.000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "115 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "5"
+      },
+      {
+       "label": "Ort",
+       "value": "82178 Puchheim"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/208-9188e25a.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/208-9188e25a.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Mietwohnungen",
+   "sub": "Deutschland",
+   "items": [
+    {
+     "name": "Erstbezug Moderne 3-Zimmer-Neubauwohnung hochwertiger Einbauküche",
+     "sub": "79862 Höchenschwand",
+     "price": "784 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Ort",
+       "value": "79862 Höchenschwand"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/301-76e35680.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/301-76e35680.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Alltagstaugliche 4-Zimmer-Wohnung mit Balkon in Großenheidorn-Wun",
+     "sub": "31515 Wunstorf",
+     "price": "1.100 € VB",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "111 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "4"
+      },
+      {
+       "label": "Ort",
+       "value": "31515 Wunstorf"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/302-5e5da38d.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/302-5e5da38d.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "117 m² Wohnung im OG",
+     "sub": "83539 Pfaffing",
+     "price": "1.350 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "117 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "4"
+      },
+      {
+       "label": "Ort",
+       "value": "83539 Pfaffing"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/303-453137b8.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/303-453137b8.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Erstbezug - Wohnung mit gehobener Ausstattung",
+     "sub": "84329 Wurmannsquick",
+     "price": "900 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Ort",
+       "value": "84329 Wurmannsquick"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/304-6867b393.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/304-6867b393.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "3 Zimmer 106m² auf 2 Etagen + 60m² Terrasse und Einbauküche",
+     "sub": "73033 Göppingen",
+     "price": "1.250 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "106 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "3"
+      },
+      {
+       "label": "Ort",
+       "value": "73033 Göppingen"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/305-ea193376.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/305-ea193376.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Dahn möbliert 1 Zimmer Appartment renoviert 300€ + NK ab sofort",
+     "sub": "66994 Dahn",
+     "price": "300 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "33 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "1"
+      },
+      {
+       "label": "Ort",
+       "value": "66994 Dahn"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/306-afd2bb85.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/306-afd2bb85.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Wohnung in Lennestadt Bilstein",
+     "sub": "57368 Lennestadt",
+     "price": "720 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "67,60 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "2"
+      },
+      {
+       "label": "Ort",
+       "value": "57368 Lennestadt"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/307-ec286bd8.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/307-ec286bd8.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Dachgeschosswohnung mit Einbauküche & Teilmöblierung, Hildesheim",
+     "sub": "31134 Hildesheim",
+     "price": "470 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Wohnfläche",
+       "value": "47 m²"
+      },
+      {
+       "label": "Zimmer",
+       "value": "1"
+      },
+      {
+       "label": "Ort",
+       "value": "31134 Hildesheim"
+      }
+     ],
+     "image": "/brandimg/kleinanzeigen/308-733243f7.webp",
+     "images": [
+      "/brandimg/kleinanzeigen/308-733243f7.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  }
+ ],
+ "services": {
+  "title": "",
+  "items": []
+ },
+ "places": {
+  "title": "",
+  "items": []
+ },
+ "faq": {
+  "title": "Hilfe",
+  "items": []
+ },
+ "enquiry": {
+  "title": "Nachricht",
+  "sub": "Schreibe dem Anbieter eine Nachricht.",
+  "cta": "Senden",
+  "fields": [
+   {
+    "label": "Name",
+    "placeholder": "Name",
+    "bind": "enq-name"
+   },
+   {
+    "label": "E-Mail",
+    "placeholder": "E-Mail",
+    "bind": "enq-email"
+   },
+   {
+    "label": "Nachricht",
+    "placeholder": "Nachricht",
+    "bind": "enq-msg"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Nachricht gesendet",
+  "sub": "Der Anbieter meldet sich bei dir."
+ },
+ "about": {
+  "title": "Kleinanzeigen",
+  "body": "Kostenlose Anzeigen aufgeben mit Kleinanzeigen. Gebraucht oder Neu, Privat oder Gewerbe - Jetzt gratis inserieren auf Deutschlands meistbesuchtem Kleinanzeigen-Portal. eBay Kleinanzeigen ist jetzt Kleinanzeigen.",
+  "points": []
+ },
+ "labels": {
+  "noun": "Anzeige",
+  "saveCta": "Merken",
+  "savedCta": "Gemerkt",
+  "enquireCta": "Nachricht",
+  "savedTitle": "Merkliste",
+  "emptySaved": "Deine Merkliste ist leer.",
+  "photoFit": "contain",
+  "browseTitle": "Neueste Anzeigen",
+  "specsTitle": "Details",
+  "descTitle": "Beschreibung",
+  "ui": {
+   "view": "Ansehen",
+   "seeAll": "Alle ansehen",
+   "aboutMore": "Mehr über Kleinanzeigen",
+   "signIn": "Einloggen",
+   "signInOff": "Einloggen ist ausgeschaltet.",
+   "backHome": "Start",
+   "home": "Start",
+   "reviewSaved": "Merkliste",
+   "filter": "Filter",
+   "clear": "Zurücksetzen",
+   "moreIn": "Mehr: ",
+   "keepBrowsing": "Weiter stöbern",
+   "email": "E-Mail",
+   "password": "Passwort",
+   "total": "Gesamt"
+  }
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "homepage, h1, meta description, logo SVG, computed styles",
+    "url": "https://www.kleinanzeigen.de/"
+   },
+   {
+    "what": "Autos category page",
+    "url": "https://www.kleinanzeigen.de/s-auto/c216"
+   },
+   {
+    "what": "Eigentumswohnungen category page",
+    "url": "https://www.kleinanzeigen.de/s-wohnung-kaufen/c196"
+   },
+   {
+    "what": "Häuser zum Kauf category page",
+    "url": "https://www.kleinanzeigen.de/s-haus-kaufen/c208"
+   },
+   {
+    "what": "Mietwohnungen category page",
+    "url": "https://www.kleinanzeigen.de/s-wohnung-mieten/c203"
+   },
+   {
+    "what": "listing: BMW 1er 118",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-1er-118/3587729636-216-4321"
+   },
+   {
+    "what": "listing: Hyundai i 30 N *109db* *kein OPF* *unfallfrei* *nachlackierungsfr",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/hyundai-i-30-n-109db-kein-opf-unfallfrei-nachlackierungsfr/3575610687-216-18996"
+   },
+   {
+    "what": "listing: Renault Scenic IV Intens 1,2 Ltr Klima LED AHK Tüv 06-28",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/renault-scenic-iv-intens-1-2-ltr-klima-led-ahk-tuev-06-28/3588065396-216-364"
+   },
+   {
+    "what": "listing: Volkswagen Polo V 1.2 TSI Comfortline BMT/Start-Stop DSG",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/volkswagen-polo-v-1-2-tsi-comfortline-bmt-start-stop-dsg/3588064882-216-9424"
+   },
+   {
+    "what": "listing: Nissan Qashqai 1.2 Tekna LED Pano Leder Kamera",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/nissan-qashqai-1-2-tekna-led-pano-leder-kamera/3588064827-216-2492"
+   },
+   {
+    "what": "listing: Opel Astra J 1.7CDTi *107Tkm *1.Hand *Finanzierung ohne Schufa*",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/opel-astra-j-1-7cdti-107tkm-1-hand-finanzierung-ohne-schufa-/3588065418-216-20391"
+   },
+   {
+    "what": "listing: Renault Grand Scénic 1.9 dCi | TÜV 06/2028 | AHK | Navi",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/renault-grand-sc-nic-1-9-dci-tuev-06-2028-ahk-navi/3588064922-216-1876"
+   },
+   {
+    "what": "listing: Mercedes W212 E220d 2.Hand Tüv+Service neu",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/mercedes-w212-e220d-2-hand-tuev-service-neu/3587209530-216-496"
+   },
+   {
+    "what": "listing: Vermietet im Gasthof von 1902: Wohnung in Petershagen/Eggersdorf",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/vermietet-im-gasthof-von-1902-wohnung-in-petershagen-eggersdorf/3556782868-196-10513"
+   },
+   {
+    "what": "listing: Sonnige Altbauwohnung in bester Lage - City West - Nahe KaDeWe",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/sonnige-altbauwohnung-in-bester-lage-city-west-nahe-kadewe/3526555647-196-9646"
+   },
+   {
+    "what": "listing: Privatverkauf: Exklusive 4-Zimmer Gartenwohnung bei Hinterzarten",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/privatverkauf-exklusive-4-zimmer-gartenwohnung-bei-hinterzarten/3527814987-196-9371"
+   },
+   {
+    "what": "listing: Sylt-Rarität: Strandnahe 2-Zi.-FeWo in Westerland– provisionsfrei",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/sylt-raritaet-strandnahe-2-zi-fewo-in-westerland-provisionsfrei/3438132833-196-634"
+   },
+   {
+    "what": "listing: Frisch sanierte 2 -Zmmer EGT-Wg-63 qm.St.Lorenz Süd-Balkon",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/frisch-sanierte-2-zmmer-egt-wg-63-qm-st-lorenz-sued-balkon/3588054367-196-24234"
+   },
+   {
+    "what": "listing: Renoviertes S-Bahn-Juwel in Erding",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/renoviertes-s-bahn-juwel-in-erding/3518714667-196-6080"
+   },
+   {
+    "what": "listing: 6 % Bruttomietrendite | Vermietete 5-Zimmer-Maisonette",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/6-bruttomietrendite-vermietete-5-zimmer-maisonette/3588011755-196-6855"
+   },
+   {
+    "what": "listing: Modern, nachhaltig, komfortabel: 2 Zi.-Eigentumswohnung mit Balkon im Neubau",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/modern-nachhaltig-komfortabel-2-zi-eigentumswohnung-mit-balkon-im-neubau/3574722659-196-796"
+   },
+   {
+    "what": "listing: amarc21 - 3 WE mit Potential",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/amarc21-3-we-mit-potential/3398538494-208-17010"
+   },
+   {
+    "what": "listing: Ein Haus, viele Möglichkeiten – Großzügiges Zweifamilienhaus mit zusätzlicher Ausbaureserve",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/ein-haus-viele-moeglichkeiten-grosszuegiges-zweifamilienhaus-mit-zusaetzlicher-ausbaureserve/3518483754-208-8091"
+   },
+   {
+    "what": "listing: Doppelhaushälfte mit Garten und Carport in Hohen Neuendorf",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/doppelhaushaelfte-mit-garten-und-carport-in-hohen-neuendorf/3588061493-208-7777"
+   },
+   {
+    "what": "listing: Das perfekte Haus für die kleine Familie!",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/das-perfekte-haus-fuer-die-kleine-familie-/3588055833-208-26447"
+   },
+   {
+    "what": "listing: Reihenmittelhaus mit Garten und Stellplatz",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/reihenmittelhaus-mit-garten-und-stellplatz/3588053447-208-29408"
+   },
+   {
+    "what": "listing: Haus im Haus in der historischen Zehntscheuer – 5,5 Zi., 4 Ebenen",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/haus-im-haus-in-der-historischen-zehntscheuer-5-5-zi-4-ebenen/3588043540-208-8101"
+   },
+   {
+    "what": "listing: Ramstein | 27 WE | VOLLVERMIETET | 437.064€ JNKM",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/ramstein-27-we-vollvermietet-437-064-jnkm/3532543135-208-4900"
+   },
+   {
+    "what": "listing: Reihenmittelhaus in ruhiger und zentralen Lage",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/reihenmittelhaus-in-ruhiger-und-zentralen-lage/3548452887-208-5599"
+   },
+   {
+    "what": "listing: Erstbezug Moderne 3-Zimmer-Neubauwohnung hochwertiger Einbauküche",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/erstbezug-moderne-3-zimmer-neubauwohnung-hochwertiger-einbaukueche/3567863754-203-8296"
+   },
+   {
+    "what": "listing: Alltagstaugliche 4-Zimmer-Wohnung mit Balkon in Großenheidorn-Wun",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/alltagstaugliche-4-zimmer-wohnung-mit-balkon-in-grossenheidorn-wun/3565948595-203-2930"
+   },
+   {
+    "what": "listing: 117 m² Wohnung im OG",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/117-m-wohnung-im-og/3558108724-203-6062"
+   },
+   {
+    "what": "listing: Erstbezug - Wohnung mit gehobener Ausstattung",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/erstbezug-wohnung-mit-gehobener-ausstattung/3563670631-203-5924"
+   },
+   {
+    "what": "listing: 3 Zimmer 106m² auf 2 Etagen + 60m² Terrasse und Einbauküche",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/3-zimmer-106m-auf-2-etagen-60m-terrasse-und-einbaukueche/3445776587-203-9024"
+   },
+   {
+    "what": "listing: Dahn möbliert 1 Zimmer Appartment renoviert 300€ + NK ab sofort",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/dahn-moebliert-1-zimmer-appartment-renoviert-300-nk-ab-sofort/3585895639-203-5171"
+   },
+   {
+    "what": "listing: Wohnung in Lennestadt Bilstein",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/wohnung-in-lennestadt-bilstein/3588068388-203-1463"
+   },
+   {
+    "what": "listing: Dachgeschosswohnung mit Einbauküche & Teilmöblierung, Hildesheim",
+    "url": "https://www.kleinanzeigen.de/s-anzeige/dachgeschosswohnung-mit-einbaukueche-teilmoeblierung-hildesheim/3588079203-203-3148"
+   }
+  ],
+  "missing": [
+   "font Helvetica Neue: system font, not shipped",
+   "hero photo: none used",
+   "ad descriptions: left out",
+   "header labels Start, Nachrichten, Anzeige aufgeben, Registrieren, Inserieren: no matching screen, hidden",
+   "UI words not read on the public pages (card button, sign-in form, filter, clear, total, password): plain German used"
+  ]
+ }
+}

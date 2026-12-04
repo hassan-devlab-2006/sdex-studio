@@ -1,0 +1,397 @@
+{
+ "id": "smartsheet",
+ "family": "saas",
+ "domain": "productivity",
+ "kind": "projects",
+ "name": "Smartsheet",
+ "country": "United States",
+ "site": "https://www.smartsheet.com",
+ "blurb": "Where people and AI get work done, together",
+ "verified": "yes",
+ "note": "Text, plans and templates from smartsheet.com, smartsheet.com/pricing and smartsheet.com/templates (rendered pages). robots.txt allows these paths. Prices are the yearly-billed USD prices the page shows by default. Template groups are the site's own Complexity labels.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#000f33",
+  "mute": "#404b66",
+  "line": "#e1e4ec",
+  "card": "#f5f6fa",
+  "accent": "#10826a",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#000f33",
+  "heroBg": "#2d41cf",
+  "heroInk": "#ffffff",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "btnRadius": "10px",
+  "fontFamily": "TT Norms, Inter, Helvetica, Arial, sans-serif",
+  "headFont": "TT Norms, Inter, Helvetica, Arial, sans-serif",
+  "headWeight": "600"
+ },
+ "logo": {
+  "text": "Smartsheet",
+  "image": "/brandlogos/smartsheet.svg"
+ },
+ "nav": [
+  {
+   "label": "Resources",
+   "go": "resources"
+  },
+  {
+   "label": "Pricing",
+   "go": "pricing"
+  }
+ ],
+ "chrome": {
+  "primary": "Try Smartsheet for free",
+  "secondary": "Log in"
+ },
+ "hero": {
+  "headline": "Where people and AI get work done, together",
+  "sub": "THE EXECUTION HUB FOR ENTERPRISE WORK",
+  "cta": "Try Smartsheet for free",
+  "cta2": "Watch a demo"
+ },
+ "library": {
+  "label": "Template Gallery",
+  "singular": "template",
+  "useLabel": "Try Smartsheet for free",
+  "intro": "Solution Templates"
+ },
+ "features": [
+  {
+   "title": "58 day deployment",
+   "body": "McLaren Racing accelerates PMO efficiency and drives top-line growth.",
+   "v": true
+  },
+  {
+   "title": "30% more projects",
+   "body": "Roche IT manages 30% more projects with the same number of project managers.",
+   "v": true
+  },
+  {
+   "title": "$1M annual savings",
+   "body": "Sutherland drives business efficiencies with process automation.",
+   "v": true
+  },
+  {
+   "title": "30+ days saved",
+   "body": "Convergint reduces the time for customer invoice collection by over 30 days.",
+   "v": true
+  },
+  {
+   "title": "200 projects tracked",
+   "body": "DIRECTV tracks mission critical projects from inception to implementation.",
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "name": "Pro",
+   "price": "$9",
+   "per": "per Member/month, billed yearly",
+   "blurb": "For people and teams wanting to track, share, and manage projects.",
+   "feats": [
+    "1-10 Members, unlimited Contributors",
+    "Unlimited free Contributors",
+    "Gantt, table, board, and calendar view.",
+    "Rich formulas",
+    "Conversational AI features",
+    "Unlimited sheets, forms, and reports",
+    "250 automations per month"
+   ],
+   "cta": "Start now",
+   "v": true
+  },
+  {
+   "name": "Business",
+   "price": "$19",
+   "per": "per Member/month, billed yearly",
+   "blurb": "For businesses looking to align people, projects, and programs.",
+   "badge": "MOST POPULAR",
+   "feats": [
+    "3+ Members, unlimited Guests and Contributors",
+    "Includes Pro plan, plus:",
+    "Unlimited free Guests",
+    "Timeline view",
+    "Workload tracking",
+    "Admin capabilities",
+    "Unlimited automations",
+    "Connect to external AI tools",
+    "1 TB attachment storage"
+   ],
+   "cta": "Start now",
+   "v": true
+  },
+  {
+   "name": "Enterprise",
+   "price": "",
+   "per": "Custom pricing",
+   "blurb": "For organizations needing to build complex solutions and company-wide security and controls.",
+   "feats": [
+    "10+ Members",
+    "Includes Business plan, plus:",
+    "Portfolios",
+    "Scenario Planning",
+    "SAML-based SSO",
+    "Enterprise Plan Manager",
+    "Unlimited attachment storage",
+    "Directory integrations"
+   ],
+   "cta": "Contact us",
+   "v": true
+  },
+  {
+   "name": "Advanced Work Management",
+   "price": "",
+   "per": "Custom pricing",
+   "blurb": "For organizations aiming to manage large scale portfolios of work and connect across their systems.",
+   "badge": "BEST VALUE",
+   "feats": [
+    "Solutions for your needs",
+    "Includes Enterprise plan, plus:",
+    "Advanced Portfolios",
+    "Dynamic View",
+    "Data Shuttle",
+    "Connectors",
+    "DataMesh",
+    "Calendar App",
+    "Pivot App",
+    "Premium Support"
+   ],
+   "cta": "Contact us",
+   "v": true
+  }
+ ],
+ "categories": [
+  {
+   "title": "Complexity: Low",
+   "items": [
+    {
+     "name": "Task List by Priority",
+     "desc": "Organize by priority and stay ahead of work",
+     "image": "/brandimg/smartsheet/01-task-list-by-priority.webp",
+     "v": true
+    },
+    {
+     "name": "Simple To-Do List",
+     "desc": "Casually track, manage, and visualize work",
+     "image": "/brandimg/smartsheet/02-simple-to-do-list.webp",
+     "v": true
+    },
+    {
+     "name": "Simple Request Intake & Tracking",
+     "desc": "Intake & track requests of any kind or volume",
+     "image": "/brandimg/smartsheet/03-simple-request-intake-tracking.webp",
+     "v": true
+    },
+    {
+     "name": "Simple Information Dashboard",
+     "desc": "Quickly track & share critical information",
+     "image": "/brandimg/smartsheet/04-simple-information-dashboard.webp",
+     "v": true
+    },
+    {
+     "name": "Simple Project and Resource Management",
+     "desc": "Build the best team for your project",
+     "image": "/brandimg/smartsheet/05-simple-project-and-resource-management.webp",
+     "v": true
+    },
+    {
+     "name": "Simple Agile Project",
+     "desc": "Plan, manage, and visualize your projects",
+     "image": "/brandimg/smartsheet/06-simple-agile-project.webp",
+     "v": true
+    },
+    {
+     "name": "Campaign Plan",
+     "desc": "Plan, manage, and visualize your campaigns",
+     "image": "/brandimg/smartsheet/07-campaign-plan.webp",
+     "v": true
+    },
+    {
+     "name": "Individual Task Management",
+     "desc": "Keep up with your evolving priorities",
+     "image": "/brandimg/smartsheet/08-individual-task-management.webp",
+     "v": true
+    },
+    {
+     "name": "Formula Handbook",
+     "desc": "Over 100 examples to help you learn",
+     "image": "/brandimg/smartsheet/09-formula-handbook.webp",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Complexity: Medium",
+   "items": [
+    {
+     "name": "Project with Work Breakdown Schedule (WBS)",
+     "desc": "Organize your projects with the popular WBS",
+     "image": "/brandimg/smartsheet/10-project-with-work-breakdown-schedule-wbs.webp",
+     "v": true
+    },
+    {
+     "name": "Simple Project Portfolio",
+     "desc": "Intake, track, and manage dozens of projects",
+     "image": "/brandimg/smartsheet/11-simple-project-portfolio.webp",
+     "v": true
+    },
+    {
+     "name": "Project Schedule Management",
+     "desc": "Use dependencies to manage project schedules",
+     "image": "/brandimg/smartsheet/12-project-schedule-management.webp",
+     "v": true
+    },
+    {
+     "name": "Project Tracking and Rollup",
+     "desc": "The Project Tracking and Rollup template set is the quick and easy way to get a project up and running and report on risks and milestone to stakeholders.",
+     "image": "/brandimg/smartsheet/13-project-tracking-and-rollup.webp",
+     "v": true
+    },
+    {
+     "name": "Project Tracking",
+     "desc": "Quickly evaluate the health of any project. Update project schedules, status, task ownership, and track overall project conditions in real time with the easy-to-use dashboard and reports.",
+     "image": "/brandimg/smartsheet/14-project-tracking.webp",
+     "v": true
+    },
+    {
+     "name": "Meeting Management",
+     "desc": "Capture agenda items from meeting participants, sequence and prioritize agenda items in an agenda tracking sheet, managing action items and archiving past meetings and notes.",
+     "image": "/brandimg/smartsheet/15-meeting-management.webp",
+     "v": true
+    },
+    {
+     "name": "Schedule Management with Baselines",
+     "desc": "Set baselines and visualize impact with gantt",
+     "image": "/brandimg/smartsheet/16-schedule-management-with-baselines.webp",
+     "v": true
+    },
+    {
+     "name": "Project Management Office",
+     "desc": "The project management office template set provides a streamlined way for organizations to track and approve new projects while seeing key metrics across all projects in real time",
+     "image": "/brandimg/smartsheet/17-project-management-office.webp",
+     "v": true
+    },
+    {
+     "name": "Annual Business Budget",
+     "desc": "Allocate, track, & visualize monthly finances",
+     "image": "/brandimg/smartsheet/18-annual-business-budget.webp",
+     "v": true
+    },
+    {
+     "name": "Strategic Plan",
+     "desc": "Review project details that align with each of your overall strategic objectives; monitor projects by risk, category, or person; and use a form to capture new project requests.",
+     "image": "/brandimg/smartsheet/19-strategic-plan.webp",
+     "v": true
+    },
+    {
+     "name": "Construction and Facilities Management",
+     "desc": "The Construction and Facilities Management template set helps construction and facilities teams stay on top of projects, centralize resource, and report to stakeholders on performance.",
+     "image": "/brandimg/smartsheet/20-construction-and-facilities-management.webp",
+     "v": true
+    },
+    {
+     "name": "Data Input and Data Collection",
+     "desc": "With the Data Input and Data Collection template sett, aggregate any type of data from anywhere and anyone, using the pre-built form, then categorize and prioritize for your business needs",
+     "image": "/brandimg/smartsheet/21-data-input-and-data-collection.webp",
+     "v": true
+    },
+    {
+     "name": "Request Management",
+     "desc": "Streamline your request management process using the pre-built form to collect any type of requests, prioritize, and automate approvals to close tickets even faster.",
+     "image": "/brandimg/smartsheet/22-request-management.webp",
+     "v": true
+    },
+    {
+     "name": "Business Budget Management",
+     "desc": "The Business Budget Management template set helps you track monthly actuals against budget goals so you can tightly manage your financial performance and ensure your business stay on track.",
+     "image": "/brandimg/smartsheet/23-business-budget-management.webp",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "title": "A Leader in Collaborative Work Management. Four Years Running.",
+   "body": "Gartner named Smartsheet a Leader in the 2026 Magic Quadrant for Collaborative Work Management.",
+   "kind": "ANALYST RECOGNITION"
+  },
+  {
+   "title": "Responsible AI Isn't a Policy Problem. It's a Workflow Design Problem.",
+   "body": "AI fails when governance is bolted on. Responsible AI builds guardrails and accountability into workflows from day one.",
+   "kind": "AI PULSE"
+  },
+  {
+   "title": "Puma",
+   "body": "PUMA (PLM) boosts PLM with Smartsheet, automating work, cutting manual effort, and driving faster visibility.",
+   "kind": "CUSTOMER LOVE"
+  },
+  {
+   "title": "The 2026 project and portfolio management priorities report",
+   "body": "Our latest research on the gap between PPM pros and AI readiness, and what it takes to close it.",
+   "kind": "FIRST PARTY RESEARCH"
+  }
+ ],
+ "faq": [],
+ "about": {
+  "title": "Smartsheet",
+  "body": "Where people and AI get work done, together"
+ },
+ "signup": {
+  "title": "Try Smartsheet for free",
+  "cta": "Try Smartsheet for free"
+ },
+ "statement": {
+  "title": "Introducing vsActual",
+  "body": "An AI-native platform for the leaders accountable for enterprise strategy. vsActual keeps the plan and the work connected, and shows you where they're pulling apart."
+ },
+ "homeTitles": {
+  "features": "Real stories, real impact",
+  "resources": "News and views"
+ },
+ "sections": [
+  "statement",
+  "features",
+  "resources"
+ ],
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://www.smartsheet.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://www.smartsheet.com/pricing"
+   },
+   {
+    "what": "templates",
+    "url": "https://www.smartsheet.com/templates"
+   },
+   {
+    "what": "logo",
+    "url": "https://www.smartsheet.com/sites/default/files/smartsheet-logo-blue-new.svg (header logo, unmodified)"
+   },
+   {
+    "what": "style",
+    "url": "https://www.smartsheet.com/ computed styles: page #ffffff, headings #000f33, body rgba(0,15,51,.75) shown solid as #404b66, CTA green #10826a, button radius 10px, hero blue sampled #2d41cf, font TT Norms 600 headings"
+   }
+  ],
+  "missing": [
+   "nav Product, Solutions, Contact: no matching screen, labels hidden",
+   "font: TT Norms Pro is commercial, no file shipped, Inter used as the next font",
+   "hero gradient background image (blue to white): not used, hero is the solid computed blue",
+   "home tabs block 'One home for every kind of work' with product screenshots: not modelled",
+   "home integrations logo carousel and security section: not modelled",
+   "Watch a demo header button: no screen",
+   "templates in the High complexity group: only 1 item, fewer than 4, not used",
+   "news and views cards: images not on the page",
+   "closing call-to-action band: the home page ends with News and views then the footer, so no closing band is shown"
+  ]
+ }
+}

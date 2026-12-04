@@ -1,0 +1,992 @@
+{
+  "id": "jumia",
+  "domain": "marketplace",
+  "name": "Jumia",
+  "country": "Egypt",
+  "site": "https://www.jumia.com.eg/",
+  "blurb": "Jumia Egypt: the Egyptian site of the pan-African online marketplace - phones, TVs, computing, appliances, beauty and fashion.",
+  "currency": "EGP",
+  "verified": "yes",
+  "note": "All 24 products with names, brands, prices, old prices, discounts, ratings and specs were captured from jumia.com.eg category and product pages on 2026-12-01 with the declared ForgeBot UA, which Jumia's robots.txt explicitly permits (identified bots, under 200 requests per minute).",
+  "theme": {
+    "bg": "#f1f1f2",
+    "ink": "#313133",
+    "mute": "#75757a",
+    "line": "#d4d4d6",
+    "card": "#ffffff",
+    "accent": "#f68b1e",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#313133",
+    "heroBg": "#ffffff",
+    "heroInk": "#313133",
+    "deal": "#be1d3e",
+    "stock": "#009063",
+    "radius": "4px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split"
+  },
+  "logo": {
+    "text": "Jumia",
+    "image": "/brandlogos/jumia.svg"
+  },
+  "hero": {
+    "headline": "Top deals on phones, TVs, fashion and more",
+    "sub": "Shop products from Samsung, Xiaomi, LG, HP, adidas, Maybelline and more - all in one place.",
+    "cta": "Shop now",
+    "cta2": "About Jumia"
+  },
+  "promo": "Black Friday deals",
+  "departments": [
+    {
+      "title": "Phones & Tablets",
+      "icon": "phone",
+      "products": [
+        {
+          "name": "Galaxy A17 - 6.7\" 256GB/8GB Dual SIM 4G Mobile Phone - Black",
+          "brand": "Samsung",
+          "price": "EGP 18,355.00",
+          "desc": "Model: Galaxy A17; Production Country: Egypt",
+          "v": true,
+          "oldPrice": "EGP 20,190.00",
+          "discount": "-9%",
+          "rating": "3.9",
+          "ratingCount": "62",
+          "image": "/brandimg/jumia/pho01-galaxy-a17-6-7-256gb-8gb-dual-sim.webp",
+          "specs": [
+            [
+              "SKU",
+              "SA024MP2AO3GDNAFAMZ"
+            ],
+            [
+              "GTIN Barcode",
+              "08806097657439"
+            ],
+            [
+              "Model",
+              "Galaxy A17"
+            ],
+            [
+              "Production Country",
+              "Egypt"
+            ],
+            [
+              "Size (L x W x H cm)",
+              "164.4 x 77.9 x 7.5 mm"
+            ],
+            [
+              "Color",
+              "Black"
+            ],
+            [
+              "Main Material",
+              "Glass front (Gorilla Glass Victus+), plastic back, plastic frame"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/galaxy-a17-6.7-256gb8gb-dual-sim-4g-mobile-phone-black-samsung-mpg3873488.html"
+        },
+        {
+          "name": "Redmi 17 Dual SIM 5G 6GB - 256GB - Deep Blue",
+          "brand": "Xiaomi",
+          "price": "EGP 14,999.00",
+          "desc": "Model: Redmi 17; Color: Deep Blue",
+          "v": true,
+          "oldPrice": "EGP 16,500.00",
+          "discount": "-9%",
+          "rating": "4.8",
+          "ratingCount": "5",
+          "image": "/brandimg/jumia/pho02-redmi-17-dual-sim-5g-6gb-256gb-dee.webp",
+          "specs": [
+            [
+              "SKU",
+              "XI606MP1WK7TTNAFAMZ"
+            ],
+            [
+              "Model",
+              "Redmi 17"
+            ],
+            [
+              "Color",
+              "Deep Blue"
+            ],
+            [
+              "Main Material",
+              "N/A"
+            ],
+            [
+              "Shop Type",
+              "Jumia Mall"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/xiaomi-redmi-17-dual-sim-5g-6gb-256gb-deep-blue-135175151.html"
+        },
+        {
+          "name": "X5c Plus Dual SIM 4G 128GB/4GB - Midnight Black",
+          "brand": "Honor",
+          "price": "EGP 8,999.00",
+          "desc": "Size (L x W x H cm): 167 x 77 x 7.9 mm; Color: Midnight Black",
+          "v": true,
+          "oldPrice": "EGP 9,900.00",
+          "discount": "-9%",
+          "rating": "4.5",
+          "ratingCount": "26",
+          "image": "/brandimg/jumia/pho03-x5c-plus-dual-sim-4g-128gb-4gb-mid.webp",
+          "specs": [
+            [
+              "SKU",
+              "HO474MP26BRG1NAFAMZ"
+            ],
+            [
+              "Size (L x W x H cm)",
+              "167 x 77 x 7.9 mm"
+            ],
+            [
+              "Color",
+              "Midnight Black"
+            ],
+            [
+              "Main Material",
+              "Glass front, plastic back, plastic frame"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/honor-x5c-plus-dual-sim-4g-128gb4gb-midnight-black-133885513.html"
+        },
+        {
+          "name": "C85 Dual SIM 256GB/8GB Ram 4G -kingfisher Blue",
+          "brand": "Realme",
+          "price": "EGP 16,999.00",
+          "desc": "Model: C85; Production Country: Egypt",
+          "v": true,
+          "oldPrice": "EGP 18,700.00",
+          "discount": "-9%",
+          "rating": "4.6",
+          "ratingCount": "9",
+          "image": "/brandimg/jumia/pho04-c85-dual-sim-256gb-8gb-ram-4g-king.webp",
+          "specs": [
+            [
+              "SKU",
+              "RE540MP2VQ3QFNAFAMZ"
+            ],
+            [
+              "Model",
+              "C85"
+            ],
+            [
+              "Production Country",
+              "Egypt"
+            ],
+            [
+              "Size (L x W x H cm)",
+              "166.2 x 78 x 8.4"
+            ],
+            [
+              "Color",
+              "kingfisher Blue"
+            ],
+            [
+              "Main Material",
+              "N/A"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/realme-c85-dual-sim-256gb8gb-ram-4g-kingfisher-blue-134381247.html"
+        }
+      ]
+    },
+    {
+      "title": "Televisions & Audio",
+      "icon": "speaker",
+      "products": [
+        {
+          "name": "43 Inch Full HD Smart LED TV with Built-in Receiver - Black - UA43F6000FUXEG [2025 Model]",
+          "brand": "Samsung",
+          "price": "EGP 14,699.00",
+          "desc": "Model: UA43F6000FUXEG; Product Warranty: 2 Years Manufacturer Warranty",
+          "v": true,
+          "oldPrice": "EGP 19,999.00",
+          "discount": "-27%",
+          "rating": "3.9",
+          "ratingCount": "59",
+          "image": "/brandimg/jumia/tel01-43-inch-full-hd-smart-led-tv-with.webp",
+          "specs": [
+            [
+              "SKU",
+              "SA024EL1U31RVNAFAMZ"
+            ],
+            [
+              "Model",
+              "UA43F6000FUXEG"
+            ],
+            [
+              "Product Warranty",
+              "2 Years Manufacturer Warranty"
+            ],
+            [
+              "Production Country",
+              "Egypt"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/samsung-43-inch-full-hd-smart-led-tv-with-built-in-receiver-black-ua43f6000fuxeg-2025-model-132969901.html"
+        },
+        {
+          "name": "32 Inch Full HD Smart LED TV with Built-in Receiver - Black - UA32H5000FUXEG [2025 Model]",
+          "brand": "Samsung",
+          "price": "EGP 8,599.00",
+          "desc": "Model: UA32H5000FUXEG; Product Warranty: 2 Years Manufacturer Warranty",
+          "v": true,
+          "oldPrice": "EGP 12,399.00",
+          "discount": "-31%",
+          "rating": "4.6",
+          "ratingCount": "79",
+          "image": "/brandimg/jumia/tel02-32-inch-full-hd-smart-led-tv-with.webp",
+          "specs": [
+            [
+              "SKU",
+              "SA024EL39RH2ZNAFAMZ"
+            ],
+            [
+              "Model",
+              "UA32H5000FUXEG"
+            ],
+            [
+              "Product Warranty",
+              "2 Years Manufacturer Warranty"
+            ],
+            [
+              "Production Country",
+              "Egypt"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/32-inch-full-hd-smart-led-tv-with-built-in-receiver-black-ua32h5000fuxeg-2025-model-samsung-mpg3927715.html"
+        },
+        {
+          "name": "NANO 4K UHD AI NU85 Smart TV 43 Inch 43NU850B6LA",
+          "brand": "LG",
+          "price": "EGP 16,299.00",
+          "desc": "Color: Black",
+          "v": true,
+          "oldPrice": "EGP 19,999.00",
+          "discount": "-19%",
+          "rating": "3.9",
+          "ratingCount": "8",
+          "image": "/brandimg/jumia/tel03-nano-4k-uhd-ai-nu85-smart-tv-43-in.webp",
+          "specs": [
+            [
+              "SKU",
+              "LG178EA22C93PNAFAMZ"
+            ],
+            [
+              "GTIN Barcode",
+              "06222208414791"
+            ],
+            [
+              "Color",
+              "Black"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/lg-nano-4k-uhd-ai-nu85-smart-tv-43-inch-43nu850b6la-135236842.html"
+        },
+        {
+          "name": "50 Inch Smart TV , 4K UHD LED Built-In Receiver - 50C350RP",
+          "brand": "Toshiba",
+          "price": "EGP 16,953.00",
+          "desc": "",
+          "v": true,
+          "oldPrice": "EGP 22,999.00",
+          "discount": "-26%",
+          "rating": "3.5",
+          "ratingCount": "2",
+          "image": "/brandimg/jumia/tel04-50-inch-smart-tv-4k-uhd-led-built.webp",
+          "specs": [
+            [
+              "SKU",
+              "TO026EA22DUQFNAFAMZ"
+            ],
+            [
+              "GTIN Barcode",
+              "09337640032636"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/toshiba-50-inch-smart-tv-4k-uhd-led-built-in-receiver-50c350rp-134973942.html"
+        }
+      ]
+    },
+    {
+      "title": "Computing",
+      "icon": "cpu",
+      "products": [
+        {
+          "name": "Chromebook 14-inch HD Laptop, Intel Celeron N4000, 4 GB RAM, 32 GB eMMC, Chrome (14a-na0010nr, Miner",
+          "brand": "Hp",
+          "price": "EGP 20,999.00",
+          "desc": "Model: 14a-na0010nr; Color: Mineral Silver",
+          "v": true,
+          "oldPrice": "EGP 25,500.00",
+          "discount": "-18%",
+          "image": "/brandimg/jumia/com01-chromebook-14-inch-hd-laptop-intel.webp",
+          "specs": [
+            [
+              "SKU",
+              "HP431CL2YA2DHNAFAMZ"
+            ],
+            [
+              "Model",
+              "14a-na0010nr"
+            ],
+            [
+              "Color",
+              "Mineral Silver"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/hp-chromebook-14-inch-hd-laptop-intel-celeron-n4000-4-gb-ram-32-gb-emmc-chrome-14a-na0010nr-mineral-silver-133980587.html"
+        },
+        {
+          "name": "14e Chromebook 81MH000BUS 14\" Chromebook - 1920 x 1080 - AMD A-Series A4-9120 Dual-core (2 Core) 1.6",
+          "brand": "Lenovo",
+          "price": "EGP 21,700.00",
+          "desc": "Model: 14e Chromebook 81MH000BUS; Color: Black",
+          "v": true,
+          "oldPrice": "EGP 26,999.00",
+          "discount": "-20%",
+          "rating": "5",
+          "ratingCount": "1",
+          "image": "/brandimg/jumia/com02-14e-chromebook-81mh000bus-14-chrom.webp",
+          "specs": [
+            [
+              "SKU",
+              "LE018CL253TQDNAFAMZ"
+            ],
+            [
+              "Model",
+              "14e Chromebook 81MH000BUS"
+            ],
+            [
+              "Color",
+              "Black"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/lenovo-14e-chromebook-81mh000bus-14-chromebook-1920-x-1080-amd-a-series-a4-9120-dual-core-2-core-1.60-ghz-4-gb-ram-32-gb-flash-memory-133980592.html"
+        },
+        {
+          "name": "Vivobook 16 X1607CA-MB155W ( Ultra 5 225H, 16G Ram DDR5, 512G NVMe, 16.0 WUXGA, Win11-Cool Silver )",
+          "brand": "Asus",
+          "price": "EGP 46,538.00",
+          "desc": "Color: Cool Silver",
+          "v": true,
+          "oldPrice": "EGP 46,600.00",
+          "discount": "-1%",
+          "image": "/brandimg/jumia/com03-vivobook-16-x1607ca-mb155w-ultra-5.webp",
+          "specs": [
+            [
+              "SKU",
+              "AS040CL2D9GF3NAFAMZ"
+            ],
+            [
+              "Color",
+              "Cool Silver"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/asus-vivobook-16-x1607ca-mb155w-ultra-5-225h-16g-ram-ddr5-512g-nvme-16.0-wuxga-win11-cool-silver-ir-webcam-134580234.html"
+        },
+        {
+          "name": "9000 series SHP9500 Headphone Hifi Stereo Wired Earphone Computer Esports Game 3.5MM",
+          "brand": "Philips",
+          "price": "EGP 4,999.00",
+          "desc": "Model: SHP9500CY/00; Production Country: China",
+          "v": true,
+          "oldPrice": "EGP 6,800.00",
+          "discount": "-27%",
+          "image": "/brandimg/jumia/com04-9000-series-shp9500-headphone-hifi.webp",
+          "specs": [
+            [
+              "SKU",
+              "PH662EA2O4ESVNAFAMZ"
+            ],
+            [
+              "Model",
+              "SHP9500CY/00"
+            ],
+            [
+              "Production Country",
+              "China"
+            ],
+            [
+              "Color",
+              "Black"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/philips-9000-series-shp9500-headphone-hifi-stereo-wired-earphone-computer-esports-game-3.5mm-134984416.html"
+        }
+      ]
+    },
+    {
+      "title": "Appliances",
+      "icon": "zap",
+      "products": [
+        {
+          "name": "EPK17051P 1.7L Electric Kettle - Black",
+          "brand": "Fresh",
+          "price": "EGP 909.00",
+          "desc": "Model: EPK17051P; Production Country: Egypt",
+          "v": true,
+          "oldPrice": "EGP 980.10",
+          "discount": "-7%",
+          "rating": "4.3",
+          "ratingCount": "212",
+          "image": "/brandimg/jumia/app01-epk17051p-1-7l-electric-kettle-bla.webp",
+          "specs": [
+            [
+              "SKU",
+              "FR057HA37BPNJNAFAMZ"
+            ],
+            [
+              "Model",
+              "EPK17051P"
+            ],
+            [
+              "Production Country",
+              "Egypt"
+            ],
+            [
+              "Color",
+              "Black"
+            ],
+            [
+              "Main Material",
+              "N/A"
+            ],
+            [
+              "Shop Type",
+              "Jumia Mall"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/fresh-epk17051p-1.7l-electric-kettle-black-130320739.html"
+        },
+        {
+          "name": "Pro Style Garment Steamer, Powerful Steam Output Up to 42 g/minute, Perfect Results, Refreshes and S",
+          "brand": "Tefal",
+          "price": "EGP 5,699.00",
+          "desc": "Model: IT3470E1; Production Country: China",
+          "v": true,
+          "oldPrice": "EGP 6,000.00",
+          "discount": "-5%",
+          "rating": "4.8",
+          "ratingCount": "5",
+          "image": "/brandimg/jumia/app02-pro-style-garment-steamer-powerful.webp",
+          "specs": [
+            [
+              "SKU",
+              "TE319HA2RJZK5NAFAMZ"
+            ],
+            [
+              "Model",
+              "IT3470E1"
+            ],
+            [
+              "Production Country",
+              "China"
+            ],
+            [
+              "Color",
+              "BLACK"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/tefal-pro-style-garment-steamer-powerful-steam-output-up-to-42-gminute-perfect-results-refreshes-and-sanitizes-perfect-for-all-fabrics-time-saving-it3470e1-2000w-1.5l-133541276.html"
+        },
+        {
+          "name": "Microwave MM720C2VR Easy Clean Cavity-Blue Smile knobs-Pull handle door-255 mm-20L Solo Black Mirror",
+          "brand": "Midea",
+          "price": "EGP 4,927.00",
+          "desc": "Model: MM720C2VR; Production Country: China",
+          "v": true,
+          "oldPrice": "EGP 5,321.16",
+          "discount": "-7%",
+          "rating": "4.5",
+          "ratingCount": "13",
+          "image": "/brandimg/jumia/app03-microwave-mm720c2vr-easy-clean-cav.webp",
+          "specs": [
+            [
+              "SKU",
+              "MI710HA1QXLRFNAFAMZ"
+            ],
+            [
+              "GTIN Barcode",
+              "06221284002076"
+            ],
+            [
+              "Model",
+              "MM720C2VR"
+            ],
+            [
+              "Production Country",
+              "China"
+            ],
+            [
+              "Color",
+              "black"
+            ],
+            [
+              "Main Material",
+              "N/A"
+            ],
+            [
+              "Shop Type",
+              "Jumia Mall"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/midea-microwave-mm720c2vr-easy-clean-cavity-blue-smile-knobs-pull-handle-door-255-mm-20l-solo-black-mirror-door-134040750.html"
+        },
+        {
+          "name": "Digital Air Fryer XL 10L - 1900W High Power, Multi-Function (Model: AR-9500AFDW)",
+          "brand": "Arion",
+          "price": "EGP 6,110.00",
+          "desc": "Model: AR-9500AFDW; Color: Black",
+          "v": true,
+          "oldPrice": "EGP 6,449.00",
+          "discount": "-5%",
+          "rating": "4.5",
+          "ratingCount": "2",
+          "image": "/brandimg/jumia/app04-digital-air-fryer-xl-10l-1900w-hig.webp",
+          "specs": [
+            [
+              "SKU",
+              "AR876HA39HJLTNAFAMZ"
+            ],
+            [
+              "Model",
+              "AR-9500AFDW"
+            ],
+            [
+              "Color",
+              "Black"
+            ],
+            [
+              "From the Manufacturer",
+              "Air Fryer 1900Watt – 10L, AR-9500AFDW"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/arion-digital-air-fryer-xl-10l-1900w-high-power-multi-function-model-ar-9500afdw-133633379.html"
+        }
+      ]
+    },
+    {
+      "title": "Health & Beauty",
+      "icon": "sparkles",
+      "products": [
+        {
+          "name": "Paradise Extatic Waterproof Mascara",
+          "brand": "L'Oreal Paris",
+          "price": "EGP 405.00",
+          "desc": "Model: 3600523591831; Color: Black",
+          "v": true,
+          "oldPrice": "EGP 500.00",
+          "discount": "-19%",
+          "rating": "4.3",
+          "ratingCount": "85",
+          "image": "/brandimg/jumia/hea01-paradise-extatic-waterproof-mascar.webp",
+          "specs": [
+            [
+              "SKU",
+              "LO469ST05X76GNAFAMZ"
+            ],
+            [
+              "GTIN Barcode",
+              "03600523591831"
+            ],
+            [
+              "Model",
+              "3600523591831"
+            ],
+            [
+              "Color",
+              "Black"
+            ],
+            [
+              "Main Material",
+              "Liquid Mascara"
+            ],
+            [
+              "Shop Type",
+              "Jumia Mall"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/loreal-paris-paradise-extatic-waterproof-mascara-23074990.html"
+        },
+        {
+          "name": "Maybelline Super Stay Lumi Matte Foundation – Shade 128",
+          "brand": "Maybelline",
+          "price": "EGP 637.00",
+          "desc": "Model: 3600531691899; Color: N/A",
+          "v": true,
+          "oldPrice": "EGP 790.00",
+          "discount": "-19%",
+          "rating": "4.7",
+          "ratingCount": "11",
+          "image": "/brandimg/jumia/hea02-maybelline-super-stay-lumi-matte-f.webp",
+          "specs": [
+            [
+              "SKU",
+              "MA969HB1U3W3JNAFAMZ"
+            ],
+            [
+              "GTIN Barcode",
+              "03600531691899"
+            ],
+            [
+              "Model",
+              "3600531691899"
+            ],
+            [
+              "Color",
+              "N/A"
+            ],
+            [
+              "Main Material",
+              "N/A"
+            ],
+            [
+              "Shop Type",
+              "Jumia Mall"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/maybelline-maybelline-super-stay-lumi-matte-foundation-shade-128-132263011.html"
+        },
+        {
+          "name": "Skin Renewing Eye Cream blue",
+          "brand": "Cerave",
+          "price": "EGP 477.00",
+          "desc": "",
+          "v": true,
+          "oldPrice": "EGP 799.00",
+          "discount": "-40%",
+          "rating": "3.9",
+          "ratingCount": "9",
+          "image": "/brandimg/jumia/hea03-skin-renewing-eye-cream-blue.webp",
+          "specs": [
+            [
+              "SKU",
+              "CE459ST23IWIPNAFAMZ"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/cerave-skin-renewing-eye-cream-blue-135135862.html"
+        },
+        {
+          "name": "La Rooche Posay HYALU SERUM B5 30 ML",
+          "brand": "La Roche Posay",
+          "price": "EGP 2,000.00",
+          "desc": "",
+          "v": true,
+          "rating": "4.4",
+          "ratingCount": "13",
+          "image": "/brandimg/jumia/hea04-la-rooche-posay-hyalu-serum-b5-30.webp",
+          "specs": [
+            [
+              "SKU",
+              "LA659ST31AXO7NAFAMZ"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/la-roche-posay-la-rooche-posay-hyalu-serum-b5-30-ml-134388538.html"
+        }
+      ]
+    },
+    {
+      "title": "Fashion",
+      "icon": "tag",
+      "products": [
+        {
+          "name": "Galaxy 7 Running Shoes",
+          "brand": "ADIDAS",
+          "price": "EGP 2,533.00",
+          "desc": "Model: ID8757; Color: core black/core black/core black",
+          "v": true,
+          "oldPrice": "EGP 4,599.00",
+          "discount": "-45%",
+          "rating": "4.5",
+          "ratingCount": "95",
+          "image": "/brandimg/jumia/fas01-galaxy-7-running-shoes.webp",
+          "specs": [
+            [
+              "SKU",
+              "AD537FS2I57NNNAFAMZ"
+            ],
+            [
+              "Model",
+              "ID8757"
+            ],
+            [
+              "Color",
+              "core black/core black/core black"
+            ],
+            [
+              "Main Material",
+              "Textile"
+            ],
+            [
+              "Shop Type",
+              "Jumia Mall"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/adidas-galaxy-7-running-shoes-134680415.html"
+        },
+        {
+          "name": "Regular Fit Women's Blazer Jacket",
+          "brand": "LC Waikiki",
+          "price": "EGP 1,529.00",
+          "desc": "Model: S5HA93Z8-FZJ; Production Country: Egypt",
+          "v": true,
+          "oldPrice": "EGP 1,689.00",
+          "discount": "-10%",
+          "rating": "4.5",
+          "ratingCount": "13",
+          "image": "/brandimg/jumia/fas02-regular-fit-women-s-blazer-jacket.webp",
+          "specs": [
+            [
+              "SKU",
+              "LC160MW2P8GJDNAFAMZ"
+            ],
+            [
+              "Model",
+              "S5HA93Z8-FZJ"
+            ],
+            [
+              "Production Country",
+              "Egypt"
+            ],
+            [
+              "Color",
+              "Light Grey"
+            ],
+            [
+              "Main Material",
+              "1.LINING: 100% Polyester, 2.FABRIC: 85% VISCOSE/RAYON 15% Polyamide"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-womens-blazer-jacket-133471336.html"
+        },
+        {
+          "name": "Woman Bodycon Halter Collar Camisole Midi Dress.",
+          "brand": "Defacto",
+          "price": "EGP 139.00",
+          "desc": "Color: Black; Main Material: n/a",
+          "v": true,
+          "oldPrice": "EGP 699.00",
+          "discount": "-80%",
+          "rating": "4.7",
+          "ratingCount": "115",
+          "image": "/brandimg/jumia/fas03-woman-bodycon-halter-collar-camiso.webp",
+          "specs": [
+            [
+              "SKU",
+              "DE196MW21ZU0PNAFAMZ"
+            ],
+            [
+              "Color",
+              "Black"
+            ],
+            [
+              "Main Material",
+              "n/a"
+            ],
+            [
+              "Shop Type",
+              "Jumia Mall"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/defacto-woman-bodycon-halter-collar-camisole-midi-dress.-133838242.html"
+        },
+        {
+          "name": "Leather Lace Up Comfy Sneakers - White & Navy Blue",
+          "brand": "Activ",
+          "price": "EGP 799.00",
+          "desc": "Model: FOO/ACTIV/20260793-WHT*NVY; Color: Multicolour",
+          "v": true,
+          "oldPrice": "EGP 1,999.00",
+          "discount": "-60%",
+          "rating": "4.3",
+          "ratingCount": "303",
+          "image": "/brandimg/jumia/fas04-leather-lace-up-comfy-sneakers-whi.webp",
+          "specs": [
+            [
+              "SKU",
+              "AC452FS1OLI2HNAFAMZ"
+            ],
+            [
+              "Model",
+              "FOO/ACTIV/20260793-WHT*NVY"
+            ],
+            [
+              "Color",
+              "Multicolour"
+            ],
+            [
+              "Main Material",
+              "Leather"
+            ]
+          ],
+          "url": "https://www.jumia.com.eg/activ-leather-lace-up-comfy-sneakers-white-navy-blue-135108710.html"
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Cairo",
+      "Giza",
+      "Alexandria"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Jumia Egypt - Head Office",
+      "address": "272/273 El Tesaeen El Shamaly St., Sector 2, 5th Compound, New Cairo, Behind Dusit Thani Lakeview, Cairo",
+      "detail": "Customer service 19586 - WhatsApp +20 101 195 8600"
+    }
+  ],
+  "about": {
+    "title": "About Jumia Egypt",
+    "body": "Jumia Egypt is the Egyptian site of Jumia, the pan-African online marketplace. Jumia also operates in Ivory Coast, Ghana, Kenya, Morocco, Nigeria, Senegal and Uganda. The Jumia Egypt head office is in New Cairo, with customer service on 19586."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Product list, prices and discounts: Phones & Tablets",
+        "url": "https://www.jumia.com.eg/phones-tablets/"
+      },
+      {
+        "what": "Product list, prices and discounts: Televisions & Audio",
+        "url": "https://www.jumia.com.eg/electronics/"
+      },
+      {
+        "what": "Product list, prices and discounts: Computing",
+        "url": "https://www.jumia.com.eg/computing/"
+      },
+      {
+        "what": "Product list, prices and discounts: Appliances",
+        "url": "https://www.jumia.com.eg/home-kitchen/"
+      },
+      {
+        "what": "Product list, prices and discounts: Health & Beauty",
+        "url": "https://www.jumia.com.eg/health-beauty/"
+      },
+      {
+        "what": "Product list, prices and discounts: Fashion",
+        "url": "https://www.jumia.com.eg/category-fashion-by-jumia/"
+      },
+      {
+        "what": "Product page: Galaxy A17 - 6.7\" 256GB/8GB Dual SIM 4G Mobile Phone - Black",
+        "url": "https://www.jumia.com.eg/galaxy-a17-6.7-256gb8gb-dual-sim-4g-mobile-phone-black-samsung-mpg3873488.html"
+      },
+      {
+        "what": "Product page: Redmi 17 Dual SIM 5G 6GB - 256GB - Deep Blue",
+        "url": "https://www.jumia.com.eg/xiaomi-redmi-17-dual-sim-5g-6gb-256gb-deep-blue-135175151.html"
+      },
+      {
+        "what": "Product page: X5c Plus Dual SIM 4G 128GB/4GB - Midnight Black",
+        "url": "https://www.jumia.com.eg/honor-x5c-plus-dual-sim-4g-128gb4gb-midnight-black-133885513.html"
+      },
+      {
+        "what": "Product page: C85 Dual SIM 256GB/8GB Ram 4G -kingfisher Blue",
+        "url": "https://www.jumia.com.eg/realme-c85-dual-sim-256gb8gb-ram-4g-kingfisher-blue-134381247.html"
+      },
+      {
+        "what": "Product page: 43 Inch Full HD Smart LED TV with Built-in Receiver - Black ",
+        "url": "https://www.jumia.com.eg/samsung-43-inch-full-hd-smart-led-tv-with-built-in-receiver-black-ua43f6000fuxeg-2025-model-132969901.html"
+      },
+      {
+        "what": "Product page: 32 Inch Full HD Smart LED TV with Built-in Receiver - Black ",
+        "url": "https://www.jumia.com.eg/32-inch-full-hd-smart-led-tv-with-built-in-receiver-black-ua32h5000fuxeg-2025-model-samsung-mpg3927715.html"
+      },
+      {
+        "what": "Product page: NANO 4K UHD AI NU85 Smart TV 43 Inch 43NU850B6LA",
+        "url": "https://www.jumia.com.eg/lg-nano-4k-uhd-ai-nu85-smart-tv-43-inch-43nu850b6la-135236842.html"
+      },
+      {
+        "what": "Product page: 50 Inch Smart TV , 4K UHD LED Built-In Receiver - 50C350RP",
+        "url": "https://www.jumia.com.eg/toshiba-50-inch-smart-tv-4k-uhd-led-built-in-receiver-50c350rp-134973942.html"
+      },
+      {
+        "what": "Product page: Chromebook 14-inch HD Laptop, Intel Celeron N4000, 4 GB RAM,",
+        "url": "https://www.jumia.com.eg/hp-chromebook-14-inch-hd-laptop-intel-celeron-n4000-4-gb-ram-32-gb-emmc-chrome-14a-na0010nr-mineral-silver-133980587.html"
+      },
+      {
+        "what": "Product page: 14e Chromebook 81MH000BUS 14\" Chromebook - 1920 x 1080 - AMD",
+        "url": "https://www.jumia.com.eg/lenovo-14e-chromebook-81mh000bus-14-chromebook-1920-x-1080-amd-a-series-a4-9120-dual-core-2-core-1.60-ghz-4-gb-ram-32-gb-flash-memory-133980592.html"
+      },
+      {
+        "what": "Product page: Vivobook 16 X1607CA-MB155W ( Ultra 5 225H, 16G Ram DDR5, 512",
+        "url": "https://www.jumia.com.eg/asus-vivobook-16-x1607ca-mb155w-ultra-5-225h-16g-ram-ddr5-512g-nvme-16.0-wuxga-win11-cool-silver-ir-webcam-134580234.html"
+      },
+      {
+        "what": "Product page: 9000 series SHP9500 Headphone Hifi Stereo Wired Earphone Com",
+        "url": "https://www.jumia.com.eg/philips-9000-series-shp9500-headphone-hifi-stereo-wired-earphone-computer-esports-game-3.5mm-134984416.html"
+      },
+      {
+        "what": "Product page: EPK17051P 1.7L Electric Kettle - Black",
+        "url": "https://www.jumia.com.eg/fresh-epk17051p-1.7l-electric-kettle-black-130320739.html"
+      },
+      {
+        "what": "Product page: Pro Style Garment Steamer, Powerful Steam Output Up to 42 g/",
+        "url": "https://www.jumia.com.eg/tefal-pro-style-garment-steamer-powerful-steam-output-up-to-42-gminute-perfect-results-refreshes-and-sanitizes-perfect-for-all-fabrics-time-saving-it3470e1-2000w-1.5l-133541276.html"
+      },
+      {
+        "what": "Product page: Microwave MM720C2VR Easy Clean Cavity-Blue Smile knobs-Pull ",
+        "url": "https://www.jumia.com.eg/midea-microwave-mm720c2vr-easy-clean-cavity-blue-smile-knobs-pull-handle-door-255-mm-20l-solo-black-mirror-door-134040750.html"
+      },
+      {
+        "what": "Product page: Digital Air Fryer XL 10L - 1900W High Power, Multi-Function ",
+        "url": "https://www.jumia.com.eg/arion-digital-air-fryer-xl-10l-1900w-high-power-multi-function-model-ar-9500afdw-133633379.html"
+      },
+      {
+        "what": "Product page: Paradise Extatic Waterproof Mascara",
+        "url": "https://www.jumia.com.eg/loreal-paris-paradise-extatic-waterproof-mascara-23074990.html"
+      },
+      {
+        "what": "Product page: Maybelline Super Stay Lumi Matte Foundation – Shade 128",
+        "url": "https://www.jumia.com.eg/maybelline-maybelline-super-stay-lumi-matte-foundation-shade-128-132263011.html"
+      },
+      {
+        "what": "Product page: Skin Renewing Eye Cream blue",
+        "url": "https://www.jumia.com.eg/cerave-skin-renewing-eye-cream-blue-135135862.html"
+      },
+      {
+        "what": "Product page: La Rooche Posay HYALU SERUM B5 30 ML",
+        "url": "https://www.jumia.com.eg/la-roche-posay-la-rooche-posay-hyalu-serum-b5-30-ml-134388538.html"
+      },
+      {
+        "what": "Product page: Galaxy 7 Running Shoes",
+        "url": "https://www.jumia.com.eg/adidas-galaxy-7-running-shoes-134680415.html"
+      },
+      {
+        "what": "Product page: Regular Fit Women's Blazer Jacket",
+        "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-womens-blazer-jacket-133471336.html"
+      },
+      {
+        "what": "Product page: Woman Bodycon Halter Collar Camisole Midi Dress.",
+        "url": "https://www.jumia.com.eg/defacto-woman-bodycon-halter-collar-camisole-midi-dress.-133838242.html"
+      },
+      {
+        "what": "Product page: Leather Lace Up Comfy Sneakers - White & Navy Blue",
+        "url": "https://www.jumia.com.eg/activ-leather-lace-up-comfy-sneakers-white-navy-blue-135108710.html"
+      },
+      {
+        "what": "Contact page (head office address, phone 19586, WhatsApp)",
+        "url": "https://www.jumia.com.eg/sp-contact/"
+      },
+      {
+        "what": "Logo (Jumia's own site asset)",
+        "url": "https://www.jumia.com.eg/assets_he/logo_jumia.svg"
+      },
+      {
+        "what": "Brand colours from Jumia's own stylesheet (#f68b1e orange, #313133 ink, #75757a mute, #f1f1f2 background, #be1d3e deal red, #009063 green)",
+        "url": "https://www.jumia.com.eg/assets_he/css/main.0984b018.css"
+      },
+      {
+        "what": "Hero banner (Black Friday 2026 campaign image on eg.jumia.is)",
+        "url": "https://eg.jumia.is/cms/BF-2026/DailyDeal/11-30/PHONES/1200x200eng.png"
+      }
+    ],
+    "missing": [
+      "homepage hero slider images (the homepage returns 403 to bots; a category-page campaign banner is used instead)"
+    ]
+  }
+}

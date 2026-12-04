@@ -1,0 +1,372 @@
+{
+ "id": "paul",
+ "domain": "cafes",
+ "name": "PAUL",
+ "country": "FR",
+ "site": "https://www.paul.fr/",
+ "blurb": "PAUL: cafe menu with 40 items.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names and some descriptions taken from official PAUL lunch page (names and photos; no prices), captured 2026-12-01. 0 of 40 items have a price (blank means the page showed none). Photos are the official product images, 999 per category at most. Theme colours read from the brand's own site and logo; hero and about copy from its own pages.",
+ "theme": {
+  "bg": "#fffcf8",
+  "ink": "#000000",
+  "mute": "#6b645d",
+  "line": "#dfdfdf",
+  "card": "#f7f7f7",
+  "accent": "#000000",
+  "accentFg": "#feeed6",
+  "navBg": "#fffcf8",
+  "navInk": "#000000",
+  "heroBg": "#fff8ef",
+  "heroInk": "#000000",
+  "radius": "0px",
+  "font": "serif",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "\"Nunito Sans\", -apple-system, Arial, sans-serif",
+  "headFont": "\"EB Garamond\", \"Nunito Sans\", -apple-system, Arial, sans-serif",
+  "headWeight": "600"
+ },
+ "logo": {
+  "text": "PAUL",
+  "image": "/brandlogos/paul.png"
+ },
+ "hero": {
+  "headline": "PAUL",
+  "sub": "Vous pouvez maintenant commander et réserver votre repas, votre gâteau en ligne sur paul.fr.",
+  "cta": "Order now",
+  "cta2": "Our story"
+ },
+ "categories": [
+  {
+   "title": "Déjeuner",
+   "items": [
+    {
+     "name": "Le sandwich roll jambon cru",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/01-le-sandwich-roll-jambon-cru.webp"
+    },
+    {
+     "name": "Le sandwich Roll saumon avocat",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/02-le-sandwich-roll-saumon-avocat.webp"
+    },
+    {
+     "name": "Le sandwich focaccia chèvre miel",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/03-le-sandwich-focaccia-ch-vre-miel.webp"
+    },
+    {
+     "name": "Le sandwich foccacia jambon cru mozza",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/04-le-sandwich-foccacia-jambon-cru-mozza.webp"
+    },
+    {
+     "name": "Le sandwich focaccia poulet grainé légumes",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/05-le-sandwich-focaccia-poulet-grain-l-gume.webp"
+    },
+    {
+     "name": "Image 1",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/06-image-1.webp"
+    },
+    {
+     "name": "Le sandwich parisien",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/07-le-sandwich-parisien.webp"
+    },
+    {
+     "name": "Le sandwich polka olives jambon cru",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/08-le-sandwich-polka-olives-jambon-cru.webp"
+    },
+    {
+     "name": "Le sandwich curcuma falafels",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/09-le-sandwich-curcuma-falafels.webp"
+    },
+    {
+     "name": "Le nordique avocat",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/10-le-nordique-avocat.webp"
+    },
+    {
+     "name": "Le sandwich brioché grainé poulet avocat",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/11-le-sandwich-brioch-grain-poulet-avocat.webp"
+    },
+    {
+     "name": "Le bagnat PAUL",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/12-le-bagnat-paul.webp"
+    },
+    {
+     "name": "Le wrap poulet grainé",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/13-le-wrap-poulet-grain.webp"
+    },
+    {
+     "name": "Le wrap saumon",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/14-le-wrap-saumon.webp"
+    },
+    {
+     "name": "Le wrap dieppois",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/15-le-wrap-dieppois.webp"
+    },
+    {
+     "name": "Le panini poulet mozzarella",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/16-le-panini-poulet-mozzarella.webp"
+    },
+    {
+     "name": "Le panini chèvre mozzarella",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/17-le-panini-ch-vre-mozzarella.webp"
+    },
+    {
+     "name": "Le panini tomate mozzarella",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/18-le-panini-tomate-mozzarella.webp"
+    },
+    {
+     "name": "Le panini jambon cru mozzarella",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/19-le-panini-jambon-cru-mozzarella.webp"
+    },
+    {
+     "name": "Le sandwich mixte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/20-le-sandwich-mixte.webp"
+    },
+    {
+     "name": "Le hot dog cheddar",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/21-le-hot-dog-cheddar.webp"
+    },
+    {
+     "name": "Le sandwich chaud saucisse",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/22-le-sandwich-chaud-saucisse.webp"
+    },
+    {
+     "name": "Le sandwich chaud poulet béchamel",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/23-le-sandwich-chaud-poulet-b-chamel.webp"
+    },
+    {
+     "name": "Le sandwich chaud poulet Caesar",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/24-le-sandwich-chaud-poulet-caesar.webp"
+    },
+    {
+     "name": "Le sandwich chaud tomate mozzarella",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/25-le-sandwich-chaud-tomate-mozzarella.webp"
+    },
+    {
+     "name": "Le sandwich chaud poulet ciboulettte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/26-le-sandwich-chaud-poulet-ciboulettte.webp"
+    },
+    {
+     "name": "Le sandwich chaud raclette bacon",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/27-le-sandwich-chaud-raclette-bacon.webp"
+    },
+    {
+     "name": "Le sandwich chaud poulet champignon",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/28-le-sandwich-chaud-poulet-champignon.webp"
+    },
+    {
+     "name": "Le sandwich chaud jambon fromage",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/29-le-sandwich-chaud-jambon-fromage.webp"
+    },
+    {
+     "name": "Le croque monsieur",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/30-le-croque-monsieur.webp"
+    },
+    {
+     "name": "Crêpe chèvre miel",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/31-cr-pe-ch-vre-miel.webp"
+    },
+    {
+     "name": "Crêpe poulet cheddar bacon",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/32-cr-pe-poulet-cheddar-bacon.webp"
+    },
+    {
+     "name": "Le bun tomate mozzarella",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/33-le-bun-tomate-mozzarella.webp"
+    },
+    {
+     "name": "Le bun brioché coppa",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/34-le-bun-brioch-coppa.webp"
+    },
+    {
+     "name": "Le bun brioché au saumon",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/35-le-bun-brioch-au-saumon.webp"
+    },
+    {
+     "name": "Le feuilleté mimosa",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/36-le-feuillet-mimosa.webp"
+    },
+    {
+     "name": "Le croissant chaud jambon béchamel",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/37-le-croissant-chaud-jambon-b-chamel.webp"
+    },
+    {
+     "name": "Le croissant jambon fromage",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/38-le-croissant-jambon-fromage.webp"
+    },
+    {
+     "name": "Le croissant tomate mozzarella",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/39-le-croissant-tomate-mozzarella.webp"
+    },
+    {
+     "name": "La malicette thon",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paul/40-la-malicette-thon.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "About",
+  "body": "Vous pouvez maintenant commander et réserver votre repas, votre gâteau en ligne sur paul.fr."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "official PAUL lunch page (names and photos; no prices)",
+    "url": "https://www.paul.fr/dejeuner"
+   },
+   {
+    "what": "official website (loaded, HTTP 200 or bot-blocked 403)",
+    "url": "https://www.paul.fr/"
+   },
+   {
+    "what": "OFL font files and licence shipped in public/brandfonts: Nunito Sans and EB Garamond OFL (*-LICENSE.txt)",
+    "url": "https://fontsource.org/fonts/nunito-sans"
+   }
+  ],
+  "missing": [
+   "menu prices",
+   "nav entries with no screen, hidden: Devenir franchisé, Compte",
+   "locations list (locations is empty by convention)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Les produits",
+   "go": "menu"
+  },
+  {
+   "label": "Devenir franchisé",
+   "go": "franchise"
+  },
+  {
+   "label": "Maison PAUL",
+   "go": "about"
+  },
+  {
+   "label": "Compte",
+   "go": "account"
+  }
+ ]
+}

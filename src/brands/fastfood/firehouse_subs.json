@@ -1,0 +1,506 @@
+{
+ "id": "firehouse_subs",
+ "domain": "fastfood",
+ "name": "Firehouse Subs",
+ "country": "US",
+ "site": "https://www.firehousesubs.com/",
+ "blurb": "Firehouse Subs: fast food brand page with menu and locations links to the official site.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names, descriptions and photos were read from the official menu page of the brand site (https://www.firehousesubs.com/) in Dec 2026. The page shows no prices without a selected location, so price is blank.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1d1d1d",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#faf6f0",
+  "accent": "#c40000",
+  "accentFg": "#ffffff",
+  "navBg": "#b10810",
+  "navInk": "#ffffff",
+  "heroBg": "#b10810",
+  "heroInk": "#ffffff",
+  "radius": "10px",
+  "font": "sans",
+  "caps": true,
+  "variant": "split",
+  "fontFamily": "Montserrat, system-ui, sans-serif",
+  "headFont": "Montserrat, system-ui, sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "FIREHOUSE SUBS",
+  "image": "/brandlogos/firehouse_subs.svg"
+ },
+ "hero": {
+  "headline": "Welcome to Firehouse Subs",
+  "sub": "Hot Subs. Heroic Purpose.",
+  "cta": "See menu",
+  "cta2": "Find a location"
+ },
+ "categories": [
+  {
+   "title": "Menu",
+   "items": [
+    {
+     "name": "Firehouse Salad",
+     "price": "",
+     "desc": "Romaine, veggies & schredded cheese",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/01-firehouse-salad.webp"
+    },
+    {
+     "name": "Spicy Cajun Chicken",
+     "price": "",
+     "desc": "Cajun chicken, jalapeños & pepper jack",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/02-spicy-cajun-chicken.webp"
+    },
+    {
+     "name": "New York Steamer",
+     "price": "",
+     "desc": "Corned beef & pastrami with provolone",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/03-new-york-steamer.webp"
+    },
+    {
+     "name": "Honey Ham",
+     "price": "",
+     "desc": "Honey ham, provolone & veggies",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/04-honey-ham.webp"
+    },
+    {
+     "name": "Extra Cheesy Mac & Cheese",
+     "price": "",
+     "desc": "Extra cheesy, creamy mac & cheese made with cavatappi noodles and topped with a melty mix of shredded cheeses",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/05-extra-cheesy-mac-cheese.webp"
+    },
+    {
+     "name": "Bottle Diet Coke",
+     "price": "",
+     "desc": "Cold and refreshing",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/06-bottle-diet-coke.webp"
+    },
+    {
+     "name": "Hot Turkey Combo",
+     "price": "",
+     "desc": "Turkey sub, 12oz drink & dessert treat",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/07-hot-turkey-combo.webp"
+    },
+    {
+     "name": "Grilled Chicken Breast",
+     "price": "",
+     "desc": "Grilled chicken, provolone & veggies",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/08-grilled-chicken-breast.webp"
+    },
+    {
+     "name": "Bottle Zero Coke",
+     "price": "",
+     "desc": "Cold and refreshing",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/09-bottle-zero-coke.webp"
+    },
+    {
+     "name": "Corned Beef",
+     "price": "",
+     "desc": "Corned beef & provolone & veggies",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/10-corned-beef.webp"
+    },
+    {
+     "name": "Engineer",
+     "price": "",
+     "desc": "Turkey, provolone & savory mushrooms",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/11-engineer.webp"
+    },
+    {
+     "name": "Loaded Potato Soup",
+     "price": "",
+     "desc": "Available in cup or bowl size",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/12-loaded-potato-soup.webp"
+    },
+    {
+     "name": "Hot Grilled Cheese Combo",
+     "price": "",
+     "desc": "Cheddar, 12oz drink & dessert treat",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/13-hot-grilled-cheese-combo.webp"
+    },
+    {
+     "name": "Chips",
+     "price": "",
+     "desc": "Choose from a variety of flavors",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/14-chips.webp"
+    },
+    {
+     "name": "Pecan Pie Bar",
+     "price": "",
+     "desc": "Pecan dessert bar over a shortbread crust",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/15-pecan-pie-bar.webp"
+    },
+    {
+     "name": "Veggie",
+     "price": "",
+     "desc": "Peppers, mushrooms & three cheeses",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/16-veggie.webp"
+    },
+    {
+     "name": "Small Fountain Drinks",
+     "price": "",
+     "desc": "Pour from over 100+ flavors",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/17-small-fountain-drinks.webp"
+    },
+    {
+     "name": "Turkey Bacon Ranch",
+     "price": "",
+     "desc": "Turkey, bacon & creamy ranch",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/18-turkey-bacon-ranch.webp"
+    },
+    {
+     "name": "Italian with Grilled Chicken Salad",
+     "price": "",
+     "desc": "Chicken, salami, veggies & shredded cheese",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/19-italian-with-grilled-chicken-salad.webp"
+    },
+    {
+     "name": "Pepperoni Pizza Meatball Sub",
+     "price": "",
+     "desc": "Meatballs, pepperoni & marinara",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/20-pepperoni-pizza-meatball-sub.webp"
+    },
+    {
+     "name": "Sweet & Spicy Meatball",
+     "price": "",
+     "desc": "Meatballs, provolone, marinara & spices",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/21-sweet-spicy-meatball.webp"
+    },
+    {
+     "name": "Roast Beef",
+     "price": "",
+     "desc": "Roast beef, provolone & veggies",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/22-roast-beef.webp"
+    },
+    {
+     "name": "Cookies",
+     "price": "",
+     "desc": "Chocolate chip, oatmeal, & seasonal",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/23-cookies.webp"
+    },
+    {
+     "name": "Firehouse Chili",
+     "price": "",
+     "desc": "Hearty beef chili with beans & onions",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/24-firehouse-chili.webp"
+    },
+    {
+     "name": "Firehouse Hero",
+     "price": "",
+     "desc": "Roast beef, turkey, ham & provolone",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/25-firehouse-hero.webp"
+    },
+    {
+     "name": "Firehouse Salad with Ham",
+     "price": "",
+     "desc": "Romaine, ham, veggies & shredded cheese",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/26-firehouse-salad-with-ham.webp"
+    },
+    {
+     "name": "Smokin’ Honey Steak Melt",
+     "price": "",
+     "desc": "Shaved steak, provolone, Chipotle Honey sauce, caramelized onions & peppers",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/27-smokin-honey-steak-melt.webp"
+    },
+    {
+     "name": "Bottle Coca-Cola",
+     "price": "",
+     "desc": "Cold and refreshing",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/28-bottle-coca-cola.webp"
+    },
+    {
+     "name": "Brownie",
+     "price": "",
+     "desc": "Rich, chocolate brownie",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/29-brownie.webp"
+    },
+    {
+     "name": "Side Salad",
+     "price": "",
+     "desc": "Romaine, veggies & shredded cheese",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/30-side-salad.webp"
+    },
+    {
+     "name": "Smokehouse Beef & Cheddar Brisket",
+     "price": "",
+     "desc": "Smoked brisket with BBQ & cheddar",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/31-smokehouse-beef-cheddar-brisket.webp"
+    },
+    {
+     "name": "Bottled Water",
+     "price": "",
+     "desc": "Cold and refreshing",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/32-bottled-water.webp"
+    },
+    {
+     "name": "Jamaican Jerk Turkey",
+     "price": "",
+     "desc": "Jerk-seasoned turkey & pepper jack",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/33-jamaican-jerk-turkey.webp"
+    },
+    {
+     "name": "Cajun French Fries",
+     "price": "",
+     "desc": "New Golden, crispy tossed in Cajun seasoning",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/34-cajun-french-fries.webp"
+    },
+    {
+     "name": "Dessert Bundle",
+     "price": "",
+     "desc": "Pick 3, 6, or 12 cookies/brownies",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/35-dessert-bundle.webp"
+    },
+    {
+     "name": "Garlic Bread",
+     "price": "",
+     "desc": "Toasted garlic bread sub roll",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/36-garlic-bread.webp"
+    },
+    {
+     "name": "Italian",
+     "price": "",
+     "desc": "Salami, Ham, Pepperoni, and Provolone",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/37-italian.webp"
+    },
+    {
+     "name": "Firehouse Captain's Club",
+     "price": "",
+     "desc": "Spicy chicken with bacon & hero sauce",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/38-firehouse-captain-s-club.webp"
+    },
+    {
+     "name": "Firehouse Salad with Grilled Chicken",
+     "price": "",
+     "desc": "Romaine, chicken, veggies & shredded cheese",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/39-firehouse-salad-with-grilled-chicken.webp"
+    },
+    {
+     "name": "Firehouse Meatball",
+     "price": "",
+     "desc": "Meatballs, provolone & marinara",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/40-firehouse-meatball.webp"
+    },
+    {
+     "name": "Hot Meatball Combo",
+     "price": "",
+     "desc": "Meatball sub, 12oz drink & dessert treat",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/41-hot-meatball-combo.webp"
+    },
+    {
+     "name": "Hook & Ladder",
+     "price": "",
+     "desc": "Turkey & ham with Monterey Jack cheese",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/42-hook-ladder.webp"
+    },
+    {
+     "name": "Hot Ham Combo",
+     "price": "",
+     "desc": "Ham sub, 12oz drink & dessert treat",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/43-hot-ham-combo.webp"
+    },
+    {
+     "name": "Tuna Salad",
+     "price": "",
+     "desc": "Tuna, provolone & veggies",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/44-tuna-salad.webp"
+    },
+    {
+     "name": "Smoked Turkey & Provolone",
+     "price": "",
+     "desc": "Turkey, provolone & veggies",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/45-smoked-turkey-provolone.webp"
+    },
+    {
+     "name": "Pastrami",
+     "price": "",
+     "desc": "Pastrami, provolone & veggies",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/46-pastrami.webp"
+    },
+    {
+     "name": "Bottle Sprite",
+     "price": "",
+     "desc": "Cold and refreshing",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/47-bottle-sprite.webp"
+    },
+    {
+     "name": "Club on a Sub",
+     "price": "",
+     "desc": "Turkey, ham, bacon & Monterey Jack",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/48-club-on-a-sub.webp"
+    },
+    {
+     "name": "Thanksgiving Turkey Sub",
+     "price": "",
+     "desc": "Premium carved turkey, buttery stuffing and cranberry sauce",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/49-thanksgiving-turkey-sub.webp"
+    },
+    {
+     "name": "Hook & Ladder Salad",
+     "price": "",
+     "desc": "Turkey, ham, veggies & shredded cheese",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/50-hook-ladder-salad.webp"
+    },
+    {
+     "name": "Firehouse Salad with Turkey",
+     "price": "",
+     "desc": "Romaine, turkey, veggies & shredded cheese",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/51-firehouse-salad-with-turkey.webp"
+    },
+    {
+     "name": "Chicken ’n’ Cheddar Rancher",
+     "price": "",
+     "desc": "New grilled chicken breast, crispy bacon & buttermilk ranch",
+     "v": false,
+     "image": "/brandimg/firehouse_subs/52-chicken-n-cheddar-rancher.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "About Firehouse Subs",
+  "body": "Firehouse Subs is a fast food brand from the US. For menu, prices and restaurant details use the official site at www.firehousesubs.com."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu item names, descriptions and photos (official site, Dec 2026)",
+    "url": "https://www.firehousesubs.com/menu"
+   },
+   {
+    "what": "logo and colours (official site)",
+    "url": "https://www.firehousesubs.com/"
+   },
+   {
+    "what": "colours, fonts and nav labels read from the live site computed styles and header links, Dec 2026",
+    "url": "https://www.firehousesubs.com/"
+   },
+   {
+    "what": "Montserrat (OFL) latin woff2 shipped in public/brandfonts/firehouse_subs/ with its OFL text, from Google Fonts",
+    "url": "https://fonts.google.com/"
+   },
+   {
+    "what": "hero copy, live page heading (Dec 2026)",
+    "url": "https://www.firehousesubs.com/"
+   },
+   {
+    "what": "accent #c40000: computed button background-color on the live home/menu page; hero band #b10810; individual stylesheet files not captured, values read with getComputedStyle",
+    "url": "https://www.firehousesubs.com/"
+   },
+   {
+    "what": "landing section order, headings and copy from the live home page, Dec 2026 (read in order)",
+    "url": "https://www.firehousesubs.com/"
+   }
+  ],
+  "missing": [
+   "prices (the site shows none without a selected location)",
+   "hidden nav entries (no screen built): Catering, Foundation, Join Our Team, Franchise, Log In / Sign Up",
+   "location list (not published without a selected location)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Order",
+   "go": "menu"
+  },
+  {
+   "label": "Catering",
+   "go": "catering"
+  },
+  {
+   "label": "Foundation",
+   "go": "foundation"
+  },
+  {
+   "label": "Join Our Team",
+   "go": "careers"
+  },
+  {
+   "label": "Franchise",
+   "go": "franchise"
+  },
+  {
+   "label": "Locations",
+   "go": "locations"
+  },
+  {
+   "label": "Log In / Sign Up",
+   "go": "login"
+  }
+ ],
+ "sections": [
+  {
+   "kind": "hero",
+   "variant": "split"
+  },
+  {
+   "kind": "cards",
+   "title": "Find Your Go-To Sub",
+   "count": 6
+  },
+  {
+   "kind": "band",
+   "variant": "tint",
+   "title": "Feed the Crowd. Save the Day.",
+   "cta": "Order Now",
+   "cta2": "menu"
+  },
+  {
+   "kind": "app",
+   "title": "Download the App"
+  }
+ ]
+}

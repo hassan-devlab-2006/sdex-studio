@@ -1,0 +1,6 @@
+const B='https://sdex-studio.vercel.app';
+const tl0=await (async()=>{const c=await (await fetch(B+'/api/v1/projects',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'x'})})).json();return c})();
+async function fresh(){const c=await (await fetch(B+'/api/v1/projects',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'x'})})).json();const h={'content-type':'application/json',authorization:'Bearer '+c.key};return {c,h,op:async o=>(await fetch(B+`/api/v1/projects/${c.id}/ops`,{method:'POST',headers:h,body:JSON.stringify(o)})).json(),get:async()=>(await fetch(B+`/api/v1/projects/${c.id}`,{headers:h})).json()}}
+const A=await fresh();const tl=await A.op({op:'list_templates',category:'restaurants'});const I=n=>tl.find(t=>t.name.toLowerCase().startsWith(n)).id;
+const has=async(P,id)=>{const f=await P.get();let k=0;const w=n=>{if(n.id===id)k=1;n.children.forEach(w)};w(f.ast);return k+' nodes '+f.nodes};
+for(const v of [{base:I('zaatar'),parts:[{templateId:I('nando'),section:'locations'}]},{base:I('zaatar'),parts:[{templateId:I('nando'),section:'locations'}],brand:'Nile'}]){const P=await fresh();const r=await P.op({op:'compose',...v});console.log(JSON.stringify(v).length,r.nodes,'persisted:',await has(P,r.parts[0].id))}

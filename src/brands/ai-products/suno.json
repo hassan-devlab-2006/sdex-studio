@@ -1,0 +1,268 @@
+{
+  "id": "suno",
+  "domain": "ai-products",
+  "name": "Suno",
+  "country": "US",
+  "site": "https://suno.com/",
+  "blurb": "Start with a simple prompt or dive into our pro editing tools, your next track is just a step away.",
+  "mode": "assistant",
+  "verified": "yes",
+  "note": "All copy is verbatim from suno.com (home, /pricing).",
+  "theme": {
+    "bg": "#101012",
+    "ink": "#F7F4EF",
+    "mute": "#A6A3A0",
+    "line": "#2A2A2D",
+    "card": "#1B1B1D",
+    "accent": "#F7F4EF",
+    "accentFg": "#101012",
+    "navBg": "#101012",
+    "navInk": "#F7F4EF",
+    "heroBg": "#101012",
+    "heroInk": "#F7F4EF",
+    "ctaBg": "#F7F4EF",
+    "ctaFg": "#101012",
+    "radius": "16px",
+    "font": "'Neue Montreal', Inter, ui-sans-serif, system-ui, sans-serif",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "'Neue Montreal', Inter, ui-sans-serif, system-ui, sans-serif",
+    "headFont": "'Editorial New', ui-serif, Georgia, 'Times New Roman', serif",
+    "headWeight": "400"
+  },
+  "logo": {
+    "text": "Suno",
+    "image": "/brandlogos/suno.svg",
+    "wide": true,
+    "ratio": 4.07
+  },
+  "hero": {
+    "headline": "Make any song you can imagine",
+    "sub": "Start with a simple prompt or dive into our pro editing tools, your next track is just a step away.",
+    "cta": "Start making music for free",
+    "ctaPage": "app",
+    "cta2": "Pricing",
+    "cta2Page": "plans",
+    "image": "/brandimg/suno/v6.webp",
+    "imageH": 420,
+    "imageFit": "cover"
+  },
+  "home": {
+    "layout": "cards",
+    "featuresTitle": "Everything you need to make music your way",
+    "plansTitle": "Select the plan that best fits your needs"
+  },
+  "nav": [
+    {
+      "label": "Create",
+      "page": "app",
+      "go": "app"
+    },
+    {
+      "label": "Pricing",
+      "page": "plans",
+      "go": "plans"
+    }
+  ],
+  "app": {
+    "product": "Suno",
+    "space": "Suno",
+    "membersLabel": "Members",
+    "prefix": "",
+    "composerPlain": true,
+    "composer": "Make any song you can imagine",
+    "groups": [
+      {
+        "label": "Chats",
+        "channels": [
+          {
+            "name": "remix",
+            "label": "Remix",
+            "topic": "Remix",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "time": "",
+                "text": "Make this about heartbreak"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": [],
+    "prompts": [
+      "Suno Studio",
+      "Voices",
+      "Stem separation",
+      "Remix",
+      "Custom models",
+      "Music library"
+    ]
+  },
+  "features": [
+    {
+      "title": "Suno Studio",
+      "body": "A browser-based DAW for arranging, editing and mixing every part of a song until it is exactly yours.",
+      "v": true,
+      "image": "/brandimg/suno/studio.webp"
+    },
+    {
+      "title": "Voices",
+      "body": "Record a few seconds of your own voice, then hear it sing anything you write, in any style.",
+      "v": true,
+      "image": "/brandimg/suno/voices.webp"
+    },
+    {
+      "title": "Stem separation",
+      "body": "Pull any song apart into clean, time-aligned stems and carry them into the DAW you already use.",
+      "v": true,
+      "image": "/brandimg/suno/stem-separation.webp"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "price": "Free",
+      "per": "",
+      "blurb": "Turn any idea into a song. No cost, just creativity.",
+      "feats": [
+        "Access to our free models",
+        "50 song credits per day",
+        "Standard features only",
+        "Upload up to 8 min of audio",
+        "Shared creation queue"
+      ],
+      "cta": "Join Suno for free",
+      "v": true
+    },
+    {
+      "name": "Pro",
+      "price": "$10",
+      "per": "/ month",
+      "blurb": "Unlock our best models, song downloads and commercial use rights.",
+      "feats": [
+        "Access to our best models",
+        "2,500 song credits per month",
+        "20 song downloads per month",
+        "Commercial use rights",
+        "Standard + Pro features",
+        "2 stem separation types (Auto; Split from mix)",
+        "Early access to new features",
+        "Ability to purchase additional credits and downloads",
+        "Priority queue; up to 10 songs at once",
+        "Record, upload, and create with your own voice",
+        "Create custom models"
+      ],
+      "cta": "Get Pro",
+      "v": true,
+      "hot": true
+    },
+    {
+      "name": "Premier",
+      "price": "$30",
+      "per": "/ month",
+      "blurb": "Take full creative control with Suno Studio and more credits.",
+      "feats": [
+        "Access to Suno Studio - now with MIDI, effects, automation, and design-your-own-plugins",
+        "10,000 song credits per month",
+        "60 song downloads per month",
+        "Access to our best models",
+        "Commercial use rights",
+        "Standard + Pro features (personas and advanced editing)",
+        "3 stem separation types (Auto; Split from mix and Advanced split)",
+        "Upload up to 30 min of audio",
+        "Add new vocals or instrumentals to existing songs",
+        "Early access to new features",
+        "Priority queue; up to 10 songs at once"
+      ],
+      "cta": "Get Premier",
+      "v": true
+    },
+    {
+      "name": "Platinum",
+      "price": "$120",
+      "per": "/ month",
+      "blurb": "Our most powerful plan, with visuals for your songs plus the most credits and downloads.",
+      "feats": [
+        "Access to Suno Studio - now with MIDI, effects, automation, and design-your-own-plugins",
+        "15,000 song credits per month",
+        "20,000 visual credits a month",
+        "120 song downloads per month",
+        "Access to our best models",
+        "Commercial use rights",
+        "Standard + Pro features (personas and advanced editing)",
+        "3 stem separation types (Auto; Split from mix and Advanced split)",
+        "Upload up to 30 min of audio",
+        "Add new vocals or instrumentals to existing songs",
+        "Early access to new features",
+        "Priority queue; up to 10 songs at once"
+      ],
+      "cta": "Get Platinum",
+      "v": true
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why is Suno the best AI music generator?",
+      "a": "Most AI music generators produce short instrumental loops. Suno helps you create complete, original songs – vocals, lyrics, full production – from a single text prompt in under a minute, across every genre."
+    },
+    {
+      "q": "How do I make a song with Suno?",
+      "a": "Go to suno.com, describe the song you want – genre, mood, theme, or your own lyrics – and hit Create. Suno helps you build a complete track with vocals, instrumentation, and production in under a minute. Regenerate, extend, or refine from there."
+    },
+    {
+      "q": "Do I need any music experience to use Suno?",
+      "a": "No experience needed. Suno is built for everyone – people making music for the first time and chart-topping pros alike. Describe what you want in plain language: a genre, a mood, a topic, even a few lyrics."
+    }
+  ],
+  "communities": [],
+  "download": [
+    {
+      "platform": "iOS",
+      "note": "iOS app"
+    },
+    {
+      "platform": "Android",
+      "note": "Android app"
+    }
+  ],
+  "about": {
+    "title": "The #1 AI music app",
+    "body": "Where you can discover, create and share from anywhere because music has no boundaries."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Home: hero tile (v6), three product tiles, copy, FAQ",
+        "url": "https://suno.com/"
+      },
+      {
+        "what": "Pricing: Free / Pro / Premier / Platinum (monthly list prices, verbatim)",
+        "url": "https://suno.com/pricing"
+      },
+      {
+        "what": "Product tile images from cdn-o.suno.com/cms/.../product-tiles",
+        "url": "https://suno.com/"
+      },
+      {
+        "what": "Official Suno logo SVG (Logo-7.svg), unmodified",
+        "url": "https://cdn-o.suno.com/Logo-7.svg"
+      },
+      {
+        "what": "Fonts: Inter Variable (OFL) as closest open match; real fonts Neue Montreal and Editorial New are proprietary",
+        "url": "https://mistral.ai/fonts/inter/Inter-VariableFont.woff2"
+      },
+      {
+        "what": "Fidelity: bg #101012, text #F7F4EF, cards rgba(255,255,255,.04), cream pill CTA #F7F4EF on #101012, card radius 24px (computed styles on /pricing)",
+        "url": "https://suno.com/pricing"
+      }
+    ],
+    "missing": [
+      "Fonts Neue Montreal (body) and Editorial New (headings), proprietary: no files shipped, Inter / Georgia as fallbacks",
+      "Nav labels Home, Explore, Studio, Library, Labs: no matching screen, hidden",
+      "Home FAQ figures (10 songs a day, v5.5) disagree with /pricing (50 credits a day, v6); only non-numeric FAQ answers used"
+    ]
+  }
+}

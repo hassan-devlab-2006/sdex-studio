@@ -1,0 +1,273 @@
+{
+ "id": "bitbucket",
+ "domain": "devtools",
+ "name": "Bitbucket",
+ "country": "AU",
+ "site": "https://www.atlassian.com/software/bitbucket",
+ "blurb": "Code and CI/CD, powered by AI and the Atlassian platform.",
+ "kind": "host",
+ "verified": "partial",
+ "note": "Home, feature and pricing pages of atlassian.com/software/bitbucket. Plans and prices from /pricing. Page images are the site's own; items without a unique image are text-only.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#292a2e",
+  "mute": "#505258",
+  "line": "#dfe1e6",
+  "card": "#f7f8f9",
+  "accent": "#1868db",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#292a2e",
+  "heroBg": "#f7f8f9",
+  "heroInk": "#292a2e",
+  "radius": "4px",
+  "font": "inter",
+  "fontNote": "Atlassian Sans (proprietary, not shipped; Inter OFL shipped as the next family)",
+  "fontFamily": "Atlassian Sans, Inter, system-ui, sans-serif",
+  "headFont": "Atlassian Sans, Inter, system-ui, sans-serif",
+  "headWeight": "700",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "Bitbucket",
+  "image": "/brandlogos/bitbucket.svg",
+  "wide": true,
+  "ratio": 5
+ },
+ "hero": {
+  "headline": "Code and CI/CD, powered by AI and the Atlassian platform",
+  "sub": "Accelerate software delivery from idea to code to production, with a seamless connection to Jira and AI beyond code creation",
+  "cta": "Get it free",
+  "cta2": "See pricing",
+  "ctaPage": "signup",
+  "cta2Page": "pricing"
+ },
+ "nav": [
+  {
+   "label": "Features",
+   "page": "products",
+   "go": "products"
+  },
+  {
+   "label": "Pricing",
+   "page": "pricing",
+   "go": "pricing"
+  },
+  {
+   "label": "Docs",
+   "page": "docs",
+   "go": "docs"
+  }
+ ],
+ "auth": {
+  "login": "Sign in",
+  "signup": "Get it free"
+ },
+ "categories": [
+  {
+   "title": "Features",
+   "items": [
+    {
+     "name": "Bitbucket Pipelines",
+     "price": "",
+     "desc": "Bitbucket Pipelines brings continuous delivery to Bitbucket Cloud, empowering teams with full branching to deployment visibility and faster feedback loops",
+     "v": true,
+     "image": "/brandimg/bitbucket/01-bitbucket-pipelines.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Code Review",
+     "price": "",
+     "desc": "Review large diffs with ease, find and fix bugs faster, and merge with confidence with the Bitbucket pull request experience.",
+     "v": true,
+     "image": "/brandimg/bitbucket/02-code-review.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Packages",
+     "price": "",
+     "desc": "Manage container images, npm and Maven libraries alongside your code and CI/CD with Bitbucket Packages — built-in permissions, security, and predictable costs.",
+     "v": true,
+     "image": "/brandimg/bitbucket/03-packages.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "DevSecOps",
+     "price": "",
+     "desc": "Bitbucket has native DevSecOps features which make it easy to find, fix, and monitor vulnerabilities.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Cloud Security",
+     "price": "",
+     "desc": "Rest easy knowing that your data is safe in the Atlassian Cloud.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "AI throughout the SDLC",
+     "price": "",
+     "desc": "Collaborate on code, and elevate your software delivery with built-in AI, CI/CD, and best-in-class Jira integration.",
+     "v": true,
+     "cta": "Learn more"
+    }
+   ]
+  },
+  {
+   "title": "Plans",
+   "items": [
+    {
+     "name": "Bitbucket Cloud Premium",
+     "price": "",
+     "desc": "Scale with Bitbucket Premium. Get AI-powered development, enforced merge checks, and granular security controls to ensure code quality across your org.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Bitbucket Data Center",
+     "price": "",
+     "desc": "Bitbucket Data Center offers git at massive scale for teams. High availability, fine-grained permissions and fast performance for distributed teams",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Free",
+     "price": "$0",
+     "desc": "Free forever for up to 5 users",
+     "v": true
+    },
+    {
+     "name": "Standard",
+     "price": "$3.65",
+     "desc": "For growing teams to collaborate on code and CI/CD",
+     "v": true,
+     "specs": [
+      {
+       "label": "Billing",
+       "value": "per user / month"
+      }
+     ]
+    },
+    {
+     "name": "Premium",
+     "price": "$8",
+     "desc": "Accelerate velocity with AI & automation",
+     "v": true,
+     "specs": [
+      {
+       "label": "Billing",
+       "value": "per user / month"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "features": [],
+ "plans": [
+  {
+   "name": "Free",
+   "price": "$0",
+   "per": "Free forever for up to 5 users",
+   "blurb": "Free forever for up to 5 users",
+   "feats": [
+    "Unlimited public and private repositories",
+    "1 GB file storage for LFS",
+    "50 build minutes to get started with Pipelines"
+   ],
+   "cta": "Get it now",
+   "v": true
+  },
+  {
+   "name": "Standard",
+   "price": "$3.65",
+   "per": "per user / month",
+   "blurb": "For growing teams to collaborate on code and CI/CD",
+   "feats": [
+    "Up to 5 users free, then per user billing",
+    "Share build minutes and storage across your workspace"
+   ],
+   "cta": "Start free trial",
+   "hot": true,
+   "v": true
+  },
+  {
+   "name": "Premium",
+   "price": "$8",
+   "per": "per user / month",
+   "blurb": "Accelerate velocity with AI & automation",
+   "feats": [
+    "Everything in Standard",
+    "AI and automation"
+   ],
+   "cta": "Start free trial",
+   "v": true
+  }
+ ],
+ "about": {
+  "title": "About Bitbucket",
+  "body": "Bitbucket is Git code hosting and CI/CD from Atlassian, built to connect with Jira. 15 million developers build on Bitbucket."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://www.atlassian.com/software/bitbucket"
+   },
+   {
+    "what": "pricing",
+    "url": "https://www.atlassian.com/software/bitbucket/pricing"
+   },
+   {
+    "what": "colours (page background #ffffff, ink #292a2e, accent #1868db, nav #ffffff) and font read from the site's CSS",
+    "url": "https://www.atlassian.com/software/bitbucket"
+   }
+  ],
+  "missing": [
+   "font: Atlassian Sans (proprietary, not shipped; Inter OFL shipped as the next family)"
+  ]
+ },
+ "home": {
+  "productsTitle": "Features",
+  "plansTitle": "Plans & pricing",
+  "closingTitle": "Take Bitbucket Cloud for a spin",
+  "closingCta": "Get it free",
+  "order": [
+   "products",
+   "plans"
+  ]
+ },
+ "docs": {
+  "title": "Bitbucket Docs",
+  "searchLabel": "Search Bitbucket docs",
+  "sections": [
+   {
+    "title": "Get started",
+    "pages": [
+     {
+      "title": "Get started with Bitbucket Cloud",
+      "body": [
+       "These guides will teach you how to get started with key tasks in Bitbucket Cloud.",
+       "Learn the basics of how to create, import, and clone a repository.",
+       "Learn the basics of how to push and pull code, create an issue in Bitbucket Cloud, and manage a wiki."
+      ]
+     },
+     {
+      "title": "Get started with Bitbucket Pipelines",
+      "body": [
+       "Bitbucket Pipelines is an integrated CI/CD service built into Bitbucket Cloud. Learn how to set up Pipelines.",
+       "For more information on how to use Bitbucket Pipelines to automate your AWS deployment, check out this YouTube video tutorial .",
+       "See the status of your pipeline, get detailed log information from its run, and other useful data."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "contact": {
+  "title": "Contact us",
+  "submit": "Contact us"
+ }
+}

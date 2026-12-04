@@ -1,0 +1,351 @@
+{
+ "id": "sublime_text",
+ "domain": "devtools",
+ "name": "Sublime Text",
+ "country": "AU",
+ "site": "https://www.sublimetext.com/",
+ "blurb": "Text Editing, Done Right.",
+ "kind": "editor",
+ "verified": "partial",
+ "note": "Home, /download and /buy pages of sublimetext.com. Prices and licence terms from /buy. Feature copy from the What's New section. Feature icons are the site's own svg files.",
+ "theme": {
+  "bg": "#eeeeee",
+  "ink": "#555555",
+  "mute": "#555555",
+  "line": "#dddddd",
+  "card": "#ffffff",
+  "accent": "#3c78b4",
+  "accentFg": "#ffffff",
+  "navBg": "#4b4b4b",
+  "navInk": "#ffffff",
+  "heroBg": "#303030",
+  "heroInk": "#ffffff",
+  "radius": "4px",
+  "font": "inter",
+  "fontNote": "Lato (OFL, shipped)",
+  "fontFamily": "Lato, system-ui, sans-serif",
+  "headFont": "Lato, system-ui, sans-serif",
+  "headWeight": "700",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "Sublime Text",
+  "image": "/brandlogos/sublime_text.svg",
+  "wide": true,
+  "ratio": 5
+ },
+ "hero": {
+  "headline": "Text Editing, Done Right",
+  "sub": "Available on Mac, Windows and Linux",
+  "cta": "Download",
+  "cta2": "See What's New",
+  "ctaPage": "download",
+  "cta2Page": "products",
+  "image": "/brandimg/sublime_text/hero.webp"
+ },
+ "nav": [
+  {
+   "label": "Download",
+   "page": "download",
+   "go": "download"
+  },
+  {
+   "label": "Buy",
+   "page": "pricing",
+   "go": "pricing"
+  },
+  {
+   "label": "What's New",
+   "page": "products",
+   "go": "products"
+  }
+ ],
+ "auth": {
+  "login": "Business Account",
+  "signup": "Buy",
+  "signupPage": "pricing"
+ },
+ "categories": [
+  {
+   "title": "What's New",
+   "items": [
+    {
+     "name": "GPU Rendering",
+     "price": "",
+     "desc": "Sublime Text can now utilize your GPU on Linux, Mac and Windows when rendering the interface. This results in a fluid UI all the way up to 8K resolutions, all while using less power than before.",
+     "v": true,
+     "image": "/brandimg/sublime_text/01-gpu-rendering.svg"
+    },
+    {
+     "name": "Apple Silicon and Linux ARM64",
+     "price": "",
+     "desc": "Sublime Text for Mac now includes native support for Apple Silicon processors. Linux ARM64 builds are also available for devices like the Raspberry Pi.",
+     "v": true,
+     "image": "/brandimg/sublime_text/02-apple-silicon-and-linux-arm64.svg"
+    },
+    {
+     "name": "Tab Multi-Select",
+     "price": "",
+     "desc": "File tabs have been enhanced to make split views effortless, with support throughout the interface and built-in commands. The side bar, tab bar, Goto Anything, Goto Definition, auto complete and more have all been tweaked to make code navigation easier and more intuitive than ever.",
+     "v": true,
+     "image": "/brandimg/sublime_text/03-tab-multi-select.svg"
+    },
+    {
+     "name": "Context-Aware Auto Complete",
+     "price": "",
+     "desc": "The auto complete engine has been rewritten to provide smart completions based on existing code in a project. Suggestions are also augmented with info about their kind, and provide links to definitions.",
+     "v": true,
+     "image": "/brandimg/sublime_text/04-context-aware-auto-complete.svg"
+    },
+    {
+     "name": "Refreshed UI",
+     "price": "",
+     "desc": "The Default and Adaptive themes have been refreshed with new tab styles and inactive pane dimming. Themes and Color Schemes support auto dark-mode switching. The Adaptive theme on Windows and Linux now features custom title bars.",
+     "v": true,
+     "image": "/brandimg/sublime_text/05-refreshed-ui.svg"
+    },
+    {
+     "name": "TypeScript, JSX and TSX Support",
+     "price": "",
+     "desc": "Support for one of the most popular new programming languages is now shipped by default. Utilize all of the smart syntax-based features of Sublime Text within the modern JavaScript ecosystem.",
+     "v": true,
+     "image": "/brandimg/sublime_text/06-typescript-jsx-and-tsx-support.svg"
+    },
+    {
+     "name": "Superpowered Syntax Definitions",
+     "price": "",
+     "desc": "The syntax highlighting engine has been significantly improved, with new features like handling non-deterministic grammars, multi-line constructs, lazy embeds and syntax inheritance. Memory usage has been reduced, and load times are faster than ever.",
+     "v": true,
+     "image": "/brandimg/sublime_text/07-superpowered-syntax-definitions.svg"
+    },
+    {
+     "name": "Updated Python API",
+     "price": "",
+     "desc": "The Sublime Text API has been updated to Python 3.8, while keeping backwards compatibility with packages built for Sublime Text 3. The API has been significantly expanded, adding features that allow plugins like LSP to work better than ever. To learn more, read the revamped documentation .",
+     "v": true,
+     "image": "/brandimg/sublime_text/08-updated-python-api.svg"
+    }
+   ]
+  },
+  {
+   "title": "Downloads",
+   "items": [
+    {
+     "name": "macOS",
+     "price": "",
+     "desc": "Sublime Text 4 (Build 4215)",
+     "v": true,
+     "cta": "Download"
+    },
+    {
+     "name": "Windows",
+     "price": "",
+     "desc": "Sublime Text 4 (Build 4215)",
+     "v": true,
+     "cta": "Download"
+    },
+    {
+     "name": "Windows portable",
+     "price": "",
+     "desc": "Windows - also available as a portable version",
+     "v": true,
+     "cta": "Download"
+    },
+    {
+     "name": "Linux repos",
+     "price": "",
+     "desc": "64 bit .deb, .rpm, .pkg.tar.xz and ARM64 .deb through the Linux repositories",
+     "v": true,
+     "cta": "Install for Linux"
+    },
+    {
+     "name": "Linux direct downloads",
+     "price": "",
+     "desc": "64 bit .tar.xz and ARM64 .tar.xz",
+     "v": true,
+     "cta": "Install for Linux"
+    }
+   ]
+  },
+  {
+   "title": "Licenses",
+   "items": [
+    {
+     "name": "Personal license",
+     "price": "$99",
+     "desc": "Personal licenses are a once off purchase, and come with 3 years of updates. One license key is all you need for all your computers and operating systems.",
+     "v": true,
+     "specs": [
+      {
+       "label": "Billing",
+       "value": "once off, USD"
+      },
+      {
+       "label": "Updates",
+       "value": "3 years"
+      }
+     ]
+    },
+    {
+     "name": "Business license, first 10 seats",
+     "price": "$65",
+     "desc": "Business licenses are sold on an annual tiered subscription basis.",
+     "v": true,
+     "specs": [
+      {
+       "label": "Billing",
+       "value": "per seat per year, USD"
+      },
+      {
+       "label": "Seats",
+       "value": "1-10"
+      }
+     ]
+    },
+    {
+     "name": "Business license, seats 11-25",
+     "price": "$60",
+     "desc": "Business licenses are sold on an annual tiered subscription basis.",
+     "v": true,
+     "specs": [
+      {
+       "label": "Billing",
+       "value": "per seat per year, USD"
+      },
+      {
+       "label": "Seats",
+       "value": "11-25"
+      }
+     ]
+    },
+    {
+     "name": "Business license, seats 26-50",
+     "price": "$55",
+     "desc": "Business licenses are sold on an annual tiered subscription basis.",
+     "v": true,
+     "specs": [
+      {
+       "label": "Billing",
+       "value": "per seat per year, USD"
+      },
+      {
+       "label": "Seats",
+       "value": "26-50"
+      }
+     ]
+    },
+    {
+     "name": "Business license, any further seats",
+     "price": "$50",
+     "desc": "Business licenses are sold on an annual tiered subscription basis.",
+     "v": true,
+     "specs": [
+      {
+       "label": "Billing",
+       "value": "per seat per year, USD"
+      },
+      {
+       "label": "Seats",
+       "value": "51 and up"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "features": [],
+ "plans": [
+  {
+   "name": "Personal license",
+   "price": "$99",
+   "per": "USD, once off",
+   "blurb": "This license is for me. Personal license keys are only available for individuals.",
+   "feats": [
+    "3 years of updates",
+    "One license key for all your computers and operating systems"
+   ],
+   "cta": "Buy Personal license",
+   "hot": true,
+   "buy": true,
+   "v": true
+  },
+  {
+   "name": "Business license",
+   "price": "$65",
+   "per": "USD per seat per year",
+   "blurb": "This license is for a business or organization.",
+   "feats": [
+    "$65/seat/year for the first 10 seats",
+    "$60/seat/year for seats 11-25",
+    "$55/seat/year for seats 26-50",
+    "$50/seat/year for any further seats"
+   ],
+   "cta": "Buy Business license",
+   "v": true
+  }
+ ],
+ "about": {
+  "title": "Sublime Text",
+  "body": "Sublime Text may be downloaded and evaluated for free, however a license must be purchased for continued use. There is currently no enforced time limit for the evaluation. License Keys are issued by Sublime HQ Pty Ltd, located in Sydney, Australia."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://www.sublimetext.com/"
+   },
+   {
+    "what": "buy",
+    "url": "https://www.sublimetext.com/buy"
+   },
+   {
+    "what": "download",
+    "url": "https://www.sublimetext.com/download"
+   },
+   {
+    "what": "colours (page background #eeeeee, ink #555555, accent #3c78b4, nav #4b4b4b) and font read from the site's CSS",
+    "url": "https://www.sublimetext.com/"
+   }
+  ],
+  "missing": [
+   "font: Lato (OFL, shipped)",
+   "docs pages"
+  ]
+ },
+ "home": {
+  "productsTitle": "What's New",
+  "plansTitle": "Buy Sublime Text",
+  "featuresTitle": "Effortlessly Split Panes and Navigate Between Code",
+  "closingTitle": "Sublime Text may be downloaded and evaluated for free",
+  "closingCta": "Download",
+  "order": [
+   "features",
+   "products",
+   "plans"
+  ]
+ },
+ "download": {
+  "title": "Download",
+  "items": [
+   {
+    "platform": "macOS",
+    "note": "Sublime Text 4 is the current version of Sublime Text. Version: Build 4215.",
+    "cta": "Download for Mac",
+    "v": true
+   },
+   {
+    "platform": "Windows",
+    "note": "Sublime Text 4 is the current version of Sublime Text. Version: Build 4215. Also available as a portable version.",
+    "cta": "Download for Windows",
+    "v": true
+   },
+   {
+    "platform": "Linux",
+    "note": "Sublime Text 4 is the current version of Sublime Text. Version: Build 4215. Linux repos and direct downloads: 64 bit .deb, .rpm, .pkg.tar.xz, .tar.xz and ARM64 .deb, .tar.xz.",
+    "cta": "Install for Linux",
+    "v": true
+   }
+  ]
+ }
+}

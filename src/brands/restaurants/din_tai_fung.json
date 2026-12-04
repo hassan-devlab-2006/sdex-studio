@@ -1,0 +1,101 @@
+{
+ "id": "din_tai_fung",
+ "domain": "restaurants",
+ "name": "Din Tai Fung",
+ "country": "TW",
+ "site": "https://dintaifungusa.com/",
+ "blurb": "Din Tai Fung: Taiwanese dumpling house - xiao long bao, dumplings and fried rice, handmade daily.",
+ "mode": "reserve",
+ "verified": "partial",
+ "note": "Dish names, descriptions and photos come from the official US menu page (dtf.com/en-us/menu, loaded 1 Dec 2026). The page shows no prices, so price fields are empty.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#44403c",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#f3f0ea",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "DIN TAI FUNG"
+ },
+ "hero": {
+  "headline": "Shaped by tradition, crafted by hand",
+  "sub": "Xiao long bao and dumplings folded fresh every day.",
+  "cta": "Reserve a table",
+  "cta2": "Find a location",
+  "image": "/brandimg/din_tai_fung/04-string-beans-with-garlic.webp"
+ },
+ "categories": [
+  {
+   "title": "Menu highlights (official)",
+   "items": [
+    {
+     "name": "String Beans with Garlic",
+     "price": "",
+     "desc": "Freshly-cut string beans, coated with minced garlic and tossed over high heat for a savory, umami-packed bite.",
+     "v": false,
+     "image": "/brandimg/din_tai_fung/01-string-beans-with-garlic.webp"
+    },
+    {
+     "name": "Chicken Dumplings",
+     "price": "",
+     "desc": "Our delicately hand-folded dumplings are filled with premium chicken and sweet onions.",
+     "v": false,
+     "image": "/brandimg/din_tai_fung/02-chicken-dumplings.webp"
+    },
+    {
+     "name": "Fried Rice with Pork Chop",
+     "price": "",
+     "desc": "Perfectly seasoned and textured fried rice meets the irresistible aromas of fried eggs and freshly-chopped green onion. Topped with our signature Shanghainese-style fried pork cutlet that is crispy on the outside with a tender, juicy center.",
+     "v": false,
+     "image": "/brandimg/din_tai_fung/03-fried-rice-with-pork-chop.webp"
+    },
+    {
+     "name": "Chicken Xiao Long Bao",
+     "price": "",
+     "desc": "A classic reinvented, with fresh chicken, ground daily in-house, sweet notes of carrot, celery and hints of aromatic ginger and green onion.",
+     "v": false,
+     "image": "/brandimg/din_tai_fung/04-chicken-xiao-long-bao.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "US locations",
+   "address": "Restaurants across the US; founded in Taiwan",
+   "hours": "See dintaifungusa.com for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Din Tai Fung is a Taiwanese restaurant brand known worldwide for its xiao long bao, handmade with the highest quality ingredients (from the official US site)."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu item names, descriptions and photos (official US menu)",
+    "url": "https://dintaifungusa.com/menu/"
+   },
+   {
+    "what": "dish names, descriptions and photos (official US menu)",
+    "url": "https://dtf.com/en-us/menu"
+   }
+  ],
+  "missing": [
+   "logo",
+   "prices (not shown on menu page)",
+   "full location list"
+  ]
+ }
+}

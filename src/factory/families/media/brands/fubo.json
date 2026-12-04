@@ -1,0 +1,343 @@
+{
+ "id": "fubo",
+ "domain": "media",
+ "kind": "video",
+ "mode": "subscribe",
+ "name": "Fubo",
+ "country": "US",
+ "site": "https://www.fubo.tv/welcome",
+ "blurb": "Live sports & TV without cable.",
+ "verified": "2026-12-01",
+ "note": "Plans, counts, prices and all copy verified 2026-12-01 in a real Chrome browser DOM on fubo.tv/welcome/plans and /welcome: Pro 218 channels $88.99/mo, Elite 278 channels $98.99/mo, Latino 58 channels $19.99/mo (regular prices; first-month discounts are time-limited promo and excluded). NOTE: the curl-fetched SSR HTML still carries the older Core/Ultra 199/262 product JSON, but the rendered DOM shows Pro/Elite 218/278 - the DOM is authoritative. Show art is Fubo's own Gracenote key art from imgs.fubo.tv.",
+ "theme": {
+  "bg": "#000215",
+  "ink": "#fafbff",
+  "mute": "#a2a7c0",
+  "line": "#414455",
+  "card": "#10121a",
+  "accent": "#ff4b18",
+  "accentFg": "#000215",
+  "navBg": "#000215",
+  "navInk": "#fafbff",
+  "heroBg": "#000215",
+  "heroInk": "#ffffff",
+  "radius": 8,
+  "font": "sans",
+  "caps": false,
+  "variant": "dark",
+  "fontFamily": "FT Regola Neue, Inter, system-ui, sans-serif",
+  "headFont": "Barlow Condensed, Inter, system-ui, sans-serif",
+  "headWeight": "600"
+ },
+ "logo": {
+  "text": "Fubo",
+  "image": "/brandlogos/fubo.svg"
+ },
+ "nav": [
+  {
+   "label": "Home",
+   "go": "home"
+  },
+  {
+   "label": "Directory",
+   "go": "browse"
+  },
+  {
+   "label": "Plans",
+   "go": "plans"
+  }
+ ],
+ "hero": {
+  "headline": "Live sports & TV without cable for $0 Today",
+  "sub": "Start your free trial. No commitment. Cancel anytime.",
+  "cta": "Start free trial",
+  "cta2": "Browse our plans",
+  "image": "/brandimg/fubo/nfl-gameday-final.webp"
+ },
+ "rails": [
+  {
+   "title": "Live sports",
+   "refs": [
+    "sportscenter",
+    "nfl-gameday-final",
+    "sportscenter-svp",
+    "nfl-live",
+    "first-take"
+   ]
+  },
+  {
+   "title": "News",
+   "refs": [
+    "60-minutes",
+    "world-news-tonight",
+    "livenow-fox"
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "id": "nfl-gameday-final",
+   "name": "NFL GameDay Final",
+   "artist": "Fubo",
+   "year": "Live",
+   "meta": "NFL highlights",
+   "kind": "series",
+   "desc": "",
+   "image": "/brandimg/fubo/nfl-gameday-final.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "sportscenter",
+   "name": "SportsCenter",
+   "artist": "Fubo",
+   "year": "Live",
+   "meta": "Sports news / TV-G",
+   "kind": "series",
+   "desc": "",
+   "image": "/brandimg/fubo/sportscenter.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "sportscenter-svp",
+   "name": "SportsCenter With Scott Van Pelt",
+   "artist": "Fubo",
+   "year": "Live",
+   "meta": "Sports talk",
+   "kind": "series",
+   "desc": "",
+   "image": "/brandimg/fubo/sportscenter-svp.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "nfl-live",
+   "name": "NFL Live",
+   "artist": "Fubo",
+   "year": "Live",
+   "meta": "NFL talk / TV-L",
+   "kind": "series",
+   "desc": "",
+   "image": "/brandimg/fubo/nfl-live.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "first-take",
+   "name": "First Take",
+   "artist": "Fubo",
+   "year": "Live",
+   "meta": "Sports debate",
+   "kind": "series",
+   "desc": "",
+   "image": "/brandimg/fubo/first-take.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "60-minutes",
+   "name": "60 Minutes",
+   "artist": "Fubo",
+   "year": "Weekly",
+   "meta": "Newsmagazine",
+   "kind": "series",
+   "desc": "",
+   "image": "/brandimg/fubo/60-minutes.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "world-news-tonight",
+   "name": "ABC World News Tonight With David Muir",
+   "artist": "Fubo",
+   "year": "Weeknights",
+   "meta": "Evening news",
+   "kind": "series",
+   "desc": "",
+   "image": "/brandimg/fubo/world-news-tonight.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "livenow-fox",
+   "name": "LiveNOW from FOX",
+   "artist": "Fubo",
+   "year": "Live",
+   "meta": "Live news",
+   "kind": "series",
+   "desc": "",
+   "image": "/brandimg/fubo/livenow-fox.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "jeopardy",
+   "name": "Jeopardy!",
+   "artist": "Fubo",
+   "year": "Weeknights",
+   "meta": "Game show / TV-G",
+   "kind": "series",
+   "desc": "",
+   "image": "/brandimg/fubo/jeopardy.webp",
+   "tracks": [],
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "id": "pro",
+   "name": "Pro",
+   "price": "88.99",
+   "per": "/mo",
+   "blurb": "218 channels",
+   "feats": [
+    "ABC, CBS, FOX, NBC",
+    "Local NBA, NHL and MLB games",
+    "Disney+, Hulu, ESPN Unlimited and FOX One included",
+    "Unlimited Cloud DVR",
+    "Watch on up to 10 screens at once"
+   ],
+   "cta": "Start free trial",
+   "hot": true,
+   "v": true
+  },
+  {
+   "id": "elite",
+   "name": "Elite",
+   "price": "98.99",
+   "per": "/mo",
+   "blurb": "278 channels",
+   "feats": [
+    "ABC, CBS, FOX, NBC",
+    "Local NBA, NHL and MLB games",
+    "Disney+, Hulu, ESPN Unlimited and FOX One included",
+    "4K included",
+    "Unlimited Cloud DVR",
+    "Watch on up to 10 screens at once"
+   ],
+   "cta": "Start free trial",
+   "v": true
+  },
+  {
+   "id": "latino",
+   "name": "Latino",
+   "price": "19.99",
+   "per": "/mo",
+   "blurb": "58 channels",
+   "feats": [
+    "Unlimited Cloud DVR",
+    "Watch on up to 2 screens at once"
+   ],
+   "cta": "Start free trial",
+   "v": true
+  }
+ ],
+ "promo": "Start your free trial. No commitment. Cancel anytime.",
+ "features": [
+  {
+   "title": "Unlimited Cloud DVR",
+   "body": "Yes, all of our plans come with unlimited Cloud DVR space at no extra charge. Record and watch from any device. Recordings expire after 9 months."
+  },
+  {
+   "title": "Watch on 10 devices at once",
+   "body": "Most of our plans allow you to watch on up to 10 devices at once on your home internet connection, plus three on the go. With our Latino plan, you'll be able to watch on up to two devices at the same time."
+  },
+  {
+   "title": "Does Fubo have channels like ABC, NBC, FOX and CBS?",
+   "body": "Yes, Fubo has ABC*, CBS*, FOX* and NBC* as well as ESPN, FOX Sports, NFL Network, USA, FOX News, FX, Paramount Network, E!, MSNBC, CBS Sports, Disney Channel, and Bravo among others. *Regional restrictions apply."
+  },
+  {
+   "title": "Watch on all your devices",
+   "body": "You can watch Fubo on your computer, iPhone, iPad, Android phone and tablet, Roku, Apple TV, Xbox, Chromecast and Amazon Fire TV."
+  },
+  {
+   "title": "Live soccer and more",
+   "body": "Fubo networks broadcast Premier League, Champions League, MLS, Ligue 1 and many others leagues and tournaments."
+  }
+ ],
+ "about": {
+  "title": "The perfect mix of sports and entertainment. Live and on demand.",
+  "body": "Fubo gives you live and on-demand access to top shows like 60 Minutes, \u00a1Despierta Am\u00e9rica!, 48 hours, Shark Tank, Jeopardy!, Top Chef, Grey\u2019s Anatomy, Friends, Perry Masson, NCIS, 9-1-1, SpongeBob Square Pants, PAW Patrol, Bluey\u2026 the list keeps growing."
+ },
+ "assets": {
+  "sources": [
+   {
+    "label": "Plans, prices, plan copy (verified live in browser DOM 2026-12-01)",
+    "url": "https://www.fubo.tv/welcome/plans"
+   },
+   {
+    "label": "Hero, features, about copy (verified live 2026-12-01)",
+    "url": "https://www.fubo.tv/welcome"
+   },
+   {
+    "label": "Logo: Fubo's own inline header SVG (data-testid=fubo-logo), original white fill; same artwork, wrapper attributes (width/height/aria-label) edited",
+    "url": "https://www.fubo.tv/welcome",
+    "local": "/brandlogos/fubo.svg"
+   },
+   {
+    "label": "Colours from site CSS: accent #ff4b18, bg #000215, card #10121a, ink #fafbff, mute #a2a7c0, line #414455",
+    "url": "https://www.fubo.tv/_next/static/css/ (welcome page chunks)"
+   },
+   {
+    "label": "Font: Inter v20 variable woff2 (OFL, unmodified) + OFL licence",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcviYwY.woff2",
+    "local": "/brandfonts/fubo/Inter-var.woff2"
+   },
+   {
+    "label": "Font: Barlow Condensed v13 600 woff2 (OFL, unmodified) + OFL licence",
+    "url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3bWuQ.woff2",
+    "local": "/brandfonts/fubo/Barlow-Condensed-600.woff2"
+   },
+   {
+    "label": "Key art: SportsCenter",
+    "url": "https://imgs.fubo.tv/s/gracenote/assets/p186674_i_h8_ab.jpg",
+    "local": "/brandimg/fubo/sportscenter.webp"
+   },
+   {
+    "label": "Key art: SportsCenter With Scott Van Pelt",
+    "url": "https://imgs.fubo.tv/s/gracenote/assets/p13816005_i_h10_ab.jpg",
+    "local": "/brandimg/fubo/sportscenter-svp.webp"
+   },
+   {
+    "label": "Key art: NFL GameDay Final (hero)",
+    "url": "https://imgs.fubo.tv/s/gracenote/assets/p816899_i_h8_aa.jpg",
+    "local": "/brandimg/fubo/nfl-gameday-final.webp"
+   },
+   {
+    "label": "Key art: NFL Live",
+    "url": "https://imgs.fubo.tv/s/gracenote/assets/p267723_i_h8_ae.jpg",
+    "local": "/brandimg/fubo/nfl-live.webp"
+   },
+   {
+    "label": "Key art: First Take",
+    "url": "https://imgs.fubo.tv/s/gracenote/assets/p186291_i_h8_ab.jpg",
+    "local": "/brandimg/fubo/first-take.webp"
+   },
+   {
+    "label": "Key art: 60 Minutes",
+    "url": "https://imgs.fubo.tv/s/gracenote/assets/p184224_i_h8_ah.jpg",
+    "local": "/brandimg/fubo/60-minutes.webp"
+   },
+   {
+    "label": "Key art: ABC World News Tonight",
+    "url": "https://imgs.fubo.tv/s/gracenote/assets/p10880351_i_h8_ac.jpg",
+    "local": "/brandimg/fubo/world-news-tonight.webp"
+   },
+   {
+    "label": "Key art: LiveNOW from FOX",
+    "url": "https://imgs.fubo.tv/s/gracenote/assets/p20209211_i_h8_ab.jpg",
+    "local": "/brandimg/fubo/livenow-fox.webp"
+   },
+   {
+    "label": "Key art: Jeopardy!",
+    "url": "https://imgs.fubo.tv/s/gracenote/assets/p184056_i_h10_aa.jpg",
+    "local": "/brandimg/fubo/jeopardy.webp"
+   }
+  ],
+  "missing": [
+   "FT Regola Neue (commercial, licence-restricted, served from fonts.fubo.tv) - real display/body face; no file shipped, named first in the fontFamily stack with open OFL Inter as the shipped fallback",
+   "Per-show episode descriptions (Fubo serves none on the welcome page; desc left empty)"
+  ]
+ }
+}

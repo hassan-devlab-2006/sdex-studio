@@ -1,0 +1,206 @@
+{
+  "domain": "chat",
+  "mode": "workspace",
+  "plans": [],
+  "communities": [],
+  "faq": [],
+  "download": [
+    {
+      "platform": "iPhone & iPad",
+      "note": ""
+    },
+    {
+      "platform": "Android",
+      "note": ""
+    },
+    {
+      "platform": "Windows",
+      "note": ""
+    },
+    {
+      "platform": "macOS",
+      "note": ""
+    },
+    {
+      "platform": "Linux",
+      "note": ""
+    }
+  ],
+  "id": "element",
+  "name": "Element",
+  "country": "United Kingdom",
+  "site": "https://element.io",
+  "blurb": "Secure communications built on the decentralised Matrix open standard.",
+  "verified": "yes",
+  "note": "All copy and images seen on element.io on 2026-12-01.",
+  "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#0D1613",
+    "mute": "#5A6660",
+    "line": "#E3E9E6",
+    "card": "#F4F7F5",
+    "accent": "#0DBD8B",
+    "accentFg": "#0B0F0D",
+    "navBg": "#FFFFFF",
+    "navInk": "#0D1613",
+    "heroBg": "#0D1613",
+    "heroInk": "#FFFFFF",
+    "ctaBg": "#0D1613",
+    "ctaFg": "#FFFFFF",
+    "radius": "12px",
+    "font": "sans",
+    "caps": false,
+    "variant": "dark"
+  },
+  "logo": {
+    "text": "Element",
+    "image": "/brandlogos/element.svg"
+  },
+  "hero": {
+    "headline": "We're interoperable. So you're sovereign.",
+    "sub": "Secure communications built on the decentralised Matrix open standard.",
+    "cta": "Get the free app",
+    "ctaPage": "download",
+    "image": "/brandimg/element/hero.webp",
+    "imageH": 420,
+    "imageFit": "cover",
+    "cta2": "Open Element web",
+    "cta2Page": "app"
+  },
+  "home": {
+    "order": [
+      "features"
+    ],
+    "layout": "rows",
+    "featuresTitle": "Trusted by secure organisations"
+  },
+  "nav": [
+    {
+      "label": "The Matrix Standard",
+      "page": "safety"
+    },
+    {
+      "label": "Download",
+      "page": "download"
+    }
+  ],
+  "app": {
+    "product": "Element",
+    "space": "Organisation",
+    "prefix": "#",
+    "membersLabel": "People",
+    "composer": "Send message",
+    "groups": [
+      {
+        "label": "Rooms",
+        "channels": [
+          {
+            "name": "digital-sovereignty",
+            "topic": "",
+            "messages": [
+              {
+                "author": "Bob",
+                "role": "",
+                "text": "How do we ensure we have autonomy over our comms?",
+                "time": ""
+              },
+              {
+                "author": "Alice",
+                "role": "",
+                "text": "Matrix gives us decentralization, transparency and interop.",
+                "time": ""
+              },
+              {
+                "author": "Charlie",
+                "role": "",
+                "text": "ESS Pro for enterprise needs: IAM, role/group access control, record keeping etc...",
+                "time": ""
+              },
+              {
+                "author": "Molly",
+                "role": "",
+                "text": "And Element Pro lets us brand our own app, and gives us more control over the installed app.",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "coffee",
+            "topic": "",
+            "messages": [
+              {
+                "author": "Gaëlle",
+                "role": "",
+                "text": "Hey!",
+                "time": ""
+              },
+              {
+                "author": "Jordan",
+                "role": "",
+                "text": "What's the link?",
+                "time": ""
+              },
+              {
+                "author": "Gaëlle",
+                "role": "",
+                "text": "See you all tomorrow!",
+                "time": ""
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": [],
+    "composerPlain": true
+  },
+  "features": [
+    {
+      "title": "Sovereign messenger",
+      "body": "A consumer-style messaging app to ease adoption and encourage use. End-to-end encrypted messaging and calls, connected to workplace systems and built for public sector compliance requirements.",
+      "v": true,
+      "image": "/brandimg/element/messenger.webp"
+    },
+    {
+      "title": "Voice and video",
+      "body": "Unlimited 1:1 and group voice and video calls.",
+      "v": true,
+      "image": "/brandimg/element/video.webp"
+    },
+    {
+      "title": "Air-gapped networks",
+      "body": "Element offers install and support for air-gapped, isolated and high-side instances with no internet connectivity needed.",
+      "v": true,
+      "image": "/brandimg/element/airgap.webp"
+    },
+    {
+      "title": "Open standard interoperability",
+      "body": "Matrix offers vendor-agnostic federation to enable different solutions from different vendors to work together. Think of the Matrix open standard as SMTP for real time communications.",
+      "v": true,
+      "image": "/brandimg/element/synapse.webp"
+    },
+    {
+      "title": "Digital sovereignty",
+      "body": "Element gives each and every government department the ability to run and control their own digitally sovereign, interoperable and secure communications solution.",
+      "v": true,
+      "image": "/brandimg/element/mobile.webp"
+    }
+  ],
+  "about": {
+    "title": "Creators of Matrix",
+    "body": "Element is led by the creators of Matrix, the decentralised open standard for secure and sovereign real time communication. Created by the Element team in 2014. Governed by The Matrix.org Foundation."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Homepage copy and product screenshots",
+        "url": "https://element.io/"
+      },
+      {
+        "what": "Logo mark",
+        "url": "https://element.io/assets-32bb636196f91ed59d7a49190e26b42c/5ef25c0d30ee3108da4c25e9/logo.svg"
+      }
+    ],
+    "missing": []
+  }
+}

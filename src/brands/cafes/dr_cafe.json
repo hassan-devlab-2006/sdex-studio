@@ -1,0 +1,702 @@
+{
+ "id": "dr_cafe",
+ "domain": "cafes",
+ "name": "Dr. Cafe Coffee",
+ "country": "SA",
+ "site": "https://drcafe.com/",
+ "blurb": "Dr. Cafe Coffee: cafe menu with 88 items.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names, prices and some descriptions taken from official Dr. Cafe menu page (names, descriptions, SAR prices, photos), captured 2026-12-01. 33 of 131 items have a price (blank means the page showed none). Photos are the official product images, 999 per category at most. Theme colours read from the brand's own site and logo; hero and about copy from its own pages.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#000000",
+  "mute": "#5f6368",
+  "line": "#e0e0e1",
+  "card": "#f7f7f7",
+  "accent": "#cc9900",
+  "accentFg": "#ffffff",
+  "navBg": "#171717",
+  "navInk": "#ffffff",
+  "heroBg": "#171717",
+  "heroInk": "#ffffff",
+  "radius": "4px",
+  "font": "sans",
+  "caps": true,
+  "variant": "dark",
+  "fontFamily": "\"Open Sans\", Helvetica, Arial, sans-serif",
+  "headFont": "\"Open Sans\", Helvetica, Arial, sans-serif",
+  "headWeight": "400"
+ },
+ "logo": {
+  "text": "Dr. Cafe Coffee",
+  "image": "/brandlogos/dr_cafe.png"
+ },
+ "hero": {
+  "headline": "Dr. Cafe Coffee",
+  "sub": "Mastering the coffee business by leading the coffee and cafe industry.",
+  "cta": "Order now",
+  "cta2": "Our story"
+ },
+ "categories": [
+  {
+   "title": "قائمة",
+   "items": [
+    {
+     "name": "كريم بروليه لاتيه مثلج",
+     "price": "23.0 SAR",
+     "desc": "لاتيه مثلج كريمي مع الإسبريسو، بنكهة الكراميل والفانيليا الحلوة، ورغوة باردة، مغطاه بطبقة مقرمشة من السكر المكرمل",
+     "v": true,
+     "image": "/brandimg/dr_cafe/01-item.webp"
+    },
+    {
+     "name": "أوبي كولد برو كيك",
+     "price": "23.0 SAR",
+     "desc": "كولد برو منعش، ممزوج بحلاوة الأوبي الغنية و رغوة باردة كريمية، ليمنحك تجربة قهوة متوازنة ولذيذة بلمسة من نكهة الأوبي",
+     "v": true,
+     "image": "/brandimg/dr_cafe/02-item.webp"
+    },
+    {
+     "name": "قهوة سعودية مطحونة 50 جرام",
+     "price": "",
+     "desc": "قهوة سعودية مطحونة 50 جرام",
+     "v": false,
+     "image": "/brandimg/dr_cafe/04-50.webp"
+    },
+    {
+     "name": "إسبرسو أفوقاتو",
+     "price": "",
+     "desc": "جيلاتو الفانيليا الكريمي، يسكب عليها مزيج الإسبريسو المميز، لمتعة جريئة، غنية، ومتوازنة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/06-item.webp"
+    },
+    {
+     "name": "براوني صاندي بالكراميل المملح",
+     "price": "24.0 SAR",
+     "desc": "براوني صاندي بالكراميل المملح",
+     "v": true,
+     "image": "/brandimg/dr_cafe/07-item.webp"
+    },
+    {
+     "name": "ماتشا افوغاتو",
+     "price": "17.0 SAR",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/dr_cafe/08-item.webp"
+    },
+    {
+     "name": "جيلاتو الشوكولاتة بالبندق",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/dr_cafe/09-item.webp"
+    },
+    {
+     "name": "قهوة سعودية مطحونة 250 جرام",
+     "price": "47.0 SAR",
+     "desc": "قهوة سعودية مطحونة 250 جرام",
+     "v": true,
+     "image": "/brandimg/dr_cafe/10-250.webp"
+    },
+    {
+     "name": "قهوة اليوم المعتدلة",
+     "price": "",
+     "desc": "قهوة مختصة معتدلة وقليلة الكافيين، طازجة و محضرة يومياً مع إختيارك المفضل من خلطات القهوة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/12-item.webp"
+    },
+    {
+     "name": "كابتشينو",
+     "price": "",
+     "desc": "مشروب اسبرسو كلاسيكي بنصف حليب كريمي دسم مع نصف رغوة حليب",
+     "v": false,
+     "image": "/brandimg/dr_cafe/13-item.webp"
+    },
+    {
+     "name": "موكا فرابي",
+     "price": "",
+     "desc": "الشكولاتة الكلاسيكية مع مزيج الفارابي الغني والمثلج",
+     "v": false,
+     "image": "/brandimg/dr_cafe/15-item.webp"
+    },
+    {
+     "name": "سبانيش لاتيه مثلج",
+     "price": "18.0 SAR",
+     "desc": "100٪ حليب طازج مع محلى د.كيف كافيه وشت إسبرسو كامل النكهة مع الثلج",
+     "v": true,
+     "image": "/brandimg/dr_cafe/16-item.webp"
+    },
+    {
+     "name": "كراميل فرابي",
+     "price": "21.0 SAR",
+     "desc": "كراميل مع مزيج الفارابي الغني والمثلج و صوص الكراميل",
+     "v": true,
+     "image": "/brandimg/dr_cafe/17-item.webp"
+    },
+    {
+     "name": "تونيك التوت الأزرق",
+     "price": "16.0 SAR",
+     "desc": "إروي عطشك في الصيف! مع التونيك المنعش بنكهة التوت الأزرق",
+     "v": true,
+     "image": "/brandimg/dr_cafe/20-item.webp"
+    },
+    {
+     "name": "اوريجنال 250 جرام",
+     "price": "62.0 SAR",
+     "desc": "يعتبر المزيج الأصلي رمزًا لالتزام د.كيف كافيه بتقديم فنجان إسبريسو عالي الجودة",
+     "v": true,
+     "image": "/brandimg/dr_cafe/24-250.webp"
+    },
+    {
+     "name": "قنينة فاكيوم لون أسود 12 أونص",
+     "price": "45.0 SAR",
+     "desc": "تصميم مبتكر و مميز ، بجدار مزدوج معزول داخلياً يحافظ على بقاء درجة المشروبات الساخنة أو الباردة، مع غطاء مقاوم للتسرب بالإضافة إلى حزام قابل للإزالة، مثاليًا للاستخدام أثناء التنقل",
+     "v": true,
+     "image": "/brandimg/dr_cafe/25-12.webp"
+    },
+    {
+     "name": "صندوق قهوة اليوم المعتدلة",
+     "price": "",
+     "desc": "قهوة سوداء معتدلة طازجة، محضرة من حبوب أرابيكا 100٪",
+     "v": false,
+     "image": "/brandimg/dr_cafe/27-item.webp"
+    },
+    {
+     "name": "صندوق قهوة اليوم الكلاسيكية",
+     "price": "",
+     "desc": "قهوة سوداء كلاسيكية طازجة، محضرة من حبوب أرابيكا 100٪",
+     "v": false,
+     "image": "/brandimg/dr_cafe/28-item.webp"
+    },
+    {
+     "name": "فانيلا جيلاتو",
+     "price": "",
+     "desc": "مزيج مثالي من الفانيليا الناعمة والكريمية، معد بمكونات فاخرة لتجربة جيلاتو فريدة وممتعة.",
+     "v": false,
+     "image": "/brandimg/dr_cafe/32-item.webp"
+    },
+    {
+     "name": "فانيلا جيلاتو بالفراولة",
+     "price": "",
+     "desc": "جيلاتو الفانيلا الكريمي، مغطى بصوص الفراولة الغنية وقطع الفراولة الطبيعية، لنكهة فاكهية منعشة.",
+     "v": false,
+     "image": "/brandimg/dr_cafe/33-item.webp"
+    },
+    {
+     "name": "فانيلا جيلاتو بالشوكولاتة",
+     "price": "",
+     "desc": "جيلاتو الفانيلا الحريري، مغطى بصلصة الشوكولاتة الفاخرة،و لفائف الشوكولاتة، لطعم ولا ألذ.",
+     "v": false,
+     "image": "/brandimg/dr_cafe/34-item.webp"
+    },
+    {
+     "name": "أظرف قهوة مختصة - هاوس بليند 10 أظرف",
+     "price": "",
+     "desc": "استمتع بقهوتك في المنزل وفي أي وقت بجودة مماثلة لقهوة المقهى مع أظرف القهوة المختصة هاوس بليند. تحتوي كل علبة على 10 أظرف بنكهة منعشة وغنية مملوءة بالنيتروجين لضمان نضارة وعمق النكهة.",
+     "v": false,
+     "image": "/brandimg/dr_cafe/35-10.webp"
+    },
+    {
+     "name": "أظرف قهوة مختصة -إثيوبيا أوروميا 10 أظرف",
+     "price": "",
+     "desc": "استمتع بمزيج القهوة ونكهات الفواكه اللذيذة في أظرف القهوة المُقطّرة أثيوبيا أروميا. تحتوي كل علبة على 10 أظرف مملوءة بالنيتروجين لضمان نضارة وعمق النكهة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/36-10.webp"
+    },
+    {
+     "name": "أظرف قهوة مختصة - جواتيمالا أبكا 10 أظرف",
+     "price": "41.0 SAR",
+     "desc": "جواتيمالا أبكا استمتع بالقهوة بنكهة الكاكاو الغنية. تحتوي كل علبة على 10 أظرف مملوءة بالنيتروجين لضمان نضارة وعمق النكهة.",
+     "v": true,
+     "image": "/brandimg/dr_cafe/37-10.webp"
+    },
+    {
+     "name": "هاوس بلند 250 جرام",
+     "price": "53.0 SAR",
+     "desc": "مزيج من منطقة أمريكا اللاتينية الوسطى مع نكهات الشوكولاتة الترابية الداكنة",
+     "v": true,
+     "image": "/brandimg/dr_cafe/38-250.webp"
+    },
+    {
+     "name": "إثيوبيا أوروميا 250 جرام",
+     "price": "65.0 SAR",
+     "desc": "أحادية المنشأ من إثيوبيا بنكهة الفواكه و لمحات التوت الأزرق تنتهي بحلاوة الكراميل",
+     "v": true,
+     "image": "/brandimg/dr_cafe/39-250.webp"
+    },
+    {
+     "name": "افريكان ماجيك 250 جرام",
+     "price": "56.0 SAR",
+     "desc": "مزيج من المنطقة الإفريقية مع العسل، والأزهار، والفواكه مع لمسة نهائية من الجوز والتوت",
+     "v": true,
+     "image": "/brandimg/dr_cafe/40-250.webp"
+    },
+    {
+     "name": "تمبلر رياضي مميز أبيض",
+     "price": "",
+     "desc": "هذه القنينة الأنيقة مصممة خصيصًا لممارسي الرياضة، مصنوعة من الفولاذ المقاوم للصدأ بجدار مزدوج ومعزول داخليًا، مما يضمن الاحتفاظ بدرجة الحرارة المثلى للمشروبات لساعات طويلة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/41-item.webp"
+    },
+    {
+     "name": "تيراميسو لاتيه مثلج",
+     "price": "",
+     "desc": "مزيج رائع من الإسبريسو والحليب الكريمي، مضاف إليه طبقة من التيراميسو البارد واللذيذ، مغطى بطبقة خفيفة من مسحوق الكاكاو، كل رشفة منه تمنحك متعة لا تُقاوم",
+     "v": false,
+     "image": "/brandimg/dr_cafe/47-item.webp"
+    },
+    {
+     "name": "ايس ماتشا لاتيه",
+     "price": "",
+     "desc": "تذوق نكهة الماتشا المميزة مع كل رشفة، بقوام ناعم ومخملي مع لمسه خفيفة من الحلاوة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/48-item.webp"
+    },
+    {
+     "name": "ايس ماتشا وردي",
+     "price": "",
+     "desc": "مزيج من الماتشا العضوية ورغوة كريمة الفراولة المنعشه والباردة، يعلوها الفراولة المجففة. مشروب ماتشا كريم وفاكهي نابض بالحياة ومثالي لفصل الصيف",
+     "v": false,
+     "image": "/brandimg/dr_cafe/49-item.webp"
+    },
+    {
+     "name": "إسبرسو ماكياتو",
+     "price": "17.0 SAR",
+     "desc": "اسبرسو مع رغوة كريمية",
+     "v": true,
+     "image": "/brandimg/dr_cafe/52-item.webp"
+    },
+    {
+     "name": "إسبرسو كونبانا",
+     "price": "",
+     "desc": "اسبرسو مع كريمة مخفوقة بالفانيليا الحلوة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/53-item.webp"
+    },
+    {
+     "name": "إسبرسو أمريكانو",
+     "price": "",
+     "desc": "مياه ساخنة مفلترة مع إسبرسو",
+     "v": false,
+     "image": "/brandimg/dr_cafe/55-item.webp"
+    },
+    {
+     "name": "كوفي لاتيه",
+     "price": "",
+     "desc": "مشروب اسبرسو كلاسيكي بحليب أكثر مع رسم لاتيه من الباريستا",
+     "v": false,
+     "image": "/brandimg/dr_cafe/58-item.webp"
+    },
+    {
+     "name": "سبانيش لاتيه",
+     "price": "",
+     "desc": "مشروب اللاتيه مع مُحلي د.كيف",
+     "v": false,
+     "image": "/brandimg/dr_cafe/59-item.webp"
+    },
+    {
+     "name": "كراميل ماكياتو لاتيه",
+     "price": "",
+     "desc": "لاتيه بالفانيليا مع صوص الكراميل",
+     "v": false,
+     "image": "/brandimg/dr_cafe/60-item.webp"
+    },
+    {
+     "name": "كوفي موكا",
+     "price": "",
+     "desc": "مشروب اسبرسو مع الشوكولاتة الكلاسيكية وكريمة الشوكولاتة الحلوة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/61-item.webp"
+    },
+    {
+     "name": "وايت كوفي موكا",
+     "price": "",
+     "desc": "مشروب اسبرسو مع الشوكولاته البيضاء وكريمة الخفق بالفانيليا الحلوة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/62-item.webp"
+    },
+    {
+     "name": "شاي أسود / فطور انجليزي",
+     "price": "",
+     "desc": "8.0 0 السعرات الحرارية",
+     "v": false,
+     "image": "/brandimg/dr_cafe/63-item.webp"
+    },
+    {
+     "name": "شاي أخضر",
+     "price": "",
+     "desc": "شاي اخضر عضوي",
+     "v": false,
+     "image": "/brandimg/dr_cafe/64-item.webp"
+    },
+    {
+     "name": "شاي أخضر بالياسمين",
+     "price": "",
+     "desc": "شاي أخضر عضوي بنكهة الياسمين",
+     "v": false,
+     "image": "/brandimg/dr_cafe/65-item.webp"
+    },
+    {
+     "name": "شاي بأعشاب الكاموميل",
+     "price": "",
+     "desc": "شاي أعشاب عضوي بنكهة البابونج",
+     "v": false,
+     "image": "/brandimg/dr_cafe/66-item.webp"
+    },
+    {
+     "name": "شاي ايرل جراي",
+     "price": "14.0 SAR",
+     "desc": "شاي إيرل جراي التقليدي",
+     "v": true,
+     "image": "/brandimg/dr_cafe/67-item.webp"
+    },
+    {
+     "name": "ماتشا لاتيه ساخنه",
+     "price": "",
+     "desc": "20.0 190 السعرات الحرارية",
+     "v": false,
+     "image": "/brandimg/dr_cafe/68-item.webp"
+    },
+    {
+     "name": "حليب مبخر طازج",
+     "price": "",
+     "desc": "100٪ حليب يومي مبخر طازج",
+     "v": false,
+     "image": "/brandimg/dr_cafe/69-item.webp"
+    },
+    {
+     "name": "زنجبيل مبخر",
+     "price": "",
+     "desc": "100٪ زنجبيل طبيعي مبخر",
+     "v": false,
+     "image": "/brandimg/dr_cafe/70-item.webp"
+    },
+    {
+     "name": "شوكلاتة ساخنة",
+     "price": "",
+     "desc": "60٪ مزيج الشوكولاته الداكنة مع 100٪ حليب مبخر طازج , يعلوه كريمة خفق بالفانيليا الحلوة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/72-item.webp"
+    },
+    {
+     "name": "أوبي ماتشا كلاود",
+     "price": "",
+     "desc": "مزيج منعش من الأوبي الحلو والحليب الطازج، تعلوة رغوة الماتشا الناعمة لتمنحك توازنًا مثاليًا بين حلاوة الأوبي ونكهة الماتشا المميزة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/78-item.webp"
+    },
+    {
+     "name": "كوكيز فرابي",
+     "price": "",
+     "desc": "قطع الكوكيز المخبوزة مع مزيج الفرابي الغني والمثلج و زينة من قطع الكوكيز",
+     "v": false,
+     "image": "/brandimg/dr_cafe/79-item.webp"
+    },
+    {
+     "name": "إسبرسو فرابي",
+     "price": "",
+     "desc": "اسبرسو مع مزيج الفرابي الغني والمثلج",
+     "v": false,
+     "image": "/brandimg/dr_cafe/80-item.webp"
+    },
+    {
+     "name": "كوفي فرابي",
+     "price": "",
+     "desc": "القهوة الكلاسيكية مع مزيج الفرابي الغني والمثلج",
+     "v": false,
+     "image": "/brandimg/dr_cafe/81-item.webp"
+    },
+    {
+     "name": "بطيخ فرانيلا",
+     "price": "",
+     "desc": "21.0 150 السعرات الحرارية",
+     "v": false,
+     "image": "/brandimg/dr_cafe/83-item.webp"
+    },
+    {
+     "name": "فراولة فرانيلا",
+     "price": "",
+     "desc": "فراولة مع مزيج الفرانيلا الخفيفة والمثلجة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/84-item.webp"
+    },
+    {
+     "name": "لايت فرانيلا",
+     "price": "",
+     "desc": "مزيج الفرانيلا الخفيفة والمثلجة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/87-item.webp"
+    },
+    {
+     "name": "أوبي فرانيلا",
+     "price": "",
+     "desc": "مشروب كريمي ممزوج بالأوبي الفاخر و الفرانِيلا، لتجربة منعشة ومتوازنة تجمع بين نكهات الفرانيلا الغنية، وحلاوة الأوبي",
+     "v": false,
+     "image": "/brandimg/dr_cafe/88-item.webp"
+    },
+    {
+     "name": "كوفي لاتيه مثلج",
+     "price": "",
+     "desc": "الحليب الطازج 100% المضاف مع الثلج الكثيف ، المنتهي مع إسبرسو كامل النكهة على القمة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/89-item.webp"
+    },
+    {
+     "name": "كراميل ماكياتو لاتيه مثلج",
+     "price": "",
+     "desc": "مذاق الفانيليا والكراميل يدوم طويلاً مع اللاتيه المثلج، مثالي لجميع الأوقات",
+     "v": false,
+     "image": "/brandimg/dr_cafe/90-item.webp"
+    },
+    {
+     "name": "ايس وايت موكا لاتيه",
+     "price": "",
+     "desc": "ثلج مع مزيج هاف اند هاف وجرعة اسبرسو مضاعفة وصوص شوكولاتة بيضاء غنية مخفوقة بشكل مثالي",
+     "v": false,
+     "image": "/brandimg/dr_cafe/91-item.webp"
+    },
+    {
+     "name": "شوكلاته مثلجه",
+     "price": "",
+     "desc": "الشوكولاتة الكلاسيكية مع 100٪ حليب طازج وثلج",
+     "v": false,
+     "image": "/brandimg/dr_cafe/93-item.webp"
+    },
+    {
+     "name": "كوفي موكا مثلج",
+     "price": "",
+     "desc": "الشوكولاته الكلاسيكية ممزوجة باسبرسو كامل النكهة و100 ٪ حليب طازج مع الثلج",
+     "v": false,
+     "image": "/brandimg/dr_cafe/94-item.webp"
+    },
+    {
+     "name": "ايس وايت موكا شيكن",
+     "price": "",
+     "desc": "ثلج ومزيج هاف اند هاف مع معيار اسبرسو مضاعف وشوكلاتة بيضاء غنية",
+     "v": false,
+     "image": "/brandimg/dr_cafe/95-item.webp"
+    },
+    {
+     "name": "دبل اسبرسو مخفوق 12 أونص",
+     "price": "",
+     "desc": "دبل إسبرسو كامل النكهة ممزوج مع ثلج كثيف و وصفة حليب خاصة مخفوقة بشكل مثالي",
+     "v": false,
+     "image": "/brandimg/dr_cafe/96-12.webp"
+    },
+    {
+     "name": "كابتشينو مثلج",
+     "price": "",
+     "desc": "كابتشينو مثلج",
+     "v": false,
+     "image": "/brandimg/dr_cafe/97-item.webp"
+    },
+    {
+     "name": "كراميل كابتشينو مثلج",
+     "price": "",
+     "desc": "كراميل كابتشينو مثلج",
+     "v": false,
+     "image": "/brandimg/dr_cafe/98-item.webp"
+    },
+    {
+     "name": "ايس ايروكانو / فريدو",
+     "price": "",
+     "desc": "لمسة مبتكرة لآيس امريكانو ، بمذاق كريمي ومخملي لا يقاوم بفضل سحر تقنية ضح الهواء",
+     "v": false,
+     "image": "/brandimg/dr_cafe/99-item.webp"
+    },
+    {
+     "name": "ايس درافت لاتيه",
+     "price": "",
+     "desc": "لاتيه منعش ومثلج، معزز برغوة باردة كريمية فاخرة بإستخدام تقنية ضح الهواء",
+     "v": false,
+     "image": "/brandimg/dr_cafe/100-item.webp"
+    },
+    {
+     "name": "سبانيش فروزيتو",
+     "price": "16.0 SAR",
+     "desc": "إسبريسو قوي يلتقي بحلاوة مخملية في السبانيش لاتيه المثلج الممزوج ناعم، مثلج، ومنعش",
+     "v": true,
+     "image": "/brandimg/dr_cafe/101-item.webp"
+    },
+    {
+     "name": "أوبي كوفي لاتيه",
+     "price": "",
+     "desc": "مزيج غني من الأوبي، والإسبريسو الفاخر، والحليب الطازج، يعلوه رغوة ناعمة ليمنحك تجربة قهوة كريمية ومتوازنة بطابع فريد",
+     "v": false,
+     "image": "/brandimg/dr_cafe/102-item.webp"
+    },
+    {
+     "name": "أوبي تشيزكيك",
+     "price": "",
+     "desc": "مزيج كريمي من الأوبي الحلو والحليب الطازج، يعلوه رغوة التشيزكيك الغنية ليقدم مشروبًا مميزاً بقوام ناعم ومذاق حالي وفاخر",
+     "v": false,
+     "image": "/brandimg/dr_cafe/103-item.webp"
+    },
+    {
+     "name": "تقطير يدوي مثلج",
+     "price": "16.0 SAR",
+     "desc": "تقطير يدوي مثلج",
+     "v": true,
+     "image": "/brandimg/dr_cafe/105-item.webp"
+    },
+    {
+     "name": "التحضير البارد الكلاسيكي",
+     "price": "",
+     "desc": "يتم تحضيره في مدة مابين 12 إلى 16 ساعةلإستخراج قهوة أكثر حلاوة و حموضة أخف",
+     "v": false,
+     "image": "/brandimg/dr_cafe/106-item.webp"
+    },
+    {
+     "name": "كوفي أمريكانو مثلج",
+     "price": "",
+     "desc": "مزيج المياه الباردة مع الثلج الكثيف والإسبرسو",
+     "v": false,
+     "image": "/brandimg/dr_cafe/107-item.webp"
+    },
+    {
+     "name": "قهوة اليوم الكلاسيكية مثلج",
+     "price": "11.0 SAR",
+     "desc": "مزيجنا الخاص هاوس بلند ، المحضر بنسبة استخلاص دقيقة 1:16 يقدم مع الثلج، لتجربة قهوة ناعمة ومتوازنة، غنية بالنكهات المميزة",
+     "v": true,
+     "image": "/brandimg/dr_cafe/108-item.webp"
+    },
+    {
+     "name": "موكتيل الريلاكس",
+     "price": "",
+     "desc": "14.0 280 السعرات الحرارية",
+     "v": false,
+     "image": "/brandimg/dr_cafe/109-item.webp"
+    },
+    {
+     "name": "موكتيل الفراولة",
+     "price": "",
+     "desc": "14.0 290 السعرات الحرارية",
+     "v": false,
+     "image": "/brandimg/dr_cafe/110-item.webp"
+    },
+    {
+     "name": "كركديه موكتيل",
+     "price": "",
+     "desc": "مزيج من شراب الكركديه وشراب الليمون، تم تحضيرة خصيصاً لعيش تجربة منعشه و نابضة بالحياة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/111-item.webp"
+    },
+    {
+     "name": "آيس كركديه شيكن",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/dr_cafe/112-item.webp"
+    },
+    {
+     "name": "شاي مثلج بالخوخ",
+     "price": "",
+     "desc": "مزيج الشاي الحلو المبرد مع نكهة الخوخ المنعشة والثلج",
+     "v": false,
+     "image": "/brandimg/dr_cafe/113-item.webp"
+    },
+    {
+     "name": "شاي مثلج بالليمون",
+     "price": "",
+     "desc": "مزيج الشاي الحلو المبرد مع نكهة الليمون المنعشة والثلج",
+     "v": false,
+     "image": "/brandimg/dr_cafe/114-item.webp"
+    },
+    {
+     "name": "ليمونادة الفراولة",
+     "price": "",
+     "desc": "19.0 40 السعرات الحرارية",
+     "v": false,
+     "image": "/brandimg/dr_cafe/117-item.webp"
+    },
+    {
+     "name": "تونيك الفراولة",
+     "price": "",
+     "desc": "إروي عطشك في الصيف! مع التونيك المنعش بنكهة الفراولة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/120-item.webp"
+    },
+    {
+     "name": "تونيك بالتوت",
+     "price": "",
+     "desc": "صودا التوت الجديدة الخاصة بنا مع مزيج من النكهة الحلوة والحمضيات مع شريحة من الليمون",
+     "v": false,
+     "image": "/brandimg/dr_cafe/121-item.webp"
+    },
+    {
+     "name": "تونيك الليمون",
+     "price": "",
+     "desc": "إروي عطشك في الصيف! مع التونيك المنعش بنكهة الليمون",
+     "v": false,
+     "image": "/brandimg/dr_cafe/122-item.webp"
+    },
+    {
+     "name": "تونيك الفواكه الاستوائية",
+     "price": "",
+     "desc": "إروي عطشك في الصيف! مع التونيك المنعش بنكهة فاكهة العاطفة",
+     "v": false,
+     "image": "/brandimg/dr_cafe/123-item.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "About",
+  "body": "Mastering the coffee business by leading the coffee and cafe industry."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "official Dr. Cafe menu page (names, descriptions, SAR prices, photos)",
+    "url": "https://drcafe.com/ar-sa/menu/96"
+   },
+   {
+    "what": "official website (loaded, HTTP 200 or bot-blocked 403)",
+    "url": "https://drcafe.com/"
+   },
+   {
+    "what": "OFL font files and licence shipped in public/brandfonts: Open Sans OFL (open-sans-LICENSE.txt)",
+    "url": "https://fontsource.org/fonts/open-sans"
+   }
+  ],
+  "missing": [
+   "nav entries with no screen, hidden: DC V12, BECOME AN OWNER, COFFEE WORLD, CAREERS, ONLINE STORE",
+   "locations list (locations is empty by convention)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "HOME",
+   "go": "home"
+  },
+  {
+   "label": "ABOUT US",
+   "go": "about"
+  },
+  {
+   "label": "DC V12",
+   "go": "dc-v12"
+  },
+  {
+   "label": "OUR MENU",
+   "go": "menu"
+  },
+  {
+   "label": "BECOME AN OWNER",
+   "go": "owner"
+  },
+  {
+   "label": "COFFEE WORLD",
+   "go": "coffee-world"
+  },
+  {
+   "label": "CAREERS",
+   "go": "careers"
+  },
+  {
+   "label": "ONLINE STORE",
+   "go": "store"
+  }
+ ]
+}

@@ -1,0 +1,642 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://forge.local/factory/families/devtools/brand.schema.json",
+ "title": "Developer tools family brand",
+ "type": "object",
+ "required": [
+  "id",
+  "domain",
+  "name",
+  "country",
+  "site",
+  "blurb",
+  "kind",
+  "verified",
+  "note",
+  "theme",
+  "logo",
+  "hero",
+  "nav",
+  "auth",
+  "categories",
+  "features",
+  "plans",
+  "about",
+  "assets"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9_-]+$"
+  },
+  "domain": {
+   "const": "devtools"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "country": {
+   "type": "string"
+  },
+  "site": {
+   "type": "string",
+   "pattern": "^https://"
+  },
+  "blurb": {
+   "type": "string"
+  },
+  "kind": {
+   "enum": [
+    "host",
+    "ci",
+    "docs",
+    "api",
+    "editor",
+    "platform"
+   ]
+  },
+  "verified": {
+   "enum": [
+    "yes",
+    "partial",
+    "no"
+   ]
+  },
+  "note": {
+   "type": "string"
+  },
+  "theme": {
+   "type": "object",
+   "required": [
+    "bg",
+    "ink",
+    "mute",
+    "line",
+    "card",
+    "accent",
+    "accentFg",
+    "navBg",
+    "navInk",
+    "heroBg",
+    "heroInk",
+    "radius",
+    "font",
+    "caps",
+    "variant"
+   ],
+   "properties": {
+    "bg": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "ink": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "mute": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "line": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "card": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "accent": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "accentFg": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "navBg": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "navInk": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "heroBg": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "heroInk": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "radius": {
+     "type": "string"
+    },
+    "font": {
+     "type": "string"
+    },
+    "fontNote": {
+     "type": "string"
+    },
+    "caps": {
+     "type": "boolean"
+    },
+    "variant": {
+     "enum": [
+      "split",
+      "center",
+      "dark"
+     ]
+    },
+    "fontFamily": {
+     "type": "string"
+    },
+    "headFont": {
+     "type": "string"
+    },
+    "headWeight": {
+     "type": "string"
+    },
+    "logoFont": {
+     "type": "string"
+    },
+    "navButton": {
+     "type": "string"
+    }
+   }
+  },
+  "logo": {
+   "type": "object",
+   "required": [
+    "text"
+   ],
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "image": {
+     "type": "string"
+    },
+    "wide": {
+     "type": "boolean"
+    },
+    "ratio": {
+     "type": "number"
+    }
+   }
+  },
+  "hero": {
+   "type": "object",
+   "required": [
+    "headline",
+    "sub",
+    "cta"
+   ],
+   "properties": {
+    "headline": {
+     "type": "string"
+    },
+    "sub": {
+     "type": "string"
+    },
+    "cta": {
+     "type": "string"
+    },
+    "cta2": {
+     "type": "string"
+    },
+    "ctaPage": {
+     "type": "string"
+    },
+    "cta2Page": {
+     "type": "string"
+    },
+    "image": {
+     "type": "string"
+    }
+   }
+  },
+  "nav": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "label",
+     "page"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "page": {
+      "enum": [
+       "features",
+       "products",
+       "pricing",
+       "docs",
+       "projects",
+       "download",
+       "contact",
+       "about",
+       "home"
+      ]
+     },
+     "go": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "auth": {
+   "type": "object",
+   "required": [
+    "login",
+    "signup"
+   ],
+   "properties": {
+    "login": {
+     "type": "string"
+    },
+    "signup": {
+     "type": "string"
+    },
+    "signupPage": {
+     "type": "string"
+    }
+   }
+  },
+  "home": {
+   "type": "object"
+  },
+  "categories": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "title",
+     "items"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "blurb": {
+      "type": "string"
+     },
+     "items": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+       "type": "object",
+       "required": [
+        "name",
+        "price",
+        "desc",
+        "v"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "price": {
+         "type": "string"
+        },
+        "desc": {
+         "type": "string"
+        },
+        "image": {
+         "type": "string"
+        },
+        "specs": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "label",
+           "value"
+          ],
+          "properties": {
+           "label": {
+            "type": "string"
+           },
+           "value": {
+            "type": "string"
+           }
+          }
+         }
+        },
+        "cta": {
+         "type": "string"
+        },
+        "v": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "features": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "title",
+     "body",
+     "v"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     },
+     "image": {
+      "type": "string"
+     },
+     "v": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "plans": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "price",
+     "per",
+     "blurb",
+     "feats",
+     "cta",
+     "v"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "price": {
+      "type": "string"
+     },
+     "per": {
+      "type": "string"
+     },
+     "blurb": {
+      "type": "string"
+     },
+     "feats": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "cta": {
+      "type": "string"
+     },
+     "hot": {
+      "type": "boolean"
+     },
+     "buy": {
+      "type": "boolean"
+     },
+     "v": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "docs": {
+   "type": "object",
+   "required": [
+    "title",
+    "sections"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "intro": {
+     "type": "string"
+    },
+    "searchLabel": {
+     "type": "string"
+    },
+    "sections": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "title",
+       "pages"
+      ],
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "pages": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "title",
+          "body"
+         ],
+         "properties": {
+          "title": {
+           "type": "string"
+          },
+          "body": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "code": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "projects": {
+   "type": "object",
+   "required": [
+    "title",
+    "items"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "searchLabel": {
+     "type": "string"
+    },
+    "actions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "label",
+       "on"
+      ],
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "on": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "desc",
+       "v"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "desc": {
+        "type": "string"
+       },
+       "meta": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "image": {
+        "type": "string"
+       },
+       "v": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   }
+  },
+  "download": {
+   "type": "object",
+   "required": [
+    "title",
+    "items"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "platform",
+       "note",
+       "cta",
+       "v"
+      ],
+      "properties": {
+       "platform": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       },
+       "cta": {
+        "type": "string"
+       },
+       "v": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   }
+  },
+  "contact": {
+   "type": "object",
+   "required": [
+    "title",
+    "submit"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "body": {
+     "type": "string"
+    },
+    "submit": {
+     "type": "string"
+    }
+   }
+  },
+  "about": {
+   "type": "object",
+   "required": [
+    "title",
+    "body"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "body": {
+     "type": "string"
+    }
+   }
+  },
+  "assets": {
+   "type": "object",
+   "required": [
+    "sources",
+    "missing"
+   ],
+   "properties": {
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "what",
+       "url"
+      ],
+      "properties": {
+       "what": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string",
+        "pattern": "^https://"
+       }
+      }
+     }
+    },
+    "missing": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

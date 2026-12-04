@@ -1,0 +1,614 @@
+{
+  "id": "away",
+  "family": "booking",
+  "kind": "stay",
+  "name": "Away Resorts",
+  "country": "GB",
+  "site": "https://www.awayresorts.co.uk/",
+  "blurb": "25 UK Holiday parks",
+  "verified": "yes",
+  "note": "25 UK Holiday parks",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#000000",
+    "mute": "#4a5560",
+    "line": "#dfe3e8",
+    "card": "#f5f6f8",
+    "accent": "#00737a",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#000000",
+    "heroBg": "#00737a",
+    "heroInk": "#ffffff",
+    "radius": "24px",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "DM Sans, system-ui, sans-serif",
+    "headFont": "Rose Avenue, Fredoka, DM Sans, sans-serif",
+    "headWeight": 500
+  },
+  "logo": {
+    "text": "Away Resorts",
+    "image": "/brandlogos/away.svg"
+  },
+  "nav": [
+    {
+      "label": "Holidays",
+      "go": "results"
+    },
+    {
+      "label": "Parks",
+      "go": "places"
+    },
+    {
+      "label": "Offers",
+      "go": "offers"
+    },
+    {
+      "label": "Discover",
+      "go": "about"
+    }
+  ],
+  "promo": "Book early & save up to 15%* with code EARLY15",
+  "hero": {
+    "eyebrow": "Away Resorts",
+    "headline": "25 UK Holiday parks",
+    "sub": "Somewhere out there is your kind of Away. Maybe it's waking up to the sea. Maybe it's a forest you didn't know existed.",
+    "cta": "Find Holidays",
+    "cta2": "Explore all of our parks",
+    "image": "/brandimg/away/hero.webp"
+  },
+  "homeSections": [
+    "offers",
+    "listings",
+    "search",
+    "story"
+  ],
+  "labels": {
+    "noun": "park",
+    "placeCta": "View park",
+    "continueCta": "Continue",
+    "nightsLabel": "Break types",
+    "guestsLabel": "Guests",
+    "placesLabel": "Location",
+    "unitLabel": "Accommodation"
+  },
+  "search": {
+    "title": "Right then. When are you off?",
+    "fields": [
+      {
+        "label": "Location",
+        "placeholder": "Choose your parks",
+        "bind": "place"
+      },
+      {
+        "label": "Check in/out",
+        "placeholder": "Select dates",
+        "bind": "checkin"
+      }
+    ],
+    "places": [
+      "Bude Holiday Resort",
+      "Sandy Balls",
+      "Whitecliff Bay Holiday Park",
+      "Tattershall Lakes",
+      "Mersea Island",
+      "Piperdam Golf & Leisure Resort"
+    ],
+    "nights": [
+      "Midweek breaks",
+      "Weekend Breaks"
+    ],
+    "guests": [
+      "2 Adults"
+    ],
+    "cta": "Find Holidays"
+  },
+  "filters": [
+    {
+      "label": "Direct beach access",
+      "flag": "beach"
+    }
+  ],
+  "listings": {
+    "title": "Find your Away",
+    "sub": "Coast, countryside, forests and beaches - 25 parks dotted across Britain, and one of them has your name on it.",
+    "items": [
+      {
+        "id": "bude",
+        "name": "Bude Holiday Resort",
+        "area": "Cornwall",
+        "address": "Bude Holiday Resort, Maer Lane, Bude, Cornwall, EX23 9EE",
+        "phone": "0330 053 7000",
+        "checkIn": "",
+        "checkOut": "",
+        "rating": "",
+        "reviews": "",
+        "price": "",
+        "per": "",
+        "tags": [
+          "Luxury beach location",
+          "Hot tub accommodation",
+          "Outdoor pool"
+        ],
+        "lacks": [
+          "beach"
+        ],
+        "about": "Hey Bude! Just a stone’s throw away from the crashing waves of the South Coast, Bude Holiday Resort is an idyllic destination, perfect for all your getaway needs. With a range of accommodation, from caravans to lodges, book now and experience those special holiday moments together.",
+        "policy": "For those who love Cornish sea views",
+        "images": [
+          "/brandimg/away/bude-1.webp",
+          "/brandimg/away/bude-2.webp",
+          "/brandimg/away/bude-3.webp"
+        ],
+        "image": "/brandimg/away/bude-1.webp",
+        "v": true
+      },
+      {
+        "id": "sandy_balls",
+        "name": "Sandy Balls",
+        "area": "Hampshire",
+        "address": "Sandy Balls Holiday Village, Southampton Road, Fordingbridge, The New Forest, Hampshire, SP6 2JZ",
+        "phone": "0330 053 7000",
+        "checkIn": "",
+        "checkOut": "",
+        "rating": "",
+        "reviews": "",
+        "price": "",
+        "per": "",
+        "tags": [
+          "Direct New Forest access",
+          "Hot tub accommodation",
+          "Indoor & outdoor pools"
+        ],
+        "lacks": [
+          "beach"
+        ],
+        "about": "Enjoy a stay at Sandy Balls Holiday Village in the New Forest National Park, just under a two-hour drive from London. Choose from lodges, caravans, hot tub stays and camping, with plenty to enjoy on site, including woodland walks, a spa, swimming pools, bike hire and alpaca walks. Dogs are welcome too!",
+        "policy": "New Forest lodge, caravan and hot tub holidays",
+        "images": [
+          "/brandimg/away/sandy-balls-1.webp",
+          "/brandimg/away/sandy-balls-2.webp",
+          "/brandimg/away/sandy-balls-3.webp"
+        ],
+        "image": "/brandimg/away/sandy-balls-1.webp",
+        "v": true
+      },
+      {
+        "id": "whitecliff_bay",
+        "name": "Whitecliff Bay Holiday Park",
+        "area": "Isle of Wight",
+        "address": "Whitecliff Bay Holiday Park, Hillway Road, Bembridge, Isle of Wight, PO35 5PL",
+        "phone": "0330 053 7000",
+        "checkIn": "",
+        "checkOut": "",
+        "rating": "",
+        "reviews": "",
+        "price": "",
+        "per": "",
+        "tags": [
+          "Hot tub accommodation",
+          "Indoor pool",
+          "Bar & restaurant"
+        ],
+        "lacks": [],
+        "about": "Step aboard the ferry, head towards Whitecliff Bay holiday park and take in stunning sea views. A real hidden gem on the Isle of Wight, this truly is a unique getaway.",
+        "policy": "An Isle of Wight holiday like no other",
+        "images": [
+          "/brandimg/away/whitecliff-bay-1.webp",
+          "/brandimg/away/whitecliff-bay-2.webp",
+          "/brandimg/away/whitecliff-bay-3.webp"
+        ],
+        "image": "/brandimg/away/whitecliff-bay-1.webp",
+        "v": true
+      },
+      {
+        "id": "tattershall_lakes",
+        "name": "Tattershall Lakes",
+        "area": "Lincolnshire",
+        "address": "Tattershall Lakes, Sleaford Road, Tattershall, Lincolnshire, LN4 4LR",
+        "phone": "0330 053 7000",
+        "checkIn": "",
+        "checkOut": "",
+        "rating": "",
+        "reviews": "",
+        "price": "",
+        "per": "",
+        "tags": [
+          "Hot tub accommodation",
+          "Watersports",
+          "Indoor & outdoor pools"
+        ],
+        "lacks": [
+          "beach"
+        ],
+        "about": "Tattershall Lakes is a high-energy, action-packed holiday park in Lincolnshire, with watersports including jet skiing, paddleboarding and an inflatable Aqua Park, plus lakeside hot tub lodges to relax in afterwards. The Lincolnshire countryside is on your doorstep and the county's famous beaches are nearby.",
+        "policy": "A lakeside paradise in Lincolnshire",
+        "images": [
+          "/brandimg/away/tattershall-lakes-1.webp",
+          "/brandimg/away/tattershall-lakes-2.webp",
+          "/brandimg/away/tattershall-lakes-3.webp"
+        ],
+        "image": "/brandimg/away/tattershall-lakes-1.webp",
+        "v": true
+      },
+      {
+        "id": "mersea_island",
+        "name": "Mersea Island",
+        "area": "Essex",
+        "address": "Mersea Island Holiday Park, Fen Lane, East Mersea, Colchester, Essex, CO5 8UA",
+        "phone": "0330 053 7000",
+        "checkIn": "",
+        "checkOut": "",
+        "rating": "",
+        "reviews": "",
+        "price": "",
+        "per": "",
+        "tags": [
+          "Hot tub accommodation",
+          "Indoor pool",
+          "Bar & Clubhouse"
+        ],
+        "lacks": [],
+        "about": "Mersea beaucoup! Cross the Blackwater Estuary and escape to the beautiful Essex coast with a holiday at Away Resort’s Mersea Island holiday park. With the perfect accommodation as your tranquil base, there’s something for all the family as you unwind, explore, and discover all the hidden gems the island has to offer.",
+        "policy": "Essex's coastal gem",
+        "images": [
+          "/brandimg/away/mersea-island-1.webp",
+          "/brandimg/away/mersea-island-2.webp",
+          "/brandimg/away/mersea-island-3.webp"
+        ],
+        "image": "/brandimg/away/mersea-island-1.webp",
+        "v": true
+      },
+      {
+        "id": "piperdam",
+        "name": "Piperdam Golf & Leisure Resort",
+        "area": "Scotland",
+        "address": "Landal Piperdam, Fowlis, Dundee, Angus, Scotland, DD2 5LP",
+        "phone": "0330 053 7000",
+        "checkIn": "",
+        "checkOut": "",
+        "rating": "",
+        "reviews": "",
+        "price": "",
+        "per": "",
+        "tags": [
+          "Hot tub accommodation",
+          "Golf course",
+          "Spa"
+        ],
+        "lacks": [
+          "beach"
+        ],
+        "about": "Stunning scenery, lavish luxury, awesome golf course! Nestled within 650 acres of idyllic Angus countryside, Piperdam combines luxury with award-winning leisure. With a whole host of exciting activities, spots to unwind and stunning scenery, whatever you fancy you'll find it with us.",
+        "policy": "Hot tub accommodation",
+        "images": [
+          "/brandimg/away/piperdam-1.webp",
+          "/brandimg/away/piperdam-2.webp",
+          "/brandimg/away/piperdam-3.webp"
+        ],
+        "image": "/brandimg/away/piperdam-1.webp",
+        "v": true
+      }
+    ]
+  },
+  "units": {
+    "title": "Accommodation",
+    "sub": "Away Resorts",
+    "items": [
+      {
+        "id": "caravans",
+        "name": "Caravans",
+        "desc": "Caravans",
+        "price": "",
+        "per": "",
+        "feats": [],
+        "v": true
+      },
+      {
+        "id": "lodges",
+        "name": "Lodges",
+        "desc": "Lodges",
+        "price": "",
+        "per": "",
+        "feats": [],
+        "v": true
+      },
+      {
+        "id": "glamping",
+        "name": "Glamping",
+        "desc": "Glamping",
+        "price": "",
+        "per": "",
+        "feats": [],
+        "v": true
+      },
+      {
+        "id": "cottages",
+        "name": "Cottages & Apartments",
+        "desc": "Cottages & Apartments",
+        "price": "",
+        "per": "",
+        "feats": [],
+        "v": true
+      }
+    ]
+  },
+  "extras": {
+    "title": "Discover",
+    "sub": "Away Resorts",
+    "items": [
+      {
+        "name": "Activities",
+        "price": "",
+        "desc": "Activities",
+        "v": true
+      },
+      {
+        "name": "Entertainment",
+        "price": "",
+        "desc": "Entertainment",
+        "v": true
+      }
+    ]
+  },
+  "book": {
+    "title": "Complete your booking",
+    "sub": "Guest details for your stay.",
+    "arrivals": [
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00"
+    ],
+    "fields": [
+      {
+        "label": "First name",
+        "placeholder": "First name",
+        "bind": "first"
+      },
+      {
+        "label": "Last name",
+        "placeholder": "Last name",
+        "bind": "last"
+      },
+      {
+        "label": "Email",
+        "placeholder": "you@example.com",
+        "bind": "email"
+      }
+    ],
+    "note": ""
+  },
+  "done": {
+    "title": "Booking requested",
+    "sub": "Away Resorts will confirm your holiday by email."
+  },
+  "offers": {
+    "title": "Latest offers",
+    "items": [
+      {
+        "title": "Festive Breaks",
+        "body": "Make this festive season one to remember",
+        "cta": "Find Holidays",
+        "go": "results"
+      },
+      {
+        "title": "New Year's Eve",
+        "body": "Book your New Year's Eve break and countdown somewhere better this year.",
+        "cta": "Find Holidays",
+        "go": "results"
+      },
+      {
+        "title": "2027 Holidays",
+        "body": "Book early for 2027 and enjoy the best choice of breaks.",
+        "cta": "Find Holidays",
+        "go": "results"
+      },
+      {
+        "title": "February Half Term 2027",
+        "body": "Discover our February half-term getaways for endless family fun!",
+        "cta": "Find Holidays",
+        "go": "results"
+      }
+    ]
+  },
+  "places": {
+    "title": "Parks",
+    "items": [
+      {
+        "id": "bude",
+        "name": "Bude Holiday Resort",
+        "address": "Bude Holiday Resort, Maer Lane, Bude, Cornwall, EX23 9EE",
+        "meta": "Cornwall"
+      },
+      {
+        "id": "sandy_balls",
+        "name": "Sandy Balls",
+        "address": "Sandy Balls Holiday Village, Southampton Road, Fordingbridge, The New Forest, Hampshire, SP6 2JZ",
+        "meta": "Hampshire"
+      },
+      {
+        "id": "whitecliff_bay",
+        "name": "Whitecliff Bay Holiday Park",
+        "address": "Whitecliff Bay Holiday Park, Hillway Road, Bembridge, Isle of Wight, PO35 5PL",
+        "meta": "Isle of Wight"
+      },
+      {
+        "id": "tattershall_lakes",
+        "name": "Tattershall Lakes",
+        "address": "Tattershall Lakes, Sleaford Road, Tattershall, Lincolnshire, LN4 4LR",
+        "meta": "Lincolnshire"
+      },
+      {
+        "id": "mersea_island",
+        "name": "Mersea Island",
+        "address": "Mersea Island Holiday Park, Fen Lane, East Mersea, Colchester, Essex, CO5 8UA",
+        "meta": "Essex"
+      },
+      {
+        "id": "piperdam",
+        "name": "Piperdam Golf & Leisure Resort",
+        "address": "Landal Piperdam, Fowlis, Dundee, Angus, Scotland, DD2 5LP",
+        "meta": "Scotland"
+      }
+    ]
+  },
+  "help": {
+    "title": "Help",
+    "items": [
+      {
+        "q": "Large group booking",
+        "a": "For group sizes of 13 or more please speak to our team"
+      },
+      {
+        "q": "Holiday home ownership at Bude",
+        "a": "Fancy owning your very own holiday home at Bude Holiday Resort? Imagine returning time and time again to enjoy your very own caravan or lodge."
+      }
+    ]
+  },
+  "about": {
+    "title": "Find your Away",
+    "body": "Coast, countryside, forests and beaches - 25 parks dotted across Britain, and one of them has your name on it. Use the map to find yours.",
+    "points": [
+      "Hot tub accommodation",
+      "Indoor & outdoor pools",
+      "Bars & restaurants",
+      "Dogs are welcome too!"
+    ],
+    "image": "/brandimg/away/about.webp"
+  },
+  "account": {
+    "title": "Sign in",
+    "sub": "Log in to your Away Resorts account."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "homepage copy, nav labels and colours (computed styles: teal #00737a, yellow #fece46, light teal #3cc0c8, grey #f5f6f8; DM Sans body, Rose Avenue headings)",
+        "url": "https://www.awayresorts.co.uk/"
+      },
+      {
+        "what": "logo: the svg-away-resorts-logo symbol from the site's own icon sprite, wrapped as a standalone svg with its path data unchanged and filled with the site's teal",
+        "url": "https://awrweb.azureedge.net/assets-app-service/static/production/1.12.0/dist/img/icon-sprite.svg"
+      },
+      {
+        "what": "park page: Bude Holiday Resort",
+        "url": "https://www.awayresorts.co.uk/parks/cornwall/bude/"
+      },
+      {
+        "what": "park page: Sandy Balls",
+        "url": "https://www.awayresorts.co.uk/parks/hampshire/sandy-balls/"
+      },
+      {
+        "what": "park page: Whitecliff Bay Holiday Park",
+        "url": "https://www.awayresorts.co.uk/parks/isle-of-wight/whitecliff-bay/"
+      },
+      {
+        "what": "park page: Tattershall Lakes",
+        "url": "https://www.awayresorts.co.uk/parks/lincolnshire/tattershall-lakes/"
+      },
+      {
+        "what": "park page: Mersea Island",
+        "url": "https://www.awayresorts.co.uk/parks/essex/mersea-island/"
+      },
+      {
+        "what": "park page: Piperdam Golf & Leisure Resort",
+        "url": "https://www.awayresorts.co.uk/parks/scotland/piperdam/"
+      },
+      {
+        "what": "photo bude-1.jpg, Bude Holiday Resort, original 1280x853 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/fd/00/fd00e31e-2748-41c1-a316-95fd4780abc9/bude-holiday-park-family-walking.jpg"
+      },
+      {
+        "what": "photo bude-2.jpg, Bude Holiday Resort, original 1280x853 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/02/50/02501952-267a-4b99-9078-74c500edd3f0/bude-holiday-park-outdoor-pool-lifestyle.jpg"
+      },
+      {
+        "what": "photo bude-3.jpg, Bude Holiday Resort, original 1280x853 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/a1/94/a1943596-a32d-4b8f-98ec-eb9ee8c7fad5/ag_ar_bude_112.jpg"
+      },
+      {
+        "what": "photo sandy-balls-1.jpg, Sandy Balls, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/14/12/14127010-cf48-4225-9bb1-c0dba60044c0/sandy-balls-new-forest-lodges-holiday-park.jpg"
+      },
+      {
+        "what": "photo sandy-balls-2.jpg, Sandy Balls, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/00/7b/007bd9cf-d848-4324-b2ba-49bd950a3d30/sandy-balls-outdoor-swimming-pool-family-fun.jpg"
+      },
+      {
+        "what": "photo sandy-balls-3.jpg, Sandy Balls, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/c4/e2/c4e2a5c1-e698-4628-a0b3-1b1754b07a9c/sandy-balls-new-forest-walking-alpacas-yoga-in-background.jpg"
+      },
+      {
+        "what": "photo whitecliff-bay-1.jpg, Whitecliff Bay Holiday Park, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/d3/90/d390d1cb-3025-4963-ac9c-1d05af3d74ee/whitecliff-bay-hot-tub-view-from-rockstar-caravan.jpg"
+      },
+      {
+        "what": "photo whitecliff-bay-2.jpg, Whitecliff Bay Holiday Park, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/fa/25/fa25de72-d1f6-45a5-8a49-dd938ff3c83d/whitecliff-bay-crazy-golf-family-fun.jpg"
+      },
+      {
+        "what": "photo whitecliff-bay-3.jpg, Whitecliff Bay Holiday Park, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/31/c7/31c7cebb-7587-4c29-b3ec-a4ee325eca05/whitecliff-bay-bar-restaurant.jpg"
+      },
+      {
+        "what": "photo tattershall-lakes-1.jpg, Tattershall Lakes, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/2e/b8/2eb87059-d5b3-4329-be4a-4be90df25163/tattershall-lakes-event-bar-area-lakeside.jpg"
+      },
+      {
+        "what": "photo tattershall-lakes-2.jpg, Tattershall Lakes, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/95/f7/95f70489-8ac8-447a-84f2-c73dd99b256f/tattershall-lakes-the-lido-outdoor-pool.jpg"
+      },
+      {
+        "what": "photo tattershall-lakes-3.jpg, Tattershall Lakes, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/d4/07/d407ab55-c6ef-4d0e-a7af-9e711d4bb1af/tattershall-lakes-high-ropes-activity.jpg"
+      },
+      {
+        "what": "photo mersea-island-1.jpg, Mersea Island, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/bd/f1/bdf10239-f9cd-4a01-b7cb-3ef8a55840d6/mersea-island-holiday-park-caravans-near-seaside.jpg"
+      },
+      {
+        "what": "photo mersea-island-2.jpg, Mersea Island, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/87/dc/87dc389d-7236-4122-a039-863082f5a6f8/mersea-island-holiday-park-tribeca-caravan.jpg"
+      },
+      {
+        "what": "photo mersea-island-3.jpg, Mersea Island, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/b2/49/b2498c9e-99a3-4f1c-83f1-aa7c57282a45/mersea-island-sea-beach-view.jpg"
+      },
+      {
+        "what": "photo piperdam-1.jpg, Piperdam Golf & Leisure Resort, original 1280x853 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/e3/e7/e3e7c153-0223-4ac9-aff9-8773e10dbc6f/piperdam-holiday-park-golf-course-lifestyle.jpg"
+      },
+      {
+        "what": "photo piperdam-2.jpg, Piperdam Golf & Leisure Resort, original 1200x801 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/0c/27/0c277710-6885-4c08-a4da-a460f827de65/piperdam_lodge.jpg"
+      },
+      {
+        "what": "photo piperdam-3.jpg, Piperdam Golf & Leisure Resort, original 1200x808 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/e8/e5/e8e57e2d-cb3c-46aa-b2c9-0c3105be2c55/piperdam_family.jpg"
+      },
+      {
+        "what": "photo hero.jpg, home hero, Whitecliff Bay beach, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/0a/e4/0ae47a42-6cd4-460e-8a4e-04dc31411271/whitecliff-bay-beach-sea-view.jpg"
+      },
+      {
+        "what": "photo about.jpg, about photo, Barmouth Bay, original 1280x720 (byte-identical)",
+        "url": "https://awrweb.azureedge.net/assets-app-service/media/filer_public/07/bc/07bca575-a2cc-4f57-90ba-cd5b9ed84f93/barmouth-bay-rooftop-lodge-spiral-staircase.jpg"
+      },
+      {
+        "what": "builder-chosen, not site strings: the six parks out of 25; the Direct beach access filter (a facility tag on Whitecliff Bay and Mersea Island); the unit and extras descriptions repeat the menu label; tag lists are the first three facility tags of each park page; hero is split layout, the site's own is full-width",
+        "url": "https://www.awayresorts.co.uk/"
+      },
+      {
+        "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/away: DM Sans 400/500/700 (the site's body font), Fredoka 400/500 (stand-in for Rose Avenue)",
+        "url": "https://fontsource.org/fonts/dm-sans"
+      }
+    ],
+    "missing": [
+      "Rose Avenue (proprietary heading face): no files shipped, Fredoka is next in the stack",
+      "Nav label Ownership (live site nav) has no matching section in the template, so it is not shown"
+    ]
+  }
+}

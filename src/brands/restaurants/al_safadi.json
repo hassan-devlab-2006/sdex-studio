@@ -1,0 +1,92 @@
+{
+ "id": "al_safadi",
+ "domain": "restaurants",
+ "name": "Al Safadi",
+ "country": "AE",
+ "site": "https://alsafadi.ae/",
+ "blurb": "Al Safadi: Lebanese restaurant group in Dubai and Abu Dhabi - mezze, mixed grills and shawarma since 2000.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Facts and dish mentions from alsafadi.ae (loaded 1 Dec 2026): mastering Lebanese dining since 2000, Dubai and Abu Dhabi, signature mezze, mixed grills, shawarma and falafel, delivery via its own app and 600 500 601. No prices published. No logo file found on Wikimedia Commons.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#292928",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#f2efe7",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "dark"
+ },
+ "logo": {
+  "text": "AL SAFADI"
+ },
+ "hero": {
+  "headline": "Real Lebanese cuisine",
+  "sub": "Mezze, mixed grills and shawarma - since 2000.",
+  "cta": "Order now",
+  "cta2": "Find a restaurant"
+ },
+ "categories": [
+  {
+   "title": "Named on the official site",
+   "items": [
+    {
+     "name": "Signature Mezze",
+     "price": "",
+     "desc": "Lebanese mezze selection.",
+     "v": false
+    },
+    {
+     "name": "Mixed Grills",
+     "price": "",
+     "desc": "Lebanese mixed grills.",
+     "v": false
+    },
+    {
+     "name": "Shawarma",
+     "price": "",
+     "desc": "Shawarma, for delivery or dining in.",
+     "v": false
+    },
+    {
+     "name": "Falafel",
+     "price": "",
+     "desc": "Falafel, for delivery or dining in.",
+     "v": false
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Dubai and Abu Dhabi",
+   "address": "Restaurants in Dubai and Abu Dhabi, UAE",
+   "hours": "Phone orders: 600 500 601"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Al Safadi has been mastering Lebanese dining since 2000 and is known as a leading Lebanese restaurant in Dubai and Abu Dhabi (from alsafadi.ae)."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "story and dish mentions (official site)",
+    "url": "https://alsafadi.ae/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "menu prices (not published)",
+   "product photos"
+  ]
+ }
+}

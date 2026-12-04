@@ -1,0 +1,30 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+const url = 'https://sdex-studio.vercel.app';
+async function open(p){
+  await p.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+  await p.evaluate(() => { const t=[...document.querySelectorAll('button')].find(e=>/start building/i.test(e.textContent||'')); if(t) t.click(); });
+  await new Promise(r=>setTimeout(r,800));
+  await p.evaluate(() => { const t=[...document.querySelectorAll('button,[role=button]')].find(e=>/^templates/i.test((e.textContent||'').trim())); if(t) t.click(); });
+  await new Promise(r=>setTimeout(r,2500));
+}
+let p = await b.newPage();
+await p.setViewport({ width: 400, height: 844 });
+await open(p);
+await p.screenshot({ path: '/downloads/live-phone-all.png' });
+const secs = await p.evaluate(() => [...document.querySelectorAll('section h2')].map(h=>h.textContent.trim()));
+console.log('SECTIONS:', JSON.stringify(secs));
+await p.evaluate(() => { const c=[...document.querySelectorAll('button')].find(e=>/^cafes/i.test((e.textContent||'').trim())); if(c) c.click(); });
+await new Promise(r=>setTimeout(r,1500));
+await p.screenshot({ path: '/downloads/live-phone-cafes.png' });
+await p.close();
+p = await b.newPage();
+await p.setViewport({ width: 1440, height: 900 });
+await open(p);
+await p.evaluate(() => { const c=[...document.querySelectorAll('button')].find(e=>/^fast food/i.test((e.textContent||'').trim())); if(c) c.click(); });
+await new Promise(r=>setTimeout(r,1500));
+await p.screenshot({ path: '/downloads/live-desk-fastfood.png' });
+await p.evaluate(() => { const c=[...document.querySelectorAll('button')].find(e=>/^restaurants/i.test((e.textContent||'').trim())); if(c) c.click(); });
+await new Promise(r=>setTimeout(r,1500));
+await p.screenshot({ path: '/downloads/live-desk-rest.png' });
+await b.close(); console.log('done');

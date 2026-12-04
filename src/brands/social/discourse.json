@@ -1,0 +1,452 @@
+{
+ "id": "discourse",
+ "family": "social",
+ "layout": "topics",
+ "name": "Discourse",
+ "country": "United States",
+ "site": "https://www.discourse.org",
+ "blurb": "Learn about and discuss Discourse, the next-generation open-source forum software.",
+ "verified": "partial",
+ "note": "Colours from the meta.discourse.org light colour scheme stylesheet. Labels from the Discourse client locale file. Topics, categories, thread posts, counts and screenshots from the public meta.discourse.org JSON. Logo from simple-icons.",
+ "theme": {
+  "bg": "#FFFFFF",
+  "ink": "#333638",
+  "mute": "#6C7377",
+  "line": "#EAEBEC",
+  "card": "#F9F9F9",
+  "accent": "#7B5FE2",
+  "accentFg": "#FFFFFF",
+  "navBg": "#FFFFFF",
+  "navInk": "#333638",
+  "heroBg": "#7B5FE2",
+  "heroInk": "#FFFFFF",
+  "radius": "6px",
+  "font": "sans",
+  "variant": "light"
+ },
+ "logo": {
+  "text": "Discourse",
+  "image": "/brandlogos/discourse.svg"
+ },
+ "avatars": [
+  {
+   "name": "Falco",
+   "image": "/brandimg/discourse/avatar-Falco.webp"
+  },
+  {
+   "name": "markvanlan",
+   "image": "/brandimg/discourse/avatar-markvanlan.webp"
+  },
+  {
+   "name": "rishabh",
+   "image": "/brandimg/discourse/avatar-rishabh.webp"
+  },
+  {
+   "name": "chapoi",
+   "image": "/brandimg/discourse/avatar-chapoi.webp"
+  },
+  {
+   "name": "david",
+   "image": "/brandimg/discourse/avatar-david.webp"
+  },
+  {
+   "name": "jordan.vidrine",
+   "image": "/brandimg/discourse/avatar-jordan.vidrine.webp"
+  },
+  {
+   "name": "lindsey",
+   "image": "/brandimg/discourse/avatar-lindsey.webp"
+  },
+  {
+   "name": "manuel",
+   "image": "/brandimg/discourse/avatar-manuel.webp"
+  },
+  {
+   "name": "mcwumbly",
+   "image": "/brandimg/discourse/avatar-mcwumbly.webp"
+  },
+  {
+   "name": "Ed_S",
+   "image": "/brandimg/discourse/avatar-Ed_S.webp"
+  },
+  {
+   "name": "Richie",
+   "image": "/brandimg/discourse/avatar-Richie.webp"
+  },
+  {
+   "name": "asc",
+   "image": "/brandimg/discourse/avatar-asc.webp"
+  },
+  {
+   "name": "Discourse Meta",
+   "image": "/brandimg/discourse/avatar-discourse.webp"
+  }
+ ],
+ "photos": [],
+ "hero": {
+  "headline": "Discourse Meta",
+  "sub": "Learn about and discuss Discourse, the next-generation open-source forum software.",
+  "cta": "Sign Up",
+  "cta2": "Log In"
+ },
+ "labels": {
+  "home": "Latest",
+  "explore": "Categories",
+  "notifications": "Notifications",
+  "messages": "Messages",
+  "profile": "Profile",
+  "settings": "Preferences",
+  "bookmarks": "Bookmark",
+  "feeds": "Categories",
+  "lists": "Categories",
+  "network": "Topics",
+  "jobs": "Topics",
+  "post": "New Topic",
+  "postPage": "Topic",
+  "composer": "New Topic",
+  "reply": "Reply",
+  "like": "Like",
+  "repost": "Share",
+  "share": "Share",
+  "save": "Bookmark",
+  "follow": "Follow",
+  "following": "Following",
+  "followers": "members",
+  "editProfile": "Preferences",
+  "search": "Search",
+  "trending": "Top",
+  "discoverFeeds": "Categories",
+  "homeTabs": [
+   "Latest",
+   "Top"
+  ],
+  "profileTabs": [
+   "Topics",
+   "Replies"
+  ],
+  "signIn": "Log In",
+  "join": "Follow",
+  "joined": "Following",
+  "community": "Categories",
+  "signUp": "Sign Up",
+  "columns": [
+   "Replies",
+   "Views",
+   "Activity"
+  ]
+ },
+ "nav": [
+  "home",
+  "explore",
+  "profile",
+  "settings"
+ ],
+ "posts": [
+  {
+   "author": "Falco",
+   "handle": "Falco",
+   "time": "Sep 1",
+   "text": "Live: Discord-style voice and video rooms, now bundled with Discourse",
+   "likes": "312",
+   "replies": "91",
+   "reposts": "0",
+   "category": "Announcements",
+   "views": "5,456",
+   "image": "/brandimg/discourse/topic-411337.webp"
+  },
+  {
+   "author": "Falco",
+   "handle": "Falco",
+   "time": "Apr 1",
+   "text": "Embed Discourse as a full comment system on your site",
+   "likes": "137",
+   "replies": "27",
+   "reposts": "0",
+   "category": "Announcements",
+   "views": "3,615",
+   "image": "/brandimg/discourse/topic-399743.webp"
+  },
+  {
+   "author": "markvanlan",
+   "handle": "markvanlan",
+   "time": "May 12",
+   "text": "Introducing nested replies",
+   "likes": "277",
+   "replies": "73",
+   "reposts": "0",
+   "category": "Announcements",
+   "views": "6,258",
+   "image": "/brandimg/discourse/topic-402812.webp"
+  },
+  {
+   "author": "rishabh",
+   "handle": "rishabh",
+   "time": "Feb 10",
+   "text": "You're invited to try the Discourse Free plan beta!",
+   "likes": "274",
+   "replies": "40",
+   "reposts": "0",
+   "category": "Announcements",
+   "views": "3,279",
+   "image": "/brandimg/discourse/topic-395632.webp"
+  },
+  {
+   "author": "chapoi",
+   "handle": "chapoi",
+   "time": "Jan 8",
+   "text": "Take the New Carousel Mode for a Spin",
+   "likes": "91",
+   "replies": "13",
+   "reposts": "0",
+   "category": "Announcements",
+   "views": "1,805",
+   "image": "/brandimg/discourse/topic-392955.webp"
+  },
+  {
+   "author": "David Taylor",
+   "handle": "david",
+   "time": "Jan 6",
+   "text": "Introducing releases.discourse.org",
+   "likes": "82",
+   "replies": "9",
+   "reposts": "0",
+   "category": "Announcements",
+   "views": "1,430",
+   "image": "/brandimg/discourse/topic-392712.webp"
+  },
+  {
+   "author": "Jordan Vidrine",
+   "handle": "jordan.vidrine",
+   "time": "Feb 6",
+   "text": "Modernizing the Foundation theme",
+   "likes": "288",
+   "replies": "96",
+   "reposts": "0",
+   "category": "Announcements",
+   "views": "6,205",
+   "image": "/brandimg/discourse/topic-395331.webp"
+  },
+  {
+   "author": "Lindsey Fogle",
+   "handle": "lindsey",
+   "time": "Jun 9",
+   "text": "Better insights into your community with the redesigned admin dashboard",
+   "likes": "165",
+   "replies": "61",
+   "reposts": "0",
+   "category": "Announcements",
+   "views": "3,648",
+   "image": "/brandimg/discourse/topic-404528.webp"
+  },
+  {
+   "author": "Lindsey Fogle",
+   "handle": "lindsey",
+   "time": "Jul 13",
+   "text": "A preview of the new Workflows feature",
+   "likes": "115",
+   "replies": "19",
+   "reposts": "0",
+   "category": "Announcements",
+   "views": "1,773",
+   "image": "/brandimg/discourse/topic-406990.webp"
+  },
+  {
+   "author": "Manuel Kostka",
+   "handle": "manuel",
+   "time": "Apr 7",
+   "text": "Rebuilding the Meta Branded theme: New icons, a custom homepage, and a first look at the Blocks API",
+   "likes": "78",
+   "replies": "27",
+   "reposts": "0",
+   "category": "Site feedback",
+   "views": "1,853",
+   "image": "/brandimg/discourse/topic-400013.webp"
+  },
+  {
+   "author": "Lindsey Fogle",
+   "handle": "lindsey",
+   "time": "Jul 13",
+   "text": "Discourse Workflows",
+   "likes": "117",
+   "replies": "75",
+   "reposts": "0",
+   "category": "Plugin",
+   "views": "4,075",
+   "image": "/brandimg/discourse/topic-407100.webp"
+  },
+  {
+   "author": "Lindsey Fogle",
+   "handle": "lindsey",
+   "time": "Feb 3",
+   "text": "Simplified category setup",
+   "likes": "86",
+   "replies": "18",
+   "reposts": "0",
+   "category": "Announcements",
+   "views": "1,806",
+   "image": "/brandimg/discourse/topic-394971.webp"
+  },
+  {
+   "author": "Manuel Kostka",
+   "handle": "manuel",
+   "time": "Apr 27",
+   "text": "Skills for authoring themes and blocks",
+   "likes": "70",
+   "replies": "22",
+   "reposts": "0",
+   "category": "Development",
+   "views": "1,290",
+   "image": "/brandimg/discourse/topic-401629.webp"
+  },
+  {
+   "author": "Dave McClure",
+   "handle": "mcwumbly",
+   "time": "Sep 2",
+   "text": "Discourse Boards",
+   "likes": "62",
+   "replies": "19",
+   "reposts": "0",
+   "category": "Plugin",
+   "views": "1,383",
+   "image": "/brandimg/discourse/topic-411414.webp"
+  }
+ ],
+ "thread": {
+  "title": "Introducing nested replies",
+  "community": "Announcements",
+  "author": "markvanlan",
+  "handle": "markvanlan",
+  "time": "May 12",
+  "body": "Meaningful conversation happens when everyone in the room has heard each other’s thoughts, and a flat, linear timeline has always been the best way to make that possible on Discourse. But flat doesn’t fit every community. In larger, faster-moving forums, thousands of replies on a single timeline make it impossible for anyone to keep up. That’s why we’ve been cautiously experimenting with a fully nested reply view this year, and we think it’s a great fit for communities that have outgrown the flat format.",
+  "votes": "277",
+  "comments": [
+   {
+    "author": "Ed_S",
+    "handle": "",
+    "time": "May 13",
+    "text": "Just to note: when there are new replies in multiple branches of the tree, it looks like the single-thread view only showed me one at a time. I had to revisit several times, with the unread count going down by one each time.",
+    "likes": "1"
+   },
+   {
+    "author": "Richie",
+    "handle": "",
+    "time": "May 13",
+    "text": "Ok, not sure how viable the bulk-toggle might be for categories with tens of thousands of topics. Might rails bulk / batch conversion jobs be option? And is this reversible? Can a threaded topic be converted back to a flat topic?",
+    "likes": "3"
+   },
+   {
+    "author": "asc",
+    "handle": "",
+    "time": "May 13",
+    "text": "Amazing! So happy to see this!",
+    "likes": "2"
+   },
+   {
+    "author": "markvanlan",
+    "handle": "",
+    "time": "May 13",
+    "text": "Richie: Can existing topics be bulk-changed / updated via the Select Posts > Bulk Actions options? Yep, toggling is an option for bulk actions",
+    "likes": "3"
+   }
+  ]
+ },
+ "profile": {
+  "name": "Discourse Meta",
+  "handle": "meta.discourse.org",
+  "bio": "Learn about and discuss Discourse, the next-generation open-source forum software.",
+  "location": "",
+  "joined": "",
+  "followers": "69,995",
+  "following": "",
+  "postCount": "67,953"
+ },
+ "notifications": [],
+ "chats": [],
+ "conversation": [],
+ "trends": [
+  {
+   "title": "Product Support",
+   "meta": "20,660 topics"
+  },
+  {
+   "title": "Development",
+   "meta": "4,402 topics"
+  },
+  {
+   "title": "Marketplace",
+   "meta": "1,330 topics"
+  },
+  {
+   "title": "Community Building",
+   "meta": "1,077 topics"
+  }
+ ],
+ "feeds": [],
+ "lists": [],
+ "suggestions": [],
+ "communities": [
+  {
+   "name": "Product Support",
+   "members": "20,660 topics",
+   "desc": "Ask the community for help with anything related to Discourse."
+  },
+  {
+   "name": "Development",
+   "members": "4,402 topics",
+   "desc": "The category for all things Discourse Development."
+  },
+  {
+   "name": "Marketplace",
+   "members": "1,330 topics",
+   "desc": "A hub for all Discourse-related commerce: jobs, gigs, plugins, themes, hosting, and more."
+  },
+  {
+   "name": "Community Building",
+   "members": "1,077 topics",
+   "desc": "For discussions about launching, building, growing and managing a thriving community."
+  },
+  {
+   "name": "General",
+   "members": "269 topics",
+   "desc": "For open discussions among the community that don’t belong somewhere else."
+  }
+ ],
+ "jobs": [],
+ "about": {
+  "title": "About Discourse Meta",
+  "body": "Learn about and discuss Discourse, the next-generation open-source forum software."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Colour scheme",
+    "url": "https://meta.discourse.org/stylesheets/color_definitions_meta-light_144_331_6d47da9644b7ee7ad84a11a1e19e27ef4aaeaf39.css"
+   },
+   {
+    "what": "UI labels",
+    "url": "https://raw.githubusercontent.com/discourse/discourse/main/config/locales/client.en.yml"
+   },
+   {
+    "what": "Topics, counts, screenshots",
+    "url": "https://meta.discourse.org/top.json?period=yearly"
+   },
+   {
+    "what": "Categories",
+    "url": "https://meta.discourse.org/categories.json"
+   },
+   {
+    "what": "Thread posts",
+    "url": "https://meta.discourse.org/t/402812.json"
+   },
+   {
+    "what": "Site description and stats",
+    "url": "https://meta.discourse.org/about.json"
+   },
+   {
+    "what": "Logo",
+    "url": "https://simpleicons.org/?q=Discourse"
+   }
+  ],
+  "missing": []
+ }
+}

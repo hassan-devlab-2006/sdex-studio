@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+const BASE=process.env.BASE, tag=process.argv[2];
+const sl=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:1440,height:1000});
+await p.evaluateOnNewDocument(()=>{try{localStorage.setItem('forge-theme','light')}catch(e){}});
+await p.goto(BASE,{waitUntil:'domcontentloaded',timeout:45000}); await sl(2500);
+await p.evaluate(()=>{const t=[...document.querySelectorAll('button')].find(e=>/start building/i.test(e.textContent||''));t&&t.click()}); await sl(1000);
+await p.evaluate(()=>{const t=[...document.querySelectorAll('button,[role=button]')].find(e=>/^templates/i.test((e.textContent||'').trim()));t&&t.click()}); await sl(1800);
+const i=await p.$('input[placeholder="Search templates"]'); await i.type('Chick-fil-A'); await sl(1200);
+await p.evaluate(()=>{const c=[...document.querySelectorAll('[role=button]')].find(e=>/Start from this/.test(e.textContent||''));c&&c.click()}); await sl(2500);
+const pt=await p.evaluate(()=>{const r=document.querySelector('.forge-canvas-root');for(const e of r.querySelectorAll('[data-forge-id]')){const bb=e.getBoundingClientRect();if(getComputedStyle(e).backgroundColor==='rgb(221, 0, 49)'&&bb.height>200)return{x:bb.x+20,y:bb.y+bb.height-20}}return null});
+console.log(JSON.stringify(pt), await p.evaluate(()=>document.documentElement.dataset.theme));
+await p.screenshot({path:`/downloads/light-${tag}.png`}); console.log(JSON.stringify(pt)); await b.close();

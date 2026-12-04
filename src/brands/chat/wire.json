@@ -1,0 +1,167 @@
+{
+  "domain": "chat",
+  "mode": "workspace",
+  "plans": [],
+  "communities": [],
+  "faq": [],
+  "download": [],
+  "id": "wire",
+  "name": "Wire",
+  "country": "Germany",
+  "site": "https://wire.com",
+  "blurb": "Messaging, calls, conferencing, and file sharing. Fully end-to-end encrypted, open source, and trusted by governments, critical national infrastructure, and 1,800+ organizations worldwide.",
+  "verified": "yes",
+  "note": "All copy and images seen on wire.com on 2026-12-01.",
+  "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#1A1A1A",
+    "mute": "#5F6368",
+    "line": "#E3E5E8",
+    "card": "#F4F5F7",
+    "accent": "#3D7AB5",
+    "accentFg": "#FFFFFF",
+    "navBg": "#FFFFFF",
+    "navInk": "#1A1A1A",
+    "heroBg": "#666666",
+    "heroInk": "#FFFFFF",
+    "ctaBg": "#3D7AB5",
+    "ctaFg": "#FFFFFF",
+    "radius": "10px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split"
+  },
+  "logo": {
+    "text": "Wire",
+    "image": "/brandlogos/wire.svg",
+    "wide": true,
+    "ratio": 2.95
+  },
+  "hero": {
+    "headline": "Collaborate without Compromise",
+    "sub": "Messaging, calls, conferencing, and file sharing. Fully end-to-end encrypted, open source, and trusted by governments, critical national infrastructure, and 1,800+ organizations worldwide.",
+    "cta": "Contact Sales",
+    "ctaPage": "login",
+    "cta2": "See Wire in action",
+    "cta2Page": "app",
+    "image": "/brandimg/wire/hero.webp",
+    "imageH": 460,
+    "imageFit": "contain"
+  },
+  "home": {
+    "order": [
+      "features"
+    ],
+    "layout": "rows",
+    "featuresTitle": "Security doesn't have to be painful"
+  },
+  "nav": [
+    {
+      "label": "Conversations",
+      "page": "app"
+    }
+  ],
+  "app": {
+    "product": "Wire",
+    "space": "Wire",
+    "prefix": "",
+    "composerPlain": true,
+    "membersLabel": "Members",
+    "composer": "Type a message",
+    "groups": [
+      {
+        "label": "Conversations",
+        "channels": [
+          {
+            "name": "supplier-program-emea",
+            "topic": "Guests are present",
+            "messages": [
+              {
+                "author": "Paul Nagel",
+                "role": "",
+                "text": "Can you WhatsApp me the supplier contract?",
+                "time": "11:20"
+              },
+              {
+                "author": "Kim Dawson",
+                "role": "",
+                "text": "It's already here. Nothing sensitive leaves this room.",
+                "time": ""
+              },
+              {
+                "author": "Kim Dawson",
+                "role": "",
+                "text": "Supplier_Agreement_v4.pdf · PDF · 2.4 MB",
+                "time": "11:23"
+              },
+              {
+                "author": "Paul Nagel",
+                "role": "",
+                "text": "Voice message · 00:23",
+                "time": "11:25"
+              },
+              {
+                "author": "Kim Dawson",
+                "role": "",
+                "text": "Adding them as a guest now.",
+                "time": "11:36"
+              },
+              {
+                "author": "Martin Kiel",
+                "role": "",
+                "text": "Reviewing now, back to you before 15:00.",
+                "time": "11:54"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": []
+  },
+  "features": [
+    {
+      "title": "Don't miss a beat – while always staying secure",
+      "body": "Instant meetings, messaging, sharing, file management and document collaboration.",
+      "v": true,
+      "image": "/brandimg/wire/business.webp"
+    },
+    {
+      "title": "Enterprise Communication. Secure. Private. Yours.",
+      "body": "Wire is the secure, open-source platform for enterprise messaging, video, and file sharing, end-to-end encrypted, self-hosted or cloud-ready, and compliant with NIS2 and ISO 27001.",
+      "v": true,
+      "image": "/brandimg/wire/enterprise.webp"
+    },
+    {
+      "title": "Full digital sovereignty without the red tape",
+      "body": "Wire delivers the highest quality security through our state-of-the-art end-to-end encryption, ensuring private, compliant communication across teams, partners, and global operations - without sacrificing productivity.",
+      "v": true,
+      "image": "/brandimg/wire/government.webp"
+    }
+  ],
+  "about": {
+    "title": "See Wire in action",
+    "body": "Discover how Wire enables secure, compliant, and seamless collaboration for your team - without compromising usability or control."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Homepage copy, hero product UI screenshot, section photos",
+        "url": "https://wire.com/en/"
+      },
+      {
+        "what": "Enterprise page copy",
+        "url": "https://wire.com/en/enterprise"
+      },
+      {
+        "what": "Government page copy",
+        "url": "https://wire.com/en/government"
+      },
+      {
+        "what": "Wordmark SVG from the site header",
+        "url": "https://wire.com/en/"
+      }
+    ],
+    "missing": []
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "domain": "chat",
+  "mode": "workspace",
+  "plans": [],
+  "communities": [],
+  "faq": [],
+  "download": [
+    {
+      "platform": "Android",
+      "note": ""
+    },
+    {
+      "platform": "iPhone & iPad",
+      "note": ""
+    },
+    {
+      "platform": "Windows",
+      "note": ""
+    },
+    {
+      "platform": "Mac",
+      "note": ""
+    },
+    {
+      "platform": "Linux",
+      "note": ""
+    }
+  ],
+  "id": "signal",
+  "name": "Signal",
+  "country": "United States",
+  "site": "https://signal.org",
+  "blurb": "Say \"hello\" to a nonprofit messaging and calling experience focused on your privacy, combined with all the features you expect.",
+  "verified": "yes",
+  "note": "All copy and images seen on signal.org on 2026-12-01.",
+  "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#1B1B1B",
+    "mute": "#69748C",
+    "line": "#E9E9E9",
+    "card": "#F6F6F6",
+    "accent": "#2C6BED",
+    "accentFg": "#FFFFFF",
+    "navBg": "#FFFFFF",
+    "navInk": "#1B1B1B",
+    "heroBg": "#E3E8FE",
+    "heroInk": "#1B1B1B",
+    "ctaBg": "#2C6BED",
+    "ctaFg": "#FFFFFF",
+    "radius": "16px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split"
+  },
+  "logo": {
+    "text": "Signal",
+    "image": "/brandlogos/signal.svg"
+  },
+  "hero": {
+    "headline": "Speak Freely",
+    "sub": "Say \"hello\" to a nonprofit messaging and calling experience focused on your privacy, combined with all the features you expect.",
+    "cta": "Get Signal",
+    "cta2": "Give Now",
+    "ctaPage": "download",
+    "cta2Page": "safety",
+    "image": "/brandimg/signal/signal-iphone.webp",
+    "imageH": 440,
+    "imageFit": "contain"
+  },
+  "home": {
+    "order": [
+      "features"
+    ],
+    "layout": "rows",
+    "featuresTitle": "Why use Signal?",
+    "downloadBtn": ""
+  },
+  "nav": [
+    {
+      "label": "Get Signal",
+      "page": "download"
+    },
+    {
+      "label": "Our Mission",
+      "page": "safety"
+    }
+  ],
+  "app": {
+    "product": "Signal",
+    "space": "Signal",
+    "prefix": "",
+    "composerPlain": true,
+    "membersLabel": "Members",
+    "composer": "Signal message",
+    "groups": [
+      {
+        "label": "Chats",
+        "channels": [
+          {
+            "name": "maya-johnson",
+            "topic": "Disappearing messages: 1 day",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "I'm on my way! What's the address?",
+                "time": "30m"
+              },
+              {
+                "author": "Maya Johnson",
+                "role": "",
+                "text": "We're at 118 68th Ave.",
+                "time": "25m"
+              },
+              {
+                "author": "You",
+                "role": "",
+                "text": "Is there a buzzer? Don't want to ruin the surprise",
+                "time": "20m"
+              },
+              {
+                "author": "Maya Johnson",
+                "role": "",
+                "text": "Buzz 2F if you get here before 7pm otherwise text me and I'll come down to get you",
+                "time": "18m"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": []
+  },
+  "features": [
+    {
+      "title": "Share Without Insecurity",
+      "body": "State-of-the-art end-to-end encryption (powered by the open source Signal Protocol) keeps your conversations secure. We can't read your messages or listen to your calls, and no one else can either. Privacy isn't an optional mode, it's just the way that Signal works. Every message, every call, every time.",
+      "v": true,
+      "image": "/brandimg/signal/signal-pixel.webp"
+    },
+    {
+      "title": "Say Anything",
+      "body": "Share text, voice messages, photos, videos, GIFs and files for free. Signal uses your phone's data connection so you can avoid SMS and MMS fees.",
+      "v": true,
+      "image": "/brandimg/signal/media.webp"
+    },
+    {
+      "title": "Speak Freely",
+      "body": "Make crystal-clear voice and video calls to people who live across town, or across the ocean, with no long-distance charges.",
+      "v": true,
+      "image": "/brandimg/signal/calls.webp"
+    },
+    {
+      "title": "Make Privacy Stick",
+      "body": "Add a new layer of expression to your conversations with encrypted stickers. You can also create and share your own sticker packs.",
+      "v": true,
+      "image": "/brandimg/signal/stickers.webp"
+    },
+    {
+      "title": "Get Together with Groups",
+      "body": "Group chats make it easy to stay connected to your family, friends, and coworkers.",
+      "v": true,
+      "image": "/brandimg/signal/groups.webp"
+    },
+    {
+      "title": "No ads. No trackers. No kidding.",
+      "body": "There are no ads, no affiliate marketers, and no creepy tracking in Signal. So focus on sharing the moments that matter with the people who matter to you.",
+      "v": true,
+      "image": "/brandimg/signal/no-ads.webp"
+    }
+  ],
+  "about": {
+    "title": "Free for Everyone",
+    "body": "Signal is an independent nonprofit. We're not tied to any major tech companies, and we can never be acquired by one either. Development is supported by grants and donations from people like you."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Homepage copy and images",
+        "url": "https://signal.org/"
+      },
+      {
+        "what": "Logo glyph (cropped from the lockup)",
+        "url": "https://signal.org/assets/images/brand/Signal-Lockup-Ultramarine.svg"
+      }
+    ],
+    "missing": []
+  }
+}

@@ -1,0 +1,1154 @@
+{
+ "id": "avis",
+ "family": "mobility",
+ "domain": "trips",
+ "mode": "rent",
+ "name": "Avis",
+ "country": "United States",
+ "site": "https://www.avis.com/",
+ "blurb": "Car rental: vehicle classes and cars.",
+ "verified": "partial",
+ "note": "Vehicle classes, example models, spec rows, feature lists and photos read from the rendered public Car Guide (/en/cars/vehicles/us). The site shows no price on that page, so none is shown. The booking path (/web/*) is robots-disallowed and not used. Logo: the PNG the site header loads (images.avis.com Logo-1). Reserve / Save wording is generic UI wording, not verified. Font: the site computes Avis Sans (proprietary); Public Sans (OFL) stands in.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#5c5c5c",
+  "line": "#dcdcdc",
+  "card": "#f5f5f5",
+  "accent": "#d4002a",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#f5f5f5",
+  "heroInk": "#1a1a1a",
+  "radius": "4px",
+  "font": "Avis Sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Avis Sans, Public Sans, system-ui, sans-serif",
+  "fontFiles": [
+   {
+    "family": "Public Sans",
+    "weight": "400 900",
+    "file": "/brandfonts/avis/public-sans-latin-var.woff2"
+   }
+  ]
+ },
+ "logo": {
+  "text": "Avis",
+  "image": "/brandlogos/avis.svg"
+ },
+ "nav": [
+  {
+   "label": "Book",
+   "go": "enquire"
+  }
+ ],
+ "hero": {
+  "headline": "Avis Car Guide",
+  "sub": "Find the car rental option that's right for you! Avis offers a variety of rental car types and sizes. View this rental car guide to see all your choices.",
+  "cta": "Show cars",
+  "cta2": "Reserve"
+ },
+ "search": {
+  "title": "Avis Car Guide",
+  "cta": "Show cars",
+  "chipsLabel": "Vehicle type"
+ },
+ "filters": [
+  {
+   "label": "Electric",
+   "match": "Electric"
+  }
+ ],
+ "departments": [
+  {
+   "title": "Cars",
+   "sub": "Vehicle classes in the United States",
+   "items": [
+    {
+     "name": "Full-Size Hybrid",
+     "sub": "Toyota Prius Hybrid or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Bag - Driver/Passenger/Side, Power Locks, Power Steering, Back-up Camera, Hybrid",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 1 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "42-57 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/01-full-size-hybrid.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Luxury Elite EV Long Range",
+     "sub": "Genesis G80E or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Back-up Camera, Bluetooth SYNC, Air Bag - Driver/Passenger/Side, Power Locks, Power Steering, Power Windows, Electric",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 2 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Battery range",
+       "value": "282 MI"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/02-luxury-elite-ev-long-ran.webp",
+     "tags": [
+      "Electric"
+     ],
+     "v": true
+    },
+    {
+     "name": "Signature Series",
+     "sub": "Cadillac XT6 or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 3 Large, 1 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "20-26 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/03-signature-series.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Standard Sport",
+     "sub": "Ford Mustang Coupe or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "4 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "2 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 1 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "15-19 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/04-standard-sport.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Standard Elite Sport",
+     "sub": "Mercedes-Benz C300 or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 2 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "25-31 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/05-standard-elite-sport.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Standard",
+     "sub": "Volkswagen Jetta or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Bluetooth SYNC, Air Conditioning, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 1 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "24-35 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/06-standard.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Premium",
+     "sub": "Toyota Crown or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Power Windows, Bluetooth SYNC, Back-up Camera, Power Locks, Air Bag - Driver/Passenger/Side, Power Steering",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 2 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "18-29 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/07-premium.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Intermediate",
+     "sub": "Toyota Corolla or Similar",
+     "price": "",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 1 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "29-35 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/08-intermediate.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Full-Size",
+     "sub": "Toyota Camry or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Power Windows, Power Locks, Power Steering, Air Bag - Driver/Passenger/Side, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 2 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "22-30 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/09-full-size.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Economy",
+     "sub": "Chevrolet Spark or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Air Bag - Driver/Passenger/Side, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "4 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 1 Large, 1 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "29-37 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/10-economy.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Luxury",
+     "sub": "Cadillac CT5 or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 2 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "18-21 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/11-luxury.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Compact",
+     "sub": "Kia Soul or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Air Bag - Driver/Passenger/Side, Power Windows, Power Brakes, Power Steering, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 1 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "25-29 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/12-compact.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Convertible",
+     "sub": "Ford Mustang Convertible or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "4 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "2 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 1 Large, 1 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "18-21 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/13-convertible.webp",
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "SUVs and crossovers",
+   "sub": "Vehicle classes in the United States",
+   "items": [
+    {
+     "name": "Premium Elite SUV",
+     "sub": "Lincoln Navigator or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "7 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 2 Large, 3 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "11-16 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/14-premium-elite-suv.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Standard Recreational Vehicle",
+     "sub": "Ford Bronco or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 3 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "18-21 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/15-standard-recreational-ve.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Premium Crossover",
+     "sub": "Mercedes-Benz GLA 250 or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 2 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "20-26 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/16-premium-crossover.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Full-Size SUV",
+     "sub": "GMC Yukon Denali or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "7 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 2 Large, 3 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "14-19 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/17-full-size-suv.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Intermediate SUV",
+     "sub": "Mazda CX-50 or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Power Windows, Power Steering, Air Bag - Driver/Passenger/Side, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 1 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "20-26 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/18-intermediate-suv.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Standard SUV",
+     "sub": "Chevrolet Equinox or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera, Air Bag - Driver/Passenger/Side, Power Windows, Power Locks, Power Brakes",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 2 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "15-22 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/19-standard-suv.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Premium SUV",
+     "sub": "Ford Expedition Max or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "7 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 3 Large, 4 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "16-21"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/20-premium-suv.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Standard Elite SUV",
+     "sub": "Ford Explorer or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Bluetooth SYNC, Back-up Camera, Air Conditioning",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "7 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 2 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "15-20"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/21-standard-elite-suv.webp",
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Pickup trucks and vans",
+   "sub": "Vehicle classes in the United States",
+   "items": [
+    {
+     "name": "15-Passenger Van",
+     "sub": "Chevrolet Express 15-Passenger Van or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Bluetooth SYNC, Back-up Camera, Air Conditioning",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "15 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 1 Large, 1 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "15-16 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/22-15-passenger-van.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Midsize Pickup",
+     "sub": "Toyota Tacoma or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 5 Large, 0 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "15-20 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/23-midsize-pickup.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Full-Size Pickup",
+     "sub": "GMC Sierra or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 5 Large Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "14-19 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/24-full-size-pickup.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Minivan",
+     "sub": "Chrysler Pacifica or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "7 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 2 Large, 3 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "16-21 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/25-minivan.webp",
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Passenger Van",
+     "sub": "Ford Transit 12-Passenger Van RWD or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Rear Wheel Drive, Air Conditioning, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "12 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 3 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Fuel economy",
+       "value": "15-20 mpg"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/26-passenger-van.webp",
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Electric",
+   "sub": "Vehicle classes in the United States",
+   "items": [
+    {
+     "name": "Intermediate Electric",
+     "sub": "Kia Niro or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Bluetooth SYNC, Back-up Camera, Electric Vehicle",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 1 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Battery range",
+       "value": "259 MI"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/27-intermediate-electric.webp",
+     "tags": [
+      "Electric"
+     ],
+     "v": true
+    },
+    {
+     "name": "Full-Size Pickup Truck Electric",
+     "sub": "Ford Lightning or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Electric, Bluetooth SYNC, Back-up Camera",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 5 Large Suitcases"
+      },
+      {
+       "label": "Battery range",
+       "value": "230 miles"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/28-full-size-pickup-truck-e.webp",
+     "tags": [
+      "Electric"
+     ],
+     "v": true
+    },
+    {
+     "name": "Midsize Electric Long Range",
+     "sub": "Tesla Short Range Model 3 or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Air Conditioning, Power Windows, Bluetooth SYNC, Power Locks, Power Steering, Back-up Camera, Electric",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 1 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Battery range",
+       "value": "250 MI"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/29-midsize-electric-long-ra.webp",
+     "tags": [
+      "Electric"
+     ],
+     "v": true
+    },
+    {
+     "name": "Standard Elite Electric",
+     "sub": "Kia EV6 or Similar",
+     "price": "",
+     "per": "",
+     "desc": "Bluetooth SYNC, Back-up Camera, Air Conditioning, Electric",
+     "specs": [
+      {
+       "label": "Seats",
+       "value": "5 Seats"
+      },
+      {
+       "label": "Doors",
+       "value": "4 Doors"
+      },
+      {
+       "label": "Luggage",
+       "value": "Holds 1 Large, 2 Small Suitcases"
+      },
+      {
+       "label": "Battery range",
+       "value": "282 MI"
+      },
+      {
+       "label": "Transmission",
+       "value": "Automatic"
+      }
+     ],
+     "image": "/brandimg/avis/30-standard-elite-electric.webp",
+     "tags": [
+      "Electric"
+     ],
+     "v": true
+    }
+   ]
+  }
+ ],
+ "services": {
+  "title": "",
+  "items": []
+ },
+ "places": {
+  "title": "",
+  "items": []
+ },
+ "faq": {
+  "title": "Help",
+  "items": []
+ },
+ "enquiry": {
+  "title": "Reserve",
+  "sub": "Send your details to reserve this vehicle class.",
+  "cta": "Request reservation",
+  "fields": [
+   {
+    "label": "Pick-up location",
+    "placeholder": "Pick-up location",
+    "bind": "enq-loc"
+   },
+   {
+    "label": "Pick-up date",
+    "placeholder": "Pick-up date",
+    "bind": "enq-pick"
+   },
+   {
+    "label": "Drop-off date",
+    "placeholder": "Drop-off date",
+    "bind": "enq-drop"
+   },
+   {
+    "label": "Full name",
+    "placeholder": "Full name",
+    "bind": "enq-name"
+   },
+   {
+    "label": "Email address",
+    "placeholder": "Email address",
+    "bind": "enq-email"
+   }
+  ],
+  "note": "Payment and sign-in are switched off in this build."
+ },
+ "done": {
+  "title": "Reservation requested",
+  "sub": "We will confirm your vehicle."
+ },
+ "about": {
+  "title": "About Avis",
+  "body": "Avis has been a technology leader in the car rental industry for 50 years and counting.",
+  "points": []
+ },
+ "labels": {
+  "noun": "vehicle",
+  "saveCta": "Save",
+  "savedCta": "Saved",
+  "enquireCta": "Reserve",
+  "savedTitle": "Saved cars",
+  "emptySaved": "You have not saved any cars yet.",
+  "photoFit": "contain",
+  "browseTitle": "Avis Car Guide",
+  "specsTitle": "Vehicle details",
+  "descTitle": "Features"
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Car Guide (rendered)",
+    "url": "https://www.avis.com/en/cars/vehicles/us"
+   },
+   {
+    "what": "header logo, computed styles",
+    "url": "https://www.avis.com/en/cars/vehicles/us"
+   },
+   {
+    "what": "hero headline and sub: the page's own h1 and meta description, read live 2026-12-01",
+    "url": "https://www.avis.com/en/cars/vehicles/us"
+   },
+   {
+    "what": "About text: the 'We Try Harder' line on the About Avis page",
+    "url": "https://www.avis.com/en/about-avis"
+   }
+  ],
+  "missing": [
+   "prices: not published on the Car Guide",
+   "hero photo: none used",
+   "font Avis Sans: commercial typeface, no file shipped; Public Sans (OFL, unmodified) is the open stand-in named after it in the stack",
+   "hero photo and search form of the live home: hero photo not used (not sharp and text-free); our search card filters departments, it does not search the site",
+   "header nav labels with no screen in this build (hidden, not faked): Manage Booking, Business Rentals, Avis Preferred, Deals. Book opens the reservation request form (the live booking path /web/* is robots-disallowed)",
+   "photos: Mystery Car dropped, the site serves it only at 510x240; the other 30 use the site's largest rendition (/content/dam/cars/xl/, 660x440)"
+  ]
+ }
+}

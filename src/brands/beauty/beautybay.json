@@ -1,0 +1,2210 @@
+{
+  "id": "beautybay",
+  "domain": "beauty",
+  "name": "BEAUTY BAY",
+  "country": "United Kingdom",
+  "site": "https://www.beautybay.com/",
+  "blurb": "Makeup, skincare and haircare",
+  "currency": "USD",
+  "verified": "yes",
+  "note": "Names, USD prices, was-prices, ratings, descriptions and photos from beautybay.com category and product pages fetched on 2026-12-01 through the cloud browser (pages render client-side); logo is the site's own inline wordmark; company facts from theindustry.beauty.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#171714",
+    "mute": "#6d6d68",
+    "line": "#e8e8e4",
+    "card": "#ffffff",
+    "accent": "#171714",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#171714",
+    "heroBg": "#f3f1ec",
+    "heroInk": "#171714",
+    "deal": "#d4145a",
+    "stock": "#1e7e34",
+    "radius": "0px",
+    "font": "sans",
+    "caps": true,
+    "variant": "center",
+    "fontFamily": "Inter Tight",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/beautybay/Inter-Tight-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/beautybay/Inter-Tight-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "BEAUTY BAY",
+    "image": "/brandlogos/beautybay.svg"
+  },
+  "hero": {
+    "headline": "Explore your beauty obsessions",
+    "sub": "Makeup, skincare and more from the brands you love. Free shipping when you spend over $125.",
+    "cta": "Shop makeup",
+    "cta2": "About BEAUTY BAY"
+  },
+  "departments": [
+    {
+      "title": "Moisturisers",
+      "products": [
+        {
+          "name": "Colloidal Oatmeal + Oat Lipid Rich Moisturiser",
+          "brand": "By BEAUTY BAY",
+          "price": "$12.60",
+          "desc": "A deeply hydrating moisturiser. Make dehydrated skin a thing of the past thanks to the By BEAUTY BAY Jumbo Colloidal Oatmeal + Oat Lipid Rich Moisturiser. This nourishing hydrator sinks into the skin to nourish and replenish the complexion during the day or whilst you sleep.",
+          "v": true,
+          "image": "/brandimg/beautybay/moisturiser00.webp",
+          "url": "https://www.beautybay.com/p/beauty-bay/colloidal-oatmeal-oat-lipid-rich-moisturiser/200ml/",
+          "specs": [
+            [
+              "Brand",
+              "By BEAUTY BAY"
+            ],
+            [
+              "Size",
+              "200ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.6",
+          "ratingCount": "936"
+        },
+        {
+          "name": "The Super C Slayer Vitamin Enriched Priming Moisturiser",
+          "brand": "Glow Hub",
+          "price": "$16.25",
+          "desc": "A hydrating and brightening moisturiser. If you love the Scar Slayer Facial Serum from Glow Hub then this moisturiser is for you… Richly hydrating and glow enhancing, this vitamin C and tranexamic acid priming moisturiser instantly illuminates, tackles pigmentation and gives an energising burst of moisture. With shea butter, hyaluronic acid and vitamins B,C, and E, this moisturiser belongs in your skincare routine.",
+          "v": true,
+          "image": "/brandimg/beautybay/moisturiser22.webp",
+          "url": "https://www.beautybay.com/p/glow-hub/the-super-c-slayer-vitamin-enriched-priming-moisturiser/",
+          "specs": [
+            [
+              "Brand",
+              "Glow Hub"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.5",
+          "ratingCount": "24"
+        },
+        {
+          "name": "Replenishing Moisturizer",
+          "brand": "Rose Inc",
+          "price": "$39.90",
+          "desc": "A lightweight moisturiser that hydrates, smooths and restores a radiant, balanced complexion. Reset your skin with Replenishing Moisturiser from Rose Inc. Powered by microencapsulated technology, it releases a burst of hydration and active ingredients on application to leave skin calm, fresh and luminous. Niacinamide helps refine uneven tone, advanced peptides support elasticity, and vitamin C brightens, while the cooling, non-comedogenic cream-gel texture softens and plumps, perfectly prepping skin for makeup.",
+          "v": true,
+          "image": "/brandimg/beautybay/moisturiser29.webp",
+          "url": "https://www.beautybay.com/p/rose-inc/replenishing-moisturizer/",
+          "specs": [
+            [
+              "Brand",
+              "Rose Inc"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$61.50",
+          "discount": "-35%"
+        },
+        {
+          "name": "Water-Lock Gel Cream",
+          "brand": "Savaip",
+          "price": "$22.00",
+          "desc": "Thirsty skin, meet your match. This lightweight gel cream sinks in fast and leaves skin feeling cushioned, smooth and comfortable. The water light texture sits happily under makeup without pilling, so you can wear it morning and night. No heaviness, no greasy finish, just skin that feels properly quenched.",
+          "v": true,
+          "image": "/brandimg/beautybay/moisturiser34.webp",
+          "url": "https://www.beautybay.com/p/savaip/water-lock-gel-cream/",
+          "specs": [
+            [
+              "Brand",
+              "Savaip"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$31.50",
+          "discount": "-30%"
+        },
+        {
+          "name": "The Radiance Cream",
+          "brand": "Mademoiselle St Germain",
+          "price": "$64.25",
+          "desc": "Formulated with pure rosemary extract from the Potager du Roi at Versailles, the Radiance cream is the perfect moisturizer for preventing the signs of aging, or for urban use to combat environmental aggressors. It rebalances skin flora and boosts radiance. The extract of this rosemary is unique, as it has been specifically developed to adapt to the cream's formula. Its high concentration of active ingredients (2 times more concentrated than that of an ordinary plant) makes it a rare quality extract.",
+          "v": true,
+          "image": "/brandimg/beautybay/moisturiser46.webp",
+          "url": "https://www.beautybay.com/p/mademoiselle-st-germain/the-radiance-cream/",
+          "specs": [
+            [
+              "Brand",
+              "Mademoiselle St Germain"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "images": [
+            "/brandimg/beautybay/moisturiser46_1.webp"
+          ]
+        },
+        {
+          "name": "Rigenera Smoothing Anti-Wrinkle Cream Face And Neck",
+          "brand": "Collistar",
+          "price": "$96.50",
+          "desc": "Smoothing action to reduce wrinklesWith a single gesture, it reactivates cellular regenerationMelting texture for nourished, not weighed down skinFree from: silicones, ingredients of animal originDermatologically tested Inspired by the science of bioregeneration, it visibly reduces wrinkles and expression lines. With a single gesture, it promotes cellular regeneration and refines skin texture, enhancing firmness and uniformity.",
+          "v": true,
+          "image": "/brandimg/beautybay/moisturiser54.webp",
+          "url": "https://www.beautybay.com/p/collistar/rigenera-smoothing-anti-wrinkle-cream-face-and-neck/",
+          "specs": [
+            [
+              "Brand",
+              "Collistar"
+            ],
+            [
+              "Size",
+              "50ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "images": [
+            "/brandimg/beautybay/moisturiser54_1.webp"
+          ]
+        },
+        {
+          "name": "The Rich cream",
+          "brand": "Mademoiselle St Germain",
+          "price": "$73.75",
+          "desc": "Discover the essence of nature and French excellence with Mademoiselle Saint Germain's Rich Thyme Cream. Formulated with thyme with powerful antioxidant properties, harvested in the prestigious Potager du Roi in Versailles, this cream soothes, regenerates and repairs the epidermis, while offering optimal protection against external aggressions.",
+          "v": true,
+          "image": "/brandimg/beautybay/moisturiser57.webp",
+          "url": "https://www.beautybay.com/p/mademoiselle-st-germain/the-rich-cream/",
+          "specs": [
+            [
+              "Brand",
+              "Mademoiselle St Germain"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "images": [
+            "/brandimg/beautybay/moisturiser57_1.webp"
+          ]
+        },
+        {
+          "name": "Lift HD+ Lifting Firming Cream",
+          "brand": "Collistar",
+          "price": "$96.50",
+          "desc": "Lifting and firming actionWith a single gesture, it provides a visible lifting effectRich and melting textureFree from: silicones, ingredients of animal originDermatologically tested Details Developed to restore tone and firmness, it provides a visible lifting effect from the first applications. With one gesture, it smooths facial features and gives the skin a firm and compact texture.",
+          "v": true,
+          "image": "/brandimg/beautybay/moisturiser55.webp",
+          "url": "https://www.beautybay.com/p/collistar/lift-hd-lifting-firming-cream/",
+          "specs": [
+            [
+              "Brand",
+              "Collistar"
+            ],
+            [
+              "Size",
+              "50ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "images": [
+            "/brandimg/beautybay/moisturiser55_1.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Foundation",
+      "products": [
+        {
+          "name": "Glow Filter Complexion Skin Tint",
+          "brand": "By BEAUTY BAY",
+          "price": "$6.45",
+          "desc": "Dewy, sheer, and illuminating, give your skin a juicy glow-up with this lightweight base. Time to tick off those glass skin goals with the By BEAUTY BAY Glow Filter. With an easy-to-blend gel-like formula, it’s a multi-use must-have. No makeup day? Check. Under foundation as a primer? Check. On high-points as a highlighter? Check. Lightweight, sheer, and glowy, get ready for a flawless base and complexion pump after pump.",
+          "v": true,
+          "image": "/brandimg/beautybay/foundation00.webp",
+          "url": "https://www.beautybay.com/p/beauty-bay/glow-filter/bb101/",
+          "specs": [
+            [
+              "Brand",
+              "By BEAUTY BAY"
+            ],
+            [
+              "Size",
+              "30ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.5",
+          "ratingCount": "668",
+          "oldPrice": "$13.00",
+          "discount": "-50%"
+        },
+        {
+          "name": "Impeccable Blurring Matte Foundation",
+          "brand": "Anastasia Beverly Hills",
+          "price": "$45.50",
+          "desc": "A blurring, matte-finish foundation. Blurred base? The Anastasia Beverly Hills Impeccable Blurring Second Skin Matte Foundation has you covered. Harnessing the power of Precision Blur Technology, this foundation helps blur, smooth, and noticeably correct uneven tones, discolouration, redness, and breakouts. Weightless and water-based, this foundation blends effortlessly and doesn’t oxidise to deliver medium to full coverage with 12 hours of water-resistant, never-cakey wear.",
+          "v": true,
+          "image": "/brandimg/beautybay/foundation05.webp",
+          "url": "https://www.beautybay.com/p/anastasia-beverly-hills/impeccable-blurring-matte-foundation/shade-5-15n/",
+          "specs": [
+            [
+              "Brand",
+              "Anastasia Beverly Hills"
+            ],
+            [
+              "Size",
+              "35ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.2",
+          "ratingCount": "18"
+        },
+        {
+          "name": "Chroma Cover Foundation",
+          "brand": "BPerfect",
+          "price": "$11.60",
+          "desc": "A matte full coverage foundation. Combining flawless full coverage with flexible wear, let us introduce you to the bPerfect Chroma Cover Foundation. Packed with a skin-loving blend of hyaluronic acid and vitamin E plus concentrated pigments, this foundation delivers nothing but effortless blending and a seamless finish, with long lasting weightless power.",
+          "v": true,
+          "image": "/brandimg/beautybay/foundation10.webp",
+          "url": "https://www.beautybay.com/p/bperfect/chroma-cover-foundation/w13/",
+          "specs": [
+            [
+              "Brand",
+              "BPerfect"
+            ],
+            [
+              "Size",
+              "30ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.4",
+          "ratingCount": "135",
+          "oldPrice": "$23.25",
+          "discount": "-50%",
+          "images": [
+            "/brandimg/beautybay/foundation10_1.webp"
+          ]
+        },
+        {
+          "name": "Super Stay Lumi-Matte Foundation",
+          "brand": "Maybelline",
+          "price": "$15.00",
+          "desc": "A long-wear, matte foundation. For a foundation that lasts, you need the Maybelline Super Stay Lumi-Matte Foundation. Formulated with light wear technology, this amino acid-rich foundation offers buildable, medium-to-full coverage with a weightless feel and 30-hour wear. Offering a matte finish that has a diffused luminous glow, this waterproof and sweat-proof foundation applies effortlessly without transferring, caking, going patchy, or clogging the pores. You’re welcome.",
+          "v": true,
+          "image": "/brandimg/beautybay/foundation15.webp",
+          "url": "https://www.beautybay.com/p/maybelline/super-stay-lumi-matte-foundation/90/",
+          "specs": [
+            [
+              "Brand",
+              "Maybelline"
+            ],
+            [
+              "Size",
+              "35ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.6",
+          "ratingCount": "63"
+        },
+        {
+          "name": "Futurist SkinTint Serum Foundation SPF 20",
+          "brand": "Estée Lauder",
+          "price": "$28.60",
+          "desc": "A silky, skincare-infused serum foundation. With the look of a sheer, tinted skin tone perfector, but the skincare benefits of a powerful serum, the Estee Lauder Futurist SkinTint Serum Foundation SPF 20 belongs in your makeup routine. This serum foundation instantly creates an ultra-natural radiant finish with light coverage, that is sweat and humidity resistant, with 8 hours of non-streaking, creasing or caking staying power.",
+          "v": true,
+          "image": "/brandimg/beautybay/foundation16.webp",
+          "url": "https://www.beautybay.com/p/estee-lauder/futurist-skintint-serum-foundation-spf-20/9n1-ebony/",
+          "specs": [
+            [
+              "Brand",
+              "Estée Lauder"
+            ],
+            [
+              "Size",
+              "30ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$57.25",
+          "discount": "-50%"
+        },
+        {
+          "name": "Essential High Coverage Creme Foundation",
+          "brand": "Jouer Cosmetics",
+          "price": "$15.85",
+          "desc": "A full coverage foundation. Available in a large selection of colours, Essential High Coverage Crème Foundation is lightweight and long-wearing. Creating an airbrushed matte finish, apply evenly over the complexion to balance, conceal and minimise surface shine.",
+          "v": true,
+          "image": "/brandimg/beautybay/foundation21.webp",
+          "url": "https://www.beautybay.com/p/jouer-cosmetics/essential-high-coverage-creme-foundation/truffle/",
+          "specs": [
+            [
+              "Brand",
+              "Jouer Cosmetics"
+            ],
+            [
+              "Size",
+              "20ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "3.7",
+          "ratingCount": "223",
+          "oldPrice": "$39.75",
+          "discount": "-60%"
+        },
+        {
+          "name": "Tinted Cover",
+          "brand": "Nudestix",
+          "price": "$14.90",
+          "desc": "A lightweight, natural foundation. Looking for your skin but better? Introducing the Nudestix Tinted Cover foundation, a lightweight, natural foundation that looks and feels like skin. This liquid foundation seamlessly blends onto the skin to help even skin tone, cover blemishes, and smooth out lines, without looking heavy or un-natural. Enriched with skin-loving ingredients, this is the skin saviour your makeup bag needs.",
+          "v": true,
+          "image": "/brandimg/beautybay/foundation32.webp",
+          "url": "https://www.beautybay.com/p/nudestix/tinted-cover/nude-75/",
+          "specs": [
+            [
+              "Brand",
+              "Nudestix"
+            ],
+            [
+              "Size",
+              "25ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$37.25",
+          "discount": "-60%",
+          "images": [
+            "/brandimg/beautybay/foundation32_1.webp",
+            "/brandimg/beautybay/foundation32_2.webp"
+          ]
+        },
+        {
+          "name": "Anti-Blemish Solutions Liquid Makeup",
+          "brand": "Clinique",
+          "price": "$21.85",
+          "desc": "An oil-free foundation. Clear and cover the look of imperfections with the Clinique Anti-Blemish Solutions Liquid Makeup. Powered by breakout-friendly salicylic acid and soothing lactobacillus ferment, this oil-free foundation works to immediately blur the look of pores and breakouts with medium, but buildable, coverage and a natural matte finish.",
+          "v": true,
+          "image": "/brandimg/beautybay/foundation33.webp",
+          "url": "https://www.beautybay.com/p/clinique/anti-blemish-solutions-liquid-makeup/cn-90-sand/",
+          "specs": [
+            [
+              "Brand",
+              "Clinique"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$43.75",
+          "discount": "-50%",
+          "images": [
+            "/brandimg/beautybay/foundation33_1.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mascara",
+      "products": [
+        {
+          "name": "High-Key Volume Mascara",
+          "brand": "By BEAUTY BAY",
+          "price": "$11.25",
+          "desc": "An instantly volumising and lengthening mascara. Take your lashes to new heights with the By BEAUTY BAY High-Key Volume Mascara. Designed to create instant volume and length for a panoramic effect, this mascara grips onto each and every lash for an evenly distributed, faux-lash effect.",
+          "v": true,
+          "image": "/brandimg/beautybay/mascara00.webp",
+          "url": "https://www.beautybay.com/p/beauty-bay/high-key-volume-mascara/",
+          "specs": [
+            [
+              "Brand",
+              "By BEAUTY BAY"
+            ],
+            [
+              "Size",
+              "13ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.5",
+          "ratingCount": "610",
+          "oldPrice": "$15.00",
+          "discount": "-25%"
+        },
+        {
+          "name": "Lash Sensational Mascara",
+          "brand": "Maybelline",
+          "price": "$11.50",
+          "desc": "A volumising mascara. Discover your next must-have mascara and one of Maybelline’s most iconic beauty staples. The Lash Sensation Mascara is designed to create longer, thicker lashes in seconds with all the intensity that your lashes deserve. The applicator brush has six lengths are bristles to capture the tiniest of lashes, even ones you didn’t know you had! Lashes are left with intense volume, a defined finish, and a multiplied lash look.",
+          "v": true,
+          "image": "/brandimg/beautybay/mascara04.webp",
+          "url": "https://www.beautybay.com/p/maybelline/lash-sensational-mascara/",
+          "specs": [
+            [
+              "Brand",
+              "Maybelline"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.5",
+          "ratingCount": "92",
+          "images": [
+            "/brandimg/beautybay/mascara04_1.webp"
+          ]
+        },
+        {
+          "name": "Triple Threat Mascara",
+          "brand": "ICONIC London",
+          "price": "$25.75",
+          "desc": "An intensely black volumising, lengthening, and lifting mascara. Fed up with falsies? Introducing the ICONIC London Triple Threat Mascara. This ultra-black volumising, lengthening, and lifting mascara provides an all day and night long look that lasts, with a slim brush that allows for easy use to create an instant smouldering, fuller, and fluttery looking lash. Lead the way with your lashes!",
+          "v": true,
+          "image": "/brandimg/beautybay/mascara06.webp",
+          "url": "https://www.beautybay.com/p/iconic-london/triple-threat-mascara/triple-threat-mascara/",
+          "specs": [
+            [
+              "Brand",
+              "ICONIC London"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "images": [
+            "/brandimg/beautybay/mascara06_1.webp"
+          ]
+        },
+        {
+          "name": "Lash Sculpt Mascara Mini",
+          "brand": "Anastasia Beverly Hills",
+          "price": "$16.25",
+          "desc": "A mini lengthening and volumising mascara. Embrace the extension-effect with the Anastasia Beverly Hills Lash Sculpt Mascara Mini. Designed to add length and volume to the lashes, this mascara lets you fake the falsie look with a flake-free, clump-free, and smudge-proof formula. A tapered wand allows you to sculpt, stretch and separate your lashes with each stroke, to mimic the thickness of lash extensions. Haul it ASAP.",
+          "v": true,
+          "image": "/brandimg/beautybay/mascara09.webp",
+          "url": "https://www.beautybay.com/p/anastasia-beverly-hills/lash-sculpt-mascara-mini/",
+          "specs": [
+            [
+              "Brand",
+              "Anastasia Beverly Hills"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ]
+        },
+        {
+          "name": "Length & Curl Mascara Black",
+          "brand": "Nanolash",
+          "price": "$23.90",
+          "desc": "A lengthening and curling mascara. Achieve lifted and perfectly curled lashes with the Nanolash Length&Curl Mascara. After just one coat, this mascara leaves the lashes lifted and curled with maintained shape during the day without going straight again, crumbling, or flaking. This formula offers impressive resistance to moisture and other variable weather conditions to ensure your makeup looks on point for hours - no touch-ups needed.",
+          "v": true,
+          "image": "/brandimg/beautybay/mascara12.webp",
+          "url": "https://www.beautybay.com/p/nanolash/length-and-curl-mascara-black/",
+          "specs": [
+            [
+              "Brand",
+              "Nanolash"
+            ],
+            [
+              "Size",
+              "10ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$30.25",
+          "discount": "-21%"
+        },
+        {
+          "name": "Babe Lash 4 Real Mascara",
+          "brand": "Babe Original",
+          "price": "$11.35",
+          "desc": "A lengthening mascara. Take your lash looks to new lengths with the Babe Original Babe Lash 4 Real Mascara. Featuring a micro-fine bristle brush, this mascara’s ultra-black and buildable formula can be combed through the lashes for length and weightless volume with a flexible and defined finish. Combining rejuvenating ingredients like shea butter with phyto stem cells, this lash-loving mascara nourishes, renews, and gradually beautifies for great lashes that speak volumes.",
+          "v": true,
+          "image": "/brandimg/beautybay/mascara17.webp",
+          "url": "https://www.beautybay.com/p/babe-original/babe-lash-4-real-mascara/",
+          "specs": [
+            [
+              "Brand",
+              "Babe Original"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$16.25",
+          "discount": "-30%",
+          "images": [
+            "/brandimg/beautybay/mascara17_1.webp"
+          ]
+        },
+        {
+          "name": "Impeccabile Mascara Waterproof - Black",
+          "brand": "Collistar",
+          "price": "$41.00",
+          "desc": "From Collistar Clean Research® comes Impeccabile Mascara, Collistar’s first mascara that delivers volume, length, definition, and curl.Now, with the new Waterproof version , you’ll be Impeccabile in every situation.",
+          "v": true,
+          "image": "/brandimg/beautybay/mascara20.webp",
+          "url": "https://www.beautybay.com/p/collistar/impeccabile-mascara-waterproof-black/",
+          "specs": [
+            [
+              "Brand",
+              "Collistar"
+            ],
+            [
+              "Size",
+              "12ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ]
+        },
+        {
+          "name": "Lash Lacquer",
+          "brand": "Made By Mitchell",
+          "price": "$9.45",
+          "desc": "A lengthening mascara. Secure longer-looking lashes with Made By Mitchell’s Lash Lacquer. Designed to help you achieve show-stopping lashes, this mascara’s high-performance formula saturates the lashes to separate them and add long-lasting length for full and fluttery lashes. Haul it and love it!",
+          "v": true,
+          "image": "/brandimg/beautybay/mascara05.webp",
+          "url": "https://www.beautybay.com/p/made-by-mitchell/lash-lacquer/brown/",
+          "specs": [
+            [
+              "Brand",
+              "Made By Mitchell"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.0",
+          "ratingCount": "72",
+          "oldPrice": "$13.50",
+          "discount": "-30%",
+          "images": [
+            "/brandimg/beautybay/mascara05_1.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Eyeshadow",
+      "products": [
+        {
+          "name": "Mini Charms 9 Colour Palette",
+          "brand": "By BEAUTY BAY",
+          "price": "$11.90",
+          "desc": "Go beyond with our first ever full shimmer palette, packed with nine constellation-inspired shades. Step into starry-eyed with the By BEAUTY BAY Mini Charms Colour Palette. Glowing with nine full opalescent shimmer shades, launch into celestial tones of ethereal blue, duochrome gold, galaxy-inspired pink, and more. Explore our white shimmer hero hue, Milky Way, that will be your new party makeup go-to.",
+          "v": true,
+          "image": "/brandimg/beautybay/eyeshadow01.webp",
+          "url": "https://www.beautybay.com/p/beauty-bay/mini-charms-9-colour-palette/",
+          "specs": [
+            [
+              "Brand",
+              "By BEAUTY BAY"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.8",
+          "ratingCount": "407",
+          "oldPrice": "$14.00",
+          "discount": "-15%"
+        },
+        {
+          "name": "Rich 42 Colour Palette",
+          "brand": "By BEAUTY BAY",
+          "price": "$28.85",
+          "desc": "A collection of forty-two rich-toned eyeshadows. Are you ready to give your looks a lavish touch? With 42 rich and luxurious warm browns, deep plums, and golden shimmer and matte shades to indulge in, the Rich Palette is here to help you create soft glam looks with a difference. Made using By BEAUTY BAY’s signature formula, each shade offers effortless blendability, epic pigment payoff, and major staying power. Palette Contains:",
+          "v": true,
+          "image": "/brandimg/beautybay/eyeshadow02.webp",
+          "url": "https://www.beautybay.com/p/beauty-bay/rich-42-colour-palette/",
+          "specs": [
+            [
+              "Brand",
+              "By BEAUTY BAY"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.9",
+          "ratingCount": "1000",
+          "oldPrice": "$33.95",
+          "discount": "-15%"
+        },
+        {
+          "name": "Forever Flawless Doe Eyes Palette",
+          "brand": "Makeup Revolution",
+          "price": "$14.00",
+          "desc": "A warm, wearable palette designed for effortless definition and everyday elevation. Inspired by soft-focus beauty and natural warmth, Doe Eyes combines creamy mattes with glowing shimmer finishes to create flattering neutral looks with depth and dimension. From subtle everyday definition to rich, cozy glam, these versatile shades blend seamlessly to create your perfect eye look. Warm neutral tones - Flattering shades designed for every day",
+          "v": true,
+          "image": "/brandimg/beautybay/eyeshadow11.webp",
+          "url": "https://www.beautybay.com/p/makeup-revolution/forever-flawless-doe-eyes-palette/",
+          "specs": [
+            [
+              "Brand",
+              "Makeup Revolution"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "images": [
+            "/brandimg/beautybay/eyeshadow11_1.webp",
+            "/brandimg/beautybay/eyeshadow11_2.webp"
+          ]
+        },
+        {
+          "name": "Dusky Neutral 20 Colour Palette",
+          "brand": "By BEAUTY BAY",
+          "price": "$18.90",
+          "desc": "A seasonal 20-shade palette of buttery neutrals, electric pinks, and dreamy purples. Meet the new-generation neutrals with the limited edition By BEAUTY BAY Dusky Neutral 20 Colour Palette. Packed with 20 matte, shimmer, and multi-fleck shades, it pairs soft, buttery neutrals with unexpected pops of electric pink and dreamy purple. Keep things low-key with velvety mattes for everyday definition, or dial it up with light-catching shimmers and shifting duochromes that glow from every angle.",
+          "v": true,
+          "image": "/brandimg/beautybay/eyeshadow12.webp",
+          "url": "https://www.beautybay.com/p/beauty-bay/dusky-neutral-20-colour-palette/",
+          "specs": [
+            [
+              "Brand",
+              "By BEAUTY BAY"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$21.00",
+          "discount": "-10%"
+        },
+        {
+          "name": "Mini Spice Palette",
+          "brand": "Anastasia Beverly Hills",
+          "price": "$35.00",
+          "desc": "A mini nine-pan eyeshadow palette. Add a spicey but oh-so-sultry touch to your glam with the Anastasia Beverly Hills Mini Spice Palette. Inside you’ll find a solid assortment of eyeshadows in versatile hues ranging from warm-toned neutrals to bold golds in powerfully pigmented and easy-to-blend formulas. Offering an impressive selection of buttery matte and mesmerising metallic finishes, this mini but mighty palette is a must for creating striking eyeshadow looks from subtle to dramatic.",
+          "v": true,
+          "image": "/brandimg/beautybay/eyeshadow32.webp",
+          "url": "https://www.beautybay.com/p/anastasia-beverly-hills/mini-spice-palette/",
+          "specs": [
+            [
+              "Brand",
+              "Anastasia Beverly Hills"
+            ],
+            [
+              "Size",
+              "7.56g"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.8",
+          "ratingCount": "26",
+          "images": [
+            "/brandimg/beautybay/eyeshadow32_1.webp",
+            "/brandimg/beautybay/eyeshadow32_2.webp"
+          ]
+        },
+        {
+          "name": "Fantasy Palette Vol. II",
+          "brand": "Dragun Beauty",
+          "price": "$9.80",
+          "desc": "A five-shade eyeshadow palette. Expand your Dragun Beauty collection with the Fantasy Palette in Vol. II Midnight. With pigmented colour pay off and a mix of vibrant matte and shimmer shades in the iconic Dragun Egg shapes pans, this palette ticks all the boxes for us. Made up of five eyeshadows, in buttery rich green and blue shades (with a hint of peachy nude), this palette is everything you need to create your next fantasy look. Palette includes:",
+          "v": true,
+          "image": "/brandimg/beautybay/eyeshadow37.webp",
+          "url": "https://www.beautybay.com/p/dragun-beauty/fantasy-palette-vol-ii/",
+          "specs": [
+            [
+              "Brand",
+              "Dragun Beauty"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$28.00",
+          "discount": "-65%",
+          "images": [
+            "/brandimg/beautybay/eyeshadow37_1.webp",
+            "/brandimg/beautybay/eyeshadow37_2.webp"
+          ]
+        },
+        {
+          "name": "Warm Neutrals Eyeshadow Palette",
+          "brand": "Sigma Beauty",
+          "price": "$46.65",
+          "desc": "A 14-shade eyeshadow palette. Warm up your neural looks and take your everyday vibes to another level with Sigma Beauty’s Warm Neutrals Eyeshadow Palette. With 14 rich, warm hues in a long-lasting buttery formula, the palette is perfect for creating those soft glam looks. Featuring matte, frost, shimmer, metallic, and glitter finishes, the palette has everything from basic hues to bold shades for the ultimate luxe vibes. Palette Includes:",
+          "v": true,
+          "image": "/brandimg/beautybay/eyeshadow41.webp",
+          "url": "https://www.beautybay.com/p/sigma-beauty/warm-neutrals-eyeshadow-palette/",
+          "specs": [
+            [
+              "Brand",
+              "Sigma Beauty"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$62.25",
+          "discount": "-25%",
+          "images": [
+            "/brandimg/beautybay/eyeshadow41_1.webp",
+            "/brandimg/beautybay/eyeshadow41_2.webp"
+          ]
+        },
+        {
+          "name": "Colour Case Cosmetic Paint Palette The Essentials",
+          "brand": "Made By Mitchell",
+          "price": "$26.60",
+          "desc": "A 12-pot paint palette and spatula brush. Mix and match your makeup with the Made By Mitchell Colour Case Cosmetics Paint Palette The Essentials. This 12-pot paint palette of multi-use cream formulas is guaranteed to take your kit to the next level, with all shades able to stand alone or be mixed together to create endless shade possibilities, all that dry matte onto the skin. Get ready to blend, buff, and build depth! Shades Included:",
+          "v": true,
+          "image": "/brandimg/beautybay/eyeshadow33.webp",
+          "url": "https://www.beautybay.com/p/made-by-mitchell/colour-case-cosmetic-paint-palette-the-essentials/",
+          "specs": [
+            [
+              "Brand",
+              "Made By Mitchell"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.6",
+          "ratingCount": "448",
+          "oldPrice": "$38.00",
+          "discount": "-30%",
+          "images": [
+            "/brandimg/beautybay/eyeshadow33_1.webp",
+            "/brandimg/beautybay/eyeshadow33_2.webp",
+            "/brandimg/beautybay/eyeshadow33_3.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Blush",
+      "products": [
+        {
+          "name": "Layer Up Blush Duo",
+          "brand": "By BEAUTY BAY",
+          "price": "$10.40",
+          "desc": "A soft-focus powder and cream blush duo. Dewy. Seamless. Buildable. Create your most flawless, freshest flush with the By BEAUTY BAY Layer Up Blush Duo. Available in six luxe shade pairings, each duo features a silky powder blush and a complementary cream blush that can be worn together or solo for endless looks. The weightless powder sweeps effortlessly over the skin for a smooth, soft-focus finish, while the cream melts in to add radiance and dewy definition.",
+          "v": true,
+          "image": "/brandimg/beautybay/blushers00.webp",
+          "url": "https://www.beautybay.com/p/beauty-bay/layer-up-blush-duo/peachy-keen/",
+          "specs": [
+            [
+              "Brand",
+              "By BEAUTY BAY"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.6",
+          "ratingCount": "58",
+          "oldPrice": "$16.00",
+          "discount": "-35%"
+        },
+        {
+          "name": "Blursh Liquid Blusher",
+          "brand": "Made By Mitchell",
+          "price": "$11.00",
+          "desc": "A multi-use liquid blusher. Keep it cute and cheeky when it comes to your blush looks with the Made By Mitchell Blursh Liquid Blush. Offering versatile wear, this blush’s pigment-packed, liquid-to-powder formula can be worn for a sheer wash of colour on the cheeks, layered for a more intense effect, or even used as a liquid lip. Your blush looks just got so much bolder.",
+          "v": true,
+          "image": "/brandimg/beautybay/blushers03.webp",
+          "url": "https://www.beautybay.com/p/made-by-mitchell/blursh-liquid-blusher/sweet-cheeks/",
+          "specs": [
+            [
+              "Brand",
+              "Made By Mitchell"
+            ],
+            [
+              "Size",
+              "6ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.5",
+          "ratingCount": "1485",
+          "oldPrice": "$15.75",
+          "discount": "-30%",
+          "images": [
+            "/brandimg/beautybay/blushers03_1.webp"
+          ]
+        },
+        {
+          "name": "Yummy Skin Blurring Balm Powder Flushed",
+          "brand": "Danessa Myricks Beauty",
+          "price": "$27.60",
+          "desc": "A blurring balm to powder colour for cheeks and lips. Create the perfect flush of colour with the Danessa Myricks Beauty Yummy Skin Blurring Balm Powder Flushed. Formulated with Swedish Upsalite technology, this innovative powder absorbs oil, reduces texture, and smooths and blurs the skin upon application. Designed for versatile wear, this balm-to-powder formula offers the lips and cheeks a buildable and blendable flush of colour with a matte finish and long-lasting hydration.",
+          "v": true,
+          "image": "/brandimg/beautybay/blushers08.webp",
+          "url": "https://www.beautybay.com/p/danessa-myricks-beauty/yummy-skin-blurring-balm-powder-flushed/rose-n-brunch/",
+          "specs": [
+            [
+              "Brand",
+              "Danessa Myricks Beauty"
+            ],
+            [
+              "Size",
+              "6g"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.8",
+          "ratingCount": "229",
+          "oldPrice": "$34.50",
+          "discount": "-20%",
+          "images": [
+            "/brandimg/beautybay/blushers08_2.webp"
+          ]
+        },
+        {
+          "name": "Weightless Wonder Stay Bouncy Blush",
+          "brand": "The Beauty Crop",
+          "price": "$11.50",
+          "desc": "A velvety, buildable and lightweight blush with a springy texture that blends like a cream and sets to a blurred-matte. The formula melts seamlessly into the skin without settling into fine lines, emphasising texture, or drying skin. It gives cheeks an airy, cloud-like touch of colour with a smooth, blurred-matte finish.",
+          "v": true,
+          "image": "/brandimg/beautybay/blushers11.webp",
+          "url": "https://www.beautybay.com/p/the-beauty-crop/weightless-wonder-stay-bouncy-blush/nude-attitude/",
+          "specs": [
+            [
+              "Brand",
+              "The Beauty Crop"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ]
+        },
+        {
+          "name": "Magic Candy Liquid Blush",
+          "brand": "Jeffree Star Cosmetics",
+          "price": "$15.75",
+          "desc": "A liquid blush. Satisfy your sweet tooth with the Jeffree Star Cosmetics Magic Candy Liquid Blush. This delicious, highly pigmented liquid blush melts effortlessly into your skin and dries down to a blurred, satin-matte finish, giving you that long-lasting, iconic hue of colour you’ve been looking for.",
+          "v": true,
+          "image": "/brandimg/beautybay/blushers14.webp",
+          "url": "https://www.beautybay.com/p/jeffree-star-cosmetics/magic-candy-liquid-blush/candy-petals/",
+          "specs": [
+            [
+              "Brand",
+              "Jeffree Star Cosmetics"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.7",
+          "ratingCount": "17",
+          "oldPrice": "$31.50",
+          "discount": "-50%",
+          "images": [
+            "/brandimg/beautybay/blushers14_1.webp"
+          ]
+        },
+        {
+          "name": "Nudies Blush",
+          "brand": "Nudestix",
+          "price": "$28.00",
+          "desc": "A matte blusher stick. Take your makeup looks to the next level with the Nudestix Nudies Blush. Changing the way you see makeup, Nudestix have created the perfect stick blusher for you to add to your collection. The soft, cream blush has a buildable formula that can be used on the cheeks, eyes, and lips for a sheer wash of colour or vivid pop of blush. The dual-ended stick includes the cream blush on one end and a blending brush on the other, making this the makeup must-have for on-the-go.",
+          "v": true,
+          "image": "/brandimg/beautybay/blushers21.webp",
+          "url": "https://www.beautybay.com/p/nudestix/nudies-blush/bare-back/",
+          "specs": [
+            [
+              "Brand",
+              "Nudestix"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.4",
+          "ratingCount": "51",
+          "images": [
+            "/brandimg/beautybay/blushers21_1.webp",
+            "/brandimg/beautybay/blushers21_2.webp",
+            "/brandimg/beautybay/blushers21_3.webp"
+          ]
+        },
+        {
+          "name": "Face Bond Blush",
+          "brand": "Urban Decay",
+          "price": "$15.10",
+          "desc": "A waterproof, blurring matte blush. Meet the blush that won’t budge. Urban Decay’s Face Bond Long-Lasting Blush Suede delivers a vibrant flush with waterproof, sweatproof staying power. Its innovative oil-in-powder formula fuses seamlessly with skin for a weightless, breathable feel and a blurred-matte finish that stays true all day. Micro-milled pigments glide on soft as suede, smoothing skin texture while locking in rich, buildable color that won’t fade, cake, or settle into fine lines.",
+          "v": true,
+          "image": "/brandimg/beautybay/blushers26.webp",
+          "url": "https://www.beautybay.com/p/urban-decay/face-bond-blush/sunset-vine/",
+          "specs": [
+            [
+              "Brand",
+              "Urban Decay"
+            ],
+            [
+              "Size",
+              "6g"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$30.25",
+          "discount": "-50%",
+          "images": [
+            "/brandimg/beautybay/blushers26_1.webp"
+          ]
+        },
+        {
+          "name": "The Blush - Creamy Magic 03",
+          "brand": "Nabilla Beauty",
+          "price": "$19.75",
+          "desc": "This cream blush, in its elegant pearly white case, enhances your beauty with a natural and long-lasting glow. Main features: Warm Coral Shade: Brightens your cheeks, eyelids and lips for a fresh, glowing look. Creamy and melting texture: Glides over the skin for a soft and luminous finish.",
+          "v": true,
+          "image": "/brandimg/beautybay/blushers42.webp",
+          "url": "https://www.beautybay.com/p/nabilla-beauty/the-blush-creamy-magic-03/",
+          "specs": [
+            [
+              "Brand",
+              "Nabilla Beauty"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "images": [
+            "/brandimg/beautybay/blushers42_2.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Lip tints",
+      "products": [
+        {
+          "name": "All Hours Lip Stain",
+          "brand": "By BEAUTY BAY",
+          "price": "$9.00",
+          "desc": "Lock in your lip look with this buildable, no-fuss, long-wearing lip stain. Take your lip look from day to play with the By BEAUTY BAY All Hours Lip Stain. Perfect for beach days, bar nights, and everything in between, this buildable, wearable lip stain formula delivers a natural-looking tint that stays put. Just swipe on as either a full lip tint or liner, let it set for 30 seconds, then blot away for a soft, just-bitten flush - no touch-ups needed.",
+          "v": true,
+          "image": "/brandimg/beautybay/lip00.webp",
+          "url": "https://www.beautybay.com/p/beauty-bay/all-hours-lip-stain/crush/",
+          "specs": [
+            [
+              "Brand",
+              "By BEAUTY BAY"
+            ],
+            [
+              "Size",
+              "3ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.4",
+          "ratingCount": "87",
+          "oldPrice": "$12.00",
+          "discount": "-25%"
+        },
+        {
+          "name": "Dewy Hint Lip Tint",
+          "brand": "By BEAUTY BAY",
+          "price": "$7.70",
+          "desc": "A lip tint that hydrates the lips. Give your lips the ultimate nourishing and long-lasting treat with the By BEAUTY BAY Dewy Hint Lip Tint. Infused with a blend of hyaluronic acid, seaweed, and Irish moss, this lip tint is designed to hydrate and softly colour the lips. With a weightless, balm-like texture, prepare for a smooth and glossy application that leaves a subtle tint. We've given our By BEAUTY BAY range a glow-up with new packaging, so you might know this product as our Hydrating Lip Tint.",
+          "v": true,
+          "image": "/brandimg/beautybay/lip01.webp",
+          "url": "https://www.beautybay.com/p/beauty-bay/dewy-hint-lip-tint/slippers/",
+          "specs": [
+            [
+              "Brand",
+              "By BEAUTY BAY"
+            ],
+            [
+              "Size",
+              "5ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.2",
+          "ratingCount": "111"
+        },
+        {
+          "name": "Lip Shift Ink Peel Off Lipliner Stain",
+          "brand": "Makeup Revolution",
+          "price": "$8.00",
+          "desc": "A peel-off lip liner stain. Give your lips a lasting tint with The Beauty Crop Lip Shift Peel Off Lip Liner Stain. This innovative tattoo-effect liner delivers all-day colour and a natural matte finish for a defined lip look, taking you from day to night. With an easy-to-use duo application, it’s never been easier to keep your liner locked.",
+          "v": true,
+          "image": "/brandimg/beautybay/lip04.webp",
+          "url": "https://www.beautybay.com/p/makeup-revolution/lip-shift-ink-peel-off-lipliner-stain/espress-oh/",
+          "specs": [
+            [
+              "Brand",
+              "Makeup Revolution"
+            ],
+            [
+              "Size",
+              "1.8ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "3.5",
+          "ratingCount": "11",
+          "images": [
+            "/brandimg/beautybay/lip04_1.webp"
+          ]
+        },
+        {
+          "name": "Peptide Glaze Tinted Lip Serum",
+          "brand": "Makeup Revolution",
+          "price": "$5.75",
+          "desc": "Glossy lips, but make them work harder. This peptide infused lip serum drenches your lips in a glassy glaze of sheer, juicy colour while leaving them feeling soft, smooth and comfortable. No stickiness, no heaviness, just a cushiony wash of shine you can wear alone or layered over your favourite lip liner. Available in six snackable shades, so there's a glaze for every mood.",
+          "v": true,
+          "image": "/brandimg/beautybay/lip06.webp",
+          "url": "https://www.beautybay.com/p/makeup-revolution/peptide-glaze-tinted-lip-serum/strawberries-and-cream/",
+          "specs": [
+            [
+              "Brand",
+              "Makeup Revolution"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "images": [
+            "/brandimg/beautybay/lip06_1.webp"
+          ]
+        },
+        {
+          "name": "Dewy Hint Lip Tint Duo - Love & Slippers",
+          "brand": "By BEAUTY BAY",
+          "price": "$14.60",
+          "desc": "A lip tint duo that hydrates the lips. Give your lips the ultimate nourishing and long-lasting treat with the By BEAUTY BAY Dewy Hint Lip Tint Duo. Infused with a blend of hyaluronic acid, seaweed, and Irish moss, this lip tint is designed to hydrate and softly colour the lips. With a weightless, balm-like texture, prepare for a smooth and glossy application that leaves a subtle tint.",
+          "v": true,
+          "image": "/brandimg/beautybay/lip07.webp",
+          "url": "https://www.beautybay.com/p/beauty-bay/dewy-hint-lip-tint-duo-love-and-slippers/",
+          "specs": [
+            [
+              "Brand",
+              "By BEAUTY BAY"
+            ],
+            [
+              "Size",
+              "5ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.3",
+          "ratingCount": "51",
+          "oldPrice": "$16.25",
+          "discount": "-10%"
+        },
+        {
+          "name": "Smoothie Stain Lip & Cheek Tint",
+          "brand": "Made By Mitchell",
+          "price": "$9.45",
+          "desc": "A cream cheek and lip tint. Create monochromatic looks using the Made By Mitchell Smoothie Stain. Available in an array of shades, this matte formula can be patted on with your fingers, a brush, or sponge to leave the cheeks or lips with a tint.",
+          "v": true,
+          "image": "/brandimg/beautybay/lip09.webp",
+          "url": "https://www.beautybay.com/p/made-by-mitchell/smoothie-stain-lip-and-cheek-tint/diary-queen/",
+          "specs": [
+            [
+              "Brand",
+              "Made By Mitchell"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$13.50",
+          "discount": "-30%",
+          "images": [
+            "/brandimg/beautybay/lip09_1.webp"
+          ]
+        },
+        {
+          "name": "Weightless Wonder Line It Up Line & Peel Lip Stain Trio",
+          "brand": "The Beauty Crop",
+          "price": "$17.50",
+          "desc": "A set of three lip stains. Upgrade your lip combos with The Beauty Crop Weightless Wonder Line It Up Line & Peel Lip Stain Trio. This trio of bestselling Line & Peel Lip Stain Liners features the shades Locked In, High Key, and Bold Move. The lightweight formula sculpts, defines, and tints lips in one easy step, using a fine-tip silicone applicator for precise application. Smudge-proof and long-wearing, it sets into a lasting tint that stays put throughout the day.",
+          "v": true,
+          "image": "/brandimg/beautybay/lip10.webp",
+          "url": "https://www.beautybay.com/p/the-beauty-crop/weightless-wonder-line-it-up-line-and-peel-lip-stain-trio/",
+          "specs": [
+            [
+              "Brand",
+              "The Beauty Crop"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ]
+        },
+        {
+          "name": "Benetint Cheek & Lip stain Red",
+          "brand": "Benefit Cosmetics",
+          "price": "$22.00",
+          "desc": "The cult rose tinted stain that gives you a flush you can build. Benetint sweeps onto cheeks and lips in a sheer wash of colour, then layers up as far as you want to take it. The lightweight liquid melts into skin rather than sitting on top of it, so the finish looks like it came from you. One for your bag, your desk and your bedside table.",
+          "v": true,
+          "image": "/brandimg/beautybay/lip12.webp",
+          "url": "https://www.beautybay.com/p/benefit-cosmetics/benetint-cheek-and-lip-stain-red/",
+          "specs": [
+            [
+              "Brand",
+              "Benefit Cosmetics"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$27.50",
+          "discount": "-20%"
+        }
+      ]
+    },
+    {
+      "title": "Sun care",
+      "products": [
+        {
+          "name": "Sun Silk Face Cream SPF30",
+          "brand": "Glow Hub",
+          "price": "$14.00",
+          "desc": "A daily SPF30 face cream. Keep your skin happy and healthy on the daily with the Glow Hub Sun Silk Face Cream SPF30. Lightweight, silky and with no white cast, this dewy daily SPF helps to protect your skin from harmful UVA/UVB rays with broad spectrum SPF30 protection. The vitamin E and green tea enriched formula sinks into the skin fast, without clogging the pores or feeling greasy, for nothing but radiant protection all day long.",
+          "v": true,
+          "image": "/brandimg/beautybay/spf04.webp",
+          "url": "https://www.beautybay.com/p/glow-hub/sun-silk-face-cream-spf30/",
+          "specs": [
+            [
+              "Brand",
+              "Glow Hub"
+            ],
+            [
+              "Size",
+              "50ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.6",
+          "ratingCount": "56",
+          "images": [
+            "/brandimg/beautybay/spf04_1.webp"
+          ]
+        },
+        {
+          "name": "Sun Stick SPF 50+",
+          "brand": "Embryolisse",
+          "price": "$19.75",
+          "desc": "A waterproof sun stick with SPF 50+. Say no to sun damage with the Embryolisse Sun Stick SPF 50+. Infused with antioxidant roucou oil, this waterproof sun stick gives skin an instant healthy glow without any white streaks. Make way for sunkissed, never sunburnt skin.",
+          "v": true,
+          "image": "/brandimg/beautybay/spf05.webp",
+          "url": "https://www.beautybay.com/p/embryolisse/sun-stick-spf-50/",
+          "specs": [
+            [
+              "Brand",
+              "Embryolisse"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ]
+        },
+        {
+          "name": "Tinted Sunsilk SPF 30",
+          "brand": "Glow Hub",
+          "price": "$8.10",
+          "desc": "A lightweight, SPF and skin tint hybrid. Keep your skin sunkissed and safe with the Glow Hub Tinted Sunsilk SPF 30. With a lightweight, serum-like consistency, this SPF 30 sunscreen absorbs quickly without clogging the pores to provide broad-spectrum protection against UVA (the rays that age your skin) and UVB (the rays that burn your skin).",
+          "v": true,
+          "image": "/brandimg/beautybay/spf10.webp",
+          "url": "https://www.beautybay.com/p/glow-hub/tinted-sunsilk-spf-30/rain-or-shine/",
+          "specs": [
+            [
+              "Brand",
+              "Glow Hub"
+            ],
+            [
+              "Size",
+              "50ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$16.25",
+          "discount": "-50%"
+        },
+        {
+          "name": "Nudescreen Daily Mineral Veil SPF30",
+          "brand": "Nudestix",
+          "price": "$32.75",
+          "desc": "An SPF30 skin tint. This light, hydrating, oil-free lotion is rich in vegan-powered extracts that melt into the skin with a healthy tinted finish to help protect against sun ray and blue light damage. Use as your daily hydrating moisturiser and make-up primer to create a healthy tinted and primed finish, that leaves no chalky residue. Formulated with extracts of green algae, passionflower and purple tea for complete daily environmental protection, this skin tint deserves a spot in your next haul.",
+          "v": true,
+          "image": "/brandimg/beautybay/spf13.webp",
+          "url": "https://www.beautybay.com/p/nudestix/nudescreen-daily-mineral-veil-spf30/nude/",
+          "specs": [
+            [
+              "Brand",
+              "Nudestix"
+            ],
+            [
+              "Size",
+              "50ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ]
+        },
+        {
+          "name": "Face SPF50+",
+          "brand": "Ultrasun",
+          "price": "$31.50",
+          "desc": "An SPF50 sun protection for the face. Designed to protect the delicate skin on the face from UVA, UVB, blue light and infrared, the Ultrasun SPF50 Face also works to fight visible signs of aging while restoring lost moisture to the skin. Lightweight and fast absorbing, the formula can be worn under makeup, acting as a primer, moisturiser, and sun cream, to provide long-lasting protection from solar damage and preventing the signs of aging.",
+          "v": true,
+          "image": "/brandimg/beautybay/spf11.webp",
+          "url": "https://www.beautybay.com/p/ultrasun/face-spf50/",
+          "specs": [
+            [
+              "Brand",
+              "Ultrasun"
+            ],
+            [
+              "Size",
+              "50ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.0",
+          "ratingCount": "14",
+          "images": [
+            "/brandimg/beautybay/spf11_1.webp"
+          ]
+        },
+        {
+          "name": "Lip Protection SPF50",
+          "brand": "Ultrasun",
+          "price": "$12.75",
+          "desc": "A lip balm containing SPF50 protection. SPF isn’t just about taking care of your face, you need to cover your lips too. The Ultrasun Lip Protection SPF50 is our go-to for high protection and intensive moisture. The balm formula is enriched with argan oil and shea butter to deeply nourish and hydrate dry, chapped lips, whilst the SPF50 protects against harmful UVA and UVB rays.",
+          "v": true,
+          "image": "/brandimg/beautybay/spf06.webp",
+          "url": "https://www.beautybay.com/p/ultrasun/lip-protection-spf50/",
+          "specs": [
+            [
+              "Brand",
+              "Ultrasun"
+            ],
+            [
+              "Size",
+              "4.8g"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.9",
+          "ratingCount": "15",
+          "images": [
+            "/brandimg/beautybay/spf06_1.webp"
+          ]
+        },
+        {
+          "name": "UV Face & Scalp Mist SPF50",
+          "brand": "Ultrasun",
+          "price": "$29.75",
+          "desc": "SPF you will actually reapply. This ultra light mist goes on completely transparent, dries in seconds and sits happily over makeup, so topping up stops being a whole production. It also covers the bits everyone forgets, your parting, your hairline and your scalp. You get high UVA and UVB broad spectrum SPF50, plus InfraGuard, an antioxidant complex built from organic sunflower shoots and tara tree extract that adds defence against blue light and infrared.",
+          "v": true,
+          "image": "/brandimg/beautybay/spf14.webp",
+          "url": "https://www.beautybay.com/p/ultrasun/uv-face-and-scalp-mist-spf50/150ml/",
+          "specs": [
+            [
+              "Brand",
+              "Ultrasun"
+            ],
+            [
+              "Size",
+              "150ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$37.25",
+          "discount": "-20%"
+        },
+        {
+          "name": "Face Tinted SPF50+",
+          "brand": "Ultrasun",
+          "price": "$27.15",
+          "desc": "Sun care that pulls double duty. This tinted SPF50+ face fluid gives your skin high protection from the sun while a sheer wash of colour evens everything out, so you get your daily SPF and a skin but better finish in one easy step. Lightweight, fast absorbing and happy to sit under makeup, it slots straight into your morning routine with zero fuss.",
+          "v": true,
+          "image": "/brandimg/beautybay/spf17.webp",
+          "url": "https://www.beautybay.com/p/ultrasun/face-tinted-spf50/",
+          "specs": [
+            [
+              "Brand",
+              "Ultrasun"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$33.95",
+          "discount": "-20%"
+        }
+      ]
+    },
+    {
+      "title": "Toners and mists",
+      "products": [
+        {
+          "name": "5% Niacinamide + Vitamin C Toner",
+          "brand": "By BEAUTY BAY",
+          "price": "$5.10",
+          "desc": "A brightening, vitamin C toner. Make room in your routine for the Skincare By BEAUTY BAY 5% Niacinamide + Vitamin C Toner. Formulated with powerful antioxidant vitamin C to help skin appear brighter and 5% niacinamide to target dull skin and uneven skin tone, this gentle toner is a must-have in your skincare regime. Gentle enough to use every day, this brightening toner also helps to reduce the appearance of pigmentation and wrinkles, for an even and radiant finish.",
+          "v": true,
+          "image": "/brandimg/beautybay/toners-and-mists00.webp",
+          "url": "https://www.beautybay.com/p/beauty-bay/vitamin-c-brightening-tonic-with-vitamin-c-and-niacinamide/",
+          "specs": [
+            [
+              "Brand",
+              "By BEAUTY BAY"
+            ],
+            [
+              "Size",
+              "150ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.5",
+          "ratingCount": "282",
+          "oldPrice": "$10.50",
+          "discount": "-51%"
+        },
+        {
+          "name": "Hyaluronic Acid + Sea Moss Hydrating Face Mist",
+          "brand": "By BEAUTY BAY",
+          "price": "$4.50",
+          "desc": "A dewy, hydrating mist. Working hard to boost skin’s hydration and lock in moisture, while leaving a dewy, glowing finish, the By BEAUTY BAY Hyaluronic Acid + Sea Moss Hydrating Mist belongs in your daily routine. Hyaluronic acid works to hydrate and refresh for a dewy finish, sea moss extract helps to maintain high levels of hydration in the skin, while softening and smoothing. Added saccharide isomerate also helps to strengthen and protect the skin barrier, making this mist a must-have in every haul.",
+          "v": true,
+          "image": "/brandimg/beautybay/toners-and-mists01.webp",
+          "url": "https://www.beautybay.com/p/beauty-bay/hyaluronic-acid-sea-moss-hydrating-face-mist/50ml/",
+          "specs": [
+            [
+              "Brand",
+              "By BEAUTY BAY"
+            ],
+            [
+              "Size",
+              "50ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.5",
+          "ratingCount": "199",
+          "oldPrice": "$9.00",
+          "discount": "-50%"
+        },
+        {
+          "name": "5% Glycolic Acid + 1% PHA Toner",
+          "brand": "By BEAUTY BAY",
+          "price": "$5.00",
+          "desc": "An acid-based exfoliating toner. Change your skin for the better with the Skincare By BEAUTY BAY 5% Glycolic Acid + 1% PHA Toner. Created with multiple forms of acid-based exfoliants, this toner works to target different layers of the skin to clear pores and accelerate cellular turnover. AHAs (glycolic acid) work to chemically exfoliate the skin to refine, help brighten and improve uneven and dull skin tone and PHAs (gluconolactone) deliver gentle exfoliation to promote softer and smoother skin.",
+          "v": true,
+          "image": "/brandimg/beautybay/toners-and-mists02.webp",
+          "url": "https://www.beautybay.com/p/beauty-bay/acid-trip-5-glycolic-acid-toner-with-aha-and-pha/",
+          "specs": [
+            [
+              "Brand",
+              "By BEAUTY BAY"
+            ],
+            [
+              "Size",
+              "150ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "rating": "4.6",
+          "ratingCount": "177",
+          "oldPrice": "$10.00",
+          "discount": "-50%"
+        },
+        {
+          "name": "Underglow Matcha Glazing Milky Toner",
+          "brand": "ICONIC London",
+          "price": "$25.75",
+          "desc": "Meet your new, non-negotiable makeup prep essential. The Underglow Matcha Glazing Milky Toner is more than just a toner or essence - it's the ultimate hack for achieving that instantly hydrated, perfectly prepped, glazed skin in one step. This active-infused formula is designed to transform your skin's texture, ensuring your makeup applies better and lasts longer. It floods the skin with hydration, smoothing the appearance of texture and creating a plump, radiant canvas without any heaviness or greasy feel.",
+          "v": true,
+          "image": "/brandimg/beautybay/toners-and-mists08.webp",
+          "url": "https://www.beautybay.com/p/iconic-london/underglow-matcha-glazing-milky-toner/",
+          "specs": [
+            [
+              "Brand",
+              "ICONIC London"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ]
+        },
+        {
+          "name": "Barrier Builder Serum Mist",
+          "brand": "Glow Hub",
+          "price": "$12.95",
+          "desc": "A barrier-boosting serum mist. Skin moisture barrier been weakened? Heal it one spritz at a time with the Glow Hub Barrier Builder Serum Mist. Offering calming relief on the go, this mist refreshes the skin with a cooling shield of hydration that immediately soothes, defends the natural moisture barrier and rebalances the skin.",
+          "v": true,
+          "image": "/brandimg/beautybay/toners-and-mists09.webp",
+          "url": "https://www.beautybay.com/p/glow-hub/barrier-builder-serum-mist/",
+          "specs": [
+            [
+              "Brand",
+              "Glow Hub"
+            ],
+            [
+              "Size",
+              "90ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$16.25",
+          "discount": "-20%"
+        },
+        {
+          "name": "Plump-Glow Milky Toner",
+          "brand": "Savaip",
+          "price": "$22.00",
+          "desc": "A toner, but make it milky. This lightweight veil of hydration sweeps over skin to soften, smooth and refresh, leaving it looking plump, dewy and glowy rather than tight and stripped. It sinks in fast, preps skin for whatever you layer next, and feels like a long drink of water after cleansing. Comfortable enough for everyday use, morning and night.",
+          "v": true,
+          "image": "/brandimg/beautybay/toners-and-mists10.webp",
+          "url": "https://www.beautybay.com/p/savaip/plump-glow-milky-toner/",
+          "specs": [
+            [
+              "Brand",
+              "Savaip"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$31.50",
+          "discount": "-30%"
+        },
+        {
+          "name": "Travel Size Skin Resolution Clarifying Toner",
+          "brand": "Rose Inc",
+          "price": "$13.95",
+          "desc": "A travel-size gentle daily toner that purifies, exfoliates and brightens the skin. Refresh your complexion with the Travel Size Skin Resolution Clarifying Toner from Rose Inc. This alcohol-free, non-comedogenic formula uses a blend of acids to help clarify pores and smooth texture without stripping moisture. Designed to rebalance and renew, it's perfect for resetting your complexion at the end of the day, leaving skin feeling clean, refined, and visibly radiant.",
+          "v": true,
+          "image": "/brandimg/beautybay/toners-and-mists22.webp",
+          "url": "https://www.beautybay.com/p/rose-inc/travel-size-skin-resolution-clarifying-toner/",
+          "specs": [
+            [
+              "Brand",
+              "Rose Inc"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$21.75",
+          "discount": "-36%"
+        },
+        {
+          "name": "Moisturising Face Mist",
+          "brand": "Seasonly",
+          "price": "$20.35",
+          "desc": "A hydrating face mist that refreshes, soothes and revitalises the skin throughout the day. Give your skin an instant boost with the Moisturising Face Mist from Seasonly. Designed to adapt to your skin’s changing needs, this ultra-fine spray delivers a concentrated dose of active ingredients to hydrate, purify and rebalance in one step. Perfect for all skin types, it helps keep skin feeling fresh, comfortable and energised, leaving your complexion toned, revived, and glowing with just a few spritzes.",
+          "v": true,
+          "image": "/brandimg/beautybay/toners-and-mists24.webp",
+          "url": "https://www.beautybay.com/p/seasonly/moisturising-face-mist/",
+          "specs": [
+            [
+              "Brand",
+              "Seasonly"
+            ],
+            [
+              "Size",
+              "100ml"
+            ],
+            [
+              "Delivery",
+              "Tracked, $15.00. Free over $125.00"
+            ],
+            [
+              "Delivery time",
+              "4 to 8 days after dispatch"
+            ],
+            [
+              "Returns",
+              "30 days, by post, unused and sealed"
+            ]
+          ],
+          "oldPrice": "$27.25",
+          "discount": "-25%",
+          "images": [
+            "/brandimg/beautybay/toners-and-mists24_1.webp"
+          ]
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "London",
+      "Manchester",
+      "Leeds",
+      "Glasgow"
+    ]
+  },
+  "stores": [
+    {
+      "name": "BEAUTY BAY",
+      "address": "beautybay.com, United Kingdom",
+      "detail": "Online beauty retailer"
+    }
+  ],
+  "about": {
+    "title": "About BEAUTY BAY",
+    "body": "BEAUTY BAY is a UK online beauty retailer based in Manchester. It was founded in 1999 as Fragrance Bay, selling luxury fragrances, and rebranded as BEAUTY BAY in 2007. It sells its own By BEAUTY BAY range alongside more than 10,000 products from UK and international brands."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, USD prices, descriptions and photos",
+        "url": "https://www.beautybay.com/l/skincare/moisturiser/"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://theindustry.beauty/the_directory/beauty-bay/"
+      }
+    ],
+    "missing": []
+  }
+}

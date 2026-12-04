@@ -1,0 +1,1347 @@
+{
+  "id": "sonic",
+  "domain": "fastfood",
+  "name": "Sonic Drive-In",
+  "country": "US",
+  "site": "https://www.sonicdrivein.com/",
+  "blurb": "Sign up today to get your first offer free.",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names, descriptions, photos, logo and colours were read from the brand's own site (sonicdrivein.com) in Dec 2026. Only items with their own photo are included. The site shows no item prices without a selected store, so prices are blank.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#393d47",
+    "mute": "#6b7280",
+    "line": "#e3e5e8",
+    "card": "#f8f8f8",
+    "accent": "#e40046",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#393d47",
+    "heroBg": "#e40046",
+    "heroInk": "#ffffff",
+    "radius": "6px",
+    "font": "sans",
+    "caps": false,
+    "variant": "dark",
+    "fontFamily": "Carhop Sans, Nunito, system-ui, sans-serif",
+    "headFont": "Carhop Sans, Nunito, system-ui, sans-serif",
+    "headWeight": "800"
+  },
+  "logo": {
+    "text": "SONIC",
+    "image": "/brandlogos/sonic.svg"
+  },
+  "hero": {
+    "headline": "Sign Up Today to Get Your First Offer Free",
+    "sub": "Your first offer is all about options. Pick between a FREE Burger or FREE Medium Tots or Fries with purchase when you join SONIC Rewards™.",
+    "cta": "See menu",
+    "cta2": "Find a location"
+  },
+  "categories": [
+    {
+      "title": "Value",
+      "items": [
+        {
+          "name": "Mini Cranberry Slush",
+          "price": "",
+          "desc": "Cranberry slush made with Minute Maid® Cranberry juice.",
+          "v": false,
+          "image": "/brandimg/sonic/002-mini-cranberry-slush.webp"
+        },
+        {
+          "name": "Mini Strawberry Slush",
+          "price": "",
+          "desc": "Strawberry icy slush with real strawberries.",
+          "v": false,
+          "image": "/brandimg/sonic/004-mini-strawberry-slush.webp"
+        }
+      ]
+    },
+    {
+      "title": "Combos",
+      "items": [
+        {
+          "name": "Bacon, Egg and Cheese Biscuit Sandwich Combo",
+          "price": "",
+          "desc": "Bacon, Egg and Cheese Biscuit served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/005-bacon-egg-and-cheese-biscuit-sandwich-co.webp"
+        },
+        {
+          "name": "Bacon, Egg and Cheese Brioche Sandwich Combo",
+          "price": "",
+          "desc": "The Bacon, Egg and Cheese Brioche Breakfast Sandwich served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/006-bacon-egg-and-cheese-brioche-sandwich-co.webp"
+        },
+        {
+          "name": "Bacon, Egg and Cheese CroisSONIC Combo",
+          "price": "",
+          "desc": "The Bacon, Egg and Cheese CroisSONIC served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/007-bacon-egg-and-cheese-croissonic-combo.webp"
+        },
+        {
+          "name": "BLT TOASTER® Combo",
+          "price": "",
+          "desc": "The BLT TOASTER® served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/008-blt-toaster-combo.webp"
+        },
+        {
+          "name": "Chicago Dog Combo",
+          "price": "",
+          "desc": "The Chicago Dog served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/009-chicago-dog-combo.webp"
+        },
+        {
+          "name": "Chicken Club TOASTER® Combo",
+          "price": "",
+          "desc": "The Chicken Club TOASTER® served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/010-chicken-club-toaster-combo.webp"
+        },
+        {
+          "name": "Country Fried Steak Sandwich Combo",
+          "price": "",
+          "desc": "The Country Fried Steak Sandwich served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/011-country-fried-steak-sandwich-combo.webp"
+        },
+        {
+          "name": "Deluxe Teriyaki SONIC Smasher™ Combo",
+          "price": "",
+          "desc": "The Deluxe Teriyaki SONIC Smasher™ served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/012-deluxe-teriyaki-sonic-smasher-combo.webp"
+        },
+        {
+          "name": "Deluxe Teriyaki Triple SONIC Smasher™ Combo",
+          "price": "",
+          "desc": "The Deluxe Teriyaki Triple SONIC Smasher™ served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/013-deluxe-teriyaki-triple-sonic-smasher-com.webp"
+        },
+        {
+          "name": "Ham, Egg and Cheese Biscuit Sandwich Combo",
+          "price": "",
+          "desc": "Ham, Egg and Cheese Biscuit served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/014-ham-egg-and-cheese-biscuit-sandwich-comb.webp"
+        },
+        {
+          "name": "Ham, Egg and Cheese Brioche Sandwich Combo",
+          "price": "",
+          "desc": "The Ham, Egg and Cheese Brioche Breakfast Sandwich served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/015-ham-egg-and-cheese-brioche-sandwich-comb.webp"
+        },
+        {
+          "name": "Ham, Egg and Cheese CroisSONIC Combo",
+          "price": "",
+          "desc": "The Ham, Egg and Cheese CroisSONIC served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/016-ham-egg-and-cheese-croissonic-combo.webp"
+        },
+        {
+          "name": "Hatch Green Chile Cheeseburger Combo",
+          "price": "",
+          "desc": "The Hatch Green Chile Cheeseburger served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/017-hatch-green-chile-cheeseburger-combo.webp"
+        },
+        {
+          "name": "New York Dog Combo",
+          "price": "",
+          "desc": "The New York Dog served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/018-new-york-dog-combo.webp"
+        },
+        {
+          "name": "Philly Cheesesteak Combo",
+          "price": "",
+          "desc": "The Philly Cheesesteak served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/019-philly-cheesesteak-combo.webp"
+        },
+        {
+          "name": "Sausage, Egg and Cheese Biscuit Sandwich Combo",
+          "price": "",
+          "desc": "Sausage, Egg and Cheese Biscuit served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/020-sausage-egg-and-cheese-biscuit-sandwich-.webp"
+        },
+        {
+          "name": "Sausage, Egg and Cheese Brioche Sandwich Combo",
+          "price": "",
+          "desc": "The Sausage, Egg and Cheese Brioche Breakfast Sandwich served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/021-sausage-egg-and-cheese-brioche-sandwich-.webp"
+        },
+        {
+          "name": "Sausage, Egg and Cheese CroisSONIC Combo",
+          "price": "",
+          "desc": "The Sausage, Egg and Cheese CroisSONIC served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/022-sausage-egg-and-cheese-croissonic-combo.webp"
+        },
+        {
+          "name": "SuperSONIC® Jalapeno Double Cheeseburger Combo",
+          "price": "",
+          "desc": "The SuperSONIC® Jalapeno Double Cheeseburger served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/023-supersonic-jalapeno-double-cheeseburger-.webp"
+        },
+        {
+          "name": "3 Piece Chicken Tenders Combo",
+          "price": "",
+          "desc": "Three Chicken Tenders served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/024-3-piece-chicken-tenders-combo.webp"
+        },
+        {
+          "name": "5 Piece Chicken Tenders Combo",
+          "price": "",
+          "desc": "Five Chicken Tenders served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/025-5-piece-chicken-tenders-combo.webp"
+        },
+        {
+          "name": "All-American Bacon SONIC Smasher™ Combo",
+          "price": "",
+          "desc": "The All-American Bacon SONIC Smasher™ Combo served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/026-all-american-bacon-sonic-smasher-combo.webp"
+        },
+        {
+          "name": "All-American Bacon Triple SONIC Smasher™ Combo",
+          "price": "",
+          "desc": "The All-American Bacon Triple SONIC Smasher™ served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/027-all-american-bacon-triple-sonic-smasher-.webp"
+        },
+        {
+          "name": "All-American Hot Dog Combo",
+          "price": "",
+          "desc": "The All-American Hot Dog served with your choice of Tots or Fries and a Medium Drink",
+          "v": false,
+          "image": "/brandimg/sonic/028-all-american-hot-dog-combo.webp"
+        },
+        {
+          "name": "All-American SONIC Smasher™ Combo",
+          "price": "",
+          "desc": "The All-American SONIC Smasher™ served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/029-all-american-sonic-smasher-combo.webp"
+        },
+        {
+          "name": "All-American Triple SONIC Smasher™ Combo",
+          "price": "",
+          "desc": "The All-American Triple SONIC Smasher™ served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/030-all-american-triple-sonic-smasher-combo.webp"
+        },
+        {
+          "name": "Bacon Breakfast Burrito Combo",
+          "price": "",
+          "desc": "The Bacon Breakfast Burrito served with your choice of Tots or Fries and a Medium Drink",
+          "v": false,
+          "image": "/brandimg/sonic/031-bacon-breakfast-burrito-combo.webp"
+        },
+        {
+          "name": "Bacon Breakfast TOASTER® Combo",
+          "price": "",
+          "desc": "The Bacon Breakfast TOASTER® served with your choice of Tots or Fries and a Medium Drink",
+          "v": false,
+          "image": "/brandimg/sonic/032-bacon-breakfast-toaster-combo.webp"
+        },
+        {
+          "name": "Chili Cheese Coney Combo",
+          "price": "",
+          "desc": "The Chili Cheese Coney served with your choice of Tots or Fries and a Medium Drink",
+          "v": false,
+          "image": "/brandimg/sonic/033-chili-cheese-coney-combo.webp"
+        },
+        {
+          "name": "Crispy Chicken Sandwich Combo",
+          "price": "",
+          "desc": "The Crispy Chicken Sandwich served with your choice of Tots or Fries and a Medium Drink",
+          "v": false,
+          "image": "/brandimg/sonic/034-crispy-chicken-sandwich-combo.webp"
+        },
+        {
+          "name": "Footlong Quarter Pound Coney Combo",
+          "price": "",
+          "desc": "Footlong Quarter Pound Coney served with your choice of Tots or Fries and a Medium Drink",
+          "v": false,
+          "image": "/brandimg/sonic/035-footlong-quarter-pound-coney-combo.webp"
+        },
+        {
+          "name": "French Toast Sticks Combo",
+          "price": "",
+          "desc": "French Toast Sticks served with a Medium Drink",
+          "v": false,
+          "image": "/brandimg/sonic/036-french-toast-sticks-combo.webp"
+        },
+        {
+          "name": "Lg Premium Chicken Bites Combo",
+          "price": "",
+          "desc": "Tender and juicy white-meat chicken lightly coated in a seasoned breading served with your choice of Tots or Groovy Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/037-lg-premium-chicken-bites-combo.webp"
+        },
+        {
+          "name": "Med Premium Chicken Bites Combo",
+          "price": "",
+          "desc": "Tender and juicy white-meat chicken lightly coated in a seasoned breading served with your choice of Tots or Groovy Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/038-med-premium-chicken-bites-combo.webp"
+        },
+        {
+          "name": "Original SONIC Smasher™ Combo",
+          "price": "",
+          "desc": "The Original SONIC Smasher™ served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/039-original-sonic-smasher-combo.webp"
+        },
+        {
+          "name": "Original Triple SONIC Smasher™ Combo",
+          "price": "",
+          "desc": "The Original Triple SONIC Smasher™ served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/040-original-triple-sonic-smasher-combo.webp"
+        },
+        {
+          "name": "Plain SONIC® Cheeseburger Combo",
+          "price": "",
+          "desc": "Plain SONIC® Cheeseburger Combo",
+          "v": false,
+          "image": "/brandimg/sonic/041-plain-sonic-cheeseburger-combo.webp"
+        },
+        {
+          "name": "Sausage Breakfast Burrito Combo",
+          "price": "",
+          "desc": "The Sausage Breakfast Burrito served with your choice of Tots or Fries and a Medium Drink",
+          "v": false,
+          "image": "/brandimg/sonic/042-sausage-breakfast-burrito-combo.webp"
+        },
+        {
+          "name": "Sausage Breakfast TOASTER® Combo",
+          "price": "",
+          "desc": "The Sausage Breakfast TOASTER® served with your choice of Tots or Fries and a Medium Drink",
+          "v": false,
+          "image": "/brandimg/sonic/043-sausage-breakfast-toaster-combo.webp"
+        },
+        {
+          "name": "Smoked Gouda and Bacon SONIC Smasher™ Combo",
+          "price": "",
+          "desc": "The Smoked Gouda and Bacon SONIC Smasher™ served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/044-smoked-gouda-and-bacon-sonic-smasher-com.webp"
+        },
+        {
+          "name": "Smoked Gouda and Bacon Triple SONIC Smasher™ Combo",
+          "price": "",
+          "desc": "The Smoked Gouda and Bacon Triple SONIC Smasher™ served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/045-smoked-gouda-and-bacon-triple-sonic-smas.webp"
+        },
+        {
+          "name": "SONIC® Cheeseburger Combo",
+          "price": "",
+          "desc": "The SONIC® Cheeseburger served with your choice of Tots or Fries and a Medium Drink",
+          "v": false,
+          "image": "/brandimg/sonic/046-sonic-cheeseburger-combo.webp"
+        },
+        {
+          "name": "SuperSONIC® Bacon Double Cheeseburger Combo",
+          "price": "",
+          "desc": "The SuperSONIC® Bacon Double Cheeseburger served with your choice of Tots or Fries and a Medium Drink.",
+          "v": false,
+          "image": "/brandimg/sonic/047-supersonic-bacon-double-cheeseburger-com.webp"
+        },
+        {
+          "name": "SuperSONIC® Breakfast Burrito Combo",
+          "price": "",
+          "desc": "The SuperSONIC® Breakfast Burrito served with your choice of Tots or Fries and a Medium Drink",
+          "v": false,
+          "image": "/brandimg/sonic/048-supersonic-breakfast-burrito-combo.webp"
+        },
+        {
+          "name": "SuperSONIC® Double Cheeseburger Combo",
+          "price": "",
+          "desc": "The SuperSONIC® Double Cheeseburger served with your choice of Tots or Fries and a Medium Drink",
+          "v": false,
+          "image": "/brandimg/sonic/049-supersonic-double-cheeseburger-combo.webp"
+        },
+        {
+          "name": "Ultimate Meat & Cheese Breakfast Burrito™ Combo",
+          "price": "",
+          "desc": "The Ultimate Meat & Cheese Breakfast Burrito served with your choice of Tots or Fries and a Medium Drink",
+          "v": false,
+          "image": "/brandimg/sonic/050-ultimate-meat-cheese-breakfast-burrito-c.webp"
+        }
+      ]
+    },
+    {
+      "title": "Refreshers",
+      "items": [
+        {
+          "name": "Berry Citrus Refresher",
+          "price": "",
+          "desc": "A juicy blend of wildberry and blueberry purees with real lemon — hydrating with electrolytes and naturally powered by caffeine derived from green tea. Sip to that!",
+          "v": false,
+          "image": "/brandimg/sonic/051-berry-citrus-refresher.webp"
+        },
+        {
+          "name": "Berry Citrus Sparkling Refresher",
+          "price": "",
+          "desc": "A sparkling, juicy blend of wildberry and blueberry purees with real lemon — hydrating with electrolytes and naturally powered by caffeine derived from green tea. Sip to that!",
+          "v": false,
+          "image": "/brandimg/sonic/052-berry-citrus-sparkling-refresher.webp"
+        },
+        {
+          "name": "Mango Peach Refresher",
+          "price": "",
+          "desc": "A sunny blend of mango and peach purees with a green tea for a smooth, fruit lift. Lightly caffeinated and boosted with electrolytes for hydration, it's the perfect balance of sweet, juicy, and refreshing. Sip to that!",
+          "v": false,
+          "image": "/brandimg/sonic/053-mango-peach-refresher.webp"
+        },
+        {
+          "name": "Mango Peach Sparkling Refresher",
+          "price": "",
+          "desc": "A sunny blend of mango and peach purees with sparkling green tea. Lightly caffeinated and boosted with electrolytes for hydration, it's the perfect balance of sweet, juicy, and refreshing. Sip to that!",
+          "v": false,
+          "image": "/brandimg/sonic/054-mango-peach-sparkling-refresher.webp"
+        },
+        {
+          "name": "Strawberry Passion Fruit Refresher",
+          "price": "",
+          "desc": "A refreshing mix of passion fruit puree, real strawberry pieces, and green tea — lightly caffeinated and boosted with electrolytes to help you hydrate. Sip to that!",
+          "v": false,
+          "image": "/brandimg/sonic/055-strawberry-passion-fruit-refresher.webp"
+        },
+        {
+          "name": "Strawberry Passion Fruit Sparkling Refresher",
+          "price": "",
+          "desc": "A refreshing mix of passion fruit puree, real strawberry pieces, and sparkling green tea — lightly caffeinated and boosted with electrolytes to help you hydrate. Sip to that!",
+          "v": false,
+          "image": "/brandimg/sonic/056-strawberry-passion-fruit-sparkling-refre.webp"
+        }
+      ]
+    },
+    {
+      "title": "Sodas",
+      "items": [
+        {
+          "name": "BARQ'S® Root Beer",
+          "price": "",
+          "desc": "BARQ'S® Root Beer served cold and refreshing over SONIC's famous ice.",
+          "v": false,
+          "image": "/brandimg/sonic/057-barq-s-root-beer.webp"
+        },
+        {
+          "name": "Big Red®",
+          "price": "",
+          "desc": "Sweet and smooth Big Red® served over SONIC's famous ice.",
+          "v": false,
+          "image": "/brandimg/sonic/058-big-red.webp"
+        },
+        {
+          "name": "Canada Dry®",
+          "price": "",
+          "desc": "Refreshing Canada Dry® Ginger Ale served over SONIC's famous ice.",
+          "v": false,
+          "image": "/brandimg/sonic/059-canada-dry.webp"
+        },
+        {
+          "name": "Coca-Cola®",
+          "price": "",
+          "desc": "Coca-Cola® served cold and refreshing over SONIC's famous ice.",
+          "v": false,
+          "image": "/brandimg/sonic/060-coca-cola.webp"
+        },
+        {
+          "name": "Cocoberry Cream",
+          "price": "",
+          "desc": "A blend of coconut and vanilla poured over SONIC’s signature ice, topped with real strawberries, crisp Sprite, and sweet cream.",
+          "v": false,
+          "image": "/brandimg/sonic/061-cocoberry-cream.webp"
+        },
+        {
+          "name": "Diet Dr Pepper®",
+          "price": "",
+          "desc": "Diet Dr Pepper® served cold and refreshing over SONIC's famous ice.",
+          "v": false,
+          "image": "/brandimg/sonic/062-diet-dr-pepper.webp"
+        },
+        {
+          "name": "Dirty Dr Pepper®",
+          "price": "",
+          "desc": "The sweet flavor of coconut, cream, and lime infused in your Dr Pepper®.",
+          "v": false,
+          "image": "/brandimg/sonic/063-dirty-dr-pepper.webp"
+        },
+        {
+          "name": "Dr Pepper®",
+          "price": "",
+          "desc": "Dr Pepper® served served cold and refreshing over SONIC's famous ice.",
+          "v": false,
+          "image": "/brandimg/sonic/064-dr-pepper.webp"
+        },
+        {
+          "name": "Fanta® Orange",
+          "price": "",
+          "desc": "Fanta® Orange served cold and refreshing over SONIC's famous ice.",
+          "v": false,
+          "image": "/brandimg/sonic/065-fanta-orange.webp"
+        },
+        {
+          "name": "HAWAIIAN PUNCH®",
+          "price": "",
+          "desc": "HAWAIIAN PUNCH® served cold and refreshing over SONIC's famous ice",
+          "v": false,
+          "image": "/brandimg/sonic/066-hawaiian-punch.webp"
+        },
+        {
+          "name": "Hi-C® Fruit Punch",
+          "price": "",
+          "desc": "Hi-C® Fruit Punch served cold and refreshing over SONIC's famous ice.",
+          "v": false,
+          "image": "/brandimg/sonic/067-hi-c-fruit-punch.webp"
+        },
+        {
+          "name": "Ocean Water®",
+          "price": "",
+          "desc": "Our signature Ocean Water is sweet and refreshing with the hint of Blue Coconut flavor, served over SONIC's famous ice.",
+          "v": false,
+          "image": "/brandimg/sonic/069-ocean-water.webp"
+        },
+        {
+          "name": "POWERADE® Mountain Berry Blast® Drink",
+          "price": "",
+          "desc": "POWERADE® Mountain Berry Blast® served cold and refreshing over SONIC's famous ice.",
+          "v": false,
+          "image": "/brandimg/sonic/070-powerade-mountain-berry-blast-drink.webp"
+        },
+        {
+          "name": "Shark Bite",
+          "price": "",
+          "desc": "A blend of blue coconut and vanilla poured over SONIC’s signature ice, topped with real strawberries and crisp Sprite.",
+          "v": false,
+          "image": "/brandimg/sonic/071-shark-bite.webp"
+        },
+        {
+          "name": "Twisted Flamingo",
+          "price": "",
+          "desc": "A refreshing twist of Sprite, cherry vanilla, and sweet cream.",
+          "v": false,
+          "image": "/brandimg/sonic/073-twisted-flamingo.webp"
+        }
+      ]
+    },
+    {
+      "title": "Slushes",
+      "items": [
+        {
+          "name": "Blue Coconut Cream Slush",
+          "price": "",
+          "desc": "Creamy vanilla soft serve blended with our icy Blue Coconut Slush makes for the perfect drink or dessert.",
+          "v": false,
+          "image": "/brandimg/sonic/074-blue-coconut-cream-slush.webp"
+        },
+        {
+          "name": "Blue Raspberry Slush",
+          "price": "",
+          "desc": "Sweet and tangy blue raspberry icy slush",
+          "v": false,
+          "image": "/brandimg/sonic/075-blue-raspberry-slush.webp"
+        },
+        {
+          "name": "Cherry Cream Slush",
+          "price": "",
+          "desc": "Creamy vanilla soft serve blended with our icy Cherry Slush makes for the perfect drink or dessert.",
+          "v": false,
+          "image": "/brandimg/sonic/076-cherry-cream-slush.webp"
+        },
+        {
+          "name": "Cranberry Slush",
+          "price": "",
+          "desc": "Cranberry slush made with Minute Maid® Cranberry juice",
+          "v": false,
+          "image": "/brandimg/sonic/077-cranberry-slush.webp"
+        },
+        {
+          "name": "Mango Slush",
+          "price": "",
+          "desc": "Mango flavor and icy Slush.",
+          "v": false,
+          "image": "/brandimg/sonic/078-mango-slush.webp"
+        },
+        {
+          "name": "Strawberry Cream Slush",
+          "price": "",
+          "desc": "Creamy vanilla soft serve blended with our icy Strawberry Slush makes for the perfect drink or dessert.",
+          "v": false,
+          "image": "/brandimg/sonic/079-strawberry-cream-slush.webp"
+        },
+        {
+          "name": "Strawberry Slush",
+          "price": "",
+          "desc": "Strawberry icy slush with real strawberries",
+          "v": false,
+          "image": "/brandimg/sonic/080-strawberry-slush.webp"
+        }
+      ]
+    },
+    {
+      "title": "Lemonades & Limeades",
+      "items": [
+        {
+          "name": "All Natural Lemonade",
+          "price": "",
+          "desc": "All natural Lemonade, made with real fruit lemons.",
+          "v": false,
+          "image": "/brandimg/sonic/081-all-natural-lemonade.webp"
+        },
+        {
+          "name": "Blue Raspberry Lemonade",
+          "price": "",
+          "desc": "Tart all-natural lemonade, mixed with blue raspberry syrup.",
+          "v": false,
+          "image": "/brandimg/sonic/082-blue-raspberry-lemonade.webp"
+        },
+        {
+          "name": "Cranberry Lemonade",
+          "price": "",
+          "desc": "Tart all-natural lemonade, mixed with Cranberry flavor.",
+          "v": false,
+          "image": "/brandimg/sonic/083-cranberry-lemonade.webp"
+        },
+        {
+          "name": "Cranberry Limeade",
+          "price": "",
+          "desc": "Limeade made with real lime and cranberry flavoring.",
+          "v": false,
+          "image": "/brandimg/sonic/084-cranberry-limeade.webp"
+        },
+        {
+          "name": "Strawberry Lemonade",
+          "price": "",
+          "desc": "Tart all-natural lemonade, mixed with real strawberries.",
+          "v": false,
+          "image": "/brandimg/sonic/085-strawberry-lemonade.webp"
+        },
+        {
+          "name": "Strawberry Limeade",
+          "price": "",
+          "desc": "Strawberry limeade made with lime and real strawberry.",
+          "v": false,
+          "image": "/brandimg/sonic/086-strawberry-limeade.webp"
+        }
+      ]
+    },
+    {
+      "title": "Tea & Coffee",
+      "items": [
+        {
+          "name": "Half Sweet Tea / Half Unsweet Tea",
+          "price": "",
+          "desc": "Freshly brewed sweet tea and unsweet tea combined and served over SONIC’s famous ice.",
+          "v": false,
+          "image": "/brandimg/sonic/087-half-sweet-tea-half-unsweet-tea.webp"
+        }
+      ]
+    },
+    {
+      "title": "Other Drinks",
+      "items": [
+        {
+          "name": "1% Milk",
+          "price": "",
+          "desc": "Served pre-packaged in a 8fl oz. jug, it's a perfect cold and creamy addition to any Combo or Wacky Pack® meal.",
+          "v": false,
+          "image": "/brandimg/sonic/088-1-milk.webp"
+        },
+        {
+          "name": "Bottled Water",
+          "price": "",
+          "desc": "16.9 oz of pure, crisp, and refreshing water.",
+          "v": false,
+          "image": "/brandimg/sonic/089-bottled-water.webp"
+        },
+        {
+          "name": "Cup of Ice",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/sonic/090-cup-of-ice.webp"
+        },
+        {
+          "name": "Minute Maid® 100% Apple Juice Box",
+          "price": "",
+          "desc": "Served pre-packaged in a 6.75fl oz container. Get the best of both worlds with MINUTE MAID® 100% Apple Juice.",
+          "v": false,
+          "image": "/brandimg/sonic/091-minute-maid-100-apple-juice-box.webp"
+        },
+        {
+          "name": "Water",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/sonic/092-water.webp"
+        }
+      ]
+    },
+    {
+      "title": "Burgers",
+      "items": [
+        {
+          "name": "Deluxe Teriyaki SONIC Smasher™",
+          "price": "",
+          "desc": "Two patties made with Angus beef, seasoned, smashed and seared, crispy on the edges, and juicy in the middle. Layered with two slices of melty American cheese, onions, Aloha Shoyu Spicy Da Yaki sauce, Spicy Da Yaki mayo, lettuce, and tomato, served on a pillow soft potato bun.",
+          "v": false,
+          "image": "/brandimg/sonic/093-deluxe-teriyaki-sonic-smasher.webp"
+        },
+        {
+          "name": "Deluxe Teriyaki Triple SONIC Smasher™",
+          "price": "",
+          "desc": "Three patties made with Angus beef, seasoned, smashed and seared, crispy on the edges, and juicy in the middle. Layered with two slices of melty American cheese, onions, Aloha Shoyu Spicy Da Yaki sauce, Spicy Da Yaki mayo, lettuce, and tomato, served on a pillow soft potato bun.",
+          "v": false,
+          "image": "/brandimg/sonic/094-deluxe-teriyaki-triple-sonic-smasher.webp"
+        },
+        {
+          "name": "Hatch Green Chile Cheeseburger",
+          "price": "",
+          "desc": "Local Favorite! Mustard, hatch green chiles, lettuce, tomatoes, and melty cheese on a warm bakery bun.",
+          "v": false,
+          "image": "/brandimg/sonic/095-hatch-green-chile-cheeseburger.webp"
+        },
+        {
+          "name": "SuperSONIC® Jalapeno Double Cheeseburger",
+          "price": "",
+          "desc": "Two 100% pure seasoned beef patties layered with two slices of melty American cheese, mustard, jalapenos, and lettuce on a golden, toasted bun.",
+          "v": false,
+          "image": "/brandimg/sonic/096-supersonic-jalapeno-double-cheeseburger.webp"
+        },
+        {
+          "name": "All-American Bacon SONIC Smasher™",
+          "price": "",
+          "desc": "Two patties made with Angus beef, seasoned, smashed and seared, crispy on the edges, and juicy in the middle. Layered with two slices of melty American cheese, crispy bacon, crinkle-cut pickles, ketchup, onions, creamy mayo, lettuce, and tomato, served on a pillowy soft potato bun.",
+          "v": false,
+          "image": "/brandimg/sonic/097-all-american-bacon-sonic-smasher.webp"
+        },
+        {
+          "name": "All-American Bacon Triple SONIC Smasher™",
+          "price": "",
+          "desc": "Three patties made with Angus beef, seasoned, smashed and seared, crispy on the edges, and juicy in the middle. Layered with three slices of melty American cheese, crispy bacon, crinkle-cut pickles, ketchup, onions, creamy mayo, lettuce, and tomato, served on a pillowy soft potato bun.",
+          "v": false,
+          "image": "/brandimg/sonic/098-all-american-bacon-triple-sonic-smasher.webp"
+        },
+        {
+          "name": "All-American SONIC Smasher™",
+          "price": "",
+          "desc": "Two patties made with Angus beef, seasoned, smashed and seared, crispy on the edges, and juicy in the middle. Layered with two slices of melty American cheese, crinkle-cut pickles, ketchup, onions, creamy mayo, lettuce, and tomato, served on a pillowy soft potato bun.",
+          "v": false,
+          "image": "/brandimg/sonic/099-all-american-sonic-smasher.webp"
+        },
+        {
+          "name": "All-American Triple SONIC Smasher™",
+          "price": "",
+          "desc": "Three patties made with Angus beef, seasoned, smashed and seared, crispy on the edges, and juicy in the middle. Layered with three slices of melty American cheese, crinkle-cut pickles, ketchup, onions, creamy mayo, lettuce, and tomato, served on a pillowy soft potato bun.",
+          "v": false,
+          "image": "/brandimg/sonic/100-all-american-triple-sonic-smasher.webp"
+        },
+        {
+          "name": "Original SONIC Smasher™",
+          "price": "",
+          "desc": "The Original SONIC Smasher™ has two patties made with Angus beef, seasoned patties smashed and seared, crispy on the edges and juicy in the middle. It’s then layered with two slices of melty American cheese, a creamy, tangy Smasher sauce, crinkle-cut pickles, diced onions, and served on a pillowy soft potato bun.",
+          "v": false,
+          "image": "/brandimg/sonic/101-original-sonic-smasher.webp"
+        },
+        {
+          "name": "Original Triple SONIC Smasher™",
+          "price": "",
+          "desc": "The Original Triple SONIC Smasher™ has three patties made with Angus beef, seasoned patties smashed and seared, crispy on the edges and juicy in the middle. It’s then layered with three slices of melty American cheese, a creamy, tangy Smasher sauce, crinkle-cut pickles, diced onions, and served on a pillowy soft potato bun.",
+          "v": false,
+          "image": "/brandimg/sonic/102-original-triple-sonic-smasher.webp"
+        },
+        {
+          "name": "Plain SONIC® Cheeseburger",
+          "price": "",
+          "desc": "The Plain SONIC® Cheeseburger is a juicy 100% pure beef patty and melty American cheese.",
+          "v": false,
+          "image": "/brandimg/sonic/103-plain-sonic-cheeseburger.webp"
+        },
+        {
+          "name": "SONIC® Cheeseburger",
+          "price": "",
+          "desc": "A 100% pure seasoned beef patty layered with melty American cheese, crinkle cut pickles, ketchup, onions, creamy mayo, lettuce, and tomatoes on a golden, toasted bun.",
+          "v": false,
+          "image": "/brandimg/sonic/104-sonic-cheeseburger.webp"
+        },
+        {
+          "name": "SuperSONIC® Bacon Double Cheeseburger",
+          "price": "",
+          "desc": "Two 100% pure seasoned beef patties layered with two slices of melty American cheese, bacon, crinkle cut pickles, ketchup, onions, creamy mayo, lettuce, and tomatoes on a golden, toasted bun.",
+          "v": false,
+          "image": "/brandimg/sonic/105-supersonic-bacon-double-cheeseburger.webp"
+        },
+        {
+          "name": "SuperSONIC® Double Cheeseburger",
+          "price": "",
+          "desc": "Two 100% pure seasoned beef patties layered with two slices of melty American cheese, crinkle cut pickles, ketchup, onions, creamy mayo, lettuce, and tomatoes on a golden, toasted bun.",
+          "v": false,
+          "image": "/brandimg/sonic/106-supersonic-double-cheeseburger.webp"
+        }
+      ]
+    },
+    {
+      "title": "Snacks & Sides",
+      "items": [
+        {
+          "name": "Ched 'R' Peppers",
+          "price": "",
+          "desc": "Fried until crispy, these breaded jalapeno peppers are filled with melty cheddar cheese and add a sauce of your choice for dipping!",
+          "v": false,
+          "image": "/brandimg/sonic/107-ched-r-peppers.webp"
+        },
+        {
+          "name": "Cheese Groovy Fries",
+          "price": "",
+          "desc": "Fried thin and golden brown topped with melted cheese.",
+          "v": false,
+          "image": "/brandimg/sonic/108-cheese-groovy-fries.webp"
+        },
+        {
+          "name": "Cheese Tots",
+          "price": "",
+          "desc": "Crispy tots fried to a golden brown and topped with melted cheese",
+          "v": false,
+          "image": "/brandimg/sonic/109-cheese-tots.webp"
+        },
+        {
+          "name": "Chili Cheese Groovy Fries",
+          "price": "",
+          "desc": "Fried thin and golden brown smothered in warm chili and topped with cheddar cheese.",
+          "v": false,
+          "image": "/brandimg/sonic/110-chili-cheese-groovy-fries.webp"
+        },
+        {
+          "name": "Chili Cheese Tots",
+          "price": "",
+          "desc": "Crispy, golden tots smothered with warm chili and melty cheddar cheese.",
+          "v": false,
+          "image": "/brandimg/sonic/111-chili-cheese-tots.webp"
+        },
+        {
+          "name": "Groovy Fries",
+          "price": "",
+          "desc": "Fried thin and golden brown with grooves designed for dipping! They’re served hot, crispy, and perfectly salted. Add a side of our new Groovy Sauce for dipping!​",
+          "v": false,
+          "image": "/brandimg/sonic/112-groovy-fries.webp"
+        },
+        {
+          "name": "Mozzarella Sticks",
+          "price": "",
+          "desc": "Crispy on the outside, gooey on the inside! Our Mozzarella Sticks are made with melty, real mozzarella cheese breaded and perfectly fried. Add a sauce of your choice for dipping!",
+          "v": false,
+          "image": "/brandimg/sonic/113-mozzarella-sticks.webp"
+        },
+        {
+          "name": "Onion Rings",
+          "price": "",
+          "desc": "Crispy and golden Onion Rings.",
+          "v": false,
+          "image": "/brandimg/sonic/114-onion-rings.webp"
+        },
+        {
+          "name": "Tots",
+          "price": "",
+          "desc": "Crispy tots fried to a golden brown and lightly seasoned with salt.",
+          "v": false,
+          "image": "/brandimg/sonic/115-tots.webp"
+        },
+        {
+          "name": "Soft Pretzel Twist",
+          "price": "",
+          "desc": "A tasty twist on a classic. Enjoy a warm butter-flavored soft pretzel topped with salt. Enjoy it by itself, or pair it with one of SONIC's great dipping sauce options.",
+          "v": false,
+          "image": "/brandimg/sonic/116-soft-pretzel-twist.webp"
+        }
+      ]
+    },
+    {
+      "title": "Hot Dogs",
+      "items": [
+        {
+          "name": "Chicago Dog",
+          "price": "",
+          "desc": "Local Favorite! An all-beef hot dog topped with hand-sliced tomatoes, sweet relish, tangy peppers, diced onions, mustard and a dill pickle spear all served in a warm, poppyseed bun.",
+          "v": false,
+          "image": "/brandimg/sonic/117-chicago-dog.webp"
+        },
+        {
+          "name": "New York Dog",
+          "price": "",
+          "desc": "Local Favorite! An all-beef hot dog topped with sauerkraut, mustard and grilled onions served in a warm, bakery bun.",
+          "v": false,
+          "image": "/brandimg/sonic/118-new-york-dog.webp"
+        },
+        {
+          "name": "All-American Dog",
+          "price": "",
+          "desc": "SONIC's All-American Dog is topped with ketchup, yellow mustard, relish, diced onions and served in a soft, warm bakery bun.",
+          "v": false,
+          "image": "/brandimg/sonic/119-all-american-dog.webp"
+        },
+        {
+          "name": "Chili Cheese Coney",
+          "price": "",
+          "desc": "SONIC's Chili Cheese Coney is a hot dog topped with warm chili and melty cheddar cheese served in a soft, warm bakery bun.",
+          "v": false,
+          "image": "/brandimg/sonic/120-chili-cheese-coney.webp"
+        },
+        {
+          "name": "Footlong Quarter Pound Coney",
+          "price": "",
+          "desc": "SONIC's Footlong Quarter Pound Coney is a grilled hot dog topped with warm chili and melty cheddar cheese served in a soft, warm bakery bun.",
+          "v": false,
+          "image": "/brandimg/sonic/121-footlong-quarter-pound-coney.webp"
+        }
+      ]
+    },
+    {
+      "title": "Chicken",
+      "items": [
+        {
+          "name": "3 Piece Chicken Tenders",
+          "price": "",
+          "desc": "Three 100% all-white meat Chicken Tenders packed with flavor. Enjoy them by themselves, or pair them with one of our great dipping sauce options.",
+          "v": false,
+          "image": "/brandimg/sonic/122-3-piece-chicken-tenders.webp"
+        },
+        {
+          "name": "5 Piece Chicken Tenders",
+          "price": "",
+          "desc": "Five 100% all-white meat Chicken Tenders packed with flavor. Enjoy them by themselves, or pair them with one of our great dipping sauce options.",
+          "v": false,
+          "image": "/brandimg/sonic/123-5-piece-chicken-tenders.webp"
+        },
+        {
+          "name": "Chicken Tenders - 3 Piece",
+          "price": "",
+          "desc": "Three 100% all-white meat chicken tenders are crispy and packed with flavor. Enjoy them by themself, or pair them with SONIC's great dipping sauce options.",
+          "v": false,
+          "image": "/brandimg/sonic/124-chicken-tenders-3-piece.webp"
+        },
+        {
+          "name": "Chicken Tenders - 5 Piece",
+          "price": "",
+          "desc": "Five 100% all-white meat chicken tenders are crispy and packed with flavor. Enjoy them by themself, or pair them with SONIC's great dipping sauce options.",
+          "v": false,
+          "image": "/brandimg/sonic/125-chicken-tenders-5-piece.webp"
+        }
+      ]
+    },
+    {
+      "title": "Sweets",
+      "items": [
+        {
+          "name": "Banana Classic Shake",
+          "price": "",
+          "desc": "Our Banana Shake is made with creamy vanilla soft serve, bananas and finished with whipped topping and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/126-banana-classic-shake.webp"
+        },
+        {
+          "name": "Caramel Classic Shake",
+          "price": "",
+          "desc": "Our Caramel Shake is made with creamy vanilla soft serve, rich caramel flavor and finished with whipped topping and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/127-caramel-classic-shake.webp"
+        },
+        {
+          "name": "Chocolate Classic Shake",
+          "price": "",
+          "desc": "Our Chocolate Shake is made with creamy vanilla soft serve, rich chocolate sauce, and finished with whipped topping and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/128-chocolate-classic-shake.webp"
+        },
+        {
+          "name": "Hot Fudge Classic Shake",
+          "price": "",
+          "desc": "Our Hot Fudge Shake is made with creamy vanilla soft serve, rich hot fudge flavor and finished with whipped topping and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/129-hot-fudge-classic-shake.webp"
+        },
+        {
+          "name": "Peanut Butter Classic Shake",
+          "price": "",
+          "desc": "Our Peanut Butter Shake is made with sweet vanilla soft serve, creamy peanut butter and finished with whipped topping and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/130-peanut-butter-classic-shake.webp"
+        },
+        {
+          "name": "Strawberry Classic Shake",
+          "price": "",
+          "desc": "Our Strawberry Shake is made with creamy vanilla soft serve, real strawberries, and finished with whipped topping and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/131-strawberry-classic-shake.webp"
+        },
+        {
+          "name": "Vanilla Classic Shake",
+          "price": "",
+          "desc": "Our Vanilla Shake is made with creamy vanilla soft serve and finished with whipped topping and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/132-vanilla-classic-shake.webp"
+        },
+        {
+          "name": "Cheesecake Master Shake®",
+          "price": "",
+          "desc": "Creamy vanilla soft serve mixed with the rich flavor of cheesecake, graham cracker crumbs into a thick and creamy shake, finished with whipped topping, more graham cracker crumbs and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/133-cheesecake-master-shake.webp"
+        },
+        {
+          "name": "OREO® Cheesecake Master Shake®",
+          "price": "",
+          "desc": "Creamy vanilla soft serve mixed with the rich flavor of cheesecake, graham cracker crumbs and OREO® Cookie Pieces into a thick and creamy shake, finished with whipped topping, more graham cracker crumbs and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/134-oreo-cheesecake-master-shake.webp"
+        },
+        {
+          "name": "OREO® Chocolate Master Shake®",
+          "price": "",
+          "desc": "Creamy vanilla soft serve mixed with OREO® Cookie Pieces and chocolate syrup into a thick and creamy shake, finished with whipped topping and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/135-oreo-chocolate-master-shake.webp"
+        },
+        {
+          "name": "OREO® Peanut Butter Master Shake®",
+          "price": "",
+          "desc": "Creamy vanilla soft serve mixed with peanut butter and OREO® Cookie Pieces into a thick and creamy shake, finished with whipped topping and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/136-oreo-peanut-butter-master-shake.webp"
+        },
+        {
+          "name": "Strawberry Cheesecake Master Shake®",
+          "price": "",
+          "desc": "Creamy vanilla soft serve mixed with the rich flavor of cheesecake, graham cracker crumbs and real strawberries into a thick and creamy shake, finished with whipped topping, more graham cracker crumbs and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/137-strawberry-cheesecake-master-shake.webp"
+        },
+        {
+          "name": "Chocolate Chip Cookie Dough Blast",
+          "price": "",
+          "desc": "Chocolate Chip Cookie Dough pieces blended in SONIC’s creamy vanilla soft serve & topped with more Chocolate Chip Cookie Dough pieces.",
+          "v": false,
+          "image": "/brandimg/sonic/138-chocolate-chip-cookie-dough-blast.webp"
+        },
+        {
+          "name": "Chocolate Chunk Brownie Blast",
+          "price": "",
+          "desc": "Rich, fudgy brownie pieces & chocolate chunks swirled with SONIC’s creamy vanilla soft serve & topped with more fudgy brownie & chocolate chunk.",
+          "v": false,
+          "image": "/brandimg/sonic/139-chocolate-chunk-brownie-blast.webp"
+        },
+        {
+          "name": "SONIC Blast® made with HEATH®",
+          "price": "",
+          "desc": "Crunchy HEATH® bar pieces with buttery English Toffee & milk chocolate blended in SONIC’s creamy vanilla soft serve & topped with more HEATH® pieces.",
+          "v": false,
+          "image": "/brandimg/sonic/140-sonic-blast-made-with-heath.webp"
+        },
+        {
+          "name": "SONIC Blast® made with M&M’S® Chocolate Candies",
+          "price": "",
+          "desc": "Mini M&M’S® Chocolate Candies blended in SONIC’s creamy vanilla soft serve & topped with more Mini M&M’S® Chocolate Candies.",
+          "v": false,
+          "image": "/brandimg/sonic/141-sonic-blast-made-with-m-m-s-chocolate-ca.webp"
+        },
+        {
+          "name": "SONIC Blast® made with OREO® Cookie Pieces",
+          "price": "",
+          "desc": "OREO® Cookie pieces swirled with SONIC’s creamy vanilla soft serve & topped with more Oreo® Cookie pieces",
+          "v": false,
+          "image": "/brandimg/sonic/142-sonic-blast-made-with-oreo-cookie-pieces.webp"
+        },
+        {
+          "name": "SONIC Blast® made with REESE’S",
+          "price": "",
+          "desc": "REESE’S Peanut Butter Cups swirled with SONIC’s creamy vanilla soft serve & topped with more REESE’S Peanut Butter Cups",
+          "v": false,
+          "image": "/brandimg/sonic/143-sonic-blast-made-with-reese-s.webp"
+        },
+        {
+          "name": "Turtle Truffle Nut Blast",
+          "price": "",
+          "desc": "Praline toasted almonds & caramel filled chocolate truffles swirled with SONIC’s creamy vanilla soft serve & topped with more praline almonds & caramel truffles.",
+          "v": false,
+          "image": "/brandimg/sonic/144-turtle-truffle-nut-blast.webp"
+        },
+        {
+          "name": "Caramel Sundae",
+          "price": "",
+          "desc": "Caramel Sundaes start with creamy, vanilla soft serve swirled together with caramel and finished with whipped topping and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/145-caramel-sundae.webp"
+        },
+        {
+          "name": "Hot Fudge Sundae",
+          "price": "",
+          "desc": "Our Hot Fudge Sundaes start with creamy, vanilla soft serve swirled together with hot fudge, and finished with whipped topping and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/146-hot-fudge-sundae.webp"
+        },
+        {
+          "name": "Strawberry Sundae",
+          "price": "",
+          "desc": "Strawberry Sundaes start with creamy, vanilla soft serve swirled together with strawberry and finished with whipped topping and a cherry.",
+          "v": false,
+          "image": "/brandimg/sonic/147-strawberry-sundae.webp"
+        }
+      ]
+    },
+    {
+      "title": "Extra Sauces",
+      "items": [
+        {
+          "name": "Asian Style Sweet Chili",
+          "price": "",
+          "desc": "A sweet and spicy glaze with notes of soy sauce, sesame, garlic, and ginger.",
+          "v": false,
+          "image": "/brandimg/sonic/148-asian-style-sweet-chili.webp"
+        },
+        {
+          "name": "BBQ",
+          "price": "",
+          "desc": "A bold, smoky sweetness with a hint of tang.",
+          "v": false,
+          "image": "/brandimg/sonic/149-bbq.webp"
+        },
+        {
+          "name": "Buffalo",
+          "price": "",
+          "desc": "A creamy classic buffalo sauce with mild heat.",
+          "v": false,
+          "image": "/brandimg/sonic/150-buffalo.webp"
+        },
+        {
+          "name": "Groovy Sauce",
+          "price": "",
+          "desc": "A creamy sauce with a savory flavor and a kick of heat.",
+          "v": false,
+          "image": "/brandimg/sonic/151-groovy-sauce.webp"
+        },
+        {
+          "name": "Honey Mustard",
+          "price": "",
+          "desc": "A sweet and tangy blend of honey and mustard.",
+          "v": false,
+          "image": "/brandimg/sonic/152-honey-mustard.webp"
+        },
+        {
+          "name": "Jalapeño Ranch",
+          "price": "",
+          "desc": "Ranch and jalapeños come together in this slightly spicy, herby, creamy ranch.",
+          "v": false,
+          "image": "/brandimg/sonic/153-jalape-o-ranch.webp"
+        },
+        {
+          "name": "Marinara",
+          "price": "",
+          "desc": "A rich blend of tomatoes and herbs.",
+          "v": false,
+          "image": "/brandimg/sonic/154-marinara.webp"
+        },
+        {
+          "name": "Ranch",
+          "price": "",
+          "desc": "A bright and creamy ranch blended with herbs.",
+          "v": false,
+          "image": "/brandimg/sonic/155-ranch.webp"
+        },
+        {
+          "name": "Signature Cheese Sauce",
+          "price": "",
+          "desc": "A smooth and creamy cheese sauce.",
+          "v": false,
+          "image": "/brandimg/sonic/156-signature-cheese-sauce.webp"
+        },
+        {
+          "name": "Syrup",
+          "price": "",
+          "desc": "A maple flavored buttery sweet syrup.",
+          "v": false,
+          "image": "/brandimg/sonic/157-syrup.webp"
+        }
+      ]
+    },
+    {
+      "title": "Wacky Pack Kids Meals",
+      "items": [
+        {
+          "name": "Chicken Tenders Wacky Pack®",
+          "price": "",
+          "desc": "Two perfectly breaded 100% all-white meat Chicken Tenders and served with your choice of small Fries, small Tots or Tree Top® Applesauce and a drink.",
+          "v": false,
+          "image": "/brandimg/sonic/158-chicken-tenders-wacky-pack.webp"
+        },
+        {
+          "name": "Corn Dog Wacky Pack®",
+          "price": "",
+          "desc": "A delicious dog wrapped in sweet corn batter fried to a crispy golden-brown. Don’t forget the mustard! Served with your choice of small Fries, small Tots or Tree Top® Applesauce and a drink. The Corn Dog Wacky Pack® served with mustard, Tree Top® Applesauce, and milk or water is part of the Kids LiveWell program and has been verified by the National Restaurant Association to meet specific nutrition criteria established by leading health organizations’ scientific guidelines.",
+          "v": false,
+          "image": "/brandimg/sonic/159-corn-dog-wacky-pack.webp"
+        },
+        {
+          "name": "Grilled Cheese Wacky Pack®",
+          "price": "",
+          "desc": "Warm, melty American Cheese on Texas Toast and served with your choice of small Fries, small Tots or Tree Top® Applesauce and a drink.",
+          "v": false,
+          "image": "/brandimg/sonic/160-grilled-cheese-wacky-pack.webp"
+        },
+        {
+          "name": "Hamburger Wacky Pack®",
+          "price": "",
+          "desc": "A juicy Jr. patty topped with tangy ketchup, mustard, crinkle-cut pickles and served with your choice of small Fries, small Tots or Tree Top® Applesauce and a drink.",
+          "v": false,
+          "image": "/brandimg/sonic/161-hamburger-wacky-pack.webp"
+        },
+        {
+          "name": "Hot Dog Wacky Pack®",
+          "price": "",
+          "desc": "A Premium Beef All-American Dog made with 100% pure beef and served with your choice of small Fries, small Tots or Tree Top® Applesauce and a drink.",
+          "v": false,
+          "image": "/brandimg/sonic/162-hot-dog-wacky-pack.webp"
+        }
+      ]
+    },
+    {
+      "title": "Sandwiches",
+      "items": [
+        {
+          "name": "BLT TOASTER®",
+          "price": "",
+          "desc": "Local Favorite! 3 slices of crispy bacon, creamy mayo, lettuce and hand-sliced tomatoes packed between thick Texas Toast.",
+          "v": false,
+          "image": "/brandimg/sonic/163-blt-toaster.webp"
+        },
+        {
+          "name": "Country Fried Steak Sandwich",
+          "price": "",
+          "desc": "Local Favorite! Crispy, country fried steak, creamy mayo, lettuce and hand-sliced tomatoes on a warm, bakery bun.",
+          "v": false,
+          "image": "/brandimg/sonic/164-country-fried-steak-sandwich.webp"
+        },
+        {
+          "name": "Philly Cheesesteak",
+          "price": "",
+          "desc": "Local Favorite! Grilled sirloin Philly steak, grilled onions and melty, white American cheese served on a warm, toasted bun.",
+          "v": false,
+          "image": "/brandimg/sonic/165-philly-cheesesteak.webp"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "title": "About Sonic Drive-In",
+    "body": "Browse the Sonic Drive-In menu: burgers, hot dogs, chicken, sides, slushes, shakes and more."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "official menu item pages (names, descriptions, photos), listed in the site map",
+        "url": "https://www.sonicdrivein.com/sitemap"
+      },
+      {
+        "what": "item photos from the brand image host",
+        "url": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/"
+      },
+      {
+        "what": "official logo (SVG)",
+        "url": "https://www.sonicdrivein.com/assets/icons/sdi-header-logo.svg"
+      },
+      {
+        "what": "colours from site computed styles: brand red #e40046 (buttons), ink #393d47, white header",
+        "url": "https://www.sonicdrivein.com/menu/"
+      },
+      {
+        "what": "font declared by the site: Carhop Sans Extra Bold (served as woff2 from the site)",
+        "url": "https://www.sonicdrivein.com/brands/sdi/fonts/carhopsans-extrabold-web.woff2"
+      },
+      {
+        "what": "home page hero banner copy",
+        "url": "https://www.sonicdrivein.com/"
+      },
+      {
+        "what": "accent #e40046: computed button background-color on the live home/menu page; hero band #e40046; individual stylesheet files not captured, values read with getComputedStyle",
+        "url": "https://www.sonicdrivein.com/"
+      },
+      {
+        "what": "landing section order, headings and copy from the live home page, Dec 2026 (read in order)",
+        "url": "https://www.sonicdrivein.com/"
+      }
+    ],
+    "missing": [
+      "prices (not published without a selected store)",
+      "items without a photo of their own and items sharing a photo with another item were left out",
+      "hero sign-up button (Sonic Rewards sign-up is not built, so the hero button opens the menu); site nav Careers also not built",
+      "font: Carhop Sans is the brand's own proprietary face; no file is shipped, Nunito is named next in the stack as the closest open font",
+      "nav screens Rewards and Gift Cards (not built, so hidden); Careers also not built",
+      "hidden nav entries (no screen built): Rewards, Gift Cards",
+      "location list (not published without a selected location)"
+    ]
+  },
+  "locations": [],
+  "nav": [
+    {
+      "label": "Menu",
+      "go": "menu"
+    },
+    {
+      "label": "Stores",
+      "go": "locations"
+    },
+    {
+      "label": "Rewards",
+      "go": "rewards"
+    },
+    {
+      "label": "Gift Cards",
+      "go": "giftcards"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "hero",
+      "variant": "center"
+    },
+    {
+      "kind": "cards",
+      "variant": "6-up",
+      "title": "Drive-In Top Picks",
+      "count": 6
+    },
+    {
+      "kind": "menu_tabs",
+      "title": "Our Menu"
+    },
+    {
+      "kind": "tiles",
+      "variant": "pills",
+      "title": "Food Info",
+      "items": [
+        {
+          "name": "Nutrition & Allergen Guide"
+        },
+        {
+          "name": "Español Menu"
+        }
+      ]
+    }
+  ]
+}

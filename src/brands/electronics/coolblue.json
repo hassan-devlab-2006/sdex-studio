@@ -1,0 +1,253 @@
+{
+  "id": "coolblue",
+  "domain": "electronics",
+  "name": "Coolblue",
+  "country": "Netherlands",
+  "site": "https://www.coolblue.nl/en",
+  "blurb": "Dutch consumer electronics retailer",
+  "currency": "EUR",
+  "verified": "yes",
+  "note": "Names, prices (EUR) and photos from coolblue.nl SSR ItemList data on filtered category pages (15-inch laptops, 8 kg washing machines) on 2026-12-01 with the declared ForgeBot UA; logo from Coolblue's own CDN; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#1e1e1e",
+    "mute": "#6e6e6e",
+    "line": "#e3e3e3",
+    "card": "#ffffff",
+    "accent": "#0090e3",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#1434cb",
+    "heroBg": "#0090e3",
+    "heroInk": "#1e1e1e",
+    "deal": "#fc3f4d",
+    "stock": "#008500",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Open Sans",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/coolblue/Open-Sans-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/coolblue/Open-Sans-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "Coolblue",
+    "image": "/brandlogos/coolblue.png"
+  },
+  "hero": {
+    "headline": "Dutch consumer electronics retailer",
+    "sub": "Before 23:59, delivered tomorrow, in the Netherlands, Belgium and Germany.",
+    "cta": "Shop electronics",
+    "cta2": "About Coolblue"
+  },
+  "departments": [
+    {
+      "title": "Laptops",
+      "products": [
+        {
+          "name": "Lenovo LOQ 15AHP11 83TN004FMH",
+          "price": "€1799",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/987945/lenovo-loq-15ahp11-83tn004fmh.html",
+          "image": "/brandimg/coolblue/lap01-lenovo-loq-15ahp11-83tn004fmh.webp"
+        },
+        {
+          "name": "HP Victus 15-fa2050nd",
+          "price": "€1449",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/987035/hp-victus-15-fa2050nd.html",
+          "image": "/brandimg/coolblue/lap02-hp-victus-15-fa2050nd.webp"
+        },
+        {
+          "name": "Acer Aspire Lite AL15-54P-57CG",
+          "price": "€799",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/977832/acer-aspire-lite-al15-54p-57cg.html",
+          "image": "/brandimg/coolblue/lap03-acer-aspire-lite-al15-54p-57cg.webp"
+        },
+        {
+          "name": "Lenovo IdeaPad Slim 3 15IWC11 83RR00QBMH",
+          "price": "€1299",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/981924/lenovo-ideapad-slim-3-15iwc11-83rr00qbmh.html",
+          "image": "/brandimg/coolblue/lap04-lenovo-ideapad-slim-3-15iwc11-83rr.webp"
+        },
+        {
+          "name": "HP Pavilion SE 15-fd2972nd",
+          "price": "€979",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/974938/hp-pavilion-se-15-fd2972nd.html",
+          "image": "/brandimg/coolblue/lap05-hp-pavilion-se-15-fd2972nd.webp"
+        },
+        {
+          "name": "Lenovo IdeaPad Slim 3 15ABR8 82XM01DPMH",
+          "price": "€999",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/981918/lenovo-ideapad-slim-3-15abr8-82xm01dpmh.html",
+          "image": "/brandimg/coolblue/lap06-lenovo-ideapad-slim-3-15abr8-82xm0.webp"
+        },
+        {
+          "name": "Apple MacBook Air 15 inches (2026) M5 (10 CPU/10 GPU) 16GB/512GB Silver QWERTY",
+          "price": "€1549",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/976873/apple-macbook-air-15-inches-2026-m5-10-cpu-10-gpu-16gb-512gb-silver-qwerty.html",
+          "image": "/brandimg/coolblue/lap07-apple-macbook-air-15-inches-2026-m.webp"
+        },
+        {
+          "name": "Samsung Galaxy Book4 NP750XGK-KS3NL",
+          "price": "€899",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/981999/samsung-galaxy-book4-np750xgk-ks3nl.html",
+          "image": "/brandimg/coolblue/lap08-samsung-galaxy-book4-np750xgk-ks3n.webp"
+        },
+        {
+          "name": "Lenovo IdeaPad Slim 3 OLED 15IWC11 83RR00PSMH",
+          "price": "€1299",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/981933/lenovo-ideapad-slim-3-oled-15iwc11-83rr00psmh.html",
+          "image": "/brandimg/coolblue/lap09-lenovo-ideapad-slim-3-oled-15iwc11.webp"
+        }
+      ],
+      "icon": "keyboard"
+    },
+    {
+      "title": "Washing machines",
+      "products": [
+        {
+          "name": "AEG LR86CB86 PowerCare",
+          "price": "€764",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/914294/aeg-lr86cb86-powercare.html",
+          "image": "/brandimg/coolblue/was01-aeg-lr86cb86-powercare.webp"
+        },
+        {
+          "name": "Miele WEC 388 WCS PowerWash & Steam",
+          "price": "€1349",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/960036/miele-wec-388-wcs-powerwash-steam.html",
+          "image": "/brandimg/coolblue/was02-miele-wec-388-wcs-powerwash-steam.webp"
+        },
+        {
+          "name": "AEG LF62CB86 ProSense",
+          "price": "€729",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/967584/aeg-lf62cb86-prosense.html",
+          "image": "/brandimg/coolblue/was03-aeg-lf62cb86-prosense.webp"
+        },
+        {
+          "name": "Bosch WAN2827CNL Iron Assist",
+          "price": "€614",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/972635/bosch-wan2827cnl-iron-assist.html",
+          "image": "/brandimg/coolblue/was04-bosch-wan2827cnl-iron-assist.webp"
+        },
+        {
+          "name": "AEG LF62CW84 ProSense",
+          "price": "€679",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/916956/aeg-lf62cw84-prosense.html",
+          "image": "/brandimg/coolblue/was05-aeg-lf62cw84-prosense.webp"
+        },
+        {
+          "name": "AEG LR73CB86 ProSteam",
+          "price": "€684",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/974462/aeg-lr73cb86-prosteam.html",
+          "image": "/brandimg/coolblue/was06-aeg-lr73cb86-prosteam.webp"
+        },
+        {
+          "name": "Wisberg WBWM1A3W8NB",
+          "price": "€459",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/964663/wisberg-wbwm1a3w8nb.html",
+          "image": "/brandimg/coolblue/was07-wisberg-wbwm1a3w8nb.webp"
+        },
+        {
+          "name": "Miele WEE 388 WCS PowerWash & Steam",
+          "price": "€1399",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/960038/miele-wee-388-wcs-powerwash-steam.html",
+          "image": "/brandimg/coolblue/was08-miele-wee-388-wcs-powerwash-steam.webp"
+        },
+        {
+          "name": "AEG LR86CBC86 PowerCare UniversalDose",
+          "price": "€816",
+          "desc": "",
+          "v": true,
+          "url": "https://www.coolblue.nl/en/product/973360/aeg-lr86cbc86-powercare-universaldose.html",
+          "image": "/brandimg/coolblue/was09-aeg-lr86cbc86-powercare-universald.webp"
+        }
+      ],
+      "icon": "rotate"
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Amsterdam",
+      "Rotterdam",
+      "Antwerp",
+      "Brussels"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Coolblue headquarters",
+      "address": "Rotterdam, Netherlands",
+      "detail": "Founded in 1999 by Pieter Zwart, Paul de Jong and Bart Kuijpers"
+    }
+  ],
+  "about": {
+    "title": "About Coolblue",
+    "body": "Coolblue is a Dutch e-commerce company founded in 1999 by Pieter Zwart, Paul de Jong and Bart Kuijpers, headquartered in Rotterdam. It sells consumer electronics and appliances online and in stores across the Netherlands, Belgium and Germany."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, prices and photos: laptops",
+        "url": "https://www.coolblue.nl/en/laptops/15-inch-screen"
+      },
+      {
+        "what": "Products, prices and photos: washing machines",
+        "url": "https://www.coolblue.nl/en/washing-machines/8-kg-load-capacity"
+      },
+      {
+        "what": "Logo",
+        "url": "https://www.coolblue.nl/en"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Coolblue"
+      }
+    ],
+    "missing": []
+  },
+  "labels": {
+    "search": "Search for..."
+  }
+}

@@ -1,0 +1,314 @@
+{
+ "id": "flyio",
+ "domain": "hosting",
+ "name": "Fly.io",
+ "country": "United States",
+ "site": "https://fly.io/pricing/",
+ "blurb": "Platform that runs apps and agents on hardware-isolated VMs, billed by the second.",
+ "verified": "partial",
+ "note": "Prices in USD as listed on fly.io/pricing and fly.io/docs/about/pricing 2026-12-01.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#22183c",
+  "mute": "#5b4f78",
+  "line": "#e7e6f4",
+  "card": "#f5f3ff",
+  "accent": "#7c3aed",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#281950",
+  "heroBg": "#f5f3ff",
+  "heroInk": "#22183c",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Fricolage Grotesque",
+  "headFont": "Mackinac",
+  "headWeight": "400"
+ },
+ "logo": {
+  "text": "Fly.io",
+  "image": "/brandlogos/flyio.svg"
+ },
+ "nav": [
+  {
+   "label": "Pricing",
+   "go": "dept-0"
+  },
+  {
+   "label": "Machines",
+   "go": "dept-1"
+  },
+  {
+   "label": "Storage and network",
+   "go": "dept-2"
+  }
+ ],
+ "hero": {
+  "headline": "Start for free, pay as you grow.",
+  "sub": "Compute bills by the second, storage on what you provision.",
+  "cta": "Get Started",
+  "ctaGo": "dept-0"
+ },
+ "departments": [
+  {
+   "title": "Pick a plan",
+   "items": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "desc": "Small projects, free every month.",
+     "v": true,
+     "per": "/ mo",
+     "features": [
+      "$5 of usage, every month",
+      "Up to 3 Machines and 3 Sprites",
+      "1 user",
+      "A Developer Managed Postgres database, paid from the $5",
+      "At $5, you move to Pay As You Go and keep running",
+      "Community support"
+     ],
+     "cta": "Start for free"
+    },
+    {
+     "name": "Pay As You Go",
+     "price": "$0",
+     "desc": "From first sandbox to production, on one plan.",
+     "v": true,
+     "per": "/ mo + usage",
+     "features": [
+      "Everything in Free, with no caps on compute or spend",
+      "Invite your whole team",
+      "Partner databases and extensions",
+      "Email support, additional support available for purchase",
+      "No minimum spend"
+     ],
+     "cta": "Start with Pay As You Go"
+    },
+    {
+     "name": "Standard",
+     "price": "$29",
+     "desc": "Basic support for single developers and small teams. Great for personal projects and startups.",
+     "v": true,
+     "per": "/ mo",
+     "features": [
+      "36-hour first response time",
+      "Technical architecture support"
+     ]
+    },
+    {
+     "name": "Premium",
+     "price": "$199",
+     "desc": "Enhanced support for growing businesses. Ideal for scaling applications and teams.",
+     "v": true,
+     "per": "/ mo",
+     "features": [
+      "24-hour first response time",
+      "1-hour first response for urgent issues",
+      "Dedicated Slack support channel",
+      "Quarterly Solutions Architecture sessions"
+     ]
+    },
+    {
+     "name": "Enterprise",
+     "price": "$2,500",
+     "desc": "Top-tier support for large-scale operations. Perfect for mission-critical apps and enterprise deployments.",
+     "v": true,
+     "per": "/ mo, from",
+     "features": [
+      "4-hour first response time, 24x7",
+      "15-minute emergency first response, 24x7",
+      "Dedicated Slack support channel",
+      "Quarterly Solutions Architecture sessions",
+      "99.9% uptime SLA"
+     ]
+    },
+    {
+     "name": "Custom plan",
+     "price": "",
+     "desc": "Committed spend, volume discounts, invoicing and dedicated capacity.",
+     "v": false,
+     "cta": "Contact us"
+    }
+   ],
+   "blurb": "Both plans run the same platform. Free covers small projects every month; Pay As You Go has no caps. Switch whenever you like."
+  },
+  {
+   "title": "Machines",
+   "items": [
+    {
+     "name": "shared-cpu-1x 256MB",
+     "price": "$2.19",
+     "desc": "Smallest Machine size. Billed by the second while running. $0.0030 per hour",
+     "v": true,
+     "per": "/ month"
+    },
+    {
+     "name": "shared-cpu-1x 512MB",
+     "price": "$3.69",
+     "desc": "Started Machine, shared-cpu-1x with 512MB RAM",
+     "v": true,
+     "per": "/ month"
+    },
+    {
+     "name": "shared-cpu-1x 1GB",
+     "price": "$6.70",
+     "desc": "Started Machine, shared-cpu-1x with 1GB RAM",
+     "v": true,
+     "per": "/ month"
+    },
+    {
+     "name": "shared-cpu-2x 2GB",
+     "price": "$13.39",
+     "desc": "Started Machine, shared-cpu-2x with 2GB RAM",
+     "v": true,
+     "per": "/ month"
+    },
+    {
+     "name": "performance-1x 2GB",
+     "price": "$33.00",
+     "desc": "Started Machine, performance-1x with 2GB RAM. $0.0458 per hour",
+     "v": true,
+     "per": "/ month"
+    },
+    {
+     "name": "performance-2x 4GB",
+     "price": "$66.00",
+     "desc": "Started Machine, performance-2x with 4GB RAM",
+     "v": true,
+     "per": "/ month"
+    },
+    {
+     "name": "Additional Machine RAM",
+     "price": "$6.00",
+     "desc": "RAM added beyond the amount included with the CPU preset",
+     "v": true,
+     "per": "/ GB / month"
+    },
+    {
+     "name": "Stopped Machine, per GB rootfs",
+     "price": "$0.15",
+     "desc": "Only the Machine's root file system is billed while it's stopped",
+     "v": true,
+     "per": "/ month"
+    }
+   ],
+   "blurb": "Billed by the second while a Machine runs. Machine prices are for Ashburn, Virginia (iad) and Secaucus, NJ (ewr), the lowest-priced regions."
+  },
+  {
+   "title": "Storage and network",
+   "items": [
+    {
+     "name": "Volumes",
+     "price": "$0.15",
+     "desc": "Volumes bill on provisioned capacity, not usage.",
+     "v": true,
+     "per": "/ GB / month"
+    },
+    {
+     "name": "Snapshots",
+     "price": "$0.08",
+     "desc": "First 10GB of snapshots free each month.",
+     "v": true,
+     "per": "/ GB / month"
+    },
+    {
+     "name": "Egress, North America and Europe",
+     "price": "$0.02",
+     "desc": "Inbound data is free",
+     "v": true,
+     "per": "/ GB"
+    },
+    {
+     "name": "Egress, Asia Pacific, Oceania and South America",
+     "price": "$0.04",
+     "desc": "Inbound data is free",
+     "v": true,
+     "per": "/ GB"
+    },
+    {
+     "name": "Egress, Africa and India",
+     "price": "$0.12",
+     "desc": "Inbound data is free",
+     "v": true,
+     "per": "/ GB"
+    },
+    {
+     "name": "Dedicated IPv4",
+     "price": "$2.00",
+     "desc": "Every app gets a shared IPv4 and unlimited Anycast IPv6.",
+     "v": true,
+     "per": "/ mo"
+    },
+    {
+     "name": "Static egress IP",
+     "price": "$0.005",
+     "desc": "Optional",
+     "v": true,
+     "per": "/ hour"
+    },
+    {
+     "name": "SSL certificates",
+     "price": "$0.10",
+     "desc": "$1/month per wildcard. First 10 single-hostname certificates are free",
+     "v": true,
+     "per": "/ month per single hostname"
+    }
+   ],
+   "blurb": "Storage and egress are priced separately."
+  }
+ ],
+ "about": {
+  "title": "About Fly.io",
+  "body": "Fly.io bills for the resources you use, with no monthly platform fee."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Plans, support tiers, storage and network prices, copy",
+    "url": "https://fly.io/pricing/"
+   },
+   {
+    "what": "Machine preset prices per month, additional RAM, stopped Machine, SSL certificates, static egress IP, FAQ copy",
+    "url": "https://fly.io/docs/about/pricing/"
+   },
+   {
+    "what": "Logo: the site's own served file fly_logo.svg, unedited",
+    "url": "https://fly.io/phx/images/icons/fly_logo-71111ce5a640c41c308406fd688222e1.svg?vsn=d"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01: pricing page bg #ffffff, panels #f5f3ff, text #22183c, muted #5b4f78, border #e7e6f4, primary buttons #7c3aed text #ffffff radius 8px, secondary button #f86d60; header labels Docs, Customers, Pricing, Blog, Community, Log In, Sign Up; headings Mackinac, body Fricolage Grotesque",
+    "url": "https://fly.io/pricing/"
+   },
+   {
+    "what": "Font file Fricolage Grotesque variable woff2 as served by fly.io (renamed build of the open Bricolage Grotesque, OFL text from google/fonts) copied unmodified to public/brandfonts/flyio",
+    "url": "https://fly.io/phx/ui/fonts/fricolage-grotesque.var-c4e68eb9708a077874be07be1d9f2ab9.woff2?vsn=d"
+   }
+  ],
+  "missing": [
+   "no photo: the pricing page has no photos",
+   "font Mackinac (headings) is a licensed P22 typeface and is not copied; the name is declared first and the system serif shows instead",
+   "header menu items Docs, Customers, Blog, Community lead off the pricing page and are not built; nav uses the page's own tab labels Pricing, Machines, Storage and network",
+   "Machine presets: 6 of the 14 on the site are built (the ones the docs pricing table lists); Sprites, Managed Postgres and per-region prices are not built, Machine prices shown are the Ashburn and Secaucus rates",
+   "body weight on the site is 325 and the heading weight 325; the generator uses 400"
+  ]
+ },
+ "support": {
+  "title": "Support",
+  "faq": [
+   {
+    "q": "Is there a free tier?",
+    "a": "Your personal organization can use the Free plan, with $5 of usage every month. Other organizations use Pay As You Go pricing. There's no monthly platform fee; you pay for the resources and services you use."
+   },
+   {
+    "q": "What is the Startup program?",
+    "a": "Up to $15,000 in credit for eligible early-stage companies, plus a direct line to our team."
+   },
+   {
+    "q": "What does the Compliance add-on cover?",
+    "a": "HIPAA at no extra cost, with the BAA pre-signed so you are not waiting on legal to start building."
+   }
+  ]
+ }
+}

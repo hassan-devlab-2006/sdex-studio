@@ -1,0 +1,205 @@
+{
+  "id": "lookfantastic",
+  "domain": "beauty",
+  "name": "LOOKFANTASTIC",
+  "country": "United Kingdom",
+  "site": "https://www.lookfantastic.com/",
+  "blurb": "The home of iconic beauty",
+  "currency": "GBP",
+  "verified": "yes",
+  "note": "All 12 products with names, current GBP selling prices and photos captured from lookfantastic.com category pages (/c/skincare/, /c/fragrance/, /c/health-beauty/body/) on 2026-12-01 with the declared ForgeBot UA: cards give titles/links/static.thcdn.com photos, the page data layer gives real prices; all 15 candidate photos eyeballed clean (studio shots, no promo text). Logo is the site's own inline header SVG wordmark; hero copy from the site's meta description.",
+  "theme": {
+    "bg": "#faf9f8",
+    "ink": "#000014",
+    "mute": "#6b6b6b",
+    "line": "#e5e2df",
+    "card": "#ffffff",
+    "accent": "#000014",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#000014",
+    "heroBg": "#000014",
+    "heroInk": "#ffffff",
+    "deal": "#d80027",
+    "stock": "#0a7d4f",
+    "radius": "2px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Figtree",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/lookfantastic/Figtree-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/lookfantastic/Figtree-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "LOOKFANTASTIC",
+    "image": "/brandlogos/lookfantastic.svg"
+  },
+  "hero": {
+    "headline": "The home of iconic beauty!",
+    "sub": "Discover premium & luxury skincare, haircare, makeup & fragrance brands.",
+    "cta": "Shop now",
+    "cta2": "Skincare"
+  },
+  "departments": [
+    {
+      "title": "Skincare",
+      "products": [
+        {
+          "name": "Estée Lauder Advanced Night Repair Synchronized Multi-Recovery Complex Serum",
+          "price": "£48.75",
+          "desc": "Estée Lauder",
+          "v": true,
+          "url": "https://www.lookfantastic.com/p/estee-lauder-advanced-night-repair-synchronized-multi-recovery-complex-serum-various-sizes/12663747/",
+          "image": "/brandimg/lookfantastic/ski01-est-e-lauder-advanced-night-repair.webp"
+        },
+        {
+          "name": "Kiehl's Creamy Eye Treatment with Avocado",
+          "price": "£28.95",
+          "desc": "Kiehl's Since 1851",
+          "v": true,
+          "url": "https://www.lookfantastic.com/p/kiehl-s-creamy-eye-treatment-with-avocado-various-sizes/12916107/",
+          "image": "/brandimg/lookfantastic/ski02-kiehl-s-creamy-eye-treatment-with.webp"
+        },
+        {
+          "name": "La Roche-Posay Cicaplast Balm B5 Multi-Purpose Repairing Balm 100ml",
+          "price": "£16.39",
+          "desc": "La Roche-Posay",
+          "v": true,
+          "url": "https://www.lookfantastic.com/p/la-roche-posay-cicaplast-balm-b5-multi-purpose-repairing-balm-100ml/13938508/",
+          "image": "/brandimg/lookfantastic/ski03-la-roche-posay-cicaplast-balm-b5-m.webp"
+        },
+        {
+          "name": "Estée Lauder Nighttime Experts Skincare Gift Set",
+          "price": "£69",
+          "desc": "Estée Lauder",
+          "v": true,
+          "url": "https://www.lookfantastic.com/p/estee-lauder-nighttime-experts-skincare-gift-set/17667667/",
+          "image": "/brandimg/lookfantastic/ski04-est-e-lauder-nighttime-experts-ski.webp"
+        }
+      ],
+      "icon": "droplet"
+    },
+    {
+      "title": "Fragrance",
+      "products": [
+        {
+          "name": "Armani Stronger With You Intensely Eau de Parfum 100ml",
+          "price": "£78.80",
+          "desc": "Armani",
+          "v": true,
+          "url": "https://www.lookfantastic.com/p/armani-stronger-with-you-intensely-eau-de-parfum-100ml/12020417/",
+          "image": "/brandimg/lookfantastic/fra01-armani-stronger-with-you-intensely.webp"
+        },
+        {
+          "name": "Yves Saint Laurent MYSLF Eau de Parfum 60ml",
+          "price": "£69.60",
+          "desc": "YSL",
+          "v": true,
+          "url": "https://www.lookfantastic.com/p/yves-saint-laurent-myslf-eau-de-parfum-60ml/14850419/",
+          "image": "/brandimg/lookfantastic/fra02-yves-saint-laurent-myslf-eau-de-pa.webp"
+        },
+        {
+          "name": "Hugo Boss BOSS Bottled Elixir Parfum Intense for Him 100ml",
+          "price": "£66.60",
+          "desc": "Hugo Boss",
+          "v": true,
+          "url": "https://www.lookfantastic.com/p/hugo-boss-boss-bottled-elixir-parfum-intense-for-him-100ml/14903447/",
+          "image": "/brandimg/lookfantastic/fra03-hugo-boss-boss-bottled-elixir-parf.webp"
+        },
+        {
+          "name": "Cosmic by Kylie Jenner Eau de Parfum 100ml",
+          "price": "£29",
+          "desc": "Kylie Cosmetics",
+          "v": true,
+          "url": "https://www.lookfantastic.com/p/cosmic-by-kylie-jenner-eau-de-parfum-100ml/15395601/",
+          "image": "/brandimg/lookfantastic/fra04-cosmic-by-kylie-jenner-eau-de-parf.webp"
+        }
+      ],
+      "icon": "sparkles"
+    },
+    {
+      "title": "Body",
+      "products": [
+        {
+          "name": "Sol de Janeiro Sol Much Hydration",
+          "price": "£24",
+          "desc": "Sol de Janeiro",
+          "v": true,
+          "url": "https://www.lookfantastic.com/p/sol-de-janeiro-sol-much-hydration/17905600/",
+          "image": "/brandimg/lookfantastic/bod01-sol-de-janeiro-sol-much-hydration.webp"
+        },
+        {
+          "name": "ESPA Bergamot & Jasmine Body Care Set",
+          "price": "£33.75",
+          "desc": "ESPA",
+          "v": true,
+          "url": "https://www.lookfantastic.com/p/bergamot-jasmine-body-care-set/16690324/",
+          "image": "/brandimg/lookfantastic/bod02-espa-bergamot-jasmine-body-care-se.webp"
+        },
+        {
+          "name": "Jean Paul Gaultier Scandal Pour Homme Eau de Toilette Deodorant Spray 150ml",
+          "price": "£27.20",
+          "desc": "Jean Paul Gaultier",
+          "v": true,
+          "url": "https://www.lookfantastic.com/p/jean-paul-gaultier-scandal-pour-homme-eau-de-toilette-deodorant-spray-150ml/13175220/",
+          "image": "/brandimg/lookfantastic/bod03-jean-paul-gaultier-scandal-pour-ho.webp"
+        },
+        {
+          "name": "NEOM Wellbeing Real Luxury De-Stress Bath Foam (200ml)",
+          "price": "£22.40",
+          "desc": "NEOM",
+          "v": true,
+          "url": "https://www.lookfantastic.com/p/neom-real-luxury-de-stress-bath-foam-200ml/10970424/",
+          "image": "/brandimg/lookfantastic/bod04-neom-wellbeing-real-luxury-de-stre.webp"
+        }
+      ],
+      "icon": "package"
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "London",
+      "Manchester",
+      "Birmingham",
+      "Leeds"
+    ]
+  },
+  "stores": [
+    {
+      "name": "LOOKFANTASTIC (THG plc)",
+      "address": "Manchester, United Kingdom",
+      "detail": "Founded 1996; part of THG plc, one of Europe's largest online beauty retailers"
+    }
+  ],
+  "about": {
+    "title": "About LOOKFANTASTIC",
+    "body": "LOOKFANTASTIC is a British online beauty retailer founded in 1996 and part of THG plc, headquartered in Manchester. It sells premium skincare, haircare, makeup and fragrance from hundreds of brands to customers worldwide."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, prices and photos",
+        "url": "https://www.lookfantastic.com/c/skincare/"
+      },
+      {
+        "what": "Hero copy and logo",
+        "url": "https://www.lookfantastic.com/"
+      }
+    ],
+    "missing": [
+      "Heading font Beaufort Pro Regular is proprietary and not shipped."
+    ]
+  },
+  "labels": {
+    "search": "Search for a product..."
+  }
+}

@@ -1,0 +1,368 @@
+{
+ "id": "dropout",
+ "domain": "media",
+ "kind": "video",
+ "mode": "subscribe",
+ "name": "Dropout",
+ "country": "US",
+ "site": "https://www.dropout.tv/",
+ "blurb": "Unscripted Chaos. Unlimited Laughs.",
+ "verified": "2026-12-01",
+ "note": "Prices from dropout.tv/plans (regular prices; the $55.99 first-year annual offer is time-limited promo and was excluded - annual renews at $69.99, stated on the page). Show stills and logo are Dropout's own assets from images.prismic.io/dropout-hub used on dropout.tv. 2026-12-01 patch: annual plan shows the live first-year price $55.99/yr ($69.99 after first year); Superfan $129.99/yr plan added; 'Plans' nav entry removed (live header has BROWSE/STORE/SUPERFAN only; STORE and SUPERFAN have no template screen so are not faked).",
+ "theme": {
+  "bg": "#000000",
+  "ink": "#eeeeee",
+  "mute": "#aaaaaa",
+  "line": "#444444",
+  "card": "#111111",
+  "accent": "#feea3b",
+  "accentFg": "#222222",
+  "navBg": "#000000",
+  "navInk": "#eeeeee",
+  "heroBg": "#000000",
+  "heroInk": "#eeeeee",
+  "radius": 8,
+  "font": "sans",
+  "caps": false,
+  "variant": "dark",
+  "fontFamily": "Vulf Sans, Cabin, system-ui, sans-serif",
+  "headFont": "Raleway, system-ui, sans-serif",
+  "headWeight": "800"
+ },
+ "logo": {
+  "text": "Dropout",
+  "image": "/brandlogos/dropout-logo.png"
+ },
+ "nav": [
+  {
+   "label": "Browse",
+   "go": "browse"
+  }
+ ],
+ "hero": {
+  "headline": "Unscripted Chaos. Unlimited Laughs.",
+  "sub": "Bold, hilarious content you won't find anywhere else. Join now and stream instantly.",
+  "cta": "Sign up now",
+  "cta2": "Browse",
+  "image": "/brandimg/dropout/hero-cast.webp"
+ },
+ "rails": [
+  {
+   "title": "Game shows",
+   "refs": [
+    "game-changer",
+    "um-actually",
+    "make-some-noise",
+    "dirty-laundry",
+    "gastronauts"
+   ]
+  },
+  {
+   "title": "Game night & actual play",
+   "refs": [
+    "dimension-20",
+    "parlor-room"
+   ]
+  },
+  {
+   "title": "Improv, stand-up & lectures",
+   "refs": [
+    "very-important-people",
+    "crowd-control",
+    "smartypants"
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "id": "game-changer",
+   "name": "Game Changer",
+   "artist": "Dropout",
+   "year": "8 seasons",
+   "meta": "Game show",
+   "kind": "series",
+   "desc": "The game show where there's a new, surprise premise every episode.",
+   "image": "/brandimg/dropout/game-changer.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "dimension-20",
+   "name": "Dimension 20",
+   "artist": "Dropout",
+   "year": "Series",
+   "meta": "Actual play",
+   "kind": "series",
+   "desc": "In a world of machine wonder, six explorers set out to search for new lands and wild adventure.",
+   "image": "/brandimg/dropout/dimension-20.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "um-actually",
+   "name": "Um, Actually",
+   "artist": "Dropout",
+   "year": "11 seasons",
+   "meta": "Game show",
+   "kind": "series",
+   "desc": "Introducing a game show of fandom minutiae one-upmanship, where nerds do what nerds do best: flaunt encyclopedic nerd knowledge at Millennium Falcon nerd-speed.",
+   "image": "/brandimg/dropout/um-actually.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "make-some-noise",
+   "name": "Make Some Noise",
+   "artist": "Dropout",
+   "year": "5 seasons",
+   "meta": "Game show",
+   "kind": "series",
+   "desc": "A game show where talented contestants compete to bring to life silly prompts. New episodes every other Monday.",
+   "image": "/brandimg/dropout/make-some-noise.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "dirty-laundry",
+   "name": "Dirty Laundry",
+   "artist": "Dropout",
+   "year": "6 seasons",
+   "meta": "Game show",
+   "kind": "series",
+   "desc": "Host Lily Du gathers together four guests to tell secrets, guess who they belong to, and enjoy a few drinks.",
+   "image": "/brandimg/dropout/dirty-laundry.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "gastronauts",
+   "name": "Gastronauts",
+   "artist": "Dropout",
+   "year": "2 seasons",
+   "meta": "Cooking competition",
+   "kind": "series",
+   "desc": "Culinary masterminds compete in a series of challenges created by the most unhinged comedians.",
+   "image": "/brandimg/dropout/gastronauts.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "parlor-room",
+   "name": "Parlor Room",
+   "artist": "Dropout",
+   "year": "2 seasons",
+   "meta": "Game night",
+   "kind": "series",
+   "desc": "Host Becca Scott gathers her comedian friends for a game night like no other.",
+   "image": "/brandimg/dropout/parlor-room.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "very-important-people",
+   "name": "Very Important People",
+   "artist": "Dropout",
+   "year": "3 seasons",
+   "meta": "Improv comedy",
+   "kind": "series",
+   "desc": "Comedians are given makeovers to be transformed into someone completely new, and then have a fully-improvised interview with host Vic Michaelis.",
+   "image": "/brandimg/dropout/very-important-people.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "crowd-control",
+   "name": "Crowd Control",
+   "artist": "Dropout",
+   "year": "2 seasons",
+   "meta": "Improv stand-up",
+   "kind": "series",
+   "desc": "The improvised stand-up show where the audience is the material. New episodes every other Monday.",
+   "image": "/brandimg/dropout/crowd-control.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "smartypants",
+   "name": "SmartyPants",
+   "artist": "Dropout",
+   "year": "3 seasons",
+   "meta": "Comedy lectures",
+   "kind": "series",
+   "desc": "The greatest thinkers/comedians of our time ask the questions no one else will. New episodes every other Friday.",
+   "image": "/brandimg/dropout/smartypants.webp",
+   "tracks": [],
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "id": "monthly",
+   "name": "Monthly Membership",
+   "price": "6.99",
+   "per": "/mo",
+   "blurb": "Join for $6.99/mo",
+   "feats": [
+    "Free 3-day trial to get started",
+    "No commitment, if you're into that",
+    "Stream Dropout content with zero ads",
+    "Access to the complete Dropout show library",
+    "Access to Dropout apps across almost a dozen platforms (iOS, Android, etc.)"
+   ],
+   "cta": "Join for $6.99/mo",
+   "hot": true,
+   "v": true
+  },
+  {
+   "id": "annual",
+   "name": "Annual Membership",
+   "price": "55.99",
+   "per": "/yr",
+   "blurb": "Get 20% off your first year. *$69.99 after your first year",
+   "feats": [
+    "Free 3-day trial to get started",
+    "Hours of hilarious unscripted chaos- for less than $5/ month for your first year",
+    "Stream Dropout content with zero ads",
+    "Access to the complete Dropout show library",
+    "Access to Dropout apps across almost a dozen platforms (iOS, Android, etc.)"
+   ],
+   "cta": "Sign up now",
+   "v": true
+  },
+  {
+   "id": "superfan",
+   "name": "Superfan",
+   "price": "129.99",
+   "per": "/yr",
+   "blurb": "Exclusive merch, store discounts, early dibs on events, and access to the Superfan Hub",
+   "feats": [
+    "All the benefits included with an Annual or Monthly plans",
+    "Exclusive merch and discounts in the Dropout Store",
+    "Early dibs on tickets",
+    "Access to the Superfan Hub (where you can explore extra behind-the-scenes stuff)"
+   ],
+   "cta": "JOIN SUPERFAN",
+   "v": true
+  }
+ ],
+ "promo": "Free 3-day trial to get started",
+ "features": [
+  {
+   "title": "Zero ads",
+   "body": "Stream Dropout content with zero ads."
+  },
+  {
+   "title": "The complete library",
+   "body": "Access to the complete Dropout show library."
+  },
+  {
+   "title": "Watch anywhere",
+   "body": "Access to Dropout apps across almost a dozen platforms (iOS, Android, etc.)"
+  },
+  {
+   "title": "Free 3-day trial",
+   "body": "Free 3-day trial to get started. No commitment, if you're into that."
+  }
+ ],
+ "about": {
+  "title": "What is Dropout?",
+  "body": "Dropout is a subscription video platform from the people who brought you CollegeHumor! It was launched in 2018 and has grown a lot since then, primarily focusing on unscripted comedy shows."
+ },
+ "assets": {
+  "sources": [
+   {
+    "label": "Plans, prices and plan copy (three plans re-verified live in browser DOM 2026-12-01: Monthly $6.99/mo, Annual $55.99/yr first year then $69.99, Superfan $129.99/yr)",
+    "url": "https://www.dropout.tv/plans"
+   },
+   {
+    "label": "Homepage hero copy, FAQ/about copy, nav labels (verified live 2026-12-01)",
+    "url": "https://www.dropout.tv/"
+   },
+   {
+    "label": "Colours from site CSS custom properties: dropout-yellow #feea3b, dropout-black #222, dropout-white #eee, neutral-darkest #111, neutral-dark #444, neutral-light #aaa, black #000",
+    "url": "https://www.dropout.tv/_next/static/css/567fd8f4656ebc19.css"
+   },
+   {
+    "label": "Fonts from site CSS: body vulfSans (Vulf Sans, commercial, OH no Type Co), headings Raleway 800 (next/font, OFL)",
+    "url": "https://www.dropout.tv/_next/static/css/5c64a25233f897ba.css"
+   },
+   {
+    "label": "Logo: Dropout's own full-colour wordmark PNG used on dropout.tv (unmodified)",
+    "url": "https://images.prismic.io/dropout-hub/aO2UNp5xUNkB16QO_Dropout_Logo_20210901_Dropout_Logo_Full_Color.png",
+    "local": "/brandlogos/dropout-logo.png"
+   },
+   {
+    "label": "Hero: Dropout cast promo photo (MediaUse, 5000px) (downscaled to max 1920px from the original)",
+    "url": "https://images.prismic.io/dropout-hub/aO62QZ5xUNkB19la_MediaUse4000px_PROMO_DOpresents_TheBigTeam_KateElliott-31.jpg",
+    "local": "/brandimg/dropout/hero-cast.webp"
+   },
+   {
+    "label": "Still: Game Changer (downscaled to max 1920px from the original)",
+    "url": "https://images.prismic.io/dropout-hub/WxcceK89hzyS8Skt_GameChangerS9_DAY6_SOCIAL-2.jpg",
+    "local": "/brandimg/dropout/game-changer.webp"
+   },
+   {
+    "label": "Still: Dimension 20 (Cloudward, Ho!) (downscaled to max 1920px from the original)",
+    "url": "https://images.prismic.io/dropout-hub/aNqgQZ5xUNkB1Oqq_D20_CloudwardHO_social_KateElliott-13.jpg",
+    "local": "/brandimg/dropout/dimension-20.webp"
+   },
+   {
+    "label": "Still: Um, Actually (downscaled to max 1920px from the original)",
+    "url": "https://images.prismic.io/dropout-hub/aO62HZ5xUNkB19lV_LARGE4000_UmActuallyS10_1011_erminallyOnline_DrewGooden_JarvisJohnson_SungwonCho_Cameo_Jiavani-06.jpg",
+    "local": "/brandimg/dropout/um-actually.webp"
+   },
+   {
+    "label": "Still: Make Some Noise (downscaled to max 1920px from the original)",
+    "url": "https://images.prismic.io/dropout-hub/aPmyuLpReVYa3lou_Media_Large_DAY1_MSNs4_Ep402_1250-2880.jpg",
+    "local": "/brandimg/dropout/make-some-noise.webp"
+   },
+   {
+    "label": "Still: Dirty Laundry (downscaled to max 1920px from the original)",
+    "url": "https://images.prismic.io/dropout-hub/aPm0l7pReVYa3lpF_DESKTOP_DirtyLaundryS5_Ep501_HR_Promo-5-2880.jpg",
+    "local": "/brandimg/dropout/dirty-laundry.webp"
+   },
+   {
+    "label": "Still: Gastronauts (downscaled to max 1920px from the original)",
+    "url": "https://images.prismic.io/dropout-hub/aPm1z7pReVYa3lpi_GastronautsS2_Ep202_HR_KateElliott-03-2880.jpg",
+    "local": "/brandimg/dropout/gastronauts.webp"
+   },
+   {
+    "label": "Still: Parlor Room (downscaled to max 1920px from the original)",
+    "url": "https://images.prismic.io/dropout-hub/fn_9853pfQUri9Mp_Ep207_ParlorRoom_Codenames_LR-15.jpg",
+    "local": "/brandimg/dropout/parlor-room.webp"
+   },
+   {
+    "label": "Still: Very Important People (downscaled to max 1920px from the original)",
+    "url": "https://images.prismic.io/dropout-hub/aV1XI3NYClf9o1Eo_Day1_Ep302_BrennanLeeMulliganJacobWysocki_Babies_RAW_VIPs3_BTS_KateElliott_1359.jpg",
+    "local": "/brandimg/dropout/very-important-people.webp"
+   },
+   {
+    "label": "Still: Crowd Control (downscaled to max 1920px from the original)",
+    "url": "https://images.prismic.io/dropout-hub/lTK8HOs28KuUWspT_JKP06034_STILLS_JillPetracek_CROWD_Ep209-1-.jpg",
+    "local": "/brandimg/dropout/crowd-control.webp"
+   },
+   {
+    "label": "Still: SmartyPants (downscaled to max 1920px from the original)",
+    "url": "https://images.prismic.io/dropout-hub/aPmu8LpReVYa3loJ_DESKTOP_SmartyPantsS2_BTS-56-2880.jpg",
+    "local": "/brandimg/dropout/smartypants.webp"
+   },
+   {
+    "label": "Show descriptions and season counts",
+    "url": "https://watch.dropout.tv/game-changer (and each show page: dimension-20-cloudward-ho, um-actually, make-some-noise, dirty-laundry, gastronauts, parlor-room, very-important-people, crowd-control, smartypants)"
+   },
+   {
+    "label": "Font: Raleway v37 800 woff2 (OFL, unmodified) + OFL licence",
+    "url": "https://fonts.gstatic.com/s/raleway/v37/1Ptxg8zYS_SKggPN4iEgvnHyvveLxVtapbCIPrE.woff2",
+    "local": "/brandfonts/dropout/Raleway-800.woff2"
+   },
+   {
+    "label": "Font: Cabin v35 variable woff2 (OFL, unmodified) + OFL licence",
+    "url": "https://fonts.gstatic.com/s/cabin/v35/u-4i0qWljRw-PfU81xCKCpdpbgZJl6Xvqdns.woff2",
+    "local": "/brandfonts/dropout/Cabin-var.woff2"
+   }
+  ],
+  "missing": [
+   "Vulf Sans (commercial, OH no Type Co, self-hosted OTF on dropout.tv) - real body face; no file shipped, named first in the fontFamily stack with open OFL Cabin as the shipped fallback"
+  ]
+ }
+}

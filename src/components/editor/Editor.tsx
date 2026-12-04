@@ -1,0 +1,1251 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { projectsKey } from "@/lib/session";
+import type { Device, DragMode, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
+import { uid } from "@/lib/ast/types";
+import { seedProjects } from "@/lib/ast/seed";
+import { TEMPLATE_CATALOG } from "@/lib/ast/templates/catalog";
+import { loadTemplateBuild } from "@/lib/ast/templates/loaders";
+import { getExportFiles } from "@/lib/codegen/export-cache";
+import {
+  canContain,
+  cloneWithNewIds,
+  findNode,
+  findParent,
+  insertAfter,
+  insertBefore,
+  insertChild,
+  siblingIndex,
+  moveSibling,
+  moveNode,
+  removeNode,
+  updateNode,
+  recolorAll,
+  collectColors,
+  replaceTextAll,
+} from "@/lib/ast/ops";
+import { buildPreset } from "@/lib/ast/library";
+import { FORGE_BUILD } from "@/lib/build";
+import { DEFAULT_THEME, retheme, retokenProject, themeOf, type ForgeTheme } from "@/lib/ast/theme";
+import { ControlsPanel } from "./ControlsPanel";
+import { Canvas } from "./Canvas";
+import { PropertiesPanel } from "./PropertiesPanel";
+const ExportDialog = dynamic(() => import("./ExportDialog").then((m) => m.ExportDialog), { ssr: false });
+import { Library } from "./Library";
+import { sanitizeProject } from "@/lib/ast/validate";
+import { ProjectsPanel } from "./ProjectsPanel";
+import { VersionsPanel, type ForgeVersion } from "./VersionsPanel";
+import { BottomBar, Rail, TopBar } from "./Chrome";
+import { Icon } from "./Icon";
+import { QuickEdit } from "./QuickEdit";
+import { SelectionBar } from "./SelectionBar";
+import { MobileBar } from "./MobileBar";
+import { RightRail } from "./RightRail";
+import { Toaster, TooltipProvider } from "../ui/primitives";
+import { loadTrash, saveTrash, type TrashItem } from "@/lib/trashStore";
+const AgentsScreen = dynamic(() => import("./Screens").then((m) => m.AgentsScreen), { ssr: false });
+const SettingsScreen = dynamic(() => import("./Screens").then((m) => m.SettingsScreen), { ssr: false });
+const PricingScreen = dynamic(() => import("./Pricing").then((m) => m.PricingScreen), { ssr: false });
+import { PhoneGate, usePhoneGate } from "./PhoneGate";
+import { HomeScreen, type StartItem } from "./HomeScreen";
+import { FirstRunCoach, GuidePanel, NoticeGate, SettingsPanel } from "./Transparency";
+import { LiveAgentBadge } from "./LiveAgentBadge";
+import { CrewBar } from "./AgentCrew";
+import { AgentSync } from "./ApiConnect";
+import { PreviewFrame, type PreviewHandlers } from "./Preview";
+
+
+function findByLabel(root: ForgeNode, label: string): ForgeNode | null {
+  if (root.name === label) return root;
+  for (const child of root.children) {
+    const found = findByLabel(child, label);
+    if (found) return found;
+  }
+  return null;
+}
+
+function blankSkeleton(name: string, _n: number): ForgeProject {
+    const theme = DEFAULT_THEME;
+    const page: ForgeNode = {
+      id: uid("page"),
+      type: "Page",
+      name: "Page",
+      props: {},
+      style: {
+        width: "100%",
+        minHeight: "100%",
+        background: theme.canvas,
+        color: theme.text,
+        display: "flex",
+        flexDirection: "column",
+        fontFamily: theme.font,
+      },
+      children: [
+        {
+          id: uid("sect"),
+          type: "Section",
+          name: "Getting started",
+          props: {},
+          style: { display: "flex", flexDirection: "column", gap: "10px", padding: "28px", width: "100%" },
+          children: [
+            {
+              id: uid("head"),
+              type: "Heading",
+              name: "Project title",
+              props: { text: "Untitled project", level: "h1" },
+              style: { fontSize: "24px", fontWeight: "600", color: theme.text, lineHeight: "1.2" },
+              children: [],
+            },
+            {
+              id: uid("text"),
+              type: "Text",
+              name: "Hint",
+              props: { text: "Open the Library to drop in an element, a part of a template, or a whole interface." },
+              style: { fontSize: "12.5px", color: theme.muted, lineHeight: "1.6" },
+              children: [],
+            },
+          ],
+        },
+      ],
+    };
+  return { id: uid("proj"), name, ast: page, theme };
+}
+
+export default function Editor() {
+  const [projects, setProjects] = useState<ForgeProject[]>(() => seedProjects());
+  const [selection, setSelection] = useState<Selection>(null);
+  const [home, setHome] = useState(true);
+  const [openIds, setOpenIds] = useState<string[]>(() => seedProjects().slice(0, 2).map((x) => x.id));
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [agentsOpen, setAgentsOpen] = useState(false);
+  useEffect(() => { const h = () => { setLibraryOpen(false); setAgentsOpen(true); }; window.addEventListener("forge-open-agents", h); return () => window.removeEventListener("forge-open-agents", h); }, []);
+  const [pricingOpen, setPricingOpen] = useState(false);
+  const phone = usePhoneGate();
+  // Phones get the real mobile layout (bottom bar + sheets) instead of a 1280px desktop squeezed into 390px.
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 860px)");
+    const sync = () => setMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  const [sheet, setSheet] = useState<null | "build" | "props">(null);
+  useEffect(() => { if (mobile) setDevice("desktop"); }, [mobile]);
+  const [homeTab, setHomeTab] = useState<"project" | "template">("project");
+  const [libOpen, setLibOpen] = useState(true);
+  useEffect(() => { try { if (window.localStorage.getItem("sdex.library.open") === "0") setLibOpen(false); if (window.localStorage.getItem("sdex.rail.collapsed") === "1") setRailCollapsed(true); } catch { /* ignore */ } }, []);
+  const toggleLib = () => setLibOpen((v) => { const n = !v; try { window.localStorage.setItem("sdex.library.open", n ? "1" : "0"); } catch { /* ignore */ } return n; });
+  const [activeProjectId, setActiveProjectId] = useState<string>("proj_dashboard");
+  const [mode, setMode] = useState<DragMode>("swap");
+  const [device, setDevice] = useState<Device>("desktop");
+  const [zoom, setZoom] = useState(1);
+  const [drag, setDrag] = useState<{ projectId: string; nodeId: string } | null>(null);
+  const [dropTarget, setDropTarget] = useState<{ projectId: string; nodeId: string; place?: "before" | "inside" | "after" } | null>(null);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  const [libSection, setLibSection] = useState<"mascots" | "agents" | undefined>(undefined);
+  const [projectsOpen, setProjectsOpen] = useState(false);
+  const [trash, setTrash] = useState<TrashItem[]>([]);
+  const [qeOpen, setQeOpen] = useState(false);
+  const [ghostFileRef, ghostFileSet] = [useRef<HTMLInputElement>(null), 0];
+  const [ghost, setGhost] = useState<{ w: number; h: number; projectId: string; parentId: string; index: number; node: ForgeNode; left: number; top: number } | null>(null);
+  useEffect(() => { setQeOpen(false); }, [selection?.nodeId]);
+  useEffect(() => { setTrash(loadTrash()); }, []);
+  const toTrash = (list: ForgeProject[]) => setTrash((t) => { const n = [...list.map((project) => ({ project, deletedAt: new Date().toISOString() })), ...t.filter((x) => !list.some((p) => p.id === x.project.id))]; saveTrash(n); return n; });
+  function restoreFromTrash(id: string) {
+    const item = trash.find((t) => t.project.id === id); if (!item) return;
+    const n = trash.filter((t) => t.project.id !== id); setTrash(n); saveTrash(n);
+    const exists = projects.some((p) => p.id === id);
+    const proj = exists ? { ...item.project, id: uid("proj") } : item.project;
+    commit([...projects, proj]); openProject(proj.id); flash(`${proj.name} restored`);
+  }
+  const [versionsOpen, setVersionsOpen] = useState(false);
+  const [versions, setVersions] = useState<ForgeVersion[]>([]);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const [saved, setSaved] = useState(true);
+  const [railCollapsed, setRailCollapsed] = useState(false);
+  const [fitScale, setFitScale] = useState(1);
+  const [leftW, setLeftW] = useState(280);
+  const [rightW, setRightW] = useState(300);
+  useEffect(() => {
+    try {
+      const l = Number(window.localStorage.getItem("sdex.left.w"));
+      const r = Number(window.localStorage.getItem("sdex.right.w"));
+      if (l >= 220 && l <= 520) setLeftW(l);
+      if (r >= 240 && r <= 560) setRightW(r);
+    } catch { /* ignore */ }
+  }, []);
+  const resizePanel = (side: "left" | "right") => (event: React.PointerEvent) => {
+    event.preventDefault();
+    const startX = event.clientX;
+    const startW = side === "left" ? leftW : rightW;
+    let latest = startW;
+    const move = (ev: PointerEvent) => {
+      const delta = side === "left" ? ev.clientX - startX : startX - ev.clientX;
+      latest = Math.round(Math.min(side === "left" ? 520 : 560, Math.max(side === "left" ? 220 : 240, startW + delta)));
+      if (side === "left") setLeftW(latest); else setRightW(latest);
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      // Persist the width we computed, not a measured one: the panel animates its width, so a measurement lags the drag.
+      try {
+        window.localStorage.setItem(side === "left" ? "sdex.left.w" : "sdex.right.w", String(latest));
+      } catch { /* ignore */ }
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
+  const [pickFor, setPickFor] = useState<string | null>(null);
+  const [leaveAsk, setLeaveAsk] = useState<null | "project" | "template">(null);
+  const [history, setHistory] = useState<{ past: ForgeProject[][]; future: ForgeProject[][] }>({
+    past: [],
+    future: [],
+  });
+
+  const pristine = useRef<Map<string, string> | null>(null);
+  if (pristine.current === null) pristine.current = new Map(projects.map((p) => [p.id, JSON.stringify(p.ast) + p.name]));
+  const visibleProjects = useMemo(() => {
+    const pr = pristine.current!;
+    return projects.filter((p) => !pr.has(p.id) || pr.get(p.id) !== JSON.stringify(p.ast) + p.name);
+  }, [projects]);
+
+  const activeProject = projects.find((p) => p.id === activeProjectId) ?? projects[0];
+  useEffect(() => {
+    if (!activeProject) return;
+    const idle = setTimeout(() => { getExportFiles(activeProject); }, 350);
+    return () => clearTimeout(idle);
+  }, [activeProject]);
+  const selectedProject = projects.find((p) => p.id === selection?.projectId) ?? null;
+  const selectedNode = useMemo(
+    () => (selectedProject && selection ? findNode(selectedProject.ast, selection.nodeId) : null),
+    [selectedProject, selection],
+  );
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem(projectsKey());
+    let next = projects;
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored) as ForgeProject[];
+        if (Array.isArray(parsed)) {
+          const clean = parsed
+            .filter((x) => x && typeof x.id === "string" && x.ast && typeof x.ast === "object")
+            .map((x) => sanitizeProject({ ...x, name: String(x.name ?? "Project").slice(0, 80) }));
+          if (clean.length) { next = clean; pristine.current = new Map(); }
+        }
+      } catch {
+        /* ignore corrupt storage */
+      }
+    }
+    if (next !== projects) { setProjects(next); setOpenIds(next.slice(0, 2).map((x) => x.id)); }
+    // Restore the project the user was actually working on, not just the first in the list.
+    let active = next[0].id;
+    try {
+      const ui = JSON.parse(window.localStorage.getItem(`${projectsKey()}.ui`) ?? "{}") as { activeProjectId?: string; openIds?: string[]; home?: boolean };
+      if (ui.activeProjectId && next.some((x) => x.id === ui.activeProjectId)) active = ui.activeProjectId;
+      if (Array.isArray(ui.openIds)) {
+        const keep = ui.openIds.filter((id) => next.some((x) => x.id === id)).slice(0, 2);
+        if (keep.length) setOpenIds(keep);
+      }
+      if (ui.home === false) setHome(false);
+    } catch { /* ignore corrupt ui state */ }
+    setActiveProjectId(active);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const autosaveTimer = useRef<number | null>(null);
+  useEffect(() => {
+    if (saved) return;
+    const h = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
+    window.addEventListener("beforeunload", h);
+    return () => window.removeEventListener("beforeunload", h);
+  }, [saved]);
+
+  function flash(message: string) {
+    setToast(message);
+    window.setTimeout(() => setToast(null), 2200);
+  }
+
+  function commit(next: ForgeProject[]) {
+    setHistory((prev) => ({ past: [...prev.past.slice(-49), projects], future: [] }));
+    setProjects(next);
+    setSaved(false);
+    scheduleSave(next);
+  }
+
+  // Manual save only: nothing is written to storage until the user presses Save.
+  function scheduleSave(_next: ForgeProject[]) { void _next; setSaved(false); }
+
+  function undo() {
+    if (!history.past.length) return;
+    const previous = history.past[history.past.length - 1];
+    setHistory({ past: history.past.slice(0, -1), future: [projects, ...history.future] });
+    setProjects(previous);
+    scheduleSave(previous);
+  }
+
+  function redo() {
+    if (!history.future.length) return;
+    const next = history.future[0];
+    setHistory({ past: [...history.past, projects], future: history.future.slice(1) });
+    setProjects(next);
+    scheduleSave(next);
+  }
+
+  function withSelection(mutate: (project: ForgeProject, nodeId: string) => ForgeNode) {
+    // With nothing selected the page itself is the target, so page-wide settings stay reachable.
+    const target = selection ?? { projectId: activeProjectId, nodeId: activeProject.ast.id };
+    commit(
+      projects.map((project) =>
+        project.id === target.projectId
+          ? { ...project, ast: mutate(project, target.nodeId) }
+          : project,
+      ),
+    );
+  }
+
+  function setStyle(key: string, value: string) {
+    withSelection((project, nodeId) =>
+      updateNode(project.ast, nodeId, (node) => ({ ...node, style: { ...node.style, [key]: value } })),
+    );
+  }
+
+  function setProp(key: string, value: string) {
+    // "*" applies several props in one undo step (value is a JSON object of strings)
+    let patch: Record<string, string> = { [key]: value };
+    if (key === "*") {
+      try {
+        const parsed = JSON.parse(value) as Record<string, unknown>;
+        patch = Object.fromEntries(Object.entries(parsed).filter(([, v]) => typeof v === "string")) as Record<string, string>;
+      } catch {
+        return;
+      }
+    }
+    withSelection((project, nodeId) =>
+      updateNode(project.ast, nodeId, (node) => ({ ...node, props: { ...node.props, ...patch } })),
+    );
+  }
+
+  function setName(value: string) {
+    withSelection((project, nodeId) => updateNode(project.ast, nodeId, (node) => ({ ...node, name: value })));
+  }
+
+  function setStyleDeep(key: string, value: string, deep: boolean) {
+    if (!deep) { setStyle(key, value); return; }
+    const apply = (n: ForgeNode, top: boolean): ForgeNode => ({
+      ...n,
+      style: top || n.style[key] !== undefined ? { ...n.style, [key]: value } : n.style,
+      children: n.children.map((c) => apply(c, false)),
+    });
+    withSelection((project, nodeId) => updateNode(project.ast, nodeId, (node) => apply(node, true)));
+  }
+
+  function moveGroup(direction: -1 | 1) {
+    if (!selection || !selectedNode) return;
+    const project = projects.find((p) => p.id === selection.projectId);
+    const parent = project ? findParent(project.ast, selectedNode.id) : null;
+    if (!project || !parent || parent.type === "Page") return;
+    commit(projects.map((p) => (p.id === project.id ? { ...p, ast: moveSibling(p.ast, parent.id, direction) } : p)));
+  }
+
+  function deleteSelected() {
+    if (!selection || !selectedNode || selectedNode.type === "Page") return;
+    withSelection((project, nodeId) => removeNode(project.ast, nodeId));
+    setSelection(null);
+  }
+
+  function removeWithGhost() {
+    if (!selection || !selectedNode || selectedNode.type === "Page") return;
+    const pr = projects.find((x) => x.id === selection.projectId);
+    const par = pr ? findParent(pr.ast, selectedNode.id) : null;
+    const el = document.querySelector(`[data-forge-id="${selectedNode.id}"]`) as HTMLElement | null;
+    const r = el?.getBoundingClientRect();
+    if (pr && par && r) setGhost({ w: Math.max(80, Math.round(r.width)), h: Math.max(28, Math.round(r.height)), projectId: pr.id, parentId: par.id, index: siblingIndex(pr.ast, selectedNode.id), node: selectedNode, left: Math.max(8, Math.min(r.left, window.innerWidth - 120)), top: Math.max(64, Math.min(r.top, window.innerHeight - 80)) });
+    deleteSelected();
+  }
+  async function uploadImage(file: File): Promise<string | null> {
+    if (file.size > 4 * 1024 * 1024) { flash("Image must be under 4 MB"); return null; }
+    try {
+      const r = await fetch("/api/upload", { method: "POST", headers: { "content-type": file.type }, body: file });
+      if (!r.ok) { flash((await r.json().catch(() => ({}))).error ?? "Upload failed"); return null; }
+      return (await r.json()).url as string;
+    } catch { flash("Upload failed"); return null; }
+  }
+  async function replaceSelectedImage(file: File) { const url = await uploadImage(file); if (url) { setProp("src", url); flash("Image replaced"); } }
+  async function placeImage(file: File) {
+    if (!ghost) return; const url = await uploadImage(file); if (!url) return;
+    const node = { ...ghost.node, props: { ...ghost.node.props, src: url } };
+    commit(projects.map((p) => (p.id === ghost.projectId ? { ...p, ast: insertChild(p.ast, ghost.parentId, node, ghost.index) } : p)));
+    setSelection({ projectId: ghost.projectId, nodeId: node.id }); setGhost(null);
+  }
+  function addBack() {
+    if (!ghost) return;
+    if (ghost.node.type === "Text" || ghost.node.type === "Heading") {
+      const node = { ...ghost.node, props: { ...ghost.node.props, text: "Type here" } };
+      commit(projects.map((p) => (p.id === ghost.projectId ? { ...p, ast: insertChild(p.ast, ghost.parentId, node, ghost.index) } : p)));
+      setSelection({ projectId: ghost.projectId, nodeId: node.id }); setQeOpen(true); setGhost(null); return;
+    }
+    commit(projects.map((p) => (p.id === ghost.projectId ? { ...p, ast: insertChild(p.ast, ghost.parentId, ghost.node, ghost.index) } : p)));
+    setSelection({ projectId: ghost.projectId, nodeId: ghost.node.id });
+    setGhost(null);
+  }
+  useEffect(() => { if (selection) setGhost(null); }, [selection?.nodeId]);
+
+  function duplicateSelected() {
+    if (!selection || !selectedNode || selectedNode.type === "Page") return;
+    const copy = cloneWithNewIds(selectedNode);
+    withSelection((project, nodeId) => insertAfter(project.ast, nodeId, copy));
+    setSelection({ projectId: selection.projectId, nodeId: copy.id });
+  }
+
+  /** Drag-to-reorder from the layer tree: land the node at an index inside its own parent. */
+  function reorderNode(nodeId: string, parentId: string, index: number) {
+    commit(projects.map((p) => (p.id === activeProjectId ? { ...p, ast: moveNode(p.ast, nodeId, parentId, index) } : p)));
+  }
+
+  function moveSelected(direction: -1 | 1) {
+    withSelection((project, nodeId) => moveSibling(project.ast, nodeId, direction));
+  }
+
+  function insertPreset(presetId: string) {
+    const project = activeProject;
+    const built = buildPreset(presetId);
+    if (!built) return;
+    const preset = retheme(built, themeOf(project));
+    const target =
+      selection && selection.projectId === project.id ? findNode(project.ast, selection.nodeId) : null;
+    const parent = target ? (canContain(target.type) ? target : findParent(project.ast, target.id)) : null;
+    // Whole page sections (Navbar, Hero, Pricing...) always go on the page itself, right after the section you are in. They never nest inside each other.
+    let ast: ForgeNode;
+    if (presetId.startsWith("sec-")) {
+      let top: ForgeNode | null = target;
+      while (top && findParent(project.ast, top.id) && findParent(project.ast, top.id)!.id !== project.ast.id) top = findParent(project.ast, top.id);
+      ast = top && top.id !== project.ast.id ? insertAfter(project.ast, top.id, preset) : insertChild(project.ast, project.ast.id, preset);
+    } else {
+      ast = parent ? insertChild(project.ast, parent.id, preset) : insertChild(project.ast, project.ast.id, preset);
+    }
+    commit(projects.map((p) => (p.id === project.id ? { ...p, ast } : p)));
+    setSelection({ projectId: project.id, nodeId: preset.id });
+    flash(`${preset.name} added`);
+  }
+
+  function applyCharacterPatch(projectId: string, nodeId: string | null, patch: { props: Record<string, string> }, label: string) {
+    const project = projects.find((p) => p.id === projectId);
+    if (!project) return;
+    const chars: string[] = [];
+    const walk = (n: ForgeNode) => { if (n.type === "Character") chars.push(n.id); n.children.forEach(walk); };
+    const start = nodeId ? findNode(project.ast, nodeId) : null;
+    if (start) walk(start);
+    if (!chars.length) walk(project.ast);
+    const targetId = chars[0];
+    if (!targetId) { flash("Add a character first, then drop skins and animations onto it"); return; }
+    const props = { ...patch.props };
+    const node = findNode(project.ast, targetId);
+    if (node && node.props.kind === "plush") delete props.bodyColor;
+    commit(projects.map((p) => (p.id === projectId ? { ...p, ast: updateNode(p.ast, targetId, (n) => ({ ...n, props: { ...n.props, ...props } })) } : p)));
+    setSelection({ projectId, nodeId: targetId });
+    setActiveProjectId(projectId);
+    setDrag(null);
+    setDropTarget(null);
+    flash(`${label} applied to ${node?.name ?? "character"}`);
+  }
+
+  function insertLibraryNode(source: ForgeNode, label: string) {
+    const project = activeProject;
+    let incoming = cloneWithNewIds(source);
+    const wholeTemplate = source.type === "Page";
+    if (incoming.type === "Page") {
+      incoming = {
+        ...incoming,
+        type: "Section",
+        name: `${incoming.name} section`,
+        style: { ...incoming.style, minHeight: "100%", width: "100%", flex: "1" },
+      };
+    }
+    if (!wholeTemplate) incoming = retheme(incoming, themeOf(project));
+    const target =
+      !wholeTemplate && selection && selection.projectId === project.id
+        ? findNode(project.ast, selection.nodeId)
+        : null;
+    const parent = target ? (canContain(target.type) ? target : findParent(project.ast, target.id)) : null;
+    const page = project.ast;
+    const starterOnly =
+      page.children.length === 1 && page.children[0].name === "Getting started";
+    const ast = wholeTemplate && starterOnly
+      ? { ...page, children: [incoming] }
+      : parent
+        ? insertChild(project.ast, parent.id, incoming)
+        : insertChild(project.ast, project.ast.id, incoming);
+    commit(projects.map((p) => (p.id === project.id ? { ...p, ast } : p)));
+    setSelection({ projectId: project.id, nodeId: incoming.id });
+    flash(`${label} added to ${project.name}`);
+  }
+
+  function applyFont(stack: string, label: string) {
+    const project = activeProject;
+    const targetId =
+      selection && selection.projectId === project.id ? selection.nodeId : project.ast.id;
+    const ast = updateNode(project.ast, targetId, (node) => ({
+      ...node,
+      style: { ...node.style, fontFamily: stack },
+    }));
+    commit(projects.map((p) => (p.id === project.id ? { ...p, ast } : p)));
+    flash(`${label} applied`);
+  }
+
+  function dropOnNode(projectId: string, nodeId: string, shiftKey: boolean, dataTransfer: DataTransfer, place: "before" | "inside" | "after" = "inside") {
+    const targetProject = projects.find((p) => p.id === projectId);
+    if (!targetProject) return;
+    const targetNode = findNode(targetProject.ast, nodeId);
+    if (!targetNode) return;
+
+    const presetId = dataTransfer.getData("application/x-forge-preset");
+    const skinPayload = dataTransfer.getData("application/x-forge-skin");
+    const animPayload = dataTransfer.getData("application/x-forge-anim");
+    if (skinPayload || animPayload) {
+      try {
+        const parsed = JSON.parse(skinPayload || animPayload) as { props?: Record<string, string>; anim?: string; name?: string };
+        const props: Record<string, string> = skinPayload ? { ...(parsed.props ?? {}) } : { anim: String(parsed.anim ?? "") };
+        applyCharacterPatch(projectId, nodeId, { props }, parsed.name ?? (skinPayload ? "Skin" : "Animation"));
+      } catch { /* ignore malformed payload */ }
+      return;
+    }
+    let incoming: ForgeNode | null = null;
+    let source: { projectId: string; nodeId: string } | null = null;
+    let moving = false;
+
+    const jsonPayload = dataTransfer.getData("application/x-forge-json");
+
+    if (!presetId && !jsonPayload && drag && mode === "swap" && !shiftKey) {
+      const sp = projects.find((p) => p.id === drag.projectId);
+      const sn = sp ? findNode(sp.ast, drag.nodeId) : null;
+      if (sp && sn && sn.type !== "Page" && targetNode.type !== "Page" && sn.id !== targetNode.id) {
+        if (findNode(sn, targetNode.id) || findNode(targetNode, sn.id)) {
+          flash("Can't swap a part with its own parent or child");
+          setDrag(null);
+          setDropTarget(null);
+          return;
+        }
+        const toTarget = sp.id === targetProject.id ? sn : retheme(sn, themeOf(targetProject));
+        const toSource = sp.id === targetProject.id ? targetNode : retheme(targetNode, themeOf(sp));
+        const replaceIn = (node: ForgeNode): ForgeNode => ({
+          ...node,
+          children: node.children.map((c) =>
+            c.id === sn.id && sp.id === targetProject.id ? toSource
+            : c.id === targetNode.id ? toTarget
+            : replaceIn(c),
+          ),
+        });
+        const replaceSrc = (node: ForgeNode): ForgeNode => ({
+          ...node,
+          children: node.children.map((c) => (c.id === sn.id ? toSource : replaceSrc(c))),
+        });
+        const swapped = projects.map((project) => {
+          if (sp.id === targetProject.id && project.id === sp.id) return { ...project, ast: replaceIn(project.ast) };
+          if (project.id === targetProject.id) return { ...project, ast: replaceIn(project.ast) };
+          if (project.id === sp.id) return { ...project, ast: replaceSrc(project.ast) };
+          return project;
+        });
+        commit(swapped);
+        setSelection({ projectId: targetProject.id, nodeId: toTarget.id });
+        setActiveProjectId(targetProject.id);
+        setDrag(null);
+        setDropTarget(null);
+        flash(`Swapped ${sn.name} with ${targetNode.name}`);
+        return;
+      }
+    }
+
+
+    if (presetId) {
+      incoming = buildPreset(presetId);
+    } else if (jsonPayload) {
+      try {
+        const parsed = JSON.parse(jsonPayload) as ForgeNode;
+        if (parsed && parsed.type) incoming = cloneWithNewIds(parsed);
+      } catch {
+        return;
+      }
+    } else if (drag) {
+      const sourceProject = projects.find((p) => p.id === drag.projectId);
+      const sourceNode = sourceProject ? findNode(sourceProject.ast, drag.nodeId) : null;
+      if (sourceProject && sourceNode) {
+        source = drag;
+        moving = mode === "move";
+        incoming = moving ? sourceNode : cloneWithNewIds(sourceNode);
+      }
+    }
+
+    if (!incoming) return;
+    if (incoming.type === "Page") return;
+    const fromElsewhere = Boolean(presetId || jsonPayload) || (source !== null && source.projectId !== projectId);
+    if (fromElsewhere) incoming = retheme(incoming, themeOf(targetProject));
+    if (source && (source.nodeId === nodeId || findNode(incoming, nodeId))) return;
+
+    const inserted = incoming;
+    let next = projects.map((project) => {
+      let ast = project.ast;
+      if (moving && source && project.id === source.projectId) {
+        ast = removeNode(ast, source.nodeId);
+      }
+      if (project.id === projectId) {
+        if (shiftKey) {
+          const parent = findParent(ast, nodeId);
+          if (parent) {
+            ast = updateNode(ast, parent.id, (node) => ({
+              ...node,
+              children: node.children.map((child) => (child.id === nodeId ? inserted : child)),
+            }));
+          }
+        } else if (place === "before" && targetNode.type !== "Page") {
+          ast = insertBefore(ast, nodeId, inserted);
+        } else if (place === "after" && targetNode.type !== "Page") {
+          ast = insertAfter(ast, nodeId, inserted);
+        } else if (canContain(targetNode.type)) {
+          ast = insertChild(ast, nodeId, inserted);
+        } else {
+          ast = insertAfter(ast, nodeId, inserted);
+        }
+      }
+      return ast === project.ast ? project : { ...project, ast };
+    });
+
+    commit(next);
+    setSelection({ projectId, nodeId: inserted.id });
+    setActiveProjectId(projectId);
+    setDrag(null);
+    setDropTarget(null);
+    flash(
+      presetId
+        ? `${inserted.name} inserted`
+        : `${moving ? "Moved" : "Copied"} ${inserted.name} to ${targetProject.name}`,
+    );
+  }
+
+  function dropOnFrame(projectId: string, dataTransfer: DataTransfer) {
+    const project = projects.find((p) => p.id === projectId);
+    if (!project) return;
+    dropOnNode(projectId, project.ast.id, false, dataTransfer);
+  }
+
+  function saveVersion() {
+    const version: ForgeVersion = {
+      id: uid("ver"),
+      projectId: activeProject.id,
+      name: `Version ${versions.filter((item) => item.projectId === activeProject.id).length + 1}`,
+      at: Date.now(),
+      ast: cloneWithNewIds(activeProject.ast),
+    };
+    setVersions((prev) => [version, ...prev].slice(0, 40));
+    flash(`${version.name} saved`);
+  }
+
+  function restoreVersion(version: ForgeVersion) {
+    commit(
+      projects.map((project) =>
+        project.id === version.projectId ? { ...project, ast: cloneWithNewIds(version.ast) } : project,
+      ),
+    );
+    setSelection(null);
+    flash(`${version.name} restored`);
+  }
+
+  const pullFromApi = useCallback((pid: string, ast: ForgeNode) => setProjects((prev) => prev.map((x) => (x.id === pid ? { ...x, ast } : x))), []);
+
+  function closePanels() {
+    setLibraryOpen(false);
+    setProjectsOpen(false);
+    setVersionsOpen(false);
+  }
+
+  function goHome() {
+    closePanels();
+    setExportOpen(false);
+    setPreviewOpen(false);
+    setGuideOpen(false);
+    setSettingsOpen(false);
+    setAgentsOpen(false);
+    setSelection(null);
+    setHome(true);
+  }
+
+  function requestHome(tab: "project" | "template") {
+    if (saved || home) { setHomeTab(tab); goHome(); return; }
+    setLeaveAsk(tab);
+  }
+
+  function discardChanges() {
+    let next: ForgeProject[] = seedProjects();
+    try {
+      const stored = window.localStorage.getItem(projectsKey());
+      if (stored) {
+        const parsed = JSON.parse(stored) as ForgeProject[];
+        if (Array.isArray(parsed) && parsed.length) next = parsed.filter((x) => x && x.ast).map((x) => sanitizeProject({ ...x, name: String(x.name ?? "Project").slice(0, 80) }));
+      }
+    } catch { /* keep seeds */ }
+    setProjects(next);
+    setOpenIds(next.slice(0, 2).map((x) => x.id));
+    setActiveProjectId(next[0].id);
+    setHistory({ past: [], future: [] });
+    setSelection(null);
+    setSaved(true);
+  }
+
+  /**
+   * Bring a project an agent built into this browser: paste the connection code (<projectId>.<key>)
+   * from the agent, fetch its tree with that key, and store it as a local project so it shows up in
+   * Projects and opens in the editor like any other.
+   */
+  async function adoptProject(code: string): Promise<string | null> {
+    const raw = code.trim();
+    const m = /([a-z0-9_]+)\s*[.\s:,]\s*((?:sdex_sk_|sdex_wk_)[A-Za-z0-9]+)/i.exec(raw);
+    if (!m) return "Paste the connection code from the agent: projectId.key";
+    const [, id, key] = m;
+    let payload: { id: string; name: string; ast: ForgeNode };
+    try {
+      const r = await fetch(`/api/v1/projects/${encodeURIComponent(id)}?key=${encodeURIComponent(key)}`, { cache: "no-store" });
+      if (!r.ok) return r.status === 401 ? "That code does not open a project. Check the key." : `Could not open that project (${r.status}).`;
+      payload = (await r.json()) as { id: string; name: string; ast: ForgeNode };
+      if (!payload?.ast) return "That project came back empty.";
+    } catch {
+      return "Could not reach the server.";
+    }
+    const project: ForgeProject = { id: payload.id, name: payload.name || "Agent project", ast: payload.ast, theme: DEFAULT_THEME };
+    const next = [...projects.filter((x) => x.id !== project.id), project];
+    commit(next);
+    // An adopted project is already saved on the server: persist it here too, so leaving does not ask about unsaved changes.
+    try {
+      window.localStorage.setItem(projectsKey(), JSON.stringify(next));
+      window.localStorage.setItem(`${projectsKey()}.ui`, JSON.stringify({ activeProjectId: project.id, openIds: [project.id, ...openIds.filter((x) => x !== project.id)].slice(0, 2), home: false }));
+    } catch { /* storage full: the project stays open for this session */ }
+    setSaved(true);
+    setActiveProjectId(project.id);
+    setOpenIds((prev) => [project.id, ...prev.filter((x) => x !== project.id)].slice(0, 2));
+    setSelection(null);
+    setHome(false);
+    flash(`Opened ${project.name} from an agent`);
+    return null;
+  }
+
+  function openProject(id: string) {
+    setOpenIds((prev) => [id, ...prev.filter((x) => x !== id)].slice(0, 2));
+    setActiveProjectId(id);
+  }
+
+  function startWith(item: StartItem) {
+    const theme = DEFAULT_THEME;
+    let project: ForgeProject;
+    if (item.kind === "template") {
+      project = { id: uid("proj"), name: item.name, ast: item.node };
+    } else {
+      const base = makeBlank(`${item.name}`);
+      const section = base.ast.children[0];
+      if (item.kind === "piece") section.children = [...section.children, item.node];
+      else { base.ast.style = { ...base.ast.style, fontFamily: item.stack }; base.theme = { ...theme, font: item.stack }; }
+      project = base;
+    }
+    commit([...projects, project]);
+    if (pickFor && item.kind === "template") {
+      const oldId = pickFor;
+      setOpenIds((prev) => {
+        const cur = prev.length ? prev : projects.slice(0, 2).map((x) => x.id);
+        return cur.includes(oldId) ? cur.map((x) => (x === oldId ? project.id : x)) : [project.id, ...cur].slice(0, 2);
+      });
+      setActiveProjectId(project.id);
+      setPickFor(null);
+      setSelection(null);
+      setHome(false);
+      flash(`${item.name} added. You are back in the editor`);
+      return;
+    }
+    openProject(project.id);
+    setSelection(null);
+    setHome(false);
+    flash(`${item.name} is ready in a new project`);
+  }
+
+  function makeBlank(name: string): ForgeProject {
+    const p = blankSkeleton(name, projects.length + 1);
+    return p;
+  }
+
+  function createProject() {
+    const project = blankSkeleton(`Untitled ${projects.length + 1}`, projects.length + 1);
+    const page = project.ast;
+    commit([...projects, project]);
+    openProject(project.id);
+    setSelection({ projectId: project.id, nodeId: page.id });
+    flash("Project created");
+  }
+
+  function renameProject(id: string, name: string) {
+    commit(projects.map((project) => (project.id === id ? { ...project, name } : project)));
+  }
+
+  function duplicateProject(id: string) {
+    const source = projects.find((project) => project.id === id);
+    if (!source) return;
+    const copy: ForgeProject = {
+      ...source,
+      id: uid("proj"),
+      name: `${source.name} copy`,
+      ast: cloneWithNewIds(source.ast),
+    };
+    commit([...projects, copy]);
+    flash(`${copy.name} created`);
+  }
+
+  function deleteProject(id: string) {
+    if (projects.length < 2) return;
+    toTrash(projects.filter((project) => project.id === id));
+    const next = projects.filter((project) => project.id !== id);
+    commit(next);
+    if (activeProjectId === id) setActiveProjectId(next[0].id);
+    if (selection?.projectId === id) setSelection(null);
+    flash("Moved to Trash");
+  }
+
+  function deleteProjects(ids: string[]) {
+    toTrash(projects.filter((x) => ids.includes(x.id)));
+    let next = projects.filter((x) => !ids.includes(x.id));
+    if (next.length === 0) next = [blankSkeleton("Untitled 1", 1)];
+    commit(next);
+    setOpenIds((prev) => { const k = prev.filter((x) => next.some((n) => n.id === x)); return k.length ? k : next.slice(0, 2).map((n) => n.id); });
+    if (!next.some((x) => x.id === activeProjectId)) setActiveProjectId(next[0].id);
+    if (selection && !next.some((x) => x.id === selection.projectId)) setSelection(null);
+    flash(`${ids.length} project${ids.length === 1 ? "" : "s"} moved to Trash`);
+  }
+
+  function recolor(from: string, to: string) {
+    commit(projects.map((p) => (p.id === activeProject.id ? { ...p, ast: recolorAll(p.ast, from, to) } : p)));
+  }
+  function replaceText(find: string, rep: string): number {
+    const r = replaceTextAll(activeProject.ast, find, rep);
+    if (r.count > 0) { commit(projects.map((p) => (p.id === activeProject.id ? { ...p, ast: r.ast } : p))); flash(`Replaced ${r.count} place${r.count === 1 ? "" : "s"}`); }
+    return r.count;
+  }
+  function setPalette(pal: Partial<ForgeTheme>) {
+    const project = activeProject;
+    const from = themeOf(project);
+    const to = { ...from, ...pal };
+    commit(projects.map((p) => (p.id === project.id ? retokenProject(p, from, to) : p)));
+    flash("Palette applied");
+  }
+
+  function setTheme(key: keyof ForgeTheme, value: string) {
+    const project = activeProject;
+    const from = themeOf(project);
+    const to = { ...from, [key]: value };
+    commit(projects.map((p) => (p.id === project.id ? retokenProject(p, from, to) : p)));
+    flash("Theme updated");
+  }
+
+  function handlersFor(projectId: string): PreviewHandlers {
+    return {
+      selectedId: selection?.projectId === projectId ? selection.nodeId : null,
+      dropTargetId: dropTarget?.projectId === projectId ? dropTarget.nodeId : null,
+      dropPlace: dropTarget?.place,
+      onSelect: (nodeId) => {
+        setSelection({ projectId, nodeId });
+        setActiveProjectId(projectId);
+      },
+      onNodeDragStart: (nodeId) => {
+        setDrag({ projectId, nodeId });
+        setDropTarget(null);
+      },
+      onNodeDragOver: (nodeId, _s, place) => setDropTarget((d) => (d && d.projectId === projectId && d.nodeId === nodeId && d.place === place ? d : { projectId, nodeId, place })),
+      onNodeDrop: (nodeId, shiftKey, dataTransfer, place) => dropOnNode(projectId, nodeId, shiftKey, dataTransfer, place),
+      onDragEnd: () => {
+        setDrag(null);
+        setDropTarget(null);
+      },
+    };
+  }
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      const el = event.target as HTMLElement | null;
+      if (
+        el &&
+        (el.tagName === "INPUT" ||
+          el.tagName === "TEXTAREA" ||
+          el.tagName === "SELECT" ||
+          el.isContentEditable)
+      ) {
+        return;
+      }
+      const mod = event.metaKey || event.ctrlKey;
+      if (mod && event.key.toLowerCase() === "s") { event.preventDefault(); saveProject(); return; }
+      if (mod && event.key.toLowerCase() === "z") {
+        event.preventDefault();
+        if (event.shiftKey) redo();
+        else undo();
+        return;
+      }
+      if (mod && event.key.toLowerCase() === "d") {
+        event.preventDefault();
+        duplicateSelected();
+        return;
+      }
+      if (event.key === "Delete" || event.key === "Backspace") {
+        if (selection) {
+          event.preventDefault();
+          deleteSelected();
+        }
+        return;
+      }
+      if (event.key === "Escape") {
+        setSelection(null);
+        setPreviewOpen(false);
+        setExportOpen(false);
+        setSettingsOpen(false);
+        closePanels();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
+  function saveProject() {
+    try {
+      window.localStorage.setItem(projectsKey(), JSON.stringify(projects));
+      window.localStorage.setItem(`${projectsKey()}.ui`, JSON.stringify({ activeProjectId, openIds, home }));
+    } catch {
+      flash("Could not save: browser storage is full. Export your work or delete a project.");
+      return;
+    }
+    setSaved(true);
+    flash("Saved");
+  }
+
+  const noopHandlers: PreviewHandlers = {
+    selectedId: null,
+    dropTargetId: null,
+    onSelect: () => {},
+    onNodeDragStart: () => {},
+    onNodeDragOver: () => {},
+    onNodeDrop: () => {},
+    onDragEnd: () => {},
+  };
+
+  if (phone.blocked) {
+    return (
+      <>
+        <PhoneGate onPricing={() => setPricingOpen(true)} onContinue={phone.dismiss} />
+        {pricingOpen && <PricingScreen onClose={() => setPricingOpen(false)} />}
+      </>
+    );
+  }
+
+  return (
+    <TooltipProvider>
+    <div className={`flex h-screen flex-col overflow-x-clip bg-[#141415] text-[#f2f2f4] ${mobile ? "" : "pr-[52px]"}`}>
+      <TopBar compact={mobile} projectName={activeProject.name} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} />
+      {home && <HomeScreen onDeleteMany={deleteProjects} key={homeTab} initialTab={homeTab} projects={visibleProjects} onOpen={(id) => { openProject(id); setSelection(null); setHome(false); }} onStart={startWith} onGuide={() => setGuideOpen(true)} onPricing={() => setPricingOpen(true)} onAdopt={adoptProject} />}
+      {home && pickFor && (
+        <div data-testid="pick-banner" dir="rtl" className="fixed inset-x-0 bottom-4 z-[65] mx-auto flex w-max max-w-[94vw] items-center gap-3 rounded-full border border-[#3a3a44] bg-[#232328] px-4 py-2 text-[13px] text-[#f2f2f4] shadow-[0_18px_50px_rgba(0,0,0,0.7)]">
+          <span>اختر قالبًا، وسيوضع في المعاينة ثم ترجع تلقائيًا للمحرر</span>
+          <button type="button" onClick={() => { setPickFor(null); setHome(false); }} className="rounded-full border border-[#3a3a44] px-3 py-1 text-[12px] hover:bg-[#2d2d34]">إلغاء</button>
+        </div>
+      )}
+      {!mobile && <RightRail projects={visibleProjects} trash={trash} onRestore={restoreFromTrash} onServerRestored={() => flash("Restored")}
+        onHome={(t) => requestHome(t)}
+        onOpenProject={(id) => { openProject(id); setSelection(null); setHome(false); }}
+        onPricing={() => setPricingOpen(true)}
+        onAgents={() => { closePanels(); setSettingsOpen(false); setHome(false); setAgentsOpen(true); }}
+        onSettings={() => { closePanels(); setSettingsOpen(true); }} />}
+      <NoticeGate onGuide={() => setGuideOpen(true)} />
+      {guideOpen && <GuidePanel onClose={() => setGuideOpen(false)} />}
+      <LiveAgentBadge />
+      {!mobile && <CrewBar projectId={activeProject.id} />}
+      <AgentSync projects={projects} onPull={pullFromApi} />
+      <div className="flex min-h-0 flex-1" style={{ ["--rail-w" as string]: railCollapsed ? "60px" : "76px" } as React.CSSProperties}>
+        {!mobile && <Rail
+          collapsed={railCollapsed}
+          onToggle={() => setRailCollapsed((v) => { try { window.localStorage.setItem("sdex.rail.collapsed", v ? "0" : "1"); } catch { /* ignore */ } return !v; })}
+          active={projectsOpen ? "projects" : libraryOpen ? "library" : ""}
+          onOpenLibrary={() => {
+            const next = !libraryOpen || libSection !== undefined;
+            closePanels();
+            setLibSection(undefined);
+            setLibraryOpen(next);
+          }}
+          onOpenCharacters={() => {
+            const next = !libraryOpen || libSection !== "mascots";
+            closePanels();
+            setLibSection("mascots");
+            setLibraryOpen(next);
+          }}
+          onProjects={() => {
+            const next = !projectsOpen;
+            closePanels();
+            setProjectsOpen(next);
+          }}
+          onAgents={() => {
+            closePanels();
+            setAgentsOpen(true);
+          }}
+          onSettings={() => { closePanels(); setSettingsOpen(true); }}
+          onPricing={() => { closePanels(); setPricingOpen(true); }}
+          onHelp={() => setGuideOpen(true)}
+        />}
+        {leaveAsk && (
+          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60" role="dialog" aria-label="Save changes?" data-testid="leave-dialog">
+            <div className="w-[380px] rounded-[14px] border border-[#2c2c36] bg-[#1d1d21] p-5 shadow-2xl">
+              <div className="text-[15px] font-semibold text-[#f2f2f4]">Save changes?</div>
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#9c9ca7]">You have unsaved changes in this project. Save them before you leave, or discard them.</p>
+              <div className="mt-4 flex gap-2">
+                <button type="button" data-testid="leave-save" onClick={() => { const t = leaveAsk; saveProject(); setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[7px] border border-[#f3f3f5] bg-[#f3f3f5] text-[12.5px] font-semibold text-[#18181a]">Yes, save</button>
+                <button type="button" data-testid="leave-discard" onClick={() => { const t = leaveAsk; discardChanges(); setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[7px] border border-[#3a2a2a] text-[12.5px] text-[#f0a0a0] hover:bg-[#322022]">No, discard</button>
+                <button type="button" data-testid="leave-cancel" onClick={() => setLeaveAsk(null)} className="h-[34px] rounded-[7px] border border-[#26262e] px-3 text-[12.5px] text-[#c9c9d2]">Cancel</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {settingsOpen && <SettingsScreen project={activeProject} onClose={() => setSettingsOpen(false)} onAgents={() => { setSettingsOpen(false); setAgentsOpen(true); }} />}
+        {agentsOpen && <AgentsScreen project={activeProject} onInsert={(n, l) => { setAgentsOpen(false); insertLibraryNode(n, l); }} onPull={(ast) => pullFromApi(activeProject.id, ast)} onClose={() => setAgentsOpen(false)} />}
+        {pricingOpen && <PricingScreen onClose={() => setPricingOpen(false)} />}
+        <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[#19191b] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "build" ? "" : "hidden"}` : "relative flex-none transition-[width] duration-200 ease-out"} style={mobile ? undefined : { width: libOpen ? leftW : 0 }} data-testid="library-wrap">
+          <div className="flex h-full w-full overflow-hidden" aria-hidden={mobile ? sheet !== "build" : !libOpen} inert={mobile ? sheet !== "build" : !libOpen}>
+        <ControlsPanel
+          width={leftW}
+          onResizeStart={resizePanel("left")}
+          onReorderNode={reorderNode}
+          projects={projects}
+          activeProjectId={activeProjectId}
+          onSelectProject={(id) => {
+            openProject(id);
+            setSelection(null);
+          }}
+          selection={selection}
+          onSelectNode={(nodeId) => {
+            setSelection({ projectId: activeProjectId, nodeId });
+          }}
+          onInsertPreset={(id) => { insertPreset(id); if (mobile) setSheet(null); }}
+          onUndo={undo}
+          onRedo={redo}
+          onDuplicate={duplicateSelected}
+          onDelete={deleteSelected}
+          canUndo={history.past.length > 0}
+          canRedo={history.future.length > 0}
+          theme={themeOf(activeProject)}
+          onThemeChange={setTheme}
+          onPalette={setPalette}
+          onRecolor={recolor}
+          onReplaceText={replaceText}
+        />
+          </div>
+          {!mobile && <button
+            onClick={toggleLib}
+            aria-label={libOpen ? "Hide components panel" : "Show components panel"}
+            aria-expanded={libOpen}
+            title={libOpen ? "Hide components panel" : "Show components panel"}
+            data-testid="library-toggle"
+            className="absolute -right-3 top-1/2 z-30 flex h-[44px] w-[22px] -translate-y-1/2 items-center justify-center rounded-full border border-[#2a2a33] bg-[#1f1f24] text-[#b9b9c3] shadow-lg hover:border-[#3a3a46] hover:text-white"
+          >
+            <span className="inline-block transition-transform duration-200" style={{ transform: libOpen ? "rotate(90deg)" : "rotate(-90deg)" }}><Icon name="chevron" size={12} /></span>
+          </button>}
+        </div>
+        {versionsOpen && (
+          <VersionsPanel
+            project={activeProject}
+            versions={versions}
+            onSaveVersion={saveVersion}
+            onRestore={restoreVersion}
+            onClose={() => setVersionsOpen(false)}
+          />
+        )}
+        {projectsOpen && <div className="fixed inset-0 z-20" onMouseDown={() => setProjectsOpen(false)} />}
+        {projectsOpen && (
+          <ProjectsPanel
+            projects={projects}
+            activeProjectId={activeProject.id}
+            onOpen={(id) => {
+              openProject(id);
+              setSelection(null);
+              setProjectsOpen(false);
+            }}
+            onNew={createProject}
+            onRename={renameProject}
+            onDuplicate={duplicateProject}
+            onDelete={deleteProject}
+            onClose={() => setProjectsOpen(false)}
+            onPull={(pid, ast, name) => setProjects((prev) => prev.map((x) => (x.id === pid ? { ...x, ast, name: name ? name.slice(0, 80) : x.name } : x)))}
+          />
+        )}
+        {libraryOpen && (
+          <Library
+            key={libSection ?? "x"}
+            initialSection={libSection}
+            project={activeProject}
+            onInsert={insertLibraryNode}
+            onPreset={insertPreset}
+            onPull={(ast) => pullFromApi(activeProject.id, ast)}
+            onApplyFont={applyFont}
+            onClose={() => setLibraryOpen(false)}
+          />
+        )}
+        <Canvas
+          projects={mobile ? [activeProject] : openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x)).length ? openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x)) : projects.slice(0, 2)}
+          activeProjectId={activeProjectId}
+          onSelectProject={openProject}
+          allProjects={projects}
+          onReplaceSlot={(oldId, newId) => {
+            setOpenIds((prev) => {
+              const cur = prev.length ? prev : projects.slice(0, 2).map((x) => x.id);
+              if (cur.includes(newId)) return cur.map((x) => (x === oldId ? newId : x === newId ? oldId : x));
+              return cur.map((x) => (x === oldId ? newId : x));
+            });
+            setActiveProjectId(newId);
+            setSelection(null);
+          }}
+          selection={selection}
+          mode={mode}
+          onModeChange={setMode}
+          device={device}
+          onDeviceChange={setDevice}
+          zoom={zoom}
+          onZoomChange={setZoom}
+          handlersFor={handlersFor}
+          dropTarget={dropTarget}
+          onFrameDrop={dropOnFrame}
+          dragging={Boolean(drag)}
+          compact={mobile}
+          onInsertChar={insertLibraryNode}
+          onApplyCharacter={(patch, label) => { const sel = selection && selection.projectId === activeProjectId ? selection.nodeId : null; applyCharacterPatch(activeProjectId, sel, patch, label); }}
+          onChoosePlatform={(id) => { setPickFor(id); setHomeTab("template"); setHome(true); }}
+          onScaleChange={setFitScale}
+          selectionActions={selection && selectedNode && !home && !previewOpen && selectedNode.type !== "Page" ? (
+            <SelectionBar nodeId={selectedNode.id} canEdit={typeof selectedNode.props.text === "string"} isImage={selectedNode.type === "Image"} onPickImage={(f) => void replaceSelectedImage(f)} gone={false} onRestoreGone={() => {}}
+              onEdit={() => setQeOpen((v) => !v)} onRemove={removeWithGhost} onAdd={duplicateSelected}
+              onUp={() => moveSelected(-1)} onDown={() => moveSelected(1)}
+              onGrab={() => handlersFor(selection.projectId).onNodeDragStart(selectedNode.id)} onGrabEnd={() => handlersFor(selection.projectId).onDragEnd()} />
+          ) : null}
+          templates={TEMPLATE_CATALOG}
+          onPickTemplate={(oldId, tplId) => {
+            const t = TEMPLATE_CATALOG.find((x) => x.id === tplId);
+            if (!t) return;
+            void (async () => {
+            const build = await loadTemplateBuild(tplId);
+            if (!build) return;
+            const existing = projects.find((x) => x.name === t.name);
+            const project: ForgeProject = existing ?? { id: uid("proj"), name: t.name, ast: build() };
+            if (!existing) commit([...projects, project]);
+            const ordered = openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x));
+            const shown = (ordered.length ? ordered : projects.slice(0, 2)).map((x) => x.id);
+            let nextIds: string[];
+            if (!shown.includes(oldId)) nextIds = shown.length < 2 ? [...shown, project.id] : [shown[0], project.id];
+            else if (shown.includes(project.id)) nextIds = shown.map((x) => (x === oldId ? project.id : x === project.id ? oldId : x));
+            else nextIds = shown.map((x) => (x === oldId ? project.id : x));
+            setOpenIds(nextIds);
+            setActiveProjectId(project.id);
+            setSelection(null);
+            flash(`${t.name} added as a new project`);
+            })();
+          }}
+        />
+        {ghost && !selection && !home && (ghost.node.type === "Image" ? (
+          <>
+            <input ref={ghostFileRef} data-testid="ghost-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void placeImage(f); e.currentTarget.value = ""; }} />
+            <button type="button" data-testid="add-back" onClick={() => ghostFileRef.current?.click()} aria-label="Place an image here" title="Place image"
+              className="fixed z-[45] flex flex-col items-center justify-center gap-1 rounded-[10px] border-2 border-dashed border-[#6a6a78] bg-[#18181b]/90 text-[12px] text-[#e6e6ec] hover:border-white" style={{ left: ghost.left, top: ghost.top, width: Math.min(ghost.w, 420), height: Math.min(ghost.h, 320) }}>
+              <span className="text-[22px] leading-none">+</span>Place image</button>
+          </>
+        ) : (
+          <button type="button" data-testid="add-back" onClick={addBack} aria-label="Add text here" title="Add text"
+            className="fixed z-[45] flex h-[30px] items-center gap-1.5 rounded-[8px] border border-dashed border-[#6a6a78] bg-[#18181b]/90 px-3 text-[12px] text-[#b9b9c3] hover:border-white hover:text-white" style={{ left: ghost.left, top: ghost.top, minWidth: Math.min(ghost.w, 360) }}>
+            <span className="text-[15px] leading-none">+</span> {ghost.node.type === "Text" || ghost.node.type === "Heading" ? "Add text" : "Add back"}</button>
+        ))}
+        {selection && selectedNode && !home && !previewOpen && (mobile || qeOpen || selectedNode.type === "Page") && (
+          <QuickEdit
+            mobile={mobile}
+            node={selectedNode}
+            parent={(() => { const pr = projects.find((x) => x.id === selection.projectId); return pr ? findParent(pr.ast, selectedNode.id) : null; })()}
+            projectColors={collectColors(activeProject.ast, 8)}
+            onStyle={setStyleDeep}
+            onName={setName}
+            onProp={setProp}
+            onMoveElement={moveSelected}
+            onMoveGroup={moveGroup}
+            onSelectParent={() => { const pr = projects.find((x) => x.id === selection.projectId); const par = pr ? findParent(pr.ast, selectedNode.id) : null; if (par) setSelection({ projectId: selection.projectId, nodeId: par.id }); }}
+            onDuplicate={duplicateSelected}
+            onDelete={deleteSelected}
+            onClose={() => { setQeOpen(false); setSelection(null); }}
+          />
+        )}
+        <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[#19191b] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "props" ? "" : "hidden"}` : "contents"}>
+        <PropertiesPanel
+          width={rightW}
+          onResizeStart={resizePanel("right")}
+          node={selectedNode ?? activeProject.ast}
+          selectionLabel={selectedNode ? undefined : "page"}
+          onStyle={setStyle}
+          onProp={setProp}
+          onName={setName}
+          onDelete={deleteSelected}
+          onDuplicate={duplicateSelected}
+          onMove={moveSelected}
+        />
+        </div>
+      </div>
+      {mobile ? (
+        <MobileBar sheet={sheet} onSheet={(v) => { setSheet(v); if (v) setSelection((x) => x); }} saved={saved} onSave={saveProject} onPreview={() => setPreviewOpen(true)} onHome={() => requestHome("project")} />
+      ) : (
+      <BottomBar
+        device={device}
+        onDeviceChange={setDevice}
+        zoom={zoom}
+        onZoomChange={setZoom}
+        effectiveScale={zoom * fitScale}
+        onPreview={() => setPreviewOpen(true)}
+        onSave={saveProject}
+        saved={saved}
+        onVersions={() => {
+          const next = !versionsOpen;
+          closePanels();
+          setVersionsOpen(next);
+        }}
+        hint={<FirstRunCoach inline />}
+      />
+      )}
+
+      {exportOpen && (
+        <ExportDialog project={activeProject} onClose={() => setExportOpen(false)} />
+      )}
+
+      {previewOpen && (
+        <div className="fixed inset-0 z-[80] flex flex-col bg-[#141415]">
+          <div className="flex h-14 flex-none items-center gap-3 border-b border-[#2b2b30] px-4">
+            <span className="truncate text-[12px] text-[#b9b9c3]">{activeProject.name} · preview</span>
+            <button
+              onClick={() => setPreviewOpen(false)}
+              aria-label="Close preview and return to the editor (Escape)"
+              title="Close preview and return to the editor"
+              className="ml-auto flex h-[46px] flex-none items-center gap-2.5 rounded-[9px] border border-[#4a4a56] bg-[#242429] px-6 text-[13.5px] font-medium text-[#f2f2f4] hover:border-[#f3f3f5] hover:bg-[#2c2c33]"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+              Close preview
+              <kbd className="rounded border border-[#4a4a56] bg-[#1b1b1f] px-1.5 py-0.5 text-[10px] text-[#9a9aa6]">Esc</kbd>
+            </button>
+          </div>
+          <div className="flex-1 overflow-auto">
+            <PreviewFrame node={activeProject.ast} handlers={noopHandlers} interactive />
+          </div>
+        </div>
+      )}
+
+      <Toaster message={toast} onClose={() => setToast(null)} />
+
+      <div className={`pointer-events-none fixed bottom-2.5 right-3 z-[70] text-[10px] tracking-wide text-[#5c5c66] ${mobile ? "hidden" : ""}`}>
+        b{FORGE_BUILD}
+      </div>
+    </div>
+    </TooltipProvider>
+  );
+}

@@ -1,0 +1,333 @@
+{
+  "id": "pho_cafe",
+  "domain": "restaurants",
+  "mode": "order",
+  "locations": [
+    {
+      "name": "Restaurants across the UK",
+      "address": "Find your nearest on phocafe.co.uk",
+      "hours": "See phocafe.co.uk for local hours"
+    }
+  ],
+  "name": "Phở",
+  "country": "GB",
+  "site": "https://phocafe.co.uk/",
+  "blurb": "Phở: Vietnamese street food - phở, curries, rice bowls and fresh salads across the UK.",
+  "verified": "partial",
+  "note": "Names, descriptions and photos come from the official menu page phocafe.co.uk/menus, loaded 1 Dec 2026. The official menu page publishes no prices, so none are shown.",
+  "theme": {
+    "bg": "#fbf7f2",
+    "ink": "#2b2523",
+    "mute": "#646464",
+    "line": "#dbd0c5",
+    "card": "#ffffff",
+    "accent": "#e21837",
+    "accentFg": "#ffffff",
+    "navBg": "#e21837",
+    "navInk": "#ffffff",
+    "heroBg": "#eee4da",
+    "heroInk": "#2b2523",
+    "radius": "4px",
+    "font": "sans",
+    "caps": true,
+    "variant": "center"
+  },
+  "logo": {
+    "text": "PHỞ",
+    "image": "/brandlogos/pho_cafe.svg"
+  },
+  "hero": {
+    "headline": "Fresh & healthy Vietnamese street food",
+    "sub": "Phở soup, spring rolls, fresh salads and tasty desserts. Many dishes are gluten free, dairy free or vegan.",
+    "cta": "Book a table",
+    "cta2": "See the menu",
+    "image": "/brandimg/pho_cafe/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "Phở",
+      "items": [
+        {
+          "name": "Steak Phở",
+          "price": "",
+          "desc": "Thinly sliced steak in beef broth",
+          "image": "/brandimg/pho_cafe/01-steak-ph.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Phở",
+          "price": "",
+          "desc": "Chicken breast in chicken broth",
+          "image": "/brandimg/pho_cafe/02-chicken-ph.webp",
+          "v": false
+        },
+        {
+          "name": "3 Mushroom Phở",
+          "price": "",
+          "desc": "Enoki, shiitake & button mushrooms in chicken or veggie broth",
+          "image": "/brandimg/pho_cafe/03-3-mushroom-ph.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "House Special Soups",
+      "items": [
+        {
+          "name": "Phở House",
+          "price": "",
+          "desc": "King prawns, chicken & flash fried steak with garlic in beef broth",
+          "image": "/brandimg/pho_cafe/04-ph-house.webp",
+          "v": false
+        },
+        {
+          "name": "Spicy Green",
+          "price": "",
+          "desc": "Chicken, THIS isn’t chicken or tofu, morning glory, green beans, pak choi, fresh lime & Thai basil in spicy veggie broth",
+          "image": "/brandimg/pho_cafe/05-spicy-green.webp",
+          "v": false
+        },
+        {
+          "name": "Super Green",
+          "price": "",
+          "desc": "Morning glory, green beans, pak choi, fresh lime & Thai basil in veggie broth",
+          "image": "/brandimg/pho_cafe/06-super-green.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Hot & Spicy Soups",
+      "items": [
+        {
+          "name": "Hot & Spicy King Prawn",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pho_cafe/07-hot-spicy-king-prawn.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Curry Noodle Soups",
+      "items": [
+        {
+          "name": "King Prawn Curry Noodle Soup",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pho_cafe/08-king-prawn-curry-noodle-soup.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Curry",
+      "items": [
+        {
+          "name": "Prawn Curry",
+          "price": "",
+          "desc": "Rich, fragrant Vietnamese curry with veggies & mushrooms, served with broken rice & king prawns",
+          "image": "/brandimg/pho_cafe/09-prawn-curry.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Wok Fried Noodles",
+      "items": [
+        {
+          "name": "Chicken And Prawn Noodles",
+          "price": "",
+          "desc": "Wok-fried flat rice noodles with lemongrass, chilli and Asian greens, topped with chicken & prawns",
+          "image": "/brandimg/pho_cafe/10-chicken-and-prawn-noodles.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Rice Bowls",
+      "items": [
+        {
+          "name": "Chicken Rice Bowl",
+          "price": "",
+          "desc": "Rice bowls topped with loads of veg & herbs, served with marinated chicken thigh",
+          "image": "/brandimg/pho_cafe/11-chicken-rice-bowl.webp",
+          "v": false
+        },
+        {
+          "name": "3 Meat Rice Bowl",
+          "price": "",
+          "desc": "Rice bowls topped with loads of veg & herbs, served with pork, beef & chicken",
+          "image": "/brandimg/pho_cafe/12-3-meat-rice-bowl.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Vermicelli Noodles",
+      "items": [
+        {
+          "name": "Bún Beef",
+          "price": "",
+          "desc": "Vermicelli rice noodles with a lemongrass and chilli wok-fried topping, served with beef",
+          "image": "/brandimg/pho_cafe/13-b-n-beef.webp",
+          "v": false
+        },
+        {
+          "name": "Bún King Prawn",
+          "price": "",
+          "desc": "Vermicelli rice noodles with a lemongrass and chilli wok-fried topping, served with king prawns",
+          "image": "/brandimg/pho_cafe/14-b-n-king-prawn.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Starters & Sides",
+      "items": [
+        {
+          "name": "Summer Rolls",
+          "price": "",
+          "desc": "Fresh rice paper summer rolls with vermicelli & pickle.",
+          "image": "/brandimg/pho_cafe/15-summer-rolls.webp",
+          "v": false
+        },
+        {
+          "name": "Crispy Baby Squid",
+          "price": "",
+          "desc": "Tender fried baby squid with a salt, pepper  & lime dip",
+          "image": "/brandimg/pho_cafe/16-crispy-baby-squid.webp",
+          "v": false
+        },
+        {
+          "name": "Spring Rolls",
+          "price": "",
+          "desc": "Crispy spring rolls served with lettuce & herbs to wrap & dip. Veggie or pork.",
+          "image": "/brandimg/pho_cafe/17-spring-rolls.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Vietnamese Salads",
+      "items": [
+        {
+          "name": "Chicken Salad",
+          "price": "",
+          "desc": "Shredded chicken salad with Vietnamese herbs, peppers and a chilli ginger dressing",
+          "image": "/brandimg/pho_cafe/18-chicken-salad.webp",
+          "v": false
+        },
+        {
+          "name": "Green Papaya Salad",
+          "price": "",
+          "desc": "Crunchy green papaya salad with peanuts & prawn crackers.",
+          "image": "/brandimg/pho_cafe/19-green-papaya-salad.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Desserts",
+      "items": [
+        {
+          "name": "Crispy Banana Fritters",
+          "price": "",
+          "desc": "Banana fritter, as is or with ice cream or sorbet",
+          "image": "/brandimg/pho_cafe/20-crispy-banana-fritters.webp",
+          "v": false
+        },
+        {
+          "name": "Pandan Waffle",
+          "price": "",
+          "desc": "Freshly cooked pandan waffle served with ice cream or sorbet",
+          "image": "/brandimg/pho_cafe/21-pandan-waffle.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Cocktails",
+      "items": [
+        {
+          "name": "Phojito",
+          "price": "",
+          "desc": "Our signature cocktail; white rum, mint, lime & soda",
+          "image": "/brandimg/pho_cafe/22-phojito.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Beer & Cider",
+      "items": [
+        {
+          "name": "Beer Lao",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pho_cafe/23-beer-lao.webp",
+          "v": false
+        },
+        {
+          "name": "Bia Ha Noi",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pho_cafe/24-bia-ha-noi.webp",
+          "v": false
+        },
+        {
+          "name": "Saigon",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pho_cafe/25-saigon.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Teas & Coffees",
+      "items": [
+        {
+          "name": "Flower Teas",
+          "price": "",
+          "desc": "Fragrant jasmine, green or yulan tea balls that bloom into beautiful flowers right before your eyes",
+          "image": "/brandimg/pho_cafe/26-flower-teas.webp",
+          "v": false
+        },
+        {
+          "name": "Cà Phê",
+          "price": "",
+          "desc": "Rich coffee from Caphe VN served black or with condensed milk",
+          "image": "/brandimg/pho_cafe/27-c-ph.webp",
+          "v": false
+        },
+        {
+          "name": "Cà Phê Sữa Đá",
+          "price": "",
+          "desc": "Iced coffee with or without condensed milk",
+          "image": "/brandimg/pho_cafe/28-c-ph-s-a.webp",
+          "v": false
+        }
+      ]
+    }
+  ],
+  "about": {
+    "title": "Vietnamese street food",
+    "body": "Phở serves healthy Vietnamese street food: phở soup, spring rolls, fresh salads and desserts, with many dishes gluten free, dairy free or vegan."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu names, descriptions, photos",
+        "url": "https://phocafe.co.uk/menus/"
+      },
+      {
+        "what": "logo and colours",
+        "url": "https://phocafe.co.uk/"
+      }
+    ],
+    "missing": [
+      "prices"
+    ]
+  }
+}

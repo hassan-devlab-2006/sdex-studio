@@ -1,0 +1,432 @@
+{
+  "id": "wingstop",
+  "domain": "fastfood",
+  "name": "Wingstop",
+  "country": "US",
+  "site": "https://www.wingstop.com/",
+  "blurb": "Wingstop: fast food brand page with menu and locations links to the official site.",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names, descriptions and photos were read from the official menu page of the brand site (https://www.wingstop.com/) in Dec 2026. The page shows no prices without a selected location, so price is blank.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#1d1d1d",
+    "mute": "#6b6b6b",
+    "line": "#e6e6e6",
+    "card": "#f3f7f4",
+    "accent": "#006938",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#1d1d1d",
+    "heroBg": "#006938",
+    "heroInk": "#ffffff",
+    "radius": "10px",
+    "font": "sans",
+    "caps": true,
+    "variant": "split",
+    "fontFamily": "Open Sans, system-ui, sans-serif",
+    "headFont": "Roc Grotesk, Barlow Condensed, system-ui, sans-serif",
+    "headWeight": "800"
+  },
+  "logo": {
+    "text": "WINGSTOP",
+    "image": "/brandlogos/wingstop.svg"
+  },
+  "hero": {
+    "headline": "WELCOME TO WINGSTOP: EXPLORE OUR WING FLAVORS TODAY",
+    "sub": "",
+    "cta": "See menu",
+    "cta2": "Find a location"
+  },
+  "categories": [
+    {
+      "title": "Menu",
+      "items": [
+        {
+          "name": "20 Crispy Tenders",
+          "price": "",
+          "desc": "20 of our Crispy Tenders with up to 4 flavors and 4 dips",
+          "v": false,
+          "image": "/brandimg/wingstop/01-20-crispy-tenders.webp"
+        },
+        {
+          "name": "7 Crispy Tenders",
+          "price": "",
+          "desc": "7 of our Crispy Tenders with up to 2 flavors and 2 dips",
+          "v": false,
+          "image": "/brandimg/wingstop/02-7-crispy-tenders.webp"
+        },
+        {
+          "name": "Cheese Sauce",
+          "price": "",
+          "desc": "Jalapeño cheese sauce sold in a variety of sizes.",
+          "v": false,
+          "image": "/brandimg/wingstop/03-cheese-sauce.webp"
+        },
+        {
+          "name": "Honey Mustard",
+          "price": "",
+          "desc": "Honey Mustard dip",
+          "v": false,
+          "image": "/brandimg/wingstop/04-honey-mustard.webp"
+        },
+        {
+          "name": "Triple Chocolate Chunk Brownie",
+          "price": "",
+          "desc": "The perfect blend of chocolate chips and chocolate chunks..",
+          "v": false,
+          "image": "/brandimg/wingstop/05-triple-chocolate-chunk-brownie.webp"
+        },
+        {
+          "name": "100 Wings",
+          "price": "",
+          "desc": "100 Boneless or Classic (Bone-In) wings with up to 6 flavors. (Dips not included)",
+          "v": false,
+          "image": "/brandimg/wingstop/06-100-wings.webp"
+        },
+        {
+          "name": "15 Crispy Tenders",
+          "price": "",
+          "desc": "15 of our Crispy Tenders with up to 4 flavors and 3 dips",
+          "v": false,
+          "image": "/brandimg/wingstop/07-15-crispy-tenders.webp"
+        },
+        {
+          "name": "30 Crispy Tenders",
+          "price": "",
+          "desc": "30 of our Crispy Tenders with up to 6 flavors and 4 dips",
+          "v": false,
+          "image": "/brandimg/wingstop/08-30-crispy-tenders.webp"
+        },
+        {
+          "name": "Side Of Flavor",
+          "price": "",
+          "desc": "Add a side of your favorite wing flavor.",
+          "v": false,
+          "image": "/brandimg/wingstop/09-side-of-flavor.webp"
+        },
+        {
+          "name": "75 Wings",
+          "price": "",
+          "desc": "75 Boneless or Classic (Bone-In) wings with up to 5 flavors. (Dips not included)",
+          "v": false,
+          "image": "/brandimg/wingstop/10-75-wings.webp"
+        },
+        {
+          "name": "Chicken Sandwich",
+          "price": "",
+          "desc": "1 crispy, juicy chicken sandwich with pickles in your choice of flavor and 1 dip.",
+          "v": false,
+          "image": "/brandimg/wingstop/11-chicken-sandwich.webp"
+        },
+        {
+          "name": "Veggie Sticks",
+          "price": "",
+          "desc": "Fresh, chilled celery and carrot sticks.",
+          "v": false,
+          "image": "/brandimg/wingstop/12-veggie-sticks.webp"
+        },
+        {
+          "name": "6 Pc Crispy Tender Meal For 2",
+          "price": "",
+          "desc": "6 of our Crispy Tenders with 2 flavors, large fries, regular veggie sticks, and 2 dips",
+          "v": false,
+          "image": "/brandimg/wingstop/13-6-pc-crispy-tender-meal-for-2.webp"
+        },
+        {
+          "name": "Dasani Bottled Water®",
+          "price": "",
+          "desc": "DASANI® combines filtration with added minerals to create a fresh, clean, and premium tasting water that is pure and delicious. 16.9 oz bottle.",
+          "v": false,
+          "image": "/brandimg/wingstop/14-dasani-bottled-water.webp"
+        },
+        {
+          "name": "52 Oz Simply Lemonade®",
+          "price": "",
+          "desc": "52 oz Simply Lemonade®",
+          "v": false,
+          "image": "/brandimg/wingstop/15-52-oz-simply-lemonade.webp"
+        },
+        {
+          "name": "5 Pc Crispy Tender Combo",
+          "price": "",
+          "desc": "5 of our Crispy Tenders with 2 flavors, regular fries or veggie sticks, 1 dip and a 20 oz drink",
+          "v": false,
+          "image": "/brandimg/wingstop/16-5-pc-crispy-tender-combo.webp"
+        },
+        {
+          "name": "50 Wings",
+          "price": "",
+          "desc": "50 Boneless or Classic (Bone-In) wings with up to 4 flavors. (Dips not included)",
+          "v": false,
+          "image": "/brandimg/wingstop/17-50-wings.webp"
+        },
+        {
+          "name": "Soft Drinks",
+          "price": "",
+          "desc": "Wingstop is proud to pour a variety of Coca-Cola and Dr Pepper beverages.",
+          "v": false,
+          "image": "/brandimg/wingstop/18-soft-drinks.webp"
+        },
+        {
+          "name": "6 Pc Wing Combo",
+          "price": "",
+          "desc": "6 Boneless or Classic (Bone-In) wings with up to 2 flavors, regular fries or veggie sticks, 1 dip and a 20oz drink",
+          "v": false,
+          "image": "/brandimg/wingstop/19-6-pc-wing-combo.webp"
+        },
+        {
+          "name": "Cheese Fries",
+          "price": "",
+          "desc": "Our Seasoned Fries topped with creamy jalapeño cheese sauce.",
+          "v": false,
+          "image": "/brandimg/wingstop/20-cheese-fries.webp"
+        },
+        {
+          "name": "Louisiana Voodoo Fries",
+          "price": "",
+          "desc": "Our hot and crispy fries, hand-tossed in our signature Cajun seasoning and drizzled with our cheese sauce and House Made Ranch.",
+          "v": false,
+          "image": "/brandimg/wingstop/21-louisiana-voodoo-fries.webp"
+        },
+        {
+          "name": "30 Wings",
+          "price": "",
+          "desc": "30 Boneless or Classic (Bone-In) wings with up to 3 flavors. (Dips not included)",
+          "v": false,
+          "image": "/brandimg/wingstop/22-30-wings.webp"
+        },
+        {
+          "name": "40 Pc Group Pack",
+          "price": "",
+          "desc": "40 Boneless or Classic (Bone-In) wings with up to 4 flavors, large fries, 2 veggie sticks and 4 dips. (Feeds 5-6)",
+          "v": false,
+          "image": "/brandimg/wingstop/23-40-pc-group-pack.webp"
+        },
+        {
+          "name": "Chicken Sandwich Combo",
+          "price": "",
+          "desc": "1 crispy, juicy chicken sandwich with pickles in your choice of flavor, regular fries or veggie sticks, 1 dip and a 20oz drink",
+          "v": false,
+          "image": "/brandimg/wingstop/24-chicken-sandwich-combo.webp"
+        },
+        {
+          "name": "10 Pc Wing Combo",
+          "price": "",
+          "desc": "10 Boneless or Classic (Bone-In) wings with up to 2 flavors, regular fries or veggie sticks, 1 dip and a 20oz drink",
+          "v": false,
+          "image": "/brandimg/wingstop/25-10-pc-wing-combo.webp"
+        },
+        {
+          "name": "8 Pc Wing Combo",
+          "price": "",
+          "desc": "8 Boneless or Classic (Bone-In) wings with up to 2 flavors, regular fries or veggie sticks, 1 dip and a 20oz drink",
+          "v": false,
+          "image": "/brandimg/wingstop/26-8-pc-wing-combo.webp"
+        },
+        {
+          "name": "10 Wings",
+          "price": "",
+          "desc": "10 Boneless or Classic (Bone-In) wings with up to 2 flavors. (Dip not included)",
+          "v": false,
+          "image": "/brandimg/wingstop/27-10-wings.webp"
+        },
+        {
+          "name": "3 Pc Crispy Tender Combo",
+          "price": "",
+          "desc": "3 of our Crispy Tenders in 1 flavor, regular fries or veggie sticks, 1 dip and a 20 oz drink",
+          "v": false,
+          "image": "/brandimg/wingstop/28-3-pc-crispy-tender-combo.webp"
+        },
+        {
+          "name": "30 Pc Crew Pack",
+          "price": "",
+          "desc": "30 Boneless or Classic (Bone-In) wings with up to 3 flavors, large fries, veggie sticks and 3 dips. (Feeds 4-5)",
+          "v": false,
+          "image": "/brandimg/wingstop/29-30-pc-crew-pack.webp"
+        },
+        {
+          "name": "Buffalo Ranch Fries",
+          "price": "",
+          "desc": "Our hot and crispy Seasoned Fries, topped with our Original Hot sauce and drizzled with our House Made Ranch.",
+          "v": false,
+          "image": "/brandimg/wingstop/30-buffalo-ranch-fries.webp"
+        },
+        {
+          "name": "15 Wings",
+          "price": "",
+          "desc": "15 Boneless or Classic (Bone-In) wings with up to 2 flavors. (Dips not included)",
+          "v": false,
+          "image": "/brandimg/wingstop/31-15-wings.webp"
+        },
+        {
+          "name": "Watch Party Bundle",
+          "price": "",
+          "desc": "20 Classic Wings tossed in up to 4 flavors, served with a Large Fry and Large Ranch. Everything you need for game day. Feeds 4",
+          "v": false,
+          "image": "/brandimg/wingstop/32-watch-party-bundle.webp"
+        },
+        {
+          "name": "20 Wings",
+          "price": "",
+          "desc": "20 Boneless or Classic (Bone-In) wings with up to 3 flavors. (Dips not included)",
+          "v": false,
+          "image": "/brandimg/wingstop/33-20-wings.webp"
+        },
+        {
+          "name": "50 Pc Party Pack",
+          "price": "",
+          "desc": "50 Boneless or Classic (Bone-In) wings with up to 4 flavors, 2 large fries, 2 veggie sticks and 4 dips. (Feeds 6-9)",
+          "v": false,
+          "image": "/brandimg/wingstop/34-50-pc-party-pack.webp"
+        },
+        {
+          "name": "75 Pc Pack",
+          "price": "",
+          "desc": "75 Boneless or Classic (Bone-In) wings with up to 5 flavors, 3 large fries, 3 veggie sticks and 6 dips. (Feeds 9-13)",
+          "v": false,
+          "image": "/brandimg/wingstop/35-75-pc-pack.webp"
+        },
+        {
+          "name": "Seasoned Fries",
+          "price": "",
+          "desc": "Our fries are hot and crispy, cooked-to-order, and hand-tossed in our signature Fry Seasoning.",
+          "v": false,
+          "image": "/brandimg/wingstop/36-seasoned-fries.webp"
+        },
+        {
+          "name": "100 Pc Pack",
+          "price": "",
+          "desc": "100 Boneless or Classic (Bone-In) wings with up to 6 flavors, 4 large fries, 4 veggie sticks and 8 dips. (Feeds 13+)",
+          "v": false,
+          "image": "/brandimg/wingstop/37-100-pc-pack.webp"
+        },
+        {
+          "name": "Cajun Fried Corn",
+          "price": "",
+          "desc": "Wingstop's spin on corn on the cob. Served with Fry Seasoning and our signature Cajun seasoning.",
+          "v": false,
+          "image": "/brandimg/wingstop/38-cajun-fried-corn.webp"
+        },
+        {
+          "name": "15 Pc Meal For 2",
+          "price": "",
+          "desc": "15 Boneless or Classic (Bone-In) wings with up to 2 flavors, large fries or veggie sticks, 2 dips and 2 20oz drinks",
+          "v": false,
+          "image": "/brandimg/wingstop/39-15-pc-meal-for-2.webp"
+        }
+      ]
+    }
+  ],
+  "locations": [],
+  "about": {
+    "title": "About Wingstop",
+    "body": "Wingstop is a fast food brand from US. For menu, prices and restaurant details use the official site at www.wingstop.com."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu item names, descriptions and photos (official site, Dec 2026)",
+        "url": "https://www.wingstop.com/menu"
+      },
+      {
+        "what": "logo and colours (official site)",
+        "url": "https://www.wingstop.com/"
+      },
+      {
+        "what": "colours, fonts and nav labels read from the live site computed styles and header links, Dec 2026",
+        "url": "https://www.wingstop.com/"
+      },
+      {
+        "what": "Open Sans (OFL) latin woff2 shipped in public/brandfonts/wingstop/ with its OFL text, from Google Fonts",
+        "url": "https://fonts.google.com/"
+      },
+      {
+        "what": "hero copy, live page heading (Dec 2026)",
+        "url": "https://www.wingstop.com/"
+      },
+      {
+        "what": "accent #006938: computed button background-color on the live home/menu page; hero band #006938; individual stylesheet files not captured, values read with getComputedStyle",
+        "url": "https://www.wingstop.com/"
+      },
+      {
+        "what": "landing section order, headings and copy from the live home page, Dec 2026 (read in order)",
+        "url": "https://www.wingstop.com/"
+      }
+    ],
+    "missing": [
+      "prices (the site shows none without a selected location)",
+      "font: Roc Grotesk (headings) is proprietary, no file shipped, Barlow Condensed named next as the closest open font",
+      "hidden nav entries (no screen built): Rewards, Flavors, Wing Calculator, Gift Cards",
+      "location list (not published without a selected location)"
+    ]
+  },
+  "nav": [
+    {
+      "label": "Menu",
+      "go": "menu"
+    },
+    {
+      "label": "Rewards",
+      "go": "rewards"
+    },
+    {
+      "label": "Flavors",
+      "go": "flavors"
+    },
+    {
+      "label": "Wing Calculator",
+      "go": "calculator"
+    },
+    {
+      "label": "Locations",
+      "go": "locations"
+    },
+    {
+      "label": "Gift Cards",
+      "go": "giftcards"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "hero",
+      "variant": "split"
+    },
+    {
+      "kind": "band",
+      "variant": "tint",
+      "title": "Club Perks",
+      "body": "Join Club Wingstop to access Boneless Wings deals every Monday and Tuesday.",
+      "cta": "Join now",
+      "cta2": "menu"
+    },
+    {
+      "kind": "band",
+      "variant": "tint",
+      "title": "Heat Up Your Holiday",
+      "body": "It’s Sizzlin’ Sichuan season! Try this hot new flavor while it’s here.",
+      "cta": "Order now",
+      "cta2": "menu"
+    },
+    {
+      "kind": "band",
+      "variant": "dark",
+      "title": "Wrap Up Your Holiday Shopping",
+      "body": "Surprise flavor fans with what they REALLY want: Wingstop gift cards!"
+    },
+    {
+      "kind": "tiles",
+      "variant": "pills",
+      "title": "Need a Hand With Your Order?",
+      "body": "How many in your crew?",
+      "items": [
+        {
+          "name": "Snacky"
+        },
+        {
+          "name": "Hungry"
+        }
+      ]
+    }
+  ]
+}

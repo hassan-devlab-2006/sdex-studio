@@ -1,0 +1,20 @@
+import puppeteer from "puppeteer-core";
+const port=process.argv[2];const B="http://localhost:"+port;
+const b=await puppeteer.launch({executablePath:"/usr/bin/google-chrome",headless:"new",args:["--no-sandbox"]});
+const p=await b.newPage();await p.setViewport({width:1440,height:950});
+const errs=[];p.on("pageerror",e=>errs.push(String(e)));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let f=0;const ok=(n,v)=>{console.log(v?"PASS":"FAIL",n);if(!v)f++;};
+const txt=()=>p.evaluate(()=>document.body.innerText);
+const click=t=>p.evaluate(t=>{const e=[...document.querySelectorAll("body *")].filter(e=>e.children.length===0&&e.textContent.trim()===t&&e.offsetParent)[0];if(!e)return false;e.click();return true},t);
+await p.goto(B+"/pricing");await sleep(800);
+ok("pricing shows Pro",(await txt()).includes("Pro"));
+ok("click plan cta",await click("Start a free trial"));await sleep(600);
+let t=await txt();ok("cart/checkout shows plan",/Pro/.test(t));
+console.log(t.slice(0,300).replace(/\n/g," | "));
+const btn=await p.evaluate(()=>[...document.querySelectorAll("button,p,div")].filter(e=>e.children.length===0&&/checkout|continue|place|pay|order|confirm/i.test(e.textContent)&&e.offsetParent).map(e=>e.textContent.trim()).slice(0,5));console.log(btn);
+for(const w of btn){if(await click(w)){await sleep(600);}}
+await p.goto(B+"/regions");await sleep(800);t=await txt();
+ok("regions list",t.includes("Stockholm")&&t.includes("19 regions"));
+ok("no page errors",errs.length===0);console.log(errs);
+await b.close();process.exit(f?1:0);

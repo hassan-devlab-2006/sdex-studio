@@ -1,0 +1,927 @@
+{
+ "id": "render",
+ "domain": "hosting",
+ "name": "Render",
+ "country": "United States",
+ "site": "https://render.com/",
+ "blurb": "Cloud platform for deploying web services, workers, static sites and Postgres databases.",
+ "verified": "partial",
+ "note": "Prices in USD per month as listed on render.com/pricing 2026-12-01; compute and Postgres plan codes are the site's own. Enterprise is Custom pricing.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#0d0d0d",
+  "mute": "#6b6b6b",
+  "line": "#e3e3e3",
+  "card": "#f5f5f5",
+  "accent": "#0d0d0d",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#0d0d0d",
+  "heroBg": "#ffffff",
+  "heroInk": "#0d0d0d",
+  "radius": "2px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "PPNeueMontreal"
+ },
+ "logo": {
+  "text": "Render",
+  "image": "/brandlogos/render.svg"
+ },
+ "nav": [
+  {
+   "label": "Workspace Plans",
+   "go": "dept-0"
+  },
+  {
+   "label": "Compute",
+   "go": "dept-1"
+  },
+  {
+   "label": "Postgres",
+   "go": "dept-2"
+  },
+  {
+   "label": "FAQ",
+   "go": "support"
+  },
+  {
+   "label": "About Us",
+   "go": "about"
+  }
+ ],
+ "hero": {
+  "headline": "Predictable pricing that scales with you.",
+  "cta": "Get started",
+  "ctaGo": "dept-0",
+  "sub": "Deploy for free, scale compute as you need."
+ },
+ "departments": [
+  {
+   "title": "Workspace Plans",
+   "items": [
+    {
+     "name": "Hobby",
+     "price": "$0",
+     "desc": "For individuals building personal projects and prototypes.",
+     "v": true,
+     "per": "/mo",
+     "features": [
+      "Connect your repo, and go",
+      "Deploy up to 25 services",
+      "5 GB of bandwidth included",
+      "Single-service previews",
+      "Global regions & CDN",
+      "Custom domains",
+      "Firewall & DDoS mitigation",
+      "Chat support"
+     ],
+     "cta": "Deploy for free"
+    },
+    {
+     "name": "Pro",
+     "price": "$25",
+     "desc": "For teams deploying production-grade apps and agents.",
+     "v": true,
+     "per": "/mo",
+     "features": [
+      "All Hobby features, plus:",
+      "Unlimited users & services",
+      "25 GB bandwidth included",
+      "Full-stack previews",
+      "Horizontal autoscaling",
+      "Isolated environments",
+      "OIDC authentication",
+      "AWS Private Links",
+      "Workspace audit logs"
+     ],
+     "cta": "Start with Pro"
+    },
+    {
+     "name": "Scale",
+     "price": "$499",
+     "desc": "For teams that need advanced governance and compliance.",
+     "v": true,
+     "per": "/mo",
+     "features": [
+      "All Pro features, plus:",
+      "Multiple workspaces",
+      "1 TB of bandwidth included",
+      "Extended metrics retention",
+      "Inbound IP rules",
+      "HIPAA-compliant workspaces",
+      "SAML SSO & SCIM",
+      "Advanced RBAC roles",
+      "Organization audit logs"
+     ],
+     "cta": "Start with Scale"
+    },
+    {
+     "name": "Enterprise",
+     "price": "",
+     "desc": "For teams that need dedicated support and uptime SLAs. Custom pricing.",
+     "v": false,
+     "features": [
+      "All Scale features, plus:",
+      "Contractual uptime SLAs",
+      "Dedicated technical account team",
+      "Support Slack channel",
+      "Support response SLAs"
+     ],
+     "cta": "Get in touch"
+    }
+   ],
+   "blurb": "Predictable pricing that scales with you."
+  },
+  {
+   "title": "Services & Workers",
+   "items": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "512 MB"
+      },
+      {
+       "k": "Plan",
+       "v": "free"
+      }
+     ],
+     "features": [
+      "512 MB RAM"
+     ]
+    },
+    {
+     "name": "512 MB RAM / Less than 1 CPU",
+     "price": "$7",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "512 MB"
+      },
+      {
+       "k": "Plan",
+       "v": "0.5c-512mb"
+      },
+      {
+       "k": "CPU",
+       "v": "Less than 1 CPU"
+      }
+     ],
+     "features": [
+      "512 MB RAM",
+      "Less than 1 CPU"
+     ]
+    },
+    {
+     "name": "2 GB RAM / 1 CPU",
+     "price": "$25",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "2 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "1c-2g"
+      },
+      {
+       "k": "CPU",
+       "v": "1 CPU"
+      }
+     ],
+     "features": [
+      "2 GB RAM",
+      "1 CPU"
+     ]
+    },
+    {
+     "name": "4 GB RAM / 2 CPU",
+     "price": "$85",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "4 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "2c-4g"
+      },
+      {
+       "k": "CPU",
+       "v": "2 CPU"
+      }
+     ],
+     "features": [
+      "4 GB RAM",
+      "2 CPU"
+     ]
+    },
+    {
+     "name": "8 GB RAM / 2 CPU",
+     "price": "$135",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "8 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "2c-8g"
+      },
+      {
+       "k": "CPU",
+       "v": "2 CPU"
+      }
+     ],
+     "features": [
+      "8 GB RAM",
+      "2 CPU"
+     ]
+    },
+    {
+     "name": "16 GB RAM / 2 CPU",
+     "price": "$200",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "16 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "2c-16g"
+      },
+      {
+       "k": "CPU",
+       "v": "2 CPU"
+      }
+     ],
+     "features": [
+      "16 GB RAM",
+      "2 CPU"
+     ]
+    },
+    {
+     "name": "8 GB RAM / 4 CPU",
+     "price": "$175",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "8 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "4c-8g"
+      },
+      {
+       "k": "CPU",
+       "v": "4 CPU"
+      }
+     ],
+     "features": [
+      "8 GB RAM",
+      "4 CPU"
+     ]
+    },
+    {
+     "name": "16 GB RAM / 4 CPU",
+     "price": "$225",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "16 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "4c-16g"
+      },
+      {
+       "k": "CPU",
+       "v": "4 CPU"
+      }
+     ],
+     "features": [
+      "16 GB RAM",
+      "4 CPU"
+     ]
+    },
+    {
+     "name": "32 GB RAM / 4 CPU",
+     "price": "$350",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "32 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "4c-32g"
+      },
+      {
+       "k": "CPU",
+       "v": "4 CPU"
+      }
+     ],
+     "features": [
+      "32 GB RAM",
+      "4 CPU"
+     ]
+    },
+    {
+     "name": "16 GB RAM / 8 CPU",
+     "price": "$300",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "16 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "8c-16g"
+      },
+      {
+       "k": "CPU",
+       "v": "8 CPU"
+      }
+     ],
+     "features": [
+      "16 GB RAM",
+      "8 CPU"
+     ]
+    },
+    {
+     "name": "32 GB RAM / 8 CPU",
+     "price": "$450",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "32 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "8c-32g"
+      },
+      {
+       "k": "CPU",
+       "v": "8 CPU"
+      }
+     ],
+     "features": [
+      "32 GB RAM",
+      "8 CPU"
+     ]
+    },
+    {
+     "name": "64 GB RAM / 8 CPU",
+     "price": "$1,000",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "64 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "8c-64g"
+      },
+      {
+       "k": "CPU",
+       "v": "8 CPU"
+      }
+     ],
+     "features": [
+      "64 GB RAM",
+      "8 CPU"
+     ]
+    },
+    {
+     "name": "24 GB RAM / 12 CPU",
+     "price": "$450",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "24 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "12c-24g"
+      },
+      {
+       "k": "CPU",
+       "v": "12 CPU"
+      }
+     ],
+     "features": [
+      "24 GB RAM",
+      "12 CPU"
+     ]
+    },
+    {
+     "name": "48 GB RAM / 12 CPU",
+     "price": "$800",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "48 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "12c-48g"
+      },
+      {
+       "k": "CPU",
+       "v": "12 CPU"
+      }
+     ],
+     "features": [
+      "48 GB RAM",
+      "12 CPU"
+     ]
+    },
+    {
+     "name": "96 GB RAM / 12 CPU",
+     "price": "$1,500",
+     "desc": "Services & Workers",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "96 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "12c-96g"
+      },
+      {
+       "k": "CPU",
+       "v": "12 CPU"
+      }
+     ],
+     "features": [
+      "96 GB RAM",
+      "12 CPU"
+     ]
+    }
+   ],
+   "blurb": "Deploy for free, scale compute as you need."
+  },
+  {
+   "title": "Postgres",
+   "items": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "desc": "Render Postgres",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "256 MB"
+      },
+      {
+       "k": "Plan",
+       "v": "free"
+      },
+      {
+       "k": "Connections",
+       "v": "100 connections"
+      }
+     ],
+     "features": [
+      "256 MB RAM",
+      "100 connections"
+     ]
+    },
+    {
+     "name": "256 MB RAM / Less than 1 CPU",
+     "price": "$6",
+     "desc": "Render Postgres",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "256 MB"
+      },
+      {
+       "k": "Plan",
+       "v": "0.1c-256mb"
+      },
+      {
+       "k": "CPU",
+       "v": "Less than 1 CPU"
+      },
+      {
+       "k": "Connections",
+       "v": "100 connections"
+      }
+     ],
+     "features": [
+      "256 MB RAM",
+      "Less than 1 CPU",
+      "100 connections"
+     ]
+    },
+    {
+     "name": "1 GB RAM / Less than 1 CPU",
+     "price": "$19",
+     "desc": "Render Postgres",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "1 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "0.5c-1g"
+      },
+      {
+       "k": "CPU",
+       "v": "Less than 1 CPU"
+      },
+      {
+       "k": "Connections",
+       "v": "100 connections"
+      }
+     ],
+     "features": [
+      "1 GB RAM",
+      "Less than 1 CPU",
+      "100 connections"
+     ]
+    },
+    {
+     "name": "2 GB RAM / 1 CPU",
+     "price": "$40",
+     "desc": "Render Postgres",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "2 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "1c-2g"
+      },
+      {
+       "k": "CPU",
+       "v": "1 CPU"
+      },
+      {
+       "k": "Connections",
+       "v": "100 connections"
+      }
+     ],
+     "features": [
+      "2 GB RAM",
+      "1 CPU",
+      "100 connections"
+     ]
+    },
+    {
+     "name": "4 GB RAM / 1 CPU",
+     "price": "$55",
+     "desc": "Render Postgres",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "4 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "1c-4g"
+      },
+      {
+       "k": "CPU",
+       "v": "1 CPU"
+      },
+      {
+       "k": "Connections",
+       "v": "100 connections"
+      }
+     ],
+     "features": [
+      "4 GB RAM",
+      "1 CPU",
+      "100 connections"
+     ]
+    },
+    {
+     "name": "4 GB RAM / 2 CPU",
+     "price": "$75",
+     "desc": "Render Postgres",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "4 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "2c-4g"
+      },
+      {
+       "k": "CPU",
+       "v": "2 CPU"
+      },
+      {
+       "k": "Connections",
+       "v": "100 connections"
+      }
+     ],
+     "features": [
+      "4 GB RAM",
+      "2 CPU",
+      "100 connections"
+     ]
+    },
+    {
+     "name": "8 GB RAM / 2 CPU",
+     "price": "$100",
+     "desc": "Render Postgres",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "8 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "2c-8g"
+      },
+      {
+       "k": "CPU",
+       "v": "2 CPU"
+      },
+      {
+       "k": "Connections",
+       "v": "200 connections"
+      }
+     ],
+     "features": [
+      "8 GB RAM",
+      "2 CPU",
+      "200 connections"
+     ]
+    },
+    {
+     "name": "16 GB RAM / 2 CPU",
+     "price": "$160",
+     "desc": "Render Postgres",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "16 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "2c-16g"
+      },
+      {
+       "k": "CPU",
+       "v": "2 CPU"
+      },
+      {
+       "k": "Connections",
+       "v": "400 connections"
+      }
+     ],
+     "features": [
+      "16 GB RAM",
+      "2 CPU",
+      "400 connections"
+     ]
+    },
+    {
+     "name": "16 GB RAM / 4 CPU",
+     "price": "$200",
+     "desc": "Render Postgres",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "16 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "4c-16g"
+      },
+      {
+       "k": "CPU",
+       "v": "4 CPU"
+      },
+      {
+       "k": "Connections",
+       "v": "400 connections"
+      }
+     ],
+     "features": [
+      "16 GB RAM",
+      "4 CPU",
+      "400 connections"
+     ]
+    },
+    {
+     "name": "32 GB RAM / 4 CPU",
+     "price": "$350",
+     "desc": "Render Postgres",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "32 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "4c-32g"
+      },
+      {
+       "k": "CPU",
+       "v": "4 CPU"
+      },
+      {
+       "k": "Connections",
+       "v": "500 connections"
+      }
+     ],
+     "features": [
+      "32 GB RAM",
+      "4 CPU",
+      "500 connections"
+     ]
+    },
+    {
+     "name": "32 GB RAM / 8 CPU",
+     "price": "$400",
+     "desc": "Render Postgres",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "32 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "8c-32g"
+      },
+      {
+       "k": "CPU",
+       "v": "8 CPU"
+      },
+      {
+       "k": "Connections",
+       "v": "500 connections"
+      }
+     ],
+     "features": [
+      "32 GB RAM",
+      "8 CPU",
+      "500 connections"
+     ]
+    },
+    {
+     "name": "64 GB RAM / 8 CPU",
+     "price": "$750",
+     "desc": "Render Postgres",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "64 GB"
+      },
+      {
+       "k": "Plan",
+       "v": "8c-64g"
+      },
+      {
+       "k": "CPU",
+       "v": "8 CPU"
+      },
+      {
+       "k": "Connections",
+       "v": "500 connections"
+      }
+     ],
+     "features": [
+      "64 GB RAM",
+      "8 CPU",
+      "500 connections"
+     ]
+    }
+   ],
+   "blurb": "Fully managed PostgreSQL. Expandable storage ($0.30/GB). Connection pooling. Point-in-time-recovery (PITR)."
+  }
+ ],
+ "about": {
+  "title": "About Render",
+  "body": "The Zero DevOps cloud for developers and teams."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Workspace plans, compute and Postgres prices, FAQ, copy",
+    "url": "https://render.com/pricing"
+   },
+   {
+    "what": "Logo: inline SVG of the live header, paths unmodified, fill #0d0d0d as drawn",
+    "url": "https://render.com/pricing"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01: body bg #ffffff, text #0d0d0d, muted #6b6b6b, card #f5f5f5, border #e3e3e3, buttons bg #0d0d0d text #ffffff radius 2px; h1/h2 PP Neue Montreal 500; header labels Docs, Pricing, Migrate to Render, Sign in, Get started; pricing tabs Workspace Plans, Compute, Features, FAQ",
+    "url": "https://render.com/pricing"
+   },
+   {
+    "what": "Hero headline 'Predictable pricing that scales with you.' (live h1) and the sub 'Deploy for free, scale compute as you need.' (page text under it), read verbatim from the live pricing page in headless Chrome 2026-12-01; the page title and og:image say 'Render Pricing'",
+    "url": "https://render.com/pricing"
+   }
+  ],
+  "missing": [
+   "no photo: the site's pricing page has no images, its og:image has the word Pricing and the logo baked in, so no hero image is used",
+   "font PP Neue Montreal (headings and header) is licensed and is not copied; the name is declared first in the stack and the system sans shows instead",
+   "Key Value, Persistent disks and Features sections of the pricing page are not built; Postgres shows the first 12 of 18 listed instances",
+   "the live header has Product, Solutions, Resources, Company menus not built here; nav uses the pricing page tab labels (Workspace Plans, Compute, FAQ) and About Us",
+   "accent: the site's buttons are #0d0d0d; purple (#6c35f5) appears only in small illustrations and is not used"
+  ]
+ },
+ "support": {
+  "title": "FAQ",
+  "faq": [
+   {
+    "q": "Which payment methods do you accept?",
+    "a": "We accept all major credit and debit cards. Your payment info is stored and processed securely by Stripe and never touches our servers."
+   },
+   {
+    "q": "Why was I charged $1 after adding a credit card?",
+    "a": "A $1 USD transaction is performed as a credit security check to ensure your card details are correct and authorized. The charge is refunded after the transaction completes."
+   },
+   {
+    "q": "We are migrating infrastructure from another provider. Can Render provide professional services to handle the migration?",
+    "a": "Render does not offer full migration professional services. However, you can find a certified solution partner through our expert network."
+   },
+   {
+    "q": "I have an infrequently asked question.",
+    "a": "Great! We're always around to help. You can email us any time at support@render.com, or talk to us in our user community."
+   }
+  ]
+ }
+}

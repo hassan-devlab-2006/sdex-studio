@@ -1,0 +1,193 @@
+{
+ "id": "crunch",
+ "kind": "gym",
+ "name": "Crunch Fitness",
+ "country": "United States",
+ "site": "https://www.crunch.com",
+ "blurb": "Gyms with group fitness studios, free weights, cardio and trainers, plus the Crunch+ app for live and on-demand workouts.",
+ "verified": "partial",
+ "note": "Club features, copy and photos from crunch.com. Crunch+ details from crunch.com/crunch-plus. FAQ from crunch.com/faq. Membership prices and club lists are not published as static pages, so none are shown.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#282828",
+  "mute": "#5f5f5f",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#de1245",
+  "accentFg": "#ffffff",
+  "navBg": "#282828",
+  "navInk": "#ffffff",
+  "heroBg": "#282828",
+  "heroInk": "#ffffff",
+  "radius": "4px",
+  "font": "sans",
+  "caps": true,
+  "variant": "center",
+  "fontFamily": "Barlow, system-ui, sans-serif",
+  "headFont": "Barlow Condensed, Barlow, system-ui, sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "Crunch Fitness",
+  "image": "/brandlogos/crunch.svg"
+ },
+ "hero": {
+  "headline": "Our Gym is Your Gym",
+  "sub": "Kick your feet up! With a gym designed around you, we think you'll love it here.",
+  "cta": "Join",
+  "cta2": "Free Trial"
+ },
+ "stats": [],
+ "features": [
+  {
+   "title": "Positivity",
+   "body": "We are nurturers: we seek only to encourage, entertain, and empower.",
+   "icon": "users"
+  },
+  {
+   "title": "Inclusivity",
+   "body": "Here we keep open minds. There is no one type or way in our diverse community. Come as you are!",
+   "icon": "check"
+  },
+  {
+   "title": "Fun",
+   "body": "We know serious fitness is hard, but that doesn’t mean it can’t be an edge-of-your-seat, can’t-get-enough, look-forward-to-your-workouts party.",
+   "icon": "layers"
+  }
+ ],
+ "items": [
+  {
+   "name": "Group Fitness Classes",
+   "kind": "Crunchism",
+   "meta": "Our Gym is Your Gym",
+   "desc": "We design our clubs to give you the most awesome workouts possible. That's why our dedicated group fitness studios are four walls of innovative, ass-kicking, fun.",
+   "price": "",
+   "image": "/brandimg/crunch/01-group-fitness-classes.webp",
+   "v": true
+  },
+  {
+   "name": "Things to Lift",
+   "kind": "Crunchism",
+   "meta": "Our Gym is Your Gym",
+   "desc": "Bulk up, trim down, or just rock out to your favorite playlist. Our free weights, shiny machines, and cutting-edge equipment are the gear to get you there.",
+   "price": "",
+   "image": "/brandimg/crunch/02-things-to-lift.webp",
+   "v": true
+  },
+  {
+   "name": "Miles of Cardio",
+   "kind": "Crunchism",
+   "meta": "Our Gym is Your Gym",
+   "desc": "We've got all the equipment you need to sprint, jog or walk your way to your fitness goals. We're cheering for you!",
+   "price": "",
+   "image": "/brandimg/crunch/03-miles-of-cardio.webp",
+   "v": true
+  },
+  {
+   "name": "People who Care",
+   "kind": "Crunchism",
+   "meta": "Our Gym is Your Gym",
+   "desc": "We're more than just incredible facilities. We're instructors, trainers, and staff that live for your post-workout high-fives.",
+   "price": "",
+   "image": "/brandimg/crunch/04-people-who-care.webp",
+   "v": true
+  }
+ ],
+ "itemLabels": {
+  "list": "Our Gym is Your Gym",
+  "one": "Feature",
+  "cta": "Learn more"
+ },
+ "groups": [
+  "Crunchism"
+ ],
+ "plans": [],
+ "faq": [
+  {
+   "q": "How can I request a free trial to Crunch?",
+   "a": "Sign up for a complimentary guest pass on us!"
+  },
+  {
+   "q": "How do I join Crunch?",
+   "a": "Visit crunch.com/join to purchase a membership. We're excited to have you!"
+  },
+  {
+   "q": "I got charged for an Annual Fee. What is this charge for?",
+   "a": "The Annual Fee is an investment which provides for equipment upkeep, facility maintenance and periodic upgrades at our locations."
+  },
+  {
+   "q": "What does my membership include?",
+   "a": "Our gyms boast state-of-the-art cardio and strength equipment. Depending on membership type, you'll also get to try out our epic classes. Not to mention, we've got the best personal trainers in the biz at an affordable rate."
+  },
+  {
+   "q": "What is a Crunch Signature location?",
+   "a": "Signature locations are higher priced clubs with different membership structures. Signature locations feature cardio, strength machines, extensive classes, dedicated studios, full-service locker rooms with towel service, and amenities like saunas and steam rooms. Currently about 27 locations in San Francisco, LA, Miami, and NYC. Amenities vary by location."
+  },
+  {
+   "q": "I want to cancel my membership.",
+   "a": "Some clubs offer online cancellation through your Member Portal under Manage Membership. Otherwise, contact your club directly by phone or in person. Cancellation policies vary by location based on state and local guidelines."
+  }
+ ],
+ "about": {
+  "title": "Our Gym is Your Gym",
+  "body": "Kick your feet up! With a gym designed around you, we think you'll love it here."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "copy, photos, logo",
+    "url": "https://www.crunch.com/"
+   },
+   {
+    "what": "Crunch+ features",
+    "url": "https://www.crunch.com/crunch-plus"
+   },
+   {
+    "what": "FAQ",
+    "url": "https://www.crunch.com/faq"
+   },
+   {
+    "what": "colours: #282828 nav/hero/ink, #de1245 accent (most used CSS values after #f20d36 promo red)",
+    "url": "https://dj7w0h47bhjwk.cloudfront.net/assets/application-25ce807831b3ce10f03bea17db79159833e84fef0b7e2fe155c4180ca22504d6.css"
+   },
+   {
+    "what": "logo SVG",
+    "url": "https://dj7w0h47bhjwk.cloudfront.net/assets/core/logo-f0321dadbee0b6b8ec6d98159305c76e56590ff97a88d28d4eb2400b3baafe49.svg"
+   },
+   {
+    "what": "photo host",
+    "url": "https://dj7w0h47bhjwk.cloudfront.net/assets/home-carousel/"
+   },
+   {
+    "what": "#NoJudgments values (Positivity, Inclusivity, Fun)",
+    "url": "https://www.crunch.com/"
+   }
+  ],
+  "missing": [
+   "Membership prices and club list: not published as static pages",
+   "Sparkling Clean tile left out so the grid fills its rows",
+   "Font: site uses Interstate (proprietary, served from its CDN), not shipped; Barlow and Barlow Condensed (OFL) used as the closest open match",
+   "Nav labels Training, HIITZone and Locations have no screen here (no data) so they are hidden",
+   "Energy is for Everyone and Goals are Made to be Crushed home sections not mirrored"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Group Fitness Classes",
+   "go": "classes"
+  },
+  {
+   "label": "Training",
+   "go": "training"
+  },
+  {
+   "label": "HIITZone",
+   "go": "hiitzone"
+  },
+  {
+   "label": "Locations",
+   "go": "clubs"
+  }
+ ],
+ "featuresTitle": "EMBRACE A #NOJUDGMENTS PHILOSOPHY"
+}

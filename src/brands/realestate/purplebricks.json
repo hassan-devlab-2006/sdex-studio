@@ -1,0 +1,515 @@
+{
+ "id": "purplebricks",
+ "family": "booking",
+ "kind": "property",
+ "name": "Purplebricks",
+ "country": "United Kingdom",
+ "site": "https://www.purplebricks.co.uk/",
+ "blurb": "Made for modern home movers. Sell your home for as little as £999, with nothing to pay upfront.",
+ "verified": "yes",
+ "note": "Listings from purplebricks.co.uk property pages; copy and images from the Purplebricks homepage.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#2b1033",
+  "mute": "#6a5a70",
+  "line": "#e8dcec",
+  "card": "#faf5fb",
+  "accent": "#781a7e",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#4f1268",
+  "heroBg": "#f3e8f5",
+  "heroInk": "#2b1033",
+  "radius": "14px",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Poppins, system-ui, sans-serif"
+ },
+ "logo": {
+  "text": "Purplebricks",
+  "image": "/brandlogos/purplebricks.png"
+ },
+ "nav": [
+  {
+   "label": "Selling",
+   "go": "about"
+  },
+  {
+   "label": "Letting",
+   "go": "offers"
+  },
+  {
+   "label": "Mortgages",
+   "go": "help"
+  },
+  {
+   "label": "Find a property",
+   "go": "results"
+  },
+  {
+   "label": "Log in",
+   "go": "account"
+  }
+ ],
+ "promo": "Sell for as little as £999, no upfront fees",
+ "hero": {
+  "eyebrow": "The New Purplebricks",
+  "headline": "Made for Modern Home Movers",
+  "sub": "Sell your home for as little as £999. Nothing to pay upfront.",
+  "cta": "Book a free valuation",
+  "cta2": "How it works",
+  "image": "/brandimg/purplebricks/hero.webp"
+ },
+ "homeSections": [
+  "offers",
+  "search",
+  "listings",
+  "story"
+ ],
+ "labels": {
+  "noun": "property",
+  "placeCta": "View property",
+  "continueCta": "Book a viewing",
+  "placesLabel": "Enter your postcode",
+  "nightsLabel": "Search homes near you",
+  "guestsLabel": "Looking for your dream home?",
+  "stayTitle": "Book a viewing",
+  "hotelLabel": "Property",
+  "unitLabel": "Service",
+  "unitHint": "Choose a service on the property page",
+  "stayLabel": "Search homes near you",
+  "arriveLabel": "Viewing time",
+  "arriveTitle": "Viewing time",
+  "guestTitle": "Your details",
+  "addonsLabel": "Services in your basket",
+  "addonsTotal": "Total"
+ },
+ "search": {
+  "title": "Search homes near you",
+  "fields": [
+   {
+    "label": "Enter your postcode",
+    "placeholder": "Postcode",
+    "bind": "place"
+   },
+   {
+    "label": "Search homes near you",
+    "placeholder": "Buying",
+    "bind": "checkin"
+   }
+  ],
+  "places": [
+   "Buxton",
+   "Wakefield",
+   "Cuddington"
+  ],
+  "nights": [
+   "Buying",
+   "Renting"
+  ],
+  "guests": [
+   "Properties for sale",
+   "Houses sold in your postcode"
+  ],
+  "cta": "Find out more"
+ },
+ "filters": [
+  {
+   "label": "Bristol",
+   "flag": "bristol"
+  }
+ ],
+ "listings": {
+  "title": "Properties for sale",
+  "sub": "Tempted to up sticks to somewhere new? Begin your search here to find your next home.",
+  "items": [
+   {
+    "id": "p2033951",
+    "name": "Stackpool Road",
+    "area": "Bristol, BS3 1NQ",
+    "address": "Stackpool Road, Bristol, BS3 1NQ",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£725,000",
+    "per": "",
+    "tags": [
+     "4 bedroom house",
+     "1 bathroom",
+     "Freehold"
+    ],
+    "lacks": [],
+    "about": "Four-Bedroom Victorian Semi-Detached Home|Double Bay Fronted|No Onward Chain but subject to a Grant of Probate",
+    "policy": "A rare opportunity to acquire this attractive four-bedroom Victorian semi-detached home, ideally positioned on the sought-after Stackpool Road in Bristol.",
+    "images": [
+     "/brandimg/purplebricks/2033951-1.webp",
+     "/brandimg/purplebricks/2033951-2.webp",
+     "/brandimg/purplebricks/2033951-3.webp"
+    ],
+    "image": "/brandimg/purplebricks/2033951-1.webp",
+    "v": true
+   },
+   {
+    "id": "p1828408",
+    "name": "Duckmoor Road",
+    "area": "Bristol, BS3 2DD",
+    "address": "Duckmoor Road, Bristol, BS3 2DD",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£515,000",
+    "per": "",
+    "tags": [
+     "3 bedroom house",
+     "2 bathrooms",
+     "Freehold"
+    ],
+    "lacks": [],
+    "about": "Set on the ever-popular Duckmoor Road in the heart of Southville, this substantial period property offers a rare blend of flexibility, character and future potential.",
+    "policy": "The upper maisonette is arranged over the first and second floors and provides bright, well balanced accommodation throughout.",
+    "images": [
+     "/brandimg/purplebricks/1828408-1.webp",
+     "/brandimg/purplebricks/1828408-2.webp",
+     "/brandimg/purplebricks/1828408-3.webp"
+    ],
+    "image": "/brandimg/purplebricks/1828408-1.webp",
+    "v": true
+   },
+   {
+    "id": "p2090694",
+    "name": "Lansdowne Road",
+    "area": "Cardiff, CF5 1JT",
+    "address": "Lansdowne Road, Cardiff, CF5 1JT",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£575,000",
+    "per": "",
+    "tags": [
+     "5 bedroom house",
+     "1 bathroom",
+     "Freehold"
+    ],
+    "lacks": [
+     "bristol"
+    ],
+    "about": "Situated in the highly sought-after area of Canton, this exceptional five-bedroom family home on Lansdowne Road is ideally positioned within easy reach of Cardiff City Centre, offering an enviable blend of space, versatility and lifestyle.",
+    "policy": "From the moment you step into the welcoming entrance hallway, the home immediately impresses with its stylish décor and generous accommodation.",
+    "images": [
+     "/brandimg/purplebricks/2090694-1.webp",
+     "/brandimg/purplebricks/2090694-2.webp",
+     "/brandimg/purplebricks/2090694-3.webp"
+    ],
+    "image": "/brandimg/purplebricks/2090694-1.webp",
+    "v": true
+   },
+   {
+    "id": "p1980411",
+    "name": "Richards Street",
+    "area": "Cardiff, CF24 4DA",
+    "address": "Richards Street, Cardiff, CF24 4DA",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£500,000",
+    "per": "",
+    "tags": [
+     "7 bedroom house",
+     "3 bathrooms",
+     "Freehold"
+    ],
+    "lacks": [
+     "bristol"
+    ],
+    "about": "FANTASTIC INVESTMENT OPPORTUINITY ",
+    "policy": "7-Bedroom Student House – Richards Street, Cathays, Cardiff Located in the heart of Cathays, this spacious seven-bedroom mid-terrace house offers ideal accommodation for students looking to be close to Cardiff University, the Student Union, and the city centre.",
+    "images": [
+     "/brandimg/purplebricks/1980411-1.webp",
+     "/brandimg/purplebricks/1980411-2.webp",
+     "/brandimg/purplebricks/1980411-3.webp"
+    ],
+    "image": "/brandimg/purplebricks/1980411-1.webp",
+    "v": true
+   },
+   {
+    "id": "p1776342",
+    "name": "Heyworth Street",
+    "area": "Derby, DE22 3DL",
+    "address": "Heyworth Street, Derby, DE22 3DL",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£475,000",
+    "per": "",
+    "tags": [
+     "6 bedroom house",
+     "2 bathrooms",
+     "Freehold"
+    ],
+    "lacks": [
+     "bristol"
+    ],
+    "about": "This stunning Victorian house combines traditional charm with modern practicality, offering six spacious bedrooms, three reception rooms, and a bright conservatory.",
+    "policy": "Spread across three floors, this freehold home retains its period character, boasting high ceilings, original coving, decorative fireplaces, and Victorian tiled flooring in the entrance hallway.",
+    "images": [
+     "/brandimg/purplebricks/1776342-1.webp",
+     "/brandimg/purplebricks/1776342-2.webp",
+     "/brandimg/purplebricks/1776342-3.webp"
+    ],
+    "image": "/brandimg/purplebricks/1776342-1.webp",
+    "v": true
+   },
+   {
+    "id": "p1859300",
+    "name": "Trowels Lane NR Derby Hospital",
+    "area": "Derby, DE22 3LS",
+    "address": "Trowels Lane NR Derby Hospital, Derby, DE22 3LS",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£329,950",
+    "per": "",
+    "tags": [
+     "4 bedroom bungalow",
+     "3 bathrooms",
+     "Freehold"
+    ],
+    "lacks": [
+     "bristol"
+    ],
+    "about": "*****CALL OR CLICK ON OUR BROCHURE TO BOOK YOUR VIEWING 24/7*****",
+    "policy": "This well-appointed four-bedroom detached house is ideally situated in the heart of Derby, close to the vibrant city centre and Royal Derby Hospital.",
+    "images": [
+     "/brandimg/purplebricks/1859300-1.webp",
+     "/brandimg/purplebricks/1859300-2.webp",
+     "/brandimg/purplebricks/1859300-3.webp"
+    ],
+    "image": "/brandimg/purplebricks/1859300-1.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "A better way to sell your home",
+  "sub": "The Purplebricks service.",
+  "items": [
+   {
+    "id": "save",
+    "name": "Save £1,000s",
+    "desc": "A fair fixed fee instead of a percentage commission - keep more of your equity. Nothing to pay upfront.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Fixed fee"
+    ],
+    "image": "/brandimg/purplebricks/unit_save.webp",
+    "v": true
+   },
+   {
+    "id": "expert",
+    "name": "Expert advice",
+    "desc": "Local property experts who know your area and guide you from valuation to completion.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Valuation to completion"
+    ],
+    "image": "/brandimg/purplebricks/unit_expert.webp",
+    "v": true
+   },
+   {
+    "id": "tech",
+    "name": "Powerful tech",
+    "desc": "Track viewings, offers and progress 24/7 from your online dashboard.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "24/7 dashboard"
+    ],
+    "image": "/brandimg/purplebricks/unit_tech.webp",
+    "v": true
+   }
+  ]
+ },
+ "extras": {
+  "title": "Manage your move under one roof",
+  "sub": "From Purplebricks.",
+  "items": [
+   {
+    "name": "Interior design",
+    "price": "£195",
+    "desc": "We'll design it for you, from £195 per room.",
+    "v": true
+   },
+   {
+    "name": "Mortgage advice",
+    "price": "",
+    "desc": "Purplebricks Mortgages search over 12,000 mortgages from 90+ lenders to find you the right deal.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Book a viewing",
+  "sub": "Your details for a viewing.",
+  "arrivals": [
+   "09:00",
+   "11:00",
+   "13:00",
+   "15:00",
+   "17:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Viewing requested",
+  "sub": "Purplebricks will confirm your viewing by email."
+ },
+ "offers": {
+  "title": "The Purplebricks service",
+  "items": [
+   {
+    "title": "Sell your home for as little as £999",
+    "body": "Nothing to pay upfront.",
+    "cta": "Book a free valuation",
+    "go": "account"
+   },
+   {
+    "title": "How much could you save?",
+    "body": "Purplebricks vs high street agents. A fixed fee of £999 against an average of 1.3% plus VAT charged by high street agents.",
+    "cta": "How it works",
+    "go": "about"
+   },
+   {
+    "title": "Mortgage advice",
+    "body": "Purplebricks Mortgages works with Purplebricks to provide expert mortgage advice.",
+    "cta": "Mortgages",
+    "go": "help"
+   }
+  ]
+ },
+ "places": {
+  "title": "Search homes near you",
+  "items": [
+   {
+    "id": "p2033951",
+    "name": "Bristol",
+    "address": "Stackpool Road, Bristol, BS3 1NQ",
+    "meta": "Stackpool Road"
+   },
+   {
+    "id": "p1828408",
+    "name": "Bristol",
+    "address": "Duckmoor Road, Bristol, BS3 2DD",
+    "meta": "Duckmoor Road"
+   },
+   {
+    "id": "p2090694",
+    "name": "Cardiff",
+    "address": "Lansdowne Road, Cardiff, CF5 1JT",
+    "meta": "Lansdowne Road"
+   },
+   {
+    "id": "p1980411",
+    "name": "Cardiff",
+    "address": "Richards Street, Cardiff, CF24 4DA",
+    "meta": "Richards Street"
+   },
+   {
+    "id": "p1776342",
+    "name": "Derby",
+    "address": "Heyworth Street, Derby, DE22 3DL",
+    "meta": "Heyworth Street"
+   },
+   {
+    "id": "p1859300",
+    "name": "Derby",
+    "address": "Trowels Lane NR Derby Hospital, Derby, DE22 3LS",
+    "meta": "Trowels Lane NR Derby Hospital"
+   }
+  ]
+ },
+ "help": {
+  "title": "Mortgages",
+  "items": [
+   {
+    "q": "Mortgage advice",
+    "a": "Purplebricks Mortgages works with Purplebricks to provide expert mortgage advice. Whether you are buying, remortgaging or have questions about the market, Purplebricks Mortgages search over 12,000 mortgages from 90+ lenders to find you the right deal."
+   },
+   {
+    "q": "How much is my house worth?",
+    "a": "Get a real-life, accurate figure of your home's value from expert estate agents who know your local market inside and out. And the property valuation is free."
+   },
+   {
+    "q": "Everything you need to sell",
+    "a": "Included in every single selling package. Add on hosted viewings, boost your listings, or enhance your photography if you would like."
+   }
+  ]
+ },
+ "about": {
+  "title": "A better way to sell your home",
+  "body": "A fair fixed fee instead of a percentage commission, local property experts who know your area, and tech to track viewings, offers and progress 24/7.",
+  "points": [
+   "Sell for as little as £999",
+   "Nothing to pay upfront",
+   "Listing on Rightmove, Zoopla, OnTheMarket and Purplebricks"
+  ],
+  "image": "/brandimg/purplebricks/about.webp"
+ },
+ "account": {
+  "title": "Log in",
+  "sub": "Book a free house valuation."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "properties and photos",
+    "url": "https://www.purplebricks.co.uk/search/property-for-sale/bristol-city/bristol"
+   },
+   {
+    "what": "copy and images",
+    "url": "https://www.purplebricks.co.uk/"
+   },
+   {
+    "what": "font and colour: Computed styles on the home page: buttons #781a7e and #791093, body and headings use the site custom faces fontBody and fontDisplay.",
+    "url": "https://www.purplebricks.co.uk/"
+   },
+   {
+    "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/purplebricks: Poppins 400/600/700 (stand-in for the proprietary site fonts)",
+    "url": "https://fontsource.org/"
+   }
+  ],
+  "missing": [
+   "Purplebricks serves fontBody and fontDisplay as proprietary web fonts; Poppins is the closest open match, so the font is not an exact copy"
+  ]
+ }
+}

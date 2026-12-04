@@ -1,0 +1,463 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "id",
+    "domain",
+    "name",
+    "country",
+    "site",
+    "blurb",
+    "currency",
+    "verified",
+    "note",
+    "theme",
+    "logo",
+    "hero",
+    "departments",
+    "checkout",
+    "stores",
+    "about",
+    "assets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "domain": {
+      "enum": [
+        "supermarket",
+        "beauty",
+        "fashion",
+        "marketplace",
+        "electronics",
+        "automotive"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "type": "string",
+      "minLength": 2
+    },
+    "site": {
+      "type": "string",
+      "pattern": "^(https://|/brandimg/)"
+    },
+    "blurb": {
+      "type": "string",
+      "minLength": 5
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 6
+    },
+    "verified": {
+      "enum": [
+        "yes",
+        "partial",
+        "no"
+      ]
+    },
+    "note": {
+      "type": "string",
+      "minLength": 5
+    },
+    "promo": {
+      "type": "string"
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bg",
+        "ink",
+        "mute",
+        "line",
+        "card",
+        "accent",
+        "accentFg",
+        "navBg",
+        "navInk",
+        "heroBg",
+        "heroInk",
+        "deal",
+        "stock",
+        "radius",
+        "font",
+        "caps",
+        "variant"
+      ],
+      "properties": {
+        "bg": {
+          "$ref": "#/definitions/hex"
+        },
+        "ink": {
+          "$ref": "#/definitions/hex"
+        },
+        "mute": {
+          "$ref": "#/definitions/hex"
+        },
+        "line": {
+          "$ref": "#/definitions/hex"
+        },
+        "card": {
+          "$ref": "#/definitions/hex"
+        },
+        "accent": {
+          "$ref": "#/definitions/hex"
+        },
+        "accentFg": {
+          "$ref": "#/definitions/hex"
+        },
+        "navBg": {
+          "$ref": "#/definitions/hex"
+        },
+        "navInk": {
+          "$ref": "#/definitions/hex"
+        },
+        "heroBg": {
+          "$ref": "#/definitions/hex"
+        },
+        "heroInk": {
+          "$ref": "#/definitions/hex"
+        },
+        "deal": {
+          "$ref": "#/definitions/hex"
+        },
+        "stock": {
+          "$ref": "#/definitions/hex"
+        },
+        "radius": {
+          "type": "string",
+          "pattern": "^\\d+px$"
+        },
+        "font": {
+          "enum": [
+            "sans",
+            "serif"
+          ]
+        },
+        "caps": {
+          "type": "boolean"
+        },
+        "variant": {
+          "enum": [
+            "split",
+            "center",
+            "dark"
+          ]
+        },
+        "fontFamily": {
+          "type": "string"
+        },
+        "fontFallback": {
+          "type": "string"
+        },
+        "fontFiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "file",
+              "weight"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "pattern": "^/brandfonts/"
+              },
+              "weight": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "headFont": {
+          "type": "string"
+        },
+        "headWeight": {
+          "type": "string"
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^(https://|/brandlogos/|/brandimg/|data:image/svg\\+xml;base64,)"
+        }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headline",
+        "sub",
+        "cta",
+        "cta2"
+      ],
+      "properties": {
+        "headline": {
+          "type": "string"
+        },
+        "sub": {
+          "type": "string"
+        },
+        "cta": {
+          "type": "string"
+        },
+        "cta2": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^(https://|/brandimg/)"
+        }
+      }
+    },
+    "departments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "products"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "icon": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "products": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "price",
+                "desc",
+                "v"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "brand": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "string",
+                  "pattern": "^$|^[^\\d\\s-]{0,4}\\s?\\d[\\d,]*(\\.\\d+)?(\\s?[A-Za-z]{2,4})?$"
+                },
+                "oldPrice": {
+                  "type": "string",
+                  "pattern": "^$|^[^\\d\\s-]{0,4}\\s?\\d[\\d,]*(\\.\\d+)?(\\s?[A-Za-z]{2,4})?$"
+                },
+                "discount": {
+                  "type": "string",
+                  "pattern": "^-\\d+%$"
+                },
+                "rating": {
+                  "type": "string",
+                  "pattern": "^\\d(\\.\\d)?$|^[0-4]\\.\\d$|^5$"
+                },
+                "ratingCount": {
+                  "type": "string",
+                  "pattern": "^\\d+$"
+                },
+                "desc": {
+                  "type": "string"
+                },
+                "image": {
+                  "type": "string",
+                  "pattern": "^(https://|/brandimg/)"
+                },
+                "images": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^(https://|/brandimg/)"
+                  }
+                },
+                "specs": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://"
+                },
+                "v": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "checkout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cities"
+      ],
+      "properties": {
+        "cities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "stores": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "address",
+          "detail"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "about": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "body"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sources",
+        "missing"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "what",
+              "url"
+            ],
+            "properties": {
+              "what": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^(https://|/brandimg/)"
+              }
+            }
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "nav": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "go"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "go": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "definitions": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    }
+  }
+}

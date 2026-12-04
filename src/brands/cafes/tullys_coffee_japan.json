@@ -1,0 +1,367 @@
+{
+ "id": "tullys_coffee_japan",
+ "domain": "cafes",
+ "name": "Tully's Coffee Japan",
+ "country": "JP",
+ "site": "https://www.tullys.co.jp/",
+ "blurb": "Tully's Coffee Japan: cafe menu with 37 items.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names and some descriptions taken from official Tully's Coffee Japan drink menu (names and photos; no prices on the page), captured 2026-12-01. 0 of 37 items have a price (blank means the page showed none). Photos are the official product images, 999 per category at most. Theme colours read from the brand's own site and logo; hero and about copy from its own pages.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#2f1d0f",
+  "mute": "#6f5f52",
+  "line": "#e2e2e2",
+  "card": "#f7f7f7",
+  "accent": "#2f1d0f",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#2f1d0f",
+  "heroBg": "#2f1d0f",
+  "heroInk": "#ffffff",
+  "radius": "100px",
+  "font": "sans",
+  "caps": false,
+  "variant": "dark",
+  "fontFamily": "\"Hiragino Kaku Gothic Pro\", \"ヒラギノ角ゴ Pro W3\", YuGothic, \"游ゴシック\", Meiryo, sans-serif",
+  "headFont": "Raleway, \"Hiragino Kaku Gothic Pro\", YuGothic, sans-serif",
+  "headWeight": "600"
+ },
+ "logo": {
+  "text": "Tully's Coffee Japan",
+  "image": "/brandlogos/tullys_coffee_japan.svg"
+ },
+ "hero": {
+  "headline": "Tully's Coffee Japan",
+  "sub": "世界各国より厳選した豆を使用、最高の品質を追及し、一杯一杯手作りで提供する本格的なエスプレッソを気軽にお楽しみいただけるスペシャルティコーヒーショップ。スイーツやホットミール等、コーヒーに良く合うフードメニューも充実しています。",
+  "cta": "Order now",
+  "cta2": "Our story"
+ },
+ "categories": [
+  {
+   "title": "コーヒー／エスプレッソ",
+   "items": [
+    {
+     "name": "タリーズドバイチョコレートラテ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/01-item.webp"
+    },
+    {
+     "name": "アイリッシュラテ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/02-item.webp"
+    },
+    {
+     "name": "本日のコーヒー",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/03-item.webp"
+    },
+    {
+     "name": "アイスコーヒー",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/04-item.webp"
+    },
+    {
+     "name": "デカフェ コーヒー カフェインレス",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/05-item.webp"
+    },
+    {
+     "name": "カフェ アメリカーノ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/06-item.webp"
+    },
+    {
+     "name": "カフェオレ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/07-item.webp"
+    },
+    {
+     "name": "カフェラテ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/08-item.webp"
+    },
+    {
+     "name": "カプチーノ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/09-item.webp"
+    },
+    {
+     "name": "ソイラテ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/10-item.webp"
+    },
+    {
+     "name": "ハニーミルクラテ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/11-item.webp"
+    },
+    {
+     "name": "カフェモカ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/12-item.webp"
+    },
+    {
+     "name": "キャラメルラテ with ソルティーキャラメルソース",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/13-with.webp"
+    },
+    {
+     "name": "エスプレッソマキアート",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/14-item.webp"
+    },
+    {
+     "name": "エスプレッソコンパナ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/15-item.webp"
+    },
+    {
+     "name": "エスプレッソ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/16-item.webp"
+    }
+   ]
+  },
+  {
+   "title": "&TEA（ティー）",
+   "items": [
+    {
+     "name": "＆TEA カベルネ＆フルーツティー",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/17-tea.webp"
+    },
+    {
+     "name": "＆TEA 国産生姜のジンジャーハニーレモネードティー",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/18-tea.webp"
+    },
+    {
+     "name": "オリジナル ～マラウイ&ダージリン～",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/19-item.webp"
+    },
+    {
+     "name": "水出しアイスティー",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/20-item.webp"
+    },
+    {
+     "name": "ロイヤルミルクティー",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/21-item.webp"
+    },
+    {
+     "name": "チャイミルクティー",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/22-item.webp"
+    }
+   ]
+  },
+  {
+   "title": "シェイクール",
+   "items": [
+    {
+     "name": "エスプレッソ シェイクール",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/23-item.webp"
+    },
+    {
+     "name": "チョコ シェイクール",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/24-item.webp"
+    },
+    {
+     "name": "アールグレイロイヤル シェイクール",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/25-item.webp"
+    },
+    {
+     "name": "抹茶 シェイクール",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/26-item.webp"
+    },
+    {
+     "name": "ほうじ茶 シェイクール",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/27-item.webp"
+    },
+    {
+     "name": "マンゴータンゴ シェイクール",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/28-item.webp"
+    },
+    {
+     "name": "ホリデーメロンソーダ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/29-item.webp"
+    },
+    {
+     "name": "ホリデークリームソーダ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/30-item.webp"
+    },
+    {
+     "name": "宇治抹茶ラテ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/31-item.webp"
+    },
+    {
+     "name": "ほうじ茶ラテ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/32-item.webp"
+    },
+    {
+     "name": "ココアラテ",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/33-item.webp"
+    },
+    {
+     "name": "ミルク",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/34-item.webp"
+    },
+    {
+     "name": "ヨーグルト＆アサイー",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/35-item.webp"
+    },
+    {
+     "name": "ブラッドオレンジジュース",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/36-item.webp"
+    },
+    {
+     "name": "りんごストレート100％",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tullys_coffee_japan/37-100.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "タリーズコーヒー",
+  "body": "心を込めて淹れる一杯のコーヒーで、お客さまの心にくつろぎを。 タリーズコーヒーは「コーヒー豆」「焙煎」「バリスタ」のクオリティを日々追求しながら、 世界中から厳選したスペシャルティコーヒーをお届けしています。"
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "official Tully's Coffee Japan drink menu (names and photos; no prices on the page)",
+    "url": "https://www.tullys.co.jp/menu/drink/"
+   },
+   {
+    "what": "official website (loaded, HTTP 200 or bot-blocked 403)",
+    "url": "https://www.tullys.co.jp/"
+   },
+   {
+    "what": "OFL font files and licence shipped in public/brandfonts: Raleway OFL (raleway-LICENSE.txt)",
+    "url": "https://fontsource.org/fonts/raleway"
+   },
+   {
+    "what": "official logo from the brand's own website header",
+    "url": "https://www.tullys.co.jp/"
+   }
+  ],
+  "missing": [
+   "menu prices",
+   "body font Hiragino Kaku Gothic Pro (macOS system font): not shipped",
+   "site is Japanese; copy and nav mirror tullys.co.jp",
+   "nav entries with no screen, hidden: サービス, クオリティ",
+   "locations list (locations is empty by convention)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "商品情報",
+   "go": "menu"
+  },
+  {
+   "label": "サービス",
+   "go": "services"
+  },
+  {
+   "label": "クオリティ",
+   "go": "quality"
+  },
+  {
+   "label": "会社情報",
+   "go": "about"
+  }
+ ]
+}

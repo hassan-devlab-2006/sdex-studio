@@ -1,0 +1,1054 @@
+{
+ "id": "coco_di_mama",
+ "domain": "cafes",
+ "name": "Coco di Mama",
+ "country": "GB",
+ "site": "https://www.cocodimama.co.uk/",
+ "blurb": "Coco di Mama: cafe menu with 193 items.",
+ "mode": "order",
+ "verified": "yes",
+ "note": "Item names, GBP prices, descriptions and photos taken from the official Coco di Mama menu (schema.org menu data on cocodimama.co.uk/menus), captured 2026-12-01. 193 items, all priced, all with the brand's own photos. Theme colours read from the brand's own site and logo; hero and about copy from its own pages.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#302e2b",
+  "mute": "#817f7d",
+  "line": "#e5e5e5",
+  "card": "#fff6ee",
+  "accent": "#b63b34",
+  "accentFg": "#f7eada",
+  "navBg": "#2f2e2b",
+  "navInk": "#ffffff",
+  "heroBg": "#f7e4e2",
+  "heroInk": "#2d2926",
+  "radius": "8px",
+  "font": "sans",
+  "caps": true,
+  "variant": "split",
+  "fontFamily": "\"Brandon Grotesque\", Arial, Helvetica, sans-serif",
+  "headFont": "\"Bely Display\", sans-serif",
+  "headWeight": "400"
+ },
+ "logo": {
+  "text": "Coco di Mama",
+  "image": "/brandlogos/coco_di_mama.png"
+ },
+ "hero": {
+  "headline": "Ciao, welcome to Coco di Mama",
+  "sub": "",
+  "cta": "Order now",
+  "cta2": "Our story"
+ },
+ "categories": [
+  {
+   "title": "Pasta",
+   "items": [
+    {
+     "name": "Truffle Sausage, Leek & Taleggio with Basilicata Crumb - GRANDE",
+     "price": "£8.95",
+     "desc": "20p from every Festive Special Sold will be donated to Well Grounded, transforming lives through coffee. A rich and creamy truffle sauce with Taleggio cheese, parmesan, leeks and pork sausage. Topped with Basilicata sausage crumb.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/01-truffle-sausage-leek-taleggio-with-basil.webp"
+    },
+    {
+     "name": "Creamy Chicken, Thyme & Tomato Ragu - GRANDE",
+     "price": "£8.95",
+     "desc": "Emma Petersen x Mutti x Coco di Mama. A creamy sundried tomato and thyme ragu with pulled chicken thighs, and a gentle kick of chilli.  Finished with crumbled ricotta cheese.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/03-creamy-chicken-thyme-tomato-ragu-grande.webp"
+    },
+    {
+     "name": "Signature 12-Hour Beef Ragu - GRANDE",
+     "price": "£8.75",
+     "desc": "Slow-roasted pulled beef cooked in red wine and served in a tomato, mushroom and garlic sauce.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/05-signature-12-hour-beef-ragu-grande.webp"
+    },
+    {
+     "name": "Spicy Pollo & Mascarpone - GRANDE",
+     "price": "£8.50",
+     "desc": "Succulent pulled chicken thigh in a spicy sundried tomato sauce with creamy mascarpone, red peppers, spinach, oregano & red chillies.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/07-spicy-pollo-mascarpone-grande.webp"
+    },
+    {
+     "name": "Coco's Signature Bolognese - GRANDE",
+     "price": "£8.25",
+     "desc": "Our best-ever Bolognese, proudly British Red Tractor certified.  Packed with comforting, rich flavour that feels like home in every bite.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/09-coco-s-signature-bolognese-grande.webp"
+    },
+    {
+     "name": "Pancetta, Ham Hock & Mascarpone Carbonara - GRANDE",
+     "price": "£8.25",
+     "desc": "Pulled ham hock, hearty smoky bacon and pancetta in a velvety crème fraiche & Italian white wine sauce with black pepper.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/11-pancetta-ham-hock-mascarpone-carbonara-g.webp"
+    },
+    {
+     "name": "Pancetta, Pesto & Mushroom - GRANDE",
+     "price": "£8.75",
+     "desc": "A velvety sauce of portobello, porcini, and shiitake mushrooms, infused with fragrant herbs and finished with smoky, crispy pancetta for a rich depth of flavour.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/13-pancetta-pesto-mushroom-grande.webp"
+    },
+    {
+     "name": "Portobello, Porcini & Mascarpone (V) - GRANDE",
+     "price": "£8.25",
+     "desc": "Our mushroom sauce packs a flavour punch; portobello, Italian porcini & shiitake mushrooms, in a creamy rich garlic & mascarpone sauce, with rosemary & thyme.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/15-portobello-porcini-mascarpone-v-grande.webp"
+    },
+    {
+     "name": "Sugo Caprese (V) - GRANDE",
+     "price": "£8.45",
+     "desc": "Name a more perfect Italian combo. Our house sugo tomato sauce topped with basil pesto Genovese and torn Fior di Latte mozzarella.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/17-sugo-caprese-v-grande.webp"
+    },
+    {
+     "name": "House Sugo di Pomodoro (VE) 🌱 - GRANDE",
+     "price": "£6.95",
+     "desc": "Our secret house recipe of the most delicious tomato sauce you'll have tasted. Made with a base of sweet, sun-ripened tomatoes, garlic, Extra Virgin Olive Oil & fresh basil.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/19-house-sugo-di-pomodoro-ve-grande.webp"
+    },
+    {
+     "name": "Pesto Genovese (VE) 🌱- GRANDE",
+     "price": "£6.95",
+     "desc": "Our pesto, upgraded. A fresh and flavoursome Italian Genovese basil pesto, made with sunflower & pumpkin seeds.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/21-pesto-genovese-ve-grande.webp"
+    },
+    {
+     "name": "Vegan Lentil Ragu (VE) 🌱- GRANDE",
+     "price": "£7.45",
+     "desc": "A hearty ragu of Puy lentils in an intense sundried tomato sauce with garlic, basil & oregano.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/23-vegan-lentil-ragu-ve-grande.webp"
+    }
+   ]
+  },
+  {
+   "title": "Mediterranean Power Bowls",
+   "items": [
+    {
+     "name": "Lemon & Herb Chicken Power Bowl",
+     "price": "£9.95",
+     "desc": "Tender lemon and herb chicken thighs, served over a hearty blend of farro and freekeh wheat, topped with pickled onions.   Accompanied by a creamy ricotta, kale, and sweet potato salad, and a vibrant pickle and chickpea salad.   Finished with a sauce of your choice.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/25-lemon-herb-chicken-power-bowl.webp"
+    },
+    {
+     "name": "Calabrian Hot Honey Glazed Salmon Power Bowl",
+     "price": "£10.95",
+     "desc": "Introducing our Calabrian Hot Honey Glazed Salmon Box in collaboration with Emma Petersen. Emma is a London-based bestselling cookbook author and recipe developer known for her Healthy-ish, high protein recipes. Her food is all about balance, big flavour and make eating well feel effortless and genuinely satisfying.  Glazed with Calabrian hot honey, our hot smoked salmon is served over a hearty mi",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/26-calabrian-hot-honey-glazed-salmon-power-.webp"
+    },
+    {
+     "name": "Pesto & Sunblush Tomato Chickpea Power Bowl (VE)",
+     "price": "£8.95",
+     "desc": "Genovese basil pesto roasted chickpeas with sundried tomatoes served over a hearty mix of farro and freekeh wheat. Accompanied by a juicy tomato and roasted pepper salad and a refreshing herb and pickle salad. Finished with a sauce of your choice.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/27-pesto-sunblush-tomato-chickpea-power-bow.webp"
+    },
+    {
+     "name": "Build your own Power Bowl",
+     "price": "£9.25",
+     "desc": "Choose your protein, x2 salads, toppings and sauce for a completely unique experience. Priced from £9.25",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/28-build-your-own-power-bowl.webp"
+    }
+   ]
+  },
+  {
+   "title": "Salads",
+   "items": [
+    {
+     "name": "Power Chicken Caesar",
+     "price": "£7.25",
+     "desc": "Our protein packed Caesar salad with over 40g over protein. Classic Caesar dressed chicken on kale & cos lettuce with pancetta, roasted chickpeas, a boiled egg & Gran Formaggio shavings.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/32-power-chicken-caesar.webp"
+    },
+    {
+     "name": "Pulled Lemon Chicken Balance Bowl",
+     "price": "£6.95",
+     "desc": "Pulled lemon chicken. Italian chickpea & bulgar wheat grain mix. Roasted honey sweet potatoes. Red pepper tapenade. Baby gem. Radish. Coco's herby Italian dressing on the side.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/33-pulled-lemon-chicken-balance-bowl.webp"
+    },
+    {
+     "name": "Hot Smoked Salmon & Pesto Bowl by Emma Petersen",
+     "price": "£6.95",
+     "desc": "Emma Petersen is a London-based bestselling cookbook author and recipe developer known for her Healthy-ish, high protein recipes. Her food is all about balance, big flavour and make eating well feel effortless and genuinely satisfying.  Flaky salmon with a massaged kale salad and a chickpea quinoa mix finished with herby pesto dressing. Served cold",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/34-hot-smoked-salmon-pesto-bowl-by-emma-pet.webp"
+    },
+    {
+     "name": "Pesto Pollo Pasta Fit Bowl",
+     "price": "£5.95",
+     "desc": "Wholewheat pasta tossed with sunblush tomatoes and pesto on a bed of rocket. Tender chicken pieces dressed in creamy pesto mayo topped with roquito chillies and Gran Formaggio shavings.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/35-pesto-pollo-pasta-fit-bowl.webp"
+    },
+    {
+     "name": "Antipasti Balance Bowl (VE) 🌱",
+     "price": "£6.75",
+     "desc": "A colourful selection of antipasti including olives, sundried tomatoes, chargrilled peppers and marinated artichokes. Served on a bed of salsa verde wholewheat pasta and rocket with a red pepper tapenade.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/36-antipasti-balance-bowl-ve.webp"
+    },
+    {
+     "name": "Green Goddess Chicken Power Pot",
+     "price": "£3.45",
+     "desc": "A perfect snack or addition to any meal, succulent chicken breast pieces in a salsa verde dressing with avocado & smoky pickles.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/37-green-goddess-chicken-power-pot.webp"
+    },
+    {
+     "name": "Caprese Side Salad (V)",
+     "price": "£2.95",
+     "desc": "Sliced plum tomatoes and cherry tomatoes tossed in fresh basil with torn mozzarella, rocket and balsamic glaze.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/38-caprese-side-salad-v.webp"
+    }
+   ]
+  },
+  {
+   "title": "Sandwiches",
+   "items": [
+    {
+     "name": "Smoked Chicken, Mozzarella & Festive Slaw on Sourdough",
+     "price": "£5.95",
+     "desc": "20p from every Festive Special Sold will be donated to Well Grounded, transforming lives through coffee: Calabrian hot honey & festive cranberry slaw, smokey pulled chicken thighs, fresh mozzarella, chicken gravy mayo and rocket on a sourdough baguette.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/39-smoked-chicken-mozzarella-festive-slaw-o.webp"
+    },
+    {
+     "name": "Chicken Caesar & Bacon on Sourdough",
+     "price": "£5.45",
+     "desc": "Roast chicken caesar. Bacon. Mature Italian Cheese. Baby gem lettuce.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/40-chicken-caesar-bacon-on-sourdough.webp"
+    },
+    {
+     "name": "Spicy Milanese & Mozzarella on Sourdough",
+     "price": "£5.45",
+     "desc": "Chicken escalope. Fior di Latte mozzarella. Spicy rose harissa. Mayo. Roquito chillies. Rocket",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/41-spicy-milanese-mozzarella-on-sourdough.webp"
+    },
+    {
+     "name": "Pesto Chicken & Mozzarella on Multigrain Sourdough",
+     "price": "£5.45",
+     "desc": "Tender pulled chicken with Fior di Latte mozzarella, sliced plum tomatoes, and peppery rocket, all brought together with a herby pesto mayo.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/42-pesto-chicken-mozzarella-on-multigrain-s.webp"
+    },
+    {
+     "name": "Prosciutto & Mozzarella on Multigrain Sourdough",
+     "price": "£5.45",
+     "desc": "Prosciutto. Fior di Latte mozzarella. Sunblushed tomato mayo. Rocket.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/43-prosciutto-mozzarella-on-multigrain-sour.webp"
+    },
+    {
+     "name": "Caprese on Multigrain Sourdough (V)",
+     "price": "£5.35",
+     "desc": "Creamy Fior di Latte mozzarella, vibrant basil pesto, and ripe plum tomatoes layered together in classic Italian style.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/44-caprese-on-multigrain-sourdough-v.webp"
+    },
+    {
+     "name": "Calabrian Hot Honey Chicken Parm on Sourdough Ciabatta",
+     "price": "£6.25",
+     "desc": "The ultimate Italian-American flavours. Crispy milanese chicken with hot honey, mayo, Gran Formaggio, candied jalapeños & smoky pickles on a fluffy sourdough ciabatta.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/45-calabrian-hot-honey-chicken-parm-on-sour.webp"
+    }
+   ]
+  },
+  {
+   "title": "Forno & Soups",
+   "items": [
+    {
+     "name": "Signature Beef Lasagne",
+     "price": "£7.75",
+     "desc": "Our best-ever Bolognese, proudly British Red Tractor certified and made with high-quality British ingredients layered with pomodoro sauce, lasagne sheets, creamy bechamel & melty mozzarella.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/46-signature-beef-lasagne.webp"
+    },
+    {
+     "name": "Spicy Pollo Lasagne",
+     "price": "£7.50",
+     "desc": "Pulled chicken & red peppers in a spicy, creamy sauce layered between lasagne sheets, creamy bechamel & melty mozzarella.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/47-spicy-pollo-lasagne.webp"
+    },
+    {
+     "name": "Calabrian Chilli Pulled Pork Mac & Cheese",
+     "price": "£7.50",
+     "desc": "Mac & cheese packed with oozy mozzarella and slow-cooked pulled pork in a Calabrian chilli and tomato sauce.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/48-calabrian-chilli-pulled-pork-mac-cheese.webp"
+    },
+    {
+     "name": "Coco's Mac & Cheese (V)",
+     "price": "£7.25",
+     "desc": "Coco’s mac & cheese, packed with oozy mozzarella and rich umami grana formaggio, is pure comfort on a plate—topped off with a crispy, herby breadcrumb crunch.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/49-coco-s-mac-cheese-v.webp"
+    },
+    {
+     "name": "Lasagne Soup",
+     "price": "£5.95",
+     "desc": "Classic lasagne, soup-style! Beef bolognese, mafaldine pasta, Italian herbs, creamy bechamel & oozy, melty mozzarella.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/50-lasagne-soup.webp"
+    }
+   ]
+  },
+  {
+   "title": "Sides",
+   "items": [
+    {
+     "name": "Sourdough Garlic Bread with Mozzarella (V)",
+     "price": "£2.35",
+     "desc": "Cheesy garlic bread on a fluffy sourdough pinsa base.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/51-sourdough-garlic-bread-with-mozzarella-v.webp"
+    },
+    {
+     "name": "Sourdough Garlic Bread with Rosemary (VE)🌱",
+     "price": "£2.10",
+     "desc": "Rosemary garlic bread on a fluffy sourdough pinsa base.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/52-sourdough-garlic-bread-with-rosemary-ve.webp"
+    },
+    {
+     "name": "Truffle Hash Bites (V)",
+     "price": "£2.95",
+     "desc": "Mini baked potato bites. With truffle oil & Gran Formaggio shavings.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/53-truffle-hash-bites-v.webp"
+    },
+    {
+     "name": "Herby Hash Bites (V)",
+     "price": "£2.95",
+     "desc": "Mini baked potato bites. With mixed Italian herbs & Gran Formaggio shavings.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/54-herby-hash-bites-v.webp"
+    },
+    {
+     "name": "Three Cheese Mac & Cheese Bites (V)",
+     "price": "£2.95",
+     "desc": "Irresistibly oozy, 3 cheese bites coated in breadcrumbs.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/55-three-cheese-mac-cheese-bites-v.webp"
+    },
+    {
+     "name": "Milanese Chicken Bites & Hot Honey Mayo",
+     "price": "£2.95",
+     "desc": "Milanese chicken bites served with a Calabrian hot honey and harissa mayo dip.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/56-milanese-chicken-bites-hot-honey-mayo.webp"
+    },
+    {
+     "name": "Milanese Chicken Bites & Pesto Mayo",
+     "price": "£2.95",
+     "desc": "Milanese chicken bites served with a Genovese basil pesto mayo dip.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/57-milanese-chicken-bites-pesto-mayo.webp"
+    },
+    {
+     "name": "Loaded Chicken Caesar Dip with Basil Crostini",
+     "price": "£2.95",
+     "desc": "A creamy chicken caesar dip with bacon. Served with basil crostini to dip.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/58-loaded-chicken-caesar-dip-with-basil-cro.webp"
+    },
+    {
+     "name": "Pipers Crisps - Sea Salt (VE) 🌱",
+     "price": "£1.50",
+     "desc": "Delicious crisps simply salted with natural Welsh sea salt.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/59-pipers-crisps-sea-salt-ve.webp"
+    },
+    {
+     "name": "Pipers Crisps - Cider Vinegar & Sea Salt (V)",
+     "price": "£1.50",
+     "desc": "Delicious salt and vinegar flavour crisps made with premium English cider vinegar.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/60-pipers-crisps-cider-vinegar-sea-salt-v.webp"
+    },
+    {
+     "name": "Pipers Crisps - Chorizo",
+     "price": "£1.50",
+     "desc": "Deliciously meaty flavoured crisps made with Yorkshire chorizo.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/61-pipers-crisps-chorizo.webp"
+    },
+    {
+     "name": "Eat Real Hummus Chips - Caramelised Onion & Balsamic (VE) 🌱",
+     "price": "£1.95",
+     "desc": "Crunchy hummus chips with sweet caramelised onions and a drizzle of balsamic vinegar.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/62-eat-real-hummus-chips-caramelised-onion-.webp"
+    },
+    {
+     "name": "Eat Real Hummus Chips - Italian Cheese & Black Pepper (VE) 🌱",
+     "price": "£1.95",
+     "desc": "Crunchy Hummus chips with flavours of Italian cheese and black pepper.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/63-eat-real-hummus-chips-italian-cheese-bla.webp"
+    }
+   ]
+  },
+  {
+   "title": "Sweet Treats",
+   "items": [
+    {
+     "name": "Biscoff Bomboloni (V)",
+     "price": "£1.00",
+     "desc": "Mini Italian style donut with a caramelised Biscoff centre",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/64-biscoff-bomboloni-v.webp"
+    },
+    {
+     "name": "Biscoff Bomboloni Trio (V)",
+     "price": "£2.75",
+     "desc": "3 Mini Italian style donuts with a caramelised Biscoff centre",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/65-biscoff-bomboloni-trio-v.webp"
+    },
+    {
+     "name": "Double Choc Bomboloni (V)",
+     "price": "£1.00",
+     "desc": "Mini Italian style chocolate donut with white chocolate filling",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/66-double-choc-bomboloni-v.webp"
+    },
+    {
+     "name": "Double Choc Bomboloni Trio (V)",
+     "price": "£2.75",
+     "desc": "3 Mini Italian style chocolate donuts with white chocolate filling",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/67-double-choc-bomboloni-trio-v.webp"
+    },
+    {
+     "name": "Pistachio Bomboloni (V)",
+     "price": "£1.00",
+     "desc": "Mini Italian style donut with a pistachio cream centre.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/68-pistachio-bomboloni-v.webp"
+    },
+    {
+     "name": "Pistachio Bomboloni Trio (V)",
+     "price": "£2.75",
+     "desc": "3 Mini Italian donuts with a pistachio cream centre.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/69-pistachio-bomboloni-trio-v.webp"
+    },
+    {
+     "name": "Chocolate Hazelnut Bomboloni  (V)",
+     "price": "£1.00",
+     "desc": "Mini Italian donuts with a chocolate, hazelnut centre.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/70-chocolate-hazelnut-bomboloni-v.webp"
+    },
+    {
+     "name": "Chocolate Hazelnut Bomboloni Trio (V)",
+     "price": "£2.75",
+     "desc": "3 Mini Italian donuts with a chocolate, hazelnut centre.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/71-chocolate-hazelnut-bomboloni-trio-v.webp"
+    },
+    {
+     "name": "Very Berry Bomboloni (V)",
+     "price": "£1.00",
+     "desc": "Mini Italian style donut with a mixed berry centre.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/72-very-berry-bomboloni-v.webp"
+    },
+    {
+     "name": "Berry Bomboloni Trio (V)",
+     "price": "£2.75",
+     "desc": "3 Mini Italian style donuts with a mixed berry centre.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/73-berry-bomboloni-trio-v.webp"
+    },
+    {
+     "name": "Crackin' Cookies - Belgian Choc Chunk (V)",
+     "price": "£1.95",
+     "desc": "Indulgent & chewy chocolate cookie with Belgian choc chunks",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/74-crackin-cookies-belgian-choc-chunk-v.webp"
+    },
+    {
+     "name": "Biscoff Donut (VE) 🌱",
+     "price": "£1.95",
+     "desc": "Vegan friendly soft and fluffy iced donut with a Biscoff crumb.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/75-biscoff-donut-ve.webp"
+    },
+    {
+     "name": "Tony's Chocolonely - Milk Chocolate (V)",
+     "price": "£2.75",
+     "desc": "Belgian fairtrade milk chocolate",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/76-tony-s-chocolonely-milk-chocolate-v.webp"
+    },
+    {
+     "name": "Tony's Chocolonely - Caramel Sea Salt (V)",
+     "price": "£2.75",
+     "desc": "Belgian fairtrade milk chocolate with caramel and sea salt.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/77-tony-s-chocolonely-caramel-sea-salt-v.webp"
+    }
+   ]
+  },
+  {
+   "title": "Breakfast - Sourdough Baguettes",
+   "items": [
+    {
+     "name": "Crispy Bacon on White Sourdough - Large",
+     "price": "£5.25",
+     "desc": "Crispy Bacon. Sourdough baguette.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/78-crispy-bacon-on-white-sourdough-large.webp"
+    },
+    {
+     "name": "Crispy Bacon on Multigrain Sourdough - Large",
+     "price": "£5.25",
+     "desc": "Crispy Bacon. Multigrain Sourdough baguette.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/80-crispy-bacon-on-multigrain-sourdough-lar.webp"
+    },
+    {
+     "name": "Pork & Sage Sausage on White Sourdough - Large",
+     "price": "£5.25",
+     "desc": "Sausage. Sourdough Baguette.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/82-pork-sage-sausage-on-white-sourdough-lar.webp"
+    },
+    {
+     "name": "Pork & Sage Sausage on Multigrain Sourdough - Large",
+     "price": "£5.25",
+     "desc": "Sausage. Multigrain Sourdough Baguette.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/84-pork-sage-sausage-on-multigrain-sourdoug.webp"
+    },
+    {
+     "name": "Bacon & Sausage on White Sourdough - Large",
+     "price": "£6.25",
+     "desc": "Crispy bacon. Pork & Sage Sausage.  White  Sourdough baguette.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/86-bacon-sausage-on-white-sourdough-large.webp"
+    },
+    {
+     "name": "Bacon & Sausage on Multigrain Sourdough - Large",
+     "price": "£6.25",
+     "desc": "Crispy bacon. Pork & Sage Sausage.  Multigrain Sourdough baguette.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/88-bacon-sausage-on-multigrain-sourdough-la.webp"
+    }
+   ]
+  },
+  {
+   "title": "Pastries",
+   "items": [
+    {
+     "name": "Butter Croissant (V)",
+     "price": "£1.95",
+     "desc": "Flaky Butter croissant baked fresh everyday at Coco di Mama.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/101-butter-croissant-v.webp"
+    },
+    {
+     "name": "Almond Croissant (V)",
+     "price": "£3.45",
+     "desc": "Flaky Almond croissant baked fresh everyday at Coco di Mama.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/102-almond-croissant-v.webp"
+    },
+    {
+     "name": "Pain au Chocolat (V)",
+     "price": "£2.95",
+     "desc": "Baked fresh everyday at Coco di Mama.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/103-pain-au-chocolat-v.webp"
+    },
+    {
+     "name": "Pistachio Croissant (V)",
+     "price": "£2.95",
+     "desc": "A fresh croissant, injected with pistachio cream and topped with freeze-dried raspberries.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/104-pistachio-croissant-v.webp"
+    },
+    {
+     "name": "Caprese Croissant (V)",
+     "price": "£3.25",
+     "desc": "A fresh butter croissant, filled with Fior di Latte mozzarella, Genovese pesto, rocket and plum tomatoes.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/105-caprese-croissant-v.webp"
+    },
+    {
+     "name": "Cotto Ham & Cheese Croissant",
+     "price": "£3.45",
+     "desc": "A fresh croissant, filled with Italian Cotto ham & cheddar cheese.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/106-cotto-ham-cheese-croissant.webp"
+    }
+   ]
+  },
+  {
+   "title": "Yoghurts & Fruit",
+   "items": [
+    {
+     "name": "Pistachio Matcha Pot (V)",
+     "price": "£3.95",
+     "desc": "A creamy pistachio & matcha yoghurt topped with fresh sliced strawberries and crunchy granola.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/107-pistachio-matcha-pot-v.webp"
+    },
+    {
+     "name": "Apple & Cinnamon Overnight Oats (V)",
+     "price": "£3.45",
+     "desc": "Oats, chia seeds and grated apple with a touch of honey and cinnamon topped with fresh blueberries.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/108-apple-cinnamon-overnight-oats-v.webp"
+    },
+    {
+     "name": "Tiramisu Overnight Oats (VE) 🌱",
+     "price": "£3.95",
+     "desc": "A social media cult classic overnight oats. Allpress Espresso. Oat milk. Topped with creamy Coconut Collab natural yoghurt.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/109-tiramisu-overnight-oats-ve.webp"
+    },
+    {
+     "name": "Big Boy Bircher (V)",
+     "price": "£3.45",
+     "desc": "Overnight oats. Granola. 0% Fat Skyr yoghurt. Forest fruit compote. Blueberries. Coconut chips.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/110-big-boy-bircher-v.webp"
+    },
+    {
+     "name": "Banana Honey Granola Yoghurt (V)",
+     "price": "£3.45",
+     "desc": "0% Fat Skyr yoghurt. Honey. Banana. Granola.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/111-banana-honey-granola-yoghurt-v.webp"
+    },
+    {
+     "name": "Compote Granola Yoghurt (V)",
+     "price": "£2.95",
+     "desc": "0% Fat Skyr yoghurt. Forest fruit compote. Granola.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/112-compote-granola-yoghurt-v.webp"
+    },
+    {
+     "name": "Chocolate & Coconut Chia Pudding (VE) 🌱",
+     "price": "£3.95",
+     "desc": "Creamy chia seeds swirled with coconut yoghurt and rich chocolate sauce, topped with juicy blueberries and a sprinkle of freeze-dried raspberries.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/113-chocolate-coconut-chia-pudding-ve.webp"
+    },
+    {
+     "name": "Mango & Coconut Smoothie Pot (V)",
+     "price": "£4.25",
+     "desc": "A tropical smoothie pot with 0% fat Skyr yoghurt. Topped with blueberries and coconut shavings.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/114-mango-coconut-smoothie-pot-v.webp"
+    },
+    {
+     "name": "Very Berry Fruit Pot",
+     "price": "£3.45",
+     "desc": "Strawberries. Blueberries.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/115-very-berry-fruit-pot.webp"
+    },
+    {
+     "name": "Banana",
+     "price": "£0.65",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/116-banana.webp"
+    },
+    {
+     "name": "Apple",
+     "price": "£0.65",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/117-apple.webp"
+    }
+   ]
+  },
+  {
+   "title": "Cold Drinks",
+   "items": [
+    {
+     "name": "Coca Cola Zero",
+     "price": "£1.95",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/118-coca-cola-zero.webp"
+    },
+    {
+     "name": "Diet Coke",
+     "price": "£1.95",
+     "desc": "Diet Coke",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/119-diet-coke.webp"
+    },
+    {
+     "name": "Coca Cola",
+     "price": "£2.15",
+     "desc": "Coca Cola",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/120-coca-cola.webp"
+    },
+    {
+     "name": "Sprite Zero",
+     "price": "£1.95",
+     "desc": "",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/121-sprite-zero.webp"
+    },
+    {
+     "name": "San Pellegrino Lemon",
+     "price": "£2.25",
+     "desc": "Sparkling Italian lemon beverage made with 16% fruit juice from ripe lemons from southern Italy.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/122-san-pellegrino-lemon.webp"
+    },
+    {
+     "name": "San Pellegrino Blood Orange",
+     "price": "£2.25",
+     "desc": "Sparkling Italian blood orange beverage made with oranges and blood oranges from Italy.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/123-san-pellegrino-blood-orange.webp"
+    },
+    {
+     "name": "Living Things Cherry & Lime",
+     "price": "£3.50",
+     "desc": "Lightly sparkling cherry and lime prebiotic soda with belly-loving benefits",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/124-living-things-cherry-lime.webp"
+    },
+    {
+     "name": "Living Things Watermelon & Lime",
+     "price": "£3.50",
+     "desc": "Lightly sparkling watermelon and lime prebiotic soda",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/125-living-things-watermelon-lime.webp"
+    },
+    {
+     "name": "Tenzing Raspberry & Yuzu",
+     "price": "£3.95",
+     "desc": "TENZING Natural Energy Raspberry & Yuzu is a functional and refreshing energy drink with natural caffeine, energising Vitamin C and hydrating electrolytes from Himalayan Rock Salt.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/126-tenzing-raspberry-yuzu.webp"
+    },
+    {
+     "name": "TRIP Elderflower & Mint",
+     "price": "£2.75",
+     "desc": "Find your calm with Trip Elderflower and Mint, infused with 15mg of CBD.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/127-trip-elderflower-mint.webp"
+    },
+    {
+     "name": "Daily Dose Orange Juice",
+     "price": "£3.50",
+     "desc": "100% oranges... nothing else.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/128-daily-dose-orange-juice.webp"
+    },
+    {
+     "name": "Daily Dose Pomm Juice",
+     "price": "£3.50",
+     "desc": "Refreshingly tasty and full of goodness, Pomm is the perfect addition to your morning with pomegranate pearls, berries & British apples.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/129-daily-dose-pomm-juice.webp"
+    },
+    {
+     "name": "Daily Dose Ginger Zinger",
+     "price": "£3.75",
+     "desc": "Apple. Carrot. Lemon. Ginger. Turmeric. 100% cold pressed.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/130-daily-dose-ginger-zinger.webp"
+    },
+    {
+     "name": "Aqua Libra Still",
+     "price": "£1.95",
+     "desc": "Still water cans crafted with UK-sourced water, meticulously filtered to our high standards and packaged in cans made from at least 52% recycled aluminium.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/131-aqua-libra-still.webp"
+    },
+    {
+     "name": "Aqua Libra Sparkling",
+     "price": "£1.95",
+     "desc": "Sparkling water cans crafted with UK-sourced water, meticulously filtered to our high standards and packaged in cans made from at least 52% recycled aluminium.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/132-aqua-libra-sparkling.webp"
+    }
+   ]
+  },
+  {
+   "title": "Coffees - Hot",
+   "items": [
+    {
+     "name": "Flat White - Large",
+     "price": "£3.85",
+     "desc": "Sip it real good. Kcal based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/133-flat-white-large.webp"
+    },
+    {
+     "name": "Americano - Large",
+     "price": "£3.45",
+     "desc": "A coffee staple.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/135-americano-large.webp"
+    },
+    {
+     "name": "Latte - Large",
+     "price": "£3.85",
+     "desc": "An intro to coffee. Kcal based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/137-latte-large.webp"
+    },
+    {
+     "name": "Cappuccino - Large",
+     "price": "£3.85",
+     "desc": "Frothylicious. Kcal based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/139-cappuccino-large.webp"
+    },
+    {
+     "name": "Espresso - Double",
+     "price": "£2.85",
+     "desc": "Double the coffee double the fun.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/141-espresso-double.webp"
+    },
+    {
+     "name": "Espresso - Single",
+     "price": "£2.55",
+     "desc": "Do it like the Italians.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/142-espresso-single.webp"
+    },
+    {
+     "name": "The Good Brew Filter - Large",
+     "price": "£2.60",
+     "desc": "Specialty Allpress filter with impact. Every purchase donates 20p to transform lives through coffee. You're helping Well Grounded to transform 10,000 lives in 10 years - helping those who are unemployed to be trained into qualified baristas.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/143-the-good-brew-filter-large.webp"
+    },
+    {
+     "name": "Macchiato - Double",
+     "price": "£3.05",
+     "desc": "The posh espresso (but bigger). Italian for 'stained coffee'. Every purchase donates 20p to transform lives through coffee. You're helping Well Grounded to transform 10,000 lives in 10 years - helping those who are unemployed to be trained into qualified baristas. Read more on our website. Kcal based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/145-macchiato-double.webp"
+    },
+    {
+     "name": "Macchiato - Single",
+     "price": "£2.75",
+     "desc": "The posh espresso. Italian for 'stained coffee'. Every purchase donates 20p to transform lives through coffee. You're helping Well Grounded to transform 10,000 lives in 10 years - helping those who are unemployed to be trained into qualified baristas. Read more on our website. Kcal based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/146-macchiato-single.webp"
+    },
+    {
+     "name": "Mocha - Large",
+     "price": "£4.00",
+     "desc": "Don't moch-it 'til you try it. Kcal based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/147-mocha-large.webp"
+    },
+    {
+     "name": "NEW ⭐ Toasted Gingerbread Latte - Large",
+     "price": "£4.50",
+     "desc": "20p from every Festive Special Sold will be donated to Well Grounded, transforming lives through coffee. Toasted gingerbread & cinnamon Iced latte with your choice of milk. Kcals based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/153-new-toasted-gingerbread-latte-large.webp"
+    },
+    {
+     "name": "Biscoff Latte  -  Large",
+     "price": "£4.50",
+     "desc": "Latte with Biscoff sauce and your choice of milk. Topped with a Biscoff crumb. Kcals based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/155-biscoff-latte-large.webp"
+    }
+   ]
+  },
+  {
+   "title": "Coffees - Iced",
+   "items": [
+    {
+     "name": "Iced Americano - Large",
+     "price": "£3.45",
+     "desc": "Ice ice baby.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/157-iced-americano-large.webp"
+    },
+    {
+     "name": "Iced Latte - Large",
+     "price": "£3.85",
+     "desc": "The reason you're late to work. Kcal based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/159-iced-latte-large.webp"
+    },
+    {
+     "name": "Caramel iced Latte - Large",
+     "price": "£4.45",
+     "desc": "Caramel Iced latte with your choice of milk. Kcals based on whole milk",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/161-caramel-iced-latte-large.webp"
+    },
+    {
+     "name": "Pistachio Iced Latte - Large",
+     "price": "£4.55",
+     "desc": "Ice ice baby, with a pistachio hit. Kcal based on whole milk",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/163-pistachio-iced-latte-large.webp"
+    },
+    {
+     "name": "NEW ⭐Toasted Gingerbread Iced Latte - Large",
+     "price": "£4.50",
+     "desc": "Toasted gingerbread & cinnamon Iced latte with your choice of milk. Kcals based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/165-new-toasted-gingerbread-iced-latte-large.webp"
+    },
+    {
+     "name": "Biscoff Iced Latte  - Large",
+     "price": "£4.50",
+     "desc": "Biscoff Iced latte with your choice of milk. Topped with a Biscoff crumb. Kcals based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/167-biscoff-iced-latte-large.webp"
+    },
+    {
+     "name": "White Chocolate & Hazelnut Iced Latte - Large",
+     "price": "£4.55",
+     "desc": "Ice ice baby, with a white chocolate & hazelnut hit. Kinder Bueno vibes. Kcal based on whole milk",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/171-white-chocolate-hazelnut-iced-latte-larg.webp"
+    }
+   ]
+  },
+  {
+   "title": "Matcha",
+   "items": [
+    {
+     "name": "Matcha Latte - Large",
+     "price": "£4.25",
+     "desc": "Perfect Ted Matcha with your choice of milk. Kcals based on whole milk",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/173-matcha-latte-large.webp"
+    },
+    {
+     "name": "NEW ⭐ Toasted Gingerbread Matcha Latte - Large",
+     "price": "£4.50",
+     "desc": "Perfect Ted Matcha with toasted gingerbread, cinnamon and your choice of milk. Kcals based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/175-new-toasted-gingerbread-matcha-latte-lar.webp"
+    },
+    {
+     "name": "Biscoff Matcha Latte  -  Large",
+     "price": "£4.50",
+     "desc": "Perfect Ted Matcha with a Biscoff sauce and your choice of milk. Topped with a Biscoff crumb. Kcals based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/177-biscoff-matcha-latte-large.webp"
+    },
+    {
+     "name": "Iced Matcha Latte - Large",
+     "price": "£3.75",
+     "desc": "PerfectTed Iced Matcha with your choice of milk. Kcals based on whole milk",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/179-iced-matcha-latte-large.webp"
+    },
+    {
+     "name": "NEW ⭐Iced Toasted Gingerbread Matcha Latte - Large",
+     "price": "£4.50",
+     "desc": "Perfect Ted Iced Matcha with toasted gingerbread, cinnamon and your choice of milk. Kcals based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/181-new-iced-toasted-gingerbread-matcha-latt.webp"
+    },
+    {
+     "name": "Iced Biscoff Matcha - Large",
+     "price": "£4.50",
+     "desc": "Perfect Ted Iced Matcha with a Biscoff sauce and your choice of milk. Topped with a Biscoff crumb. Kcals based on whole milk.",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/183-iced-biscoff-matcha-large.webp"
+    },
+    {
+     "name": "Iced Pistachio Matcha - Large",
+     "price": "£4.50",
+     "desc": "Perfect Ted Iced Matcha with nutty pistachio sauce and your choice of milk. Kcals based on whole milk",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/187-iced-pistachio-matcha-large.webp"
+    },
+    {
+     "name": "Iced Cherry Matcha - Large",
+     "price": "£4.25",
+     "desc": "PerfectTed Iced Matcha with a vibrant hit of cherry and your choice of milk. Kcal based on whole milk",
+     "v": true,
+     "image": "/brandimg/coco_di_mama/189-iced-cherry-matcha-large.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "Coco di Mama",
+  "body": "Coco di Mama is all about fast, feel-good Italian that brings a little more joy to the everyday grab-and-go. First opened in London in April 2011, the brand has built its name on award-winning pasta, specialty coffee and an Italian-inspired menu made for breakfasts on the move, quick lunches and easy dinners at home."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "official Coco di Mama menu, schema.org Menu data (names, GBP prices, descriptions, photos)",
+    "url": "https://www.cocodimama.co.uk/menus"
+   },
+   {
+    "what": "official website (loaded, HTTP 200)",
+    "url": "https://www.cocodimama.co.uk/"
+   },
+   {
+    "what": "official logo from the brand's own website header",
+    "url": "https://www.cocodimama.co.uk/"
+   }
+  ],
+  "missing": [
+   "fonts Bely Display and Brandon Grotesque (proprietary): no file shipped, stand-ins Fraunces and Montserrat",
+   "nav entries with no screen, hidden: CATERING, LOCATIONS, WHAT'S ON, CLUB COCO",
+   "locations list (locations is empty by convention)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "MENU",
+   "go": "menu"
+  },
+  {
+   "label": "ORDER",
+   "go": "menu"
+  },
+  {
+   "label": "CATERING",
+   "go": "catering"
+  },
+  {
+   "label": "LOCATIONS",
+   "go": "locations"
+  },
+  {
+   "label": "WHAT'S ON",
+   "go": "whats-on"
+  },
+  {
+   "label": "CLUB COCO",
+   "go": "club-coco"
+  }
+ ]
+}

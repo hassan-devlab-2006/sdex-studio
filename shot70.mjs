@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import pptr from 'puppeteer-core';
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const url = fs.readFileSync('/tmp/m_url.txt', 'utf8').trim();
+const b = await pptr.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 1000 });
+await p.goto(url, { waitUntil: 'networkidle2' });
+await sleep(1400);
+const info = await p.evaluate(() => ({ h: document.body.scrollHeight, text: (document.body.innerText || '').slice(0, 200).replace(/\n+/g, ' | ') }));
+console.log('HOME', JSON.stringify(info).slice(0, 400));
+await p.screenshot({ path: '/downloads/marlin-home.png' });
+await p.evaluate(() => {
+  const el = [...document.querySelectorAll('a,button,span,div')].find(e => /^Pricing$/i.test((e.textContent || '').trim()) && e.children.length === 0);
+  if (el) el.click();
+});
+await sleep(1200);
+const pv = await p.evaluate(() => (document.body.innerText || '').slice(0, 120).replace(/\n+/g, ' | '));
+console.log('PRICING', pv);
+await p.screenshot({ path: '/downloads/marlin-pricing.png' });
+await b.close();

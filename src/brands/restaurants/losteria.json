@@ -1,0 +1,182 @@
+{
+ "id": "losteria",
+ "domain": "restaurants",
+ "name": "L'Osteria",
+ "country": "DE",
+ "site": "https://losteria.de/",
+ "blurb": "L'Osteria: German-Italian chain known for pizza bigger than the plate and fresh pasta.",
+ "mode": "order",
+ "verified": "yes",
+ "note": "Every item and EUR price comes from the official Speisekarte PDF (lo_speisekarte_062026, June 2026 edition) hosted on losteria.net; the PDF was loaded and read on 1 Dec 2026. Prices are the German menu prices as printed. Accent #b3212b seen in the site CSS. Logo from Wikimedia Commons.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#b3212b",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#fdf0ef",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "serif",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "L'OSTERIA",
+  "image": "/brandlogos/losteria.svg"
+ },
+ "hero": {
+  "headline": "Pizza bigger than the plate",
+  "sub": "Italian pasta and pizza, freshly made.",
+  "cta": "Order now",
+  "cta2": "Find a restaurant"
+ },
+ "categories": [
+  {
+   "title": "Pasta (Speisekarte 06/2026)",
+   "items": [
+    {
+     "name": "Spaghetti Pomodoro e Basilico",
+     "price": "9,90 EUR",
+     "desc": "Tomato sauce, basil, onions, garlic.",
+     "v": true
+    },
+    {
+     "name": "Penne Arrabbiata",
+     "price": "11,50 EUR",
+     "desc": "Tomato sauce, parsley, garlic.",
+     "v": true
+    },
+    {
+     "name": "Spaghetti Aglio e Olio",
+     "price": "10,90 EUR",
+     "desc": "Cherry tomatoes, garlic, olive oil, parsley.",
+     "v": true
+    },
+    {
+     "name": "Maccheroncini Gorgonzola",
+     "price": "13,90 EUR",
+     "desc": "Gorgonzola, cream, Italian hard cheese, parsley.",
+     "v": true
+    },
+    {
+     "name": "Spaghetti Pesto Genovese",
+     "price": "13,50 EUR",
+     "desc": "Basil pesto, pine nuts, Italian hard cheese.",
+     "v": true
+    },
+    {
+     "name": "Spaghetti Carbonara",
+     "price": "14,50 EUR",
+     "desc": "Speck, cream, egg yolk, Italian hard cheese, parsley.",
+     "v": true
+    },
+    {
+     "name": "Lasagne",
+     "price": "14,90 EUR",
+     "desc": "Fine beef ragout with red wine, bechamel, cheese, mozzarella.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Pizza (Speisekarte 06/2026)",
+   "items": [
+    {
+     "name": "Margherita",
+     "price": "11,90 EUR",
+     "desc": "Mozzarella, basil.",
+     "v": true
+    },
+    {
+     "name": "Marinara",
+     "price": "10,50 EUR",
+     "desc": "Tomato sauce, cherry tomatoes, oregano, basil.",
+     "v": true
+    },
+    {
+     "name": "Prosciutto e Funghi",
+     "price": "15,50 EUR",
+     "desc": "Cheese, ham, mushrooms.",
+     "v": true
+    },
+    {
+     "name": "Quattro Formaggi",
+     "price": "15,90 EUR",
+     "desc": "Mozzarella, Edam, Gorgonzola, Italian hard cheese.",
+     "v": true
+    },
+    {
+     "name": "Braccio di Ferro",
+     "price": "14,50 EUR",
+     "desc": "Cheese, spinach, egg, garlic.",
+     "v": true
+    },
+    {
+     "name": "Rustica",
+     "price": "14,50 EUR",
+     "desc": "Mozzarella, fresh tomatoes, olives, onions, oregano.",
+     "v": true
+    },
+    {
+     "name": "Calzone",
+     "price": "15,90 EUR",
+     "desc": "Filled with cheese, ham, mushrooms, salami.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Antipasti (Speisekarte 06/2026)",
+   "items": [
+    {
+     "name": "Bruschetta",
+     "price": "7,90 EUR",
+     "desc": "Fresh tomatoes, garlic, basil.",
+     "v": true
+    },
+    {
+     "name": "Crema di Pomodoro",
+     "price": "5,90 EUR",
+     "desc": "Italian tomato soup with cream and basil.",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Germany and beyond",
+   "address": "Restaurants across Germany and in other European countries",
+   "hours": "See losteria.de for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "L'Osteria is a German-Italian restaurant chain serving pasta and its trademark oversized pizzas."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "full menu with EUR prices (official Speisekarte PDF, 06/2026)",
+    "url": "https://losteria.net/fileadmin/user_upload/speisekarten/lo_speisekarte_062026_400x267mm_DE__1_.pdf"
+   },
+   {
+    "what": "logo (Wikimedia Commons)",
+    "url": "https://commons.wikimedia.org/wiki/File:L%E2%80%99Osteria_logo.svg"
+   },
+   {
+    "what": "accent colour (site CSS)",
+    "url": "https://losteria.de/"
+   }
+  ],
+  "missing": [
+   "product photos",
+   "full location list"
+  ]
+ }
+}

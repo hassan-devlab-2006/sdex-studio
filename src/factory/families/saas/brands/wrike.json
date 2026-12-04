@@ -1,0 +1,427 @@
+{
+ "id": "wrike",
+ "family": "saas",
+ "domain": "productivity",
+ "kind": "projects",
+ "name": "Wrike",
+ "country": "United States",
+ "site": "https://www.wrike.com",
+ "blurb": "Wrike is the trusted work delivery platform for people and AI, with full control and clear accountability at every step.",
+ "verified": "yes",
+ "note": "Text, plans and templates from wrike.com, wrike.com/price and wrike.com/templates (rendered pages). Prices are the per user per month, billed annually prices the page shows.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#162136",
+  "mute": "#4a5568",
+  "line": "#e3e8f0",
+  "card": "#f2f5fa",
+  "accent": "#00e05c",
+  "accentFg": "#162136",
+  "navBg": "#ffffff",
+  "navInk": "#162136",
+  "heroBg": "#ffffff",
+  "heroInk": "#162136",
+  "radius": "12px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "btnRadius": "8px",
+  "fontFamily": "TT Norms Pro, Inter, system-ui, sans-serif",
+  "headFont": "TT Norms Pro, Inter, system-ui, sans-serif",
+  "headWeight": "600"
+ },
+ "logo": {
+  "text": "Wrike",
+  "image": "/brandlogos/wrike.svg"
+ },
+ "nav": [
+  {
+   "label": "Pricing",
+   "go": "pricing"
+  }
+ ],
+ "chrome": {
+  "primary": "Try Wrike for free",
+  "secondary": "Log in"
+ },
+ "hero": {
+  "headline": "Deliver work, powered by humans and agents",
+  "sub": "Wrike is the trusted work delivery platform for people and AI, with full control and clear accountability at every step.",
+  "cta": "Try Wrike for free",
+  "cta2": "Request a demo"
+ },
+ "library": {
+  "label": "Templates",
+  "singular": "template",
+  "useLabel": "Try Wrike for free",
+  "intro": "Wrike's templates make managing projects easier than ever."
+ },
+ "features": [
+  {
+   "title": "AI agents",
+   "body": "Build workflows with Wrike agents and let them handle your everyday tasks.",
+   "image": "/brandimg/wrike/feat-0.webp",
+   "v": true
+  },
+  {
+   "title": "Wrike Copilot",
+   "body": "Wrike Copilot answers questions, summarizes work, and keeps your team moving without the back-and-forth.",
+   "image": "/brandimg/wrike/feat-1.webp",
+   "v": true
+  },
+  {
+   "title": "Productivity features",
+   "body": "Dramatically increase output with built-in features that reduce clicks and creation time.",
+   "image": "/brandimg/wrike/feat-2.webp",
+   "v": true
+  },
+  {
+   "title": "AI insights",
+   "body": "Save hours of digging to find what you need. Wrike AI insights turn raw work data into clear, actionable intelligence.",
+   "image": "/brandimg/wrike/feat-3.webp",
+   "v": true
+  },
+  {
+   "title": "MCP Server",
+   "body": "Connect Wrike to your AI assistants and ramp up productivity securely with a single seamless experience.",
+   "image": "/brandimg/wrike/feat-4.webp",
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "name": "Free",
+   "price": "$0",
+   "per": "user/month",
+   "blurb": "Essential task management",
+   "feats": [
+    "Web, desktop, and mobile apps",
+    "Project & task management",
+    "Board view",
+    "Table view",
+    "Active task limitations apply"
+   ],
+   "cta": "Get started",
+   "v": true
+  },
+  {
+   "name": "Team",
+   "price": "$10",
+   "per": "user/month",
+   "blurb": "Intelligent project management",
+   "feats": [
+    "All of Free, plus:",
+    "2 to 15 users",
+    "AI Essentials",
+    "Shareable dashboard",
+    "Interactive Gantt charts",
+    "Custom fields and workflows"
+   ],
+   "cta": "Try for free",
+   "v": true
+  },
+  {
+   "name": "Business",
+   "price": "$25",
+   "per": "user/month",
+   "blurb": "Customizable platform to manage your workflows",
+   "badge": "MOST POPULAR",
+   "feats": [
+    "All of Team, plus:",
+    "5 to 200 users",
+    "AI Elite features",
+    "Templatize your work",
+    "Standard integration",
+    "Resource and capacity planning",
+    "Workflow customizations"
+   ],
+   "cta": "Try for free",
+   "v": true
+  },
+  {
+   "name": "Pinnacle",
+   "price": "",
+   "per": "Contact us",
+   "blurb": "Built for complex workflows",
+   "feats": [
+    "All of Business, plus:",
+    "AI Elite features",
+    "Advanced resource and capacity planning",
+    "Budgeting (track financials)",
+    "Advanced reporting and BI",
+    "Single sign-on SSO",
+    "Advanced security and compliance",
+    "Wrike Datahub (10K records)"
+   ],
+   "cta": "Contact us",
+   "v": true
+  },
+  {
+   "name": "Apex",
+   "price": "",
+   "per": "Contact us",
+   "blurb": "Powering human and AI-led enterprise workflows",
+   "feats": [
+    "All of Pinnacle, plus:",
+    "AI Elite features",
+    "Unlimited Whiteboards",
+    "Integrations and automations with Wrike Integrate",
+    "Bi-directional integrations with third-party solutions with Wrike Sync",
+    "Wrike Datahub (30M records)"
+   ],
+   "cta": "Contact us",
+   "v": true
+  }
+ ],
+ "categories": [
+  {
+   "title": "Project Management",
+   "items": [
+    {
+     "name": "Manufacturing Template",
+     "desc": "Wrike’s manufacturing template offers users a simple way to customize their supply chain management and production line installation processes to evaluate project performance.",
+     "image": "/brandimg/wrike/01-manufacturing-template.webp",
+     "v": true
+    },
+    {
+     "name": "Retail Trade Template",
+     "desc": "Wrike’s retail trade template helps users manage e-commerce projects and create custom internal processes and workflows for various team members.",
+     "image": "/brandimg/wrike/02-retail-trade-template.webp",
+     "v": true
+    },
+    {
+     "name": "Merger and Acquisition",
+     "desc": "Your guide to building out our template for M&A teams to organize, streamline, and visualize merger and acquisition strategies, objectives, theses, and criteria from day one.",
+     "image": "/brandimg/wrike/03-merger-and-acquisition.webp",
+     "v": true
+    },
+    {
+     "name": "Action Plan",
+     "desc": "Kick-start your projects with this strategic action plan template. Organize your project tasks into separate folders, visualize your timeline with Gantt charts, and monitor progress with personal and shared team dashboards. Put plans into action with Wrike.",
+     "image": "/brandimg/wrike/04-action-plan.webp",
+     "v": true
+    },
+    {
+     "name": "Business Goals",
+     "desc": "Use Wrike’s business goals template to prioritize your company’s unique objectives. Create clear targets for your teams and implement strategy across multiple departments.",
+     "image": "/brandimg/wrike/05-business-goals.webp",
+     "v": true
+    },
+    {
+     "name": "Business Process Management",
+     "desc": "Review, improve, and monitor business processes with Wrike. Use the business process management template to optimize and adjust your operations.",
+     "image": "/brandimg/wrike/06-business-process-management.webp",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Marketing",
+   "items": [
+    {
+     "name": "Competitor Analysis Template",
+     "desc": "Establish your business above the competition with this competitive analysis template. Group your competitors by type, use a table to compare features, and create a competitive intel repository that multiple teams can access.",
+     "image": "/brandimg/wrike/07-competitor-analysis-template.webp",
+     "v": true
+    },
+    {
+     "name": "Content Operations",
+     "desc": "Level up your marketing team’s progress with Wrike’s content operations template. Streamline incoming requests from other departments, tailor team workflows, and visualize editorial calendars — all in one place.",
+     "image": "/brandimg/wrike/08-content-operations.webp",
+     "v": true
+    },
+    {
+     "name": "Editorial Calendar Template",
+     "desc": "A editorial calendar template is a critical tool for releasing content on a regular basis. This free content calendar template will help your team manage your content production schedule with ease.",
+     "image": "/brandimg/wrike/09-editorial-calendar-template.webp",
+     "v": true
+    },
+    {
+     "name": "Event Management",
+     "desc": "Managing events is easy with Wrike. Use our event planning template to break down each stage, assign tasks with deadlines, and track progress for every step of your timeline.",
+     "image": "/brandimg/wrike/10-event-management.webp",
+     "v": true
+    },
+    {
+     "name": "Go-to-Market",
+     "desc": "Ready to launch your new product? Simplify the process with Wrike’s go-to-market strategy template. Use it to align your marketing teams and give your product the best chance of success.",
+     "image": "/brandimg/wrike/11-go-to-market.webp",
+     "v": true
+    },
+    {
+     "name": "Marketing Calendar",
+     "desc": "Plan a comprehensive marketing activity schedule with this marketing calendar template. Keep your tasks and team organized with Wrike.",
+     "image": "/brandimg/wrike/12-marketing-calendar.webp",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Creative",
+   "items": [
+    {
+     "name": "Creative Asset Management",
+     "desc": "Does your business need an effective way of storing and managing creative assets? Stay on top of your designs and maintain brand consistency with this template.",
+     "image": "/brandimg/wrike/13-creative-asset-management.webp",
+     "v": true
+    },
+    {
+     "name": "Creative Asset Proofing and Approvals",
+     "desc": "Streamline your creative operations workflow with the Incoming Proofing and Approvals template. Use request forms to manage work intake, get contextual feedback with our markup tool, and manage progress with boards.",
+     "image": "/brandimg/wrike/14-creative-asset-proofing-and-approvals.webp",
+     "v": true
+    },
+    {
+     "name": "Creative Brief Template",
+     "desc": "A digital creative brief template for defining goals, establishing scope, setting expectations, and starting creative projects off on the right foot.",
+     "image": "/brandimg/wrike/15-creative-brief-template.webp",
+     "v": true
+    },
+    {
+     "name": "Creative Request Form",
+     "desc": "Organize your workload and keep your inbox clear of emails requesting your creative expertise. Our creative request form template can be tailored to your unique way of working and help you prioritize tasks.",
+     "image": "/brandimg/wrike/16-creative-request-form.webp",
+     "v": true
+    },
+    {
+     "name": "Motion Graphics Project Template",
+     "desc": "Start your motion graphics project with a comprehensive creative brief, store and share file versions in the cloud for easy access, and solicit in-context feedback with powerful proofing and approval tools.",
+     "image": "/brandimg/wrike/17-motion-graphics-project-template.webp",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Agile Teams",
+   "items": [
+    {
+     "name": "Software Development Template",
+     "desc": "From outlining epics and plotting user stories to troubleshooting bugs, Wrike’s software template provides a comprehensive framework for developers and programmers.",
+     "image": "/brandimg/wrike/18-software-development-template.webp",
+     "v": true
+    },
+    {
+     "name": "Actionable Meeting Notes Template",
+     "desc": "This meeting takeaways template has actionable items, so you can easily assign tasks and monitor their progress. With Wrike, you can ensure the time you spend in meetings is valuable.",
+     "image": "/brandimg/wrike/19-actionable-meeting-notes-template.webp",
+     "v": true
+    },
+    {
+     "name": "Agile Teamwork",
+     "desc": "This Agile teamwork template will help you structure your sprints, collect Scrum notes, and work through your backlog to deliver impressive results every time.",
+     "image": "/brandimg/wrike/20-agile-teamwork.webp",
+     "v": true
+    },
+    {
+     "name": "Kanban Project",
+     "desc": "Practice Kanban-style agile project management with Wrike. Visually manage your project with boards, limit the amount of work in progress, focus on the flow, and improve your process as you go.",
+     "image": "/brandimg/wrike/21-kanban-project.webp",
+     "v": true
+    },
+    {
+     "name": "Sprint Planning Template",
+     "desc": "Structure your iteration cycles and provide your Agile team with focused objectives using this sprint planning template.",
+     "image": "/brandimg/wrike/22-sprint-planning-template.webp",
+     "v": true
+    },
+    {
+     "name": "Sprint Retrospective",
+     "desc": "Wrike’s sprint retrospective template is the perfect tool for Agile scrum or scrum-based projects. Use it to manage your retrospectives and improve the quality of your project work.",
+     "image": "/brandimg/wrike/23-sprint-retrospective.webp",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "title": "Product management",
+   "body": "Centralize communications. Design custom fields for your workspace. Create team-specific workflows.",
+   "image": "/brandimg/wrike/res-0.webp"
+  },
+  {
+   "title": "Marketing and creative",
+   "body": "Manage cross-functional campaigns. Streamline asset requests. Visualize team workloads.",
+   "image": "/brandimg/wrike/res-1.webp"
+  },
+  {
+   "title": "Professional services",
+   "body": "Consolidate projects and clients. Track billable hours. Monitor budgets and resources.",
+   "image": "/brandimg/wrike/res-2.webp"
+  },
+  {
+   "title": "Project management",
+   "body": "Align strategy and OKRs. Execute projects and programs. Standardize processes.",
+   "image": "/brandimg/wrike/res-3.webp"
+  },
+  {
+   "title": "IT and engineering",
+   "body": "Streamline IT and engineering ops. Automate service requests. Deliver results with momentum.",
+   "image": "/brandimg/wrike/res-4.webp"
+  },
+  {
+   "title": "Operations",
+   "body": "Accelerate approvals. Standardize workflows with templates. Automate repetitive tasks.",
+   "image": "/brandimg/wrike/res-5.webp"
+  }
+ ],
+ "faq": [],
+ "about": {
+  "title": "Wrike",
+  "body": "Wrike is the trusted work delivery platform for people and AI."
+ },
+ "signup": {
+  "title": "Try Wrike for free",
+  "cta": "Try Wrike for free"
+ },
+ "statement": {
+  "title": "Your work needs more than a task manager",
+  "body": "Wrike gives humans and agents the context, control, and collaboration needed to see work through to completion."
+ },
+ "homeTitles": {
+  "features": "Do 10x more. Burn out less.",
+  "resources": "Every team has work that agents can handle"
+ },
+ "closing": {
+  "title": "Your most important work deserves more than hype."
+ },
+ "sections": [
+  "features",
+  "statement",
+  "resources",
+  "cta"
+ ],
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://www.wrike.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://www.wrike.com/price/"
+   },
+   {
+    "what": "templates",
+    "url": "https://www.wrike.com/templates/"
+   },
+   {
+    "what": "logo",
+    "url": "https://www.wrike.com/tp/storage/uploads/ea10c069-f31a-4c6f-ad2e-8e5998be5a95/wrike-website-logo-light.svg (header logo, paths unmodified, only the empty margin of the viewBox cropped)"
+   },
+   {
+    "what": "style",
+    "url": "https://www.wrike.com/ computed styles: page white, headings #162136, CTA green #00e05c with #162136 text, button radius 8px, card #f2f5fa, font TT Norms Pro 600 headings"
+   }
+  ],
+  "missing": [
+   "nav Products, Solutions, Enterprise and the Resources menu: no matching screen, labels hidden",
+   "header Contact Sales button: no screen",
+   "font: TT Norms Pro is commercial, no file shipped, Inter used as the next font",
+   "hero product mockup and light gradient: not used",
+   "home tabs block (Ideate, Plan, Deliver, Report, Evolve), Collaborate banner, integrations carousel, customer testimonial videos: not modelled",
+   "templates in other categories (Operations, IT, Professional Services, In-app) and templates beyond the first 6 per category: not used",
+   "Wrike Free plan card image and Apex NEW! tag: not used"
+  ]
+ }
+}

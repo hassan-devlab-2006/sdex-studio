@@ -1,0 +1,558 @@
+{
+ "id": "redrow",
+ "family": "booking",
+ "kind": "property",
+ "name": "Redrow",
+ "country": "United Kingdom",
+ "site": "https://www.redrow.co.uk/",
+ "blurb": "With Redrow, you'll always find a high quality new build home near you, in a place where you'd really like to live.",
+ "verified": "yes",
+ "note": "Developments, prices and photos from redrow.co.uk.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#333333",
+  "mute": "#6a6a6a",
+  "line": "#e3e3e3",
+  "card": "#f6f4f4",
+  "accent": "#ca0928",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#333333",
+  "heroBg": "#f6f4f4",
+  "heroInk": "#333333",
+  "radius": "24px",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Montserrat, system-ui, sans-serif"
+ },
+ "logo": {
+  "text": "Redrow",
+  "image": "/brandlogos/redrow.png"
+ },
+ "nav": [
+  {
+   "label": "Find a new home",
+   "go": "results"
+  },
+  {
+   "label": "Our Redrow homes",
+   "go": "places"
+  },
+  {
+   "label": "Buying with Redrow",
+   "go": "offers"
+  },
+  {
+   "label": "Discover Redrow",
+   "go": "about"
+  },
+  {
+   "label": "Guides & Inspiration",
+   "go": "help"
+  }
+ ],
+ "promo": "Named Large Housebuilder of the Year 2026",
+ "hero": {
+  "eyebrow": "Redrow",
+  "headline": "Discover premium new homes",
+  "sub": "With Redrow, you'll always find a high quality new build home near you, in a place where you'd really like to live.",
+  "cta": "Search for homes",
+  "cta2": "Buying with Redrow",
+  "image": "/brandimg/redrow/hero.webp"
+ },
+ "homeSections": [
+  "listings",
+  "search",
+  "story",
+  "offers"
+ ],
+ "labels": {
+  "noun": "home",
+  "placeCta": "View development",
+  "continueCta": "Book an appointment",
+  "placesLabel": "Location",
+  "nightsLabel": "Bedrooms",
+  "guestsLabel": "Price range",
+  "stayTitle": "Book an appointment",
+  "hotelLabel": "Development",
+  "unitLabel": "Collection",
+  "unitHint": "Choose on the development page",
+  "stayLabel": "Bedrooms",
+  "arriveLabel": "Appointment time",
+  "arriveTitle": "Appointment time",
+  "guestTitle": "Your details",
+  "addonsLabel": "Your enquiry",
+  "addonsTotal": "Total"
+ },
+ "search": {
+  "title": "Find your new home",
+  "fields": [
+   {
+    "label": "Location",
+    "placeholder": "Enter a location or postcode",
+    "bind": "place"
+   }
+  ],
+  "places": [
+   "Leeds",
+   "Cardiff",
+   "Exeter",
+   "Worcester"
+  ],
+  "nights": [
+   "Any"
+  ],
+  "guests": [
+   "Any"
+  ],
+  "cta": "Search for homes"
+ },
+ "filters": [
+  {
+   "label": "Two-Bedroom Homes",
+   "flag": "two"
+  }
+ ],
+ "listings": {
+  "title": "Discover premium new homes",
+  "sub": "Award-winning homes",
+  "items": [
+   {
+    "id": "centurion_fields",
+    "name": "Centurion Fields, Leeds",
+    "area": "Leeds, West Yorkshire",
+    "address": "Manston Lane, Leeds, West Yorkshire, LS15 8ST",
+    "phone": "01135370066",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£285,000",
+    "per": "Prices from",
+    "tags": [
+     "2, 3 and 4 bedroom homes",
+     "Deposit Boost",
+     "Part Exchange"
+    ],
+    "lacks": [],
+    "about": "Discover available new homes in Leeds, West Yorkshire at Redrow. Book your appointment today",
+    "policy": "Prices from £285,000 to £545,000.",
+    "images": [
+     "/brandimg/redrow/centurion-fields-1.webp",
+     "/brandimg/redrow/centurion-fields-2.webp",
+     "/brandimg/redrow/centurion-fields-3.webp"
+    ],
+    "image": "/brandimg/redrow/centurion-fields-1.webp",
+    "v": true
+   },
+   {
+    "id": "royal_gardens",
+    "name": "Royal Gardens, Worcester",
+    "area": "Worcester, Worcestershire",
+    "address": "Bromyard Road, Worcester, Worcestershire, WR2 5TT",
+    "phone": "01905814767",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£260,000",
+    "per": "Prices from",
+    "tags": [
+     "2, 3, 4 and 5 bedroom homes",
+     "Part Exchange",
+     "Movemaker"
+    ],
+    "lacks": [],
+    "about": "Discover available new homes in Worcester, Worcestershire at Redrow. Book your appointment today",
+    "policy": "Prices from £260,000 to £668,000.",
+    "images": [
+     "/brandimg/redrow/royal-gardens-1.webp",
+     "/brandimg/redrow/royal-gardens-2.webp",
+     "/brandimg/redrow/royal-gardens-3.webp"
+    ],
+    "image": "/brandimg/redrow/royal-gardens-1.webp",
+    "v": true
+   },
+   {
+    "id": "de_clare_gardens",
+    "name": "De Clare Gardens",
+    "area": "Hendredenny, Caerphilly",
+    "address": "Ffordd Y Dderwen, Hendredenny, Caerphilly, CF83 2WA",
+    "phone": "02921684127",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£249,000",
+    "per": "Prices from",
+    "tags": [
+     "2 and 4 bedroom homes",
+     "Help to Buy - Wales"
+    ],
+    "lacks": [],
+    "about": "Discover available new homes in Caerphilly, Caerphilly at Redrow. Book your appointment today",
+    "policy": "Prices from £249,000 to £408,000.",
+    "images": [
+     "/brandimg/redrow/de-clare-gardens-1.webp",
+     "/brandimg/redrow/de-clare-gardens-2.webp",
+     "/brandimg/redrow/de-clare-gardens-3.webp"
+    ],
+    "image": "/brandimg/redrow/de-clare-gardens-1.webp",
+    "v": true
+   },
+   {
+    "id": "imperial_park",
+    "name": "Imperial Park",
+    "area": "Ilkley, West Yorkshire",
+    "address": "Ilkley Road, Burley In Wharfedale, Ilkley, West Yorkshire, LS29 7HR",
+    "phone": "01943661164",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£750,000",
+    "per": "Prices from",
+    "tags": [
+     "4 and 5 bedroom homes",
+     "Movemaker",
+     "Move in for Christmas"
+    ],
+    "lacks": [
+     "two"
+    ],
+    "about": "Discover available new homes in Ilkley, West Yorkshire at Redrow. Book your appointment today",
+    "policy": "Prices from £750,000 to £1,035,000.",
+    "images": [
+     "/brandimg/redrow/imperial-park-1.webp",
+     "/brandimg/redrow/imperial-park-2.webp",
+     "/brandimg/redrow/imperial-park-3.webp"
+    ],
+    "image": "/brandimg/redrow/imperial-park-1.webp",
+    "v": true
+   },
+   {
+    "id": "st_michaels_meadow",
+    "name": "St Michael's Meadow",
+    "area": "Exeter, Devon",
+    "address": "3 Fawcett Way, Exeter, Devon, EX2 8NE",
+    "phone": "01392914874",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£460,000",
+    "per": "Prices from",
+    "tags": [
+     "4 bedroom homes",
+     "Part Exchange",
+     "Deposit Contribution"
+    ],
+    "lacks": [
+     "two"
+    ],
+    "about": "Discover available new homes in Exeter, Devon at Redrow. Book your appointment today",
+    "policy": "Prices from £460,000 to £715,000.",
+    "images": [
+     "/brandimg/redrow/st-michaels-meadow-1.webp",
+     "/brandimg/redrow/st-michaels-meadow-2.webp",
+     "/brandimg/redrow/st-michaels-meadow-3.webp"
+    ],
+    "image": "/brandimg/redrow/st-michaels-meadow-1.webp",
+    "v": true
+   },
+   {
+    "id": "tabley_park",
+    "name": "Tabley Park, Knutsford",
+    "area": "Knutsford, Cheshire",
+    "address": "Northwich Road, Knutsford, Cheshire, WA16 0GQ",
+    "phone": "01565318146",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£1,210,000",
+    "per": "Prices from",
+    "tags": [
+     "5 bedroom homes",
+     "Readymade homes available"
+    ],
+    "lacks": [
+     "two"
+    ],
+    "about": "Discover available new homes in Knutsford, Cheshire at Redrow. Book your appointment today",
+    "policy": "Prices from £1,210,000 to £1,310,000.",
+    "images": [
+     "/brandimg/redrow/tabley-park-1.webp",
+     "/brandimg/redrow/tabley-park-2.webp",
+     "/brandimg/redrow/tabley-park-3.webp"
+    ],
+    "image": "/brandimg/redrow/tabley-park-1.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "Schemes to help you move",
+  "sub": "A range of schemes designed to help you move.",
+  "items": [
+   {
+    "id": "part_exchange",
+    "name": "Part Exchange",
+    "desc": "Part Exchanging your home for a new Redrow home means a faster and easier move with no estate agent fees or nasty surprises.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "v": true
+   },
+   {
+    "id": "movemaker",
+    "name": "Movemaker",
+    "desc": "Learn all about the Movemaker scheme - a scheme designed to help make selling and moving easier and covers part of your estate agent fees.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "v": true
+   },
+   {
+    "id": "deposit_boost",
+    "name": "Deposit Boost",
+    "desc": "You could receive an extra 5% towards your deposit from us.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "v": true
+   },
+   {
+    "id": "readymade_homes",
+    "name": "Readymade Homes",
+    "desc": "Redrow Readymade homes are ready and waiting for you to move in, an easy move without the hassle.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "v": true
+   }
+  ]
+ },
+ "extras": {
+  "title": "Luxury living. Economy bills",
+  "sub": "Energy-efficient homes.",
+  "items": [
+   {
+    "name": "Fabric First",
+    "price": "",
+    "desc": "Our ‘Fabric First’ approach means energy efficiency is built into the fabric of your new Redrow home, using advanced insulation, efficient heating systems and high-quality doors and windows.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Book an appointment",
+  "sub": "Your details.",
+  "arrivals": [
+   "09:00",
+   "11:00",
+   "13:00",
+   "15:00",
+   "17:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Appointment requested",
+  "sub": "Redrow will be in touch to arrange your appointment."
+ },
+ "offers": {
+  "title": "Buying with Redrow",
+  "items": [
+   {
+    "title": "Part Exchange",
+    "body": "Part Exchanging your home for a new Redrow home means a faster and easier move with no estate agent fees or nasty surprises.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Movemaker",
+    "body": "Learn all about the Movemaker scheme - a scheme designed to help make selling and moving easier and covers part of your estate agent fees.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Deposit Boost",
+    "body": "You could receive an extra 5% towards your deposit from us.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Readymade Homes",
+    "body": "Redrow Readymade homes are ready and waiting for you to move in, an easy move without the hassle.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Tailored Moving Support",
+    "body": "Whether you’re looking to move quickly and need support with your selling fees or a first time buyer looking for a contribution to your deposit, Redrow can help.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Your First Home",
+    "body": "More support will soon be available for first time buyers in England, following the announcement of a new Government-backed equity loan scheme.",
+    "cta": "Find out more",
+    "go": "results"
+   }
+  ]
+ },
+ "places": {
+  "title": "Our Redrow homes",
+  "items": [
+   {
+    "id": "centurion_fields",
+    "name": "Centurion Fields, Leeds",
+    "address": "Manston Lane, Leeds, West Yorkshire, LS15 8ST",
+    "meta": "Leeds, West Yorkshire"
+   },
+   {
+    "id": "royal_gardens",
+    "name": "Royal Gardens, Worcester",
+    "address": "Bromyard Road, Worcester, Worcestershire, WR2 5TT",
+    "meta": "Worcester, Worcestershire"
+   },
+   {
+    "id": "de_clare_gardens",
+    "name": "De Clare Gardens",
+    "address": "Ffordd Y Dderwen, Hendredenny, Caerphilly, CF83 2WA",
+    "meta": "Hendredenny, Caerphilly"
+   },
+   {
+    "id": "imperial_park",
+    "name": "Imperial Park",
+    "address": "Ilkley Road, Burley In Wharfedale, Ilkley, West Yorkshire, LS29 7HR",
+    "meta": "Ilkley, West Yorkshire"
+   },
+   {
+    "id": "st_michaels_meadow",
+    "name": "St Michael's Meadow",
+    "address": "3 Fawcett Way, Exeter, Devon, EX2 8NE",
+    "meta": "Exeter, Devon"
+   },
+   {
+    "id": "tabley_park",
+    "name": "Tabley Park, Knutsford",
+    "address": "Northwich Road, Knutsford, Cheshire, WA16 0GQ",
+    "meta": "Knutsford, Cheshire"
+   }
+  ]
+ },
+ "help": {
+  "title": "Guides & Inspiration",
+  "items": [
+   {
+    "q": "10 Signs It's Time to Move Home",
+    "a": "Read the Redrow guides and inspiration articles on moving to a new build home."
+   },
+   {
+    "q": "First Time Buyer Benefits Explained",
+    "a": "Redrow explains the schemes that help first time buyers, including Your First Home."
+   }
+  ]
+ },
+ "about": {
+  "title": "Discover Redrow",
+  "body": "From a great collection of characterful homes to a range of schemes designed to help you move, it’s easy to see why a new Redrow home could be the right choice for you.",
+  "points": [
+   "Named Large Housebuilder of the Year 2026",
+   "Where timeless homes meet modern lifestyle",
+   "Luxury living. Economy bills",
+   "Heritage Collection"
+  ],
+  "image": "/brandimg/redrow/royal-gardens-3.webp"
+ },
+ "account": {
+  "title": "Login",
+  "sub": "Log in to your Redrow account."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "homepage copy, nav and logo",
+    "url": "https://www.redrow.co.uk/"
+   },
+   {
+    "what": "font and colour: computed styles on the home page: body and headings Redrow (proprietary), text #333333, accent red #ca0928, white header. Montserrat stands in.",
+    "url": "https://www.redrow.co.uk/"
+   },
+   {
+    "what": "development page: Centurion Fields, Leeds",
+    "url": "https://www.redrow.co.uk/new-homes/devr162722-centurion-fields-leeds/"
+   },
+   {
+    "what": "development page: Royal Gardens, Worcester",
+    "url": "https://www.redrow.co.uk/new-homes/devr082785-royal-gardens-worcester/"
+   },
+   {
+    "what": "development page: De Clare Gardens",
+    "url": "https://www.redrow.co.uk/new-homes/devr152597-de-clare-gardens/"
+   },
+   {
+    "what": "development page: Imperial Park",
+    "url": "https://www.redrow.co.uk/new-homes/devr162853-imperial-park/"
+   },
+   {
+    "what": "development page: St Michael's Meadow",
+    "url": "https://www.redrow.co.uk/new-homes/devr242735-st-michael's-meadow/"
+   },
+   {
+    "what": "development page: Tabley Park, Knutsford",
+    "url": "https://www.redrow.co.uk/new-homes/devr022673-tabley-park-knutsford/"
+   },
+   {
+    "what": "scheme page: Part Exchange",
+    "url": "https://www.redrow.co.uk/buying-with-redrow/part-exchange/"
+   },
+   {
+    "what": "scheme page: Movemaker",
+    "url": "https://www.redrow.co.uk/buying-with-redrow/movemaker/"
+   },
+   {
+    "what": "scheme page: Deposit Boost",
+    "url": "https://www.redrow.co.uk/buying-with-redrow/deposit-boost/"
+   },
+   {
+    "what": "scheme page: Readymade Homes",
+    "url": "https://www.redrow.co.uk/buying-with-redrow/readymade-homes/"
+   },
+   {
+    "what": "scheme page: Tailored Moving Support",
+    "url": "https://www.redrow.co.uk/buying-with-redrow/tailored-moving-support/"
+   },
+   {
+    "what": "scheme page: Your First Home",
+    "url": "https://www.redrow.co.uk/buying-with-redrow/your-first-home-equity-loan-scheme/"
+   },
+   {
+    "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/redrow: Montserrat 400/500/600/700 (stand-in for Redrow)",
+    "url": "https://fontsource.org/"
+   }
+  ],
+  "missing": [
+   "Redrow (proprietary face): no files shipped, Montserrat is next in the stack"
+  ]
+ }
+}

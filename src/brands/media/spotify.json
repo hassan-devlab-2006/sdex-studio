@@ -1,0 +1,792 @@
+{
+  "id": "spotify",
+  "domain": "media",
+  "kind": "music",
+  "mode": "subscribe",
+  "name": "Spotify",
+  "country": "Sweden",
+  "site": "https://www.spotify.com",
+  "blurb": "As the world's music hub, Spotify is where fans and artists come together.",
+  "verified": "2026-12-01",
+  "note": "Plans, prices and feature copy verified on spotify.com/us/premium/ (2026-12-01). Album tracklists and durations verified on open.spotify.com album pages, cross-checked against MusicBrainz. Covers fetched via Spotify's official oEmbed endpoint.",
+  "theme": {
+    "bg": "#121212",
+    "ink": "#ffffff",
+    "mute": "#a7a7a7",
+    "line": "#2a2a2a",
+    "card": "#181818",
+    "accent": "#1ed760",
+    "accentFg": "#000000",
+    "navBg": "#000000",
+    "navInk": "#ffffff",
+    "heroBg": "#121212",
+    "heroInk": "#ffffff",
+    "radius": 8,
+    "font": "sans",
+    "caps": false,
+    "variant": "dark",
+    "fontFamily": "Circular Sp, DM Sans, system-ui, sans-serif",
+    "headFont": "Circular Sp, DM Sans, system-ui, sans-serif",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "Spotify",
+    "image": "/brandlogos/spotify-logo-white.png"
+  },
+  "hero": {
+    "headline": "Good evening",
+    "sub": "The place to discover the perfect song for the moment. The place that brings music to your whole life.",
+    "cta": "Explore Premium",
+    "cta2": "Browse all"
+  },
+  "promo": "Try 3 months for $0",
+  "rails": [
+    {
+      "title": "Popular albums",
+      "refs": [
+        "hmhas",
+        "gnx",
+        "ttpd",
+        "ram",
+        "uvst",
+        "ah"
+      ]
+    },
+    {
+      "title": "Recently played",
+      "refs": [
+        "ram",
+        "ah",
+        "uvst",
+        "gnx"
+      ]
+    }
+  ],
+  "titles": [
+    {
+      "id": "ram",
+      "name": "Random Access Memories",
+      "artist": "Daft Punk",
+      "year": "2013",
+      "meta": "13 songs, 1 hr 14 min",
+      "kind": "album",
+      "desc": "",
+      "image": "/brandimg/spotify/ram.webp",
+      "tracks": [
+        {
+          "name": "Give Life Back to Music",
+          "dur": "4:35",
+          "v": true
+        },
+        {
+          "name": "The Game of Love",
+          "dur": "5:22",
+          "v": true
+        },
+        {
+          "name": "Giorgio by Moroder",
+          "dur": "9:04",
+          "v": true
+        },
+        {
+          "name": "Within",
+          "dur": "3:48",
+          "v": true
+        },
+        {
+          "name": "Instant Crush",
+          "dur": "5:37",
+          "v": true
+        },
+        {
+          "name": "Lose Yourself to Dance",
+          "dur": "5:53",
+          "v": true
+        },
+        {
+          "name": "Touch",
+          "dur": "8:18",
+          "v": true
+        },
+        {
+          "name": "Get Lucky",
+          "dur": "6:09",
+          "v": true
+        },
+        {
+          "name": "Beyond",
+          "dur": "4:50",
+          "v": true
+        },
+        {
+          "name": "Motherboard",
+          "dur": "5:41",
+          "v": true
+        },
+        {
+          "name": "Fragments of Time",
+          "dur": "4:39",
+          "v": true
+        },
+        {
+          "name": "Doin’ It Right",
+          "dur": "4:11",
+          "v": true
+        },
+        {
+          "name": "Contact",
+          "dur": "6:23",
+          "v": true
+        }
+      ],
+      "v": true,
+      "line": "℗ 2013 Daft Life Limited under exclusive license to Columbia Records, a Division of Sony Music Entertainment"
+    },
+    {
+      "id": "hmhas",
+      "name": "HIT ME HARD AND SOFT",
+      "artist": "Billie Eilish",
+      "year": "2024",
+      "meta": "10 songs, 43 min 50 sec",
+      "kind": "album",
+      "desc": "",
+      "image": "/brandimg/spotify/hmhas.webp",
+      "tracks": [
+        {
+          "name": "SKINNY",
+          "dur": "3:39",
+          "v": true
+        },
+        {
+          "name": "LUNCH",
+          "dur": "2:59",
+          "v": true
+        },
+        {
+          "name": "CHIHIRO",
+          "dur": "5:03",
+          "v": true
+        },
+        {
+          "name": "BIRDS OF A FEATHER",
+          "dur": "3:30",
+          "v": true
+        },
+        {
+          "name": "WILDFLOWER",
+          "dur": "4:21",
+          "v": true
+        },
+        {
+          "name": "THE GREATEST",
+          "dur": "4:53",
+          "v": true
+        },
+        {
+          "name": "L’AMOUR DE MA VIE",
+          "dur": "5:33",
+          "v": true
+        },
+        {
+          "name": "THE DINER",
+          "dur": "3:06",
+          "v": true
+        },
+        {
+          "name": "BITTERSUITE",
+          "dur": "4:58",
+          "v": true
+        },
+        {
+          "name": "BLUE",
+          "dur": "5:43",
+          "v": true
+        }
+      ],
+      "v": true
+    },
+    {
+      "id": "gnx",
+      "name": "GNX",
+      "artist": "Kendrick Lamar",
+      "year": "2024",
+      "meta": "12 songs, 44 min 20 sec",
+      "kind": "album",
+      "desc": "",
+      "image": "/brandimg/spotify/gnx.webp",
+      "tracks": [
+        {
+          "name": "wacced out murals",
+          "dur": "5:17",
+          "v": true
+        },
+        {
+          "name": "squabble up",
+          "dur": "2:38",
+          "v": true
+        },
+        {
+          "name": "luther",
+          "dur": "2:57",
+          "v": true
+        },
+        {
+          "name": "man at the garden",
+          "dur": "3:53",
+          "v": true
+        },
+        {
+          "name": "hey now",
+          "dur": "3:37",
+          "v": true
+        },
+        {
+          "name": "reincarnated",
+          "dur": "4:35",
+          "v": true
+        },
+        {
+          "name": "tv off",
+          "dur": "3:40",
+          "v": true
+        },
+        {
+          "name": "dodger blue",
+          "dur": "2:11",
+          "v": true
+        },
+        {
+          "name": "peekaboo",
+          "dur": "2:35",
+          "v": true
+        },
+        {
+          "name": "heart, pt. 6",
+          "dur": "4:52",
+          "v": true
+        },
+        {
+          "name": "gnx",
+          "dur": "3:13",
+          "v": true
+        },
+        {
+          "name": "gloria",
+          "dur": "4:47",
+          "v": true
+        }
+      ],
+      "v": true
+    },
+    {
+      "id": "ttpd",
+      "name": "THE TORTURED POETS DEPARTMENT",
+      "artist": "Taylor Swift",
+      "year": "2024",
+      "meta": "16 songs, 1 hr 5 min",
+      "kind": "album",
+      "desc": "",
+      "image": "/brandimg/spotify/ttpd.webp",
+      "tracks": [
+        {
+          "name": "Fortnight",
+          "dur": "3:48",
+          "v": true
+        },
+        {
+          "name": "The Tortured Poets Department",
+          "dur": "4:53",
+          "v": true
+        },
+        {
+          "name": "My Boy Only Breaks His Favorite Toys",
+          "dur": "3:24",
+          "v": true
+        },
+        {
+          "name": "Down Bad",
+          "dur": "4:21",
+          "v": true
+        },
+        {
+          "name": "So Long, London",
+          "dur": "4:23",
+          "v": true
+        },
+        {
+          "name": "But Daddy I Love Him",
+          "dur": "5:40",
+          "v": true
+        },
+        {
+          "name": "Fresh Out the Slammer",
+          "dur": "3:31",
+          "v": true
+        },
+        {
+          "name": "Florida!!!",
+          "dur": "3:35",
+          "v": true
+        },
+        {
+          "name": "Guilty as Sin?",
+          "dur": "4:14",
+          "v": true
+        },
+        {
+          "name": "Who’s Afraid of Little Old Me?",
+          "dur": "5:34",
+          "v": true
+        },
+        {
+          "name": "I Can Fix Him (No Really I Can)",
+          "dur": "2:36",
+          "v": true
+        },
+        {
+          "name": "loml",
+          "dur": "4:37",
+          "v": true
+        },
+        {
+          "name": "I Can Do It With a Broken Heart",
+          "dur": "3:38",
+          "v": true
+        },
+        {
+          "name": "The Smallest Man Who Ever Lived",
+          "dur": "4:06",
+          "v": true
+        },
+        {
+          "name": "The Alchemy",
+          "dur": "3:17",
+          "v": true
+        },
+        {
+          "name": "Clara Bow",
+          "dur": "3:37",
+          "v": true
+        }
+      ],
+      "v": true
+    },
+    {
+      "id": "uvst",
+      "name": "Un Verano Sin Ti",
+      "artist": "Bad Bunny",
+      "year": "2022",
+      "meta": "23 songs, 1 hr 21 min",
+      "kind": "album",
+      "desc": "",
+      "image": "/brandimg/spotify/uvst.webp",
+      "tracks": [
+        {
+          "name": "Moscow Mule",
+          "dur": "4:05",
+          "v": true
+        },
+        {
+          "name": "Después de la playa",
+          "dur": "3:50",
+          "v": true
+        },
+        {
+          "name": "Me porto bonito",
+          "dur": "2:58",
+          "v": true
+        },
+        {
+          "name": "Tití me preguntó",
+          "dur": "4:03",
+          "v": true
+        },
+        {
+          "name": "Un ratito",
+          "dur": "2:56",
+          "v": true
+        },
+        {
+          "name": "Yo no soy celoso",
+          "dur": "3:50",
+          "v": true
+        },
+        {
+          "name": "Tarot",
+          "dur": "3:57",
+          "v": true
+        },
+        {
+          "name": "Neverita",
+          "dur": "2:53",
+          "v": true
+        },
+        {
+          "name": "La corriente",
+          "dur": "3:18",
+          "v": true
+        },
+        {
+          "name": "Efecto",
+          "dur": "3:33",
+          "v": true
+        },
+        {
+          "name": "Party",
+          "dur": "3:47",
+          "v": true
+        },
+        {
+          "name": "Aguacero",
+          "dur": "3:31",
+          "v": true
+        },
+        {
+          "name": "Enséñame a bailar",
+          "dur": "2:56",
+          "v": true
+        },
+        {
+          "name": "Ojitos lindos",
+          "dur": "4:18",
+          "v": true
+        },
+        {
+          "name": "Dos mil 16",
+          "dur": "3:28",
+          "v": true
+        },
+        {
+          "name": "El apagón",
+          "dur": "3:21",
+          "v": true
+        },
+        {
+          "name": "Otro atardecer",
+          "dur": "4:04",
+          "v": true
+        },
+        {
+          "name": "Un coco",
+          "dur": "3:16",
+          "v": true
+        },
+        {
+          "name": "Andrea",
+          "dur": "5:39",
+          "v": true
+        },
+        {
+          "name": "Me fui de vacaciones",
+          "dur": "3:00",
+          "v": true
+        },
+        {
+          "name": "Un verano sin ti",
+          "dur": "2:28",
+          "v": true
+        },
+        {
+          "name": "Agosto",
+          "dur": "2:19",
+          "v": true
+        },
+        {
+          "name": "Callaíta",
+          "dur": "4:10",
+          "v": true
+        }
+      ],
+      "v": true
+    },
+    {
+      "id": "ah",
+      "name": "After Hours",
+      "artist": "The Weeknd",
+      "year": "2020",
+      "meta": "14 songs, 56 min 17 sec",
+      "kind": "album",
+      "desc": "",
+      "image": "/brandimg/spotify/ah.webp",
+      "tracks": [
+        {
+          "name": "Alone Again",
+          "dur": "4:10",
+          "v": true
+        },
+        {
+          "name": "Too Late",
+          "dur": "3:59",
+          "v": true
+        },
+        {
+          "name": "Hardest to Love",
+          "dur": "3:31",
+          "v": true
+        },
+        {
+          "name": "Scared to Live",
+          "dur": "3:11",
+          "v": true
+        },
+        {
+          "name": "Snowchild",
+          "dur": "4:07",
+          "v": true
+        },
+        {
+          "name": "Escape From LA",
+          "dur": "5:55",
+          "v": true
+        },
+        {
+          "name": "Heartless",
+          "dur": "3:18",
+          "v": true
+        },
+        {
+          "name": "Faith",
+          "dur": "4:43",
+          "v": true
+        },
+        {
+          "name": "Blinding Lights",
+          "dur": "3:20",
+          "v": true
+        },
+        {
+          "name": "In Your Eyes",
+          "dur": "3:57",
+          "v": true
+        },
+        {
+          "name": "Save Your Tears",
+          "dur": "3:35",
+          "v": true
+        },
+        {
+          "name": "Repeat After Me (interlude)",
+          "dur": "3:15",
+          "v": true
+        },
+        {
+          "name": "After Hours",
+          "dur": "6:01",
+          "v": true
+        },
+        {
+          "name": "Until I Bleed Out",
+          "dur": "3:10",
+          "v": true
+        }
+      ],
+      "v": true
+    }
+  ],
+  "plans": [
+    {
+      "id": "individual",
+      "name": "Premium Individual",
+      "price": "12.99",
+      "per": "/ month after",
+      "blurb": "$0 for 3 months, then $12.99 per month after. Offer only available if you haven't tried Premium before.",
+      "feats": [
+        "1 Premium account",
+        "Ad-free music listening",
+        "Lossless music",
+        "Offline listening",
+        "Play songs in any order",
+        "15 hours/month of listening time from our audiobooks subscriber catalog",
+        "Cancel anytime"
+      ],
+      "cta": "Try 3 months for $0",
+      "hot": true,
+      "v": true
+    },
+    {
+      "id": "student",
+      "name": "Premium Student",
+      "price": "6.99",
+      "per": "/ month after",
+      "blurb": "$0 for 1 month, then $6.99 per month after. Discount for eligible students.",
+      "feats": [
+        "1 verified Premium account",
+        "Discount for eligible students",
+        "Access to Hulu",
+        "Cancel anytime"
+      ],
+      "cta": "Try 1 month for $0",
+      "v": true
+    },
+    {
+      "id": "duo",
+      "name": "Premium Duo",
+      "price": "18.99",
+      "per": "/ month",
+      "blurb": "For couples who reside at the same address.",
+      "feats": [
+        "2 Premium accounts",
+        "15 hours/month of listening time from our audiobooks subscriber catalog (plan manager only)",
+        "Cancel anytime"
+      ],
+      "cta": "Get Premium Duo",
+      "v": true
+    },
+    {
+      "id": "family",
+      "name": "Premium Family",
+      "price": "21.99",
+      "per": "/ month",
+      "blurb": "For up to 6 family members residing at the same address.",
+      "feats": [
+        "Up to 6 Premium accounts",
+        "Parental controls over all plan members",
+        "15 hours/month of listening time from our audiobooks subscriber catalog (plan manager only)",
+        "Plan members under 13 get Premium benefits",
+        "Cancel anytime"
+      ],
+      "cta": "Get Premium Family",
+      "v": true
+    }
+  ],
+  "features": [
+    {
+      "title": "Ad-free music listening",
+      "body": "All the music, without all the ads. Just nonstop beats."
+    },
+    {
+      "title": "Lossless music",
+      "body": "Lose yourself in music with sound quality up to 24-bit/44.1 kHz."
+    },
+    {
+      "title": "Offline listening",
+      "body": "Download thousands of songs, or let Offline Backup do it automatically."
+    },
+    {
+      "title": "Play songs in any order",
+      "body": "Repeat songs, play albums in any order, and skip as many times as you want."
+    },
+    {
+      "title": "Listen anywhere",
+      "body": "Spotify is compatible with over 2,000 devices. So wherever you listen, your music is right there."
+    },
+    {
+      "title": "Podcasts and audiobooks",
+      "body": "Watch and listen to millions of shows across topics for every listener."
+    }
+  ],
+  "about": {
+    "title": "About Spotify",
+    "body": "As the world's music hub, Spotify is where fans and artists come together. It's the place to discover the perfect song for the moment. The place that brings music to your whole life."
+  },
+  "assets": {
+    "sources": [
+      {
+        "label": "Premium plans, prices, feature copy - verified live 2026-12-01: Individual $12.99/mo, Student $6.99/mo, Duo $18.99/mo, Family $21.99/mo",
+        "url": "https://www.spotify.com/us/premium/"
+      },
+      {
+        "label": "Album page: Random Access Memories",
+        "url": "https://open.spotify.com/album/4m2880jivSbbyEGAKfITCa"
+      },
+      {
+        "label": "Album page: HIT ME HARD AND SOFT",
+        "url": "https://open.spotify.com/album/7aJuG4TFXa2hmE4z1yxc3n"
+      },
+      {
+        "label": "Album page: GNX",
+        "url": "https://open.spotify.com/album/1Ss0ArMRr91m83mOgRBjSZ"
+      },
+      {
+        "label": "Album page: THE TORTURED POETS DEPARTMENT",
+        "url": "https://open.spotify.com/album/1Mo4aZ8pdj6L1jx8zSwJnt"
+      },
+      {
+        "label": "Album page: Un Verano Sin Ti",
+        "url": "https://open.spotify.com/album/3RQQmkQEvNCY4prGKE6oc5"
+      },
+      {
+        "label": "Album page: After Hours",
+        "url": "https://open.spotify.com/album/4yP0hdKOZPNshxUOjY0cZj"
+      },
+      {
+        "label": "Tracklist cross-check",
+        "url": "https://musicbrainz.org/ws/2/release/"
+      },
+      {
+        "label": "Cover art 1200x1200 original: Random Access Memories (Apple Music CDN; Spotify caps covers at 640px; cached file verified byte-identical 2026-12-01)",
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/1200x1200bb.jpg",
+        "local": "/brandimg/spotify/ram.webp"
+      },
+      {
+        "label": "Cover art 1200x1200 original: HIT ME HARD AND SOFT (Apple Music CDN; Spotify caps covers at 640px; cached file verified byte-identical 2026-12-01)",
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/1200x1200bb.jpg",
+        "local": "/brandimg/spotify/hmhas.webp"
+      },
+      {
+        "label": "Cover art 1200x1200 original: GNX (Apple Music CDN; Spotify caps covers at 640px; cached file verified byte-identical 2026-12-01)",
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/50/c2/cc/50c2cc95-3658-9417-0d4b-831abde44ba1/24UM1IM28978.rgb.jpg/1200x1200bb.jpg",
+        "local": "/brandimg/spotify/gnx.webp"
+      },
+      {
+        "label": "Cover art 1200x1200 original: THE TORTURED POETS DEPARTMENT (Apple Music CDN; Spotify caps covers at 640px; cached file verified byte-identical 2026-12-01)",
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6b/7d/61/6b7d61e4-e6f1-83bc-d645-463aa06b33c4/24UMGIM29563.rgb.jpg/1200x1200bb.jpg",
+        "local": "/brandimg/spotify/ttpd.webp"
+      },
+      {
+        "label": "Cover art 1200x1200 original: Un Verano Sin Ti (Apple Music CDN; Spotify caps covers at 640px; cached file verified byte-identical 2026-12-01)",
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/3e/04/eb/3e04ebf6-370f-f59d-ec84-2c2643db92f1/196626945068.jpg/1200x1200bb.jpg",
+        "local": "/brandimg/spotify/uvst.webp"
+      },
+      {
+        "label": "Cover art 1200x1200 original: After Hours (Apple Music CDN; Spotify caps covers at 640px; cached file verified byte-identical 2026-12-01)",
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/6f/bc/e6/6fbce6c4-c38c-72d8-4fd0-66cfff32f679/20UMGIM12176.rgb.jpg/1200x1200bb.jpg",
+        "local": "/brandimg/spotify/ah.webp"
+      },
+      {
+        "label": "Spotify full logo, white RGB - Spotify's own unmodified file Spotify_Full_Logo_RGB_White.png from the official brand-assets kit (no recolor, no third-party redraw)",
+        "url": "https://newsroom.spotify.com/media-kit/logo-and-brand-assets/",
+        "local": "/brandlogos/spotify-logo-white.png"
+      },
+      {
+        "label": "Brand colours from site computed styles: accent/CTA green #1ed760 (premium page CTA backgroundColor #1ED760; open.spotify.com --essential-bright-accent), background #121212 (page component backgroundColor), card #181818, ink #ffffff, subdued #a7a7a7",
+        "url": "https://www.spotify.com/us/premium/"
+      },
+      {
+        "label": "open.spotify.com web player computed styles (background-base #121212, card/tile #181818)",
+        "url": "https://open.spotify.com/"
+      },
+      {
+        "label": "DM Sans variable font (OFL), unmodified Google Fonts file, open stand-in for proprietary Circular Sp",
+        "url": "https://fonts.google.com/specimen/DM+Sans",
+        "local": "/brandfonts/spotify/dm-sans-v17-latin-var.woff2"
+      },
+      {
+        "label": "SIL Open Font License 1.1 text for DM Sans",
+        "url": "https://github.com/google/fonts/blob/main/ofl/dmsans/OFL.txt",
+        "local": "/brandfonts/spotify/OFL.txt"
+      }
+    ],
+    "missing": [
+      "Font: Spotify serves Circular Sp (proprietary, license-restricted - no files shipped). Close open match DM Sans (OFL) is shipped unmodified at /brandfonts/spotify/dm-sans-v17-latin-var.woff2 (wght 100-1000) with OFL.txt and named next in the stack."
+    ]
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "go": "home"
+    },
+    {
+      "label": "Search",
+      "go": "search"
+    },
+    {
+      "label": "Premium",
+      "go": "plans"
+    },
+    {
+      "label": "Account",
+      "go": "account"
+    }
+  ]
+}

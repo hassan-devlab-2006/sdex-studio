@@ -1,0 +1,722 @@
+{
+  "id": "carwow",
+  "domain": "automotive",
+  "name": "Carwow",
+  "country": "United Kingdom",
+  "site": "https://www.carwow.co.uk/",
+  "blurb": "New car reviews, prices and deals",
+  "currency": "GBP",
+  "verified": "yes",
+  "note": "Model names, cash starting prices (\"Prices start at ... if paying cash\"), key information, review summaries and press photos from carwow.co.uk model pages fetched on 2026-12-01 through the cloud browser; logo is the site's own header SVG; colours #171717 and font gt-walsheim read from computed styles.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#171717",
+    "mute": "#6e6e6e",
+    "line": "#e7e7e7",
+    "card": "#ffffff",
+    "accent": "#171717",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#171717",
+    "heroBg": "#171717",
+    "heroInk": "#ffffff",
+    "deal": "#0a7d6b",
+    "stock": "#2a7d3f",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "gt-walsheim",
+    "fontFallback": "Figtree, Arial, Helvetica, sans-serif",
+    "headFont": "south-east-cn",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "Carwow",
+    "image": "/brandlogos/carwow.svg"
+  },
+  "nav": [
+    {
+      "label": "New",
+      "go": "shop"
+    }
+  ],
+  "hero": {
+    "headline": "MAKE THE EV CHOICE",
+    "sub": "Save up to £3,750‡ with the EV grant. Shop EV deals now!",
+    "cta": "New cars",
+    "cta2": "About Carwow"
+  },
+  "departments": [
+    {
+      "title": "SUVs",
+      "products": [
+        {
+          "name": "Ford Puma",
+          "price": "£24,017",
+          "desc": "The Puma is Ford’s smallest SUV, and it’s really more of a hatchback on stilts as opposed to a shrunken-down 4x4. It’s fun to drive, well-equipped and has a large boot for a car of this size, but the interior feels cheap and the back seats are quite tight.",
+          "v": true,
+          "image": "/brandimg/carwow/ford_puma.webp",
+          "url": "https://www.carwow.co.uk/ford/puma",
+          "specs": [
+            [
+              "Body type",
+              "SUVs"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Engine size",
+              "1.0 L"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "456 litres (3 suitcases)"
+            ],
+            [
+              "Fuel economy",
+              "46.3 - 52.3 mpg"
+            ],
+            [
+              "RRP range",
+              "£25,520 to £35,500"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/ford_puma-2.webp"
+          ]
+        },
+        {
+          "name": "Kia Sportage",
+          "price": "£28,480",
+          "desc": "The Kia Sportage is a staple example of the family SUV breed. It’s been around for a while and the latest version is sensible with a striking design, a well-made interior and a choice of petrol or hybrid engines. It isn’t all that comfortable, though, and those engines aren’t particularly efficient.",
+          "v": true,
+          "image": "/brandimg/carwow/kia_sportage.webp",
+          "url": "https://www.carwow.co.uk/kia/sportage",
+          "specs": [
+            [
+              "Body type",
+              "SUVs"
+            ],
+            [
+              "Fuel",
+              "Petrol, Hybrid"
+            ],
+            [
+              "Engine size",
+              "1.6 L"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "540 - 591 litres (4 suitcases)"
+            ],
+            [
+              "Fuel economy",
+              "39.7 - 256.1 mpg"
+            ],
+            [
+              "RRP range",
+              "£31,395 to £47,895"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/kia_sportage-1.webp"
+          ]
+        },
+        {
+          "name": "Nissan Qashqai",
+          "price": "£22,998",
+          "desc": "The Nissan Qashqai was one of the first examples of the modern-day family SUV as we know it, and it’s still one of the best. It’s a very sensible and comfortable take on the recipe with a practical interior and handsome styling, but most alternatives have bigger boots.",
+          "v": true,
+          "image": "/brandimg/carwow/nissan_qashqai.webp",
+          "url": "https://www.carwow.co.uk/nissan/qashqai",
+          "specs": [
+            [
+              "Body type",
+              "SUVs"
+            ],
+            [
+              "Fuel",
+              "Petrol, Hybrid"
+            ],
+            [
+              "Engine size",
+              "1.3 - 1.5 L"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "436 - 504 litres (3 - 4 suitcases)"
+            ],
+            [
+              "Fuel economy",
+              "44.1 - 64.2 mpg"
+            ],
+            [
+              "RRP range",
+              "£30,635 to £42,735"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/nissan_qashqai-1.webp"
+          ]
+        },
+        {
+          "name": "Hyundai Tucson",
+          "price": "£27,530",
+          "desc": "The Hyundai Tucson may ‘just’ be another family SUV on paper, but it’s a bit more than that in person thanks to its outlandish styling and spacious, premium interior. Most alternatives are more comfortable to drive, though, and it isn’t very fuel efficient.",
+          "v": true,
+          "image": "/brandimg/carwow/hyundai_tucson.webp",
+          "url": "https://www.carwow.co.uk/hyundai/tucson",
+          "specs": [
+            [
+              "Body type",
+              "SUVs"
+            ],
+            [
+              "Fuel",
+              "Petrol, Hybrid"
+            ],
+            [
+              "Engine size",
+              "1.6 L"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "556 - 620 litres (4 - 5+ suitcases)"
+            ],
+            [
+              "Fuel economy",
+              "39.2 - 282.5 mpg"
+            ],
+            [
+              "RRP range",
+              "£30,985 to £46,305"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/hyundai_tucson-1.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Small cars",
+      "products": [
+        {
+          "name": "Kia Picanto",
+          "price": "£15,673",
+          "desc": "Kia’s smallest car, the Picanto is one of the last of a dying breed - a tiny little hatchback, also known as a city car, which is designed to be easy to live with in town. The Kia Picanto also manages to be spacious inside and features plenty of standard kit, but it feels out of place on the motorway or a country lane.",
+          "v": true,
+          "image": "/brandimg/carwow/kia_picanto.webp",
+          "url": "https://www.carwow.co.uk/kia/picanto",
+          "specs": [
+            [
+              "Body type",
+              "Hatchbacks"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Engine size",
+              "1.0 - 1.2 L"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "255 litres (2 suitcases)"
+            ],
+            [
+              "Fuel economy",
+              "48.7 - 54.3 mpg"
+            ],
+            [
+              "RRP range",
+              "£16,080 to £20,645"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/kia_picanto-0.webp",
+            "/brandimg/carwow/kia_picanto-2.webp"
+          ]
+        },
+        {
+          "name": "Toyota Yaris",
+          "price": "£23,995",
+          "desc": "If you’re looking for a really good small car then the Toyota Yaris is one of the best. It’s genuinely small (smaller than many of its alternatives) and comes only with hybrid power, which thanks to Toyota’s masses of experience with hybrids is a very good thing indeed.",
+          "v": true,
+          "image": "/brandimg/carwow/toyota_yaris.webp",
+          "url": "https://www.carwow.co.uk/toyota/yaris",
+          "specs": [
+            [
+              "Body type",
+              "Hatchbacks"
+            ],
+            [
+              "Fuel",
+              "Hybrid"
+            ],
+            [
+              "Engine size",
+              "1.5 L"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "286 litres (2 suitcases)"
+            ],
+            [
+              "Fuel economy",
+              "67.2 - 70.6 mpg"
+            ],
+            [
+              "RRP range",
+              "£23,995 to £31,295"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/toyota_yaris-1.webp"
+          ]
+        },
+        {
+          "name": "Vauxhall Corsa",
+          "price": "£17,194",
+          "desc": "The Vauxhall Corsa is a bit lonely these days, because it’s one of the few simple, no-frills small hatchbacks left on sale. That’s not to say it feels spartan; it’s well equipped, good-looking and drives well enough, but the interior is a bit dour and it’s not very practical.",
+          "v": true,
+          "image": "/brandimg/carwow/vauxhall_corsa.webp",
+          "url": "https://www.carwow.co.uk/vauxhall/corsa",
+          "specs": [
+            [
+              "Body type",
+              "Hatchbacks"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Engine size",
+              "1.2 L"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "309 litres (2 suitcases)"
+            ],
+            [
+              "Fuel economy",
+              "50.4 - 62.8 mpg"
+            ],
+            [
+              "RRP range",
+              "£20,590 to £30,935"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/vauxhall_corsa-1.webp"
+          ]
+        },
+        {
+          "name": "Volkswagen Polo",
+          "price": "£20,321",
+          "desc": "Much like a designer sofa, the Volkswagen Polo takes an everyday item and puts a posh spin on it. It’s comfortable and has a bit more pedigree than its alternatives; while other small hatchbacks are more fun to drive, the Polo is the one you’d rather be seen in.",
+          "v": true,
+          "image": "/brandimg/carwow/volkswagen_polo.webp",
+          "url": "https://www.carwow.co.uk/volkswagen/polo",
+          "specs": [
+            [
+              "Body type",
+              "Hatchbacks"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Engine size",
+              "1.0 L"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "351 litres (2 suitcases)"
+            ],
+            [
+              "Fuel economy",
+              "51.4 - 55.4 mpg"
+            ],
+            [
+              "RRP range",
+              "£22,310 to £28,920"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/volkswagen_polo-1.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Hatchbacks",
+      "products": [
+        {
+          "name": "Volkswagen Golf",
+          "price": "£27,185",
+          "desc": "Ah, the Volkswagen Golf. It’s about as iconic a family car you can buy, and it’s been a staple hatchback for over 50 years. The latest (eighth generation) model is comfortable, comes with a wide range of engines to choose from and it’s practical enough for most needs, but you’re better off elsewhere if you want a car that’s fun to drive.",
+          "v": true,
+          "image": "/brandimg/carwow/volkswagen_golf.webp",
+          "url": "https://www.carwow.co.uk/volkswagen/golf",
+          "specs": [
+            [
+              "Body type",
+              "Hatchbacks"
+            ],
+            [
+              "Fuel",
+              "Hybrid, Petrol, Diesel"
+            ],
+            [
+              "Engine size",
+              "1.5 - 2.0 L"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "273 - 381 litres (2 - 3 suitcases)"
+            ],
+            [
+              "Fuel economy",
+              "50.4 - 256.8 mpg"
+            ],
+            [
+              "RRP range",
+              "£29,430 to £38,360"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/volkswagen_golf-0.webp",
+            "/brandimg/carwow/volkswagen_golf-1.webp"
+          ]
+        },
+        {
+          "name": "Hyundai i20",
+          "price": "£17,945",
+          "desc": "The Hyundai i20 is a small, stylish hatchback that’s surprisingly fun to drive and comes with plenty of standard kit, but it isn’t very comfortable around town and it feels rather cheap inside.",
+          "v": true,
+          "image": "/brandimg/carwow/hyundai_i20.webp",
+          "url": "https://www.carwow.co.uk/hyundai/i20",
+          "specs": [
+            [
+              "Body type",
+              "Hatchbacks"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Engine size",
+              "1.0 L"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "352 litres (2 suitcases)"
+            ],
+            [
+              "Fuel economy",
+              "47.9 - 52.3 mpg"
+            ],
+            [
+              "RRP range",
+              "£20,010 to £26,765"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/hyundai_i20-1.webp"
+          ]
+        },
+        {
+          "name": "MG3",
+          "price": "£16,246",
+          "desc": "Where the old MG3 was one of the worst cars ever reviewed on Carwow, no exaggeration, the new model is a world apart from its dreadful predecessor. It’s now great to drive and full of standard kit while remaining affordable, but the cabin feels cheap in places and the infotainment is annoying to use at times.",
+          "v": true,
+          "image": "/brandimg/carwow/mg_mg3.webp",
+          "url": "https://www.carwow.co.uk/mg/mg3",
+          "specs": [
+            [
+              "Body type",
+              "Hatchbacks"
+            ],
+            [
+              "Fuel",
+              "Petrol, Hybrid"
+            ],
+            [
+              "Engine size",
+              "1.5 - 1.5 L"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "241 - 293 litres (2 suitcases)"
+            ],
+            [
+              "Fuel economy",
+              "46.3 - 64.2 mpg"
+            ],
+            [
+              "RRP range",
+              "£17,996 to £21,995"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/mg_mg3-1.webp"
+          ]
+        },
+        {
+          "name": "Skoda Scala",
+          "price": "£21,453",
+          "desc": "The Skoda Scala is a compact hatchback that seems to have more and more space inside the more you look. It’s like one of those crafty bags that fits into the Ryanair luggage measuring box, but which then turns out to have expanding compartments and extra zips that open up for more space.",
+          "v": true,
+          "image": "/brandimg/carwow/skoda_scala.webp",
+          "url": "https://www.carwow.co.uk/skoda/scala",
+          "specs": [
+            [
+              "Body type",
+              "Hatchbacks"
+            ],
+            [
+              "Fuel",
+              "Petrol"
+            ],
+            [
+              "Engine size",
+              "1.0 - 1.5 L"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "467 litres (3 suitcases)"
+            ],
+            [
+              "Fuel economy",
+              "49.6 - 55.4 mpg"
+            ],
+            [
+              "RRP range",
+              "£24,225 to £32,575"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/skoda_scala-1.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Electric cars",
+      "products": [
+        {
+          "name": "Nissan Leaf",
+          "price": "£26,223",
+          "desc": "The new Nissan Leaf is a far cry from its lumpy, slightly gawky hatchback predecessor. It’s still all-electric, but now in small SUV form with sleek styling and an interesting cabin. Shame it’s not as roomy as most of its alternatives and it’s not all that efficient.",
+          "v": true,
+          "image": "/brandimg/carwow/nissan_leaf.webp",
+          "url": "https://www.carwow.co.uk/nissan/leaf",
+          "specs": [
+            [
+              "Body type",
+              "Hatchbacks"
+            ],
+            [
+              "Fuel",
+              "Electric"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "437 litres (3 suitcases)"
+            ],
+            [
+              "RRP range",
+              "£32,599 to £39,999"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/nissan_leaf-1.webp"
+          ]
+        },
+        {
+          "name": "Kia EV3",
+          "price": "£29,300",
+          "desc": "The Kia EV3 isn’t just a cracking small SUV, it’s one of our favourite electric cars on sale full stop. It may be compact, but it has loads of space inside and plenty of range in the bigger battery models. It’s a shame it’s not as fun to drive as it is to look at.",
+          "v": true,
+          "image": "/brandimg/carwow/kia_ev3.webp",
+          "url": "https://www.carwow.co.uk/kia/ev3",
+          "specs": [
+            [
+              "Body type",
+              "SUVs"
+            ],
+            [
+              "Fuel",
+              "Electric"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "413 - 460 litres (3 suitcases)"
+            ],
+            [
+              "RRP range",
+              "£33,055 to £48,695"
+            ]
+          ]
+        },
+        {
+          "name": "Tesla Model Y",
+          "price": "£44,990",
+          "desc": "The entry-level model in the updated Tesla range, the Model Y (formerly known as Standard) is a practical, efficient, electric SUV with a massive cabin, spacious boot and plenty of standard equipment. It’s less comfortable than the more expensive Model Y Premium, however.",
+          "v": true,
+          "image": "/brandimg/carwow/tesla_model-y.webp",
+          "url": "https://www.carwow.co.uk/tesla/model-y",
+          "specs": [
+            [
+              "Body type",
+              "SUVs, Hatchbacks"
+            ],
+            [
+              "Fuel",
+              "Electric"
+            ],
+            [
+              "Seats",
+              "5"
+            ]
+          ]
+        },
+        {
+          "name": "BYD Dolphin",
+          "price": "£27,576",
+          "desc": "The BYD Dolphin is a small electric car that’s much more sensible than its whimsical aquatic name might suggest. It’s a practical and roomy hatchback with a good range on a charge, but the unusual interior isn’t very easy to use and it’s not that comfortable over potholes and bumps in town.",
+          "v": true,
+          "image": "/brandimg/carwow/byd_dolphin.webp",
+          "url": "https://www.carwow.co.uk/byd/dolphin",
+          "specs": [
+            [
+              "Body type",
+              "Hatchbacks"
+            ],
+            [
+              "Fuel",
+              "Electric"
+            ],
+            [
+              "Seats",
+              "5"
+            ],
+            [
+              "Boot space",
+              "364 litres (3 suitcases)"
+            ],
+            [
+              "RRP range",
+              "£30,230 to £31,730"
+            ]
+          ],
+          "images": [
+            "/brandimg/carwow/byd_dolphin-2.webp"
+          ]
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "London",
+      "Manchester",
+      "Birmingham",
+      "Leeds"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Carwow",
+      "address": "London, United Kingdom",
+      "detail": "Car-changing marketplace"
+    }
+  ],
+  "about": {
+    "title": "About Carwow",
+    "body": "We are the car-changing marketplace for life-changing moments. What started as a simple reviews site is now one of the largest online car-changing destinations in Europe. Over 12M customers have used Carwow to buy or sell their car."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Models, cash starting prices, key information, review summaries and photos",
+        "url": "https://www.carwow.co.uk/ford/puma (plus kia/sportage, nissan/qashqai, hyundai/tucson, kia/picanto, toyota/yaris, vauxhall/corsa, volkswagen/polo, volkswagen/golf, hyundai/i20, mg/mg3, skoda/scala, nissan/leaf, kia/ev3, tesla/model-y, byd/dolphin)"
+      },
+      {
+        "what": "Colours and font (computed styles, hex)",
+        "url": "https://www.carwow.co.uk/ : #171717 (text, logo, hero), font gt-walsheim body, south-east-cn headings"
+      },
+      {
+        "what": "About text",
+        "url": "https://www.carwow.co.uk/about-us"
+      }
+    ],
+    "missing": [
+      "Font: gt-walsheim (body) and south-east-cn (headings) are proprietary typefaces, so no files are shipped; Figtree is the closest open match, next in the font stack. Site nav items Used, Leasing, Electric, Sell, Vans, News, Reviews have no screen here and are omitted. Hero headline and subtitle are the live homepage promo copy verbatim."
+    ]
+  }
+}

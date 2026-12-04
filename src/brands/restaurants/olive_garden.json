@@ -1,0 +1,641 @@
+{
+ "id": "olive_garden",
+ "domain": "restaurants",
+ "name": "Olive Garden",
+ "country": "US",
+ "site": "https://www.olivegarden.com/",
+ "blurb": "Olive Garden: Italian-American casual dining, famous for unlimited soup, salad and breadsticks.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://fastfoodmenuprices.com/olive-garden-menu-prices/ (Olive Garden Menu & Prices — fastfoodmenuprices.com), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#44403c",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#eef2e6",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "OLIVE GARDEN"
+ },
+ "hero": {
+  "headline": "When you're here, you're family",
+  "sub": "Unlimited soup or salad and breadsticks with every dinner entree.",
+  "cta": "Order now",
+  "cta2": "Find a restaurant"
+ },
+ "categories": [
+  {
+   "title": "Soup & Salads",
+   "items": [
+    {
+     "name": "Soup, Salad & Breadsticks",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Zuppa Toscana",
+     "price": "$5.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pasta E Fagioli",
+     "price": "$5.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken & Gnocchi",
+     "price": "$5.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Half Dozen Breadsticks",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Minestrone",
+     "price": "$5.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dozen Breadsticks",
+     "price": "$5.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Gluten Sensitive Salad",
+   "items": [
+    {
+     "name": "Famous House Salad without Croutons",
+     "price": "$6.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Create Your Own Pasta Bowl",
+   "items": [
+    {
+     "name": "Cucina Mia",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Lighter Italian Fare",
+   "items": [
+    {
+     "name": "Ravioli Di Portobello",
+     "price": "$13.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp Scampi",
+     "price": "$16.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Piccata",
+     "price": "$15.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Dinner - Cucina Classica - Classic Recipes",
+   "items": [
+    {
+     "name": "Chicken Parmigiana",
+     "price": "$15.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Eggplant Parmigiana",
+     "price": "$13.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Five Cheese Ziti Al Forno",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tour Of Italy",
+     "price": "$17.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lasagna Classico",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheese Ravioli",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fettuccine Alfredo",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Dinner - Chicken",
+   "items": [
+    {
+     "name": "Chicken Carbonara",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Scampi",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Marsala",
+     "price": "$16.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Alfredo",
+     "price": "$15.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken & Shrimp Carbonara",
+     "price": "$18.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Stuffed Chicken Marsala",
+     "price": "$17.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Dinner - Seafood",
+   "items": [
+    {
+     "name": "Shrimp Carbonara",
+     "price": "$19.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Herb - Grilled Salmon",
+     "price": "$17.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tilapia Piccata",
+     "price": "$15.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp Alfredo",
+     "price": "$16.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Dinner - Beef & Pork",
+   "items": [
+    {
+     "name": "Braised Beef & Tortelloni",
+     "price": "$15.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tuscan Sirloin",
+     "price": "$19.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak Gorgonzola - Alfredo",
+     "price": "$16.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Gluten Sensitive Entrees",
+   "items": [
+    {
+     "name": "Rotini with Meat Sauce",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rotini with Marinara",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Herb-Grilled Salmon",
+     "price": "$17.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kids",
+   "items": [
+    {
+     "name": "Tomato Sauce with Choice Of Pasta",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Meat Sauce with Choice Of Pasta",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Alfredo Sauce with Choice Of Pasta",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Five Cheese Marinara with Choice Of Pasta",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheese Ravioli",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Fingers & Pasta",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Macaroni & Cheese",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry - Banana Smoothie",
+     "price": "$2.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Peach - Mango Smoothie",
+     "price": "$2.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dolcini (Mini Dessert)",
+     "price": "$2.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sundae",
+     "price": "$1.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheese Tortelloni",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Pizza",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Gluten Sensitive Kids Entrees",
+   "items": [
+    {
+     "name": "Kids' Rotini with Marinara",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids' Grilled Chicken",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Rotini with Meat Sauce",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Dessert",
+   "items": [
+    {
+     "name": "Pumpkin Cheesecake",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Black Tie Mousse Cake",
+     "price": "$7.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Warm Apple Crostata",
+     "price": "$6.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Zeppole",
+     "price": "$6.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dolcini (One)",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dolcini (Three)",
+     "price": "$7.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tiramisu",
+     "price": "$6.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemon Cream Cake",
+     "price": "$6.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Non Alcoholic Beverages - Fountain Drink",
+   "items": [
+    {
+     "name": "Fountain Drinks Soft Drinks (2 Liter)",
+     "price": "$2.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Non Alcoholic Beverages - Specialty Coffees",
+   "items": [
+    {
+     "name": "Lavazza Espresso",
+     "price": "$3.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caramel Hazelnut Macchiato",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caffè Mocha",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caffè Latte",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cappuccino",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Herbal & Flavored Hot Teas",
+     "price": "$2.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Iced Coffee",
+     "price": "$2.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Frozen Cappuccino",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Non Alcoholic Beverages - Italian Bottled Waters",
+   "items": [
+    {
+     "name": "Acqua Panna Spring San Pellegrino Sparkling",
+     "price": "$2.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Non Alcoholic Beverages - Fruit Smoothies",
+   "items": [
+    {
+     "name": "Strawberry Banana Smoothie Peach Mango Smoothie",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Non Alcoholic Beverages - Iced Teas & Raspberry Lemonade",
+   "items": [
+    {
+     "name": "Fresh Brewed Iced Tea",
+     "price": "$2.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Raspberry Lemonade",
+     "price": "$2.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bellini Peach Raspberry Iced Tea",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Gallon Iced Teas & Raspberry Lemonade",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Non Alcoholic Beverages - Handcrafted",
+   "items": [
+    {
+     "name": "Strawberry Passion Fruit Limonata",
+     "price": "$3.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mixed Berry Sparkling Water",
+     "price": "$3.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kiwi Melon Limonata",
+     "price": "$3.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "US locations",
+   "address": "900+ restaurants across the US; first opened in Orlando, Florida",
+   "hours": "See olivegarden.com for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Olive Garden opened in Orlando, Florida in 1982 and is Darden Restaurants' largest brand, with more than 900 US locations known for unlimited soup, salad and breadsticks."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and Nov 2026 price ranges",
+    "url": "https://menusprices.us/olive-garden-menu/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/olive-garden-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/olive-garden-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/olive-garden-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/olive-garden-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/olive-garden-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/olive-garden-menu-prices/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (neutral palette used)",
+   "full location list",
+   "hero photo"
+  ]
+ }
+}

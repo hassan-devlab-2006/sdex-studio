@@ -1,0 +1,383 @@
+{
+ "id": "gitlab",
+ "domain": "devtools",
+ "name": "GitLab",
+ "country": "US",
+ "site": "https://about.gitlab.com/",
+ "blurb": "The intelligent orchestration platform for DevSecOps.",
+ "kind": "host",
+ "verified": "partial",
+ "note": "Home, pricing and solution pages from about.gitlab.com; docs text from docs.gitlab.com. Items without a screenshot on the site use a monogram. Brand colours from the GitLab logo orange and the site's dark ink.",
+ "theme": {
+  "bg": "#fcfbfc",
+  "ink": "#171321",
+  "mute": "#74717a",
+  "line": "#d1d0d3",
+  "card": "#f2f1f5",
+  "accent": "#18171d",
+  "accentFg": "#fcfbfc",
+  "navBg": "#18171d",
+  "navInk": "#fcfbfc",
+  "heroBg": "#18171d",
+  "heroInk": "#fcfbfc",
+  "radius": "8px",
+  "font": "inter",
+  "fontNote": "GitLab Sans (not shipped: its own licence file could not be fetched; Inter OFL shipped instead)",
+  "fontFamily": "Inter, system-ui, sans-serif",
+  "headFont": "Inter, system-ui, sans-serif",
+  "headWeight": "700",
+  "caps": false,
+  "variant": "split",
+  "navButton": "invert"
+ },
+ "logo": {
+  "text": "GitLab",
+  "image": "/brandlogos/gitlab.svg"
+ },
+ "hero": {
+  "headline": "Speed you can trust, all the way to production",
+  "sub": "GitLab is the intelligent orchestration platform for teams that won't compromise on speed or control as they scale agentic software engineering.",
+  "cta": "Get free trial",
+  "cta2": "Explore the Platform",
+  "ctaPage": "signup",
+  "cta2Page": "products"
+ },
+ "nav": [
+  {
+   "label": "Platform",
+   "page": "products",
+   "go": "products"
+  },
+  {
+   "label": "Pricing",
+   "page": "pricing",
+   "go": "pricing"
+  },
+  {
+   "label": "Resources",
+   "page": "docs",
+   "go": "docs"
+  },
+  {
+   "label": "Company",
+   "page": "about",
+   "go": "about"
+  },
+  {
+   "label": "Contact us",
+   "page": "contact",
+   "go": "contact"
+  }
+ ],
+ "auth": {
+  "login": "Sign in",
+  "signup": "Get free trial"
+ },
+ "categories": [
+  {
+   "title": "DevOps",
+   "items": [
+    {
+     "name": "CI/CD",
+     "price": "",
+     "desc": "With GitLab's CI/CD automation solution, teams and their AI agents stay in flow and ship secure software faster while improving code quality.",
+     "v": true,
+     "image": "/brandimg/gitlab/01-ci-cd.svg",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Source Code Management",
+     "price": "",
+     "desc": "Next-gen source control on GitLab where teams and agents branch, review, and merge with shared governance, auditability, and speed with control.",
+     "v": true,
+     "image": "/brandimg/gitlab/02-source-code-management.svg"
+    },
+    {
+     "name": "Agile Delivery",
+     "price": "",
+     "desc": "Plan and ship at agent pace on GitLab. Agile frameworks with orchestration, visibility, and governance that scales with agents.",
+     "v": true,
+     "image": "/brandimg/gitlab/03-agile-delivery.svg"
+    },
+    {
+     "name": "Visibility and Measurement",
+     "price": "",
+     "desc": "Shared delivery metrics for teams and AI agents. DORA, value streams, and built-in dashboards in one DevSecOps platform.",
+     "v": true
+    },
+    {
+     "name": "GitOps",
+     "price": "",
+     "desc": "GitOps on GitLab with speed and control. Teams and agents deploy environments with shared policy and auditability.",
+     "v": true
+    },
+    {
+     "name": "Duo Agent Platform",
+     "price": "",
+     "desc": "Custom AI workflow automation across the software lifecycle. Specialized agents for planning, coding, security, and deployment with enterprise governance.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Security and Governance",
+   "items": [
+    {
+     "name": "Application Security Testing",
+     "price": "",
+     "desc": "Agents ship code at machine speed. GitLab AST runs SAST, DAST, SCA, and more in the same pipeline with policy-as-code and continuous governance.",
+     "v": true
+    },
+    {
+     "name": "Governance and Compliance",
+     "price": "",
+     "desc": "Software compliance automation built into your development pipeline. Ensure regulatory compliance, automated auditing, and continuous monitoring.",
+     "v": true
+    },
+    {
+     "name": "Supply Chain Security",
+     "price": "",
+     "desc": "Agents move through your supply chain at machine speed. GitLab applies policy-as-code from code to release with continuous governance.",
+     "v": true,
+     "image": "/brandimg/gitlab/09-supply-chain-security.webp"
+    },
+    {
+     "name": "Security policies",
+     "price": "",
+     "desc": "GitLab security policies for organization-wide access",
+     "v": true,
+     "image": "/brandimg/gitlab/10-security-policies.webp",
+     "specs": [
+      {
+       "label": "Where",
+       "value": "Merge request security findings"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "features": [
+  {
+   "title": "Security and governance",
+   "body": "Be proactive with security built in, not bolted on.",
+   "v": true,
+   "image": "/brandimg/gitlab/feat-03.webp"
+  },
+  {
+   "title": "Traceability you can audit",
+   "body": "Commit once, adjust anytime with flexible pricing.",
+   "v": true,
+   "image": "/brandimg/gitlab/feat-04.webp"
+  }
+ ],
+ "plans": [
+  {
+   "name": "Free",
+   "price": "$0",
+   "per": "per user/month, No credit card required",
+   "blurb": "For individuals working on personal projects and open source contributions",
+   "feats": [
+    "5 users per top-level group",
+    "400 compute minutes per top-level group per month",
+    "Source Code Management & CI/CD",
+    "10 GiB adjustable storage per project",
+    "Static Application Security Testing"
+   ],
+   "cta": "Get started",
+   "v": true
+  },
+  {
+   "name": "Premium",
+   "price": "$29",
+   "per": "per user/month, billed annually",
+   "blurb": "For scaling organizations seeking enhanced productivity and collaboration",
+   "feats": [
+    "Unlimited licensed users",
+    "10,000 compute minutes per top-level group per month",
+    "Advanced CI/CD",
+    "Team Project Management",
+    "SLA Management",
+    "Priority Support"
+   ],
+   "cta": "Buy Premium",
+   "hot": true,
+   "v": true
+  },
+  {
+   "name": "Ultimate",
+   "price": "Custom",
+   "per": "Contact us for custom pricing",
+   "blurb": "For enterprises requiring advanced security and compliance capabilities",
+   "feats": [
+    "Unlimited guest users",
+    "50,000 compute minutes per top-level group per month",
+    "Everything from Premium"
+   ],
+   "cta": "Get custom pricing",
+   "v": true
+  }
+ ],
+ "about": {
+  "title": "About GitLab",
+  "body": "GitLab is the intelligent orchestration platform for DevSecOps, with context and governance for the entire software lifecycle."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://about.gitlab.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://about.gitlab.com/pricing/"
+   },
+   {
+    "what": "docs",
+    "url": "https://docs.gitlab.com/"
+   },
+   {
+    "what": "accent #18171d = background of .slp-btn-primary in the about.gitlab.com page CSS; logo orange #e24329 is only the logo",
+    "url": "https://about.gitlab.com/"
+   },
+   {
+    "what": "colours (page background #fcfbfc, ink #171321, accent #18171d, nav #18171d) and font read from the site's CSS",
+    "url": "https://about.gitlab.com/"
+   }
+  ],
+  "missing": [
+   "font: GitLab Sans (not shipped: its own licence file could not be fetched; Inter OFL shipped instead)",
+   "some product screenshots"
+  ]
+ },
+ "home": {
+  "productsTitle": "Platform",
+  "featuresTitle": "Ship faster. Stay in control.",
+  "plansTitle": "Get started with GitLab",
+  "projectsTitle": "Open source on GitLab",
+  "closingTitle": "Own what's next",
+  "closingCta": "Get free trial",
+  "order": [
+   "products",
+   "features",
+   "plans"
+  ]
+ },
+ "docs": {
+  "title": "GitLab Docs",
+  "searchLabel": "Search GitLab Docs",
+  "sections": [
+   {
+    "title": "Get started",
+    "pages": [
+     {
+      "title": "Install GitLab",
+      "body": [
+       "You can install GitLab on most GNU/Linux distributions, on several cloud providers, and in Kubernetes clusters. To get the best experience, you should balance performance, reliability, ease of administration (backups, upgrades, and troubleshooting) with the cost of hosting."
+      ]
+     },
+     {
+      "title": "Create a project",
+      "body": [
+       "You have different options to create a project. You can create a blank project, create a project from built-in or custom templates, or create a project with git push .",
+       "Built-in templates populate a new project with files to help you get started. These templates are sourced from the project-templates and pages groups. Anyone can contribute to built-in project templates."
+      ]
+     },
+     {
+      "title": "Use Git",
+      "body": [
+       "Git is a free and open source distributed version control system. It handles projects of all sizes quickly and efficiently, and provides support for rolling back changes when needed.",
+       "GitLab is built on top of (and with) Git, and provides you a Git-based, fully integrated platform for software development. GitLab adds many powerful features on top of Git to enhance your workflow."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "CI/CD",
+    "pages": [
+     {
+      "title": "Tutorial: Create and run your first GitLab CI/CD pipeline",
+      "body": [
+       "This tutorial shows you how to configure and run your first CI/CD pipeline in GitLab.",
+       "If you are already familiar with basic CI/CD concepts , you can learn about common keywords in Tutorial: Create a complex pipeline ."
+      ]
+     },
+     {
+      "title": "Learn GitLab with tutorials",
+      "body": [
+       "Learn about GitLab fundamentals by following guided instructions."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "projects": {
+  "title": "Open source on GitLab",
+  "searchLabel": "Search projects",
+  "items": [
+   {
+    "name": "gitlab-org/gitlab-foss",
+    "desc": "GitLab FOSS is a read-only mirror of GitLab, with all proprietary code removed.\n\nThis project was previously used to host GitLab Community Edition, but all development has now moved to https://gitlab.com/gitlab-org/gitlab.",
+    "meta": [],
+    "v": true
+   },
+   {
+    "name": "gitlab-org/gitlab",
+    "desc": "GitLab is the open-source DevSecOps platform that provides a complete software development lifecycle toolchain including source control, CI/CD, security scanning, and project management in a single application.",
+    "meta": [],
+    "v": true
+   },
+   {
+    "name": "inkscape/inkscape",
+    "desc": "Inkscape vector image editor",
+    "meta": [],
+    "v": true
+   },
+   {
+    "name": "CalcProgrammer1/OpenRGB",
+    "desc": "Open source RGB lighting control that doesn't depend on manufacturer software.  For Windows, Linux, MacOS.\r\n\r\nSupports a wide variety of RGB components, peripherals, accessories, and lights across many manufacturers.\r\n\r\nSee the README or https://openrgb.org for more information.",
+    "meta": [],
+    "v": true
+   },
+   {
+    "name": "fdroid/fdroidclient",
+    "desc": "Android client application",
+    "meta": [],
+    "v": true
+   },
+   {
+    "name": "gitlab-org/gitlab-runner",
+    "desc": "GitLab Runner is the open source project that is used to run your CI/CD jobs and send the results back to GitLab",
+    "meta": [],
+    "v": true
+   },
+   {
+    "name": "veloren/veloren",
+    "desc": "Veloren is a multiplayer voxel RPG written in Rust. It is inspired by games such as Cube World, Legend of Zelda: Breath of the Wild, Dwarf Fortress and Minecraft.",
+    "meta": [],
+    "v": true
+   },
+   {
+    "name": "AuroraOSS/AuroraStore",
+    "desc": "An unofficial FOSS client to Google Play.",
+    "meta": [],
+    "v": true
+   }
+  ],
+  "actions": [
+   {
+    "label": "Star",
+    "on": "Starred"
+   },
+   {
+    "label": "Fork",
+    "on": "Forked"
+   }
+  ]
+ },
+ "contact": {
+  "title": "Talk to sales",
+  "submit": "Talk to sales"
+ }
+}

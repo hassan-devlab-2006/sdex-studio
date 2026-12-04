@@ -1,0 +1,565 @@
+{
+ "id": "eurostar",
+ "family": "booking",
+ "kind": "flight",
+ "name": "Eurostar",
+ "country": "GB",
+ "site": "https://www.eurostar.com/uk-en",
+ "blurb": "Speed to art, fashion and culture this winter in just 2 hours 16 minutes.",
+ "verified": "yes",
+ "note": "Routes, fares and photos from eurostar.com.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1c1c1a",
+  "mute": "#5d5d58",
+  "line": "#e3e3de",
+  "card": "#f7f4ea",
+  "accent": "#00286a",
+  "accentFg": "#ffffff",
+  "navBg": "#00286a",
+  "navInk": "#ffffff",
+  "heroBg": "#7d0552",
+  "heroInk": "#fcf5d8",
+  "radius": "4px",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "ABC Social, Figtree, system-ui, sans-serif",
+  "headFont": "La Pontaise, Figtree, system-ui, sans-serif",
+  "headWeight": 700
+ },
+ "logo": {
+  "text": "Eurostar",
+  "image": "/brandlogos/eurostar.svg"
+ },
+ "nav": [
+  {
+   "label": "Destinations",
+   "go": "places"
+  },
+  {
+   "label": "Travelling with Eurostar",
+   "go": "offers"
+  },
+  {
+   "label": "Frequent travellers",
+   "go": "about"
+  },
+  {
+   "label": "Manage your booking",
+   "go": "account"
+  }
+ ],
+ "promo": "Paris from £39",
+ "hero": {
+  "eyebrow": "Eurostar",
+  "headline": "Paris from £39",
+  "sub": "Speed to art, fashion and culture this winter in just 2 hours 16 minutes.",
+  "cta": "Book now",
+  "cta2": "Find lowest fares",
+  "image": "/brandimg/eurostar/hero.webp"
+ },
+ "homeSections": [
+  "search",
+  "listings",
+  "offers",
+  "story"
+ ],
+ "labels": {
+  "noun": "train",
+  "placeCta": "View route",
+  "continueCta": "Continue",
+  "placesLabel": "To",
+  "nightsLabel": "Journey type",
+  "guestsLabel": "Passengers",
+  "unitLabel": "Fare"
+ },
+ "search": {
+  "title": "Find lowest fares",
+  "fields": [
+   {
+    "label": "From",
+    "placeholder": "London St Pancras Int'l",
+    "bind": "place"
+   },
+   {
+    "label": "Outbound",
+    "placeholder": "Add return",
+    "bind": "checkin"
+   }
+  ],
+  "places": [
+   "Paris",
+   "Brussels",
+   "Amsterdam",
+   "Lille"
+  ],
+  "nights": [
+   "One way",
+   "Return"
+  ],
+  "guests": [
+   "1 adult",
+   "2 adults"
+  ],
+  "cta": "Search"
+ },
+ "filters": [
+  {
+   "label": "Fares from £39",
+   "flag": "fare"
+  }
+ ],
+ "listings": {
+  "title": "Destinations",
+  "sub": "Eurostar trains from London",
+  "items": [
+   {
+    "id": "paris",
+    "name": "London to Paris",
+    "area": "Paris",
+    "address": "London to Paris",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£39",
+    "per": "One way",
+    "tags": [
+     "2 hours 16 minutes"
+    ],
+    "lacks": [],
+    "about": "Travelling from London to Paris with Eurostar is simple, smart, and speedy. Go direct from city centre to city centre in just 2 hours 16 mins. And whether you’re going for work or play, we’ll get you there feeling relaxed and rested. Use our lowest fare finder below to grab our cheapest train tickets from London to Paris. Choose Eurostar Standard for our very best fares, or treat yourself to Eurostar Plus for extra space and comfort.",
+    "policy": "The Eurostar can take up to 2hrs 37mins from London to Paris, however, most of our trains will take you to Paris in only 2hrs 16mins.",
+    "images": [
+     "/brandimg/eurostar/paris-1.webp",
+     "/brandimg/eurostar/paris-2.webp",
+     "/brandimg/eurostar/paris-3.webp"
+    ],
+    "image": "/brandimg/eurostar/paris-1.webp",
+    "v": true
+   },
+   {
+    "id": "brussels",
+    "name": "London to Brussels",
+    "area": "Brussels",
+    "address": "London to Brussels",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£39",
+    "per": "One way",
+    "tags": [
+     "1 hr 53 mins"
+    ],
+    "lacks": [],
+    "about": "Travelling from London to Brussels with Eurostar is simple, smart, and speedy. Go direct from city centre to city centre in just 1 hour 53 mins. And whether you’re going for work or play, we’ll get you there feeling relaxed and rested. Use our lowest fare finder below to grab our cheapest train tickets from London to Brussels.",
+    "policy": "A Eurostar London to Brussels train ticket starts from £39*.",
+    "images": [
+     "/brandimg/eurostar/brussels-1.webp",
+     "/brandimg/eurostar/brussels-2.webp",
+     "/brandimg/eurostar/brussels-3.webp"
+    ],
+    "image": "/brandimg/eurostar/brussels-1.webp",
+    "v": true
+   },
+   {
+    "id": "amsterdam",
+    "name": "London to Amsterdam",
+    "area": "Amsterdam",
+    "address": "London to Amsterdam",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£39",
+    "per": "One way",
+    "tags": [
+     "4 hours and 19 minutes"
+    ],
+    "lacks": [],
+    "about": "Travel with us from London to Amsterdam. Go direct from city centre to city centre, or hop on board an indirect train and change at Brussels-Midi/Zuid. Either way, we'll get you there feeling rested, relaxed, and ready for work or play.",
+    "policy": "Our direct trains take 4 hours and 19 minutes. Our indirect trains take 2 hours and 3 minutes to get to Brussels-Midi/Zuid, and then about 1 hour and 56 minutes to Amsterdam Centraal.",
+    "images": [
+     "/brandimg/eurostar/amsterdam-1.webp",
+     "/brandimg/eurostar/amsterdam-2.webp",
+     "/brandimg/eurostar/amsterdam-3.webp"
+    ],
+    "image": "/brandimg/eurostar/amsterdam-1.webp",
+    "v": true
+   },
+   {
+    "id": "lille",
+    "name": "London to Lille",
+    "area": "Lille",
+    "address": "London to Lille",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£39",
+    "per": "One way",
+    "tags": [
+     "1 hour 22 minutes"
+    ],
+    "lacks": [],
+    "about": "Travelling from London to Lille with Eurostar is simple, smart, and speedy. Go direct from city centre to city centre in just 1 hr 22 mins. And whether you’re going for work or play, we’ll get you there feeling relaxed and rested. Use our lowest fare finder below to grab our cheapest train tickets from London to Lille.",
+    "policy": "A Eurostar London to Lille train ticket starts from £39*.",
+    "images": [
+     "/brandimg/eurostar/lille-1.webp",
+     "/brandimg/eurostar/lille-2.webp",
+     "/brandimg/eurostar/lille-3.webp"
+    ],
+    "image": "/brandimg/eurostar/lille-1.webp",
+    "v": true
+   },
+   {
+    "id": "rotterdam",
+    "name": "London to Rotterdam",
+    "area": "Rotterdam",
+    "address": "London to Rotterdam",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£39",
+    "per": "One way",
+    "tags": [
+     "3 hours and 31 minutes"
+    ],
+    "lacks": [],
+    "about": "Travel doesn't get much easier than Eurostar's train from London to Rotterdam. Choose a direct service from London St Pancras International to Rotterdam Centraal, or you can hop on board an indirect train and make a speedy change at Brussels-Midi/Zuid.",
+    "policy": "Our direct trains take 3 hours and 31 minutes. Our indirect trains take 2 hours and 3 minutes to get to Brussels-Midi/Zuid, and then about 1 hours and 8 minutes to Rotterdam Centraal.",
+    "images": [
+     "/brandimg/eurostar/rotterdam-1.webp",
+     "/brandimg/eurostar/rotterdam-2.webp",
+     "/brandimg/eurostar/rotterdam-3.webp"
+    ],
+    "image": "/brandimg/eurostar/rotterdam-1.webp",
+    "v": true
+   },
+   {
+    "id": "disneyland_paris",
+    "name": "London to Disneyland® Paris",
+    "area": "Disneyland® Paris",
+    "address": "London to Disneyland® Paris",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "",
+    "per": "",
+    "tags": [
+     "2 hours and 59 minutes"
+    ],
+    "lacks": [
+     "fare"
+    ],
+    "about": "Travelling to Disneyland® Paris with us is simple, smart, and speedy. After a quick change at Lille Europe onto a TGV train to Marne-La-Vallée Chessy, you’ll be there in no time. Eurostar is the most comfortable way to get to the park and to make sure the magic begins right at the start of your journey. Read on to discover why taking Eurostar from London to Disneyland® Paris is the only way to travel.",
+    "policy": "The fastest train journey time between London and Disneyland® Paris is 2 hours and 59 minutes. Take a direct Eurostar London to Lille train in 1 hour 22 minutes and change onto a local TGV train for the rest of the journey to Disneyland® Paris which takes just over an hour.",
+    "images": [
+     "/brandimg/eurostar/disneyland-paris-1.webp",
+     "/brandimg/eurostar/disneyland-paris-2.webp",
+     "/brandimg/eurostar/disneyland-paris-3.webp"
+    ],
+    "image": "/brandimg/eurostar/disneyland-paris-1.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "Choose your fare",
+  "sub": "Eurostar Standard or Eurostar Plus",
+  "items": [
+   {
+    "id": "standard",
+    "name": "Eurostar Standard",
+    "desc": "Choose Eurostar Standard for our very best fares.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "v": true
+   },
+   {
+    "id": "plus",
+    "name": "Eurostar Plus",
+    "desc": "Treat yourself to extra space and comfort.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "v": true
+   }
+  ]
+ },
+ "extras": {
+  "title": "We're lowering emissions",
+  "sub": "Eurostar",
+  "items": [
+   {
+    "name": "Renewable power",
+    "price": "",
+    "desc": "Goal: purchase 100% renewables to power trains by 2030.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Complete your booking",
+  "sub": "Passenger details for your tickets.",
+  "arrivals": [
+   "08:00",
+   "10:00",
+   "12:00",
+   "15:00",
+   "18:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Booking requested",
+  "sub": "Eurostar will confirm your tickets by email."
+ },
+ "offers": {
+  "title": "Travelling with Eurostar",
+  "items": [
+   {
+    "title": "Eurostar Plus",
+    "body": "Make the most of your journey: relax in our spacious Eurostar Plus coaches and enjoy larger reclining seats with extra legroom, and a light meal and drinks served at your seat (on routes to/from London only).",
+    "cta": "Find routes",
+    "go": "results"
+   },
+   {
+    "title": "Last-minute tickets and big savings",
+    "body": "Travelling between London and Paris? It pays to be adaptable. Pick your travel date, we pick your train times, and you can revel in the glory of grabbing our exclusive fares.",
+    "cta": "Find routes",
+    "go": "results"
+   },
+   {
+    "title": "Flexible tickets",
+    "body": "No exchange fees",
+    "cta": "Find routes",
+    "go": "results"
+   }
+  ]
+ },
+ "places": {
+  "title": "Destinations",
+  "items": [
+   {
+    "id": "paris",
+    "name": "Paris",
+    "address": "London to Paris",
+    "meta": "2 hours 16 minutes"
+   },
+   {
+    "id": "brussels",
+    "name": "Brussels",
+    "address": "London to Brussels",
+    "meta": "1 hr 53 mins"
+   },
+   {
+    "id": "amsterdam",
+    "name": "Amsterdam",
+    "address": "London to Amsterdam",
+    "meta": "4 hours and 19 minutes"
+   },
+   {
+    "id": "lille",
+    "name": "Lille",
+    "address": "London to Lille",
+    "meta": "1 hour 22 minutes"
+   },
+   {
+    "id": "rotterdam",
+    "name": "Rotterdam",
+    "address": "London to Rotterdam",
+    "meta": "3 hours and 31 minutes"
+   },
+   {
+    "id": "disneyland_paris",
+    "name": "Disneyland® Paris",
+    "address": "London to Disneyland® Paris",
+    "meta": "2 hours and 59 minutes"
+   }
+  ]
+ },
+ "help": {
+  "title": "FAQs",
+  "items": [
+   {
+    "q": "How much is a train ticket from London to Paris?",
+    "a": "A Eurostar London to Paris train ticket starts from £39*."
+   },
+   {
+    "q": "How long is the Eurostar train journey from London to Paris?",
+    "a": "The Eurostar can take up to 2hrs 37mins from London to Paris, however, most of our trains will take you to Paris in only 2hrs 16mins."
+   },
+   {
+    "q": "How much luggage can I bring with me on the Eurostar when travelling from/to London?",
+    "a": "Eurostar Standard and Eurostar Plus adult tickets allow you to bring two pieces of luggage that are up to 85cm long, and one small piece of hand luggage such as a handbag or briefcase."
+   }
+  ]
+ },
+ "about": {
+  "title": "Frequent travellers",
+  "body": "Create an account and start earning points to spend on free or discounted tickets, and enjoy exclusive benefits and offers.",
+  "points": [
+   "Flexible tickets",
+   "No exchange fees",
+   "Eurostar Plus",
+   "Club Eurostar reward points"
+  ],
+  "image": "/brandimg/eurostar/about.webp"
+ },
+ "account": {
+  "title": "Login / Register",
+  "sub": "Log in to manage your booking."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "homepage copy, nav and logo (eurostarLight.svg)",
+    "url": "https://www.eurostar.com/uk-en"
+   },
+   {
+    "what": "font and colour: computed styles: ABC Social Bold and La Pontaise Semi Bold (proprietary), header navy #00286a, links and h2 #00286a, Search button #ffc305, text #1c1c1a, hero plum, cream #fcf5d8. Figtree stands in.",
+    "url": "https://www.eurostar.com/uk-en"
+   },
+   {
+    "what": "route page: London to Paris",
+    "url": "https://www.eurostar.com/uk-en/train/london-to-paris"
+   },
+   {
+    "what": "route page: London to Brussels",
+    "url": "https://www.eurostar.com/uk-en/train/london-to-brussels"
+   },
+   {
+    "what": "route page: London to Amsterdam",
+    "url": "https://www.eurostar.com/uk-en/train/london-to-amsterdam"
+   },
+   {
+    "what": "route page: London to Lille",
+    "url": "https://www.eurostar.com/uk-en/train/london-to-lille"
+   },
+   {
+    "what": "route page: London to Rotterdam",
+    "url": "https://www.eurostar.com/uk-en/train/london-to-rotterdam"
+   },
+   {
+    "what": "route page: London to Disneyland® Paris",
+    "url": "https://www.eurostar.com/uk-en/train/london-to-disneyland-paris"
+   },
+   {
+    "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/eurostar: Figtree 400/500/600/700",
+    "url": "https://fontsource.org/fonts/figtree"
+   },
+   {
+    "what": "photo paris-1.jpg, London to paris route page (shown on https://www.eurostar.com/uk-en/train/london-to-paris)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/ffa5c1eac62729439af1304ed93847ea56c50e5e-2272x1128.jpg"
+   },
+   {
+    "what": "photo paris-2.jpg, London to paris route page (shown on https://www.eurostar.com/uk-en/train/london-to-paris)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/d59221d1eb5f380fc0a9564d5cd1b62b24d41971-8000x5334.jpg"
+   },
+   {
+    "what": "photo paris-3.jpg, London to paris route page (shown on https://www.eurostar.com/uk-en/train/london-to-paris)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/648cfbcd97bde2092f7e09ca252fcdc5dd0f9e64-3000x2000.jpg"
+   },
+   {
+    "what": "photo brussels-1.jpg, London to brussels route page (shown on https://www.eurostar.com/uk-en/train/london-to-brussels)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/6720045fdf3c2ee306610ca30770406099f52102-2880x1068.jpg"
+   },
+   {
+    "what": "photo brussels-2.jpg, London to brussels route page (shown on https://www.eurostar.com/uk-en/train/london-to-brussels)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/ab7d9ff7c0267f94b1e3f0b90e232c2e26dbfd6a-6016x4016.jpg"
+   },
+   {
+    "what": "photo brussels-3.jpg, London to brussels route page (shown on https://www.eurostar.com/uk-en/train/london-to-brussels)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/f54733fffe6ed0d8a9e9e61b344582f0e2b3f70b-8256x5504.jpg"
+   },
+   {
+    "what": "photo amsterdam-1.jpg, London to amsterdam route page (shown on https://www.eurostar.com/uk-en/train/london-to-amsterdam)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/d8e127e19a33cc4fa961eec557b396c129f688a8-2108x1421.jpg"
+   },
+   {
+    "what": "photo amsterdam-2.jpg, London to amsterdam route page (shown on https://www.eurostar.com/uk-en/train/london-to-amsterdam)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/9a3e9319054aed5145b133baa5f61f0d47c0db3e-8000x5374.jpg"
+   },
+   {
+    "what": "photo amsterdam-3.jpg, London to amsterdam route page (shown on https://www.eurostar.com/uk-en/train/london-to-amsterdam)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/b8ef3736b24d6f15223ebc20dedc2a0a8a41cdfa-6000x4000.jpg"
+   },
+   {
+    "what": "photo lille-1.jpg, London to lille route page (shown on https://www.eurostar.com/uk-en/train/london-to-lille)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/3b962ce886b1b63265287e13334c4894df07c04b-2880x1061.jpg"
+   },
+   {
+    "what": "photo lille-2.jpg, London to lille route page (shown on https://www.eurostar.com/uk-en/train/london-to-lille)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/da6a0f38b14c9627974a4522e2d022efa65b5409-5616x3744.jpg"
+   },
+   {
+    "what": "photo lille-3.jpg, London to lille route page (shown on https://www.eurostar.com/uk-en/train/london-to-lille)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/30c8ce34ac918c123c55b54ae55b4c461e00cb33-8000x5333.jpg"
+   },
+   {
+    "what": "photo rotterdam-1.jpg, London to rotterdam route page (shown on https://www.eurostar.com/uk-en/train/london-to-rotterdam)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/391e416c31c1c24707b2b6c2e6e3a377a3dc06cc-4000x2667.jpg"
+   },
+   {
+    "what": "photo rotterdam-2.jpg, London to rotterdam route page (shown on https://www.eurostar.com/uk-en/train/london-to-rotterdam)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/32bbd74f1aac4ee78936bd4ca0c6fb4a3524571e-7952x5304.jpg"
+   },
+   {
+    "what": "photo rotterdam-3.jpg, London to rotterdam route page (shown on https://www.eurostar.com/uk-en/train/london-to-rotterdam)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/82e6fd39e4b06d9017dd834beaebd3fc5a1b4ce9-8000x5333.jpg"
+   },
+   {
+    "what": "photo disneyland-paris-1.jpg, London to disneyland-paris route page (shown on https://www.eurostar.com/uk-en/train/london-to-disneyland-paris)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/9649a710f524a2b242826f2d1b8350b79fb568af-1024x683.jpg"
+   },
+   {
+    "what": "photo disneyland-paris-2.jpg, London to disneyland-paris route page (shown on https://www.eurostar.com/uk-en/train/london-to-disneyland-paris)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/35c185be0e9f0297ba8d78168d5d7ca65e755143-6677x4651.jpg"
+   },
+   {
+    "what": "photo disneyland-paris-3.jpg, London to disneyland-paris route page (shown on https://www.eurostar.com/uk-en/train/london-to-disneyland-paris)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/956fe0093cad66dd8ce40cf5b9d8a3bc17378360-2880x1151.jpg"
+   },
+   {
+    "what": "photo hero.jpg, Paris banner photo on the route pages (shown on https://www.eurostar.com/uk-en/train/london-to-paris)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/1201bfd9964f1d8cbe3c4bd7691bbf9ac1372e6f-7932x3655.jpg"
+   },
+   {
+    "what": "photo about.jpg, Eurostar train at the tunnel (shown on https://www.eurostar.com/uk-en/train/london-to-rotterdam)",
+    "url": "https://cdn.sanity.io/images/1wyn2xo2/cms-production/fdf58079332fb7f18796426a4ee3a9352bb49d96-4256x2832.jpg"
+   }
+  ],
+  "missing": [
+   "ABC Social (proprietary): no files shipped, Figtree is next in the stack",
+   "La Pontaise (proprietary): no files shipped, Figtree is next in the stack"
+  ]
+ }
+}

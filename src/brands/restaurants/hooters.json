@@ -1,0 +1,329 @@
+{
+ "id": "hooters",
+ "domain": "restaurants",
+ "name": "Hooters",
+ "country": "US",
+ "site": "https://www.hooters.com/",
+ "blurb": "Hooters: American sports bar and grill known for wings, burgers and seafood.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the fastfoodmenuprices.com Hooters page, loaded 1 Dec 2026; prices stay in the data and vary by location. Accent colour #FF4C16 is from the official site CSS.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#5c5c5c",
+  "line": "#e5e5e5",
+  "card": "#ffffff",
+  "accent": "#ff4c16",
+  "accentFg": "#ffffff",
+  "navBg": "#1a1a1a",
+  "navInk": "#ffffff",
+  "heroBg": "#1a1a1a",
+  "heroInk": "#ffffff",
+  "radius": "8px",
+  "font": "sans",
+  "caps": true,
+  "variant": "dark"
+ },
+ "logo": {
+  "text": "HOOTERS"
+ },
+ "hero": {
+  "headline": "American sports bar and grill known for wings, burgers and seafood",
+  "sub": "Full menu with prices.",
+  "cta": "Order now",
+  "cta2": "See the menu",
+  "image": "/brandimg/hooters/hero.webp"
+ },
+ "categories": [
+  {
+   "title": "Specials",
+   "items": [
+    {
+     "name": "10 Buffalo Shrimp & Fries 2026 Hooters Calendar With Coupons",
+     "price": "$11.69",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Starters",
+   "items": [
+    {
+     "name": "10 Buffalo Shrimp",
+     "price": "$13.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "20 Buffalo Shrimp",
+     "price": "$23.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheese Sticks",
+     "price": "$10.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Pickles",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lots a Tots",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Onion Rings",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New England Clam Chowder",
+     "price": "$7.39",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sandwiches",
+   "items": [
+    {
+     "name": "Mahi Sandwich",
+     "price": "$15.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buffalo Chicken Sandwich",
+     "price": "$13.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Breast Sandwich",
+     "price": "$12.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Philly Sandwich",
+     "price": "$16.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grouper Sandwich",
+     "price": "$21.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Cheese Sandwich",
+     "price": "$10.19",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Burgers",
+   "items": [
+    {
+     "name": "Mushroom Swiss Burger",
+     "price": "$13.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Seafood",
+   "items": [
+    {
+     "name": "Snow Crab Legs",
+     "price": "$25.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steamed Shrimp",
+     "price": "$15.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fish Tacos",
+     "price": "$17.59",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Salads",
+   "items": [
+    {
+     "name": "Hooters Salad",
+     "price": "$11.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Side Garden Salad",
+     "price": "$5.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Caesar Salad",
+     "price": "$13.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Garden Salad",
+     "price": "$13.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caesar Salad",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garden Salad",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Side Caesar",
+     "price": "$5.89",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Cinnamon Swirl Cheesecake",
+     "price": "$7.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Mousse Cake",
+     "price": "$7.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Funnel Fries",
+     "price": "$7.39",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kids Menu",
+   "items": [
+    {
+     "name": "Kids Boneless",
+     "price": "$7.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Wings",
+     "price": "$8.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Mac & Cheese",
+     "price": "$7.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Hot Dog",
+     "price": "$7.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Hamburger",
+     "price": "$7.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Wings All Flaps",
+     "price": "$8.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Wings All Drums",
+     "price": "$8.89",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sides",
+   "items": [
+    {
+     "name": "Curly Fries Tater Tots",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Hooters",
+   "address": "See the brand site for restaurants",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Hooters is a restaurant chain serving the menu listed below."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (2026)",
+    "url": "https://fastfoodmenuprices.com/hooters-menu-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.hooters.com/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (site palette used)"
+  ]
+ }
+}

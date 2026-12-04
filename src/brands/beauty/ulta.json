@@ -1,0 +1,574 @@
+{
+  "id": "ulta",
+  "domain": "beauty",
+  "name": "Ulta Beauty",
+  "country": "United States",
+  "site": "https://www.ulta.com/",
+  "blurb": "Beauty retailer: cosmetics, fragrance, skin care, hair care",
+  "currency": "USD",
+  "verified": "yes",
+  "note": "All 28 products with names, brands, prices, ratings and photos captured from ulta.com category pages (foundation, moisturizers) on 2026-12-01 with the declared ForgeBot UA; logo from Wikimedia Commons; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#000000",
+    "mute": "#5a5a5a",
+    "line": "#e5e5e5",
+    "card": "#ffffff",
+    "accent": "#e0691f",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#000000",
+    "heroBg": "#000000",
+    "heroInk": "#ffffff",
+    "deal": "#cc0052",
+    "stock": "#1e7e34",
+    "radius": "4px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Circular",
+    "fontFallback": "Figtree, Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "text": "Ulta Beauty",
+    "image": "/brandlogos/ulta.svg"
+  },
+  "hero": {
+    "headline": "All things beauty, all in one place",
+    "sub": "Cosmetics, fragrance, skin care and hair care, high- and low-end.",
+    "cta": "Shop now",
+    "cta2": "About Ulta Beauty"
+  },
+  "departments": [
+    {
+      "title": "Foundation",
+      "products": [
+        {
+          "name": "Estée Lauder Double Wear Stay-in-Place Longwear Matte Foundation",
+          "price": "$52.00",
+          "desc": "",
+          "v": true,
+          "brand": "Estée Lauder",
+          "rating": "4.2",
+          "ratingCount": "10319",
+          "specs": [
+            [
+              "Customer rating",
+              "4.2 out of 5 stars (10,319 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/double-wear-stay-in-place-longwear-matte-foundation-pimprod2057355",
+          "image": "/brandimg/ulta/fou01-est-e-lauder-double-wear-stay-in-p.webp"
+        },
+        {
+          "name": "MAC Studio Fix Powder Plus Foundation",
+          "price": "$39.00",
+          "desc": "",
+          "v": true,
+          "brand": "MAC",
+          "rating": "3.8",
+          "ratingCount": "3533",
+          "specs": [
+            [
+              "Customer rating",
+              "3.8 out of 5 stars (3,533 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/studio-fix-powder-plus-foundation-pimprod2051406",
+          "image": "/brandimg/ulta/fou02-mac-studio-fix-powder-plus-foundat.webp"
+        },
+        {
+          "name": "Lancôme Teint Idole Ultra Wear Natural Matte Foundation",
+          "price": "$53.00",
+          "desc": "",
+          "v": true,
+          "brand": "Lancôme",
+          "rating": "4.5",
+          "ratingCount": "10912",
+          "specs": [
+            [
+              "Customer rating",
+              "4.5 out of 5 stars (10,912 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/teint-idole-ultra-wear-natural-matte-foundation-pimprod2039028",
+          "image": "/brandimg/ulta/fou03-lanc-me-teint-idole-ultra-wear-nat.webp"
+        },
+        {
+          "name": "MAC Studio Fix Fluid SPF15 24HR Matte Foundation + Oil Control",
+          "price": "$39.00",
+          "desc": "",
+          "v": true,
+          "brand": "MAC",
+          "rating": "4.2",
+          "ratingCount": "2364",
+          "specs": [
+            [
+              "Customer rating",
+              "4.2 out of 5 stars (2,364 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/studio-fix-fluid-spf15-24hr-matte-foundation-oil-control-pimprod2044825",
+          "image": "/brandimg/ulta/fou04-mac-studio-fix-fluid-spf15-24hr-ma.webp"
+        },
+        {
+          "name": "NARS Light Reflecting Advanced Skincare Foundation",
+          "price": "$55.00",
+          "desc": "",
+          "v": true,
+          "brand": "NARS",
+          "rating": "4.5",
+          "ratingCount": "3727",
+          "specs": [
+            [
+              "Customer rating",
+              "4.5 out of 5 stars (3,727 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/light-reflecting-advanced-skincare-foundation-pimprod2030141",
+          "image": "/brandimg/ulta/fou05-nars-light-reflecting-advanced-ski.webp"
+        },
+        {
+          "name": "Kylie Cosmetics Skin Tint Blurring Elixir Foundation",
+          "price": "$35.00",
+          "desc": "",
+          "v": true,
+          "brand": "Kylie Cosmetics",
+          "rating": "4.5",
+          "ratingCount": "1618",
+          "specs": [
+            [
+              "Customer rating",
+              "4.5 out of 5 stars (1,618 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/skin-tint-blurring-elixir-foundation-pimprod2046452",
+          "image": "/brandimg/ulta/fou06-kylie-cosmetics-skin-tint-blurring.webp"
+        },
+        {
+          "name": "MAC Studio Radiance Serum Powered Foundation",
+          "price": "$46.00",
+          "desc": "",
+          "v": true,
+          "brand": "MAC",
+          "rating": "4.3",
+          "ratingCount": "1204",
+          "specs": [
+            [
+              "Customer rating",
+              "4.3 out of 5 stars (1,204 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/studio-radiance-serum-powered-foundation-pimprod2040797",
+          "image": "/brandimg/ulta/fou07-mac-studio-radiance-serum-powered.webp"
+        },
+        {
+          "name": "ILIA Super Serum Skin Tint SPF 40 - Hydrating Foundation",
+          "price": "$48.00",
+          "desc": "",
+          "v": true,
+          "brand": "ILIA",
+          "rating": "4.4",
+          "ratingCount": "6629",
+          "specs": [
+            [
+              "Customer rating",
+              "4.4 out of 5 stars (6,629 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/super-serum-skin-tint-spf-40-hydrating-foundation-pimprod2047221",
+          "image": "/brandimg/ulta/fou08-ilia-super-serum-skin-tint-spf-40.webp"
+        },
+        {
+          "name": "IT Cosmetics CC+ Nude Glow Lightweight Foundation + Glow Serum with SPF 40",
+          "price": "$39.00",
+          "desc": "",
+          "v": true,
+          "brand": "IT Cosmetics",
+          "rating": "4.4",
+          "ratingCount": "4814",
+          "specs": [
+            [
+              "Customer rating",
+              "4.4 out of 5 stars (4,814 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/cc-nude-glow-lightweight-foundation-glow-serum-with-spf-40-pimprod2031824",
+          "image": "/brandimg/ulta/fou09-it-cosmetics-cc-nude-glow-lightwei.webp"
+        },
+        {
+          "name": "Tarte Face Tape Full Coverage Foundation",
+          "price": "$42.00",
+          "desc": "",
+          "v": true,
+          "brand": "Tarte",
+          "rating": "4.1",
+          "ratingCount": "5757",
+          "specs": [
+            [
+              "Customer rating",
+              "4.1 out of 5 stars (5,757 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/face-tape-full-coverage-foundation-pimprod2003933",
+          "image": "/brandimg/ulta/fou10-tarte-face-tape-full-coverage-foun.webp"
+        },
+        {
+          "name": "Too Faced Born This Way Undetectable Medium-To-Full Coverage Foundation",
+          "price": "$49.00",
+          "desc": "",
+          "v": true,
+          "brand": "Too Faced",
+          "rating": "4.5",
+          "ratingCount": "1766",
+          "specs": [
+            [
+              "Customer rating",
+              "4.5 out of 5 stars (1,766 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/born-this-way-undetectable-medium-full-coverage-foundation-pimprod2053446",
+          "image": "/brandimg/ulta/fou11-too-faced-born-this-way-undetectab.webp"
+        },
+        {
+          "name": "bareMinerals BAREPRO 24HR Skin Perfecting Talc-Free Matte Powder Foundation",
+          "price": "$42.00",
+          "desc": "",
+          "v": true,
+          "brand": "bareMinerals",
+          "rating": "4.5",
+          "ratingCount": "1208",
+          "specs": [
+            [
+              "Customer rating",
+              "4.5 out of 5 stars (1,208 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/barepro-24hr-skin-perfecting-talc-free-matte-powder-foundation-pimprod2049595",
+          "image": "/brandimg/ulta/fou12-bareminerals-barepro-24hr-skin-per.webp"
+        },
+        {
+          "name": "FENTY BEAUTY by Rihanna Pro Filt'r Fluid Flex Natural Matte Longwear Foundation",
+          "price": "$48.00",
+          "desc": "",
+          "v": true,
+          "brand": "FENTY BEAUTY by Rihanna",
+          "rating": "4.6",
+          "ratingCount": "2591",
+          "specs": [
+            [
+              "Customer rating",
+              "4.6 out of 5 stars (2,591 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/pro-filtr-fluid-flex-natural-matte-longwear-foundation-pimprod2060701",
+          "image": "/brandimg/ulta/fou13-fenty-beauty-by-rihanna-pro-filt-r.webp"
+        },
+        {
+          "name": "Tarte Timeless Hydrating Foundation",
+          "price": "$42.00",
+          "desc": "",
+          "v": true,
+          "brand": "Tarte",
+          "rating": "4.2",
+          "ratingCount": "63",
+          "specs": [
+            [
+              "Customer rating",
+              "4.2 out of 5 stars (63 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/timeless-hydrating-foundation-pimprod2060955",
+          "image": "/brandimg/ulta/fou14-tarte-timeless-hydrating-foundatio.webp"
+        }
+      ],
+      "icon": "smile"
+    },
+    {
+      "title": "Moisturizers",
+      "products": [
+        {
+          "name": "Dr. Althea 345 Relief Cream",
+          "price": "$27.00",
+          "desc": "",
+          "v": true,
+          "brand": "Dr. Althea",
+          "rating": "3.9",
+          "ratingCount": "107",
+          "specs": [
+            [
+              "Customer rating",
+              "3.9 out of 5 stars (107 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/345-relief-cream-pimprod2056740",
+          "image": "/brandimg/ulta/moi01-dr-althea-345-relief-cream.webp"
+        },
+        {
+          "name": "bareMinerals COMPLEXION RESCUE Tinted Moisturizer with Hyaluronic Acid and Mineral SPF 30",
+          "price": "$39.50",
+          "desc": "",
+          "v": true,
+          "brand": "bareMinerals",
+          "rating": "4.4",
+          "ratingCount": "8604",
+          "specs": [
+            [
+              "Customer rating",
+              "4.4 out of 5 stars (8,604 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/complexion-rescue-tinted-moisturizer-with-hyaluronic-acid-mineral-spf-30-pimprod2049741",
+          "image": "/brandimg/ulta/moi02-bareminerals-complexion-rescue-tin.webp"
+        },
+        {
+          "name": "IT Cosmetics Do It All Hydrating Sheer Tinted Moisturizer Balm",
+          "price": "$34.00",
+          "desc": "",
+          "v": true,
+          "brand": "IT Cosmetics",
+          "rating": "4.5",
+          "ratingCount": "3849",
+          "specs": [
+            [
+              "Customer rating",
+              "4.5 out of 5 stars (3,849 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/do-it-all-hydrating-sheer-tinted-moisturizer-balm-pimprod2056858",
+          "image": "/brandimg/ulta/moi03-it-cosmetics-do-it-all-hydrating-s.webp"
+        },
+        {
+          "name": "OLEHENRIKSEN Pout Preserve Hydrating Peptide Lip Treatment",
+          "price": "$24.00",
+          "desc": "",
+          "v": true,
+          "brand": "OLEHENRIKSEN",
+          "rating": "4.5",
+          "ratingCount": "939",
+          "specs": [
+            [
+              "Customer rating",
+              "4.5 out of 5 stars (939 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/pout-preserve-hydrating-peptide-lip-treatment-pimprod2042281",
+          "image": "/brandimg/ulta/moi04-olehenriksen-pout-preserve-hydrati.webp"
+        },
+        {
+          "name": "IT Cosmetics CC+ Nude Glow Lightweight Foundation + Glow Serum with SPF 40",
+          "price": "$39.00",
+          "desc": "",
+          "v": true,
+          "brand": "IT Cosmetics",
+          "rating": "4.4",
+          "ratingCount": "4814",
+          "specs": [
+            [
+              "Customer rating",
+              "4.4 out of 5 stars (4,814 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/cc-nude-glow-lightweight-foundation-glow-serum-with-spf-40-pimprod2031824",
+          "image": "/brandimg/ulta/moi05-it-cosmetics-cc-nude-glow-lightwei.webp"
+        },
+        {
+          "name": "Kylie Cosmetics Lip Butter",
+          "price": "$21.00",
+          "desc": "",
+          "v": true,
+          "brand": "Kylie Cosmetics",
+          "rating": "4.5",
+          "ratingCount": "1488",
+          "specs": [
+            [
+              "Customer rating",
+              "4.5 out of 5 stars (1,488 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/lip-butter-pimprod2043606",
+          "image": "/brandimg/ulta/moi06-kylie-cosmetics-lip-butter.webp"
+        },
+        {
+          "name": "Dr. Althea 147 Barrier Cream",
+          "price": "$27.00",
+          "desc": "",
+          "v": true,
+          "brand": "Dr. Althea",
+          "rating": "4",
+          "ratingCount": "16",
+          "specs": [
+            [
+              "Customer rating",
+              "4 out of 5 stars (16 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/147-barrier-cream-pimprod2058844",
+          "image": "/brandimg/ulta/moi07-dr-althea-147-barrier-cream.webp"
+        },
+        {
+          "name": "e.l.f. Cosmetics Glow Reviver Melting Lip Balm",
+          "price": "$9.00",
+          "desc": "",
+          "v": true,
+          "brand": "e.l.f. Cosmetics",
+          "rating": "4.7",
+          "ratingCount": "3092",
+          "specs": [
+            [
+              "Customer rating",
+              "4.7 out of 5 stars (3,092 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/glow-reviver-melting-lip-balm-pimprod2051370",
+          "image": "/brandimg/ulta/moi08-e-l-f-cosmetics-glow-reviver-melti.webp"
+        },
+        {
+          "name": "e.l.f. Cosmetics Halo Glow Liquid Filter",
+          "price": "$15.00",
+          "desc": "",
+          "v": true,
+          "brand": "e.l.f. Cosmetics",
+          "rating": "4.5",
+          "ratingCount": "10107",
+          "specs": [
+            [
+              "Customer rating",
+              "4.5 out of 5 stars (10,107 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/halo-glow-liquid-filter-pimprod2036949",
+          "image": "/brandimg/ulta/moi09-e-l-f-cosmetics-halo-glow-liquid-f.webp"
+        },
+        {
+          "name": "Live Tinted Hueguard Skin Tint SPF 50 Mineral Sunscreen Broad Spectrum",
+          "price": "$42.00",
+          "desc": "",
+          "v": true,
+          "brand": "Live Tinted",
+          "rating": "4.1",
+          "ratingCount": "675",
+          "specs": [
+            [
+              "Customer rating",
+              "4.1 out of 5 stars (675 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/hueguard-skin-tint-spf-50-mineral-sunscreen-broad-spectrum-pimprod2043870",
+          "image": "/brandimg/ulta/moi10-live-tinted-hueguard-skin-tint-spf.webp"
+        },
+        {
+          "name": "medicube PDRN Pink Collagen Capsule Cream",
+          "price": "$22.00",
+          "desc": "",
+          "v": true,
+          "brand": "medicube",
+          "rating": "3.7",
+          "ratingCount": "80",
+          "specs": [
+            [
+              "Customer rating",
+              "3.7 out of 5 stars (80 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/pdrn-pink-collagen-capsule-cream-pimprod2053647",
+          "image": "/brandimg/ulta/moi11-medicube-pdrn-pink-collagen-capsul.webp"
+        },
+        {
+          "name": "Dr. Althea 345 Relief Cream Mist",
+          "price": "$19.90",
+          "desc": "",
+          "v": true,
+          "brand": "Dr. Althea",
+          "rating": "4",
+          "ratingCount": "32",
+          "specs": [
+            [
+              "Customer rating",
+              "4 out of 5 stars (32 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/345-relief-cream-mist-pimprod2055842",
+          "image": "/brandimg/ulta/moi12-dr-althea-345-relief-cream-mist.webp"
+        },
+        {
+          "name": "Clinique Moisture Surge Sheertint Hydrator Broad Spectrum SPF 25 Tinted Moisturizer",
+          "price": "$47.00",
+          "desc": "",
+          "v": true,
+          "brand": "Clinique",
+          "rating": "3.8",
+          "ratingCount": "591",
+          "specs": [
+            [
+              "Customer rating",
+              "3.8 out of 5 stars (591 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/moisture-surge-sheertint-hydrator-broad-spectrum-spf-25-tinted-moisturizer-pimprod2013655",
+          "image": "/brandimg/ulta/moi13-clinique-moisture-surge-sheertint.webp"
+        },
+        {
+          "name": "PEACH & LILY Advanced Rebound Bioglow Zombie Cream",
+          "price": "$59.00",
+          "desc": "",
+          "v": true,
+          "brand": "PEACH & LILY",
+          "rating": "3.8",
+          "ratingCount": "98",
+          "specs": [
+            [
+              "Customer rating",
+              "3.8 out of 5 stars (98 reviews)"
+            ]
+          ],
+          "url": "https://www.ulta.com/p/advanced-rebound-bioglow-zombie-cream-pimprod2059736",
+          "image": "/brandimg/ulta/moi14-peach-lily-advanced-rebound-bioglo.webp"
+        }
+      ],
+      "icon": "droplet"
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "New York",
+      "Los Angeles",
+      "Chicago",
+      "Houston"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Ulta Beauty, Inc.",
+      "address": "Bolingbrook, Illinois, United States",
+      "detail": "Founded 1990; 1,591 stores (2026)"
+    }
+  ],
+  "about": {
+    "title": "About Ulta Beauty",
+    "body": "Ulta Beauty, Inc. is an American chain of cosmetic stores headquartered in Bolingbrook, Illinois. Ulta Beauty carries both high- and low-end cosmetics, fragrances, nail products, bath and body products, beauty tools and haircare products. Nearly every Ulta Beauty store features a full-service salon."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Product list, prices, ratings and photos: foundation",
+        "url": "https://www.ulta.com/shop/makeup/face/foundation"
+      },
+      {
+        "what": "Product list, prices, ratings and photos: moisturizers",
+        "url": "https://www.ulta.com/shop/skin-care/moisturizers"
+      },
+      {
+        "what": "Logo",
+        "url": "https://commons.wikimedia.org/wiki/File:Ulta_Beauty_logo.svg"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Ulta_Beauty"
+      }
+    ],
+    "missing": [
+      "Font: Circular is the site's proprietary typeface, so no files are shipped; Figtree is the closest open match, next in the font stack."
+    ]
+  }
+}

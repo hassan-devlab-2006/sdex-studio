@@ -1,0 +1,12 @@
+{
+  "id": "shop",
+  "label": "Shopping",
+  "domains": {
+    "marketplace": "Marketplace",
+    "supermarket": "Supermarket",
+    "beauty": "Beauty",
+    "fashion": "Fashion",
+    "electronics": "Electronics",
+    "automotive": "Cars"
+  }
+}

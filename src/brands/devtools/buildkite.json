@@ -1,0 +1,260 @@
+{
+ "id": "buildkite",
+ "domain": "devtools",
+ "name": "Buildkite",
+ "country": "AU",
+ "site": "https://buildkite.com/",
+ "blurb": "You deserve better CI.",
+ "kind": "host",
+ "verified": "partial",
+ "note": "Home, platform, solutions and pricing pages of buildkite.com. Plans and prices from /pricing. The site's page images are title cards with the product name in the picture, so cards are text-only.",
+ "theme": {
+  "bg": "#fdfdff",
+  "ink": "#140d30",
+  "mute": "#383451",
+  "line": "#e6e4ee",
+  "card": "#f5f4ff",
+  "accent": "#8422ff",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#14111f",
+  "heroBg": "#070224",
+  "heroInk": "#ffffff",
+  "radius": "8px",
+  "font": "inter",
+  "fontNote": "Aeonik (proprietary, not shipped; Inter OFL shipped as the next family)",
+  "fontFamily": "Aeonik, Inter, system-ui, sans-serif",
+  "headFont": "Aeonik, Inter, system-ui, sans-serif",
+  "headWeight": "700",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "Buildkite",
+  "image": "/brandlogos/buildkite.svg",
+  "wide": true,
+  "ratio": 6
+ },
+ "hero": {
+  "headline": "You deserve better CI",
+  "sub": "Programmable CI orchestration for AI. Leading software teams across industries have standardized on Buildkite for CI and orchestration.",
+  "cta": "Start an all-access trial",
+  "cta2": "See pricing",
+  "ctaPage": "signup",
+  "cta2Page": "pricing"
+ },
+ "nav": [
+  {
+   "label": "Platform",
+   "page": "products",
+   "go": "products"
+  },
+  {
+   "label": "Pricing",
+   "page": "pricing",
+   "go": "pricing"
+  },
+  {
+   "label": "Docs",
+   "page": "docs",
+   "go": "docs"
+  }
+ ],
+ "auth": {
+  "login": "Log in",
+  "signup": "Sign up"
+ },
+ "categories": [
+  {
+   "title": "Capabilities",
+   "items": [
+    {
+     "name": "Pipelines",
+     "price": "",
+     "desc": "Blazing fast software delivery, unmatched flexibility. Scale builds with massive concurrency and flexible compute. Fine-tune workflows for your business needs.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Test Engine",
+     "price": "",
+     "desc": "Speed up builds with real-time flaky test management and intelligent test splitting. Drive accountability with performance insights and analytics.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Package Registries",
+     "price": "",
+     "desc": "Start improving your software supply chain today. Eliminate bottlenecks with co-located packages for faster builds and deployments across any ecosystem.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Agentic workflows",
+     "price": "",
+     "desc": "Build agentic CI workflows on Buildkite from four composable primitives. Connect any AI model, automate fixes and PRs, and govern 100,000+ concurrent CI agents.",
+     "v": true,
+     "cta": "Learn more"
+    }
+   ]
+  },
+  {
+   "title": "Solutions",
+   "items": [
+    {
+     "name": "Replace Jenkins",
+     "price": "",
+     "desc": "World-class teams standardize on Buildkite to boost productivity and reduce the toil of operating a control plane. Make the switch today.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Workflows for MLOps",
+     "price": "",
+     "desc": "Operationalize your ML workflows across every team, at any scale.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Testing at scale",
+     "price": "",
+     "desc": "Scaling up shouldn’t slow you down. World-class teams standardize on Buildkite to maintain startup speed at enterprise scale.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Monorepo mojo",
+     "price": "",
+     "desc": "Your CI shouldn’t hold you back. World-class teams standardize on Buildkite to turn monorepo challenges into advantages.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Bazel orchestration",
+     "price": "",
+     "desc": "Realize the full potential of your Bazel investment. World-class teams standardize on Buildkite to remove CI/CD bottlenecks and unleash Bazel at unlimited scale.",
+     "v": true,
+     "cta": "Learn more"
+    }
+   ]
+  }
+ ],
+ "features": [],
+ "plans": [
+  {
+   "name": "Free",
+   "price": "$0",
+   "per": "For solo developers and small teams",
+   "blurb": "For solo developers and small teams",
+   "feats": [
+    "Up to 5 users",
+    "Up to 10 concurrent jobs",
+    "Up to 2,000 Linux vCPU minutes per month",
+    "Up to 250k test executions per month",
+    "Dynamic pipelines",
+    "Community support"
+   ],
+   "cta": "Start an all-access trial",
+   "v": true
+  },
+  {
+   "name": "Pro",
+   "price": "$30",
+   "per": "per active user/month",
+   "blurb": "For growing engineering teams",
+   "feats": [
+    "Up to 50 users",
+    "Up to 250 concurrent agents, 10 included",
+    "4,000 Linux AMD64 vCPU minutes per month",
+    "1M test executions per month",
+    "Dynamic pipelines",
+    "Priority email support"
+   ],
+   "cta": "Start an all-access trial",
+   "hot": true,
+   "v": true
+  },
+  {
+   "name": "Enterprise",
+   "price": "Custom",
+   "per": "Contact sales",
+   "blurb": "For organizations that need enterprise-grade security, compliance, and scale",
+   "feats": [
+    "Custom usage and rate limits",
+    "Full access to Buildkite's testing platform",
+    "OpenTelemetry tracing for your test suites"
+   ],
+   "cta": "Contact sales",
+   "v": true
+  }
+ ],
+ "about": {
+  "title": "About Buildkite",
+  "body": "Leading software teams across industries have standardized on Buildkite for CI and orchestration."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://buildkite.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://buildkite.com/pricing"
+   },
+   {
+    "what": "accent #8422ff = start colour of the computed button gradient (132,34,255 to 77,6,167) on the 'Start an all-access trial' link, read with Chrome on buildkite.com",
+    "url": "https://buildkite.com/"
+   },
+   {
+    "what": "colours (page background #fdfdff, ink #140d30, accent #8422ff, nav #ffffff) and font read from the site's CSS",
+    "url": "https://buildkite.com/"
+   }
+  ],
+  "missing": [
+   "font: Aeonik (proprietary, not shipped; Inter OFL shipped as the next family)",
+   "product screenshots"
+  ]
+ },
+ "home": {
+  "productsTitle": "Platform",
+  "plansTitle": "Pricing",
+  "closingTitle": "Good company. Better builds.",
+  "closingCta": "Start an all-access trial",
+  "order": [
+   "products",
+   "plans"
+  ]
+ },
+ "docs": {
+  "title": "Buildkite Docs",
+  "searchLabel": "Search docs",
+  "sections": [
+   {
+    "title": "Get started",
+    "pages": [
+     {
+      "title": "Getting started with Pipelines",
+      "body": [
+       "Welcome to Buildkite Pipelines, a secure, scalable, and flexible platform for building CI/CD workflows. This tutorial walks you through the fundamentals in three stages:",
+       "This tutorial assumes that you're new to Buildkite Pipelines. To begin, create a free, personal Buildkite account .",
+       "From the Start building for free page, do either of the following:"
+      ]
+     },
+     {
+      "title": "Test Engine overview",
+      "body": [
+       "Test Engine is the testing layer of Buildkite Pipelines. It collects test results from the jobs your pipelines run, then provides tools to track, analyze, and act on those results across any testing framework. Test Engine also accepts results from non-Buildkite CI systems, so you can use it alongside an existing CI/CD setup while migrating to Buildkite Pipelines.",
+       "Test Engine is the testing layer of Buildkite Pipelines . It collects test results from the jobs your pipelines run, then provides tools to track, analyze, and act on those results across any testing framework. Test Engine also accepts results from non-Buildkite CI systems, so you can use it alongside an existing CI/CD setup while migrating to Buildkite Pipelines.",
+       "The recommended way to set up a new test suite is to add the Tests Buildkite plugin to the step that runs your tests. Learn more in the Test collection overview ."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "contact": {
+  "title": "Contact sales",
+  "submit": "Contact sales"
+ }
+}

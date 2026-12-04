@@ -1,0 +1,278 @@
+{
+  "id": "mowgli",
+  "domain": "restaurants",
+  "name": "Mowgli Street Food",
+  "country": "GB",
+  "site": "https://mowglistreetfood.com/",
+  "blurb": "Mowgli Street Food: Indian street snacks, small plates, house kitchen curries and sweet treats.",
+  "mode": "order",
+  "verified": "yes",
+  "note": "Item names, descriptions, prices and photos from the official Mowgli menus at mowglistreetfood.com (food and drinks menus for the London Charlotte Street location, loaded 2 Dec 2026); photos are uniform 3:2 crops of the raw served originals.",
+  "theme": {
+    "bg": "#f7f1e7",
+    "ink": "#1b1f1c",
+    "mute": "#6b6353",
+    "line": "#e4dbc8",
+    "card": "#ffffff",
+    "accent": "#897751",
+    "accentFg": "#ffffff",
+    "navBg": "#1b1f1c",
+    "navInk": "#f7f1e7",
+    "heroBg": "#1b1f1c",
+    "heroInk": "#f7f1e7",
+    "radius": "16px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "'Futura PT', Roboto, Arial, sans-serif",
+    "headFont": "'Cardo', Georgia, serif",
+    "headWeight": "400"
+  },
+  "logo": {
+    "text": "Mowgli Street Food",
+    "image": "/brandlogos/mowgli.svg"
+  },
+  "hero": {
+    "headline": "Mowgli, the way Indians eat at home",
+    "sub": "",
+    "cta": "See the menu",
+    "cta2": "Find a restaurant",
+    "image": "/brandimg/mowgli/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "Street Snacks & Small Plates",
+      "items": [
+        {
+          "name": "Poppadoms & Dips",
+          "price": "£4.70",
+          "desc": "The perfect start. Three crispy poppadoms served with a green chutney, zingy pickled onions & spiced yoghurt for dipping.",
+          "image": "/brandimg/mowgli/001.webp",
+          "v": true
+        },
+        {
+          "name": "Onion Bhajis",
+          "price": "£7.30",
+          "desc": "Crispy onion, vegetable & chilli tangles deep fried in an aromatic spiced gram flour. Served with a punchy masala dipping sauce on the side.",
+          "image": "/brandimg/mowgli/002.webp",
+          "v": true
+        },
+        {
+          "name": "Bombay Butter Prawns",
+          "price": "£9.50",
+          "desc": "Five juicy tail-on king prawns, served in a lightly spiced Indian butter sauce & topped with green chilli & coriander. Bright, buttery & irresistible.",
+          "image": "/brandimg/mowgli/003.webp",
+          "v": true
+        },
+        {
+          "name": "Mowgli Spice Bag",
+          "price": "£8.00",
+          "desc": "A hot crispy tangle of fries, grilled onions & peppers all tossed together in a paper bag with a generous dusting of chat masala. Served with a jug of Mother Butter Sauce for dipping or pouring.",
+          "image": "/brandimg/mowgli/004.webp",
+          "v": true
+        },
+        {
+          "name": "Diwali Cauliflower",
+          "price": "£9.50",
+          "desc": "A festival of colours. Golden turmeric-roasted & fried cauliflower florets topped with yoghurt, pomegranate, coriander, tamarind chutney & sev.",
+          "image": "/brandimg/mowgli/005.webp",
+          "v": true
+        },
+        {
+          "name": "Mowgli Crispy Wings",
+          "price": "£9.70",
+          "desc": "Super-seasoned & spicy with a moreish kick. Crunchy fried wings tossed in spices & served with a fiery dipping sauce.",
+          "image": "/brandimg/mowgli/006.webp",
+          "v": true
+        },
+        {
+          "name": "Gunpowder Chicken",
+          "price": "£9.70",
+          "desc": "Our flavour-packed chicken poppers. Chicken marinated in ginger, garlic & garam masala, then golden fried in a light chickpea batter.",
+          "image": "/brandimg/mowgli/007.webp",
+          "v": true
+        },
+        {
+          "name": "Sticky Chicken",
+          "price": "£9.70",
+          "desc": "Our lip-smacking crispy chicken bites, fried in chickpea batter for deep flavour & glazed all over in our sticky, sweet, spiced dark molasses.",
+          "image": "/brandimg/mowgli/010.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "House Kitchen Curries",
+      "items": [
+        {
+          "name": "Mother Butter Chicken",
+          "price": "£10.50",
+          "desc": "Chicken Tikka Masala does not exist in India; Butter Chicken is the real deal. Tandoori chicken pieces simmered in a rich, sweet, spiced tomato & yoghurt sauce.",
+          "image": "/brandimg/mowgli/011.webp",
+          "v": true
+        },
+        {
+          "name": "House Chicken Curry",
+          "price": "£10.50",
+          "desc": "A lush South Indian curry gently simmered with fragrant curry leaves, coconut milk & ground almonds. Tame but tantalising.",
+          "image": "/brandimg/mowgli/012.webp",
+          "v": true
+        },
+        {
+          "name": "House Lamb Curry",
+          "price": "£11.90",
+          "desc": "Slow-cooked lamb that falls apart, simmered with anise, plums & chickpeas. This was my Dad’s heirloom recipe. A deep, rich, home kitchen gem, passed down through generations.",
+          "image": "/brandimg/mowgli/013.webp",
+          "v": true
+        },
+        {
+          "name": "Goan Fish Curry",
+          "price": "£10.90",
+          "desc": "Boneless market fish simmered in a deep, mahogany spiced sauce with tamarind, ginger, coriander & smoky Kashmiri chillies. Fiery, tangy, sweet & delicious.",
+          "image": "/brandimg/mowgli/014.webp",
+          "v": true
+        },
+        {
+          "name": "Aunty Geeta’s Prawn Curry",
+          "price": "£10.50",
+          "desc": "Juicy tail-on king prawns simmered in a haunting Bengali Five Spice infused tomato sauce with green chilli & garden peas. Utterly addictive.",
+          "image": "/brandimg/mowgli/015.webp",
+          "v": true
+        },
+        {
+          "name": "Mowgli Paneer",
+          "price": "£10.00",
+          "desc": "A firm staff favourite. Tender cubes of soft paneer cheese simmered with velvety sweet, spiced tomatoes & garden peas. Gentle, rich & comforting, with a delicate warmth.",
+          "image": "/brandimg/mowgli/016.webp",
+          "v": true
+        },
+        {
+          "name": "Tea Steeped Chickpeas",
+          "price": "£7.50",
+          "desc": "Chickpeas long-simmered in a rich, deep Darjeeling spiced tomato & spinach sauce.",
+          "image": "/brandimg/mowgli/019.webp",
+          "v": true
+        },
+        {
+          "name": "Picnic Potato Curry",
+          "price": "£7.00",
+          "desc": "Potatoes slow-cooked with pickling spices, fenugreek, tomatoes & turmeric.",
+          "image": "/brandimg/mowgli/020.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Cocktails",
+      "items": [
+        {
+          "name": "Espresso Martini",
+          "price": "£11.90",
+          "desc": "",
+          "image": "/brandimg/mowgli/032.webp",
+          "v": true
+        },
+        {
+          "name": "Chilli Mango Margarita",
+          "price": "£11.50",
+          "desc": "",
+          "image": "/brandimg/mowgli/033.webp",
+          "v": true
+        },
+        {
+          "name": "Lychee Rose Martini",
+          "price": "£11.50",
+          "desc": "",
+          "image": "/brandimg/mowgli/034.webp",
+          "v": true
+        },
+        {
+          "name": "Sweet Delhi Heights",
+          "price": "£11.90",
+          "desc": "",
+          "image": "/brandimg/mowgli/035.webp",
+          "v": true
+        },
+        {
+          "name": "Chai Rum Sling",
+          "price": "£11.90",
+          "desc": "",
+          "image": "/brandimg/mowgli/036.webp",
+          "v": true
+        },
+        {
+          "name": "Mowgli Gin & Tonic",
+          "price": "£10.00",
+          "desc": "",
+          "image": "/brandimg/mowgli/037.webp",
+          "v": true
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "name": "Mowgli Street Food",
+      "address": "Restaurants across the UK",
+      "hours": "Hours vary by restaurant"
+    }
+  ],
+  "about": {
+    "title": "Our story",
+    "body": "Mowgli was born to feed the raw need Indians have for tiffins full of fresh, bright, intense flavour."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu names, descriptions, photos",
+        "url": "https://mowglistreetfood.com/menus/"
+      },
+      {
+        "what": "hero photo",
+        "url": "https://mowglistreetfood.com/"
+      },
+      {
+        "what": "logo and colours",
+        "url": "https://mowglistreetfood.com/"
+      },
+      {
+        "what": "hero headline is the live homepage h1; about sentence verbatim from homepage",
+        "url": "https://www.mowglistreetfood.com/"
+      },
+      {
+        "what": "prices from the live location menu (London Charlotte Street): food and drinks menus",
+        "url": "https://mowglistreetfood.com/restaurants/london-charlotte-street/menus/"
+      },
+      {
+        "what": "the live menu sections 'Street Snacks' and 'Small Street Plates' ship merged as one department 'Street Snacks & Small Plates'; 'The House Kitchen Curries' ships as 'House Kitchen Curries'",
+        "url": "https://mowglistreetfood.com/restaurants/london-charlotte-street/menus/"
+      },
+      {
+        "what": "hero image is resized (980x1000) from a larger brand original",
+        "url": "https://mowglistreetfood.com/"
+      },
+      {
+        "what": "item photos are center-cropped to a uniform 3:2 and re-encoded from the raw served originals (no upscale; originals ranged 1.31-1.56 aspect and up to 2000px); the raw originals are linked per item on the live location menu",
+        "url": "https://mowglistreetfood.com/restaurants/london-charlotte-street/menus/"
+      }
+    ],
+    "missing": [
+      "\"Futura PT\" body face (Adobe Fonts, commercial; used sitewide for body and h2) - not shipped; Roboto (Apache 2.0) shipped as fallback",
+      "Site headings use Cardo Italic; Cardo Regular/Bold/Italic (OFL) shipped, including the italic instance"
+    ]
+  },
+  "nav": [
+    {
+      "label": "Menus",
+      "go": "https://mowglistreetfood.com/menus"
+    },
+    {
+      "label": "Restaurants",
+      "go": "https://mowglistreetfood.com/restaurants"
+    },
+    {
+      "label": "Book your table",
+      "go": "https://mowglistreetfood.com/book-your-table/"
+    }
+  ]
+}

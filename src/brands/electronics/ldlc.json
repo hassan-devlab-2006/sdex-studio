@@ -1,0 +1,258 @@
+{
+  "id": "ldlc",
+  "domain": "electronics",
+  "name": "LDLC",
+  "country": "France",
+  "site": "https://www.ldlc.com/",
+  "blurb": "French computer and electronics retailer",
+  "currency": "EUR",
+  "verified": "yes",
+  "note": "All 16 products with names, EUR prices and photos captured from ldlc.com category pages (PC portable, moniteurs, stations d'accueil, tablettes) on 2026-12-01 via JSON-LD ItemList in server-rendered HTML fetched with the declared ForgeBot UA; logo is LDLC's own header SVG (white LD + blue LC on navy); company facts from fr.wikipedia.org.",
+  "theme": {
+    "bg": "#f4f5f7",
+    "ink": "#1e2b50",
+    "mute": "#5b6478",
+    "line": "#e2e5ec",
+    "card": "#ffffff",
+    "accent": "#0096c8",
+    "accentFg": "#ffffff",
+    "navBg": "#1e2b50",
+    "navInk": "#ffffff",
+    "heroBg": "#1e2b50",
+    "heroInk": "#ffffff",
+    "deal": "#e3001b",
+    "stock": "#1e7e34",
+    "radius": "4px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Montserrat",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/ldlc/Montserrat-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/ldlc/Montserrat-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "LDLC",
+    "image": "/brandlogos/ldlc.svg"
+  },
+  "hero": {
+    "headline": "High-tech et informatique",
+    "sub": "Ordinateurs, écrans, périphériques et composants : le spécialiste du high-tech en France depuis 1996.",
+    "cta": "Shop now",
+    "cta2": "About LDLC"
+  },
+  "promo": "Bons plans high-tech",
+  "departments": [
+    {
+      "title": "Laptops",
+      "products": [
+        {
+          "name": "Altyk L16F-I3P16-N05",
+          "price": "€799.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00742117.html",
+          "image": "/brandimg/ldlc/laptops1.webp"
+        },
+        {
+          "name": "Altyk L16P-I3P16-N05",
+          "price": "€899.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00690429.html",
+          "image": "/brandimg/ldlc/laptops2.webp"
+        },
+        {
+          "name": "Acer Aspire 16 AI A16-I71M-78HH",
+          "price": "€1,199.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00761806.html",
+          "image": "/brandimg/ldlc/laptops3.webp"
+        },
+        {
+          "name": "Acer NITRO 18 AI AN18-61-R6MB Copilot+ PC",
+          "price": "€2,199.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00698651.html",
+          "image": "/brandimg/ldlc/laptops4.webp"
+        }
+      ],
+      "icon": "keyboard"
+    },
+    {
+      "title": "Monitors",
+      "products": [
+        {
+          "name": "Fox Spirit 24\" LED - FH238",
+          "price": "€149.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00585184.html",
+          "image": "/brandimg/ldlc/monitors1.webp"
+        },
+        {
+          "name": "Fox Spirit 27\" LED - FH271B",
+          "price": "€179.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00649746.html",
+          "image": "/brandimg/ldlc/monitors2.webp"
+        },
+        {
+          "name": "Fox Spirit 27\" LED - PGM270 V2",
+          "price": "€229.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00557532.html",
+          "image": "/brandimg/ldlc/monitors3.webp"
+        },
+        {
+          "name": "Fox Spirit 28\" LED - PGK280",
+          "price": "€349.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00510188.html",
+          "image": "/brandimg/ldlc/monitors4.webp"
+        }
+      ],
+      "icon": "video"
+    },
+    {
+      "title": "Docking Stations",
+      "products": [
+        {
+          "name": "Altyk Station d'accueil 12-en-1",
+          "price": "€99.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00577291.html",
+          "image": "/brandimg/ldlc/docking1.webp"
+        },
+        {
+          "name": "INOVU Adaptateur USB-C vers HDMI et 2x USB",
+          "price": "€29.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00544289.html",
+          "image": "/brandimg/ldlc/docking2.webp"
+        },
+        {
+          "name": "INOVU Hub compact USB-A  4 ports",
+          "price": "€7.96",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00696136.html",
+          "image": "/brandimg/ldlc/docking3.webp"
+        },
+        {
+          "name": "INOVU Hub USB-C 3.0 vers 4x USB-A 3.0",
+          "price": "€29.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00544365.html",
+          "image": "/brandimg/ldlc/docking4.webp"
+        }
+      ],
+      "icon": "cpu"
+    },
+    {
+      "title": "Tablets",
+      "products": [
+        {
+          "name": "Acer Iconia A10 A10-31P-A4PP",
+          "price": "€139.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00745806.html",
+          "image": "/brandimg/ldlc/tablets1.webp"
+        },
+        {
+          "name": "Acer Iconia X12 X12-21M-89PE",
+          "price": "€449.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00745254.html",
+          "image": "/brandimg/ldlc/tablets2.webp"
+        },
+        {
+          "name": "Acer Iconia X14 X14-11MN",
+          "price": "€399.95",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00745260.html",
+          "image": "/brandimg/ldlc/tablets3.webp"
+        },
+        {
+          "name": "Apple iPad (2025) 128 Go Wi-Fi Argent",
+          "price": "€509.00",
+          "desc": "",
+          "v": true,
+          "url": "https://www.ldlc.com/fiche/PB00671433.html",
+          "image": "/brandimg/ldlc/tablets4.webp"
+        }
+      ],
+      "icon": "phone"
+    }
+  ],
+  "about": {
+    "title": "About LDLC",
+    "body": "LDLC is a French online retailer of computers and electronics founded in Lyon in 1996 by Laurent de la Clergerie. The LDLC Group sells computers, components and peripherals across France and Europe."
+  },
+  "checkout": {
+    "cities": [
+      "Paris",
+      "Lyon",
+      "Marseille",
+      "Toulouse"
+    ]
+  },
+  "stores": [
+    {
+      "name": "LDLC Group",
+      "address": "Lyon, France",
+      "detail": "Founded 1996 by Laurent de la Clergerie"
+    }
+  ],
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, EUR prices and photos: laptops",
+        "url": "https://www.ldlc.com/informatique/ordinateur-portable/pc-portable/c4265/"
+      },
+      {
+        "what": "Products, EUR prices and photos: monitors",
+        "url": "https://www.ldlc.com/informatique/peripherique-pc/moniteur-pc/c4623/"
+      },
+      {
+        "what": "Products, EUR prices and photos: docking stations",
+        "url": "https://www.ldlc.com/informatique/peripherique-pc/souris/c4269/ (redirects to Station d'accueil PC portable category)"
+      },
+      {
+        "what": "Products, EUR prices and photos: tablets",
+        "url": "https://www.ldlc.com/informatique/peripherique-pc/clavier/c4271/ (redirects to Tablette tactile category)"
+      },
+      {
+        "what": "Logo (own header SVG)",
+        "url": "https://www.ldlc.com/ldlc/build/img/common/LDLC-logo-no-baseline.svg"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://fr.wikipedia.org/wiki/LDLC"
+      }
+    ],
+    "missing": []
+  },
+  "labels": {
+    "search": "Chercher un produit, une marque, une catégorie"
+  }
+}

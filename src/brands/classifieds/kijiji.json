@@ -1,0 +1,1753 @@
+{
+ "id": "kijiji",
+ "family": "mobility",
+ "domain": "classifieds",
+ "mode": "classified",
+ "name": "Kijiji",
+ "country": "Canada",
+ "site": "https://www.kijiji.ca/",
+ "blurb": "Canada's classifieds marketplace.",
+ "verified": "partial",
+ "note": "Listings read from public category pages (c10, c27, c34, c174); ad detail paths (/v-...) are robots-disallowed and not fetched. Only fixed-price ads are used, titles as posted. Seller descriptions are left out because they hold phone numbers. Logo: inline SVG of the site header. Hero headline and nav labels are the site's own. Save / Contact wording is generic UI wording, not verified. Font: the site computes Larsseit (proprietary); DM Sans (OFL) stands in.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#3e4153",
+  "mute": "#6b6e7e",
+  "line": "#e1e2e8",
+  "card": "#f6f6f9",
+  "accent": "#373373",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#373373",
+  "heroBg": "#f6f6f9",
+  "heroInk": "#3e4153",
+  "radius": "4px",
+  "font": "Larsseit",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Larsseit, DM Sans, system-ui, sans-serif",
+  "fontFiles": [
+   {
+    "family": "DM Sans",
+    "weight": "400 900",
+    "file": "/brandfonts/kijiji/dm-sans-latin-var.woff2"
+   }
+  ]
+ },
+ "logo": {
+  "text": "Kijiji",
+  "image": "/brandlogos/kijiji.svg"
+ },
+ "nav": [
+  {
+   "label": "Buy & Sell",
+   "go": "browse",
+   "cat": 0
+  },
+  {
+   "label": "Cars & Vehicles",
+   "go": "browse",
+   "cat": 1
+  },
+  {
+   "label": "Real Estate",
+   "go": "browse",
+   "cat": 2
+  }
+ ],
+ "hero": {
+  "headline": "Canada's most trusted and loved marketplace",
+  "sub": "Visit Kijiji Classifieds to buy, sell, or trade almost anything! New and used items, cars, real estate, jobs, services, vacation rentals, and more virtually anywhere in Canada.",
+  "cta": "Search",
+  "cta2": "Contact a seller"
+ },
+ "search": {
+  "title": "Recently added near you",
+  "cta": "Search",
+  "chipsLabel": "Category"
+ },
+ "filters": [
+  {
+   "label": "Owner",
+   "match": "Owner"
+  },
+  {
+   "label": "Dealer",
+   "match": "Dealer"
+  }
+ ],
+ "departments": [
+  {
+   "title": "Buy & Sell",
+   "sub": "Canada",
+   "items": [
+    {
+     "name": "4 Vintage from 50'Sovereign Potters Canada Plate Burgundy Border",
+     "sub": "Mississauga",
+     "price": "$30",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "For sale by",
+       "value": "Owner"
+      },
+      {
+       "label": "Condition",
+       "value": "Usedfair"
+      },
+      {
+       "label": "Location",
+       "value": "Mississauga"
+      }
+     ],
+     "image": "/brandimg/kijiji/01-4-vintage-from-50-sovere.webp",
+     "images": [
+      "/brandimg/kijiji/01-4-vintage-from-50-sovere.webp"
+     ],
+     "tags": [
+      "Owner"
+     ],
+     "v": true
+    },
+    {
+     "name": "Natural rough amethyst gemstone 5\" by 3\" by 3 1/2\"",
+     "sub": "Mississauga",
+     "price": "$20",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "For sale by",
+       "value": "Owner"
+      },
+      {
+       "label": "Condition",
+       "value": "Usedgood"
+      },
+      {
+       "label": "Location",
+       "value": "Mississauga"
+      }
+     ],
+     "image": "/brandimg/kijiji/02-natural-rough-amethyst-g.webp",
+     "images": [
+      "/brandimg/kijiji/02-natural-rough-amethyst-g.webp"
+     ],
+     "tags": [
+      "Owner"
+     ],
+     "v": true
+    },
+    {
+     "name": "4 AKCAM LUXURY HAND MADE GLASS PLATES GOLD COLOR NEW TURKEY",
+     "sub": "Mississauga",
+     "price": "$15",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "For sale by",
+       "value": "Owner"
+      },
+      {
+       "label": "Condition",
+       "value": "New"
+      },
+      {
+       "label": "Location",
+       "value": "Mississauga"
+      }
+     ],
+     "image": "/brandimg/kijiji/03-4-akcam-luxury-hand-made.webp",
+     "images": [
+      "/brandimg/kijiji/03-4-akcam-luxury-hand-made.webp"
+     ],
+     "tags": [
+      "Owner"
+     ],
+     "v": true
+    },
+    {
+     "name": "7pcs MSE stoneware ceramic plates fruits design",
+     "sub": "Mississauga",
+     "price": "$35",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "For sale by",
+       "value": "Owner"
+      },
+      {
+       "label": "Condition",
+       "value": "Usedgood"
+      },
+      {
+       "label": "Location",
+       "value": "Mississauga"
+      }
+     ],
+     "image": "/brandimg/kijiji/04-7pcs-mse-stoneware-ceram.webp",
+     "images": [
+      "/brandimg/kijiji/04-7pcs-mse-stoneware-ceram.webp"
+     ],
+     "tags": [
+      "Owner"
+     ],
+     "v": true
+    },
+    {
+     "name": "JOY FETES FINE PORCELAIN PITCHER 7\" TALL CHINA",
+     "sub": "Mississauga",
+     "price": "$15",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "For sale by",
+       "value": "Owner"
+      },
+      {
+       "label": "Condition",
+       "value": "Usedgood"
+      },
+      {
+       "label": "Location",
+       "value": "Mississauga"
+      }
+     ],
+     "image": "/brandimg/kijiji/05-joy-fetes-fine-porcelain.webp",
+     "images": [
+      "/brandimg/kijiji/05-joy-fetes-fine-porcelain.webp"
+     ],
+     "tags": [
+      "Owner"
+     ],
+     "v": true
+    },
+    {
+     "name": "CERAMIC STONEWARE PITCHER  6 1/2\" TALL",
+     "sub": "Mississauga",
+     "price": "$10",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "For sale by",
+       "value": "Owner"
+      },
+      {
+       "label": "Condition",
+       "value": "Usedgood"
+      },
+      {
+       "label": "Location",
+       "value": "Mississauga"
+      }
+     ],
+     "image": "/brandimg/kijiji/06-ceramic-stoneware-pitche.webp",
+     "images": [
+      "/brandimg/kijiji/06-ceramic-stoneware-pitche.webp"
+     ],
+     "tags": [
+      "Owner"
+     ],
+     "v": true
+    },
+    {
+     "name": "Vintage MEDICI HAND PAINTED COLLECTION CERAMIC BOWL 5\"X5\"X2\"",
+     "sub": "Mississauga",
+     "price": "$10",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "For sale by",
+       "value": "Owner"
+      },
+      {
+       "label": "Condition",
+       "value": "Usedfair"
+      },
+      {
+       "label": "Location",
+       "value": "Mississauga"
+      }
+     ],
+     "image": "/brandimg/kijiji/07-vintage-medici-hand-pain.webp",
+     "images": [
+      "/brandimg/kijiji/07-vintage-medici-hand-pain.webp"
+     ],
+     "tags": [
+      "Owner"
+     ],
+     "v": true
+    },
+    {
+     "name": "Pedestal fan 16\"",
+     "sub": "North York",
+     "price": "$30",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "For sale by",
+       "value": "Owner"
+      },
+      {
+       "label": "Condition",
+       "value": "Usedgood"
+      },
+      {
+       "label": "Location",
+       "value": "North York"
+      }
+     ],
+     "image": "/brandimg/kijiji/08-pedestal-fan-16.webp",
+     "images": [
+      "/brandimg/kijiji/08-pedestal-fan-16.webp"
+     ],
+     "tags": [
+      "Owner"
+     ],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Cars & Vehicles",
+   "sub": "Canada",
+   "items": [
+    {
+     "name": "2018 Audi S5 3.0 TFSI quattro Technik tiptronic",
+     "sub": "Richmond",
+     "price": "$27,999",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "108,376 km"
+      },
+      {
+       "label": "Make",
+       "value": "Audi"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "AWD"
+      },
+      {
+       "label": "Transmission",
+       "value": "2"
+      },
+      {
+       "label": "Colour",
+       "value": "Black"
+      },
+      {
+       "label": "For sale by",
+       "value": "Dealer"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Other"
+      },
+      {
+       "label": "Model",
+       "value": "S5"
+      },
+      {
+       "label": "Body type",
+       "value": "Htchbck"
+      },
+      {
+       "label": "Year",
+       "value": "2018"
+      },
+      {
+       "label": "Trim",
+       "value": "3.0 TFSI quattro Technik tiptronic"
+      },
+      {
+       "label": "Location",
+       "value": "Richmond"
+      }
+     ],
+     "image": "/brandimg/kijiji/12-2018-audi-s5-3-0-tfsi-qu.webp",
+     "images": [
+      "/brandimg/kijiji/12-2018-audi-s5-3-0-tfsi-qu.webp",
+      "/brandimg/kijiji/12-2018-audi-s5-3-0-tfsi-qu-1.webp",
+      "/brandimg/kijiji/12-2018-audi-s5-3-0-tfsi-qu-2.webp"
+     ],
+     "tags": [
+      "Dealer"
+     ],
+     "v": true
+    },
+    {
+     "name": "2023 Ram 1500 Classic Tradesman Tradesman 4x4 Quad Cab 6&apo",
+     "sub": "Red Deer",
+     "price": "$26,999",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Make",
+       "value": "Ram"
+      },
+      {
+       "label": "Transmission",
+       "value": "2"
+      },
+      {
+       "label": "Colour",
+       "value": "White"
+      },
+      {
+       "label": "For sale by",
+       "value": "Dealer"
+      },
+      {
+       "label": "Model",
+       "value": "1500_Classic"
+      },
+      {
+       "label": "Year",
+       "value": "2023"
+      },
+      {
+       "label": "Mileage",
+       "value": "136,470 km"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "4X4"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gas"
+      },
+      {
+       "label": "Body type",
+       "value": "Pickuptruck"
+      },
+      {
+       "label": "Trim",
+       "value": "Tradesman Tradesman 4x4 Quad Cab 6'4\" Box"
+      },
+      {
+       "label": "Location",
+       "value": "Red Deer"
+      }
+     ],
+     "image": "/brandimg/kijiji/13-2023-ram-1500-classic-tr.webp",
+     "images": [
+      "/brandimg/kijiji/13-2023-ram-1500-classic-tr.webp",
+      "/brandimg/kijiji/13-2023-ram-1500-classic-tr-1.webp",
+      "/brandimg/kijiji/13-2023-ram-1500-classic-tr-2.webp"
+     ],
+     "tags": [
+      "Dealer"
+     ],
+     "v": true
+    },
+    {
+     "name": "2022 Ford E-450 Cutaway E-450| 16FT BOX| PWR LIFTGATE| HIGH BOX",
+     "sub": "Markham / York Region",
+     "price": "$49,900",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Make",
+       "value": "Ford"
+      },
+      {
+       "label": "Transmission",
+       "value": "2"
+      },
+      {
+       "label": "Colour",
+       "value": "White"
+      },
+      {
+       "label": "For sale by",
+       "value": "Dealer"
+      },
+      {
+       "label": "Model",
+       "value": "Esrsvan"
+      },
+      {
+       "label": "Year",
+       "value": "2022"
+      },
+      {
+       "label": "Mileage",
+       "value": "94,253 km"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "OTHER"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gas"
+      },
+      {
+       "label": "Body type",
+       "value": "Othrbdytyp"
+      },
+      {
+       "label": "Trim",
+       "value": "Other"
+      },
+      {
+       "label": "Location",
+       "value": "Markham / York Region"
+      }
+     ],
+     "image": "/brandimg/kijiji/14-2022-ford-e-450-cutaway-.webp",
+     "images": [
+      "/brandimg/kijiji/14-2022-ford-e-450-cutaway-.webp",
+      "/brandimg/kijiji/14-2022-ford-e-450-cutaway--1.webp",
+      "/brandimg/kijiji/14-2022-ford-e-450-cutaway--2.webp"
+     ],
+     "tags": [
+      "Dealer"
+     ],
+     "v": true
+    },
+    {
+     "name": "2023 Ford E-450 Cutaway 16FT BOX| PWR LIFTGATE| HIGH BOX",
+     "sub": "Markham / York Region",
+     "price": "$44,800",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Make",
+       "value": "Ford"
+      },
+      {
+       "label": "Transmission",
+       "value": "2"
+      },
+      {
+       "label": "For sale by",
+       "value": "Dealer"
+      },
+      {
+       "label": "Model",
+       "value": "Esrsvan"
+      },
+      {
+       "label": "Year",
+       "value": "2023"
+      },
+      {
+       "label": "Mileage",
+       "value": "140,593 km"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "OTHER"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gas"
+      },
+      {
+       "label": "Body type",
+       "value": "Othrbdytyp"
+      },
+      {
+       "label": "Trim",
+       "value": "Other"
+      },
+      {
+       "label": "Location",
+       "value": "Markham / York Region"
+      }
+     ],
+     "image": "/brandimg/kijiji/15-2023-ford-e-450-cutaway-.webp",
+     "images": [
+      "/brandimg/kijiji/15-2023-ford-e-450-cutaway-.webp",
+      "/brandimg/kijiji/15-2023-ford-e-450-cutaway--1.webp",
+      "/brandimg/kijiji/15-2023-ford-e-450-cutaway--2.webp"
+     ],
+     "tags": [
+      "Dealer"
+     ],
+     "v": true
+    },
+    {
+     "name": "2020 Honda Civic EX SUNROOF| AUTOMATIC",
+     "sub": "Markham / York Region",
+     "price": "$15,500",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Make",
+       "value": "Honda"
+      },
+      {
+       "label": "Transmission",
+       "value": "2"
+      },
+      {
+       "label": "Colour",
+       "value": "Black"
+      },
+      {
+       "label": "For sale by",
+       "value": "Dealer"
+      },
+      {
+       "label": "Model",
+       "value": "Civic"
+      },
+      {
+       "label": "Year",
+       "value": "2020"
+      },
+      {
+       "label": "Mileage",
+       "value": "156,887 km"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "FWD"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gas"
+      },
+      {
+       "label": "Body type",
+       "value": "Sedan"
+      },
+      {
+       "label": "Trim",
+       "value": "EX"
+      },
+      {
+       "label": "Location",
+       "value": "Markham / York Region"
+      }
+     ],
+     "image": "/brandimg/kijiji/16-2020-honda-civic-ex-sunr.webp",
+     "images": [
+      "/brandimg/kijiji/16-2020-honda-civic-ex-sunr.webp",
+      "/brandimg/kijiji/16-2020-honda-civic-ex-sunr-1.webp",
+      "/brandimg/kijiji/16-2020-honda-civic-ex-sunr-2.webp"
+     ],
+     "tags": [
+      "Dealer"
+     ],
+     "v": true
+    },
+    {
+     "name": "2018 BMW 2 Series 230i xDrive / Enhance Pack / Navi / cuir / toi",
+     "sub": "City of Montréal",
+     "price": "$22,795",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Make",
+       "value": "Bmw"
+      },
+      {
+       "label": "Transmission",
+       "value": "2"
+      },
+      {
+       "label": "Colour",
+       "value": "Black"
+      },
+      {
+       "label": "For sale by",
+       "value": "Dealer"
+      },
+      {
+       "label": "Model",
+       "value": "2Series"
+      },
+      {
+       "label": "Year",
+       "value": "2018"
+      },
+      {
+       "label": "Mileage",
+       "value": "83,929 km"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "AWD"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gas"
+      },
+      {
+       "label": "Body type",
+       "value": "Coup"
+      },
+      {
+       "label": "Trim",
+       "value": "230i xDrive / Enhance Pack / Navi / cuir / toit"
+      },
+      {
+       "label": "Location",
+       "value": "City of Montréal"
+      }
+     ],
+     "image": "/brandimg/kijiji/17-2018-bmw-2-series-230i-x.webp",
+     "images": [
+      "/brandimg/kijiji/17-2018-bmw-2-series-230i-x.webp",
+      "/brandimg/kijiji/17-2018-bmw-2-series-230i-x-1.webp",
+      "/brandimg/kijiji/17-2018-bmw-2-series-230i-x-2.webp"
+     ],
+     "tags": [
+      "Dealer"
+     ],
+     "v": true
+    },
+    {
+     "name": "2019 Jeep Grand Cherokee AltitudeLocal | New Tires| Clean Title",
+     "sub": "Winnipeg",
+     "price": "$23,991",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Make",
+       "value": "Jeep"
+      },
+      {
+       "label": "Transmission",
+       "value": "2"
+      },
+      {
+       "label": "Colour",
+       "value": "Gray"
+      },
+      {
+       "label": "For sale by",
+       "value": "Dealer"
+      },
+      {
+       "label": "Model",
+       "value": "Grndchrk"
+      },
+      {
+       "label": "Year",
+       "value": "2019"
+      },
+      {
+       "label": "Mileage",
+       "value": "155,626 km"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "4X4"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gas"
+      },
+      {
+       "label": "Body type",
+       "value": "Suvcrossover"
+      },
+      {
+       "label": "Trim",
+       "value": "Local | New Tires| Clean Title"
+      },
+      {
+       "label": "Location",
+       "value": "Winnipeg"
+      }
+     ],
+     "image": "/brandimg/kijiji/18-2019-jeep-grand-cherokee.webp",
+     "images": [
+      "/brandimg/kijiji/18-2019-jeep-grand-cherokee.webp",
+      "/brandimg/kijiji/18-2019-jeep-grand-cherokee-1.webp",
+      "/brandimg/kijiji/18-2019-jeep-grand-cherokee-2.webp"
+     ],
+     "tags": [
+      "Dealer"
+     ],
+     "v": true
+    },
+    {
+     "name": "Kia Sorento",
+     "sub": "St. Albert",
+     "price": "$7,500",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "240,000 km"
+      },
+      {
+       "label": "Make",
+       "value": "Kia"
+      },
+      {
+       "label": "For sale by",
+       "value": "Owner"
+      },
+      {
+       "label": "Model",
+       "value": "Sorento"
+      },
+      {
+       "label": "Body type",
+       "value": "Suvcrossover"
+      },
+      {
+       "label": "Year",
+       "value": "2016"
+      },
+      {
+       "label": "Location",
+       "value": "St. Albert"
+      }
+     ],
+     "image": "/brandimg/kijiji/19-kia-sorento.webp",
+     "images": [
+      "/brandimg/kijiji/19-kia-sorento.webp",
+      "/brandimg/kijiji/19-kia-sorento-1.webp",
+      "/brandimg/kijiji/19-kia-sorento-2.webp"
+     ],
+     "tags": [
+      "Owner"
+     ],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Real Estate",
+   "sub": "Canada",
+   "items": [
+    {
+     "name": "Greystone Place – First Month FREE + Free Parking!",
+     "sub": "Hamilton",
+     "price": "$1,395",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Bathrooms",
+       "value": "10"
+      },
+      {
+       "label": "Bedrooms",
+       "value": "1"
+      },
+      {
+       "label": "Unit type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Area",
+       "value": "525 sqft"
+      },
+      {
+       "label": "Location",
+       "value": "Hamilton"
+      }
+     ],
+     "image": "/brandimg/kijiji/23-greystone-place-first-mo.webp",
+     "images": [
+      "/brandimg/kijiji/23-greystone-place-first-mo.webp",
+      "/brandimg/kijiji/23-greystone-place-first-mo-1.webp",
+      "/brandimg/kijiji/23-greystone-place-first-mo-2.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Trendy 2 bedroom apartments at 388 Kaslo East Village!",
+     "sub": "Vancouver",
+     "price": "$2,795",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Bathrooms",
+       "value": "20"
+      },
+      {
+       "label": "Bedrooms",
+       "value": "2"
+      },
+      {
+       "label": "Unit type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Area",
+       "value": "0 sqft"
+      },
+      {
+       "label": "Location",
+       "value": "Vancouver"
+      }
+     ],
+     "image": "/brandimg/kijiji/24-trendy-2-bedroom-apartme.webp",
+     "images": [
+      "/brandimg/kijiji/24-trendy-2-bedroom-apartme.webp",
+      "/brandimg/kijiji/24-trendy-2-bedroom-apartme-1.webp",
+      "/brandimg/kijiji/24-trendy-2-bedroom-apartme-2.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "1 Bed x 1 Bath Apartment for Rent on Stirling Road | $1145.00",
+     "sub": "Edmonton",
+     "price": "$1,145",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Bathrooms",
+       "value": "10"
+      },
+      {
+       "label": "Bedrooms",
+       "value": "1"
+      },
+      {
+       "label": "Unit type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Area",
+       "value": "670 sqft"
+      },
+      {
+       "label": "Location",
+       "value": "Edmonton"
+      }
+     ],
+     "image": "/brandimg/kijiji/25-1-bed-x-1-bath-apartment.webp",
+     "images": [
+      "/brandimg/kijiji/25-1-bed-x-1-bath-apartment.webp",
+      "/brandimg/kijiji/25-1-bed-x-1-bath-apartment-1.webp",
+      "/brandimg/kijiji/25-1-bed-x-1-bath-apartment-2.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "1 Bedroom Third floor Aparment with Balcony",
+     "sub": "St. Catharines",
+     "price": "$1,895",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Bathrooms",
+       "value": "10"
+      },
+      {
+       "label": "Bedrooms",
+       "value": "1"
+      },
+      {
+       "label": "Unit type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Area",
+       "value": "399 sqft"
+      },
+      {
+       "label": "Location",
+       "value": "St. Catharines"
+      }
+     ],
+     "image": "/brandimg/kijiji/26-1-bedroom-third-floor-ap.webp",
+     "images": [
+      "/brandimg/kijiji/26-1-bedroom-third-floor-ap.webp",
+      "/brandimg/kijiji/26-1-bedroom-third-floor-ap-1.webp",
+      "/brandimg/kijiji/26-1-bedroom-third-floor-ap-2.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "3 BEDROOM UPSTAIRS APARTMENT NEAR DAL JAN 1st",
+     "sub": "Halifax",
+     "price": "$2,670",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Bathrooms",
+       "value": "10"
+      },
+      {
+       "label": "Bedrooms",
+       "value": "3"
+      },
+      {
+       "label": "Unit type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Area",
+       "value": "1000 sqft"
+      },
+      {
+       "label": "Location",
+       "value": "Halifax"
+      }
+     ],
+     "image": "/brandimg/kijiji/27-3-bedroom-upstairs-apart.webp",
+     "images": [
+      "/brandimg/kijiji/27-3-bedroom-upstairs-apart.webp",
+      "/brandimg/kijiji/27-3-bedroom-upstairs-apart-1.webp",
+      "/brandimg/kijiji/27-3-bedroom-upstairs-apart-2.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "4 bedroom house for rent...no stairs on main floor",
+     "sub": "Lethbridge",
+     "price": "$2,100",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Bathrooms",
+       "value": "25"
+      },
+      {
+       "label": "Bedrooms",
+       "value": "3.5"
+      },
+      {
+       "label": "Unit type",
+       "value": "Duplex-Triplex"
+      },
+      {
+       "label": "Area",
+       "value": "1800 sqft"
+      },
+      {
+       "label": "Location",
+       "value": "Lethbridge"
+      }
+     ],
+     "image": "/brandimg/kijiji/28-4-bedroom-house-for-rent.webp",
+     "images": [
+      "/brandimg/kijiji/28-4-bedroom-house-for-rent.webp",
+      "/brandimg/kijiji/28-4-bedroom-house-for-rent-1.webp",
+      "/brandimg/kijiji/28-4-bedroom-house-for-rent-2.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Renovated Bachelor Unit for Rent in Ottawa, Hintonburg",
+     "sub": "Ottawa",
+     "price": "$1,245",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Bathrooms",
+       "value": "10"
+      },
+      {
+       "label": "Bedrooms",
+       "value": "0"
+      },
+      {
+       "label": "Unit type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Area",
+       "value": "600 sqft"
+      },
+      {
+       "label": "Location",
+       "value": "Ottawa"
+      }
+     ],
+     "image": "/brandimg/kijiji/29-renovated-bachelor-unit-.webp",
+     "images": [
+      "/brandimg/kijiji/29-renovated-bachelor-unit-.webp",
+      "/brandimg/kijiji/29-renovated-bachelor-unit--1.webp",
+      "/brandimg/kijiji/29-renovated-bachelor-unit--2.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "41/2,2,chambres,louer,rent,St-Henri, Verdun,Canal",
+     "sub": "Montréal",
+     "price": "$2,095",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Bathrooms",
+       "value": "10"
+      },
+      {
+       "label": "Bedrooms",
+       "value": "2"
+      },
+      {
+       "label": "Unit type",
+       "value": "Apartment"
+      },
+      {
+       "label": "Area",
+       "value": "0 sqft"
+      },
+      {
+       "label": "Location",
+       "value": "Montréal"
+      }
+     ],
+     "image": "/brandimg/kijiji/30-41-2-2-chambres-louer-re.webp",
+     "images": [
+      "/brandimg/kijiji/30-41-2-2-chambres-louer-re.webp",
+      "/brandimg/kijiji/30-41-2-2-chambres-louer-re-1.webp",
+      "/brandimg/kijiji/30-41-2-2-chambres-louer-re-2.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Cars & Trucks",
+   "sub": "Canada",
+   "items": [
+    {
+     "name": "2024 BMW X3 xDrive30i | Premium | Toit ouvrant panoramique",
+     "sub": "City of Montréal",
+     "price": "$45,269",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Make",
+       "value": "Bmw"
+      },
+      {
+       "label": "Transmission",
+       "value": "2"
+      },
+      {
+       "label": "Colour",
+       "value": "Gray"
+      },
+      {
+       "label": "For sale by",
+       "value": "Dealer"
+      },
+      {
+       "label": "Model",
+       "value": "X3"
+      },
+      {
+       "label": "Year",
+       "value": "2024"
+      },
+      {
+       "label": "Mileage",
+       "value": "32,801 km"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "AWD"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gas"
+      },
+      {
+       "label": "Body type",
+       "value": "Suvcrossover"
+      },
+      {
+       "label": "Trim",
+       "value": "xDrive30i | Premium | Toit ouvrant panoramique | Système d'accès sans clé |"
+      },
+      {
+       "label": "Location",
+       "value": "City of Montréal"
+      }
+     ],
+     "image": "/brandimg/kijiji/34-2024-bmw-x3-xdrive30i-pr.webp",
+     "images": [
+      "/brandimg/kijiji/34-2024-bmw-x3-xdrive30i-pr.webp",
+      "/brandimg/kijiji/34-2024-bmw-x3-xdrive30i-pr-1.webp",
+      "/brandimg/kijiji/34-2024-bmw-x3-xdrive30i-pr-2.webp"
+     ],
+     "tags": [
+      "Dealer"
+     ],
+     "v": true
+    },
+    {
+     "name": "2017 GMC Sierra 1500 SLE 4x4 Crew Cab 6.6 ft. box 153 in. WB Aut",
+     "sub": "Truro",
+     "price": "$21,399",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Make",
+       "value": "Gmc"
+      },
+      {
+       "label": "Transmission",
+       "value": "2"
+      },
+      {
+       "label": "Colour",
+       "value": "White"
+      },
+      {
+       "label": "For sale by",
+       "value": "Dealer"
+      },
+      {
+       "label": "Model",
+       "value": "Sierra1500"
+      },
+      {
+       "label": "Year",
+       "value": "2017"
+      },
+      {
+       "label": "Mileage",
+       "value": "136,000 km"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "4X4"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Other"
+      },
+      {
+       "label": "Body type",
+       "value": "Pickuptruck"
+      },
+      {
+       "label": "Trim",
+       "value": "SLE 4x4 Crew Cab 6.6 ft. box 153 in. WB Automatic"
+      },
+      {
+       "label": "Location",
+       "value": "Truro"
+      }
+     ],
+     "image": "/brandimg/kijiji/35-2017-gmc-sierra-1500-sle.webp",
+     "images": [
+      "/brandimg/kijiji/35-2017-gmc-sierra-1500-sle.webp",
+      "/brandimg/kijiji/35-2017-gmc-sierra-1500-sle-1.webp",
+      "/brandimg/kijiji/35-2017-gmc-sierra-1500-sle-2.webp"
+     ],
+     "tags": [
+      "Dealer"
+     ],
+     "v": true
+    },
+    {
+     "name": "2023 Ford F-150 Lariat",
+     "sub": "Medicine Hat",
+     "price": "$55,009",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Make",
+       "value": "Ford"
+      },
+      {
+       "label": "Transmission",
+       "value": "2"
+      },
+      {
+       "label": "Colour",
+       "value": "Silver"
+      },
+      {
+       "label": "For sale by",
+       "value": "Dealer"
+      },
+      {
+       "label": "Model",
+       "value": "F150"
+      },
+      {
+       "label": "Year",
+       "value": "2023"
+      },
+      {
+       "label": "Mileage",
+       "value": "60,833 km"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "4X4"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gas"
+      },
+      {
+       "label": "Body type",
+       "value": "Pickuptruck"
+      },
+      {
+       "label": "Trim",
+       "value": "Lariat"
+      },
+      {
+       "label": "Location",
+       "value": "Medicine Hat"
+      }
+     ],
+     "image": "/brandimg/kijiji/36-2023-ford-f-150-lariat.webp",
+     "images": [
+      "/brandimg/kijiji/36-2023-ford-f-150-lariat.webp",
+      "/brandimg/kijiji/36-2023-ford-f-150-lariat-1.webp",
+      "/brandimg/kijiji/36-2023-ford-f-150-lariat-2.webp"
+     ],
+     "tags": [
+      "Dealer"
+     ],
+     "v": true
+    },
+    {
+     "name": "2025 Kia Carnival Hybrid",
+     "sub": "Oshawa / Durham Region",
+     "price": "$55,888",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Make",
+       "value": "Kia"
+      },
+      {
+       "label": "Transmission",
+       "value": "2"
+      },
+      {
+       "label": "Colour",
+       "value": "White"
+      },
+      {
+       "label": "For sale by",
+       "value": "Dealer"
+      },
+      {
+       "label": "Model",
+       "value": "Othrmdl"
+      },
+      {
+       "label": "Year",
+       "value": "2025"
+      },
+      {
+       "label": "Mileage",
+       "value": "43,198 km"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "FWD"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gas"
+      },
+      {
+       "label": "Body type",
+       "value": "Vanminicomma"
+      },
+      {
+       "label": "Trim",
+       "value": "SX+"
+      },
+      {
+       "label": "Location",
+       "value": "Oshawa / Durham Region"
+      }
+     ],
+     "image": "/brandimg/kijiji/37-2025-kia-carnival-hybrid.webp",
+     "images": [
+      "/brandimg/kijiji/37-2025-kia-carnival-hybrid.webp",
+      "/brandimg/kijiji/37-2025-kia-carnival-hybrid-1.webp",
+      "/brandimg/kijiji/37-2025-kia-carnival-hybrid-2.webp"
+     ],
+     "tags": [
+      "Dealer"
+     ],
+     "v": true
+    },
+    {
+     "name": "2024 Toyota RAV4 SE",
+     "sub": "Calgary",
+     "price": "$54,988",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Make",
+       "value": "Toyota"
+      },
+      {
+       "label": "Transmission",
+       "value": "2"
+      },
+      {
+       "label": "Colour",
+       "value": "White"
+      },
+      {
+       "label": "For sale by",
+       "value": "Dealer"
+      },
+      {
+       "label": "Model",
+       "value": "Rav4"
+      },
+      {
+       "label": "Year",
+       "value": "2024"
+      },
+      {
+       "label": "Mileage",
+       "value": "10,529 km"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "OTHER"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Hybrid"
+      },
+      {
+       "label": "Body type",
+       "value": "Suvcrossover"
+      },
+      {
+       "label": "Trim",
+       "value": "SE"
+      },
+      {
+       "label": "Location",
+       "value": "Calgary"
+      }
+     ],
+     "image": "/brandimg/kijiji/38-2024-toyota-rav4-se.webp",
+     "images": [
+      "/brandimg/kijiji/38-2024-toyota-rav4-se.webp",
+      "/brandimg/kijiji/38-2024-toyota-rav4-se-1.webp",
+      "/brandimg/kijiji/38-2024-toyota-rav4-se-2.webp"
+     ],
+     "tags": [
+      "Dealer"
+     ],
+     "v": true
+    },
+    {
+     "name": "2021 BMW X3 30i - | 20th YEAR ANNIVERSARY SALE",
+     "sub": "Winnipeg",
+     "price": "$31,980",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Make",
+       "value": "Bmw"
+      },
+      {
+       "label": "Transmission",
+       "value": "3"
+      },
+      {
+       "label": "For sale by",
+       "value": "Dealer"
+      },
+      {
+       "label": "Model",
+       "value": "X3"
+      },
+      {
+       "label": "Year",
+       "value": "2021"
+      },
+      {
+       "label": "Mileage",
+       "value": "78,989 km"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "AWD"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gas"
+      },
+      {
+       "label": "Body type",
+       "value": "Othrbdytyp"
+      },
+      {
+       "label": "Trim",
+       "value": "xDrive30i"
+      },
+      {
+       "label": "Location",
+       "value": "Winnipeg"
+      }
+     ],
+     "image": "/brandimg/kijiji/39-2021-bmw-x3-30i-20th-yea.webp",
+     "images": [
+      "/brandimg/kijiji/39-2021-bmw-x3-30i-20th-yea.webp",
+      "/brandimg/kijiji/39-2021-bmw-x3-30i-20th-yea-1.webp",
+      "/brandimg/kijiji/39-2021-bmw-x3-30i-20th-yea-2.webp"
+     ],
+     "tags": [
+      "Dealer"
+     ],
+     "v": true
+    },
+    {
+     "name": "Jeep Cherokee Trailhawk Awd | No Accidents | One Owner",
+     "sub": "St. Albert",
+     "price": "$18,600",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "114,800 km"
+      },
+      {
+       "label": "Make",
+       "value": "Jeep"
+      },
+      {
+       "label": "Drivetrain",
+       "value": "4X4"
+      },
+      {
+       "label": "Transmission",
+       "value": "2"
+      },
+      {
+       "label": "Colour",
+       "value": "Red"
+      },
+      {
+       "label": "For sale by",
+       "value": "Owner"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gas"
+      },
+      {
+       "label": "Model",
+       "value": "Cherokee"
+      },
+      {
+       "label": "Body type",
+       "value": "Suvcrossover"
+      },
+      {
+       "label": "Year",
+       "value": "2016"
+      },
+      {
+       "label": "Trim",
+       "value": "Trailhawk"
+      },
+      {
+       "label": "Location",
+       "value": "St. Albert"
+      }
+     ],
+     "image": "/brandimg/kijiji/40-jeep-cherokee-trailhawk-.webp",
+     "images": [
+      "/brandimg/kijiji/40-jeep-cherokee-trailhawk-.webp",
+      "/brandimg/kijiji/40-jeep-cherokee-trailhawk--1.webp",
+      "/brandimg/kijiji/40-jeep-cherokee-trailhawk--2.webp"
+     ],
+     "tags": [
+      "Owner"
+     ],
+     "v": true
+    },
+    {
+     "name": "2019 Jeep Cherokee has just 155000 km",
+     "sub": "Winnipeg",
+     "price": "$7,900",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "For sale by",
+       "value": "Owner"
+      },
+      {
+       "label": "Mileage",
+       "value": "155,000 km"
+      },
+      {
+       "label": "Model",
+       "value": "Cherokee"
+      },
+      {
+       "label": "Body type",
+       "value": "Suvcrossover"
+      },
+      {
+       "label": "Make",
+       "value": "Jeep"
+      },
+      {
+       "label": "Year",
+       "value": "2019"
+      },
+      {
+       "label": "Trim",
+       "value": "North"
+      },
+      {
+       "label": "Location",
+       "value": "Winnipeg"
+      }
+     ],
+     "image": "/brandimg/kijiji/41-2019-jeep-cherokee-has-j.webp",
+     "images": [
+      "/brandimg/kijiji/41-2019-jeep-cherokee-has-j.webp",
+      "/brandimg/kijiji/41-2019-jeep-cherokee-has-j-1.webp",
+      "/brandimg/kijiji/41-2019-jeep-cherokee-has-j-2.webp"
+     ],
+     "tags": [
+      "Owner"
+     ],
+     "v": true
+    }
+   ]
+  }
+ ],
+ "services": {
+  "title": "",
+  "items": []
+ },
+ "places": {
+  "title": "",
+  "items": []
+ },
+ "faq": {
+  "title": "Help",
+  "items": []
+ },
+ "enquiry": {
+  "title": "Contact the seller",
+  "sub": "Send your details and the seller will reply.",
+  "cta": "Send message",
+  "fields": [
+   {
+    "label": "Name",
+    "placeholder": "Name",
+    "bind": "enq-name"
+   },
+   {
+    "label": "Email address",
+    "placeholder": "Email address",
+    "bind": "enq-email"
+   },
+   {
+    "label": "Message",
+    "placeholder": "Message",
+    "bind": "enq-msg"
+   }
+  ],
+  "note": "Sending is switched off in this build."
+ },
+ "done": {
+  "title": "Message sent",
+  "sub": "The seller will be in touch."
+ },
+ "about": {
+  "title": "Kijiji",
+  "body": "Visit Kijiji Classifieds to buy, sell, or trade almost anything! New and used items, cars, real estate, jobs, services, vacation rentals, and more virtually anywhere in Canada.",
+  "points": []
+ },
+ "labels": {
+  "noun": "ad",
+  "saveCta": "Save",
+  "savedCta": "Saved",
+  "enquireCta": "Contact seller",
+  "savedTitle": "Saved ads",
+  "emptySaved": "You have not saved any ads yet.",
+  "photoFit": "contain",
+  "browseTitle": "Search ads",
+  "specsTitle": "Details",
+  "descTitle": "Description"
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "homepage, header logo, computed styles",
+    "url": "https://www.kijiji.ca/"
+   },
+   {
+    "what": "Buy & Sell category page",
+    "url": "https://www.kijiji.ca/b-buy-sell/canada/c10l0"
+   },
+   {
+    "what": "Cars & Vehicles category page",
+    "url": "https://www.kijiji.ca/b-cars-vehicles/canada/c27l0"
+   },
+   {
+    "what": "Real Estate category page",
+    "url": "https://www.kijiji.ca/b-real-estate/canada/c34l0"
+   },
+   {
+    "what": "Cars & Trucks category page",
+    "url": "https://www.kijiji.ca/b-cars-trucks/canada/c174l0"
+   },
+   {
+    "what": "hero headline, sub and About text: the site's own h1 and meta description, read live 2026-12-01",
+    "url": "https://www.kijiji.ca/"
+   }
+  ],
+  "missing": [
+   "hero photo: none used",
+   "ad descriptions: left out (they carry phone numbers)",
+   "font Larsseit: commercial typeface, no file shipped; DM Sans (OFL, unmodified) is the open stand-in named after it in the stack",
+   "header nav labels with no screen in this build (hidden, not faked): Jobs, Services, Pets, Community, Vacation Rentals, Newcomers",
+   "hero photo and search form of the live home: hero photo not used (not sharp and text-free); our search card filters departments, it does not search the site",
+   "photos: only listings whose main photo is 720px or larger on its long side and 640px wide or more are used; the same photo is never used twice; listings are kept at the site's 1200px rendition, saved at 900px wide at most"
+  ]
+ }
+}

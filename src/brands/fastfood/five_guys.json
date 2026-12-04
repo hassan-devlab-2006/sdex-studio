@@ -1,0 +1,336 @@
+{
+ "id": "five_guys",
+ "domain": "fastfood",
+ "name": "Five Guys",
+ "country": "US",
+ "site": "https://www.fiveguys.com/",
+ "blurb": "Five Guys: fast food brand page with menu and locations links to the official site.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names, descriptions and photos were read from the official menu page of the brand site (https://www.fiveguys.com/) in Dec 2026. The page shows no prices without a selected location, so price is blank.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#111111",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#f6f6f6",
+  "accent": "#d21033",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#111111",
+  "heroBg": "#d21033",
+  "heroInk": "#ffffff",
+  "radius": "10px",
+  "font": "sans",
+  "caps": true,
+  "variant": "split",
+  "fontFamily": "Public Sans, system-ui, sans-serif",
+  "headFont": "Public Sans, system-ui, sans-serif",
+  "headWeight": "800"
+ },
+ "logo": {
+  "text": "FIVE GUYS",
+  "image": "/brandlogos/five_guys.svg"
+ },
+ "hero": {
+  "headline": "FRESH. SIMPLE. FIVE GUYS.",
+  "sub": "",
+  "cta": "See menu",
+  "cta2": "Find a location"
+ },
+ "categories": [
+  {
+   "title": "Menu",
+   "items": [
+    {
+     "name": "Bacon Burger",
+     "price": "",
+     "desc": "Fresh, 100% beef patties hot off the grill, layered with strips of crispy Applewood smoked bacon and placed on a soft, toasted sesame seed bun. Add as many toppings as you want.",
+     "v": false,
+     "image": "/brandimg/five_guys/01-bacon-burger.webp"
+    },
+    {
+     "name": "Grilled Cheese",
+     "price": "",
+     "desc": "Slices of American-style cheese melted on an inside-out sesame seed bun with toppings of your choice and grilled until golden brown.",
+     "v": false,
+     "image": "/brandimg/five_guys/19-grilled-cheese.webp"
+    },
+    {
+     "name": "Burger Bowl",
+     "price": "",
+     "desc": "Go bunless with our burger bowl! Available for burgers, dogs, or sandwiches, this lighter option is served in an aluminum bowl with your choice of toppings and sauces on the side.",
+     "v": false,
+     "image": "/brandimg/five_guys/13-burger-bowl.webp"
+    },
+    {
+     "name": "Bacon Dog",
+     "price": "",
+     "desc": "All-beef dog plus crispy Applewood smoked bacon for a flavorful duo. Add any of your favorite toppings.",
+     "v": false,
+     "image": "/brandimg/five_guys/12-bacon-dog.webp"
+    },
+    {
+     "name": "Cheeseburger",
+     "price": "",
+     "desc": "American-style cheese melted between fresh, 100% beef patties and placed on a soft, toasted sesame seed bun. Add as many toppings as you want.",
+     "v": false,
+     "image": "/brandimg/five_guys/02-cheeseburger.webp"
+    },
+    {
+     "name": "Hamburger",
+     "price": "",
+     "desc": "Fresh, 100% beef patties hot off the grill and placed on a soft, toasted sesame seed bun. Add as many toppings as you want.",
+     "v": false,
+     "image": "/brandimg/five_guys/03-hamburger.webp"
+    },
+    {
+     "name": "Bacon Cheeseburger",
+     "price": "",
+     "desc": "Fresh, 100% beef patties hot off the grill with American-style cheese and crispy Applewood smoked bacon. Placed on a soft, toasted sesame seed bun. Add as many toppings as you want",
+     "v": false,
+     "image": "/brandimg/five_guys/04-bacon-cheeseburger.webp"
+    },
+    {
+     "name": "Little Bacon Burger",
+     "price": "",
+     "desc": "A fresh, 100% beef patty hot off the grill with strips of crispy Applewood smoked bacon on top. Add as many toppings as you want.",
+     "v": false,
+     "image": "/brandimg/five_guys/05-little-bacon-burger.webp"
+    },
+    {
+     "name": "Little Bacon Cheeseburger",
+     "price": "",
+     "desc": "A fresh, 100% beef patty hot off the grill with American-style cheese and strips of crispy Applewood smoked bacon on top. Add as many toppings as you want.",
+     "v": false,
+     "image": "/brandimg/five_guys/06-little-bacon-cheeseburger.webp"
+    },
+    {
+     "name": "Little Hamburger",
+     "price": "",
+     "desc": "A fresh, 100% beef patty hot off the grill. Add as many toppings as you want.",
+     "v": false,
+     "image": "/brandimg/five_guys/07-little-hamburger.webp"
+    },
+    {
+     "name": "Little Cheeseburger",
+     "price": "",
+     "desc": "A fresh, 100% beef patty hot off the grill with American-style cheese. Add as many toppings as you want.",
+     "v": false,
+     "image": "/brandimg/five_guys/08-little-cheeseburger.webp"
+    },
+    {
+     "name": "Bottled Drinks",
+     "price": "",
+     "desc": "Chilled and ready to go. Quench your thirst with our pre-packaged sodas, juices, and waters.",
+     "v": false,
+     "image": "/brandimg/five_guys/09-bottled-drinks.webp"
+    },
+    {
+     "name": "Coca-Cola Freestyle",
+     "price": "",
+     "desc": "Our Coca-Cola Freestyle machine puts over 100+ flavors at your fingertips. Pour your favorite soda, add a flavoring, or mix and match as much as you’d like.",
+     "v": false,
+     "image": "/brandimg/five_guys/11-coca-cola-freestyle.webp"
+    },
+    {
+     "name": "Bacon Cheese Dog",
+     "price": "",
+     "desc": "The ultimate way to dress a dog. Applewood smoked bacon, American-style cheese and any of your favorite toppings",
+     "v": false,
+     "image": "/brandimg/five_guys/14-bacon-cheese-dog.webp"
+    },
+    {
+     "name": "Cheese Dog",
+     "price": "",
+     "desc": "Everything you love about our classic dog, plus a layer of melted American-style cheese and your favorite toppings.",
+     "v": false,
+     "image": "/brandimg/five_guys/15-cheese-dog.webp"
+    },
+    {
+     "name": "Cheese Veggie Sandwich",
+     "price": "",
+     "desc": "Freshly grilled onions, mushrooms and green peppers layered with lettuce, tomatoes and slices of American-style cheese on a soft, toasted sesame seed bun.",
+     "v": false,
+     "image": "/brandimg/five_guys/16-cheese-veggie-sandwich.webp"
+    },
+    {
+     "name": "Cajun Style",
+     "price": "",
+     "desc": "Freshly made boardwalk-style fries cooked in 100% refined peanut oil, with a heavy dose of Cajun spice.",
+     "v": false,
+     "image": "/brandimg/five_guys/17-cajun-style.webp"
+    },
+    {
+     "name": "Five Guys Style",
+     "price": "",
+     "desc": "Freshly made boardwalk-style fries cooked in 100% refined peanut oil. Lightly salted, always golden.",
+     "v": false,
+     "image": "/brandimg/five_guys/18-five-guys-style.webp"
+    },
+    {
+     "name": "Hot Dog",
+     "price": "",
+     "desc": "A simple all-beef dog, grilled to caramelized perfection. Fix it up with any of your favorite toppings.",
+     "v": false,
+     "image": "/brandimg/five_guys/20-hot-dog.webp"
+    },
+    {
+     "name": "Lettuce Wrap",
+     "price": "",
+     "desc": "Swap out a bun for crisp lettuce. Enjoy all your favorite toppings and fresh, 100% beef patties—bun-free, guilt-free, and still packed with flavor.",
+     "v": false,
+     "image": "/brandimg/five_guys/21-lettuce-wrap.webp"
+    },
+    {
+     "name": "Veggie Sandwich",
+     "price": "",
+     "desc": "Freshly grilled onions, mushrooms and green peppers layered with lettuce and tomatoes on a soft, toasted sesame seed bun.",
+     "v": false,
+     "image": "/brandimg/five_guys/22-veggie-sandwich.webp"
+    },
+    {
+     "name": "Bacon, Egg & Cheese",
+     "price": "",
+     "desc": "Fresh, cage-free eggs, topped with melted American-style cheese and crispy bacon, served on a soft, toasted sesame seed bun with your choice of toppings. Available at select locati",
+     "v": false,
+     "image": "/brandimg/five_guys/23-bacon-egg-cheese.webp"
+    },
+    {
+     "name": "Egg & Cheese",
+     "price": "",
+     "desc": "Fresh, cage-free eggs with melted American-style cheese and served on a soft, toasted sesame seed bun with your choice of toppings. Available at select locations.",
+     "v": false,
+     "image": "/brandimg/five_guys/24-egg-cheese.webp"
+    },
+    {
+     "name": "Egg Sandwich",
+     "price": "",
+     "desc": "Fresh, cage-free eggs served on a soft, toasted sesame seed bun with your choice of toppings. Available at select locations.",
+     "v": false,
+     "image": "/brandimg/five_guys/25-egg-sandwich.webp"
+    },
+    {
+     "name": "Patty Melt",
+     "price": "",
+     "desc": "A burger patty in between slices of American-style cheese melted on an inside-out sesame seed bun and grilled until golden brown. Add as many toppings as you’d like.",
+     "v": false,
+     "image": "/brandimg/five_guys/26-patty-melt.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "About Five Guys",
+  "body": "Five Guys is a fast food brand from US. For menu, prices and restaurant details use the official site at www.fiveguys.com."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu item names, descriptions and photos (official site, Dec 2026)",
+    "url": "https://www.fiveguys.com/menu/"
+   },
+   {
+    "what": "logo and colours (official site)",
+    "url": "https://www.fiveguys.com/"
+   },
+   {
+    "what": "colours, fonts and nav labels read from the live site computed styles and header links, Dec 2026",
+    "url": "https://www.fiveguys.com/"
+   },
+   {
+    "what": "Public Sans (OFL) latin woff2 shipped in public/brandfonts/five_guys/ with its OFL text, from Google Fonts",
+    "url": "https://fonts.google.com/"
+   },
+   {
+    "what": "hero copy, live page heading (Dec 2026)",
+    "url": "https://www.fiveguys.com/"
+   },
+   {
+    "what": "accent #d21033: computed button background-color on the live home/menu page; hero band #d21033; individual stylesheet files not captured, values read with getComputedStyle",
+    "url": "https://www.fiveguys.com/"
+   },
+   {
+    "what": "landing section order, headings and copy from the live home page, Dec 2026 (read in order)",
+    "url": "https://www.fiveguys.com/"
+   }
+  ],
+  "missing": [
+   "prices (the site shows none without a selected location)",
+   "hidden nav entries (no screen built): About Our Food, Our Story, The Crew, Docuseries, Franchising",
+   "location list (not published without a selected location)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "The Menu",
+   "go": "menu"
+  },
+  {
+   "label": "Locations",
+   "go": "locations"
+  },
+  {
+   "label": "About Our Food",
+   "go": "about"
+  },
+  {
+   "label": "Our Story",
+   "go": "story"
+  },
+  {
+   "label": "The Crew",
+   "go": "crew"
+  },
+  {
+   "label": "Docuseries",
+   "go": "docuseries"
+  },
+  {
+   "label": "Franchising",
+   "go": "franchising"
+  }
+ ],
+ "sections": [
+  {
+   "kind": "hero",
+   "variant": "dark"
+  },
+  {
+   "kind": "tiles",
+   "variant": "pills",
+   "title": "The Food",
+   "items": [
+    {
+     "name": "Burgers"
+    },
+    {
+     "name": "Fries"
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "title": "Get a Taste of Glory",
+   "count": 4
+  },
+  {
+   "kind": "band",
+   "variant": "tint",
+   "title": "Feeding a Group?",
+   "body": "We’ve got you. With catering from Five Guys, everyone gets what they really want and you get all the glory.",
+   "cta": "Order Catering",
+   "cta2": "menu"
+  },
+  {
+   "kind": "signup",
+   "title": "See What’s Cooking at Five Guys",
+   "cta": "Sign up for news & offers"
+  },
+  {
+   "kind": "app",
+   "title": "Download the App"
+  }
+ ]
+}
