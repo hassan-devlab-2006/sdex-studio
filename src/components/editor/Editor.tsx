@@ -1255,7 +1255,14 @@ export default function Editor() {
         {!mobile && <Rail
           collapsed={railCollapsed}
           onToggle={() => setRailCollapsed((v) => { try { window.localStorage.setItem("sdex.rail.collapsed", v ? "0" : "1"); } catch { /* ignore */ } return !v; })}
-          active={projectsOpen ? "projects" : libraryOpen ? "library" : ""}
+          active={
+            agentsOpen ? "agents"
+            : settingsOpen ? "settings"
+            : pricingOpen ? "card"
+            : projectsOpen ? "projects"
+            : libraryOpen ? (libSection === "mascots" ? "user" : "library")
+            : ""
+          }
           onOpenLibrary={() => {
             const next = !libraryOpen || libSection !== undefined;
             closePanels();

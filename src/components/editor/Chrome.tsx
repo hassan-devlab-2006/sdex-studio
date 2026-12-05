@@ -129,11 +129,11 @@ export function Rail({
   onPricing: () => void;
   onHelp: () => void;
 }) {
-  // One rail, grouped the way people think about the work: what they work on, what they build with, what they buy.
+  // Two zones, because the rail does two different things: above the divider are the destinations
+  // that fill the left panel, below it the screens that take over the workspace.
   const groups: { label: string; items: [string, string][] }[] = [
-    { label: "Work", items: [["projects", "Projects"]] },
-    { label: "Build", items: [["library", "Library"], ["agents", "Agents"], ["user", "Characters"]] },
-    { label: "Account", items: [["card", "Plans"], ["settings", "Settings"]] },
+    { label: "Edit", items: [["projects", "Projects"], ["library", "Library"], ["user", "Characters"]] },
+    { label: "App", items: [["agents", "Agents"], ["card", "Plans"], ["settings", "Settings"]] },
   ];
   const handlers: Record<string, () => void> = {
     projects: onProjects,
@@ -146,7 +146,7 @@ export function Rail({
   return (
     <nav aria-label="Workspace" className="flex w-[var(--rail-w)] min-w-[var(--rail-w)] flex-col border-r border-[color:var(--bg-4)] bg-[var(--bg-canvas)] px-2 py-3 transition-[width] duration-[var(--motion-hover)]">
       {groups.map((g, gi) => (
-        <div key={g.label} className={gi ? "mt-2 border-t border-[var(--bg-raised)] pt-2" : ""}>
+        <div key={g.label} className={gi ? "mt-3 border-t border-[color:var(--line-2)] pt-3" : ""}>
           <div className={`px-1 pb-1 text-[length:var(--text-xs)] font-medium text-[color:var(--fg-4)] ${collapsed ? "sr-only" : ""}`}>{g.label}</div>
           <div className="flex flex-col gap-1">
             {g.items.map(([icon, label]) => (

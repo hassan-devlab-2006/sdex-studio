@@ -11,7 +11,7 @@ export function Workspace({ title, subtitle, onClose, children, testid }: { titl
     return () => document.removeEventListener("keydown", k);
   }, [onClose]);
   return (
-    <section role="dialog" aria-label={title} data-testid={testid} className="fixed inset-y-0 left-0 right-[52px] z-[72] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)]">
+    <section role="dialog" aria-label={title} data-testid={testid} className="fixed inset-y-0 left-[var(--rail-w)] right-[52px] z-[72] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)]">
       <header className="flex h-[56px] flex-none items-center gap-3 border-b border-[color:var(--bg-4)] bg-[var(--bg-canvas)] px-4 sm:px-6">
         <button type="button" onClick={onClose} data-testid="ws-back" aria-label="Back to the editor" className="flex h-[34px] items-center gap-1.5 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-3 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--line-3)] hover:bg-[var(--bg-raised)]">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
