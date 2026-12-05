@@ -1,7 +1,7 @@
 import { opsMarkdown } from "./server/opsDocs";
 export const AGENT_DOCS = `# SDEX Studio: agent guide (REST + MCP)
 
-SDEX Studio is a visual web UI editor. Every project is a JSON tree (AST) of nodes. The editor shows it live, and exports it as a real React + TypeScript + Tailwind project. You can build and edit projects over REST or MCP. Everything you write shows up in the user's open editor within about a second, with a "Live Agent" badge on the touched element.
+SDEX Studio is a visual web UI editor. Every project is a JSON tree (AST) of nodes. The editor shows it live, and exports it as a real React + TypeScript + Tailwind project. You can build and edit projects over REST or MCP. Writes made over MCP reach a project that is open in the editor within about a second, with a "Live Agent" badge on the touched element. Writes made over REST update the stored project only: a project that is already open in the editor keeps the copy it loaded, so a REST write does not appear in an open preview until that project is reloaded. When the user has the project open, write over MCP; if you must use REST, tell them to reload the project to see the change.
 
 ## 0. How to build: compose from ready parts, make it your own, write no code
 SDEX is not a fixed set of templates. It is a toolbox for assembling a template nobody else has: ready templates and blocks are raw material that you mix (parts from several templates), restyle (colors, fonts, corners, spacing) and rearrange, so the result belongs to this user alone. The number of possible results is effectively unlimited.
