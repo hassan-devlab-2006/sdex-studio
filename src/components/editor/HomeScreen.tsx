@@ -80,6 +80,41 @@ const TABS: { id: Kind; label: string; blurb: string }[] = [
 ];
 const T_H = 170;
 
+/**
+ * A frameless window has no system buttons, so the shell needs these here too: without them the
+ * home screen has no way to minimize or close the app.
+ */
+function DesktopWindowButtons() {
+  const [hasBridge, setHasBridge] = useState(false);
+  useEffect(() => {
+    setHasBridge(typeof (window as unknown as { forgeDesktop?: { window?: unknown } }).forgeDesktop?.window === "function");
+  }, []);
+  if (!hasBridge) return null;
+  const send = (action: string) => {
+    const bridge = (window as unknown as { forgeDesktop?: { window?: (a: string) => void } }).forgeDesktop;
+    bridge?.window?.(action);
+  };
+  return (
+    <div className="ml-1 flex items-center gap-1 border-l border-[color:var(--line-1)] pl-2">
+      {[["minimize", "Minimize"], ["maximize", "Maximize"], ["close", "Close"]].map(([id, label]) => (
+        <button
+          key={id}
+          type="button"
+          data-testid={`home-win-${id}`}
+          aria-label={label}
+          title={label}
+          onClick={() => send(id)}
+          className={`flex h-[26px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] ${id === "close" ? "hover:bg-[#e5484d] hover:text-white" : "hover:bg-[var(--bg-4)] hover:text-[color:var(--fg-1)]"}`}
+        >
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
+            {id === "minimize" ? <path d="M2 5h6" /> : id === "maximize" ? <rect x="2" y="2" width="6" height="6" rx="1" /> : <path d="M2.5 2.5l5 5M7.5 2.5l-5 5" />}
+          </svg>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, initialTab, onDeleteMany, onAdopt }: { onDeleteMany?: (ids: string[]) => void; initialTab?: Kind; projects: ForgeProject[]; onOpen: (id: string) => void; onStart: (item: StartItem) => void; onGuide: () => void; onPricing: () => void; onAdopt?: (code: string) => Promise<string | null> }) {
   const [tab, setTab] = useState<Kind>(initialTab ?? "project");
   const [tcat, setTcat] = useState<string>("all");
@@ -217,6 +252,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
           {!nar && <AgentStatusPill onOpen={onGuide} />}
           <button type="button" onClick={onPricing} className="h-[28px] rounded-[var(--radius-sm)] border border-[color:var(--line-1)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]">Pricing</button>
           {!nar && <button type="button" onClick={onGuide} className="h-[28px] rounded-[var(--radius-sm)] border border-[color:var(--line-1)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]">Guide</button>}
+          <DesktopWindowButtons />
         </div>
       </header>
       <nav aria-label="Sections" className="flex flex-none items-center gap-1 overflow-x-auto border-b border-[color:var(--line-1)] bg-[var(--bg-1)] px-5">

@@ -3,11 +3,8 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("forgeDesktop", {
-  window: {
-    minimize: () => ipcRenderer.invoke("forge:window", "minimize"),
-    maximize: () => ipcRenderer.invoke("forge:window", "maximize"),
-    close: () => ipcRenderer.invoke("forge:window", "close"),
-  },
+  // Called as forgeDesktop.window("minimize" | "maximize" | "close").
+  window: (action) => ipcRenderer.invoke("forge:window", action),
   store: {
     load: () => ipcRenderer.invoke("forge:store:load"),
     save: (payload) => ipcRenderer.invoke("forge:store:save", payload),
