@@ -15,29 +15,100 @@ const PORT = Number(process.env.FORGE_PORT || 4317);
 let win = null;
 let server = null;
 
-const storeFile = () => path.join(app.getPath("userData"), "projects.json");
+// Projects live where the person can find them: Documents\SDEX Projects. Settings and caches
+// belong in APPDATA, export staging in LOCALAPPDATA; neither is the project folder.
+function projectsDir() {
+  const docs = app.getPath("documents");
+  return path.join(docs, "SDEX Projects");
+}
+const storeFile = () => path.join(projectsDir(), "projects.json");
+const backupFile = () => path.join(projectsDir(), "projects.backup.json");
+
+/** Typed failures: the UI shows a different, plain message for each of these. */
+const codeOf = (error) => {
+  const code = error && error.code;
+  if (code === "ENOSPC") return "DISK_FULL";
+  if (code === "EBUSY" || code === "EPERM" || code === "EACCES") return "FILE_BUSY";
+  return "WRITE_FAILED";
+};
+
+/** Windows holds files open: Defender, the search indexer and OneDrive all do it. Retry, don't fail. */
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function withRetry(what, attempts = 6) {
+  let last;
+  for (let i = 0; i < attempts; i += 1) {
+    try {
+      return await what();
+    } catch (error) {
+      last = error;
+      const code = error && error.code;
+      if (code !== "EPERM" && code !== "EBUSY" && code !== "EACCES") throw error;
+      await sleep(50 * 2 ** i);
+    }
+  }
+  throw last;
+}
 
 async function readStore() {
-  try {
-    const raw = await fs.readFile(storeFile(), "utf8");
+  const parse = (raw) => {
     const parsed = JSON.parse(raw);
-    return { projects: Array.isArray(parsed?.projects) ? parsed.projects : [], ui: parsed?.ui ?? null };
-  } catch {
-    return { projects: [], ui: null };
+    if (!parsed || !Array.isArray(parsed.projects)) throw new Error("INVALID_PROJECT");
+    return { projects: parsed.projects, ui: parsed.ui ?? null };
+  };
+  try {
+    return parse(await fs.readFile(storeFile(), "utf8"));
+  } catch (error) {
+    if (error && error.code === "ENOENT") return { projects: [], ui: null };
+    // A half-written or damaged main file falls back to the last known-good copy.
+    try {
+      const back = parse(await fs.readFile(backupFile(), "utf8"));
+      return { projects: back.projects, ui: back.ui, recovered: true };
+    } catch {
+      return { projects: [], ui: null, error: codeOf(error) };
+    }
   }
 }
 
-// Write to a temp file and rename: a crash mid-write leaves the previous good file, never half of one.
+/**
+ * Save protocol: write a temp file in the same directory, flush it, read it back and compare,
+ * move the current file aside as the backup, then replace atomically. Nothing is reported saved
+ * until the bytes on disk match what we meant to write. A failure at any step leaves the previous
+ * file in place.
+ */
 async function writeStore(payload) {
+  const dir = projectsDir();
+  await fs.mkdir(dir, { recursive: true });
   const target = storeFile();
   const tmp = `${target}.${process.pid}.tmp`;
   const body = JSON.stringify({ projects: payload.projects ?? [], ui: payload.ui ?? null });
-  await fs.mkdir(path.dirname(target), { recursive: true });
-  await fs.writeFile(tmp, body, "utf8");
-  await fs.rename(tmp, target);
-  const back = await fs.readFile(target, "utf8");
-  if (back !== body) throw new Error("the file did not read back after writing");
-  return { ok: true, bytes: Buffer.byteLength(body) };
+  if (!Array.isArray(payload.projects)) return { ok: false, code: "INVALID_PROJECT", error: "the projects payload was not a list" };
+  try {
+    await withRetry(async () => {
+      await fs.writeFile(tmp, body, "utf8");
+      const fh = await fs.open(tmp, "r+");
+      await fh.sync();
+      await fh.close();
+      const back = await fs.readFile(tmp, "utf8");
+      if (back !== body) throw Object.assign(new Error("the temp file did not read back"), { code: "ESHORTREAD" });
+    });
+    // Keep one previous known-good copy before replacing the live file.
+    await withRetry(async () => {
+      try {
+        await fs.copyFile(target, backupFile());
+      } catch (error) {
+        if (!error || error.code !== "ENOENT") throw error;
+      }
+    });
+    await withRetry(async () => {
+      await fs.rename(tmp, target);
+    });
+    const back = await fs.readFile(target, "utf8");
+    if (back !== body) return { ok: false, code: "WRITE_FAILED", error: "the file was written but did not read back" };
+    return { ok: true, bytes: Buffer.byteLength(body), path: target };
+  } catch (error) {
+    try { await fs.rm(tmp, { force: true }); } catch { /* the temp file is disposable */ }
+    return { ok: false, code: codeOf(error), error: error instanceof Error ? error.message : "the project file could not be written" };
+  }
 }
 
 function waitForServer(url, timeoutMs = 30000) {
@@ -107,13 +178,7 @@ ipcMain.handle("forge:window", (event, action) => {
 });
 
 ipcMain.handle("forge:store:load", () => readStore());
-ipcMain.handle("forge:store:save", async (_event, payload) => {
-  try {
-    return await writeStore(payload ?? {});
-  } catch (error) {
-    return { ok: false, error: error instanceof Error ? error.message : "the project file could not be written" };
-  }
-});
+ipcMain.handle("forge:store:save", async (_event, payload) => writeStore(payload ?? {}));
 ipcMain.handle("forge:store:clear", async () => {
   try {
     await fs.rm(storeFile(), { force: true });
@@ -123,8 +188,29 @@ ipcMain.handle("forge:store:clear", async () => {
   }
 });
 ipcMain.handle("forge:store:path", () => storeFile());
+ipcMain.handle("forge:app:versions", () => ({
+  app: app.getVersion(),
+  projectFormat: 1,
+  exportFormat: 1,
+  electron: process.versions.electron,
+  chrome: process.versions.chrome,
+  node: process.versions.node,
+}));
 
-app.whenReady().then(createWindow);
+// One app, one writer per project. A second launch focuses the first window instead of opening
+// a second owner of the same files.
+const gotLock = app.requestSingleInstanceLock();
+if (!gotLock) {
+  app.quit();
+} else {
+  app.on("second-instance", () => {
+    if (win) {
+      if (win.isMinimized()) win.restore();
+      win.focus();
+    }
+  });
+  app.whenReady().then(createWindow);
+}
 app.on("window-all-closed", () => {
   if (server) server.kill();
   if (process.platform !== "darwin") app.quit();
