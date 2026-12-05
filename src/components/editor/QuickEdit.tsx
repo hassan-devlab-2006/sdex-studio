@@ -164,15 +164,15 @@ export function QuickEdit(p: QuickEditProps) {
 
       {canMove && (
         <div className="mb-2 rounded-[var(--radius-md)] border border-[var(--bg-raised)] bg-[var(--bg-2)] p-2" data-testid="qe-move">
-          <div className="mb-1.5 text-[length:var(--text-xs)] font-semibold tracking-[0.08em] text-[color:var(--fg-3)] uppercase">Move</div>
+          <div className="mb-1.5 text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-3)]">Move</div>
           <div className="flex items-center gap-2">
-            <div className="flex-1 text-[length:var(--text-sm)] text-[var(--text-primary)]"><span className="font-medium">Only this element</span><div className="truncate text-[9.5px] text-[color:var(--fg-3)]">{node.name}</div></div>
+            <div className="flex-1 text-[length:var(--text-sm)] text-[var(--text-primary)]"><span className="font-medium">Only this element</span><div className="truncate text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{node.name}</div></div>
             <button type="button" onClick={() => p.onMoveElement(-1)} aria-label="Move element up" data-testid="qe-el-up" className="flex h-[28px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] border border-[var(--bg-hover)] hover:bg-[var(--bg-3)]"><span className="inline-block -rotate-90"><Icon name="chevron" size={14} /></span></button>
             <button type="button" onClick={() => p.onMoveElement(1)} aria-label="Move element down" data-testid="qe-el-down" className="flex h-[28px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] border border-[var(--bg-hover)] hover:bg-[var(--bg-3)]"><span className="inline-block rotate-90"><Icon name="chevron" size={14} /></span></button>
           </div>
           {parent && parent.type !== "Page" && (
             <div className="mt-1.5 flex items-center gap-2 border-t border-[var(--bg-raised)] pt-1.5">
-              <div className="flex-1 text-[length:var(--text-sm)] text-[var(--text-primary)]"><span className="font-medium">Whole group / list</span><div className="truncate text-[9.5px] text-[color:var(--fg-3)]">{parent.name} · {parent.children.length} items</div></div>
+              <div className="flex-1 text-[length:var(--text-sm)] text-[var(--text-primary)]"><span className="font-medium">Whole group / list</span><div className="truncate text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{parent.name} · {parent.children.length} items</div></div>
               <button type="button" onClick={() => p.onMoveGroup(-1)} aria-label="Move whole group up" data-testid="qe-grp-up" className="flex h-[28px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] border border-[var(--bg-hover)] hover:bg-[var(--bg-3)]"><span className="inline-block -rotate-90"><Icon name="chevron" size={14} /></span></button>
               <button type="button" onClick={() => p.onMoveGroup(1)} aria-label="Move whole group down" data-testid="qe-grp-down" className="flex h-[28px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] border border-[var(--bg-hover)] hover:bg-[var(--bg-3)]"><span className="inline-block rotate-90"><Icon name="chevron" size={14} /></span></button>
             </div>

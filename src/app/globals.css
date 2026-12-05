@@ -129,12 +129,11 @@ button:disabled,
   cursor: not-allowed;
 }
 
-/* Hover only where a pointer exists, so a touch or a phone never sticks a hover state on. */
-@media (hover: hover) {
-  button:not(:disabled):hover,
-  [role="button"]:not([aria-disabled="true"]):hover {
-    transition: background-color var(--motion-hover) var(--motion-ease), border-color var(--motion-hover) var(--motion-ease), color var(--motion-hover) var(--motion-ease);
-  }
+/* Colour changes ease both ways: the transition sits on the resting state, not on :hover, or the
+   return trip snaps. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  transition: background-color var(--motion-hover) var(--motion-ease), border-color var(--motion-hover) var(--motion-ease), color var(--motion-hover) var(--motion-ease);
 }
 
 html,

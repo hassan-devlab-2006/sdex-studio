@@ -22,7 +22,7 @@ export function AgentsScreen({ project, onInsert, onPull, onClose }: { project: 
         <div className="flex min-w-0 flex-col gap-6">
           <AgentCrew project={project} onInsert={onInsert} />
           <div className={`${card} p-4`}>
-            <p className="text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.12em] text-[color:var(--fg-3)]">How to connect</p>
+            <p className="text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-3)]">How to connect</p>
             <ol className="mt-3 grid gap-2.5">
               {STEPS.map(([t, d], i) => (
                 <li key={t} className="flex gap-3 rounded-[11px] border border-[var(--bg-raised)] bg-[#1a1a1e] p-3">
@@ -35,7 +35,7 @@ export function AgentsScreen({ project, onInsert, onPull, onClose }: { project: 
         </div>
         <div className="flex min-w-0 flex-col gap-4">
           <div className={`${card} p-4`}>
-            <p className="mb-3 text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.12em] text-[color:var(--fg-3)]">Connection for {project.name}</p>
+            <p className="mb-3 text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-3)]">Connection for {project.name}</p>
             <ApiConnect project={project} onPull={onPull} />
           </div>
           <a href="/sign-in" className={`${card} flex items-center justify-between px-4 py-3 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--line-3)]`}>Sign in (simulated)<span className="text-[color:var(--fg-3)]">/sign-in</span></a>
@@ -61,7 +61,7 @@ export function SettingsScreen({ project, onAgents, onClose }: { project: ForgeP
     <Workspace testid="screen-settings" title="Settings" subtitle="API keys, connections, agent linking and preferences" onClose={onClose}>
       <div className="grid gap-6">
         <div>
-          <p className="mb-2 text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.12em] text-[color:var(--fg-3)]">Agents and API</p>
+          <p className="mb-2 text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-3)]">Agents and API</p>
           <div className={card}>
             {row("API keys", "One key per project. Created in Agents, shown once, stored hashed.", <button type="button" className={btn} onClick={onAgents}>Manage keys</button>)}
             {row("Link your agent", "Claude or ChatGPT through the MCP connector URL, or any agent with the REST API and a Bearer key.", <button type="button" className={btn} onClick={onAgents}>Open agent setup</button>)}
@@ -70,7 +70,7 @@ export function SettingsScreen({ project, onAgents, onClose }: { project: ForgeP
           </div>
         </div>
         <div>
-          <p className="mb-2 text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.12em] text-[color:var(--fg-3)]">Preferences</p>
+          <p className="mb-2 text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-3)]">Preferences</p>
           <div className={card}>
             {row("Show the welcome again", "Replays the quick start and the first-swap hint.", <button type="button" className={btn} onClick={() => { clear("notice", "coach"); force((n) => n + 1); }}>Show</button>)}
             {row("Reset starting projects", "Brings back the two starting projects. Unsaved edits in them are lost.", <button type="button" className={btn} onClick={() => clear("projects")}>Reset</button>)}

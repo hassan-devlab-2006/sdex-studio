@@ -41,7 +41,7 @@ const SECTIONS: { id: Section; label: string }[] = [
 ];
 
 function SectionHead({ t, n }: { t: string; n: number }) {
-  return <p className="mb-1.5 text-[9.5px] uppercase tracking-[0.12em] text-[color:var(--fg-3)]">{t} <span className="text-[var(--text-muted)]">{n}</span></p>;
+  return <p className="mb-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{t} <span className="text-[var(--text-muted)]">{n}</span></p>;
 }
 
 function TemplateThumb({ id, width, height, scale = 1 }: { id: string; width: number; height: number; scale?: number }) {
@@ -241,7 +241,7 @@ export function Library({
                     <span style={{ fontFamily: font.stack }} className="block truncate text-[length:var(--text-sm)] text-[color:var(--fg-2)]">
                       The quick brown fox
                     </span>
-                    <span className="mt-1 flex items-center justify-between text-[9.5px] text-[color:var(--fg-3)]">
+                    <span className="mt-1 flex items-center justify-between text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
                       <span>
                         {font.label} · {font.note}
                       </span>
@@ -264,7 +264,7 @@ export function Library({
               <p className="mb-2 text-[length:var(--text-xs)] leading-[1.5] text-[color:var(--fg-3)]">Click to drop the animated version, or drag it onto the page. Use the PNG button for a still image. Credits are shown under each name.</p>
               {CHAR2D_GROUPS.map((g) => (
                 <div key={g} className="mb-3">
-                  <p className="mb-1 text-[9.5px] uppercase tracking-[0.12em] text-[color:var(--fg-3)]">{g}</p>
+                  <p className="mb-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{g}</p>
                   <div className="grid grid-cols-2 gap-2">
                     {CHARS2D.filter((c) => c.group === g).map((c) => (
                       <div key={c.id} className="overflow-hidden rounded-[var(--radius-md)] bg-[var(--bg-raised)]">
@@ -273,7 +273,7 @@ export function Library({
                           <img loading="lazy" decoding="async" src={c.animated ? `/characters/${c.id}.svg` : `/characters/${c.id}.png`} alt={c.name} draggable={false} className="forge-keep block h-[110px] w-full object-contain bg-[var(--bg-raised)]" />
                         </button>
                         <div className="flex items-center justify-between px-2 pt-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)]"><span>{c.name}</span>{c.animated && <button type="button" onClick={() => onInsert(charNode(c, false), c.name + " (static)")} className="rounded border border-[color:var(--line-2)] px-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)] hover:text-white">PNG</button>}</div>
-                        <p className="px-2 pb-1.5 text-[8.5px] leading-[1.35] text-[var(--text-muted)]">{c.credit}</p>
+                        <p className="px-2 pb-1.5 text-[length:var(--text-xs)] leading-[1.35] text-[var(--text-muted)]">{c.credit}</p>
                       </div>
                     ))}
                   </div>
@@ -337,7 +337,7 @@ export function Library({
             </p>
             {ELEMENT_GROUPS.map((group) => (
               <div key={group.id}>
-                <p className="mb-1.5 text-[9.5px] uppercase tracking-[0.12em] text-[color:var(--fg-3)]">{group.name}</p>
+                <p className="mb-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{group.name}</p>
                 <div className="grid grid-cols-2 gap-2">
                   {group.items.map((item) => {
                     const node = item.build();
@@ -351,7 +351,7 @@ export function Library({
                         <span className="flex w-full flex-1 items-start justify-center overflow-hidden">
                           <Frame node={node} width={300} height={84} />
                         </span>
-                        <span className="mt-1.5 flex items-center justify-between text-[9.5px] text-[color:var(--fg-3)]">
+                        <span className="mt-1.5 flex items-center justify-between text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
                           <span>{item.name}</span>
                           <span className="opacity-0 transition group-hover:opacity-100">Add</span>
                         </span>
@@ -383,7 +383,7 @@ export function Library({
               <div className="mt-3 rounded-[var(--radius-md)] border border-[color:var(--bg-3)] bg-[var(--bg-2)]">
                 <div className="flex items-center gap-2 border-b border-[color:var(--line-1)] px-3 py-2">
                   <span className="text-[length:var(--text-sm)] text-[color:var(--fg-1)]">{openTemplate.name}</span>
-                  <span className="truncate text-[9.5px] text-[color:var(--fg-3)]">{openTemplate.blurb}</span>
+                  <span className="truncate text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{openTemplate.blurb}</span>
                   <button
                     onClick={() => onInsert(templateRoot, openTemplate.name)}
                     className="ml-auto flex h-[24px] flex-none items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-2.5 text-[length:var(--text-xs)] font-semibold text-[color:var(--bg-0)] hover:bg-white"
@@ -395,7 +395,7 @@ export function Library({
                   <div className="w-full overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)]">
                     <Frame node={templateRoot} width={616} height={208} scale={0.6} />
                   </div>
-                  <p className="mb-1.5 mt-3 text-[9.5px] uppercase tracking-[0.12em] text-[color:var(--fg-3)]">
+                  <p className="mb-1.5 mt-3 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
                     Parts · click one to move it into {project.name}
                   </p>
                   <div className="max-h-[300px] overflow-auto pr-1">
@@ -411,7 +411,7 @@ export function Library({
                           <span className="block w-full overflow-hidden border-b border-[color:var(--bg-3)]">
                             <Frame node={part.node} width={198} height={84} scale={0.5} />
                           </span>
-                          <span className="flex items-center justify-between px-1.5 py-1 text-[8.5px] text-[color:var(--fg-3)]">
+                          <span className="flex items-center justify-between px-1.5 py-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
                             <span className="truncate">{part.node.name}</span>
                             <span className="opacity-0 transition group-hover:opacity-100">Add</span>
                           </span>

@@ -118,7 +118,7 @@ function ProjectPicker({ currentId, currentName, projects, onProject, onPlatform
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/characters/${c.id}.${c.animated ? "svg" : "png"}`} alt={c.name} loading="lazy" draggable={false} className="forge-keep block h-[84px] w-full object-contain" />
                   <span className="block truncate px-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)]">{c.name}</span>
-                  <span className="block truncate px-1.5 pb-1.5 text-[8.5px] text-[color:var(--fg-3)]">{c.group === "SDEX Plush" ? "SDEX original" : c.credit.replace("Style inspired by ", "").replace(/\. Design belongs to /, " / ")}</span>
+                  <span className="block truncate px-1.5 pb-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{c.group === "SDEX Plush" ? "SDEX original" : c.credit.replace("Style inspired by ", "").replace(/\. Design belongs to /, " / ")}</span>
                 </button>
               ))}
               {!fam.startsWith("g:") && packs.map((p) => (
@@ -340,7 +340,7 @@ export function Canvas({
 
 
         <div className={compact ? "hidden" : "flex items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-0.5"}>
-          <span className="px-1.5 text-[length:var(--text-xs)] tracking-[0.08em] text-[color:var(--fg-3)] uppercase">Drag mode</span>
+          <span className="px-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Drag mode</span>
           {(
             [
               ["swap", "Swap"],

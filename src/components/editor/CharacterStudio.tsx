@@ -18,7 +18,7 @@ function Thumb({ props, id, active, label, onClick, view = "0 -40 200 330" }: { 
       className={`flex flex-col items-center gap-0.5 rounded-[var(--radius-sm)] border p-1 ${active ? "border-[color:var(--fg-1)] bg-[var(--bg-raised)]" : "border-[var(--border)] bg-[var(--bg-2)] hover:border-[#34343e]"}`}
     >
       <svg viewBox={view} className="h-[46px] w-[36px]" dangerouslySetInnerHTML={{ __html: renderCharacter({ ...props, anim: "none" }, `t${id}`) }} />
-      <span className="max-w-full truncate text-[8.5px] text-[color:var(--fg-3)]">{label}</span>
+      <span className="max-w-full truncate text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{label}</span>
     </button>
   );
 }
@@ -40,7 +40,7 @@ function Swatches({ colors, value, onPick }: { colors: string[]; value: string; 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="border-b border-[var(--bg-raised)] px-3 py-2.5">
-      <div className="mb-1.5 text-[9.5px] font-medium uppercase tracking-[0.12em] text-[color:var(--fg-3)]">{title}</div>
+      <div className="mb-1.5 text-[length:var(--text-xs)] font-medium text-[color:var(--fg-3)]">{title}</div>
       {children}
     </div>
   );
@@ -96,7 +96,7 @@ export function CharacterStudio({ props, onProp, seed }: Props) {
     <div className="pb-4">
       <div className="relative border-b border-[var(--bg-raised)] bg-[var(--bg-1)]">
         <div className="h-[230px] w-full"><LazyMascot props={props} fallback={<div className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Loading 3D...</div>} /></div>
-        <span className="pointer-events-none absolute bottom-1.5 left-0 right-0 text-center text-[9.5px] text-[color:var(--fg-3)]">Drag to rotate 360°</span>
+        <span className="pointer-events-none absolute bottom-1.5 left-0 right-0 text-center text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Drag to rotate 360°</span>
       </div>
 
       <Group title="Character type">
@@ -125,7 +125,7 @@ export function CharacterStudio({ props, onProp, seed }: Props) {
             <>
               <Group title="Outfit"><Grid list={OUTFITS} field="outfit" props={props} onProp={onProp} />
                 <div className="mt-1.5"><Swatches colors={CLOTH_COLORS} value={props.outfitColor} onPick={(c) => onProp("outfitColor", c)} /></div>
-                <div className="mt-1.5 text-[9.5px] text-[color:var(--fg-3)]">Trim color</div>
+                <div className="mt-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Trim color</div>
                 <div className="mt-1"><Swatches colors={["#c1121f", "#e6c36a", "#f8fafc", "#303030", "#f472b6", "var(--accent)"]} value={props.trimColor} onPick={(c) => onProp("trimColor", c)} /></div>
               </Group>
             </>

@@ -98,7 +98,7 @@ export function VersionsPanel({
               </div>
               <div className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-[length:var(--text-sm)] text-[color:var(--fg-1)]">{version.name}</span>
-                <span className="text-[9.5px] text-[color:var(--fg-3)]">
+                <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
                   {new Date(version.at).toLocaleString()} · {countNodes(version.ast)} nodes
                 </span>
                 <button

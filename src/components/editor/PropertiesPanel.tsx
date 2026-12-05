@@ -217,7 +217,7 @@ const Section = memo(function Section({
         className="group/head sticky top-0 z-[1] flex h-[27px] w-full items-center gap-1.5 bg-[var(--bg-2)]/95 px-3 text-left backdrop-blur-sm"
       >
         <Icon name={open ? "down" : "chevron"} size={9} className="flex-none text-[color:var(--fg-4)] group-hover/head:text-[color:var(--fg-3)]" />
-        <span className="text-[length:var(--text-micro)] font-semibold uppercase tracking-[0.13em] text-[color:var(--fg-3)]">{title}</span>
+        <span className="text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-3)]">{title}</span>
         {count !== undefined && count > 0 && (
           <span className="ml-auto font-mono text-[length:var(--text-xs)] text-[color:var(--fg-4)]">{count}</span>
         )}

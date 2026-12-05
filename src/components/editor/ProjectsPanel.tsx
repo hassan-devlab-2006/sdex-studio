@@ -122,20 +122,20 @@ export function ProjectsPanel({
                   <div className="mt-1.5 flex items-center gap-1">
                     <button
                       onClick={() => onOpen(project.id)}
-                      className="h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[9.5px] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
+                      className="h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
                     >
                       Open
                     </button>
                     <button
                       onClick={() => onDuplicate(project.id)}
-                      className="h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[9.5px] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
+                      className="h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
                     >
                       Duplicate
                     </button>
                     <button
                       onClick={() => onDelete(project.id)}
                       disabled={projects.length < 2}
-                      className="ml-auto h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[9.5px] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)] disabled:opacity-30"
+                      className="ml-auto h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[length:var(--text-xs)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)] disabled:opacity-30"
                     >
                       Delete
                     </button>

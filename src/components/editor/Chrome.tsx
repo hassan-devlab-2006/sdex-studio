@@ -147,7 +147,7 @@ export function Rail({
     <nav aria-label="Workspace" className="flex w-[var(--rail-w)] min-w-[var(--rail-w)] flex-col border-r border-[color:var(--bg-4)] bg-[var(--bg-canvas)] px-2 py-3 transition-[width] duration-[var(--motion-hover)]">
       {groups.map((g, gi) => (
         <div key={g.label} className={gi ? "mt-2 border-t border-[var(--bg-raised)] pt-2" : ""}>
-          <div className={`px-1 pb-1 text-[8.5px] font-medium uppercase tracking-[0.14em] text-[color:var(--fg-4)] ${collapsed ? "sr-only" : ""}`}>{g.label}</div>
+          <div className={`px-1 pb-1 text-[length:var(--text-xs)] font-medium text-[color:var(--fg-4)] ${collapsed ? "sr-only" : ""}`}>{g.label}</div>
           <div className="flex flex-col gap-1">
             {g.items.map(([icon, label]) => (
               <Tooltip key={icon} label={label}>
@@ -155,7 +155,7 @@ export function Rail({
                 onClick={handlers[icon]}
                 title={label}
                 aria-current={active === icon ? "page" : undefined}
-                className={`relative flex h-[48px] flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] text-[9.5px] transition-colors ${
+                className={`relative flex h-[48px] flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] text-[length:var(--text-xs)] transition-colors ${
                   active === icon
                     ? "bg-[var(--bg-raised)] text-[color:var(--fg-1)]"
                     : "text-[color:var(--fg-3)] hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]"
@@ -176,7 +176,7 @@ export function Rail({
           <span className={`inline-block transition-transform ${collapsed ? "rotate-180" : ""}`}><Icon name="chevron" size={14} /></span>
         </button>
       )}
-      <button type="button" onClick={onHelp} title="Help" className="flex h-[44px] flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] text-[9.5px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]">
+      <button type="button" onClick={onHelp} title="Help" className="flex h-[44px] flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] text-[length:var(--text-xs)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]">
         <Icon name="help" size={16} />
         {!collapsed && <span className="leading-none">Help</span>}
       </button>

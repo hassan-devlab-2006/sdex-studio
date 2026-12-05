@@ -83,7 +83,7 @@ export function ExportDialog({ project: live, onClose, docked = false }: { proje
                   file.path === activePath ? "bg-[var(--bg-3)] text-[color:var(--fg-1)]" : "text-[color:var(--fg-3)] hover:bg-[var(--bg-panel)]"
                 }`}
               >
-                <span className="text-[8px] text-[color:var(--fg-3)]">{file.language.toUpperCase()}</span>
+                <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{file.language.toUpperCase()}</span>
                 <span className="truncate">{file.path}</span>
               </button>
             ))}

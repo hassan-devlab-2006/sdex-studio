@@ -49,7 +49,7 @@ function CapRows() {
     <div className="divide-y divide-[var(--bg-raised)] rounded-[var(--radius-md)] border border-[color:var(--line-1)]">
       {CAPABILITIES.map((c) => (
         <div key={c.id} className="flex items-start gap-3 px-3 py-2">
-          <span className="mt-[2px] w-[92px] flex-none text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.06em]" style={{ color: TONE[c.status] }}>{LABEL[c.status]}</span>
+          <span className="mt-[2px] w-[92px] flex-none text-[length:var(--text-sm)] font-semibold" style={{ color: TONE[c.status] }}>{LABEL[c.status]}</span>
           <p className="text-[length:var(--text-sm)] leading-[1.5] text-[color:var(--fg-2)]">{c.summary}</p>
         </div>
       ))}

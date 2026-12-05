@@ -236,9 +236,9 @@ export function ControlsPanel({
                     type="button"
                     onClick={() => setClosedGroups((prev) => { const next = new Set(prev); if (next.has(group)) next.delete(group); else next.add(group); return next; })}
                     aria-expanded={!closed}
-                    className="mb-1 flex w-full items-center gap-1 px-0.5 text-[length:var(--text-xs)] font-semibold uppercase tracking-[0.1em] text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"
+                    className="mb-1 flex w-full items-center gap-1 px-0.5 text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"
                   >
-                    <span className="w-[8px] text-[7px] text-[var(--text-secondary)]">{closed ? "▸" : "▾"}</span>
+                    <span className="w-3 text-[length:var(--text-xs)] text-[var(--text-secondary)]">{closed ? "▸" : "▾"}</span>
                     {group}
                     <span className="ml-auto font-normal tracking-normal text-[var(--text-muted)]">{items.length}</span>
                   </button>
@@ -254,10 +254,10 @@ export function ControlsPanel({
                           }}
                           onClick={() => onInsertPreset(preset.id)}
                           title={`Insert ${preset.label}`}
-                          className="group flex h-[52px] flex-col items-center justify-center gap-1 rounded-[var(--radius-sm)] bg-[var(--bg-raised)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)]"
+                          className="group flex h-[54px] w-full flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--bg-raised)] px-1.5 py-2 text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
                         >
                           <Icon name={preset.icon} size={16} />
-                          <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)] group-hover:text-[color:var(--fg-2)]">{preset.label}</span>
+                          <span className="w-full truncate text-center text-[length:var(--text-xs)] leading-none text-[color:var(--fg-3)] group-hover:text-[color:var(--fg-2)]">{preset.label}</span>
                         </button>
                       ))}
                     </div>
@@ -270,7 +270,7 @@ export function ControlsPanel({
 
         {!themeOpen && tab === "layers" && (
         <div className="mt-1">
-          <div className="mb-1 flex items-center gap-1 px-0.5 text-[length:var(--text-xs)] font-semibold uppercase tracking-[0.1em] text-[color:var(--fg-3)]">
+          <div className="mb-1 flex items-center gap-1 px-0.5 text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-3)]">
             Layers
             <span className="ml-auto font-normal tracking-normal text-[var(--text-muted)]">{treeMatches || countNodes(activeProject.ast)}</span>
           </div>
@@ -281,7 +281,7 @@ export function ControlsPanel({
               aria-expanded={replaceOpen}
               className="flex h-[26px] w-full items-center gap-1.5 px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
             >
-              <span className="w-[8px] text-[7px] text-[var(--text-secondary)]">{replaceOpen ? "▾" : "▸"}</span>
+              <span className="w-3 text-[length:var(--text-xs)] text-[var(--text-secondary)]">{replaceOpen ? "▾" : "▸"}</span>
               Find &amp; replace
               <span className="ml-auto font-mono text-[length:var(--text-xs)] text-[var(--text-muted)]">whole project</span>
             </button>
@@ -438,7 +438,7 @@ export function ControlsPanel({
 function SectionTitle({ children, right }: { children: React.ReactNode; right?: string }) {
   return (
     <div className="mb-1.5 mt-3 flex items-baseline gap-2 px-0.5">
-      <span className="text-[length:var(--text-xs)] font-semibold uppercase tracking-[0.1em] text-[color:var(--fg-3)]">{children}</span>
+      <span className="text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-3)]">{children}</span>
       {right && <span className="ml-auto font-mono text-[length:var(--text-xs)] text-[var(--text-muted)]">{right}</span>}
     </div>
   );
@@ -489,7 +489,7 @@ function LayerNode({ node, style, dragHandle }: NodeRendererProps<LayerItem>) {
             if (!node.isLeaf) node.toggle();
           }}
           aria-label={node.isOpen ? "Collapse layer" : "Expand layer"}
-          className={`flex w-[10px] justify-center text-[8px] text-[color:var(--fg-3)] ${node.isLeaf ? "opacity-0" : ""}`}
+          className={`flex w-[10px] justify-center text-[length:var(--text-xs)] text-[color:var(--fg-3)] ${node.isLeaf ? "opacity-0" : ""}`}
         >
           {node.isOpen ? "▾" : "▸"}
         </button>

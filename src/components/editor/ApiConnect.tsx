@@ -86,12 +86,12 @@ export function ApiConnect({ project, onPull }: { project: ForgeProject; onPull:
       }
     }
   }
-  const btn = "h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[9.5px] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]";
+  const btn = "h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]";
   const code = "block overflow-x-auto whitespace-pre rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-app)] p-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)]";
   return (
     <div className="border-t border-[color:var(--line-1)] px-2.5 py-2" data-testid="api-connect">
       <div className="flex items-center gap-1.5">
-        <span className="text-[9.5px] font-semibold tracking-[0.08em] text-[color:var(--fg-3)]">Connect an agent</span>
+        <span className="text-[length:var(--text-xs)] font-semibold tracking-[0.08em] text-[color:var(--fg-3)]">Connect an agent</span>
         {conn ? <span className="text-[length:var(--text-xs)] text-[var(--success)]">connected · rev {conn.rev}</span> : <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">not connected</span>}
         <span className="ml-auto flex gap-1">
           {!conn && <button type="button" className={btn} onClick={connect}>Create API key</button>}
