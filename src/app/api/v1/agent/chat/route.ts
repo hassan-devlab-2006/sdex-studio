@@ -17,7 +17,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
-const AGNES = "https://apihub.agnes-ai.com/v1";
+const AGNES = process.env.AGNES_BASE ?? "https://apihub.agnes-ai.com/v1";
 const MAX_TURNS = 24;
 const MAX_CHARS = 8000;
 
@@ -107,11 +107,24 @@ export async function POST(req: Request) {
           },
         };
 
-  const upstream = await fetch(request.url, request.init).catch(() => null);
+  /**
+   * The free tier answers 429 when too many requests land in a minute. One retry, after a short wait,
+   * is the difference between a person seeing a rate-limit sentence for a turn that would have
+   * worked and a turn that simply goes through. Exactly one: no loop, no hammering.
+   */
+  const once = () => fetch(request.url, request.init).catch(() => null);
+  let upstream = await once();
+  if (upstream && upstream.status === 429) {
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    upstream = await once();
+  }
 
   if (!upstream || !upstream.ok || !upstream.body) {
     const detail = upstream ? ((await upstream.json().catch(() => null)) as { error?: { message?: string } } | null)?.error?.message : null;
     const message = detail ?? (upstream ? `the provider refused this turn (${upstream.status})` : "the provider could not be reached");
+    if (upstream && upstream.status === 429) {
+      return Response.json({ error: `${message} This turn was tried twice and both were rate limited; nothing else was sent.` }, { status: 429 });
+    }
     return Response.json({ error: message }, { status: upstream && upstream.status >= 400 ? upstream.status : 502 });
   }
 

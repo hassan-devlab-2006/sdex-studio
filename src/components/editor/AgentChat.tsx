@@ -267,6 +267,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, rightI
               data-testid="chat-key"
               value={keyDraft}
               onChange={(e) => { setKeyDraft(e.target.value); setKeyError(null); }}
+              onFocus={(e) => e.currentTarget.select()}
               onKeyDown={(e) => { if (e.key === "Enter") void (async () => { setKeyBusy(true); const r = await saveKey(keyDraft); setKeyBusy(false); if (r.ok) { const id = r.provider ?? "gemini"; providerRegistry.set(serverProvider(id, r.model ?? "gemini")); setConn({ label: PROVIDERS[id].label, model: r.model ?? "gemini" }); setKeyDraft(""); } else setKeyError(r.error ?? "the key was refused"); })(); }}
               placeholder="AIza… or sk-…"
               autoComplete="off"
