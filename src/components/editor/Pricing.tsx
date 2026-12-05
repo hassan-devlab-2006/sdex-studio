@@ -81,7 +81,7 @@ export function PricingScreen({ onClose }: { onClose: () => void }) {
     <div ref={ref} tabIndex={-1} role="dialog" aria-label="Pricing" data-testid="pricing" className="fixed inset-0 z-[130] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)] outline-none">
       <header className="flex h-14 flex-none items-center justify-between border-b border-[color:var(--line-1)] bg-[var(--bg-1)] px-5">
         <div className="flex items-center gap-2"><Logo /></div>
-        <button type="button" onClick={onClose} aria-label="Close pricing" className="flex h-[28px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]"><Icon name="close" size={12} />Close</button>
+        <button type="button" onClick={onClose} aria-label="Close pricing" className="flex h-[28px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]"><Icon name="close" size={14} />Close</button>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-16 pt-10 sm:px-5 sm:pt-12">
         <div className="mx-auto max-w-[1040px]">
@@ -100,7 +100,7 @@ export function PricingScreen({ onClose }: { onClose: () => void }) {
                 <button type="button" onClick={() => pick(t)} className={`mt-4 h-[38px] rounded-[var(--radius-md)] text-[length:var(--text-md)] font-medium ${t.hot ? "bg-[var(--fg-1)] text-[color:var(--bg-0)] hover:bg-white" : "border border-[#2a2a33] text-[#e4e4ea] hover:border-[color:var(--line-2)]"}`}>{t.cta}</button>
                 <ul className="mt-5 space-y-2.5 border-t border-[color:var(--line-1)] pt-5">
                   {t.feats.map((f) => (
-                    <li key={f} className="flex gap-2.5 text-[length:var(--text-md)] leading-snug text-[#d0d0d8]"><span className="mt-[2px] flex-none text-[color:var(--accent)]"><Icon name="check" size={13} /></span>{f}</li>
+                    <li key={f} className="flex gap-2.5 text-[length:var(--text-md)] leading-snug text-[#d0d0d8]"><span className="mt-[2px] flex-none text-[color:var(--accent)]"><Icon name="check" size={14} /></span>{f}</li>
                   ))}
                 </ul>
               </div>

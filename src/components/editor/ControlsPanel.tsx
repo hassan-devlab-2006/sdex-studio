@@ -115,7 +115,7 @@ export function ControlsPanel({
 
       <div className="px-2.5 pb-2 pt-1">
         <div className="flex h-[30px] items-center gap-2 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2">
-          <Icon name="search" size={12} className="text-[color:var(--fg-3)]" />
+          <Icon name="search" size={14} className="text-[color:var(--fg-3)]" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -188,7 +188,7 @@ export function ControlsPanel({
                           title={`Insert ${preset.label}`}
                           className="group flex h-[52px] flex-col items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-[#9a9aa5] hover:border-[color:var(--line-2)] hover:bg-[#25252a] hover:text-[#e8e8ee]"
                         >
-                          <Icon name={preset.icon} size={15} />
+                          <Icon name={preset.icon} size={16} />
                           <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)] group-hover:text-[color:var(--fg-2)]">{preset.label}</span>
                         </button>
                       ))}
@@ -263,7 +263,7 @@ export function ControlsPanel({
                   const node = dragIds[0] ? findById(activeProject.ast, dragIds[0]) : null;
                   return (
                     <div className="flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[#4a4a58] bg-[var(--bg-3)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-1)] shadow-[0_12px_30px_rgba(0,0,0,0.6)]">
-                      <Icon name={node ? ELEMENTS[node.type]?.icon ?? "box" : "box"} size={11} className="text-[color:var(--fg-3)]" />
+                      <Icon name={node ? ELEMENTS[node.type]?.icon ?? "box" : "box"} size={14} className="text-[color:var(--fg-3)]" />
                       <span className="max-w-[160px] truncate">{node?.name ?? "Layer"}</span>
                       <span className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{(node?.type ?? "").toLowerCase()}</span>
                     </div>
@@ -372,7 +372,7 @@ export function ControlsPanel({
             disabled={!row.enabled}
             className="flex h-[24px] w-full items-center gap-2 rounded-[var(--radius-sm)] px-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-3)] hover:text-[color:var(--fg-1)] disabled:opacity-35"
           >
-            <Icon name={row.label === "Undo" ? "up" : row.label === "Redo" ? "down" : row.label === "Duplicate" ? "copy" : "trash"} size={11} className="text-[color:var(--fg-3)]" />
+            <Icon name={row.label === "Undo" ? "up" : row.label === "Redo" ? "down" : row.label === "Duplicate" ? "copy" : "trash"} size={14} className="text-[color:var(--fg-3)]" />
             {row.label}
             <span className="ml-auto font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{row.key}</span>
           </button>
@@ -454,7 +454,7 @@ function LayerNode({ node, style, dragHandle }: NodeRendererProps<LayerItem>) {
             draggable ? "cursor-grab hover:bg-[var(--bg-4)]" : ""
           }`}
         >
-          <Icon name={icon} size={12} className={selected ? "text-[color:var(--fg-2)]" : "text-[color:var(--fg-3)]"} />
+          <Icon name={icon} size={14} className={selected ? "text-[color:var(--fg-2)]" : "text-[color:var(--fg-3)]"} />
         </div>
         <span title={node.data.name} className="flex-1 truncate text-left">
           {node.data.name}

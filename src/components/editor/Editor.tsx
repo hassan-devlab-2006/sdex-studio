@@ -1058,7 +1058,7 @@ export default function Editor() {
             data-testid="library-toggle"
             className="absolute -right-3 top-1/2 z-30 flex h-[44px] w-[22px] -translate-y-1/2 items-center justify-center rounded-full border border-[#2a2a33] bg-[#1f1f24] text-[color:var(--fg-2)] shadow-lg hover:border-[color:var(--line-2)] hover:text-white"
           >
-            <span className="inline-block transition-transform duration-200" style={{ transform: libOpen ? "rotate(90deg)" : "rotate(-90deg)" }}><Icon name="chevron" size={12} /></span>
+            <span className="inline-block transition-transform duration-200" style={{ transform: libOpen ? "rotate(90deg)" : "rotate(-90deg)" }}><Icon name="chevron" size={14} /></span>
           </button>}
         </div>
         {versionsOpen && (

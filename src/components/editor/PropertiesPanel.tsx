@@ -173,7 +173,7 @@ export function PropertiesPanel({
       {node ? (
         <div className="mx-3 mt-2.5 flex flex-none items-center gap-2 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 py-2">
           <div className="flex h-[20px] w-[20px] flex-none items-center justify-center rounded-[var(--radius-sm)] border border-[#34343d] text-[#9a9aa5]">
-            <Icon name={ELEMENTS[node.type]?.icon ?? "box"} size={11} />
+            <Icon name={ELEMENTS[node.type]?.icon ?? "box"} size={14} />
           </div>
           <div className="min-w-0 flex-1">
             <div className="truncate text-[length:var(--text-sm)] font-medium text-[color:var(--fg-1)]">{node.name}</div>
@@ -309,19 +309,19 @@ export function PropertiesPanel({
             onClick={() => onMove(-1)}
             className="flex h-[28px] flex-1 items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[#34343d] hover:text-[color:var(--fg-1)]"
           >
-            <Icon name="up" size={11} /> Up
+            <Icon name="up" size={14} /> Up
           </button>
           <button
             onClick={() => onMove(1)}
             className="flex h-[28px] flex-1 items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[#34343d] hover:text-[color:var(--fg-1)]"
           >
-            <Icon name="down" size={11} /> Down
+            <Icon name="down" size={14} /> Down
           </button>
           <button
             onClick={onDuplicate}
             className="flex h-[28px] flex-1 items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[#34343d] hover:text-[color:var(--fg-1)]"
           >
-            <Icon name="copy" size={11} /> Copy
+            <Icon name="copy" size={14} /> Copy
           </button>
           <button
             onClick={onDelete}
@@ -329,7 +329,7 @@ export function PropertiesPanel({
             className="flex h-[28px] w-[32px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-[color:var(--fg-2)] hover:border-[#4a2a2a] hover:text-[#e8a5a5] disabled:opacity-30"
             aria-label="Delete component"
           >
-            <Icon name="trash" size={12} />
+            <Icon name="trash" size={14} />
           </button>
         </div>
       </div>

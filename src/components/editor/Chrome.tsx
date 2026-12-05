@@ -184,7 +184,7 @@ export function Rail({
                 }`}
               >
                 {active === icon && <span className="absolute left-0 top-[10px] bottom-[10px] w-[2px] rounded-full bg-[var(--accent)]" />}
-                <Icon name={icon} size={18} />
+                <Icon name={icon} size={16} />
                 {!collapsed && <span className="leading-none">{label}</span>}
               </button>
               </Tooltip>
@@ -199,7 +199,7 @@ export function Rail({
         </button>
       )}
       <button type="button" onClick={onHelp} title="Help" className="flex h-[44px] flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] text-[9.5px] text-[#7c7c88] transition-colors hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]">
-        <Icon name="help" size={18} />
+        <Icon name="help" size={16} />
         {!collapsed && <span className="leading-none">Help</span>}
       </button>
     </nav>
@@ -230,7 +230,13 @@ export function BottomBar({
   hint?: React.ReactNode;
 }) {
   return (
-    <footer className="flex h-14 flex-none items-center gap-3 border-t border-[color:var(--line-1)] bg-[var(--bg-0)] px-4">
+    <footer className="flex h-11 flex-none items-center gap-3 border-t border-[color:var(--line-2)] bg-[var(--bg-1)] px-3">
+      {/* Status bar: what state this document is in, always visible, never a guess. */}
+      <span className="flex items-center gap-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-3)]" data-testid="save-state">
+        <span className={`h-[6px] w-[6px] rounded-full ${saved ? "bg-[var(--accent)]" : "bg-[#e5a13d]"}`} />
+        {saved ? "All changes saved" : "Unsaved changes"}
+      </span>
+      <span className="h-[14px] w-px bg-[var(--line-2)]" />
       <div className="flex gap-px rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-0.5">
         {(["desktop", "tablet", "mobile"] as Device[]).map((item) => (
           <button
@@ -241,7 +247,7 @@ export function BottomBar({
               device === item ? "bg-[var(--bg-4)] text-[color:var(--fg-1)]" : "text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"
             }`}
           >
-            <Icon name={item} size={13} />
+            <Icon name={item} size={14} />
           </button>
         ))}
       </div>
@@ -271,25 +277,25 @@ export function BottomBar({
       <div className="flex flex-none items-center gap-2">
         <button
           onClick={onVersions}
-          className="flex h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[#292930] bg-[#212125] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
+          className="flex h-7 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
         >
-          <Icon name="layers" size={12} />
+          <Icon name="layers" size={14} />
           Versions
         </button>
         <button
           onClick={onPreview}
-          className="flex h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[#292930] bg-[#212125] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
+          className="flex h-7 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
         >
-          <Icon name="preview" size={12} />
+          <Icon name="preview" size={14} />
           Preview
         </button>
         <button
           onClick={onSave}
           data-testid="save-btn"
           title="Save (Ctrl+S). Nothing is saved until you press this."
-          className={`flex h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 text-[length:var(--text-sm)] ${saved ? "border-[#292930] bg-[#212125] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]" : "border-[color:var(--fg-1)] bg-[var(--fg-1)] font-semibold text-[color:var(--bg-0)] hover:bg-white"}`}
+          className={`flex h-7 items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 text-[length:var(--text-sm)] ${saved ? "border-[#292930] bg-[#212125] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]" : "border-[color:var(--fg-1)] bg-[var(--fg-1)] font-semibold text-[color:var(--bg-0)] hover:bg-white"}`}
         >
-          <Icon name={saved ? "check" : "save"} size={12} />
+          <Icon name={saved ? "check" : "save"} size={14} />
           {saved ? "Saved" : "Save changes"}
         </button>
       </div>

@@ -50,7 +50,7 @@ const paths: Record<string, ReactNode> = {
 
 export function Icon({
   name,
-  size = 14,
+  size = 16,
   className = "",
   strokeWidth = 1.6,
 }: {

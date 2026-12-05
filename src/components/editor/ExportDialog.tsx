@@ -48,7 +48,7 @@ export function ExportDialog({ project: live, onClose, docked = false }: { proje
   const body = (
     <>
         <div className="flex h-[52px] flex-none items-center gap-3 border-b border-[color:var(--line-1)] px-4">
-          <Icon name="export" size={15} className="text-[color:var(--fg-2)]" />
+          <Icon name="export" size={16} className="text-[color:var(--fg-2)]" />
           <div>
             <div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{docked ? "Project code (live)" : "Export project"}</div>
             <div className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
@@ -60,7 +60,7 @@ export function ExportDialog({ project: live, onClose, docked = false }: { proje
               onClick={downloadZip}
               className="flex h-[30px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-3 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] hover:bg-white"
             >
-              <Icon name="save" size={12} strokeWidth={1.9} />
+              <Icon name="save" size={14} strokeWidth={1.9} />
               Download .zip
             </button>
             <button
@@ -68,7 +68,7 @@ export function ExportDialog({ project: live, onClose, docked = false }: { proje
               className="flex h-[30px] w-[30px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
               aria-label="Close export"
             >
-              <Icon name="close" size={13} />
+              <Icon name="close" size={14} />
             </button>
           </div>
         </div>
@@ -97,7 +97,7 @@ export function ExportDialog({ project: live, onClose, docked = false }: { proje
                 onClick={copyFile}
                 className="ml-auto flex h-[24px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
               >
-                <Icon name={copied ? "check" : "copy"} size={11} />
+                <Icon name={copied ? "check" : "copy"} size={14} />
                 {copied ? "Copied" : "Copy"}
               </button>
             </div>
