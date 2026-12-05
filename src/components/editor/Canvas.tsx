@@ -314,7 +314,6 @@ export function Canvas({
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
   }
-  const [codeFor, setCodeFor] = useState<string | null>(null);
   const altRef = useRef(0);
   const targetProject = dropTarget ? projects.find((p) => p.id === dropTarget.projectId) : null;
   const targetNode = targetProject && dropTarget ? findNode(targetProject.ast, dropTarget.nodeId) : null;
@@ -396,25 +395,9 @@ export function Canvas({
                   <span className={`h-[5px] w-[5px] rounded-full ${active ? "bg-[var(--fg-2)]" : "bg-[var(--fg-3)]"}`} />
                   {project.name}
                 </button>
-                <button type="button" data-testid="project-picker" aria-label="Open the side picker" title="Characters, skins, animations and platform projects"
-                  onClick={(e) => { e.stopPropagation(); window.dispatchEvent(new CustomEvent("forge-open-picker")); }}
-                  className="mb-1 flex h-[22px] items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:text-white">▾{compact ? "" : <span>Library</span>}</button>
-                <button
-                  onClick={(event) => { event.stopPropagation(); onChoosePlatform?.(project.id); }}
-                  data-testid="choose-platform"
-                  title="Choose from platform templates"
-                  className="mb-1 ml-1 h-[22px] whitespace-nowrap rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-2 text-[length:var(--text-xs)] text-[color:var(--fg-1)] hover:border-[color:var(--fg-1)]"
-                >
-                  {compact ? "Templates" : "Choose a template"}
-                </button>
-                <button type="button" data-testid="code-open" title="Show the full project code, updated live"
-                  onClick={(e) => { e.stopPropagation(); setCodeFor((c) => (c === project.id ? null : project.id)); }}
-                  className={`mb-1 ml-1 h-[22px] rounded-[var(--radius-sm)] border px-2 font-mono text-[length:var(--text-xs)] ${codeFor === project.id ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-0)]" : "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-1)] hover:border-[color:var(--fg-1)]"}`}>{"</>"}{compact ? "" : " Code"}</button>
-                <span className="mb-1.5 ml-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{countNodes(project.ast)} nodes</span>
                 <button type="button" data-testid="try-toggle" title="Try: clicks inside the preview work like the real site (nothing is selected). Switch off to select and edit parts. Different from Preview, which opens the template full screen."
                   onClick={(e) => { e.stopPropagation(); onSelectProject(project.id); setLive((v) => !v); }}
                   className={`mb-1 ml-1 h-[22px] whitespace-nowrap rounded-[var(--radius-sm)] border px-2 text-[length:var(--text-xs)] ${live ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-0)]" : "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-1)] hover:border-[color:var(--fg-1)]"}`}>{live ? "Try: on" : "Try"}</button>
-                {codeFor === project.id && typeof document !== "undefined" && createPortal(<ExportDialog docked project={project} onClose={() => setCodeFor(null)} />, document.body)}
               </div>
 
               <div

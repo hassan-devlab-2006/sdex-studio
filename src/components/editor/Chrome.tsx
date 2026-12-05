@@ -41,16 +41,46 @@ export function TopBar({
     setHasWindowBridge(typeof (window as unknown as { forgeDesktop?: { window?: unknown } }).forgeDesktop?.window === "function");
   }, []);
   return (
-    <header className="flex flex-none flex-col border-b border-[color:var(--line-2)] bg-[var(--bg-1)]">
-      {/* Title bar: this is a program someone installed, so it has a title bar and window controls. */}
-      <div className={`relative flex flex-none items-center gap-3 ${compact ? "h-10 px-2.5" : "h-9 px-3"}`}>
-        <button type="button" onClick={onHome} title="SDEX Studio" aria-label="SDEX Studio home" className="flex items-center gap-2 text-left">
-          <Logo />
-        </button>
-        <span className="h-[14px] w-px bg-[var(--line-2)]" />
-        <span className="truncate text-[length:var(--text-md)] text-[color:var(--fg-3)]" data-testid="title-project">{projectName}</span>
-        <span className="pointer-events-none absolute inset-x-0 mx-auto w-max text-[length:var(--text-md)] font-medium text-[color:var(--fg-2)] max-sm:hidden">SDEX Studio</span>
-        <div className="ml-auto flex items-center gap-1">
+    <header
+      className="flex flex-none items-center gap-3 border-b border-[color:var(--border)] bg-[var(--bg-app)] px-3"
+      style={{ height: "var(--h-header)" }}
+    >
+      {/* One title bar. The product name appears once, in the wordmark. */}
+      <button type="button" onClick={onHome} title="SDEX Studio" aria-label="SDEX Studio home" className="flex items-center gap-2 text-left">
+        <Logo />
+      </button>
+      <span className="h-[14px] w-px bg-[var(--line-2)]" />
+      <span className="truncate text-[length:var(--text-md)] text-[color:var(--fg-3)]" data-testid="title-project">{projectName}</span>
+      <div className="ml-auto flex items-center gap-2">
+        {onGuide && !compact && (
+          <Tooltip label="Guide"><button type="button" onClick={onGuide} data-testid="guide-btn" aria-label="Guide" className="flex h-[36px] w-[36px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-hover)] hover:text-[color:var(--fg-1)]"><Icon name="help" size={16} /></button></Tooltip>
+        )}
+        {!compact && <ThemeToggle />}
+        {!compact && <div className="h-[16px] w-px bg-[var(--line-2)]" />}
+        {!compact && (
+          <Menu>
+            <MenuTrigger asChild>
+              <button type="button" data-testid="account-menu" aria-label="Account menu" className="flex items-center gap-2 rounded-[var(--radius-sm)] px-1.5 py-0.5 hover:bg-[var(--bg-hover)] data-[state=open]:bg-[var(--bg-hover)]">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[color:var(--line-2)] bg-[var(--bg-raised)] text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-2)]">G</span>
+                <span className="text-[length:var(--text-md)] text-[color:var(--fg-2)]">Guest</span>
+              </button>
+            </MenuTrigger>
+            <MenuContent>
+              {onProjects && <MenuItem onSelect={onProjects}>My projects{typeof projectCount === "number" ? ` (${projectCount})` : ""}</MenuItem>}
+              {onSettings && <MenuItem onSelect={onSettings}>Settings</MenuItem>}
+              {onPricing && <MenuItem onSelect={onPricing}>Plans</MenuItem>}
+              {onGuide && <MenuItem onSelect={onGuide}>Guide</MenuItem>}
+              <MenuSeparator />
+              <MenuItem onSelect={() => { (document.querySelector('[data-testid="theme-toggle"]') as HTMLButtonElement | null)?.click(); }}>Switch light / dark</MenuItem>
+              <MenuItem onSelect={onExport}>Export project</MenuItem>
+            </MenuContent>
+          </Menu>
+        )}
+        <button
+          onClick={onExport}
+          className="flex h-[36px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--border)] bg-[var(--bg-raised)] px-3 text-[length:var(--text-md)] font-medium text-[color:var(--text-primary)] hover:bg-[var(--bg-hover)]"
+        >Export</button>
+        <div className="ml-1 flex items-center gap-1">
           {/* Only a packaged window has a window to control. In a browser these three did nothing. */}
           {hasWindowBridge && [["minimize", "Minimize"], ["maximize", "Maximize"], ["close", "Close"]].map(([id, label]) => (
             <button
@@ -63,7 +93,7 @@ export function TopBar({
                 const bridge = (window as unknown as { forgeDesktop?: { window?: (a: string) => void } }).forgeDesktop;
                 if (bridge?.window) bridge.window(id);
               }}
-              className={`flex h-[26px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] ${id === "close" ? "hover:bg-[var(--danger)] hover:text-white" : "hover:bg-[var(--bg-4)] hover:text-[color:var(--fg-1)]"}`}
+              className={`flex h-[36px] w-[36px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] ${id === "close" ? "hover:bg-[var(--danger)] hover:text-white" : "hover:bg-[var(--bg-hover)] hover:text-[color:var(--fg-1)]"}`}
             >
               <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
                 {id === "minimize" ? <path d="M2 5h6" /> : id === "maximize" ? <rect x="2" y="2" width="6" height="6" rx="1" /> : <path d="M2.5 2.5l5 5M7.5 2.5l-5 5" />}
@@ -72,69 +102,6 @@ export function TopBar({
           ))}
         </div>
       </div>
-      {/* Menu bar: the actions that do not belong in the toolbar. */}
-      <div className={`flex flex-none items-center gap-1 border-t border-[color:var(--line-1)] ${compact ? "h-8 px-2" : "h-8 px-3"}`}>
-        <Menu>
-          <MenuTrigger asChild><button type="button" data-testid="menu-file" className="h-[22px] rounded-[var(--radius-sm)] px-2 text-[length:var(--text-md)] text-[color:var(--fg-2)] hover:bg-[var(--bg-4)] hover:text-[color:var(--fg-1)] data-[state=open]:bg-[var(--bg-4)]">File</button></MenuTrigger>
-          <MenuContent>
-            {onTemplates && <MenuItem onSelect={onTemplates}>New from a template</MenuItem>}
-            {onProjects && <MenuItem onSelect={onProjects}>My projects{typeof projectCount === "number" ? ` (${projectCount})` : ""}</MenuItem>}
-            <MenuItem onSelect={onExport}>Export project</MenuItem>
-            {onSettings && <><MenuSeparator /><MenuItem onSelect={onSettings}>Settings</MenuItem></>}
-            {onPricing && <MenuItem onSelect={onPricing}>Plans</MenuItem>}
-          </MenuContent>
-        </Menu>
-        <Menu>
-          <MenuTrigger asChild><button type="button" data-testid="menu-view" className="h-[22px] rounded-[var(--radius-sm)] px-2 text-[length:var(--text-md)] text-[color:var(--fg-2)] hover:bg-[var(--bg-4)] hover:text-[color:var(--fg-1)] data-[state=open]:bg-[var(--bg-4)]">View</button></MenuTrigger>
-          <MenuContent>
-            <MenuItem onSelect={() => { (document.querySelector('[data-testid="theme-toggle"]') as HTMLButtonElement | null)?.click(); }}>Switch light / dark</MenuItem>
-            <MenuItem onSelect={() => { (document.querySelector('[data-testid="library-toggle"]') as HTMLButtonElement | null)?.click(); }}>Toggle the build panel</MenuItem>
-            {onGuide && <MenuItem onSelect={onGuide}>Guide</MenuItem>}
-          </MenuContent>
-        </Menu>
-        <Menu>
-          <MenuTrigger asChild><button type="button" data-testid="menu-help" className="h-[22px] rounded-[var(--radius-sm)] px-2 text-[length:var(--text-md)] text-[color:var(--fg-2)] hover:bg-[var(--bg-4)] hover:text-[color:var(--fg-1)] data-[state=open]:bg-[var(--bg-4)]">Help</button></MenuTrigger>
-          <MenuContent>
-            {onGuide && <MenuItem onSelect={onGuide}>How this works</MenuItem>}
-            <MenuItem onSelect={() => { (document.querySelector('[data-testid="guide-btn"]') as HTMLButtonElement | null)?.click(); }}>Open the guide panel</MenuItem>
-          </MenuContent>
-        </Menu>
-
-        <div className="ml-auto flex items-center gap-2">
-          {onGuide && !compact && (
-            <Tooltip label="Guide"><button type="button" onClick={onGuide} data-testid="guide-btn" aria-label="Guide" className="flex h-[24px] w-[24px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-4)] hover:text-[color:var(--fg-1)]"><Icon name="help" size={16} /></button></Tooltip>
-          )}
-          {!compact && <ThemeToggle />}
-          {!compact && <div className="h-[16px] w-px bg-[var(--line-2)]" />}
-          {!compact && (
-            <Menu>
-              <MenuTrigger asChild>
-                <button type="button" data-testid="account-menu" aria-label="Account menu" className="flex items-center gap-2 rounded-[var(--radius-sm)] px-1.5 py-0.5 hover:bg-[var(--bg-4)] data-[state=open]:bg-[var(--bg-4)]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[color:var(--line-2)] bg-[var(--bg-3)] text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-2)]">G</span>
-                  <span className="text-[length:var(--text-md)] text-[color:var(--fg-2)]">Guest</span>
-                </button>
-              </MenuTrigger>
-              <MenuContent>
-                {onProjects && <MenuItem onSelect={onProjects}>My projects{typeof projectCount === "number" ? ` (${projectCount})` : ""}</MenuItem>}
-                {onSettings && <MenuItem onSelect={onSettings}>Settings</MenuItem>}
-                {onPricing && <MenuItem onSelect={onPricing}>Plans</MenuItem>}
-                {onGuide && <MenuItem onSelect={onGuide}>Guide</MenuItem>}
-                <MenuSeparator />
-                <MenuItem onSelect={() => { (document.querySelector('[data-testid="theme-toggle"]') as HTMLButtonElement | null)?.click(); }}>Switch light / dark</MenuItem>
-                <MenuItem onSelect={onExport}>Export project</MenuItem>
-              </MenuContent>
-            </Menu>
-          )}
-          <button
-            onClick={onExport}
-            className="flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--border)] bg-[var(--bg-raised)] px-3 text-[length:var(--text-md)] font-medium text-[color:var(--text-primary)] hover:bg-[var(--bg-hover)]"
-          >
-            <Icon name="export" size={14} strokeWidth={1.8} />
-            Export
-          </button>
-        </div>
-      </div>
-      <span className="sr-only">{projectName}</span>
     </header>
   );
 }
