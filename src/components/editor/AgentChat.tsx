@@ -16,6 +16,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type StreamEvent, type ToolCall, type WireMessage } from "@/lib/agent/provider";
 import { buildContext, READ_TOOLS, runRead, type ToolContext } from "@/lib/agent/tools";
+import { RunLog } from "@/lib/agent/dispatcher";
 import { WRITE_TOOLS, runWrite } from "@/lib/agent/writeTools";
 import { useSelectionIds } from "@/lib/editor/selectionStore";
 import { clearKey, connectIfSaved, saveKey, serverProvider, PROVIDERS } from "@/lib/agent/remote";
@@ -187,6 +188,9 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
     setTurns([...history, reply]);
     setDraft("");
 
+    // The run records itself as events from the first moment, so a stop can say what landed.
+    const log = new RunLog(reply.id, new Set(WRITE_TOOLS.map((t) => t.name)));
+
     const active = providerRegistry.get();
     if (!active) {
       // Nothing to send to: the message stays, the reply explains itself and stops streaming.
@@ -196,13 +200,19 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
 
     setBusy(true);
     const onEvent = (event: StreamEvent) => {
-      if (event.type === "text") patchTurn(reply.id, (t) => ({ ...t, text: t.text + event.delta }));
-      else if (event.type === "tool-start")
+      if (event.type === "text") {
+        log.push({ type: "assistant.text.delta", delta: event.delta });
+        patchTurn(reply.id, (t) => ({ ...t, text: t.text + event.delta }));
+      }
+      else if (event.type === "tool-start") {
+        log.push({ type: "tool.started", callId: event.call.id, name: event.call.name });
+        log.push({ type: "tool.arguments", callId: event.call.id, input: event.call.input });
         patchTurn(reply.id, (t) => {
           const tools = t.tools ?? [];
           if (tools.some((c) => c.id === event.call.id)) return t;
           return { ...t, tools: [...tools, { id: event.call.id, name: event.call.name, input: event.call.input, state: "running" }] };
         });
+      }
       else if (event.type === "tool-result") patchTool(reply.id, event.id, (c) => ({ ...c, state: event.error ? "error" : "done", result: event.result, error: event.error }));
       else if (event.type === "error") patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: event.message }));
       else if (event.type === "done") patchTurn(reply.id, (t) => ({ ...t, streaming: false }));
@@ -254,6 +264,8 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
           // A write goes through the editor's commit, so it is one undo step and the tree the next
           // call reads is the tree the last one wrote.
           const outcome = WRITE_TOOLS.some((t) => t.name === call.name) ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx);
+          if (outcome.ok) log.push({ type: "tool.result", callId: call.id, result: outcome.result });
+          else log.push({ type: "tool.failed", callId: call.id, error: outcome.error });
           patchTool(reply.id, call.id, (c) => ({
             ...c,
             state: outcome.ok ? "done" : "error",
@@ -276,7 +288,17 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
       else patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: error instanceof Error ? error.message : "The turn did not finish." }));
     } finally {
       abortRef.current = null;
-      patchTurn(reply.id, (t) => (t.stopped ? t : { ...t, streaming: false }));
+      if (controller.signal.aborted) log.cancel();
+      else log.complete();
+      // A stop reports what landed and what was still in flight, counted from the run's own events.
+      const settled = log.events.filter((e) => e.type === "tool.result" || e.type === "tool.failed").length;
+      const started = log.events.filter((e) => e.type === "tool.started").length;
+      patchTurn(reply.id, (t) => ({
+        ...(t.stopped ? t : { ...t, streaming: false }),
+        events: log.events,
+        applied: log.changes,
+        pending: Math.max(0, started - settled),
+      }));
       setBusy(false);
     }
   }
@@ -318,7 +340,13 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
               <div className="text-[length:var(--text-sm)] leading-[1.6] text-[color:var(--fg-2)]">
                 {turn.text && <p className="whitespace-pre-wrap">{plain(turn.text)}{turn.streaming && <span aria-hidden className="ml-0.5 inline-block h-[12px] w-[2px] translate-y-[2px] animate-pulse bg-[var(--fg-2)]" />}</p>}
                 {(turn.tools ?? []).map((call) => <ToolCard key={call.id} call={call} />)}
-                {turn.stopped && !turn.error && <p className="mt-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]" data-testid="chat-stopped">Stopped</p>}
+                {turn.stopped && !turn.error && (
+                  <p className="mt-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]" data-testid="chat-stopped">
+                    Stopped
+                    {typeof turn.applied === "number" ? ` \u00b7 ${turn.applied} ${turn.applied === 1 ? "change" : "changes"} applied` : ""}
+                    {turn.pending ? ` \u00b7 ${turn.pending} pending` : ""}
+                  </p>
+                )}
                 {turn.error && <p className="mt-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 py-1.5 text-[length:var(--text-xs)] leading-[1.5] text-[color:var(--fg-3)]">{turn.error}</p>}
                 {!turn.text && !turn.error && turn.streaming && <p className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">Thinking…</p>}
               </div>

@@ -7,6 +7,7 @@ import { countNodes, findNode, moveNodes } from "../src/lib/ast/ops";
 import { groupNodes, ungroupNode } from "../src/lib/ast/group";
 import { hashSecret, checkSecret } from "../src/lib/server/store";
 import { planSwap } from "../src/lib/ast/swap";
+import { RunLog, toParts, toThreadMessage, type RunEvent } from "../src/lib/agent/dispatcher";
 import type { ForgeNode } from "../src/lib/ast/types";
 
 let passed = 0;
@@ -156,4 +157,48 @@ await t("API keys are hashed, verify, and reject wrong keys", () => {
   assert.ok(checkSecret("forge_sk_example", cred));
   assert.ok(!checkSecret("forge_sk_other", cred));
 });
+await t("a run's events become one message, with text and tool calls in the order they happened", () => {
+  const events: RunEvent[] = [
+    { type: "run.started", runId: "r1" },
+    { type: "assistant.text.delta", delta: "Reading " },
+    { type: "assistant.text.delta", delta: "the page." },
+    { type: "tool.started", callId: "c1", name: "inspect_page" },
+    { type: "tool.arguments", callId: "c1", input: { with_text: true } },
+    { type: "tool.result", callId: "c1", result: { outline: "…" } },
+    { type: "tool.started", callId: "c2", name: "edit_content" },
+    { type: "tool.result", callId: "c2", result: { changed: "text_1" } },
+    { type: "assistant.text.delta", delta: "Done." },
+    { type: "run.completed" },
+  ];
+  const parts = toParts(events) as { type: string; text?: string; toolCallId?: string; toolName?: string; result?: unknown; isError?: boolean }[];
+  assert.deepEqual(parts.map((p) => p.type), ["text", "tool-call", "tool-call", "text"]);
+  assert.equal(parts[0].text, "Reading the page.");
+  assert.equal(parts[1].toolCallId, "c1");
+  assert.equal(parts[1].toolName, "inspect_page");
+  assert.deepEqual(parts[1].result, { outline: "…" });
+  assert.equal(parts[3].text, "Done.");
+  const message = toThreadMessage(events, "m1");
+  assert.deepEqual(message.status, { type: "complete", reason: "stop" });
+});
+
+await t("a stopped run reports the writes that landed and the calls still in flight", () => {
+  const log = new RunLog("r2", new Set(["edit_content", "insert_component"]));
+  log.push({ type: "assistant.text.delta", delta: "Changing the heading." });
+  log.push({ type: "tool.started", callId: "w1", name: "inspect_page" });
+  log.push({ type: "tool.result", callId: "w1", result: { ok: true } });
+  log.push({ type: "tool.started", callId: "w2", name: "edit_content" });
+  log.push({ type: "tool.result", callId: "w2", result: { changed: "text_1" } });
+  log.push({ type: "tool.started", callId: "w3", name: "insert_component" });
+  // Stopped here: the third write never came back.
+  log.cancel();
+  assert.equal(log.changes, 1, "a read is not a change, and the unfinished write is not one either");
+  assert.equal(log.events.filter((e) => e.type === "tool.started").length, 3);
+  assert.deepEqual(toThreadMessage(log.events, "m2").status, { type: "incomplete", reason: "cancelled" });
+  // A completed run cannot be marked cancelled afterwards, so the stream never says both.
+  const done = new RunLog("r3", new Set(["edit_content"]));
+  done.complete();
+  done.cancel();
+  assert.equal(done.events.filter((e) => e.type === "run.cancelled").length, 0);
+});
+
 console.log(`\n${passed} test groups passed`);

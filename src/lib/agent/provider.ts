@@ -33,7 +33,14 @@ export type ToolCall = {
   error?: string;
 };
 
-export type ChatTurn = ChatMessage & { tools?: ToolCall[] };
+export type ChatTurn = ChatMessage & {
+  tools?: ToolCall[];
+  /** The run as events, so any renderer can rebuild the message from the same stream. */
+  events?: import("./dispatcher").RunEvent[];
+  /** Writes that came back applied when the run ended, and calls still in flight. */
+  applied?: number;
+  pending?: number;
+};
 
 /** What goes on the wire: the visible turns plus the tool calls and their results. */
 export type WireMessage =
