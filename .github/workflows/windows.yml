@@ -44,6 +44,18 @@ jobs:
       - name: Package the installer
         run: npx electron-builder --win --config electron-builder.yml --publish never
 
+      # A missing runtime file should fail this build, not someone's launch. Check the packaged app.
+      - name: Prove the packaged app carries every runtime file
+        shell: pwsh
+        run: |
+          $app = "release/win-unpacked/resources/app"
+          if (-not (Test-Path -LiteralPath $app)) { throw "the packaged app folder is missing: $app" }
+          foreach ($need in @("server.js", ".next/static", "public")) {
+            $path = Join-Path $app $need
+            if (-not (Test-Path -LiteralPath $path)) { throw "the packaged app is missing $need" }
+            "carried: $need"
+          }
+
       - name: Fail if no installer was produced
         shell: pwsh
         run: |

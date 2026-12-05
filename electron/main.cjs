@@ -11,7 +11,8 @@ const { spawn } = require("node:child_process");
 
 const isDev = !app.isPackaged;
 const DEV_URL = process.env.FORGE_DEV_URL || "http://localhost:3000";
-const PORT = Number(process.env.FORGE_PORT || 4317);
+// The editor server takes a port the operating system hands out, so a busy port is never a failure.
+const FIXED_PORT = process.env.FORGE_PORT ? Number(process.env.FORGE_PORT) : 0;
 
 let win = null;
 let server = null;
@@ -125,21 +126,54 @@ function waitForServer(url, timeoutMs = 30000) {
   });
 }
 
+/**
+ * Ask the operating system for a free port rather than scanning a list: bind port 0, read the port
+ * it assigned, close, and hand that number to the editor server. Standard practice, no dependency.
+ */
+function freePort() {
+  return new Promise((resolve, reject) => {
+    const probe = require("node:net").createServer();
+    probe.unref();
+    probe.once("error", reject);
+    probe.listen(0, "127.0.0.1", () => {
+      const { port } = probe.address();
+      probe.close(() => resolve(port));
+    });
+  });
+}
+
 async function startBundledServer() {
   const entry = path.join(process.resourcesPath, "app", "server.js");
   logLine(`starting the editor server: ${entry}`);
   if (!fsSync.existsSync(entry)) throw new Error(`the editor server is missing from the package at ${entry}`);
-  server = spawn(process.execPath, [entry], {
-    env: { ...process.env, PORT: String(PORT), HOSTNAME: "127.0.0.1", ELECTRON_RUN_AS_NODE: "1", NODE_ENV: "production" },
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-  server.stdout.on("data", (chunk) => logLine(`server out: ${String(chunk).trimEnd()}`));
-  server.stderr.on("data", (chunk) => logLine(`server err: ${String(chunk).trimEnd()}`));
-  server.on("error", (error) => logLine(`server failed to spawn: ${error && error.message}`));
-  server.on("exit", (code, signal) => logLine(`server exited: code ${code} signal ${signal}`));
-  await waitForServer(`http://127.0.0.1:${PORT}/`, 90000);
-  logLine(`server answered on port ${PORT}`);
-  return `http://127.0.0.1:${PORT}/`;
+  let lastError = null;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    let port;
+    try {
+      port = FIXED_PORT || (await freePort());
+    } catch (error) {
+      logLine(`no free port available: ${error instanceof Error ? error.message : String(error)}`);
+      continue;
+    }
+    server = spawn(process.execPath, [entry], {
+      env: { ...process.env, PORT: String(port), HOSTNAME: "127.0.0.1", ELECTRON_RUN_AS_NODE: "1", NODE_ENV: "production" },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    server.stdout.on("data", (chunk) => logLine(`server out: ${String(chunk).trimEnd()}`));
+    server.stderr.on("data", (chunk) => logLine(`server err: ${String(chunk).trimEnd()}`));
+    server.on("error", (error) => logLine(`server failed to spawn on port ${port}: ${error && error.message}`));
+    server.on("exit", (code, signal) => logLine(`server on port ${port} exited: code ${code} signal ${signal}`));
+    try {
+      await waitForServer(`http://127.0.0.1:${port}/`, 90000);
+      logLine(`server answered on port ${port}`);
+      return `http://127.0.0.1:${port}/`;
+    } catch (error) {
+      lastError = error;
+      logLine(`server on port ${port} did not answer: ${error instanceof Error ? error.message : String(error)}`);
+      try { server.kill(); } catch { /* it may already be gone */ }
+    }
+  }
+  throw lastError ?? new Error("the editor server did not start on any free port");
 }
 
 async function createWindow() {
@@ -233,6 +267,14 @@ ipcMain.handle("forge:app:versions", () => ({
   chrome: process.versions.chrome,
   node: process.versions.node,
 }));
+
+// A crash in the shell must leave a file behind and keep the window alive, not vanish silently.
+process.on("uncaughtException", (error) => {
+  logLine(`uncaught exception: ${error && error.stack ? error.stack : String(error)}`);
+});
+process.on("unhandledRejection", (reason) => {
+  logLine(`unhandled rejection: ${reason instanceof Error ? (reason.stack || reason.message) : String(reason)}`);
+});
 
 // One app, one writer per project. A second launch focuses the first window instead of opening
 // a second owner of the same files.
