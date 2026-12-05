@@ -232,7 +232,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
      */
     const wire: WireMessage[] = history.map((t) => ({ role: t.role, text: t.text }));
     try {
-      for (let step = 0; step < 6; step++) {
+      for (let step = 0; step < 10; step++) {
         if (controller.signal.aborted) break;
         const calls: { id: string; name: string; input: unknown }[] = [];
         await active.stream(

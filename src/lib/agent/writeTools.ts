@@ -275,7 +275,7 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
       let made = false;
       const done = ctx.commit("Added a page", (ast) => {
         const have = screens(ast);
-        if (have.includes(name)) return { error: `a screen named ${name} already exists. The screens on this project are: ${have.join(", ")}. Use a name that is not in that list, or add content to the existing one.` };
+        if (have.includes(name)) return { error: `a screen named ${name} already exists, so do not create it again. The screens on this project are: ${have.join(", ")}. To put content on an existing screen, call add_section with view: "${name}". To look at one, call show_page. To add a different screen, use a name that is not in that list.` };
         made = true;
         return { ...ast, children: [...ast.children, node] };
       });
