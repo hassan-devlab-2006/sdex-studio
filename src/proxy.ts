@@ -45,7 +45,7 @@ function withNonce(req: NextRequest): NextResponse {
 
 
 /** Routes a browser reaches without a header: an image tag and an event stream cannot send one. */
-const HEADERLESS = [/^\/api\/v1\/token$/, /^\/api\/v1\/health$/, /^\/api\/img\//, /^\/api\/v1\/ws\/[^/]+\/events$/];
+const HEADERLESS = [/^\/api\/v1\/health$/, /^\/api\/img\//, /^\/api\/v1\/ws\/[^/]+\/events$/];
 
 function browserMade(req: NextRequest): boolean {
   return Boolean(req.headers.get("sec-fetch-site") || req.headers.get("sec-fetch-mode") || req.headers.get("origin"));

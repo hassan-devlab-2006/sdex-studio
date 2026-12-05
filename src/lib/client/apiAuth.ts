@@ -6,7 +6,9 @@
  * page that fetches immediately after load does not race the cookie.
  */
 
-const TOKEN_PATH = "/api/v1/token";
+/** The bootstrap: the health route answers with the token when asked, so no extra function is needed. */
+const TOKEN_PATH = "/api/v1/health";
+const TOKEN_URL = "/api/v1/health?token=1";
 
 let primed: Promise<void> | null = null;
 
@@ -17,7 +19,7 @@ function readCookie(name: string): string {
 
 function prime(): Promise<void> {
   if (!primed) {
-    primed = fetch(TOKEN_PATH, { credentials: "same-origin", cache: "no-store" })
+    primed = fetch(TOKEN_URL, { credentials: "same-origin", cache: "no-store" })
       .then(() => undefined)
       .catch(() => undefined);
   }
