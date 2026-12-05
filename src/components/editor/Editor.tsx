@@ -191,13 +191,14 @@ export default function Editor() {
   const [railCollapsed, setRailCollapsed] = useState(false);
   const [fitScale, setFitScale] = useState(1);
   const [leftW, setLeftW] = useState(248);
-  const [rightW, setRightW] = useState(272);
+  const [rightW, setRightW] = useState(300);
   useEffect(() => {
     try {
       const l = Number(window.localStorage.getItem("sdex.left.w"));
       const r = Number(window.localStorage.getItem("sdex.right.w"));
       if (l >= 220 && l <= 520) setLeftW(l);
-      if (r >= 240 && r <= 560) setRightW(r);
+      // The properties column stays the narrower of the two side panels: a stored wider value is clamped.
+      if (r >= 260) setRightW(Math.min(340, Math.max(260, r)));
     } catch { /* ignore */ }
   }, []);
   const resizePanel = (side: "left" | "right") => (event: React.PointerEvent) => {
@@ -207,7 +208,7 @@ export default function Editor() {
     let latest = startW;
     const move = (ev: PointerEvent) => {
       const delta = side === "left" ? ev.clientX - startX : startX - ev.clientX;
-      latest = Math.round(Math.min(side === "left" ? 520 : 560, Math.max(side === "left" ? 220 : 240, startW + delta)));
+      latest = Math.round(Math.min(side === "left" ? 520 : 340, Math.max(side === "left" ? 220 : 260, startW + delta)));
       if (side === "left") setLeftW(latest); else setRightW(latest);
     };
     const up = () => {
@@ -1486,6 +1487,7 @@ export default function Editor() {
           node={selectedNode ?? activeProject.ast}
           nodes={selectionNodes}
           selectionLabel={selectedNode ? undefined : "page"}
+          documentLabel={`${activeProject.name} / ${String(activeProject.ast.props.view0 ?? "") || "Home"}`}
           onStyle={setStyle}
           onProp={setProp}
           onName={setName}

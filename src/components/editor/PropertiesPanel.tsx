@@ -151,6 +151,11 @@ const ADVANCED_FIELDS: FieldSpec[] = [S.letterSpacing, S.borderWidth, S.opacity,
 
 type Values = { value: string; mixed: boolean };
 
+/** How many blocks sit inside a page, the page itself not counted. */
+function countBlocks(node: ForgeNode): number {
+  return node.children.reduce((sum, child) => sum + 1 + countBlocks(child), 0);
+}
+
 function readValues(list: ForgeNode[], pick: (node: ForgeNode) => string | undefined): Values {
   const values = list.map((node) => pick(node) ?? "");
   const first = values[0] ?? "";
@@ -272,6 +277,7 @@ export function PropertiesPanel({
   canGroup,
   selectionLabel,
   editing,
+  documentLabel,
 }: {
   width?: number;
   onResizeStart?: (event: React.PointerEvent) => void;
@@ -288,6 +294,8 @@ export function PropertiesPanel({
   selectionLabel?: string;
   /** A text session is open on this block: the panel turns into type controls, with no copy of the text. */
   editing?: boolean;
+  /** Which document these settings belong to: project and page, so a count is never ambiguous. */
+  documentLabel?: string;
 }) {
   const list = useMemo(() => (nodes && nodes.length > 0 ? nodes : node ? [node] : []), [nodes, node]);
   const many = list.length > 1;
@@ -309,6 +317,8 @@ export function PropertiesPanel({
     return CONTENT_FIELDS.filter((spec) => allowed.has(spec.key));
   }, [many, propFields]);
 
+  const pageBlocks = useMemo(() => (node ? countBlocks(node) : 0), [node]);
+
   const heading = many
     ? `${list.length} blocks`
     : node
@@ -322,11 +332,17 @@ export function PropertiesPanel({
       className="relative flex min-w-0 flex-col border-l border-[color:var(--line-2)] bg-[var(--bg-2)]"
       style={{ width }}
     >
-      <div className="flex h-9 flex-none items-center gap-2 border-b border-[color:var(--line-2)] bg-[var(--bg-1)] px-3" data-testid="panel-header">
-        <span className="forge-label">Properties</span>
-        <span className="ml-auto rounded-full bg-[var(--bg-3)] px-1.5 py-[1px] font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
-          {selectionLabel ?? (many ? `${list.length} selected` : node ? node.type.toLowerCase() : "page")}
-        </span>
+      <div className="flex-none border-b border-[color:var(--line-2)] bg-[var(--bg-1)]" data-testid="panel-header">
+        <div className="flex h-9 items-center gap-2 px-3">
+          <span className="forge-label">Properties</span>
+          <span data-testid="panel-count" className="ml-auto rounded-full bg-[var(--bg-3)] px-1.5 py-[1px] font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
+            {selectionLabel ?? (many ? `${list.length} blocks` : node ? node.type.toLowerCase() : "page")}
+          </span>
+        </div>
+        {/* The document the settings belong to, next to the count, so "2 blocks" is never ambiguous. */}
+        <div data-testid="panel-document" title={documentLabel} className="truncate px-3 pb-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-4)]">
+          {documentLabel ?? "This project"}
+        </div>
       </div>
 
       <div className="flex flex-none items-center gap-2 border-b border-[color:var(--line-1)] px-3 py-2">
@@ -378,13 +394,18 @@ export function PropertiesPanel({
         ) : null}
 
         {!editing && isPage && (
-          <Section title="Canvas" defaultOpen>
-            <AutoField spec={S.background} value={styleOf("background").value} onChange={onStyle} />
-            <AutoField spec={S.width} value={styleOf("width").value} onChange={onStyle} />
-            <p className="pt-1 text-[length:var(--text-xs)] leading-snug text-[color:var(--fg-4)]">
-              Pick a block on the canvas to change its own settings.
-            </p>
-          </Section>
+          <>
+            <Section title="Page" defaultOpen>
+              <AutoField spec={{ kind: "text", key: "view0", label: "Name" }} value={propOf("view0").value} onChange={onProp} />
+              <AutoField spec={S.background} value={styleOf("background").value} onChange={onStyle} />
+              <AutoField spec={S.width} value={styleOf("width").value} onChange={onStyle} />
+            </Section>
+            <Section title="Blocks on this page" count={pageBlocks} defaultOpen={false}>
+              <p className="px-3 pb-2 text-[length:var(--text-xs)] leading-snug text-[color:var(--fg-4)]">
+                Nothing is selected, so these are the page&rsquo;s own settings. Pick a block on the canvas to change that block.
+              </p>
+            </Section>
+          </>
         )}
 
         {!editing && !isPage && !many && contentFields.length > 0 && (

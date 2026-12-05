@@ -140,7 +140,8 @@ function ColorInput({ value, onChange, ariaLabel }: { value: string; onChange: (
   );
 }
 
-function Control({ spec, value, onChange }: { spec: FieldSpec; value: string; onChange: (key: string, value: string) => void }) {
+function Control({ spec, value, onChange, mixed }: { spec: FieldSpec; value: string; onChange: (key: string, value: string) => void; mixed?: boolean }) {
+  const placeholder = mixed ? "Mixed" : "placeholder" in spec ? spec.placeholder : undefined;
   const set = (next: string) => onChange(spec.key, next);
   switch (spec.kind) {
     case "text":
@@ -148,7 +149,7 @@ function Control({ spec, value, onChange }: { spec: FieldSpec; value: string; on
         <input
           aria-label={spec.label}
           value={value}
-          placeholder={spec.placeholder}
+          placeholder={placeholder}
           onChange={(event) => set(event.target.value)}
           className={`${field} ${spec.mono ? "font-mono" : ""}`}
         />
@@ -306,17 +307,19 @@ export const AutoField = memo(
     const handler = useRef(onChange);
     handler.current = onChange;
     const stable = useRef((key: string, next: string) => handler.current(key, next)).current;
+    // A mixed selection shows no value: one block's value in the box reads as if it applied to all.
+    const shown = mixed ? "" : value;
     return (
       <Row label={spec.label} mixed={mixed}>
         {unit ? (
           <div className="flex items-center gap-1.5">
             <div className="min-w-0 flex-1">
-              <Control spec={spec} value={value} onChange={stable} />
+              <Control spec={spec} value={shown} onChange={stable} mixed={mixed} />
             </div>
             <span className="flex-none font-mono text-[length:var(--text-xs)] text-[color:var(--fg-4)]">{unit}</span>
           </div>
         ) : (
-          <Control spec={spec} value={value} onChange={stable} />
+          <Control spec={spec} value={shown} onChange={stable} mixed={mixed} />
         )}
       </Row>
     );
