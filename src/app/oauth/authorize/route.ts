@@ -15,10 +15,16 @@ function page(q: Q, error = "") {
   const host = targetHost(q.redirect_uri);
   const who = host ? `<p>After you allow it, the access code goes to <b>${esc(host)}</b>. If you did not start this from ${esc(host)}, close this page.</p>` : "";
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Connect to SDEX Studio</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg-canvas);color:var(--text-primary);font:15px/1.5 system-ui,sans-serif;padding:20px}
-.c{width:100%;max-width:420px;background:var(--bg-canvas);border:1px solid var(--border);border-radius:14px;padding:24px}h1{font-size:19px;margin:0 0 6px}p{color:var(--text-secondary);font-size:13px;margin:0 0 14px}
-input[type=text]{width:100%;height:44px;border-radius:8px;border:1px solid var(--bg-hover);background:var(--bg-canvas);color:var(--text-primary);padding:0 12px;font:13px ui-monospace,monospace}
-button{margin-top:12px;width:100%;height:44px;border:0;border-radius:8px;background:var(--text-primary);color:var(--bg-canvas);font-weight:600;font-size:14px}.e{color:var(--danger);font-size:12px;margin-top:8px}.h{font-size:12px;color:var(--text-secondary);margin-top:14px}</style></head><body><form class="c" method="post">
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0c0f14;color:#e8ebf1;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px}
+.c{width:100%;max-width:440px;background:#14181f;border:1px solid #2a303a;border-radius:16px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.brand{display:flex;align-items:center;gap:8px;margin:0 0 18px}.brand span{font-size:13px;font-weight:700;letter-spacing:.14em;color:#a0a8b5}
+h1{font-size:20px;margin:0 0 8px;letter-spacing:-.01em}p{color:#a0a8b5;font-size:13px;margin:0 0 14px;line-height:1.55}
+b{color:#e8ebf1;font-weight:600}
+input[type=text]{width:100%;height:44px;border-radius:10px;border:1px solid #272e39;background:#0c0f14;color:#e8ebf1;padding:0 12px;font:13px ui-monospace,SFMono-Regular,Menlo,monospace;outline:none}
+input[type=text]:focus{border-color:#7189f5;box-shadow:0 0 0 3px rgba(113,137,245,.18)}
+button{margin-top:14px;width:100%;height:44px;border:0;border-radius:10px;background:#7189f5;color:#0c0f14;font-weight:700;font-size:14px;cursor:pointer}
+button:hover{background:#8497f7}.e{color:#e16e72;font-size:12px;margin-top:10px}.h{font-size:12px;color:#7d8592;margin-top:16px;line-height:1.5}</style></head><body><form class="c" method="post">
+<div class="brand"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z" fill="none" stroke="#7189f5" stroke-width="1.6"/><path d="M12 8l4.5 2.5v5L12 18l-4.5-2.5v-5L12 8z" fill="#7189f5"/></svg><span>SDEX STUDIO</span></div>
 <h1>Connect to SDEX Studio</h1><p>Paste the <b>connection code</b> from the Agents screen in SDEX Studio (Copy next to "Connection code"). It lets this assistant read and edit that one project.</p>${who}
 ${hidden}<input type="text" name="code" placeholder="p_xxxx.sdex_sk_xxxx" autocomplete="off" autocapitalize="off" spellcheck="false" required>${error ? `<div class="e">${esc(error)}</div>` : ""}<button type="submit">Allow access</button>
 <div class="h">Only the project in that code is shared. Revoke the key in SDEX Studio to cut access at any time.</div></form></body></html>`, { headers: HEAD });
