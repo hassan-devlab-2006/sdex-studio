@@ -7,6 +7,7 @@ import { loadProjects, saveProjects, type SaveState } from "@/lib/persist";
 import { dedupeProjectIds, newProjectId } from "@/lib/projects";
 import type { Device, DragMode, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
 import { uid } from "@/lib/ast/types";
+import { groupNodes, isGroupNode, ungroupNode } from "@/lib/ast/group";
 import { seedProjects } from "@/lib/ast/seed";
 import { TEMPLATE_CATALOG } from "@/lib/ast/templates/catalog";
 import { loadTemplateBuild } from "@/lib/ast/templates/loaders";
@@ -119,6 +120,8 @@ function blankSkeleton(name: string, _n: number, existing: Iterable<string> = []
 export default function Editor() {
   const [projects, setProjects] = useState<ForgeProject[]>(() => seedProjects());
   const [selection, setSelection] = useState<Selection>(null);
+  /** Extra blocks picked with shift-click or a marquee, same project as `selection`. */
+  const [multi, setMulti] = useState<string[]>([]);
   const [home, setHome] = useState(true);
   const [openIds, setOpenIds] = useState<string[]>(() => seedProjects().slice(0, 2).map((x) => x.id));
   const [guideOpen, setGuideOpen] = useState(false);
@@ -380,9 +383,17 @@ export default function Editor() {
   }
 
   function deleteSelected() {
-    if (!selection || !selectedNode || selectedNode.type === "Page") return;
-    withSelection((project, nodeId) => removeNode(project.ast, nodeId));
+    if (!selection) return;
+    const project = projects.find((p) => p.id === selection.projectId);
+    if (!project) return;
+    const ids = (multi.length > 1 ? multi : [selection.nodeId]).filter((id) => id !== project.ast.id);
+    if (!ids.length) return;
+    let ast = project.ast;
+    for (const id of ids) ast = removeNode(ast, id);
+    commit(projects.map((p) => (p.id === project.id ? { ...p, ast } : p)));
     setSelection(null);
+    setMulti([]);
+    flash(ids.length > 1 ? `Removed ${ids.length} blocks` : "Removed");
   }
 
   function removeWithGhost() {
@@ -883,11 +894,20 @@ export default function Editor() {
   function handlersFor(projectId: string): PreviewHandlers {
     return {
       selectedId: selection?.projectId === projectId ? selection.nodeId : null,
+      selectedIds: selection?.projectId === projectId ? Array.from(new Set([selection.nodeId, ...multi])) : [],
       dropTargetId: dropTarget?.projectId === projectId ? dropTarget.nodeId : null,
       dropPlace: dropTarget?.place,
-      onSelect: (nodeId) => {
-        setSelection({ projectId, nodeId });
+      onSelect: (nodeId, additive) => {
         setActiveProjectId(projectId);
+        if (!additive) {
+          setSelection({ projectId, nodeId });
+          setMulti([nodeId]);
+          return;
+        }
+        const base = selection?.projectId === projectId ? (multi.length ? multi : [selection.nodeId]) : [];
+        const next = base.includes(nodeId) ? base.filter((id) => id !== nodeId) : [...base, nodeId];
+        setMulti(next);
+        setSelection(next.length ? { projectId, nodeId: next[next.length - 1] } : null);
       },
       onNodeDragStart: (nodeId) => {
         setDrag({ projectId, nodeId });
@@ -927,6 +947,12 @@ export default function Editor() {
         duplicateSelected();
         return;
       }
+      if (mod && event.key.toLowerCase() === "g") {
+        event.preventDefault();
+        if (event.shiftKey) ungroupSelected();
+        else groupSelected();
+        return;
+      }
       if (event.key === "Delete" || event.key === "Backspace") {
         if (selection) {
           event.preventDefault();
@@ -936,6 +962,7 @@ export default function Editor() {
       }
       if (event.key === "Escape") {
         setSelection(null);
+        setMulti([]);
         setPreviewOpen(false);
         setExportOpen(false);
         setSettingsOpen(false);
@@ -945,6 +972,33 @@ export default function Editor() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   });
+
+  /** Wrap the selected blocks in a container. One commit, so a single undo puts the page back. */
+  function groupSelected() {
+    if (!selection) return;
+    const project = projects.find((p) => p.id === selection.projectId);
+    if (!project) return;
+    const ids = multi.length > 1 ? multi : [selection.nodeId];
+    const result = groupNodes(project.ast, ids, () => uid("grp"));
+    if ("error" in result) { flash(result.error); return; }
+    commit(projects.map((p) => (p.id === project.id ? { ...p, ast: result.ast } : p)));
+    setSelection({ projectId: project.id, nodeId: result.groupId });
+    setMulti([result.groupId]);
+    flash(`Grouped ${result.count} blocks`);
+  }
+
+  /** Take a group apart: its children go back where it was, each one keeping its own styles. */
+  function ungroupSelected() {
+    if (!selection) return;
+    const project = projects.find((p) => p.id === selection.projectId);
+    if (!project) return;
+    const result = ungroupNode(project.ast, selection.nodeId);
+    if ("error" in result) { flash(result.error); return; }
+    commit(projects.map((p) => (p.id === project.id ? { ...p, ast: result.ast } : p)));
+    setSelection({ projectId: project.id, nodeId: result.childIds[0] });
+    setMulti(result.childIds);
+    flash(`Ungrouped ${result.childIds.length} blocks`);
+  }
 
   async function saveProject() {
     setSaveState("saving");
@@ -1153,6 +1207,11 @@ export default function Editor() {
           zoom={zoom}
           onZoomChange={setZoom}
           handlersFor={handlersFor}
+          onMarqueeSelect={(projectId, ids) => {
+            setActiveProjectId(projectId);
+            setMulti(ids);
+            setSelection(ids.length ? { projectId, nodeId: ids[0] } : null);
+          }}
           dropTarget={dropTarget}
           onFrameDrop={dropOnFrame}
           dragging={Boolean(drag)}
@@ -1163,6 +1222,8 @@ export default function Editor() {
           onScaleChange={setFitScale}
           selectionActions={selection && selectedNode && !home && !previewOpen && selectedNode.type !== "Page" ? (
             <SelectionBar nodeId={selectedNode.id} canEdit={typeof selectedNode.props.text === "string"} isImage={selectedNode.type === "Image"} onPickImage={(f) => void replaceSelectedImage(f)} gone={false} onRestoreGone={() => {}}
+              canGroup={multi.length > 1} onGroup={groupSelected} groupCount={multi.length}
+              canUngroup={isGroupNode(selectedNode)} onUngroup={ungroupSelected}
               onEdit={() => setQeOpen((v) => !v)} onRemove={removeWithGhost} onAdd={duplicateSelected}
               onUp={() => moveSelected(-1)} onDown={() => moveSelected(1)}
               onGrab={() => handlersFor(selection.projectId).onNodeDragStart(selectedNode.id)} onGrabEnd={() => handlersFor(selection.projectId).onDragEnd()} />

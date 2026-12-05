@@ -16,6 +16,11 @@ type Props = {
   onPickImage: (file: File) => void;
   gone: boolean;
   onRestoreGone: () => void;
+  onGroup?: () => void;
+  canGroup?: boolean;
+  onUngroup?: () => void;
+  canUngroup?: boolean;
+  groupCount?: number;
 };
 
 /** Selection actions. Lives in the editor's top toolbar row, never over the canvas. */
@@ -33,6 +38,19 @@ export function SelectionBar(p: Props) {
         aria-label="Move: drag me, or use the arrows" title="Drag to move" className={`${b} cursor-grab active:cursor-grabbing`}><svg {...ic}><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.5a1.5 1.5 0 0 1 2.4-1.7L9 16" /></svg></button>
       <button type="button" data-testid="sb-up" onClick={p.onUp} aria-label="Move up" title="Move up" className={b}><svg {...ic}><path d="m6 14 6-6 6 6" /></svg></button>
       <button type="button" data-testid="sb-down" onClick={p.onDown} aria-label="Move down" title="Move down" className={b}><svg {...ic}><path d="m6 10 6 6 6-6" /></svg></button>
+      {(p.canGroup || p.canUngroup) && <span className="mx-0.5 h-[16px] w-px bg-[#34343c]" />}
+      {p.canGroup && (
+        <button type="button" data-testid="sb-group" onClick={p.onGroup} aria-label="Group" title={`Group ${p.groupCount ?? 2} blocks into one container`} className="flex h-[26px] items-center gap-1 rounded-[var(--radius-sm)] px-1.5 text-[#d9d9e0] hover:bg-[#2c2c33] hover:text-white">
+          <svg {...ic}><rect x="3.5" y="3.5" width="17" height="17" rx="2" strokeDasharray="3 2" /><rect x="8.5" y="8.5" width="7" height="7" rx="1" /></svg>
+          <span className="text-[length:var(--text-xs)]">Group</span>
+        </button>
+      )}
+      {p.canUngroup && (
+        <button type="button" data-testid="sb-ungroup" onClick={p.onUngroup} aria-label="Ungroup" title="Put the blocks back where the group is" className="flex h-[26px] items-center gap-1 rounded-[var(--radius-sm)] px-1.5 text-[#d9d9e0] hover:bg-[#2c2c33] hover:text-white">
+          <svg {...ic}><rect x="3.5" y="3.5" width="17" height="17" rx="2" strokeDasharray="3 2" /><path d="M8 12h8" /></svg>
+          <span className="text-[length:var(--text-xs)]">Ungroup</span>
+        </button>
+      )}
       <span className="mx-0.5 h-[16px] w-px bg-[#34343c]" />
       <button type="button" data-testid="sb-add" onClick={p.onAdd} aria-label="Add another like this" title="Add another like this" className={b}><svg {...ic}><path d="M12 5v14M5 12h14" /></svg></button>
       <button type="button" data-testid="sb-remove" onClick={p.onRemove} aria-label="Remove" title="Remove" className={`${b} hover:!bg-[#3a1f22] hover:!text-[color:var(--danger)]`}><svg {...ic}><path d="M6 6l12 12M18 6 6 18" /></svg></button>

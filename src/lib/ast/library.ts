@@ -313,7 +313,7 @@ const SECTION_PRESETS: Preset[] = [
   { id: "sec-pricing", label: "Pricing", group: "Page sections", icon: "card", build: pricing },
   { id: "sec-testimonials", label: "Testimonials", group: "Page sections", icon: "text", build: testimonials },
   { id: "sec-team", label: "Team", group: "Page sections", icon: "user", build: team },
-  { id: "sec-gallery", label: "Gallery", group: "Page sections", icon: "image", build: gallery },
+  { id: "sec-gallery-grid", label: "Gallery", group: "Page sections", icon: "image", build: gallery },
   { id: "sec-faq", label: "FAQ", group: "Page sections", icon: "dropdown", build: faq },
   { id: "sec-cta", label: "Call to action", group: "Page sections", icon: "button", build: cta },
   { id: "sec-newsletter", label: "Newsletter", group: "Page sections", icon: "input", build: newsletter },

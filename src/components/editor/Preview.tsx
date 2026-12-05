@@ -68,9 +68,10 @@ export function placeFor(event: { clientY: number; currentTarget: Element }, can
 
 export type PreviewHandlers = {
   selectedId: string | null;
+  selectedIds?: string[];
   dropTargetId: string | null;
   dropPlace?: Place;
-  onSelect: (id: string) => void;
+  onSelect: (id: string, additive?: boolean) => void;
   onNodeDragStart: (id: string) => void;
   onNodeDragOver: (id: string, shiftKey: boolean, place: Place) => void;
   onNodeDrop: (id: string, shiftKey: boolean, dataTransfer: DataTransfer, place: Place) => void;
@@ -153,8 +154,10 @@ function nodeViewEqual(a: { node: ForgeNode; handlers: PreviewHandlers }, b: { n
   if (a.node !== b.node) return false;
   const n = a.node;
   const ah = a.handlers, bh = b.handlers;
-  if (ah.selectedId !== bh.selectedId) {
-    if ((ah.selectedId && hasId(n, ah.selectedId)) || (bh.selectedId && hasId(n, bh.selectedId))) return false;
+  const aSel = ah.selectedIds ?? (ah.selectedId ? [ah.selectedId] : []);
+  const bSel = bh.selectedIds ?? (bh.selectedId ? [bh.selectedId] : []);
+  if (aSel.length !== bSel.length || aSel.some((id) => !bSel.includes(id))) {
+    if (aSel.some((id) => hasId(n, id)) || bSel.some((id) => hasId(n, id))) return false;
   }
   if (ah.dropTargetId !== bh.dropTargetId || ah.dropPlace !== bh.dropPlace) {
     if ((ah.dropTargetId && hasId(n, ah.dropTargetId)) || (bh.dropTargetId && hasId(n, bh.dropTargetId))) return false;
@@ -166,12 +169,13 @@ const NodeView = memo(NodeViewImpl, nodeViewEqual);
 
 function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; handlers: PreviewHandlers }): ReactNode {
   const hr = useContext(HandlersRef);
-  const handlers = (hr ? new Proxy({} as PreviewHandlers, { get: (_t, k) => (k === "selectedId" || k === "dropTargetId" || k === "dropPlace" ? renderHandlers[k as "selectedId"] : hr.current[k as keyof PreviewHandlers]) }) : renderHandlers);
+  const handlers = (hr ? new Proxy({} as PreviewHandlers, { get: (_t, k) => (k === "selectedId" || k === "selectedIds" || k === "dropTargetId" || k === "dropPlace" ? renderHandlers[k as "selectedId"] : hr.current[k as keyof PreviewHandlers]) }) : renderHandlers);
   const def = ELEMENTS[node.type];
   const tag = node.type === "Heading" ? (/^h[1-6]$/.test(node.props.level ?? "") ? node.props.level : "h2") : def?.tag ?? "div";
   const Tag = tag as unknown as React.ElementType;
   const style = styleToCss(node.style);
-  const isSelected = handlers.selectedId === node.id;
+  const selectedSet = handlers.selectedIds ?? (handlers.selectedId ? [handlers.selectedId] : []);
+  const isSelected = selectedSet.includes(node.id);
   const isDropTarget = handlers.dropTargetId === node.id;
   const rt = useContext(RT);
   if (!visible(node, rt)) return null;
@@ -216,7 +220,7 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
         return;
       }
       event.stopPropagation();
-      handlers.onSelect(node.id);
+      handlers.onSelect(node.id, event.shiftKey);
     },
     ...(live && hasAction(node) ? { style: { cursor: "pointer" } } : {}),
     ...dragProps,

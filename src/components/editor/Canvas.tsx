@@ -199,8 +199,10 @@ export function Canvas({
   onApplyCharacter,
   selectionActions,
   onScaleChange,
+  onMarqueeSelect,
 }: {
   onScaleChange?: (scale: number) => void;
+  onMarqueeSelect: (projectId: string, ids: string[]) => void;
   selectionActions?: React.ReactNode;
   onInsertChar?: (node: ForgeNode, label: string) => void;
   onApplyCharacter?: (patch: { props: Record<string, string> }, label: string) => void;
@@ -226,6 +228,66 @@ export function Canvas({
   dragging: boolean;
 }) {
   const [live, setLive] = useState(false);
+  const [marquee, setMarquee] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  /** Set once a marquee actually moved, so the click that ends it does not select a single block over the top. */
+  const marqueeMoved = useRef(false);
+
+  /**
+   * Marquee selection. Dragging from empty canvas paints a rectangle and selects the blocks it
+   * touches; only the outermost hits are kept, so dragging over a section selects the section
+   * rather than the section and everything inside it.
+   */
+  function startMarquee(event: React.PointerEvent<HTMLDivElement>, projectId: string) {
+    if (live || event.button !== 0) return;
+    const target = event.target as HTMLElement | null;
+    // Dragging the block that is already selected is a block drag, and typing stays typing.
+    // Anywhere else a drag paints a marquee.
+    const host = target && target.closest("[data-forge-id]");
+    if (host && host.getAttribute("data-forge-type") !== "Page" && host.getAttribute("data-selected") === "true") return;
+    if (target && target.closest("input,textarea,select,[contenteditable=\"true\"]")) return;
+    const pane = event.currentTarget;
+    const origin = { x: event.clientX, y: event.clientY };
+    let moved = false;
+    marqueeMoved.current = false;
+    setMarquee({ x: origin.x, y: origin.y, w: 0, h: 0 });
+    const move = (ev: PointerEvent) => {
+      const x = Math.min(origin.x, ev.clientX);
+      const y = Math.min(origin.y, ev.clientY);
+      const w = Math.abs(ev.clientX - origin.x);
+      const h = Math.abs(ev.clientY - origin.y);
+      if (!moved && w < 4 && h < 4) return;
+      moved = true;
+      marqueeMoved.current = true;
+      setMarquee({ x, y, w, h });
+      const box = { left: x, top: y, right: x + w, bottom: y + h };
+      const hits: HTMLElement[] = [];
+      pane.querySelectorAll<HTMLElement>("[data-forge-id]").forEach((el) => {
+        if (el.getAttribute("data-forge-type") === "Page") return;
+        if (!pane.contains(el)) return;
+        const r = el.getBoundingClientRect();
+        if (r.width < 4 || r.height < 4) return;
+        if (r.right < box.left || r.left > box.right || r.bottom < box.top || r.top > box.bottom) return;
+        hits.push(el);
+      });
+      const inside = new Set(hits);
+      const outer = hits.filter((el) => {
+        let parent = el.parentElement;
+        while (parent) {
+          if (inside.has(parent)) return false;
+          parent = parent.parentElement;
+        }
+        return true;
+      });
+      onMarqueeSelect(projectId, outer.map((el) => el.getAttribute("data-forge-id") ?? "").filter(Boolean));
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      setMarquee(null);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  }
   const [codeFor, setCodeFor] = useState<string | null>(null);
   const altRef = useRef(0);
   const targetProject = dropTarget ? projects.find((p) => p.id === dropTarget.projectId) : null;
@@ -336,11 +398,21 @@ export function Canvas({
                 }}
                 data-preview-body=""
                 data-forge-device={device}
+                onPointerDown={(event) => startMarquee(event, project.id)}
+                onClickCapture={(event) => {
+                  if (!marqueeMoved.current) return;
+                  marqueeMoved.current = false;
+                  event.stopPropagation();
+                  event.preventDefault();
+                }}
                 className={`${compact ? "overflow-auto" : "overflow-hidden"} rounded-[0_9px_9px_9px] border bg-[var(--bg-2)] shadow-[0_18px_50px_rgba(0,0,0,0.55)] ${
                   active ? "border-[#2a2a33]" : "border-[color:var(--line-1)]"
                 }`}
                 style={{ height: projects.length === 1 ? "calc(100vh - 190px)" : "max(340px, calc((100vh - 285px) / 2))" }}
               >
+                {marquee && (
+                  <div aria-hidden className="pointer-events-none fixed z-[70] rounded-[2px] border border-[#6ea8ff] bg-[#6ea8ff]/15" style={{ left: marquee.x, top: marquee.y, width: marquee.w, height: marquee.h }} />
+                )}
                 <FitBox enabled={device === "desktop"} onScale={onScaleChange}>
                 <PreviewFrame
                   node={project.ast}
