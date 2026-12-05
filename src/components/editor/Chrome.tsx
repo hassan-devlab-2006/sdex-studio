@@ -196,6 +196,7 @@ export function BottomBar({
   dirty,
   saveError,
   savedAt,
+  savedWhere,
   onVersions,
 }: {
   device: Device;
@@ -209,14 +210,33 @@ export function BottomBar({
   dirty: boolean;
   saveError?: string | null;
   savedAt?: number | null;
+  savedWhere?: "server" | "cache" | "file" | null;
   onVersions: () => void;
 }) {
   return (
     <footer className="flex h-11 flex-none items-center gap-3 border-t border-[color:var(--line-2)] bg-[var(--bg-1)] px-3">
       {/* Status bar: what state this document is in, always visible, never a guess. */}
-      <span className="flex items-center gap-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-3)]" data-testid="save-state" data-state={saveState} title={saveError ?? (savedAt ? `Saved at ${new Date(savedAt).toLocaleTimeString()}` : undefined)}>
+      <span
+        className={`flex items-center gap-1.5 text-[length:var(--text-sm)] ${saveState === "failed" ? "text-[color:var(--danger)]" : "text-[color:var(--fg-3)]"}`}
+        data-testid="save-state"
+        data-state={saveState}
+        data-where={savedWhere ?? "none"}
+        title={saveError ?? (savedAt ? `Saved at ${new Date(savedAt).toLocaleTimeString()}` : undefined)}
+      >
         <span className={`h-[6px] w-[6px] rounded-full ${saveState === "saved" && !dirty ? "bg-[var(--success)]" : saveState === "failed" ? "bg-[var(--danger)]" : "bg-[var(--text-muted)]"}`} />
-        {saveState === "saving" ? "Saving..." : saveState === "failed" ? `Save failed: ${saveError ?? "unknown error"}` : dirty ? "Unsaved changes" : "All changes saved"}
+        {saveState === "saving"
+          ? "Saving..."
+          : saveState === "failed"
+            ? `Not saved: ${saveError ?? "the save did not complete"}`
+            : dirty
+              ? "Unsaved changes"
+              : savedWhere === "server"
+                ? "Saved to the server"
+                : savedWhere === "file"
+                  ? "Saved to your file"
+                  : savedWhere === "cache"
+                    ? "Saved in this browser"
+                    : "All changes saved"}
       </span>
       <span className="h-[14px] w-px bg-[var(--line-2)]" />
       <div className="flex gap-px rounded-[var(--radius-sm)] bg-[var(--bg-raised)] p-0.5">

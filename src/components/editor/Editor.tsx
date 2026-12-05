@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { projectsKey } from "@/lib/session";
-import { loadProjects, saveProjects, type SaveState } from "@/lib/persist";
+import { loadProjects, saveProjects, saveVersion as persistVersion, loadVersions, type SaveState, type SaveWhere } from "@/lib/persist";
 import { dedupeProjectIds, newProjectId } from "@/lib/projects";
 import type { Device, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
 import { uid } from "@/lib/ast/types";
@@ -196,6 +196,10 @@ export default function Editor() {
   const [saveState, setSaveState] = useState<SaveState>("saved");
   const [saveError, setSaveError] = useState<string | null>(null);
   const [savedAt, setSavedAt] = useState<number | null>(null);
+  /** Where the last successful save landed: the server record, or the browser cache. */
+  const [savedWhere, setSavedWhere] = useState<SaveWhere | null>(null);
+  const dirtyRef = useRef(dirty);
+  dirtyRef.current = dirty;
   const [railCollapsed, setRailCollapsed] = useState(false);
   const [fitScale, setFitScale] = useState(1);
   const [leftW, setLeftW] = useState(248);
@@ -308,6 +312,40 @@ export default function Editor() {
       if (ui.home === false) setHome(false);
     } catch { /* ignore corrupt ui state */ }
     setActiveProjectId(active);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /**
+   * The server record is the truth for this session; the browser cache is only a copy of it.
+   * Read it once on mount and adopt it, so the same browser on another day, or after a reload,
+   * opens the work that was actually saved rather than whatever the cache last held.
+   */
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const loaded = await loadProjects();
+      if (cancelled || !loaded || loaded.where !== "server") return;
+      if (dirtyRef.current) return;
+      const clean = dedupeProjectIds(loaded.projects.filter((p) => p && p.ast && typeof p.ast === "object").map((p) => sanitizeProject({ ...p, name: String(p.name ?? "Project").slice(0, 80) })));
+      const next = clean.projects;
+      if (!next.length) return;
+      setProjects(next);
+      const open = (loaded.ui?.openIds?.length ? loaded.ui.openIds : next.slice(0, 2).map((p) => p.id)).filter((id) => next.some((p) => p.id === id)).slice(0, 2);
+      setOpenIds(open.length ? open : [next[0].id]);
+      setActiveProjectId(loaded.ui?.activeProjectId && next.some((p) => p.id === loaded.ui!.activeProjectId) ? loaded.ui!.activeProjectId : next[0].id);
+      if (loaded.ui && loaded.ui.home === false) setHome(false);
+      setVersions(
+        (loaded.versions ?? [])
+          .filter((v) => (v as { ast?: unknown }).ast)
+          .map((v) => ({ id: v.id, projectId: v.projectId, name: v.name, at: v.at, ast: (v as unknown as { ast: ForgeNode }).ast })),
+      );
+      setSavedWhere("server");
+      setSaveState("saved");
+      setDirty(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -870,7 +908,7 @@ export default function Editor() {
     dropOnNode(projectId, project.ast.id, false, dataTransfer);
   }
 
-  function saveVersion() {
+  async function saveVersion() {
     const version: ForgeVersion = {
       id: uid("ver"),
       projectId: activeProject.id,
@@ -879,7 +917,21 @@ export default function Editor() {
       ast: cloneWithNewIds(activeProject.ast),
     };
     setVersions((prev) => [version, ...prev].slice(0, 40));
-    flash(`${version.name} saved`);
+    const wrote = await persistVersion(projects, { activeProjectId, openIds, home }, activeProject.id, version.name);
+    if (!wrote.ok) {
+      flash(`${version.name} kept in this browser only: ${wrote.error ?? "the server did not answer"}`);
+      return;
+    }
+    // The record is the truth for versions too: read back what it holds, newest first.
+    const list = await loadVersions();
+    if (list.length) {
+      setVersions(
+        list
+          .filter((v) => (v as { ast?: unknown }).ast)
+          .map((v) => ({ id: v.id, projectId: v.projectId, name: v.name, at: v.at, ast: (v as unknown as { ast: ForgeNode }).ast })),
+      );
+    }
+    flash(`${version.name} saved to the server`);
   }
 
   function restoreVersion(version: ForgeVersion) {
@@ -1266,7 +1318,8 @@ export default function Editor() {
     setSaveState("saved");
     setDirty(false);
     setSavedAt(result.at ?? Date.now());
-    flash("Saved");
+    setSavedWhere(result.where ?? null);
+    flash(result.where === "server" ? "Saved to the server" : "Saved");
     return true;
   }
 
@@ -1601,6 +1654,7 @@ export default function Editor() {
         dirty={dirty}
         saveError={saveError}
         savedAt={savedAt}
+        savedWhere={savedWhere}
         onVersions={() => {
           const next = !versionsOpen;
           closePanels();
