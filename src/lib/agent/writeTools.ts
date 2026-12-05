@@ -8,7 +8,7 @@
 
 import type { ForgeNode } from "@/lib/ast/types";
 import { PRESETS, buildPreset } from "@/lib/ast/library";
-import { findNode, parentOf, type ToolContext, type ToolDef, type ToolResult } from "./tools";
+import { findNode, parentOf, screens, type ToolContext, type ToolDef, type ToolResult } from "./tools";
 
 const obj = (properties: Record<string, unknown>, required: string[] = []) => ({ type: "object", properties, required });
 
@@ -89,16 +89,6 @@ export const WRITE_TOOLS: ToolDef[] = [
   },
 ];
 
-/** Every screen name in the tree: a top-level block's props.view, pipes mean it shows on several. */
-function screens(root: ForgeNode): string[] {
-  const names = new Set<string>();
-  for (const child of root.children) {
-    if (typeof child.props.view !== "string") continue;
-    for (const part of child.props.view.split("|")) if (part.trim()) names.add(part.trim());
-  }
-  return [...names];
-}
-
 const uid = () => `n_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 
 function clone(node: ForgeNode): ForgeNode {
@@ -148,10 +138,8 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
     case "edit_content": {
       const text = typeof args.text === "string" ? args.text : undefined;
       const label = typeof args.name === "string" ? args.name : undefined;
-      const rawExtra = (args.props && typeof args.props === "object" ? args.props : undefined) as Record<string, unknown> | undefined;
-      // An empty props object is not a change: it commits, bumps the revision and reports success
-      // with the document untouched.
-      const extra = rawExtra && Object.keys(rawExtra).length ? rawExtra : undefined;
+      const extra = (args.props && typeof args.props === "object" ? args.props : undefined) as Record<string, unknown> | undefined;
+      if (extra && !Object.keys(extra).length && text === undefined && label === undefined) return { ok: false, error: "props is empty: nothing to change", revision: rev };
       if (text === undefined && label === undefined && !extra) return { ok: false, error: "nothing to change: pass text, name or props", revision: rev };
       const done = ctx.commit("Edited content", (ast) => {
         if (!findNode(ast, one)) return { error: `no block with id ${one}` };
@@ -316,7 +304,7 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
           if (drop) count += 1;
           return !drop;
         });
-        if (!count) return { error: `no screen named ${name}` };
+        if (count === 0) return { error: `no blocks belong to screen ${name}` };
         if (!kept.length) return { error: "that is the only screen on the page" };
         const rest = screens({ ...ast, children: kept });
         const next: ForgeNode = { ...ast, children: kept };

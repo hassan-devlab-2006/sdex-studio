@@ -169,6 +169,16 @@ export const READ_TOOLS: ToolDef[] = [
   },
 ];
 
+/** Every screen name in the tree: a top-level block's props.view, pipes mean it shows on several. */
+export function screens(root: ForgeNode): string[] {
+  const names = new Set<string>();
+  for (const child of root.children) {
+    if (typeof child.props.view !== "string") continue;
+    for (const part of child.props.view.split("|")) if (part.trim()) names.add(part.trim());
+  }
+  return [...names];
+}
+
 export function runRead(name: string, args: Record<string, unknown>, ctx: ToolContext): ToolResult {
   const root = ctx.activeProject.ast;
   const rev = ctx.revision;
@@ -194,23 +204,14 @@ export function runRead(name: string, args: Record<string, unknown>, ctx: ToolCo
     case "inspect_page":
     case "get_page_outline": {
       const withText = args.with_text !== false;
-      // The page the agent asked for is the page it gets. Reading the open page instead is how a
-      // run ends up writing About's sections onto Home.
-      const wanted = ["page", "page_id", "view", "screen"]
-        .map((key) => (typeof args[key] === "string" ? String(args[key]).trim() : ""))
-        .find(Boolean) ?? "";
-      const byName = (node: ForgeNode): ForgeNode | null => {
-        const views = typeof node.props?.view === "string" ? node.props.view.split("|") : [];
-        if (views.includes(wanted) || node.name === wanted || node.id === wanted) return node;
-        for (const child of node.children ?? []) {
-          const hit = byName(child);
-          if (hit) return hit;
-        }
-        return null;
-      };
-      const target = wanted ? byName(root) : root;
-      if (!target) return { ok: false, error: `no page called ${wanted}`, revision: rev };
-      return { ok: true, revision: rev, result: { page: wanted || ctx.page, revision: rev, outline: outline(target, { withText }) } };
+      const asked = typeof args.page === "string" ? args.page.trim() : typeof args.page_id === "string" ? args.page_id.trim() : "";
+      if (!asked || asked === ctx.page) {
+        return { ok: true, revision: rev, result: { page: ctx.page, revision: rev, outline: outline(root, { withText }) } };
+      }
+      if (!screens(root).includes(asked)) return { ok: false, error: `no page named ${asked}`, revision: rev };
+      // Blocks with no view show on every page; the rest only where their view names this page.
+      const shown = root.children.filter((c) => typeof c.props.view !== "string" || c.props.view.split("|").some((v) => v.trim() === asked));
+      return { ok: true, revision: rev, result: { page: asked, revision: rev, outline: outline({ ...root, children: shown }, { withText }) } };
     }
     case "get_node_detail": {
       const node = findNode(root, id);

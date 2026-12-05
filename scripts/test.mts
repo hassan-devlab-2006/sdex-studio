@@ -13,6 +13,8 @@ import type { ForgeNode } from "../src/lib/ast/types";
 import { detectFramework } from "../src/lib/import/framework";
 import { resolveProgram, safeJoin } from "../src/lib/server/shell";
 import path from "node:path";
+import { runRead, type ToolContext } from "../src/lib/agent/tools";
+import { runWrite } from "../src/lib/agent/writeTools";
 
 let passed = 0;
 const t = async (name: string, fn: () => void | Promise<void>) => { await fn(); passed++; console.log("ok  ", name); };
@@ -282,6 +284,67 @@ await t("a workspace path cannot climb out, on either separator, and npm is star
   assert.equal(resolveProgram("npx", "win32"), "npx.cmd");
   assert.equal(resolveProgram("git", "win32"), "git");
   assert.equal(resolveProgram("npm", "linux"), "npm");
+});
+
+// A three-screen project and a context that behaves like the editor's commit path: it runs the change
+// and bumps the revision only when the change is not an error. The no-op tool bugs are all "ok: true, nothing changed".
+const noopFixture = () => {
+  const mk = (id: string, view: string, text: string): ForgeNode => ({ id, type: "Heading", name: id, props: { view, text }, style: {}, children: [] });
+  const ast: ForgeNode = { id: "root", type: "Page", name: "P", props: { view0: "Home" }, style: {}, children: [mk("h1", "Home", "Welcome home"), mk("a1", "About", "About us text"), mk("c1", "Contact", "Contact text")] };
+  const state = { ast, revision: 0, commits: 0 };
+  const ctx = {
+    projects: [], selection: [], page: "Home",
+    get activeProject() { return { id: "p", name: "P", ast: state.ast }; },
+    get revision() { return state.revision; },
+    commit: (_label: string, change: (a: ForgeNode) => ForgeNode | { error: string }) => {
+      const out = change(state.ast);
+      if ("error" in out && typeof (out as { error?: unknown }).error === "string") return { ok: false as const, error: (out as { error: string }).error };
+      state.ast = out as ForgeNode; state.revision += 1; state.commits += 1;
+      return { ok: true as const };
+    },
+    newProject: () => ({ ok: false as const, error: "n/a" }), select: () => {},
+  } as unknown as ToolContext;
+  return { ctx, state };
+};
+await t("get_page_outline and inspect_page return the page that was asked for, and an error for one that does not exist", () => {
+  const { ctx } = noopFixture();
+  for (const tool of ["get_page_outline", "inspect_page"]) {
+    const about = runRead(tool, { page: "About" }, ctx);
+    assert.ok(about.ok, tool);
+    if (about.ok) {
+      const r = about.result as { page: string; outline: string };
+      assert.equal(r.page, "About");
+      assert.ok(r.outline.includes("About us text") && !r.outline.includes("Welcome home"), `${tool} returned the wrong page`);
+    }
+    const home = runRead(tool, {}, ctx);
+    assert.ok(home.ok && (home.result as { outline: string }).outline.includes("Welcome home"));
+    const missing = runRead(tool, { page: "Nowhere" }, ctx);
+    assert.equal(missing.ok, false, `${tool} must not succeed for a page that does not exist`);
+  }
+});
+await t("delete_page trims the name on both sides, and errors when nothing matched", () => {
+  const { ctx, state } = noopFixture();
+  const r = runWrite("delete_page", { name: "About " }, ctx);
+  assert.ok(r.ok && (r.result as { blocks: number }).blocks === 1, "About with a trailing space must delete the About block");
+  assert.ok(!state.ast.children.some((c) => c.id === "a1"));
+  const before = state.revision;
+  const none = runWrite("delete_page", { name: "Nowhere" }, ctx);
+  assert.equal(none.ok, false);
+  assert.equal(state.revision, before, "a failed delete must not bump the revision");
+  const padded = { ...state.ast, children: state.ast.children.map((c) => (c.id === "c1" ? { ...c, props: { ...c.props, view: "Contact | Extra" } } : c)) };
+  state.ast = padded;
+  const r2 = runWrite("delete_page", { name: "Extra" }, ctx);
+  assert.ok(r2.ok && (r2.result as { blocks: number }).blocks === 1, "a view written with spaces around the pipe must still match");
+});
+await t("edit_content with empty props is rejected and leaves no revision or undo step", () => {
+  const { ctx, state } = noopFixture();
+  const r = runWrite("edit_content", { node_id: "h1", props: {} }, ctx);
+  assert.equal(r.ok, false);
+  assert.equal(state.revision, 0);
+  assert.equal(state.commits, 0);
+  const ok = runWrite("edit_content", { node_id: "h1", props: { go: "About" } }, ctx);
+  assert.ok(ok.ok);
+  assert.equal(state.revision, 1);
 });
 
 console.log(`\n${passed} test groups passed`);
