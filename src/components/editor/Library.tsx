@@ -16,6 +16,8 @@ import { PRESETS } from "@/lib/ast/library";
 import { PACKS, PACK_FAMILIES, packNode } from "@/lib/ast/mascotPacks";
 import { CHARS2D, CHAR2D_GROUPS, charNode } from "@/lib/ast/characters";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
+import { AssetBrowser } from "./AssetBrowser";
+import { templateItems } from "@/lib/assets/catalog";
 
 const NOOP: PreviewHandlers = {
   selectedId: null,
@@ -364,71 +366,18 @@ export function Library({
         )}
 
         {section === "templates" && (
-          <div>
-            <div className="mb-2 flex items-center gap-2">
-              <div className="flex flex-1 flex-wrap gap-1">
-                <button
-                  onClick={() => setCategory("all")}
-                  className={`h-[22px] rounded-[var(--radius-sm)] border px-2 text-[9.5px] ${
-                    category === "all"
-                      ? "border-[#3d3d48] bg-[var(--bg-4)] text-[color:var(--fg-1)]"
-                      : "border-[color:var(--line-1)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"
-                  }`}
-                >
-                  All · {TEMPLATE_CATALOG.length}
-                </button>
-                {CATALOG_CATEGORIES.map((entry) => (
-                  <button
-                    key={entry.id}
-                    onClick={() => setCategory(entry.id)}
-                    className={`h-[22px] rounded-[var(--radius-sm)] border px-2 text-[9.5px] ${
-                      category === entry.id
-                        ? "border-[#3d3d48] bg-[var(--bg-4)] text-[color:var(--fg-1)]"
-                        : "border-[color:var(--line-1)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"
-                    }`}
-                  >
-                    {entry.label} · {entry.count}
-                  </button>
-                ))}
-              </div>
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search templates"
-                className="h-[22px] w-[132px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] bg-[var(--bg-2)] px-2 text-[9.5px] text-[color:var(--fg-2)] outline-none placeholder:text-[color:var(--fg-3)]"
+          <div className="flex min-h-0 flex-col">
+            <div className="flex h-[560px] min-h-0 flex-col">
+              <AssetBrowser
+                items={templateItems()}
+                kinds={["template"]}
+                cats={CATALOG_CATEGORIES.map((c) => ({ id: c.id, label: c.label, count: c.count }))}
+                searchPlaceholder="Search templates"
+                emptyTitle="No template matches"
+                emptyBody="Try another word, or clear the search to see them all."
+                onPick={(item) => setOpenTemplateId(item.id.replace("tpl:", ""))}
+                renderThumb={(item) => <TemplateThumb id={item.id.replace("tpl:", "")} width={320} height={186} scale={0.42} />}
               />
-            </div>
-            <p className="mb-2 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
-              Complete interfaces, every panel populated. Take the whole thing, or open one and lift out a single part.
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              {visibleTemplates.map((template) => {
-                const active = openTemplateId === template.id;
-                return (
-                  <div
-                    key={template.id}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => { if (e.key === "Enter") setOpenTemplateId(template.id); }}
-                    onClick={() => setOpenTemplateId(template.id)}
-                    className={`group flex cursor-pointer flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--bg-3)] text-left transition-[border-color,box-shadow,transform] duration-150 ${
-                      active
-                        ? "border-[color:var(--accent)] shadow-[0_0_0_1px_var(--accent),0_10px_28px_rgba(0,0,0,0.45)]"
-                        : "border-[color:var(--line-2)] hover:-translate-y-[1px] hover:border-[color:var(--line-3)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.4)]"
-                    }`}
-                  >
-                    <span className="block w-full overflow-hidden border-b border-[color:var(--line-2)] bg-[var(--bg-2)]">
-                      <TemplateThumb id={template.id} width={320} height={186} scale={0.42} />
-                    </span>
-                    <span className="flex items-baseline justify-between gap-2 px-3 py-2.5">
-                      <span className="truncate text-[length:var(--text-lg)] font-medium text-[color:var(--fg-1)]">{template.name}</span>
-                      <span className="flex-none text-[length:var(--text-xs)] uppercase tracking-[0.1em] text-[color:var(--fg-3)]">
-                        {template.archetype}
-                      </span>
-                    </span>
-                  </div>
-                );
-              })}
             </div>
 
             {openTemplate && templateRoot && (

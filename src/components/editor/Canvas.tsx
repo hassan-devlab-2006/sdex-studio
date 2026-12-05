@@ -7,6 +7,8 @@ import type { Device, DragMode, ForgeProject, Selection } from "@/lib/ast/types"
 import { countNodes, findNode } from "@/lib/ast/ops";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
 import { Icon } from "./Icon";
+import { AssetBrowser } from "./AssetBrowser";
+import { templateItems } from "@/lib/assets/catalog";
 import { previewResponsiveCss } from "@/lib/ast/responsive";
 import { Frame, Lazy, TemplateThumb } from "./HomeScreen";
 import { TEMPLATE_CATALOG } from "@/lib/ast/templates/catalog";
@@ -90,19 +92,17 @@ function ProjectPicker({ currentId, currentName, projects, onProject, onPlatform
         </div>
         <div className="mx-4 mb-3 flex flex-none gap-1 rounded-[var(--radius-md)] bg-[var(--bg-3)] p-1">{(["plat", "char", "skin", "anim", "mine"] as PTab[]).map(tabBtn)}</div>
         <div className="min-h-0 flex-1 overflow-y-auto pb-6">
-          {open && tab === "plat" && (<>
-            <DragHint text={last ? `Added ${last}. Each pick swaps into the other preview, top then bottom.` : "Every platform project. Each pick swaps into a preview, alternating top and bottom."} />
-            <div className="px-4 pb-3"><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search platform projects" className="h-[32px] w-full rounded-[var(--radius-md)] border border-[#2b2b32] bg-[#111113] px-3 text-[length:var(--text-sm)] text-white outline-none placeholder:text-[#6f6f7b] focus:border-[color:var(--line-3)]" /></div>
-            <div className="grid content-start gap-3 px-4">
-              {tpls.map((t) => (
-                <button type="button" key={t.id} data-testid="sp-platform-item" onClick={() => setLast(onPlatform(t.id))} className="group overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-start transition hover:border-[color:var(--line-3)]">
-                  <div className="pointer-events-none"><Lazy h={130}>{() => <TemplateThumb id={t.id} width={330} height={130} scale={0.28} />}</Lazy></div>
-                  <div className="flex items-center justify-between gap-2 px-3 py-2"><span className="truncate text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{t.name}</span><span className="flex-none text-[length:var(--text-sm)] text-[color:var(--fg-3)]">{t.categoryLabel}</span></div>
-                </button>
-              ))}
-              {!tpls.length && <p className="py-6 text-center text-[length:var(--text-sm)] text-[color:var(--fg-3)]">Nothing matches.</p>}
-            </div>
-          </>)}
+          {open && tab === "plat" && (
+            <AssetBrowser
+              items={templateItems()}
+              kinds={["template"]}
+              searchPlaceholder="Search templates"
+              emptyTitle="No template matches"
+              emptyBody="Try another word, or clear the search to see them all."
+              onPick={(item) => setLast(onPlatform(item.id.replace("tpl:", "")))}
+              renderThumb={(item) => <Lazy h={130}>{() => <TemplateThumb id={item.id.replace("tpl:", "")} width={330} height={130} scale={0.28} />}</Lazy>}
+            />
+          )}
           {open && tab === "char" && (<>
             <DragHint text="Drag a character onto a preview and it lands where you drop it, already animated. Tap to add it to the selected spot." />
             <div className="flex flex-wrap gap-1 px-4 pb-3">
