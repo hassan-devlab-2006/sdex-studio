@@ -29,7 +29,7 @@ function check(q: Q): string {
   if (q.code_challenge_method !== "S256" || !q.code_challenge) return "PKCE (S256) is required.";
   if (!okRedirect(q.redirect_uri)) return "Bad redirect address.";
   const cid = q.client_id.startsWith("c_") ? verify<{ r: string[] }>(q.client_id.slice(2), "cid") : null;
-  if (!cid || !cid.r.includes(q.redirect_uri)) return "Unknown client or redirect address.";
+  if (!cid || !cid.r.includes(q.redirect_uri)) return "This connection was not registered here. In the connector settings choose \"Automatic registration (DCR)\" as the way the client identifies itself, then connect again.";
   return "";
 }
 export async function GET(req: Request) {

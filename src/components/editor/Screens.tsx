@@ -10,8 +10,9 @@ import { getSessionId } from "@/lib/session";
 const card = "rounded-[var(--radius-lg)] border border-[color:var(--bg-4)] bg-[var(--bg-1)]";
 const STEPS: [string, string][] = [
   ["Create an API key", "Press Create API key below. The key is shown once, so copy it. Only its hash is stored."],
-  ["Claude", "Customize, Connectors, Add custom connector. Paste the Server URL (block 1), press Connect, and when the sign-in page opens paste the Connection code (block 2)."],
-  ["ChatGPT (web)", "Settings, Connectors, Developer mode, Create. Paste the Server URL (block 1), choose OAuth, then paste the Connection code (block 2) on the sign-in page."],
+  ["Claude Code or Cursor", "The shortest path, and the one that always works. Copy the MCP config (block 5) into .mcp.json (Claude Code) or mcp.json (Cursor). It carries the server URL with this project in it and your key in a header. For the command line: claude mcp add --transport http sdex \u201c<the direct URL from block 3>\u201d --header \u201cAuthorization: Bearer <the key from block 4>\u201d. A bare server URL with no ?project= will be refused, so use the full URL."],
+  ["Claude web or desktop", "Customize, Connectors, + Add, Add custom connector. Two ways that both work: paste the Direct URL (block 3) and press Continue, then on Sign-in method pick API key, paste the key from block 4, Send as Authorization: Bearer, and Add. Or paste the Server URL (block 1), pick OAuth on Sign-in method, choose Automatic registration (DCR) as how Claude identifies itself, press Connect, and paste the Connection code (block 2) on the page that opens."],
+  ["ChatGPT (web)", "Only for ChatGPT Business and Enterprise workspaces, where an admin creates the connection (personal plans are beta and may not show it). Settings, Connectors, Create: paste the Server URL (block 1), choose OAuth, then paste the Connection code (block 2) on the sign-in page."],
   ["Ask it to build", "Tell the agent: \u201cRead the SDEX Studio docs, then build me a landing page.\u201d You see every change live."],
 ];
 

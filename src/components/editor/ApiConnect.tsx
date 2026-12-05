@@ -116,12 +116,12 @@ export function ApiConnect({ project, onPull }: { project: ForgeProject; onPull:
       {key && (
         <div className="mt-1.5 space-y-2">
           <p className="text-[length:var(--text-xs)] text-[#e6c36a]">Copy this key now. It is shown once, and only its hash is kept on the server.</p>
-          <CopyBlock label="1. Server URL (Claude and ChatGPT)" value={`${origin}/api/mcp`} />
-          <CopyBlock label="2. Connection code (paste when it asks you to sign in)" value={`${conn?.id}.${key}`} />
+          <CopyBlock label="1. Server URL (for OAuth sign-in)" value={`${origin}/api/mcp`} />
+          <CopyBlock label="2. Connection code (paste on the sign-in page)" value={`${conn?.id}.${key}`} />
           <p className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Other clients that cannot sign in: use the direct URL or the API key.</p>
-          <CopyBlock label="Direct URL with key" value={`${origin}/api/mcp?project=${conn?.id}&key=${key}`} />
-          <CopyBlock label="API key" value={key} />
-          <CopyBlock label="MCP config (Claude Code, Cursor)" value={`{ "mcpServers": { "sdex-studio": {\n  "url": "${origin}/api/mcp?project=${conn?.id}",\n  "headers": { "Authorization": "Bearer ${key}" } } } }`} />
+          <CopyBlock label="3. Direct URL with this project (no sign-in needed)" value={`${origin}/api/mcp?project=${conn?.id}&key=${key}`} />
+          <CopyBlock label="4. API key" value={key} />
+          <CopyBlock label="5. MCP config (Claude Code, Cursor)" value={`{ "mcpServers": { "sdex-studio": {\n  "url": "${origin}/api/mcp?project=${conn?.id}",\n  "headers": { "Authorization": "Bearer ${key}" } } } }`} />
         </div>
       )}
       {conn && !key && <p className="mt-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Your key was shown once when you created it. Revoke and create a new one if you lost it.</p>}

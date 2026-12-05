@@ -467,7 +467,8 @@ export async function POST(req: Request) {
       const t = msg.params.name;
       return rpc(msg.id, text(t === "describe_capabilities" ? capabilitiesDoc() : t === "read_docs" ? AGENT_DOCS : describeComponents()));
     }
-    return deny(req, msg.id, 401, "authorization required");
+    // Say what is missing, not just that something is: a bare URL with a header key is the most common way to get here.
+    return deny(req, msg.id, 401, "authorization required: send the full server URL from the Agents screen (it carries ?project=<id>) with your key as an Authorization: Bearer header, or connect through the browser sign-in");
   }
   if (msg.method === "initialize") return rpc(msg.id, { protocolVersion: "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "sdex-studio", version: "1.0.0" }, instructions: "Call read_docs first (it holds the build playbook), then describe_capabilities, then list_components. Build only with the listed node types, no outside HTML, images or emoji. Narrating is not building: after writing, call get_project and report the real node count. Facts: payments are simulated, prices are display-only, and no AI model is connected unless the user adds one. Writes you make show in the user editor with a Live Agent badge." });
   if (msg.method === "notifications/initialized" || (typeof msg.method === "string" && msg.method.startsWith("notifications/"))) return new NextResponse(null, { status: 202, headers: CORS });
