@@ -49,11 +49,41 @@ export const WRITE_TOOLS: ToolDef[] = [
     parameters: obj({ node_ids: { type: "array", items: { type: "string" } } }, ["node_ids"]),
   },
   {
+    name: "create_page",
+    description: "Add a new empty screen to the project, named as given. Screens are top-level sections marked with props.view; the person switches between them with navigation.",
+    parameters: obj({ name: { type: "string" } }, ["name"]),
+  },
+  {
+    name: "rename_page",
+    description: "Rename a screen. Every block on that screen, and the start screen, follow the new name.",
+    parameters: obj({ from: { type: "string" }, to: { type: "string" } }, ["from", "to"]),
+  },
+  {
+    name: "delete_page",
+    description: "Delete a whole screen with everything on it. This is a large delete; only do it when the person asked for it.",
+    parameters: obj({ name: { type: "string" } }, ["name"]),
+  },
+  {
+    name: "show_page",
+    description: "Bring a screen into view so the person sees it.",
+    parameters: obj({ name: { type: "string" } }, ["name"]),
+  },
+  {
     name: "move_elements",
     description: "Move blocks into another parent at a position, or reorder them within their own parent.",
     parameters: obj({ node_ids: { type: "array", items: { type: "string" } }, parent_id: { type: "string" }, index: { type: "number" } }, ["node_ids", "parent_id"]),
   },
 ];
+
+/** Every screen name in the tree: a top-level block's props.view, pipes mean it shows on several. */
+function screens(root: ForgeNode): string[] {
+  const names = new Set<string>();
+  for (const child of root.children) {
+    if (typeof child.props.view !== "string") continue;
+    for (const part of child.props.view.split("|")) if (part.trim()) names.add(part.trim());
+  }
+  return [...names];
+}
 
 const uid = () => `n_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 
@@ -188,6 +218,70 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
         return next;
       });
       return done.ok ? { ok: true, revision: rev + 1, result: { moved: ids, into: parentId } } : { ok: false, error: done.error, revision: rev };
+    }
+    case "create_page": {
+      const name = typeof args.name === "string" ? args.name.trim() : "";
+      if (!name) return { ok: false, error: "name is required", revision: rev };
+      const node: ForgeNode = {
+        id: uid(),
+        type: "Section",
+        name,
+        props: { view: name },
+        style: { display: "flex", flexDirection: "column", gap: "24px", padding: "48px 24px", width: "100%" },
+        children: [],
+      };
+      let made = false;
+      const done = ctx.commit("Added a page", (ast) => {
+        if (screens(ast).includes(name)) return { error: `a screen named ${name} already exists` };
+        made = true;
+        return { ...ast, children: [...ast.children, node] };
+      });
+      return done.ok && made ? { ok: true, revision: rev + 1, result: { page: name, id: node.id } } : { ok: false, error: done.ok ? "the page was not added" : done.error, revision: rev };
+    }
+    case "rename_page": {
+      const from = typeof args.from === "string" ? args.from : "";
+      const to = typeof args.to === "string" ? args.to.trim() : "";
+      if (!from || !to) return { ok: false, error: "from and to are required", revision: rev };
+      const done = ctx.commit("Renamed a page", (ast) => {
+        if (!screens(ast).includes(from)) return { error: `no screen named ${from}` };
+        const walk = (node: ForgeNode): ForgeNode => ({
+          ...node,
+          props: typeof node.props.view === "string"
+            ? { ...node.props, view: node.props.view.split("|").map((v) => (v === from ? to : v)).join("|") }
+            : node.props,
+          children: node.children.map(walk),
+        });
+        const next = walk(ast);
+        return ast.props.view0 === from ? { ...next, props: { ...next.props, view0: to } } : next;
+      });
+      return done.ok ? { ok: true, revision: rev + 1, result: { from, to } } : { ok: false, error: done.error, revision: rev };
+    }
+    case "delete_page": {
+      const name = typeof args.name === "string" ? args.name : "";
+      if (!name) return { ok: false, error: "name is required", revision: rev };
+      let count = 0;
+      const done = ctx.commit("Deleted a page", (ast) => {
+        if (!screens(ast).includes(name)) return { error: `no screen named ${name}` };
+        const kept = ast.children.filter((c) => {
+          const views = typeof c.props.view === "string" ? c.props.view.split("|") : [];
+          const drop = views.includes(name);
+          if (drop) count += 1;
+          return !drop;
+        });
+        if (!kept.length) return { error: "that is the only screen on the page" };
+        const rest = screens({ ...ast, children: kept });
+        const next: ForgeNode = { ...ast, children: kept };
+        return ast.props.view0 === name ? { ...next, props: { ...next.props, view0: rest[0] ?? "" } } : next;
+      });
+      return done.ok ? { ok: true, revision: rev + 1, result: { deleted: name, blocks: count } } : { ok: false, error: done.error, revision: rev };
+    }
+    case "show_page": {
+      const name = typeof args.name === "string" ? args.name : "";
+      const done = ctx.commit("Showed a page", (ast) => {
+        if (!screens(ast).includes(name)) return { error: `no screen named ${name}` };
+        return { ...ast, props: { ...ast.props, view0: name } };
+      });
+      return done.ok ? { ok: true, revision: rev + 1, result: { showing: name } } : { ok: false, error: done.error, revision: rev };
     }
     default:
       return { ok: false, error: `unknown write tool ${name}`, revision: rev };
