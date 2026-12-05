@@ -3,7 +3,7 @@ import { openEditor } from './open_editor.mjs';
 const sl = ms => new Promise(r => setTimeout(r, ms));
 const b = await pptr.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const p = await b.newPage(); await p.setViewport({ width: 1920, height: 1080 });
-if (!(await openEditor(p, process.env.FORGE_URL || 'http://localhost:3100'))) { console.log('no editor'); await b.close(); process.exit(1); }
+if (!(await openEditor(p, process.env.FORGE_URL || 'http://localhost:3100'))) { console.log('NO EDITOR url', p.url()); await b.close(); process.exit(1); }
 await sl(2500);
 await p.evaluate(() => {
   window.__frames = [];

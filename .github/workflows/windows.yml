@@ -50,6 +50,18 @@ jobs:
           node perf.mjs
           Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "*node*" } | Stop-Process -Force -ErrorAction SilentlyContinue
 
+      # A frame probe that dies with "no editor" cannot say why. Keep the report and the screenshot
+      # it writes, so the next run says which step failed and what was actually on screen.
+      - name: Keep the editor diagnosis when the frame probe fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor-diagnosis
+          path: |
+            open-editor-failure.json
+            open-editor-failure.png
+          if-no-files-found: ignore
+
       # The packaged server has to be able to say which build it is serving.
       - name: Stamp the build id into the packaged app
         shell: pwsh
