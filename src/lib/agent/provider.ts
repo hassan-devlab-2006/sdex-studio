@@ -70,7 +70,14 @@ export type ChatRequest = {
     treeMode?: "full" | "outline";
     treeTokens?: number;
     /** What this run has already made, so ids come from the run and not from a re-read. */
-    run?: { projectId?: string; projectName?: string; pages?: string[]; sections?: string[] };
+    run?: {
+      projectId?: string;
+      projectName?: string;
+      pages?: string[];
+      sections?: string[];
+      /** The run's page plan and what each page carries right now, recomputed from the document. */
+      plan?: { name: string; status: string; sections: number; blocks: number }[];
+    };
   };
   system?: string;
   signal?: AbortSignal;

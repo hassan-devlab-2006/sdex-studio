@@ -16,6 +16,8 @@
 import { useEffect, useRef, useState } from "react";
 import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type StreamEvent, type ToolCall, type WireMessage } from "@/lib/agent/provider";
 import { buildContext, READ_TOOLS, runRead, type ToolContext } from "@/lib/agent/tools";
+import { afterStep, planStatus, startPlan, syncPlan, type PlanRun } from "@/lib/agent/plan";
+import { runWithPlan } from "@/lib/agent/run";
 import { RunLog } from "@/lib/agent/dispatcher";
 import { runTurn, type TurnOutcome } from "@/lib/agent/turn";
 import { postReport, REPORT_TOOL, type AgentNote } from "@/lib/agent/reports";
@@ -108,7 +110,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
   /** The turn in flight, so the watchdog marks the right one. */
   const liveTurnRef = useRef<string | null>(null);
   /** What this run has made. Told to the model every step instead of asking it to remember ids. */
-  const runRef = useRef<{ projectId?: string; projectName?: string; pages: string[]; sections: string[] }>({ pages: [], sections: [] });
+  const runRef = useRef<{ projectId?: string; projectName?: string; pages: string[]; sections: string[]; plan?: PlanRun }>({ pages: [], sections: [] });
   const provider = providerRegistry.get();
   /** What this session is connected to, or null. Set from the server, never from the browser. */
   const [conn, setConn] = useState<{ label: string; model: string } | null>(provider ? { label: provider.label, model: provider.model } : null);
@@ -250,7 +252,8 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
     const wire: WireMessage[] = history.map((t) => ({ role: t.role, text: t.text }));
     let outcome: TurnOutcome = { end: "failed", stepsRun: 0, toolFailures: 0, error: "The turn did not finish." };
     try {
-      outcome = await runTurn({
+      const pass = (maxSteps?: number) =>
+        runTurn({
         signal: controller.signal,
         wire,
         stream: (messages, signal, emit) =>
@@ -259,13 +262,13 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
               messages,
               context: {
                 ...context,
-                run: runRef.current,
+                run: { ...runRef.current, plan: planStatus(runRef.current.plan, contextRef.current().activeProject.ast) },
                 selection,
                 selectionNodes: describeNodes(selection),
                 // Built fresh each step: after a write the tree the model should see is the new one.
                 // Over the budget, buildContext sends the outline and says so instead of the whole tree.
                 ...(() => {
-                  const built = buildContext(contextRef.current(), `${window.innerWidth}x${window.innerHeight}`);
+                  const built = buildContext({ ...contextRef.current(), plan: runRef.current.plan }, `${window.innerWidth}x${window.innerHeight}`);
                   return { tree: built.text, treeMode: built.mode, treeTokens: built.tokens };
                 })(),
               },
@@ -298,7 +301,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
           // A write goes through the editor's commit, so it is one undo step and the tree the next
           // call reads is the tree the last one wrote. It runs here, after the stream succeeded,
           // never inside the stream callback.
-          const ctx = { ...contextRef.current(), runProjectId: runRef.current.projectId };
+          const ctx = { ...contextRef.current(), runProjectId: runRef.current.projectId, plan: runRef.current.plan };
           const done = WRITE_TOOLS.some((t) => t.name === call.name) ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx);
           if (done.ok) {
             const r = (done.result ?? {}) as Record<string, unknown>;
@@ -307,9 +310,20 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
               if (typeof r.name === "string") runRef.current.projectName = r.name;
             } else if (call.name === "create_page" && typeof args.name === "string") {
               runRef.current.pages.push(args.name);
+            } else if (call.name === "plan_pages" && Array.isArray(r.pages)) {
+              // The plan is made once, by the call that created the screens, and is the only place
+              // screen names come from after it.
+              runRef.current.plan = startPlan(r.pages);
+              runRef.current.pages = [...(r.pages as string[])];
             } else if (call.name === "add_section") {
               runRef.current.sections.push(String(args.preset ?? "section"));
             }
+          }
+          // What a page carries is read from the document after the call, never from what the model
+          // said about it, and a page that has used its share of the budget gives way to the next.
+          if (runRef.current.plan) {
+            const now = toolContext().activeProject.ast;
+            runRef.current.plan = call.name === "plan_pages" ? syncPlan(runRef.current.plan, now) : afterStep(runRef.current.plan, now);
           }
           return done;
         },
@@ -323,7 +337,23 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
             error: result.ok ? undefined : result.error,
           }));
         },
+        ...(maxSteps ? { maxSteps } : {}),
       });
+
+      /**
+       * A planned run is a sequence of passes: the loop is in lib/agent/run so the rule that an
+       * empty page cannot end a run is tested without a browser.
+       */
+      const planned = await runWithPlan({
+        plan: () => runRef.current.plan,
+        setPlan: (next) => {
+          runRef.current.plan = next;
+        },
+        tree: () => toolContext().activeProject.ast,
+        wire,
+        turn: (maxSteps) => pass(maxSteps),
+      });
+      outcome = planned.outcome;
     } finally {
       abortRef.current = null;
       liveTurnRef.current = null;

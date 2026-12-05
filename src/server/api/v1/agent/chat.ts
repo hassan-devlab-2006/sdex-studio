@@ -26,7 +26,7 @@ type Turn = { role: "user" | "assistant"; text: string; toolCalls?: WireCall[] }
 
 type SelectionNode = { id: string; type: string; name: string; path?: string; text?: string };
 
-const WRITE_NAMES = new Set(["edit_content", "set_style", "insert_component", "delete_elements", "duplicate_elements", "move_elements", "create_page", "rename_page", "delete_page", "show_page"]);
+const WRITE_NAMES = new Set(["edit_content", "set_style", "insert_component", "delete_elements", "duplicate_elements", "move_elements", "plan_pages", "create_page", "rename_page", "delete_page", "show_page"]);
 
 function systemPrompt(
   context:
@@ -36,7 +36,13 @@ function systemPrompt(
         selection?: string[];
         selectionNodes?: SelectionNode[];
         tree?: string;
-        run?: { projectId?: string; projectName?: string; pages?: string[]; sections?: string[] };
+        run?: {
+          projectId?: string;
+          projectName?: string;
+          pages?: string[];
+          sections?: string[];
+          plan?: { name: string; status: string; sections: number; blocks: number }[];
+        };
       }
     | undefined,
   withTools: boolean,
@@ -52,6 +58,11 @@ function systemPrompt(
   const where = context
     ? `The person is editing "${context.projectName ?? "a project"}", page "${context.page ?? "Home"}", with ${context.selection?.length ?? 0} block(s) selected.${list}`
     : "";
+  const plan = context?.run?.plan?.length
+    ? `The run's page plan: ${context.run.plan
+        .map((p) => `${p.name} ${p.status} (${p.sections} sections, ${p.blocks} blocks)`)
+        .join("; ")}. A page counts as done only when it carries real content, so build every page that is still open and never add a screen that is not on this plan.`
+    : "";
   const made = context?.run && (context.run.projectName || context.run.pages?.length || context.run.sections?.length)
     ? `This run has already made: project "${context.run.projectName ?? "untitled"}"${context.run.projectId ? ` (id ${context.run.projectId})` : ""}, pages ${(context.run.pages ?? []).join(", ") || "none yet"}, ${(context.run.sections ?? []).length} section(s)${(context.run.sections ?? []).slice(-6).map((x) => ` "${x}"`).join("")}. Every write in this run goes into that project and the page named above: a page you create gets its sections in the same project, and you never need to re-read the workspace for an id you were already given.`
     : "";
@@ -62,7 +73,7 @@ function systemPrompt(
       ? "You can read the document with your tools: inspect_page, get_page_outline, get_node_detail, get_node_children, search_nodes, get_component_usage, get_related_nodes, inspect_workspace. Call them instead of guessing, and use the ids they return."
       : "You cannot edit the document yourself yet: you have no tools wired in this build, so never claim you changed something.",
     withWrites
-      ? "You can change the document with create_project, add_section, edit_content, set_style, insert_component, delete_elements, duplicate_elements, move_elements, create_page, rename_page, delete_page and show_page. For a new brief, call create_project first so you build in a clean project, then add_section for the page structure, and edit_content to set the words and the properties such as a link target. One call is one intent and one undo step, so make one call per thing you are asked for, with the smallest change that does it. Read before you write when you need an id. After the calls, say in one short sentence what you changed, and never claim a change you did not make."
+      ? "You can change the document with create_project, plan_pages, add_section, edit_content, set_style, insert_component, delete_elements, duplicate_elements, move_elements, create_page, rename_page, delete_page and show_page. For a site with more than one page, call plan_pages once with every page name before building anything; that list is the only place screen names come from. For a new brief, call create_project first so you build in a clean project, then add_section for the page structure, and edit_content to set the words and the properties such as a link target. One call is one intent and one undo step, so make one call per thing you are asked for, with the smallest change that does it. Read before you write when you need an id. After the calls, say in one short sentence what you changed, and never claim a change you did not make."
       : withTools
         ? "You cannot change anything yet, so never claim you changed something."
         : "",
@@ -73,6 +84,7 @@ function systemPrompt(
     "When the person asks about the selection, name the blocks you were told about above instead of saying you cannot see them.",
     where,
     made,
+    plan,
     context?.tree ? `The document as it stands:\n${context.tree}` : "",
   ]
     .filter(Boolean)

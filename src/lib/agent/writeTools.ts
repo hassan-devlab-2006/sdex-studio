@@ -8,7 +8,8 @@
 
 import type { ForgeNode } from "@/lib/ast/types";
 import { PRESETS, buildPreset } from "@/lib/ast/library";
-import { findNode, parentOf, screens, type ToolContext, type ToolDef, type ToolResult } from "./tools";
+import { findNode, parentOf, resolveScreen, screens, type ToolContext, type ToolDef, type ToolResult } from "./tools";
+import { MAX_PAGES, PAGE_MIN_BLOCKS, PAGE_MIN_SECTIONS, cleanPageNames } from "./plan";
 
 const obj = (properties: Record<string, unknown>, required: string[] = []) => ({ type: "object", properties, required });
 
@@ -59,12 +60,18 @@ export const WRITE_TOOLS: ToolDef[] = [
   {
     name: "add_section",
     description:
-      "Add a ready-made section to the page: navbar, hero, features, pricing, testimonials, faq, cta, footer, contact form, gallery, stats, team, newsletter, logo cloud, login card, product card. Pass the preset id (for example sec-hero) or its label (Hero). Sections land at the top level of the page unless you give a parent id.",
-    parameters: obj({ preset: { type: "string" }, parent_id: { type: "string" }, index: { type: "number" }, view: { type: "string" } }, ["preset"]),
+      "Add a ready-made section to a page: navbar, hero, features, pricing, testimonials, faq, cta, footer, contact form, gallery, stats, team, newsletter, logo cloud, login card, product card. Pass the preset id (for example sec-hero) or its label (Hero). Pass view with the page the section belongs to, by name; without it the section lands on the page this run is building. Sections land at the top level of the page unless you give a parent id.",
+    parameters: obj({ preset: { type: "string" }, view: { type: "string" }, parent_id: { type: "string" }, index: { type: "number" } }, ["preset"]),
+  },
+  {
+    name: "plan_pages",
+    description:
+      "Make the page list for a multi-page site, before building anything. Pass every page name the person asked for, in order, and one call creates all of the screens. After this the plan is the only source of screen names: add_section takes a page from it, and a screen that is not on it is refused. A name that already exists in another letter case is reused, not duplicated.",
+    parameters: obj({ pages: { type: "array", items: { type: "string" } } }, ["pages"]),
   },
   {
     name: "create_page",
-    description: "Add a new empty screen to the project, named as given. Screens are top-level sections marked with props.view; the person switches between them with navigation.",
+    description: "Add a new empty screen to the project, named as given. Screens are top-level sections marked with props.view; the person switches between them with navigation. For a site with more than one page, call plan_pages once instead.",
     parameters: obj({ name: { type: "string" } }, ["name"]),
   },
   {
@@ -255,9 +262,23 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
       if (!preset) return { ok: false, error: `no section called ${args.preset}`, revision: rev };
       const built = buildPreset(preset.id);
       if (!built) return { ok: false, error: `${preset.label} could not be built`, revision: rev };
-      // A section lands on the screen the person is looking at unless the model names one, so a
-      // build never leaves the start screen empty while the sections sit on screens nobody opened.
-      const view = typeof args.view === "string" && args.view.trim() ? args.view.trim() : ctx.page;
+      // The page this section belongs to. A name is matched against the screens without case, and a
+      // name that is no screen is refused: a section whose view names nothing shows on no page at
+      // all, which looks exactly like an empty page and is not one. With a plan, the section lands
+      // on the page the run is building rather than on whichever page happens to be open.
+      const asked = (typeof args.view === "string" && args.view.trim()) || (typeof args.page === "string" && args.page.trim()) || "";
+      const planned = ctx.plan?.pages.length ? ctx.plan.pages.map((p) => p.name) : null;
+      let view = ctx.page;
+      if (asked) {
+        const named = resolveScreen(ctx.activeProject.ast, asked);
+        if (!named) {
+          return { ok: false, error: `no page named ${asked}. The pages are: ${screens(ctx.activeProject.ast).join(", ") || "none yet"}.`, revision: rev };
+        }
+        view = named;
+      } else if (planned) {
+        const target = ctx.plan?.target ?? planned[0]!;
+        view = resolveScreen(ctx.activeProject.ast, target) ?? target;
+      }
       const node: ForgeNode = { ...built, id: uid(), props: view ? { ...built.props, view } : built.props };
       const parentId = typeof args.parent_id === "string" && args.parent_id ? args.parent_id : ctx.activeProject.ast.id;
       let placed = false;
@@ -271,6 +292,45 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
         ? { ok: true, revision: rev + 1, result: { id: node.id, section: preset.label, parent: parentId, ...(view ? { view } : {}) } }
         : { ok: false, error: done.ok ? "the section was not added" : done.error, revision: rev };
     }
+    case "plan_pages": {
+      const wanted = cleanPageNames(args.pages);
+      if (!wanted.length) return { ok: false, error: "pages is empty: name the pages the person asked for, in order", revision: rev };
+      const created: string[] = [];
+      const reused: string[] = [];
+      const done = ctx.commit("Planned the pages", (ast) => {
+        let next = ast;
+        for (const name of wanted) {
+          const have = resolveScreen(next, name);
+          if (have) {
+            reused.push(have);
+            continue;
+          }
+          const screen: ForgeNode = {
+            id: uid(),
+            type: "Section",
+            name,
+            props: { view: name },
+            style: { display: "flex", flexDirection: "column", gap: "24px", padding: "48px 24px", width: "100%" },
+            children: [],
+          };
+          next = { ...next, children: [...next.children, screen] };
+          created.push(name);
+        }
+        return next;
+      });
+      return done.ok
+        ? {
+            ok: true,
+            revision: rev + 1,
+            result: {
+              pages: wanted,
+              created,
+              reused,
+              note: `These are the run's pages, in this order, and the only screen names it may use. A page is done when it has at least ${PAGE_MIN_SECTIONS} sections and ${PAGE_MIN_BLOCKS} blocks; build them one at a time with add_section and view set to the page name.`,
+            },
+          }
+        : { ok: false, error: done.error, revision: rev };
+    }
     case "create_page": {
       const name = typeof args.name === "string" ? args.name.trim() : "";
       if (!name) return { ok: false, error: "name is required", revision: rev };
@@ -283,12 +343,13 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
         children: [],
       };
       let made = false;
+      const planned = ctx.plan?.pages.length ? ctx.plan.pages.map((p) => p.name) : null;
       const done = ctx.commit("Added a page", (ast) => {
         const have = screens(ast);
-        // "features" and "Features" are the same screen to a person reading navigation, so they are
-        // the same screen here: the second one would sit in the document as a dead route nobody sees.
-        const clash = have.find((existing) => existing.toLowerCase() === name.toLowerCase());
-        if (clash) return { error: `a screen named ${clash} already exists, so do not create it again. The screens on this project are: ${have.join(", ")}. To put content on an existing screen, call add_section with view: "${clash}". To look at one, call show_page. To add a different screen, use a name that is not in that list.` };
+        // Matched without case: "features" and "Features" are one screen, not two.
+        const same = resolveScreen(ast, name);
+        if (same) return { error: `a screen named ${same} already exists, so do not create it again. The screens on this project are: ${have.join(", ")}. To put content on an existing screen, call add_section with view: "${same}". To look at one, call show_page. To add a different screen, use a name that is not in that list.` };
+        if (planned) return { error: `this run's pages are planned: ${planned.join(", ")}. Every screen already exists, so there is nothing to create. Build one with add_section and view: "<page>".` };
         made = true;
         return { ...ast, children: [...ast.children, node] };
       });
@@ -298,47 +359,56 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
       const from = typeof args.from === "string" ? args.from : "";
       const to = typeof args.to === "string" ? args.to.trim() : "";
       if (!from || !to) return { ok: false, error: "from and to are required", revision: rev };
+      let renamed = from;
       const done = ctx.commit("Renamed a page", (ast) => {
-        if (!screens(ast).includes(from)) return { error: `no screen named ${from}` };
+        const named = resolveScreen(ast, from);
+        if (!named) return { error: `no screen named ${from}. The screens are: ${screens(ast).join(", ")}` };
+        renamed = named;
         const walk = (node: ForgeNode): ForgeNode => ({
           ...node,
           props: typeof node.props.view === "string"
-            ? { ...node.props, view: node.props.view.split("|").map((v) => (v === from ? to : v)).join("|") }
+            ? { ...node.props, view: node.props.view.split("|").map((v) => (v === named ? to : v)).join("|") }
             : node.props,
           children: node.children.map(walk),
         });
         const next = walk(ast);
-        return ast.props.view0 === from ? { ...next, props: { ...next.props, view0: to } } : next;
+        return ast.props.view0 === named ? { ...next, props: { ...next.props, view0: to } } : next;
       });
-      return done.ok ? { ok: true, revision: rev + 1, result: { from, to } } : { ok: false, error: done.error, revision: rev };
+      return done.ok ? { ok: true, revision: rev + 1, result: { from: renamed, to } } : { ok: false, error: done.error, revision: rev };
     }
     case "delete_page": {
       const name = typeof args.name === "string" ? args.name.trim() : "";
       if (!name) return { ok: false, error: "name is required", revision: rev };
       let count = 0;
+      let removed = name;
       const done = ctx.commit("Deleted a page", (ast) => {
-        if (!screens(ast).includes(name)) return { error: `no screen named ${name}` };
+        const named = resolveScreen(ast, name);
+        if (!named) return { error: `no screen named ${name}. The screens are: ${screens(ast).join(", ")}` };
+        removed = named;
         const kept = ast.children.filter((c) => {
           const views = typeof c.props.view === "string" ? c.props.view.split("|").map((v) => v.trim()) : [];
-          const drop = views.includes(name);
+          const drop = views.includes(named);
           if (drop) count += 1;
           return !drop;
         });
-        if (count === 0) return { error: `no blocks belong to screen ${name}` };
+        if (count === 0) return { error: `no blocks belong to screen ${named}` };
         if (!kept.length) return { error: "that is the only screen on the page" };
         const rest = screens({ ...ast, children: kept });
         const next: ForgeNode = { ...ast, children: kept };
-        return ast.props.view0 === name ? { ...next, props: { ...next.props, view0: rest[0] ?? "" } } : next;
+        return ast.props.view0 === named ? { ...next, props: { ...next.props, view0: rest[0] ?? "" } } : next;
       });
-      return done.ok ? { ok: true, revision: rev + 1, result: { deleted: name, blocks: count } } : { ok: false, error: done.error, revision: rev };
+      return done.ok ? { ok: true, revision: rev + 1, result: { deleted: removed, blocks: count } } : { ok: false, error: done.error, revision: rev };
     }
     case "show_page": {
-      const name = typeof args.name === "string" ? args.name : "";
+      const asked = typeof args.name === "string" ? args.name : "";
+      let showing = asked;
       const done = ctx.commit("Showed a page", (ast) => {
-        if (!screens(ast).includes(name)) return { error: `no screen named ${name}` };
-        return { ...ast, props: { ...ast.props, view0: name } };
+        const named = resolveScreen(ast, asked);
+        if (!named) return { error: `no screen named ${asked}. The screens are: ${screens(ast).join(", ")}` };
+        showing = named;
+        return { ...ast, props: { ...ast.props, view0: named } };
       });
-      return done.ok ? { ok: true, revision: rev + 1, result: { showing: name } } : { ok: false, error: done.error, revision: rev };
+      return done.ok ? { ok: true, revision: rev + 1, result: { showing } } : { ok: false, error: done.error, revision: rev };
     }
     default:
       return { ok: false, error: `unknown write tool ${name}`, revision: rev };

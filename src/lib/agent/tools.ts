@@ -12,6 +12,7 @@
 
 import { PRESETS } from "@/lib/ast/library";
 import type { ForgeNode, ForgeProject } from "@/lib/ast/types";
+import { planLine, type PlanRun } from "./plan";
 
 export type ToolResult = { ok: true; result: unknown; revision: number } | { ok: false; error: string; revision: number };
 
@@ -28,6 +29,8 @@ export type ToolContext = {
   select: (ids: string[]) => void;
   /** The project this run is building in. Set once the run has one, and then it is a constraint. */
   runProjectId?: string;
+  /** The run's page plan. When it is set, it is the only source of screen names. */
+  plan?: PlanRun;
 };
 
 /** Rough token cost, the same rule of thumb the context builder uses. */
@@ -99,6 +102,8 @@ export function buildContext(ctx: ToolContext, viewport: string): { text: string
     `Revision: ${ctx.revision}`,
   ].join("\n");
 
+  const plan = ctx.plan?.pages.length ? `\nPage plan: ${planLine(ctx.plan, root)}` : "";
+
   const full = outline(root, { withText: true });
   if (tokens(head + full) <= CONTEXT_TOKEN_BUDGET) {
     const selected = ctx.selection
@@ -110,12 +115,12 @@ export function buildContext(ctx: ToolContext, viewport: string): { text: string
       .filter(Boolean);
     const sel = selected.length ? `\nSelection:\n${selected.map((s) => `- ${s}`).join("\n")}` : "\nSelection: none";
     const theme = ctx.activeProject.theme ? `\nTheme: ${JSON.stringify(ctx.activeProject.theme).slice(0, 600)}` : "";
-    return { text: `${head}${sel}${theme}\nPage tree:\n${full}`, tokens: tokens(`${head}${sel}${theme}${full}`), mode: "full" };
+    return { text: `${head}${sel}${theme}${plan}\nPage tree:\n${full}`, tokens: tokens(`${head}${sel}${theme}${plan}${full}`), mode: "full" };
   }
 
   const bare = outline(root, { withText: false });
   const note = `\nThe page tree is large, so this is the outline without text. Use get_node_detail with an id for one node, search_nodes to find text, get_node_children for a subtree.`;
-  return { text: `${head}${note}\nPage tree outline:\n${bare}`, tokens: tokens(`${head}${note}${bare}`), mode: "outline" };
+  return { text: `${head}${note}${plan}\nPage tree outline:\n${bare}`, tokens: tokens(`${head}${note}${plan}${bare}`), mode: "outline" };
 }
 
 export type ToolDef = { name: string; description: string; parameters: Record<string, unknown> };
@@ -171,6 +176,16 @@ export const READ_TOOLS: ToolDef[] = [
   },
 ];
 
+/**
+ * The screen a name means, matched without case: a model writes "pricing" for the page it called
+ * "Pricing", and a name that matches nothing is a mistake to report, not a new screen.
+ */
+export function resolveScreen(root: ForgeNode, name: string): string | null {
+  const wanted = name.trim().toLowerCase();
+  if (!wanted) return null;
+  return screens(root).find((s) => s.toLowerCase() === wanted) ?? null;
+}
+
 /** Every screen name in the tree: a top-level block's props.view, pipes mean it shows on several. */
 export function screens(root: ForgeNode): string[] {
   const names = new Set<string>();
@@ -207,13 +222,14 @@ export function runRead(name: string, args: Record<string, unknown>, ctx: ToolCo
     case "get_page_outline": {
       const withText = args.with_text !== false;
       const asked = typeof args.page === "string" ? args.page.trim() : typeof args.page_id === "string" ? args.page_id.trim() : "";
-      if (!asked || asked === ctx.page) {
+      if (!asked || asked.toLowerCase() === ctx.page.trim().toLowerCase()) {
         return { ok: true, revision: rev, result: { page: ctx.page, revision: rev, outline: outline(root, { withText }) } };
       }
-      if (!screens(root).includes(asked)) return { ok: false, error: `no page named ${asked}`, revision: rev };
+      const page = resolveScreen(root, asked);
+      if (!page) return { ok: false, error: `no page named ${asked}. The pages are: ${screens(root).join(", ")}`, revision: rev };
       // Blocks with no view show on every page; the rest only where their view names this page.
-      const shown = root.children.filter((c) => typeof c.props.view !== "string" || c.props.view.split("|").some((v) => v.trim() === asked));
-      return { ok: true, revision: rev, result: { page: asked, revision: rev, outline: outline({ ...root, children: shown }, { withText }) } };
+      const shown = root.children.filter((c) => typeof c.props.view !== "string" || c.props.view.split("|").some((v) => v.trim() === page));
+      return { ok: true, revision: rev, result: { page, revision: rev, outline: outline({ ...root, children: shown }, { withText }) } };
     }
     case "get_node_detail": {
       const node = findNode(root, id);

@@ -14,7 +14,10 @@ import { detectFramework } from "../src/lib/import/framework";
 import { resolveProgram, safeJoin } from "../src/lib/server/shell";
 import { runWrite } from "../src/lib/agent/writeTools";
 import path from "node:path";
-import { runRead, type ToolContext } from "../src/lib/agent/tools";
+import { runRead, screens, type ToolContext } from "../src/lib/agent/tools";
+import { MAX_EXTRA_PASSES, PAGE_STEP_BUDGET, afterStep, pageFilled, passBudget, passEnd, startPlan, type PlanRun } from "../src/lib/agent/plan";
+import { runWithPlan } from "../src/lib/agent/run";
+import type { WireMessage } from "../src/lib/agent/provider";
 import { runWrite } from "../src/lib/agent/writeTools";
 
 let passed = 0;
@@ -377,20 +380,175 @@ await t("a run with a project cannot start a second one or write into another", 
   assert.equal(allowed.ok, true);
 });
 
-// A screen name is what a person reads in navigation, so case does not make a second screen:
-// "features" next to "Features" is a dead route that shows up nowhere and ships broken.
-await t("create_page refuses a name that matches an existing screen in any case", () => {
-  const { ctx, state } = noopFixture();
-  const before = state.commits;
-  const dup = runWrite("create_page", { name: "about" }, ctx);
-  assert.equal(dup.ok, false);
-  assert.match(String(dup.error), /About/, "the error names the screen that already exists");
-  const upper = runWrite("create_page", { name: "CONTACT" }, ctx);
-  assert.equal(upper.ok, false);
-  assert.equal(state.commits, before, "a refused page must not commit");
-  const fresh = runWrite("create_page", { name: "Pricing" }, ctx);
-  assert.ok(fresh.ok, "a name nobody has used still makes a screen");
-  assert.ok(state.ast.children.some((c) => c.props?.view === "Pricing"));
+
+/** A throwaway project whose commit path behaves like the editor's: one tree, replaced on success. */
+function canvas() {
+  let ast: ForgeNode = { id: "root", type: "Page", name: "Site", props: {}, style: {}, children: [] };
+  const ctx = (over: Partial<ToolContext> = {}): ToolContext => ({
+    projects: [{ id: "p", name: "p", ast }],
+    activeProject: { id: "p", name: "p", ast },
+    page: "Home",
+    selection: [],
+    revision: 1,
+    commit: (_label, change) => {
+      const next = change(ast);
+      if ("error" in next) return { ok: false as const, error: next.error };
+      ast = next;
+      return { ok: true as const };
+    },
+    newProject: () => ({ ok: false as const, error: "one project per run" }),
+    select: () => undefined,
+    ...over,
+  });
+  return { ctx, ast: () => ast };
+}
+
+/**
+ * The page plan: the list a run builds from, the deterministic test for a finished page, and the
+ * pass that refuses to end on an empty one. These are the rules the four-page run broke.
+ */
+await t("a plan folds names that differ only by case, and creates one screen for each", () => {
+  const h = canvas();
+  const made = runWrite("plan_pages", { pages: ["Home", "Features", "Pricing", "pricing", "Contact", "  "] }, h.ctx());
+  assert.equal(made.ok, true);
+  const result = made.ok ? (made.result as { pages: string[]; created: string[] }) : { pages: [], created: [] };
+  assert.deepEqual(result.pages, ["Home", "Features", "Pricing", "Contact"], "the blanks and the case duplicate are dropped");
+  assert.deepEqual(screens(h.ast()), ["Home", "Features", "Pricing", "Contact"], "four screens, not five");
+});
+
+await t("after a plan, create_page cannot invent a screen or duplicate one in another case", () => {
+  const h = canvas();
+  runWrite("plan_pages", { pages: ["Home", "Features", "Pricing", "Contact"] }, h.ctx());
+  const lower = runWrite("create_page", { name: "pricing" }, h.ctx({ plan: startPlan(["Home", "Features", "Pricing", "Contact"]) }));
+  assert.equal(lower.ok, false);
+  assert.match(String(!lower.ok && lower.error), /Pricing already exists/);
+  const invented = runWrite("create_page", { name: "Careers" }, h.ctx({ plan: startPlan(["Home", "Features", "Pricing", "Contact"]) }));
+  assert.equal(invented.ok, false);
+  assert.match(String(!invented.ok && invented.error), /planned/);
+  assert.deepEqual(screens(h.ast()), ["Home", "Features", "Pricing", "Contact"], "the document is untouched");
+});
+
+await t("add_section lands on the page the plan is building, not on the page that happens to be open", () => {
+  const h = canvas();
+  const plan = startPlan(["Home", "Features", "Pricing", "Contact"]);
+  runWrite("plan_pages", { pages: ["Home", "Features", "Pricing", "Contact"] }, h.ctx({ plan }));
+  const added = runWrite("add_section", { preset: "Hero" }, h.ctx({ plan, page: "Home" }));
+  assert.equal(added.ok, true);
+  const view = added.ok ? (added.result as { view?: string }).view : "";
+  assert.equal(view, "Home", "the first open page is the target");
+  // Fill Home so the target moves on, then the next section must land on Features.
+  for (const preset of ["sec-features", "sec-footer"]) runWrite("add_section", { preset }, h.ctx({ plan }));
+  const next = runWrite("add_section", { preset: "sec-features" }, h.ctx({ plan: afterStep(plan, h.ast()), page: "Home" }));
+  const where = next.ok ? (next.result as { view?: string }).view : "";
+  assert.equal(where, "Features", "a finished page stops taking sections");
+});
+
+await t("add_section refuses a page name that is not a screen, instead of hiding the section", () => {
+  const h = canvas();
+  runWrite("plan_pages", { pages: ["Home", "Pricing"] }, h.ctx());
+  const bad = runWrite("add_section", { preset: "Hero", view: "Priceing" }, h.ctx());
+  assert.equal(bad.ok, false);
+  assert.match(String(!bad.ok && bad.error), /no page named Priceing/);
+  const cased = runWrite("add_section", { preset: "Hero", view: "pricing" }, h.ctx());
+  assert.equal(cased.ok, true);
+  assert.equal(cased.ok ? (cased.result as { view?: string }).view : "", "Pricing", "the case is folded onto the real screen");
+});
+
+await t("a page is done on its content, not on the model saying so", () => {
+  const h = canvas();
+  runWrite("plan_pages", { pages: ["Pricing"] }, h.ctx());
+  const empty = pageFilled(h.ast(), "Pricing");
+  assert.equal(empty.ok, false);
+  assert.match(String(empty.reason), /empty/);
+  runWrite("add_section", { preset: "Hero", view: "Pricing" }, h.ctx());
+  const thin = pageFilled(h.ast(), "Pricing");
+  assert.equal(thin.ok, false, "one section with a few blocks is not a page");
+  runWrite("add_section", { preset: "sec-features", view: "Pricing" }, h.ctx());
+  runWrite("add_section", { preset: "sec-footer", view: "Pricing" }, h.ctx());
+  const full = pageFilled(h.ast(), "Pricing");
+  assert.equal(full.ok, true, `three sections and ${full.blocks} blocks is a page`);
+});
+
+await t("one page cannot eat the budget: a stuck page gives way to the next open one", () => {
+  const h = canvas();
+  runWrite("plan_pages", { pages: ["Home", "Features"] }, h.ctx());
+  let plan = startPlan(["Home", "Features"]);
+  for (let i = 0; i < PAGE_STEP_BUDGET; i++) plan = afterStep(plan, h.ast());
+  assert.equal(plan.target, "Features", "after its share of calls, the target moves on");
+  assert.equal(plan.stepsOnTarget, 0);
+});
+
+await t("a pass that ends with open pages runs another pass, then ends as unfinished", () => {
+  const h = canvas();
+  runWrite("plan_pages", { pages: ["Home", "Pricing", "Contact"] }, h.ctx());
+  const plan = startPlan(["Home", "Pricing", "Contact"]);
+  const first = passEnd(plan, h.ast());
+  assert.equal(first.end, "another-pass");
+  assert.match(first.end === "another-pass" ? first.reminder : "", /Pricing/);
+  assert.match(first.end === "another-pass" ? first.reminder : "", /Contact/);
+  const spent = { ...plan, passes: MAX_EXTRA_PASSES };
+  const last = passEnd(spent, h.ast());
+  assert.equal(last.end, "unfinished");
+  assert.match(last.end === "unfinished" ? last.message : "", /Pricing \(0 sections, 0 blocks\)/);
+});
+
+await t("the budget for a pass is a page's own steps, and grows with the pages still open", () => {
+  const h = canvas();
+  runWrite("plan_pages", { pages: ["Home", "Features", "Pricing", "Contact"] }, h.ctx());
+  const plan = startPlan(["Home", "Features", "Pricing", "Contact"]);
+  assert.equal(passBudget(plan, h.ast()), PAGE_STEP_BUDGET * 4 + 4);
+  assert.ok(passBudget(plan, h.ast()) > 10, "more than the single ceiling the run used to have");
+});
+
+
+await t("a plan made during the first pass gates that same pass, and the next one finishes it", async () => {
+  const h = canvas();
+  const wire: WireMessage[] = [{ role: "user", text: "build a two page site" }];
+  let plan: PlanRun | undefined;
+  let passes = 0;
+  const result = await runWithPlan({
+    plan: () => plan,
+    setPlan: (p) => {
+      plan = p;
+    },
+    tree: () => h.ast(),
+    wire,
+    turn: async (maxSteps?: number) => {
+      passes += 1;
+      if (passes === 1) {
+        assert.equal(maxSteps, undefined, "no plan yet, so the turn keeps its own ceiling");
+        runWrite("plan_pages", { pages: ["Home", "Features"] }, h.ctx());
+        plan = startPlan(["Home", "Features"]);
+        runWrite("add_section", { preset: "sec-hero", view: "Home" }, h.ctx({ plan }));
+        return { end: "completed", stepsRun: 1, toolFailures: 0 };
+      }
+      assert.equal(maxSteps, PAGE_STEP_BUDGET * 2 + 4, "the second pass is budgeted by the pages still open");
+      for (const page of ["Home", "Features"]) {
+        for (const preset of ["sec-hero", "sec-features"]) runWrite("add_section", { preset, view: page }, h.ctx({ plan }));
+      }
+      return { end: "completed", stepsRun: 4, toolFailures: 0 };
+    },
+  });
+  assert.equal(result.passes, 1, "one extra pass");
+  assert.equal(result.outcome.end, "completed", "and it ends finished, not on the ceiling");
+  assert.equal(pageFilled(h.ast(), "Home").ok, true);
+  assert.equal(pageFilled(h.ast(), "Features").ok, true);
+  assert.ok(wire.some((m) => m.role === "user" && m.text.includes("The run is not finished")), "the extra pass is asked for in words");
+});
+
+await t("a stop is a stop: an open page does not start another pass", async () => {
+  const h = canvas();
+  runWrite("plan_pages", { pages: ["Home", "Pricing"] }, h.ctx());
+  const plan = startPlan(["Home", "Pricing"]);
+  const result = await runWithPlan({
+    plan: () => plan,
+    setPlan: () => undefined,
+    tree: () => h.ast(),
+    wire: [],
+    turn: async () => ({ end: "cancelled", stepsRun: 1, toolFailures: 0 }),
+  });
+  assert.equal(result.passes, 0);
+  assert.equal(result.outcome.end, "cancelled");
 });
 
 console.log(`\n${passed} checks passed`);
