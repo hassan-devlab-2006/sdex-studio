@@ -491,6 +491,7 @@ export function Canvas({
                       type="button"
                       data-testid={`project-menu-${project.id}`}
                       aria-label={`${project.name} menu`}
+                      title={`${project.name}: rename, duplicate, delete`}
                       aria-expanded={menuFor === project.id}
                       onClick={(e) => { e.stopPropagation(); setMenuFor((cur) => (cur === project.id ? null : project.id)); setRenameDraft(null); }}
                       className="flex h-[22px] w-[24px] items-center justify-center rounded-[var(--radius-sm)] border border-transparent text-[color:var(--fg-3)] hover:border-[color:var(--line-2)] hover:text-[color:var(--fg-1)]"

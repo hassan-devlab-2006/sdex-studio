@@ -421,6 +421,7 @@ export function ControlsPanel({
               <label className="flex h-[26px] items-center gap-2 px-1">
                 <span className="flex-1 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">Corner roundness</span>
                 <input
+                  aria-label="Corner roundness"
                   value={theme.radius}
                   onChange={(event) => onThemeChange("radius", event.target.value)}
                   className="h-[22px] w-[58px] rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] px-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)]"
