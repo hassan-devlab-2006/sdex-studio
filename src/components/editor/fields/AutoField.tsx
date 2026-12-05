@@ -160,7 +160,7 @@ function Control({ spec, value, onChange, mixed }: { spec: FieldSpec; value: str
           aria-label={spec.label}
           value={value}
           rows={spec.rows ?? 3}
-          placeholder={spec.placeholder}
+          placeholder={placeholder}
           onChange={(event) => set(event.target.value)}
           className="w-full resize-none rounded-[5px] border border-[color:var(--line-1)] bg-[var(--bg-1)] px-1.5 py-1 text-[length:var(--text-sm)] leading-relaxed text-[color:var(--fg-1)] outline-none transition-colors duration-[var(--motion-hover)] hover:border-[var(--bg-hover)] focus:border-[color:var(--accent)]"
         />
@@ -171,7 +171,7 @@ function Control({ spec, value, onChange, mixed }: { spec: FieldSpec; value: str
         <LengthInput
           ariaLabel={spec.label}
           value={value}
-          placeholder={spec.placeholder}
+          placeholder={placeholder}
           step={spec.step}
           min={spec.min}
           max={spec.max}
@@ -180,14 +180,17 @@ function Control({ spec, value, onChange, mixed }: { spec: FieldSpec; value: str
         />
       );
     case "color":
+      // A mixed colour has no swatch to show: the row says so instead of showing one block's colour.
+      if (mixed) return <div className="flex h-[26px] items-center rounded-[5px] border border-dashed border-[color:var(--line-2)] px-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-4)]">Mixed</div>;
       return <ColorInput ariaLabel={spec.label} value={value} onChange={set} />;
     case "select":
       return (
-        <Select value={value || "__none"} onValueChange={(next) => set(next === "__none" ? "" : next)}>
+        <Select value={mixed ? "__mixed" : value || "__none"} onValueChange={(next) => set(next === "__none" || next === "__mixed" ? "" : next)}>
           <SelectTrigger aria-label={spec.label} className="h-[26px] rounded-[5px] text-[length:var(--text-sm)]">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
+            {mixed && <SelectItem value="__mixed">Mixed</SelectItem>}
             {spec.options.map((option) => (
               <SelectItem key={option.value || "__empty"} value={option.value || "__none"}>
                 {option.label}
@@ -223,6 +226,7 @@ function Control({ spec, value, onChange, mixed }: { spec: FieldSpec; value: str
         </div>
       );
     case "slider": {
+      if (mixed) return <div className="flex h-[26px] items-center rounded-[5px] border border-dashed border-[color:var(--line-2)] px-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-4)]">Mixed</div>;
       const n = Number(value);
       const v = Number.isFinite(n) && value.trim() !== "" ? n : spec.fallback ?? 1;
       return (
