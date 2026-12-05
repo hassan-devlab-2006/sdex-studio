@@ -151,6 +151,15 @@ export default function Editor() {
   const [pricingOpen, setPricingOpen] = useState(false);
   /** The in-product chat, docked on the right. Nothing behind it is connected yet. */
   const [chatOpen, setChatOpen] = useState(false);
+  /** Below this the canvas is too narrow to lose a column: the chat floats over it instead. */
+  const [roomForChat, setRoomForChat] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1600px)");
+    const read = () => setRoomForChat(mq.matches);
+    read();
+    mq.addEventListener("change", read);
+    return () => mq.removeEventListener("change", read);
+  }, []);
   /**
    * A cross-project change waits here until its migration report is confirmed: the plans, the
    * wording, and the one commit that writes them. Nothing touches the document before that.
@@ -1522,7 +1531,7 @@ export default function Editor() {
       <LiveAgentBadge />
       {!mobile && <CrewBar projectId={activeProject.id} />}
       <AgentSync projects={projects} onPull={pullFromApi} />
-      <div className="flex min-h-0 flex-1" style={{ ["--rail-w" as string]: railCollapsed ? "60px" : "76px" } as React.CSSProperties}>
+      <div className="relative flex min-h-0 flex-1" style={{ ["--rail-w" as string]: railCollapsed ? "60px" : "76px" } as React.CSSProperties}>
         {!mobile && <Rail
           collapsed={railCollapsed}
           onToggle={() => setRailCollapsed((v) => { try { window.localStorage.setItem("sdex.rail.collapsed", v ? "0" : "1"); } catch { /* ignore */ } return !v; })}
@@ -1759,6 +1768,7 @@ export default function Editor() {
           <AgentChat
             agentName={crew[0]?.name ?? "Agent"}
             agentKind={crew[0] ? (crew[0].kind === "claude" ? "Anthropic" : crew[0].kind === "chatgpt" ? "OpenAI" : "Any agent") : "Not connected"}
+            floating={!roomForChat}
             context={{ projectId: activeProject.id, projectName: activeProject.name, page: String(activeProject.ast.props.view0 ?? "") || "Home" }}
             onClose={() => setChatOpen(false)}
           />

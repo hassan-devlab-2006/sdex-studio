@@ -24,6 +24,8 @@ type Props = {
   agentKind: string;
   /** What the agent is looking at, sent with every turn. The selection is read live below. */
   context: { projectId: string; projectName: string; page: string };
+  /** Too narrow to give the pane its own column: it floats over the canvas instead of squeezing it. */
+  floating?: boolean;
   onClose: () => void;
 };
 
@@ -67,12 +69,20 @@ function ToolCard({ call }: { call: ToolCall }) {
   );
 }
 
-export function AgentChat({ agentName, agentKind, context, onClose }: Props) {
+export function AgentChat({ agentName, agentKind, context, floating = false, onClose }: Props) {
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const provider = providerRegistry.get();
+  /**
+   * In a development build only, the registry is reachable from the page so a probe can drive the
+   * streaming and tool-call display with a stub. `process.env.NODE_ENV` is compiled to a constant,
+   * so this branch does not exist in a production bundle and nothing can register a provider there.
+   */
+  if (process.env.NODE_ENV !== "production" && typeof window !== "undefined") {
+    (window as unknown as { __forgeProviders?: typeof providerRegistry }).__forgeProviders = providerRegistry;
+  }
   const selection = useSelectionIds(context.projectId);
 
   // The newest line is the one being written, so the list stays with it.
@@ -108,7 +118,12 @@ export function AgentChat({ agentName, agentKind, context, onClose }: Props) {
     setBusy(true);
     const onEvent = (event: StreamEvent) => {
       if (event.type === "text") patchTurn(reply.id, (t) => ({ ...t, text: t.text + event.delta }));
-      else if (event.type === "tool-start") patchTool(reply.id, event.call.id, () => ({ id: event.call.id, name: event.call.name, input: event.call.input, state: "running" }));
+      else if (event.type === "tool-start")
+        patchTurn(reply.id, (t) => {
+          const tools = t.tools ?? [];
+          if (tools.some((c) => c.id === event.call.id)) return t;
+          return { ...t, tools: [...tools, { id: event.call.id, name: event.call.name, input: event.call.input, state: "running" }] };
+        });
       else if (event.type === "tool-result") patchTool(reply.id, event.id, (c) => ({ ...c, state: event.error ? "error" : "done", result: event.result, error: event.error }));
       else if (event.type === "error") patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: event.message }));
       else if (event.type === "done") patchTurn(reply.id, (t) => ({ ...t, streaming: false }));
@@ -125,7 +140,13 @@ export function AgentChat({ agentName, agentKind, context, onClose }: Props) {
 
   const what = `${context.projectName} · ${context.page}`;
   return (
-    <aside aria-label="Agent chat" data-testid="agent-chat" className="flex h-full w-[360px] flex-none flex-col border-l border-[color:var(--line-2)] bg-[var(--bg-1)]">
+    <aside
+      aria-label="Agent chat"
+      data-testid="agent-chat"
+      className={`flex w-[360px] flex-none flex-col ${floating ? "" : "h-full"} border-l border-[color:var(--line-2)] bg-[var(--bg-1)] ${
+        floating ? "absolute bottom-0 right-0 top-[44px] z-30 shadow-[-20px_0_50px_rgba(0,0,0,0.45)]" : ""
+      }`}
+    >
       <div className="flex h-9 flex-none items-center gap-2 border-b border-[color:var(--line-2)] px-3" data-testid="chat-header">
         <span aria-hidden className={`h-[7px] w-[7px] flex-none rounded-full ${provider ? "bg-[#3f9f6f]" : "bg-[var(--fg-3)]"}`} />
         <span className="truncate text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-1)]">{agentName}</span>
