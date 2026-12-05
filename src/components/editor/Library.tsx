@@ -411,16 +411,18 @@ export function Library({
                     tabIndex={0}
                     onKeyDown={(e) => { if (e.key === "Enter") setOpenTemplateId(template.id); }}
                     onClick={() => setOpenTemplateId(template.id)}
-                    className={`flex cursor-pointer flex-col overflow-hidden rounded-[var(--radius-md)] border bg-[var(--bg-2)] text-left ${
-                      active ? "border-[color:var(--line-3)]" : "border-[color:var(--line-1)] hover:border-[color:var(--line-2)]"
+                    className={`group flex cursor-pointer flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--bg-3)] text-left transition-[border-color,box-shadow,transform] duration-150 ${
+                      active
+                        ? "border-[color:var(--accent)] shadow-[0_0_0_1px_var(--accent),0_10px_28px_rgba(0,0,0,0.45)]"
+                        : "border-[color:var(--line-2)] hover:-translate-y-[1px] hover:border-[color:var(--line-3)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.4)]"
                     }`}
                   >
-                    <span className="block w-full overflow-hidden border-b border-[color:var(--line-1)]">
+                    <span className="block w-full overflow-hidden border-b border-[color:var(--line-2)] bg-[var(--bg-2)]">
                       <TemplateThumb id={template.id} width={320} height={186} scale={0.42} />
                     </span>
-                    <span className="flex items-center justify-between px-2.5 py-2">
-                      <span className="text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{template.name}</span>
-                      <span className="text-[length:var(--text-xs)] uppercase tracking-[0.1em] text-[color:var(--fg-3)]">
+                    <span className="flex items-baseline justify-between gap-2 px-3 py-2.5">
+                      <span className="truncate text-[length:var(--text-lg)] font-medium text-[color:var(--fg-1)]">{template.name}</span>
+                      <span className="flex-none text-[length:var(--text-xs)] uppercase tracking-[0.1em] text-[color:var(--fg-3)]">
                         {template.archetype}
                       </span>
                     </span>
