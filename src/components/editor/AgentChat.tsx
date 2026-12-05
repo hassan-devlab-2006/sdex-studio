@@ -172,6 +172,11 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
     abortRef.current?.abort();
   }
 
+  // The tool context is read fresh at every step: a run that creates a project must edit the new
+  // one on its next call, not the project that was open when the person pressed send.
+  const contextRef = useRef(toolContext);
+  contextRef.current = toolContext;
+
   function patchTurn(id: string, patch: (turn: ChatTurn) => ChatTurn) {
     setTurns((prev) => prev.map((t) => (t.id === id ? patch(t) : t)));
   }
@@ -240,7 +245,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
               // Built fresh each step: after a write the tree the model should see is the new one.
               // Over the budget, buildContext sends the outline and says so instead of the whole tree.
               ...(() => {
-                const built = buildContext(toolContext(), `${window.innerWidth}x${window.innerHeight}`);
+                const built = buildContext(contextRef.current(), `${window.innerWidth}x${window.innerHeight}`);
                 return { tree: built.text, treeMode: built.mode, treeTokens: built.tokens };
               })(),
             },
@@ -253,7 +258,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
           },
         );
         if (controller.signal.aborted || !calls.length) break;
-        const ctx = toolContext();
+        const ctx = contextRef.current();
         wire.push({
           role: "assistant",
           text: "",

@@ -184,6 +184,10 @@ export default function Editor() {
   useEffect(() => { try { if (window.localStorage.getItem("sdex.library.open") === "0") setLibOpen(false); if (window.localStorage.getItem("sdex.rail.collapsed") === "1") setRailCollapsed(true); } catch { /* ignore */ } }, []);
   const toggleLib = () => setLibOpen((v) => { const n = !v; try { window.localStorage.setItem("sdex.library.open", n ? "1" : "0"); } catch { /* ignore */ } return n; });
   const [activeProjectId, setActiveProjectId] = useState<string>("proj_dashboard");
+
+  // The tool context is built once per render, but a run can create a project and then edit it in
+  // the same turn, so the commit path reads the open project from a ref instead of a closure.
+  const liveActiveId = useRef<string>(activeProjectId);
   const [device, setDevice] = useState<Device>("desktop");
   const [zoom, setZoom] = useState(1);
   const [exportOpen, setExportOpen] = useState(false);
@@ -481,6 +485,10 @@ export default function Editor() {
   useEffect(() => {
     liveProjects.current = projects;
   }, [projects]);
+
+  useEffect(() => {
+    liveActiveId.current = activeProjectId;
+  }, [activeProjectId]);
 
   /**
    * A change only makes the document dirty. Nothing claims to be saved until storage has
@@ -1781,6 +1789,7 @@ export default function Editor() {
                   try {
                     const project = blankSkeleton(name.slice(0, 60) || `Untitled ${liveProjects.current.length + 1}`, liveProjects.current.length + 1, liveProjects.current.map((p) => p.id));
                     commit([...liveProjects.current, project]);
+                    liveActiveId.current = project.id;
                     openProject(project.id);
                     selectionStore.select(project.id, project.ast.id);
                     flash("Agent · New project");
@@ -1790,7 +1799,7 @@ export default function Editor() {
                   }
                 },
                 commit: (label, change) => {
-                  const current = liveProjects.current.find((p) => p.id === activeProjectId);
+                  const current = liveProjects.current.find((p) => p.id === liveActiveId.current) ?? liveProjects.current[0];
                   if (!current) return { ok: false as const, error: "the open project is gone" };
                   const next = change(current.ast);
                   if ("error" in next) return { ok: false as const, error: next.error };
