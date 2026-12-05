@@ -1777,6 +1777,18 @@ export default function Editor() {
                 revision: history.past.length + history.future.length,
                 // An agent intent goes through the same commit as a button press: one history entry,
                 // one undo step, and the status bar treats it as an unsaved change like any other.
+                newProject: (name) => {
+                  try {
+                    const project = blankSkeleton(name.slice(0, 60) || `Untitled ${liveProjects.current.length + 1}`, liveProjects.current.length + 1, liveProjects.current.map((p) => p.id));
+                    commit([...liveProjects.current, project]);
+                    openProject(project.id);
+                    selectionStore.select(project.id, project.ast.id);
+                    flash("Agent · New project");
+                    return { ok: true as const, id: project.id, name: project.name };
+                  } catch (error) {
+                    return { ok: false as const, error: error instanceof Error ? error.message : "the project could not be created" };
+                  }
+                },
                 commit: (label, change) => {
                   const current = liveProjects.current.find((p) => p.id === activeProjectId);
                   if (!current) return { ok: false as const, error: "the open project is gone" };

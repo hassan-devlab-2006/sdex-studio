@@ -23,6 +23,8 @@ export type ToolContext = {
   revision: number;
   /** One intent, applied through the editor's own command path: one commit, one undo step. */
   commit: (label: string, change: (ast: ForgeNode) => ForgeNode | { error: string }) => { ok: true } | { ok: false; error: string };
+  /** A new project, opened and ready. The agent needs a clean document, not somebody's template. */
+  newProject: (name: string) => { ok: true; id: string; name: string } | { ok: false; error: string };
   select: (ids: string[]) => void;
 };
 

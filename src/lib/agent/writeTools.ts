@@ -50,6 +50,12 @@ export const WRITE_TOOLS: ToolDef[] = [
     parameters: obj({ node_ids: { type: "array", items: { type: "string" } } }, ["node_ids"]),
   },
   {
+    name: "create_project",
+    description:
+      "Start a new empty project and open it. Use this before building anything for a fresh brief, instead of building on top of whatever project happens to be open.",
+    parameters: obj({ name: { type: "string" } }, ["name"]),
+  },
+  {
     name: "add_section",
     description:
       "Add a ready-made section to the page: navbar, hero, features, pricing, testimonials, faq, cta, footer, contact form, gallery, stats, team, newsletter, logo cloud, login card, product card. Pass the preset id (for example sec-hero) or its label (Hero). Sections land at the top level of the page unless you give a parent id.",
@@ -226,6 +232,13 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
       });
       return done.ok ? { ok: true, revision: rev + 1, result: { moved: ids, into: parentId } } : { ok: false, error: done.error, revision: rev };
     }
+    case "create_project": {
+      const name = typeof args.name === "string" ? args.name.trim().slice(0, 60) : "";
+      if (!name) return { ok: false, error: "name is required", revision: rev };
+      const made = ctx.newProject(name);
+      if (!made.ok) return { ok: false, error: made.error, revision: rev };
+      return { ok: true, revision: rev + 1, result: { project: made.id, name: made.name, empty: true } };
+    }
     case "add_section": {
       const wanted = typeof args.preset === "string" ? args.preset.trim().toLowerCase() : "";
       const preset = PRESETS.find((p) => p.id.toLowerCase() === wanted) ?? PRESETS.find((p) => p.label.toLowerCase() === wanted);
@@ -259,7 +272,8 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
       };
       let made = false;
       const done = ctx.commit("Added a page", (ast) => {
-        if (screens(ast).includes(name)) return { error: `a screen named ${name} already exists` };
+        const have = screens(ast);
+        if (have.includes(name)) return { error: `a screen named ${name} already exists. The screens on this project are: ${have.join(", ")}. Use a name that is not in that list, or add content to the existing one.` };
         made = true;
         return { ...ast, children: [...ast.children, node] };
       });
