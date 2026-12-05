@@ -16,16 +16,25 @@ const plural = (n: number, one: string, more = `${one}s`) => `${n} ${n === 1 ? o
 export function MigrationReport({
   a,
   b,
+  mode = "swap",
   onApply,
   onCancel,
 }: {
   a: MigrationSide;
-  b: MigrationSide;
+  b?: MigrationSide;
+  mode?: "swap" | "move" | "copy";
   onApply: () => void;
   onCancel: () => void;
 }) {
-  const totalMissing = a.report.cannotCarry.length + b.report.cannotCarry.length;
-  const totalChanges = a.report.tokens.matched.length + b.report.tokens.matched.length + a.report.fonts.length + b.report.fonts.length;
+  const sentence =
+    mode === "swap" && b
+      ? `${a.part} in ${a.project} changes places with ${b.part} in ${b.project}.`
+      : mode === "copy"
+        ? `${a.part} is copied into ${a.project}. The original stays where it is.`
+        : `${a.part} moves into ${a.project}.`;
+  const sides = b ? [a, b] : [a];
+  const totalMissing = sides.reduce((n, s) => n + s.report.cannotCarry.length, 0);
+  const totalChanges = sides.reduce((n, s) => n + s.report.tokens.matched.length + s.report.fonts.length, 0);
   return (
     <div className="fixed inset-0 z-[140] flex items-center justify-center bg-black/65 p-6" role="dialog" aria-label="Migration report" data-testid="migration-report">
       <div className="flex max-h-full w-[660px] flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--bg-hover)] bg-[var(--bg-1)] shadow-[0_30px_80px_rgba(0,0,0,0.7)]">
@@ -33,7 +42,7 @@ export function MigrationReport({
           <div className="min-w-0">
             <h2 className="text-[length:var(--text-xl)] font-semibold tracking-[-0.01em] text-[color:var(--fg-1)]">Migration report</h2>
             <p className="mt-1 text-[length:var(--text-md)] leading-snug text-[color:var(--fg-3)]">
-              {a.part} in {a.project} changes places with {b.part} in {b.project}. Nothing is saved until you confirm.
+              {sentence} Nothing is saved until you confirm.
             </p>
           </div>
           <button type="button" onClick={onCancel} aria-label="Close" className="ml-auto flex h-[28px] w-[28px] flex-none items-center justify-center rounded-[var(--radius-md)] text-[color:var(--fg-3)] hover:bg-[var(--bg-4)] hover:text-white">×</button>
@@ -42,7 +51,7 @@ export function MigrationReport({
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
           <div className="mb-4 flex flex-wrap gap-2">
             <Badge testid="mr-carried" tone="ok">
-              {plural(a.report.carried.nodes + b.report.carried.nodes, "node")} carried with children and props
+              {plural(sides.reduce((n, s) => n + s.report.carried.nodes, 0), "node")} carried with children and props
             </Badge>
             <Badge testid="mr-changes" tone={totalChanges ? "warn" : "ok"}>
               {totalChanges ? `${plural(totalChanges, "look")} changed to fit the other project` : "looks already match"}
@@ -53,7 +62,7 @@ export function MigrationReport({
           </div>
 
           <Side title={`Into ${a.project}`} side={a} />
-          <Side title={`Back into ${b.project}`} side={b} />
+          {b && <Side title={`Back into ${b.project}`} side={b} />}
         </div>
 
         <footer className="flex flex-none items-center gap-2 border-t border-[color:var(--line-1)] bg-[var(--bg-2)] px-5 py-3">
@@ -62,7 +71,7 @@ export function MigrationReport({
             Cancel
           </button>
           <button type="button" onClick={onApply} data-testid="migration-apply" className="h-[34px] rounded-[var(--radius-md)] bg-[var(--fg-1)] px-4 text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)] hover:bg-white">
-            Swap them
+            {mode === "swap" ? "Swap them" : mode === "copy" ? "Copy it" : "Move it"}
           </button>
         </footer>
       </div>

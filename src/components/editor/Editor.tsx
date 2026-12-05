@@ -6,7 +6,6 @@ import { projectsKey } from "@/lib/session";
 import { loadProjects, saveProjects, type SaveState } from "@/lib/persist";
 import { dedupeProjectIds, newProjectId } from "@/lib/projects";
 import type { Device, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
-import type { SwapReport } from "@/lib/ast/swap";
 import { uid } from "@/lib/ast/types";
 import { groupNodes, isGroupNode, ungroupNode } from "@/lib/ast/group";
 import { seedProjects } from "@/lib/ast/seed";
@@ -35,8 +34,8 @@ import {
 import { buildPreset } from "@/lib/ast/library";
 import { FORGE_BUILD } from "@/lib/build";
 import { DEFAULT_THEME, retheme, retokenProject, themeOf, type ForgeTheme } from "@/lib/ast/theme";
-import { carriedLine, planSwap, swapInTree, reportLine } from "@/lib/ast/swap";
-import { MigrationReport } from "./MigrationReport";
+import { carriedLine, combineReports, planSwap, swapInTree, reportLine, type SwapReport } from "@/lib/ast/swap";
+import { MigrationReport, type MigrationSide } from "./MigrationReport";
 import { ControlsPanel } from "./ControlsPanel";
 import { Canvas } from "./Canvas";
 import { PropertiesPanel } from "./PropertiesPanel";
@@ -136,12 +135,14 @@ export default function Editor() {
   const [agentsOpen, setAgentsOpen] = useState(false);
   useEffect(() => { const h = () => { setLibraryOpen(false); setAgentsOpen(true); }; window.addEventListener("forge-open-agents", h); return () => window.removeEventListener("forge-open-agents", h); }, []);
   const [pricingOpen, setPricingOpen] = useState(false);
-  /** A cross-project swap waits here until its migration report is confirmed. */
-  const [pendingSwap, setPendingSwap] = useState<null | {
-    sourceProjectId: string; sourceProject: string; sourceNodeId: string; sourcePart: string;
-    targetProjectId: string; targetProject: string; targetNodeId: string; targetPart: string;
-    intoTarget: { node: ForgeNode; report: SwapReport };
-    intoSource: { node: ForgeNode; report: SwapReport };
+  /**
+   * A cross-project change waits here until its migration report is confirmed: the plans, the
+   * wording, and the one commit that writes them. Nothing touches the document before that.
+   */
+  const [pendingMigration, setPendingMigration] = useState<null | {
+    mode: "swap" | "move" | "copy";
+    sides: MigrationSide[];
+    apply: () => void;
   }>(null);
   const phone = usePhoneGate();
   // Phones get the real mobile layout (bottom bar + sheets) instead of a 1280px desktop squeezed into 390px.
@@ -231,7 +232,9 @@ export default function Editor() {
   };
   const [pickFor, setPickFor] = useState<string | null>(null);
   const [leaveAsk, setLeaveAsk] = useState<null | "project" | "template">(null);
-  const [history, setHistory] = useState<{ past: ForgeProject[][]; future: ForgeProject[][] }>({
+  /** Each snapshot keeps the project that was being edited, so undo goes back to it, not just to its tree. */
+  type Snapshot = { projects: ForgeProject[]; activeProjectId: string };
+  const [history, setHistory] = useState<{ past: Snapshot[]; future: Snapshot[] }>({
     past: [],
     future: [],
   });
@@ -322,7 +325,7 @@ export default function Editor() {
   }
 
   function commit(next: ForgeProject[]) {
-    setHistory((prev) => ({ past: [...prev.past.slice(-49), projects], future: [] }));
+    setHistory((prev) => ({ past: [...prev.past.slice(-49), { projects, activeProjectId }], future: [] }));
     setProjects(next);
     markDirty();
   }
@@ -342,17 +345,19 @@ export default function Editor() {
   function undo() {
     if (!history.past.length) return;
     const previous = history.past[history.past.length - 1];
-    setHistory({ past: history.past.slice(0, -1), future: [projects, ...history.future] });
-    setProjects(previous);
-    scheduleSave(previous);
+    setHistory({ past: history.past.slice(0, -1), future: [{ projects, activeProjectId }, ...history.future] });
+    setProjects(previous.projects);
+    setActiveProjectId(previous.activeProjectId);
+    scheduleSave(previous.projects);
   }
 
   function redo() {
     if (!history.future.length) return;
     const next = history.future[0];
-    setHistory({ past: [...history.past, projects], future: history.future.slice(1) });
-    setProjects(next);
-    scheduleSave(next);
+    setHistory({ past: [...history.past, { projects, activeProjectId }], future: history.future.slice(1) });
+    setProjects(next.projects);
+    setActiveProjectId(next.activeProjectId);
+    scheduleSave(next.projects);
   }
 
   function withSelection(mutate: (project: ForgeProject, nodeId: string) => ForgeNode) {
@@ -680,14 +685,26 @@ export default function Editor() {
           if (!copying && project.id === donor.id) return { ...project, ast: sourceAst };
           return project;
         });
-        commit(next);
-        setSelection({ projectId: targetProject.id, nodeId: inserted[0].id });
-        setMulti(inserted.map((node) => node.id));
-        setActiveProjectId(targetProject.id);
-        dragStore.end();
         const verb = copying ? "Copied" : "Moved";
         const carried = carriedLine(plans);
-        flash(`${verb} ${inserted.length} blocks to ${targetProject.name}${carried ? `. ${carried}` : ""}`);
+        const write = () => {
+          commit(next);
+          setSelection({ projectId: targetProject.id, nodeId: inserted[0].id });
+          setMulti(inserted.map((node) => node.id));
+          setActiveProjectId(targetProject.id);
+          flash(`${verb} ${inserted.length} blocks to ${targetProject.name}${carried ? `. ${carried}` : ""}`);
+        };
+        dragStore.end();
+        // Across projects the report comes first: the same contract a swap gets.
+        if (crossProject && plans.length) {
+          setPendingMigration({
+            mode: copying ? "copy" : "move",
+            sides: [{ project: targetProject.name, part: `${inserted.length} blocks`, report: combineReports(plans) }],
+            apply: write,
+          });
+          return;
+        }
+        write();
         return;
       }
       // A multi-selection with nothing left to carry (stale ids) must not fall through and copy the
@@ -721,10 +738,23 @@ export default function Editor() {
         const intoTarget = planSwap(sn, sp.ast, targetProject.ast);
         const intoSource = planSwap(targetNode, targetProject.ast, sp.ast);
         dragStore.end();
-        setPendingSwap({
-          sourceProjectId: sp.id, sourceProject: sp.name, sourceNodeId: sn.id, sourcePart: sn.name,
-          targetProjectId: targetProject.id, targetProject: targetProject.name, targetNodeId: targetNode.id, targetPart: targetNode.name,
-          intoTarget, intoSource,
+        setPendingMigration({
+          mode: "swap",
+          sides: [
+            { project: targetProject.name, part: sn.name, report: intoTarget.report },
+            { project: sp.name, part: targetNode.name, report: intoSource.report },
+          ],
+          apply: () => {
+            const next = projects.map((project) =>
+              project.id === targetProject.id ? { ...project, ast: swapInTree(targetProject.ast, targetNode.id, intoTarget.node) }
+              : project.id === sp.id ? { ...project, ast: swapInTree(sp.ast, sn.id, intoSource.node) }
+              : project,
+            );
+            commit(next);
+            setSelection({ projectId: targetProject.id, nodeId: intoTarget.node.id });
+            setActiveProjectId(targetProject.id);
+            flash(`Swapped ${sn.name} with ${targetNode.name}. ${reportLine(intoTarget.report)}`);
+          },
         });
         return;
       }
@@ -753,11 +783,16 @@ export default function Editor() {
     if (!incoming) return;
     if (incoming.type === "Page") return;
     const fromElsewhere = Boolean(presetId || jsonPayload) || (source !== null && source.projectId !== projectId);
+    let carryReport: SwapReport | null = null;
     if (source && source.projectId !== projectId) {
       // A part dragged out of another project arrives native: colours, fonts and radius follow the
       // project it lands in, and anything that cannot come across is reported, not discovered later.
       const donor = projects.find((p) => p.id === source.projectId);
-      if (donor) incoming = planSwap(incoming, donor.ast, targetProject.ast).node;
+      if (donor) {
+        const plan = planSwap(incoming, donor.ast, targetProject.ast);
+        incoming = plan.node;
+        carryReport = plan.report;
+      }
     } else if (fromElsewhere) incoming = retheme(incoming, themeOf(targetProject));
     if (source && (source.nodeId === nodeId || findNode(incoming, nodeId))) return;
 
@@ -789,10 +824,6 @@ export default function Editor() {
       return ast === project.ast ? project : { ...project, ast };
     });
 
-    commit(next);
-    setSelection({ projectId, nodeId: inserted.id });
-    setActiveProjectId(projectId);
-    dragStore.end();
     // Inside one project the name is the same on both sides, so "to <project>" would say nothing:
     // the toast names the block and where it went instead.
     const sameProject = Boolean(source && source.projectId === projectId);
@@ -800,32 +831,37 @@ export default function Editor() {
       targetNode.type === "Page"
         ? ""
         : ` ${place === "before" ? "above" : place === "after" ? "below" : "into"} ${targetNode.name}`;
-    flash(
-      presetId
-        ? `${inserted.name} inserted`
-        : sameProject
-          ? `${moving ? "Moved" : "Copied"} ${inserted.name}${where}`
-          : `${moving ? "Moved" : "Copied"} ${inserted.name} to ${targetProject.name}`,
-    );
+    const write = () => {
+      commit(next);
+      setSelection({ projectId, nodeId: inserted.id });
+      setActiveProjectId(projectId);
+      flash(
+        presetId
+          ? `${inserted.name} inserted`
+          : sameProject
+            ? `${moving ? "Moved" : "Copied"} ${inserted.name}${where}`
+            : `${moving ? "Moved" : "Copied"} ${inserted.name} to ${targetProject.name}`,
+      );
+    };
+    dragStore.end();
+    // A part arriving from another project shows its migration report first, like a swap does.
+    if (carryReport && !sameProject && !presetId) {
+      setPendingMigration({
+        mode: moving ? "move" : "copy",
+        sides: [{ project: targetProject.name, part: inserted.name, report: carryReport }],
+        apply: write,
+      });
+      return;
+    }
+    write();
   }
 
-  /** Write a confirmed swap: both trees in one change, so one undo puts both back. */
-  function applyPendingSwap() {
-    const plan = pendingSwap;
-    if (!plan) return;
-    setPendingSwap(null);
-    const targetAst = swapInTree(projects.find((p) => p.id === plan.targetProjectId)?.ast ?? activeProject.ast, plan.targetNodeId, plan.intoTarget.node);
-    const sourceAst = swapInTree(projects.find((p) => p.id === plan.sourceProjectId)?.ast ?? activeProject.ast, plan.sourceNodeId, plan.intoSource.node);
-    commit(
-      projects.map((project) =>
-        project.id === plan.targetProjectId ? { ...project, ast: targetAst }
-        : project.id === plan.sourceProjectId ? { ...project, ast: sourceAst }
-        : project,
-      ),
-    );
-    setSelection({ projectId: plan.targetProjectId, nodeId: plan.intoTarget.node.id });
-    setActiveProjectId(plan.targetProjectId);
-    flash(`Swapped ${plan.sourcePart} with ${plan.targetPart}. ${reportLine(plan.intoTarget.report)}`);
+  /** Write a confirmed migration: one commit, so one undo puts every project back. */
+  function applyPendingMigration() {
+    const migration = pendingMigration;
+    if (!migration) return;
+    setPendingMigration(null);
+    migration.apply();
   }
 
   function dropOnFrame(projectId: string, dataTransfer: DataTransfer) {
@@ -1324,12 +1360,13 @@ export default function Editor() {
             </div>
           </div>
         )}
-        {pendingSwap && (
+        {pendingMigration && (
           <MigrationReport
-            a={{ project: pendingSwap.targetProject, part: pendingSwap.sourcePart, report: pendingSwap.intoTarget.report }}
-            b={{ project: pendingSwap.sourceProject, part: pendingSwap.targetPart, report: pendingSwap.intoSource.report }}
-            onApply={applyPendingSwap}
-            onCancel={() => setPendingSwap(null)}
+            a={pendingMigration.sides[0]}
+            b={pendingMigration.sides[1]}
+            mode={pendingMigration.mode}
+            onApply={applyPendingMigration}
+            onCancel={() => setPendingMigration(null)}
           />
         )}
         {settingsOpen && <SettingsScreen project={activeProject} onClose={() => setSettingsOpen(false)} onAgents={() => { setSettingsOpen(false); setAgentsOpen(true); }} />}

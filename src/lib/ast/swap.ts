@@ -266,6 +266,41 @@ export function swapInTree(root: ForgeNode, targetId: string, part: ForgeNode): 
   return { ...root, children: root.children.map((c) => swapInTree(c, targetId, part)) };
 }
 
+/** Fold several plans into one report, so a drag that carries many blocks reports once. */
+export function combineReports(reports: SwapReport[]): SwapReport {
+  const sum = (pick: (r: SwapReport) => number) => reports.reduce((n, r) => n + pick(r), 0);
+  const dedupe = <T,>(items: T[], key: (item: T) => string) => {
+    const seen = new Set<string>();
+    return items.filter((item) => (seen.has(key(item)) ? false : (seen.add(key(item)), true)));
+  };
+  return {
+    source: reports[0]?.source ?? { name: "", type: "", nodes: 0 },
+    target: reports[0]?.target ?? { name: "", type: "", nodes: 0 },
+    carried: {
+      nodes: sum((r) => r.carried.nodes),
+      props: sum((r) => r.carried.props),
+      responsiveRules: sum((r) => r.carried.responsiveRules),
+      assets: sum((r) => r.carried.assets),
+      interactions: sum((r) => r.carried.interactions),
+    },
+    tokens: {
+      matched: dedupe(reports.flatMap((r) => r.tokens.matched), (t) => `${t.from}-${t.to}`),
+      unmatched: dedupe(reports.flatMap((r) => r.tokens.unmatched), (t) => `${t.from}-${t.to}`),
+    },
+    props: {
+      compatible: sum((r) => r.props.compatible),
+      missingRequired: dedupe(reports.flatMap((r) => r.props.missingRequired), (p) => `${p.node}-${p.prop}`),
+    },
+    dependencies: {
+      resolved: dedupe(reports.flatMap((r) => r.dependencies.resolved), (d) => d.asset),
+      missing: dedupe(reports.flatMap((r) => r.dependencies.missing), (d) => d.asset),
+    },
+    cannotCarry: dedupe(reports.flatMap((r) => r.cannotCarry), (c) => c.what),
+    recoloredNodes: sum((r) => r.recoloredNodes),
+    fonts: dedupe(reports.flatMap((r) => r.fonts), (f) => `${f.from}-${f.to}`),
+  };
+}
+
 /** One line for a chat or a toast: the shape of the report in words. */
 export function reportLine(r: SwapReport): string {
   return carriedLine([r]);
