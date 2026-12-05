@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, memo, useCallback, useContext, useMemo, useRef, useState } from "react";
+import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Tree, type NodeRendererProps } from "react-arborist";
 import type { ForgeProject, ForgeNode, Selection } from "@/lib/ast/types";
 import { PRESETS } from "@/lib/ast/library";
@@ -133,6 +133,15 @@ export function ControlsPanel({
 
   const activeProject = projects.find((p) => p.id === activeProjectId) ?? projects[0];
   const needle = query.trim().toLowerCase();
+  /**
+   * The tree filters on a needle that settles, not on every keystroke: filtering and rebuilding a
+   * 2,500-node tree between two keypresses is what made typing stutter.
+   */
+  const [treeNeedle, setTreeNeedle] = useState("");
+  useEffect(() => {
+    const t = window.setTimeout(() => setTreeNeedle(needle), 140);
+    return () => window.clearTimeout(t);
+  }, [needle]);
 
   const pieces = useMemo(() => {
     const filtered = needle ? PRESETS.filter((p) => `${p.label} ${p.group}`.toLowerCase().includes(needle)) : PRESETS;
@@ -140,12 +149,12 @@ export function ControlsPanel({
   }, [needle]);
 
   const tree = useMemo(
-    () => (needle ? filterTree(activeProject.ast, needle) : activeProject.ast),
-    [activeProject.ast, needle],
+    () => (treeNeedle ? filterTree(activeProject.ast, treeNeedle) : activeProject.ast),
+    [activeProject.ast, treeNeedle],
   );
 
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
-  const layerData = useMemo(() => (tree ? [toLayerItem(tree, selectedSet)] : []), [tree, selectedSet]);
+  const layerData = useMemo(() => (tree ? [toLayerItem(tree)] : []), [tree]);
 
   /** One click selects, shift or ctrl/cmd adds or removes, exactly like a click on the canvas. */
   const pick = useCallback(
@@ -160,8 +169,10 @@ export function ControlsPanel({
     () => ({ start: (id: string) => onTreeDragStart(id), end: () => onTreeDragEnd() }),
     [onTreeDragStart, onTreeDragEnd],
   );
+  // The panel body scrolls, so the tree can be taller than the old 18-row box: 18 rows at 626 nodes
+  // meant scrolling a tiny window inside a panel that also scrolls.
   const treeHeight = useMemo(
-    () => Math.min(Math.max(countNodes(tree ?? activeProject.ast), 5), 18) * 26,
+    () => Math.min(Math.max(countNodes(tree ?? activeProject.ast), 5), 26) * 26,
     [tree, activeProject.ast],
   );
 
@@ -170,7 +181,7 @@ export function ControlsPanel({
     () => (needle ? THEME_COLOR_FIELDS.filter((f) => f.label.toLowerCase().includes(needle)) : THEME_COLOR_FIELDS),
     [needle],
   );
-  const treeMatches = needle && tree ? countNodes(tree) : 0;
+  const treeMatches = treeNeedle && tree ? countNodes(tree) : 0;
 
   return (
     <aside aria-label="Project controls" className="relative flex min-w-0 flex-col border-r border-[color:var(--line-2)] bg-[var(--bg-2)]" style={{ width }}>
@@ -317,8 +328,9 @@ export function ControlsPanel({
             {tree ? (
               <LayerPick.Provider value={pick}>
               <LayerDrag.Provider value={treeDrag}>
+              <LayerSelection.Provider value={selectedSet}>
               <Tree<LayerItem>
-                key={`${activeProject.id}:${needle}`}
+                key={`${activeProject.id}:${treeNeedle}`}
                 data={layerData}
                 idAccessor="id"
                 childrenAccessor="children"
@@ -357,6 +369,7 @@ export function ControlsPanel({
               >
                 {LayerNode}
               </Tree>
+              </LayerSelection.Provider>
               </LayerDrag.Provider>
               </LayerPick.Provider>
             ) : (
@@ -455,11 +468,18 @@ function filterTree(node: ForgeNode, needle: string): ForgeNode | null {
   return null;
 }
 
-type LayerItem = { id: string; name: string; type: string; selected: boolean; children: LayerItem[] };
+/**
+ * A row's data is the tree, not the selection: the selection is read from context, so picking a row
+ * does not rebuild every row's data. On a big document that was the difference between a click that
+ * felt instant and one that rebuilt thousands of objects before anything moved.
+ */
+type LayerItem = { id: string; name: string; type: string; children: LayerItem[] };
 
-function toLayerItem(node: ForgeNode, selected: Set<string>): LayerItem {
-  return { id: node.id, name: node.name, type: node.type, selected: selected.has(node.id), children: node.children.map((child) => toLayerItem(child, selected)) };
+function toLayerItem(node: ForgeNode): LayerItem {
+  return { id: node.id, name: node.name, type: node.type, children: node.children.map(toLayerItem) };
 }
+
+const LayerSelection = createContext<Set<string>>(new Set());
 
 /** How a layer row asks the panel to change the selection: the id, and whether a modifier was held. */
 const LayerPick = createContext<(id: string, additive: boolean) => void>(() => {});
@@ -475,7 +495,7 @@ function findById(root: ForgeNode, id: string): ForgeNode | null {
 }
 
 function LayerNode({ node, style, dragHandle }: NodeRendererProps<LayerItem>) {
-  const selected = node.data.selected;
+  const selected = useContext(LayerSelection).has(node.data.id);
   const pick = useContext(LayerPick);
   const treeDrag = useContext(LayerDrag);
   const icon = ELEMENTS[node.data.type]?.icon ?? "box";
