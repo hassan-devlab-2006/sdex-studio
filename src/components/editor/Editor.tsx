@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { projectsKey } from "@/lib/session";
 import { loadProjects, saveProjects, type SaveState } from "@/lib/persist";
+import { dedupeProjectIds, newProjectId } from "@/lib/projects";
 import type { Device, DragMode, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
 import { uid } from "@/lib/ast/types";
 import { seedProjects } from "@/lib/ast/seed";
@@ -68,7 +69,7 @@ function findByLabel(root: ForgeNode, label: string): ForgeNode | null {
   return null;
 }
 
-function blankSkeleton(name: string, _n: number): ForgeProject {
+function blankSkeleton(name: string, _n: number, existing: Iterable<string> = []): ForgeProject {
     const theme = DEFAULT_THEME;
     const page: ForgeNode = {
       id: uid("page"),
@@ -112,7 +113,7 @@ function blankSkeleton(name: string, _n: number): ForgeProject {
         },
       ],
     };
-  return { id: uid("proj"), name, ast: page, theme };
+  return { id: newProjectId(existing), name, ast: page, theme };
 }
 
 export default function Editor() {
@@ -162,7 +163,7 @@ export default function Editor() {
     const item = trash.find((t) => t.project.id === id); if (!item) return;
     const n = trash.filter((t) => t.project.id !== id); setTrash(n); saveTrash(n);
     const exists = projects.some((p) => p.id === id);
-    const proj = exists ? { ...item.project, id: uid("proj") } : item.project;
+    const proj = exists ? { ...item.project, id: newProjectId(projects.map((p) => p.id)) } : item.project;
     commit([...projects, proj]); openProject(proj.id); flash(`${proj.name} restored`);
   }
   const [versionsOpen, setVersionsOpen] = useState(false);
@@ -242,7 +243,18 @@ export default function Editor() {
           const clean = parsed
             .filter((x) => x && typeof x.id === "string" && x.ast && typeof x.ast === "object")
             .map((x) => sanitizeProject({ ...x, name: String(x.name ?? "Project").slice(0, 80) }));
-          if (clean.length) { next = clean; pristine.current = new Map(); }
+          if (clean.length) {
+            const repaired = dedupeProjectIds(clean);
+            next = repaired.projects;
+            pristine.current = new Map();
+            if (repaired.renamed.length) {
+              // Two projects shared one id, which is exactly how a save lands on the wrong project.
+              // Nothing is merged or dropped: the duplicates get ids of their own and the next save
+              // writes the repaired list, so the fix survives a reload.
+              setDirty(true);
+              flash(`Repaired ${repaired.renamed.length} duplicate project id${repaired.renamed.length === 1 ? "" : "s"}`);
+            }
+          }
         }
       } catch {
         /* ignore corrupt storage */
@@ -765,7 +777,7 @@ export default function Editor() {
     const theme = DEFAULT_THEME;
     let project: ForgeProject;
     if (item.kind === "template") {
-      project = { id: uid("proj"), name: item.name, ast: item.node };
+      project = { id: newProjectId(projects.map((p) => p.id)), name: item.name, ast: item.node };
     } else {
       const base = makeBlank(`${item.name}`);
       const section = base.ast.children[0];
@@ -794,8 +806,7 @@ export default function Editor() {
   }
 
   function makeBlank(name: string): ForgeProject {
-    const p = blankSkeleton(name, projects.length + 1);
-    return p;
+    return blankSkeleton(name, projects.length + 1, projects.map((p) => p.id));
   }
 
   function createProject() {
