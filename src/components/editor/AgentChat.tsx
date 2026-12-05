@@ -17,6 +17,7 @@ import { useEffect, useRef, useState } from "react";
 import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type StreamEvent, type ToolCall, type WireMessage } from "@/lib/agent/provider";
 import { buildContext, READ_TOOLS, runRead, type ToolContext } from "@/lib/agent/tools";
 import { RunLog } from "@/lib/agent/dispatcher";
+import { runTurn, type TurnOutcome } from "@/lib/agent/turn";
 import { postReport, REPORT_TOOL, type AgentNote } from "@/lib/agent/reports";
 import { WRITE_TOOLS, runWrite } from "@/lib/agent/writeTools";
 import { useSelectionIds } from "@/lib/editor/selectionStore";
@@ -247,91 +248,39 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
      * steps leaves everything already applied in place.
      */
     const wire: WireMessage[] = history.map((t) => ({ role: t.role, text: t.text }));
-    // A turn has a ceiling of ten steps. Hitting it is not a finish, so the turn has to say so
-    // instead of going quiet: a run that simply stops reads as the app being broken.
-    let stepsRun = 0;
-    let cutOff = false;
+    let outcome: TurnOutcome = { end: "failed", stepsRun: 0, toolFailures: 0, error: "The turn did not finish." };
     try {
-      for (let step = 0; step < 10; step++) {
-        stepsRun = step + 1;
-        cutOff = false;
-        if (controller.signal.aborted) break;
-        const calls: { id: string; name: string; input: unknown }[] = [];
-        let streamError: string | null = null;
-        const landed = new Map<string, ReturnType<typeof runWrite>>();
-        // A free tier that blinks is not the end of a run: back off, keep what is already applied,
-        // and ask the same step again. Everything the model planned stays in the wire.
-        for (let attempt = 0; ; attempt++) {
-          // A step that goes quiet is abandoned and retried: a hung connection must not look like
-          // a finished run. The pane shows the stall while this happens.
-          // A retried step starts clean: the same tool-start arriving twice must not be applied
-          // twice, and its early write must not be kept from the previous attempt.
-          calls.length = 0;
-          landed.clear();
-          const attemptCtl = new AbortController();
-          const stopOnIdle = setInterval(() => {
-            if (Date.now() - lastEventRef.current > 75000) attemptCtl.abort();
-          }, 5000);
-          try {
-            await active.stream(
-          {
-            messages: wire,
-            context: {
-              ...context,
-              run: runRef.current,
-              selection,
-              selectionNodes: describeNodes(selection),
-              // Built fresh each step: after a write the tree the model should see is the new one.
-              // Over the budget, buildContext sends the outline and says so instead of the whole tree.
-              ...(() => {
-                const built = buildContext(contextRef.current(), `${window.innerWidth}x${window.innerHeight}`);
-                return { tree: built.text, treeMode: built.mode, treeTokens: built.tokens };
-              })(),
-            },
-            tools: [...READ_TOOLS, ...WRITE_TOOLS, REPORT_TOOL],
-            signal: attemptCtl.signal,
-          },
-              (event) => {
-                if (event.type === "tool-start") {
-                  calls.push({ id: event.call.id, name: event.call.name, input: event.call.input });
-                  // The centre pane is the point: a write lands on the canvas the moment its call
-                  // arrives, not when the turn ends. The outcome is kept so the loop below answers
-                  // the model with what actually happened instead of writing a second time.
-                  if (WRITE_TOOLS.some((t) => t.name === event.call.name)) {
-                    const early = runWrite(event.call.name, (event.call.input ?? {}) as Record<string, unknown>, contextRef.current());
-                    landed.set(event.call.id, early);
-                  }
-                }
-                if (event.type === "error") streamError = event.message;
-                onEvent(event);
+      outcome = await runTurn({
+        signal: controller.signal,
+        wire,
+        stream: (messages, signal, emit) =>
+          active.stream(
+            {
+              messages,
+              context: {
+                ...context,
+                run: runRef.current,
+                selection,
+                selectionNodes: describeNodes(selection),
+                // Built fresh each step: after a write the tree the model should see is the new one.
+                // Over the budget, buildContext sends the outline and says so instead of the whole tree.
+                ...(() => {
+                  const built = buildContext(contextRef.current(), `${window.innerWidth}x${window.innerHeight}`);
+                  return { tree: built.text, treeMode: built.mode, treeTokens: built.tokens };
+                })(),
               },
-            );
-            // The route reports a provider refusal as an error event, so a retryable one is thrown
-            // here to reach the backoff below instead of ending the turn.
-            if (streamError) throw new Error(streamError);
-            break;
-          } catch (error) {
-            clearInterval(stopOnIdle);
-            const message = error instanceof Error ? error.message : String(error);
-            const wentQuiet = !controller.signal.aborted && /abort/i.test(message);
-            const transient = wentQuiet || /\b(429|503|rate limit|too many requests|no_available_workers|service unavailable|overloaded)\b/i.test(message);
-            if (!transient || attempt >= 4 || controller.signal.aborted) throw error;
-            if (wentQuiet) lastEventRef.current = Date.now();
-            const wait = Math.min(30000, 2000 * 2 ** attempt);
-            patchTurn(reply.id, (t) => ({ ...t, retryIn: Math.ceil(wait / 1000) }));
-            await new Promise((resolve) => setTimeout(resolve, wait));
-            patchTurn(reply.id, (t) => ({ ...t, retryIn: undefined }));
-          }
-        }
-        if (controller.signal.aborted || !calls.length) break;
-        const ctx = contextRef.current();
-        wire.push({
-          role: "assistant",
-          text: "",
-          toolCalls: calls.map((c) => ({ id: c.id, name: c.name, arguments: JSON.stringify(c.input ?? {}) })),
-        });
-        for (const call of calls) {
-          if (controller.signal.aborted) break;
+              tools: [...READ_TOOLS, ...WRITE_TOOLS, REPORT_TOOL],
+              signal,
+            },
+            emit,
+          ),
+        onStreamEvent: onEvent,
+        lastEventAt: () => lastEventRef.current,
+        touch: () => {
+          lastEventRef.current = Date.now();
+        },
+        onRetryWait: (seconds) => patchTurn(reply.id, (t) => ({ ...t, retryIn: seconds, ...(seconds ? { error: undefined } : {}) })),
+        execute: (call) => {
           const args = (call.input ?? {}) as Record<string, unknown>;
           if (call.name === "report_problem") {
             // The agent's complaint about the editor is shown in the conversation and kept on the
@@ -344,17 +293,15 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
             };
             void postReport(note);
             patchTurn(reply.id, (t) => ({ ...t, notes: [...(t.notes ?? []), note] }));
-            log.push({ type: "tool.result", callId: call.id, result: { reported: true } });
-            patchTool(reply.id, call.id, (c) => ({ ...c, state: "done", result: { reported: true } }));
-            continue;
+            return { ok: true, result: { reported: true }, revision: 0 };
           }
           // A write goes through the editor's commit, so it is one undo step and the tree the next
-          // call reads is the tree the last one wrote.
-          const outcome = landed.get(call.id) ?? (WRITE_TOOLS.some((t) => t.name === call.name) ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx));
-          if (outcome.ok) log.push({ type: "tool.result", callId: call.id, result: outcome.result });
-          else log.push({ type: "tool.failed", callId: call.id, error: outcome.error });
-          if (outcome.ok) {
-            const r = (outcome.result ?? {}) as Record<string, unknown>;
+          // call reads is the tree the last one wrote. It runs here, after the stream succeeded,
+          // never inside the stream callback.
+          const ctx = contextRef.current();
+          const done = WRITE_TOOLS.some((t) => t.name === call.name) ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx);
+          if (done.ok) {
+            const r = (done.result ?? {}) as Record<string, unknown>;
             if (call.name === "create_project") {
               if (typeof r.project === "string") runRef.current.projectId = r.project;
               if (typeof r.name === "string") runRef.current.projectName = r.name;
@@ -364,44 +311,41 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
               runRef.current.sections.push(String(args.preset ?? "section"));
             }
           }
+          return done;
+        },
+        onCallSettled: (call, result) => {
+          if (result.ok) log.push({ type: "tool.result", callId: call.id, result: result.result });
+          else log.push({ type: "tool.failed", callId: call.id, error: result.error });
           patchTool(reply.id, call.id, (c) => ({
             ...c,
-            state: outcome.ok ? "done" : "error",
-            result: outcome.ok ? outcome.result : undefined,
-            error: outcome.ok ? undefined : outcome.error,
+            state: result.ok ? "done" : "error",
+            result: result.ok ? result.result : undefined,
+            error: result.ok ? undefined : result.error,
           }));
-          const payload = JSON.stringify(outcome.ok ? outcome.result : { error: outcome.error });
-          wire.push({
-            role: "tool",
-            toolCallId: call.id,
-            // A tool answer is cut here rather than dropped: a huge outline is still usable in part,
-            // and the model can ask again for the piece it needs.
-            text: payload.length > 6000 ? `${payload.slice(0, 6000)}… (cut at 6000 characters; ask for a smaller piece)` : payload,
-          });
-        }
-        // Still asking for tools at the end of a step means there is more to do than ten steps allow.
-        cutOff = calls.length > 0;
-      }
-      if (cutOff && !controller.signal.aborted) {
-        patchTurn(reply.id, (t) => ({
-          ...t,
-          text: `${t.text ? `${t.text}\n\n` : ""}I stopped after ${stepsRun} steps with work still in progress. Say continue and I will carry on from where I stopped.`,
-        }));
-      }
-    } catch (error) {
-      // A stop is not a failure: what arrived stays, marked as stopped, with no error under it.
-      if (controller.signal.aborted) patchTurn(reply.id, (t) => ({ ...t, streaming: false, stopped: true }));
-      else patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: error instanceof Error ? error.message : "The turn did not finish." }));
+        },
+      });
     } finally {
       abortRef.current = null;
       liveTurnRef.current = null;
-      if (controller.signal.aborted) log.cancel();
+      // The record says how the turn really ended: finished, stopped, failed for good, or out of steps.
+      if (outcome.end === "cancelled") log.cancel();
+      else if (outcome.end === "failed") log.fail(outcome.error ?? "The turn did not finish.");
+      else if (outcome.end === "ceiling") log.stopAtCeiling(outcome.stepsRun);
       else log.complete();
       // A stop reports what landed and what was still in flight, counted from the run's own events.
       const settled = log.events.filter((e) => e.type === "tool.result" || e.type === "tool.failed").length;
       const started = log.events.filter((e) => e.type === "tool.started").length;
       patchTurn(reply.id, (t) => ({
-        ...(t.stopped ? t : { ...t, streaming: false }),
+        ...t,
+        streaming: false,
+        // A stop is not a failure: what arrived stays, marked as stopped, with no error under it.
+        ...(outcome.end === "cancelled" ? { stopped: true, error: undefined } : {}),
+        ...(outcome.end === "failed" ? { error: outcome.error ?? t.error ?? "The turn did not finish." } : {}),
+        // Hitting the ceiling is not a finish, so the turn says so instead of going quiet.
+        ...(outcome.end === "ceiling"
+          ? { text: `${t.text ? `${t.text}\n\n` : ""}I stopped after ${outcome.stepsRun} steps with work still in progress. Say continue and I will carry on from where I stopped.` }
+          : {}),
+        retryIn: undefined,
         events: log.events,
         applied: log.changes,
         pending: Math.max(0, started - settled),
@@ -415,7 +359,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
     const id = setInterval(() => {
       const turnId = liveTurnRef.current;
       if (!turnId) return;
-      const quiet = Date.now() - lastEventRef.current > 30000;
+      const quiet = Date.now() - lastEventRef.current > 20000;
       patchTurn(turnId, (t) => (Boolean(t.stalled) === quiet ? t : { ...t, stalled: quiet }));
     }, 2000);
     return () => clearInterval(id);

@@ -16,7 +16,9 @@ export type RunEvent =
   | { type: "tool.result"; callId: string; result: unknown }
   | { type: "tool.failed"; callId: string; error: string }
   | { type: "run.completed" }
-  | { type: "run.cancelled" };
+  | { type: "run.cancelled" }
+  | { type: "run.failed"; error: string }
+  | { type: "run.ceiling"; steps: number };
 
 type Part = Exclude<ThreadMessageLike["content"], string>[number];
 type Status = NonNullable<ThreadMessageLike["status"]>;
@@ -91,7 +93,11 @@ export function toThreadMessage(events: readonly RunEvent[], id: string): Thread
       ? { type: "incomplete", reason: "cancelled" }
       : last.type === "run.completed"
         ? { type: "complete", reason: "stop" }
-        : { type: "running" };
+        : last.type === "run.failed"
+          ? { type: "incomplete", reason: "error", error: last.error }
+          : last.type === "run.ceiling"
+            ? { type: "incomplete", reason: "length" }
+            : { type: "running" };
   return {
     id,
     role: "assistant",
@@ -99,6 +105,19 @@ export function toThreadMessage(events: readonly RunEvent[], id: string): Thread
     status,
     ...(started ? { metadata: { runId: started.runId } } : {}),
   };
+}
+
+/**
+ * Whether a tool's result reports success. A tool.failed event never does, and a tool.result whose
+ * body says it did not work (ok false, or an error) is not a write that landed either.
+ */
+function reportsSuccess(result: unknown): boolean {
+  if (result && typeof result === "object") {
+    const body = result as { ok?: unknown; error?: unknown };
+    if (body.ok === false) return false;
+    if (typeof body.error === "string" && body.error) return false;
+  }
+  return true;
 }
 
 /** A run in progress: collects the events, counts what it changed, and knows how it ended. */
@@ -124,15 +143,12 @@ export class RunLog {
 
   push(event: RunEvent): void {
     if (event.type === "tool.started" && this.writeNames.has(event.name)) this.writeCalls.add(event.callId);
-    if (event.type === "tool.result" && this.writeCalls.has(event.callId)) {
-      const result = event.result as { ok?: boolean } | null;
-      if (!result || result.ok !== false) this.applied.add(event.callId);
-    }
+    if (event.type === "tool.result" && this.writeCalls.has(event.callId) && reportsSuccess(event.result)) this.applied.add(event.callId);
     this.events.push(event);
     for (const listener of this.listeners) listener(event);
   }
 
-  /** Writes that came back applied. A stop reports this number, and a failed write is not in it. */
+  /** Writes whose result reported success. A stop reports this number; a failed write is never in it. */
   get changes(): number {
     return this.applied.size;
   }
@@ -152,5 +168,19 @@ export class RunLog {
     if (this.ended) return;
     this.ended = true;
     this.push({ type: "run.cancelled" });
+  }
+
+  /** The run could not continue: a step failed for good, so the run is not recorded as completed. */
+  fail(error: string): void {
+    if (this.ended) return;
+    this.ended = true;
+    this.push({ type: "run.failed", error });
+  }
+
+  /** The step ceiling was reached with the model still asking for tools: unfinished, not complete. */
+  stopAtCeiling(steps: number): void {
+    if (this.ended) return;
+    this.ended = true;
+    this.push({ type: "run.ceiling", steps });
   }
 }
