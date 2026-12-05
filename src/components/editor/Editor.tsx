@@ -1189,8 +1189,12 @@ export default function Editor() {
             setSelection(null);
           }}
           selection={selection}
-          onSelectNode={(nodeId) => {
-            setSelection({ projectId: activeProjectId, nodeId });
+          selectedIds={selection?.projectId === activeProjectId ? Array.from(new Set([selection.nodeId, ...multi])) : []}
+          onSelectNodes={(ids) => {
+            setActiveProjectId(activeProjectId);
+            if (!ids.length) { setSelection(null); setMulti([]); return; }
+            setSelection({ projectId: activeProjectId, nodeId: ids[ids.length - 1] });
+            setMulti(ids);
           }}
           onInsertPreset={(id) => { insertPreset(id); if (mobile) setSheet(null); }}
           onUndo={undo}

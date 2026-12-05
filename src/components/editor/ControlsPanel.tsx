@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useMemo, useRef, useState } from "react";
+import { createContext, memo, useCallback, useContext, useMemo, useRef, useState } from "react";
 import { Tree, type NodeRendererProps } from "react-arborist";
 import type { ForgeProject, ForgeNode, Selection } from "@/lib/ast/types";
 import { PRESETS } from "@/lib/ast/library";
@@ -87,7 +87,8 @@ export function ControlsPanel({
   activeProjectId,
   onSelectProject,
   selection,
-  onSelectNode,
+  selectedIds,
+  onSelectNodes,
   onInsertPreset,
   onUndo,
   onRedo,
@@ -108,7 +109,9 @@ export function ControlsPanel({
   activeProjectId: string;
   onSelectProject: (id: string) => void;
   selection: Selection;
-  onSelectNode: (id: string) => void;
+  /** Every selected block, in the order it was picked; the layer tree draws the same set as the canvas. */
+  selectedIds: string[];
+  onSelectNodes: (ids: string[]) => void;
   onInsertPreset: (presetId: string) => void;
   onUndo: () => void;
   onRedo: () => void;
@@ -145,7 +148,17 @@ export function ControlsPanel({
     [activeProject.ast, needle],
   );
 
-  const layerData = useMemo(() => (tree ? [toLayerItem(tree)] : []), [tree]);
+  const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
+  const layerData = useMemo(() => (tree ? [toLayerItem(tree, selectedSet)] : []), [tree, selectedSet]);
+
+  /** One click selects, shift or ctrl/cmd adds or removes, exactly like a click on the canvas. */
+  const pick = useCallback(
+    (id: string, additive: boolean) => {
+      if (!additive) { onSelectNodes([id]); return; }
+      onSelectNodes(selectedIds.includes(id) ? selectedIds.filter((other) => other !== id) : [...selectedIds, id]);
+    },
+    [onSelectNodes, selectedIds],
+  );
   const treeHeight = useMemo(
     () => Math.min(Math.max(countNodes(tree ?? activeProject.ast), 5), 18) * 26,
     [tree, activeProject.ast],
@@ -301,6 +314,7 @@ export function ControlsPanel({
           </div>
           <div className="py-0.5">
             {tree ? (
+              <LayerPick.Provider value={pick}>
               <Tree<LayerItem>
                 key={`${activeProject.id}:${needle}`}
                 data={layerData}
@@ -312,15 +326,11 @@ export function ControlsPanel({
                 width="100%"
                 height={treeHeight}
                 disableMultiSelection
+                disableSelect
                 disableDrag={(item) => item.type === "Page"}
                 disableDrop={({ parentNode }) => {
                   const type = parentNode?.data?.type;
                   return !type || !ELEMENTS[type]?.container;
-                }}
-                selection={selection?.projectId === activeProject.id ? selection.nodeId : undefined}
-                onSelect={(nodes) => {
-                  const picked = nodes[0];
-                  if (picked) onSelectNode(picked.id);
                 }}
                 onMove={({ dragIds, parentId, index }) => {
                   const moved = dragIds[0];
@@ -340,6 +350,7 @@ export function ControlsPanel({
               >
                 {LayerNode}
               </Tree>
+              </LayerPick.Provider>
             ) : (
               <p className="px-1 py-2 text-[length:var(--text-sm)] text-[color:var(--fg-3)]">No layer matches &ldquo;{query}&rdquo;.</p>
             )}
@@ -455,11 +466,14 @@ function filterTree(node: ForgeNode, needle: string): ForgeNode | null {
   return null;
 }
 
-type LayerItem = { id: string; name: string; type: string; children: LayerItem[] };
+type LayerItem = { id: string; name: string; type: string; selected: boolean; children: LayerItem[] };
 
-function toLayerItem(node: ForgeNode): LayerItem {
-  return { id: node.id, name: node.name, type: node.type, children: node.children.map(toLayerItem) };
+function toLayerItem(node: ForgeNode, selected: Set<string>): LayerItem {
+  return { id: node.id, name: node.name, type: node.type, selected: selected.has(node.id), children: node.children.map((child) => toLayerItem(child, selected)) };
 }
+
+/** How a layer row asks the panel to change the selection: the id, and whether a modifier was held. */
+const LayerPick = createContext<(id: string, additive: boolean) => void>(() => {});
 
 function findById(root: ForgeNode, id: string): ForgeNode | null {
   if (root.id === id) return root;
@@ -471,14 +485,23 @@ function findById(root: ForgeNode, id: string): ForgeNode | null {
 }
 
 function LayerNode({ node, style, dragHandle }: NodeRendererProps<LayerItem>) {
-  const selected = node.isSelected;
+  const selected = node.data.selected;
+  const pick = useContext(LayerPick);
   const icon = ELEMENTS[node.data.type]?.icon ?? "box";
   const draggable = node.data.type !== "Page";
 
   return (
     <div style={style}>
       <div
-        className={`group flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] pr-1.5 text-[length:var(--text-sm)] ${
+        onClick={(event) => {
+          // Shift and ctrl/cmd both mean "add or remove this one", the same as on the canvas. The
+          // row owns its own click so the tree's single-selection state cannot fight the panel's.
+          event.stopPropagation();
+          pick(node.data.id, event.shiftKey || event.metaKey || event.ctrlKey);
+        }}
+        aria-selected={selected}
+        data-layer-id={node.data.id}
+        className={`group flex h-[26px] cursor-default items-center gap-1.5 rounded-[var(--radius-sm)] pr-1.5 text-[length:var(--text-sm)] ${
           selected ? "bg-[var(--bg-3)] text-[color:var(--fg-1)] shadow-[inset_0_0_0_1px_#2f2f39]" : "text-[color:var(--fg-2)] hover:bg-[var(--bg-3)]"
         }`}
       >

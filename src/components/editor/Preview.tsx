@@ -255,7 +255,8 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
         return;
       }
       event.stopPropagation();
-      handlers.onSelect(node.id, event.shiftKey);
+      // Shift and ctrl/cmd both add to or remove from the selection, the same as in the layer tree.
+      handlers.onSelect(node.id, event.shiftKey || event.metaKey || event.ctrlKey);
     },
     onDoubleClick: (event: React.MouseEvent<Element>) => {
       if (!hasText || live) return;
