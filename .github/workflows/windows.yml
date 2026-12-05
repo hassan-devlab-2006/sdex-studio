@@ -300,13 +300,8 @@ jobs:
 
 # The gates on the platform we ship to: shell spawning, path handling and process trees all behave
 # differently on Windows, and a Linux runner cannot prove any of them.
-name: Windows gates
-on:
-  push:
-    branches: [master]
-  workflow_dispatch:
 
-jobs:
+# The gates on the platform we ship to.
   gates-on-windows:
     runs-on: windows-latest
     timeout-minutes: 20
