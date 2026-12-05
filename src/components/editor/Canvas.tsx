@@ -362,25 +362,21 @@ export function Canvas({
 
         <div className="ml-auto flex items-center gap-2">
           {!compact && selectionActions}
-          {dragging ? (
-            <span className="rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-2 py-1 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">
+          {/* Only while a drag is in flight: the gap and the toolbar carry nothing permanent. */}
+          {dragging && (
+            <span data-testid="drop-hint" className="rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-2 py-1 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">
               {targetNode ? (dropTarget?.place === "before" ? `Drop above ${targetNode.name}` : dropTarget?.place === "after" ? `Drop below ${targetNode.name}` : `Drop into ${targetNode.name}`) : "Drop on a project preview"}
             </span>
-          ) : (
-            <span className="hidden whitespace-nowrap text-[length:var(--text-sm)] text-[color:var(--fg-3)] min-[1500px]:inline">Drag between previews</span>
           )}
-          <span className="hidden rounded-[var(--radius-sm)] border border-[color:var(--line-1)] px-2 py-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)] min-[1400px]:inline">
-            {projects.length} in view
-          </span>
         </div>
       </div>
 
-      <div className={`relative flex-1 overflow-y-auto px-4 pt-3 ${compact ? "pb-32" : "pb-16"}`} onClick={() => onSelectProject(activeProjectId)}>
+      <div className={`relative flex min-h-0 flex-1 flex-col gap-4 overflow-hidden px-4 pt-3 ${compact ? "pb-32" : "pb-3"}`} onClick={() => onSelectProject(activeProjectId)}>
         {projects.map((project, index) => {
           const active = project.id === activeProjectId;
           return (
-            <div key={project.id} className="mb-2">
-              <div className="flex items-end gap-1">
+            <div key={project.id} className="flex min-h-0 flex-1 flex-col">
+              <div className="flex flex-none items-end gap-1">
                 <button
                   onClick={(event) => {
                     event.stopPropagation();
@@ -420,10 +416,9 @@ export function Canvas({
                   event.stopPropagation();
                   event.preventDefault();
                 }}
-                className={`${compact ? "overflow-auto" : "overflow-hidden"} rounded-[0_9px_9px_9px] border bg-[var(--bg-2)] shadow-[0_18px_50px_rgba(0,0,0,0.55)] ${
+                className={`min-h-0 flex-1 overflow-auto rounded-[0_9px_9px_9px] border bg-[var(--bg-2)] shadow-[0_18px_50px_rgba(0,0,0,0.55)] ${
                   active ? "border-[var(--border)]" : "border-[color:var(--line-1)]"
                 }`}
-                style={{ height: projects.length === 1 ? "calc(100vh - 190px)" : "max(340px, calc((100vh - 285px) / 2))" }}
               >
                 {marquee && (
                   <div aria-hidden className="pointer-events-none fixed z-[70] rounded-[2px] border border-[var(--accent)] bg-[var(--accent)]/15" style={{ left: marquee.x, top: marquee.y, width: marquee.w, height: marquee.h }} />
