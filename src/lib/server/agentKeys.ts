@@ -1,0 +1,93 @@
+import fs from "node:fs";
+import path from "node:path";
+import { get, put, del } from "@vercel/blob";
+
+/**
+ * The model key for one editor session, held on the server and nowhere else.
+ *
+ * It is deliberately not a field on the session record: that record is handed back to whoever holds
+ * the session id, so a key stored there would be a key in the browser. This is a separate record
+ * that only the two agent routes read. No route returns it, in whole or in part: the status route
+ * answers "connected" and when it was saved, and that is all a page can learn.
+ */
+
+export type AgentKey = {
+  /** Which provider this key is for. One per session for now. */
+  provider: "gemini";
+  /** The model this key will be used with, so the pane can name it without guessing. */
+  model: string;
+  key: string;
+  savedAt: string;
+};
+
+const DIR = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "agent-keys");
+const BLOB_ON = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+
+/** Gemini keys are a fixed, recognizable shape. A pasted sentence is refused before it is stored. */
+export function looksLikeGeminiKey(raw: unknown): raw is string {
+  return typeof raw === "string" && /^AIza[0-9A-Za-z_-]{30,50}$/.test(raw.trim());
+}
+
+function fileFor(sessionId: string) {
+  return path.join(DIR, `${sessionId}.json`);
+}
+
+function readLocal(sessionId: string): AgentKey | null {
+  try {
+    return JSON.parse(fs.readFileSync(fileFor(sessionId), "utf8")) as AgentKey;
+  } catch {
+    return null;
+  }
+}
+
+function writeLocal(sessionId: string, value: AgentKey) {
+  try {
+    fs.mkdirSync(DIR, { recursive: true });
+    fs.writeFileSync(fileFor(sessionId), JSON.stringify(value));
+  } catch {
+    /* the blob is the durable copy */
+  }
+}
+
+export async function readAgentKey(sessionId: string): Promise<AgentKey | null> {
+  if (BLOB_ON) {
+    try {
+      const r = await get(`agent-keys/${sessionId}.json`, { access: "private", useCache: false });
+      if (r && r.statusCode === 200) {
+        const value = JSON.parse(await new Response(r.stream).text()) as AgentKey;
+        writeLocal(sessionId, value);
+        return value;
+      }
+      return null;
+    } catch {
+      /* fall through to the local copy */
+    }
+  }
+  return readLocal(sessionId);
+}
+
+export async function writeAgentKey(sessionId: string, value: AgentKey): Promise<{ ok: boolean; error?: string }> {
+  writeLocal(sessionId, value);
+  if (!BLOB_ON) return { ok: true };
+  try {
+    await put(`agent-keys/${sessionId}.json`, JSON.stringify(value), { access: "private", allowOverwrite: true, addRandomSuffix: false, contentType: "application/json" });
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : "the store refused the write" };
+  }
+}
+
+export async function clearAgentKey(sessionId: string): Promise<void> {
+  try {
+    fs.rmSync(fileFor(sessionId), { force: true });
+  } catch {
+    /* nothing to remove locally */
+  }
+  if (BLOB_ON) {
+    try {
+      await del(`agent-keys/${sessionId}.json`);
+    } catch {
+      /* already gone */
+    }
+  }
+}

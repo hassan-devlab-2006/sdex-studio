@@ -16,6 +16,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type StreamEvent, type ToolCall } from "@/lib/agent/provider";
 import { useSelectionIds } from "@/lib/editor/selectionStore";
+import { clearKey, connectIfSaved, saveKey } from "@/lib/agent/gemini";
 import { Icon } from "./Icon";
 
 type Props = {
@@ -75,6 +76,20 @@ export function AgentChat({ agentName, agentKind, context, floating = false, onC
   const [busy, setBusy] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const provider = providerRegistry.get();
+  /** The model this session is connected to, or null. Set from the server, never from the browser. */
+  const [model, setModel] = useState<string | null>(provider?.model ?? null);
+  const [keyDraft, setKeyDraft] = useState("");
+  const [keyBusy, setKeyBusy] = useState(false);
+  const [keyError, setKeyError] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    void connectIfSaved().then((m) => {
+      if (live) setModel(m);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
   /**
    * In a development build only, the registry is reachable from the page so a probe can drive the
    * streaming and tool-call display with a stub. `process.env.NODE_ENV` is compiled to a constant,
@@ -182,6 +197,51 @@ export function AgentChat({ agentName, agentKind, context, floating = false, onC
         ))}
       </div>
 
+      {!model && (
+        <div className="flex-none border-t border-[color:var(--line-2)] bg-[var(--bg-2)] p-2.5" data-testid="chat-connect">
+          <p className="text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-1)]">Connect a model</p>
+          <p className="mt-1 text-[length:var(--text-xs)] leading-[1.5] text-[color:var(--fg-3)]">
+            Gemini, free tier. Paste a key from Google AI Studio. It is kept on the server for this session, never in this browser, and no message ever carries it.
+          </p>
+          <div className="mt-2 flex gap-1.5">
+            <input
+              type="password"
+              aria-label="Gemini API key"
+              data-testid="chat-key"
+              value={keyDraft}
+              onChange={(e) => { setKeyDraft(e.target.value); setKeyError(null); }}
+              onKeyDown={(e) => { if (e.key === "Enter") void (async () => { setKeyBusy(true); const r = await saveKey(keyDraft); setKeyBusy(false); if (r.ok) { setModel(r.model ?? "gemini"); setKeyDraft(""); } else setKeyError(r.error ?? "the key was refused"); })(); }}
+              placeholder="AIza…"
+              autoComplete="off"
+              spellCheck={false}
+              className="h-[28px] min-w-0 flex-1 rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-1)] px-2 font-mono text-[length:var(--text-xs)] text-[color:var(--fg-1)] outline-none focus:border-[color:var(--line-2)]"
+            />
+            <button
+              type="button"
+              data-testid="chat-key-save"
+              disabled={keyBusy || !keyDraft.trim()}
+              onClick={async () => {
+                setKeyBusy(true);
+                const r = await saveKey(keyDraft);
+                setKeyBusy(false);
+                if (r.ok) { setModel(r.model ?? "gemini"); setKeyDraft(""); } else setKeyError(r.error ?? "the key was refused");
+              }}
+              className="h-[28px] flex-none rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-2.5 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] hover:bg-white disabled:opacity-35"
+            >
+              {keyBusy ? "Checking…" : "Save"}
+            </button>
+          </div>
+          {keyError && <p className="mt-1.5 text-[length:var(--text-xs)] leading-[1.45] text-[color:var(--danger)]" data-testid="chat-key-error">{keyError}</p>}
+        </div>
+      )}
+      {model && (
+        <p className="flex-none px-2.5 pt-2 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
+          {`Gemini · ${model}`}
+          <button type="button" onClick={() => void clearKey().then(() => { providerRegistry.set(null); setModel(null); })} className="ml-2 underline decoration-[color:var(--line-2)] underline-offset-2 hover:text-[color:var(--fg-2)]" data-testid="chat-key-forget">
+            Forget this key
+          </button>
+        </p>
+      )}
       <div className="flex-none border-t border-[color:var(--line-2)] p-2.5">
         <div className="rounded-[var(--radius-md)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] focus-within:border-[color:var(--line-2)]">
           <textarea

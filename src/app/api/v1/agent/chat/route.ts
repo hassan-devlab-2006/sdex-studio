@@ -1,0 +1,128 @@
+import { limited } from "@/lib/server/guard";
+import { validSessionId } from "@/lib/server/sessions";
+import { readAgentKey } from "@/lib/server/agentKeys";
+import type { StreamEvent } from "@/lib/agent/provider";
+
+/**
+ * One turn of the in-product chat, streamed from the provider.
+ *
+ * POST /api/v1/agent/chat  { session, messages, context }  ->  text/event-stream of StreamEvent
+ *
+ * The key stays here. The browser sends a conversation and receives deltas; it never sees the key,
+ * and it cannot ask this route for one. When no key is stored the route says so plainly instead of
+ * pretending a model is behind it, and when the provider refuses, its own words are what come back.
+ */
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
+const MAX_TURNS = 24;
+const MAX_CHARS = 8000;
+
+type Turn = { role: "user" | "assistant"; text: string };
+
+function systemPrompt(context: { projectName?: string; page?: string; selection?: string[] } | undefined): string {
+  const where = context
+    ? `The person is editing "${context.projectName ?? "a project"}", page "${context.page ?? "Home"}", with ${context.selection?.length ?? 0} block(s) selected.`
+    : "";
+  return [
+    "You are the agent inside SDEX Studio, an editor for building interfaces.",
+    "Answer in the person's language and keep it short. When they ask for a change, say what you would change and where, in one or two sentences, before anything else.",
+    "You cannot edit the document yourself yet: you have no tools wired in this build, so never claim you changed something.",
+    where,
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+export async function POST(req: Request) {
+  if (limited("agent-chat", req, 40, 60_000)) {
+    return Response.json({ error: "too many turns, wait a minute" }, { status: 429 });
+  }
+
+  const body = (await req.json().catch(() => null)) as { session?: unknown; messages?: unknown; context?: unknown } | null;
+  const session = body?.session;
+  if (!validSessionId(session)) return Response.json({ error: "session id missing or malformed" }, { status: 400 });
+
+  const messages = Array.isArray(body?.messages)
+    ? (body.messages as Turn[]).filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.text === "string" && m.text.trim())
+    : [];
+  if (!messages.length) return Response.json({ error: "there is nothing to send" }, { status: 400 });
+  if (messages.reduce((n, m) => n + m.text.length, 0) > MAX_CHARS) {
+    return Response.json({ error: "this conversation is longer than the chat can send at once" }, { status: 413 });
+  }
+
+  const saved = await readAgentKey(session);
+  if (!saved) return Response.json({ error: "No model is connected yet. Your message stays here until one is." }, { status: 409 });
+
+  const context = (body?.context ?? undefined) as { projectName?: string; page?: string; selection?: string[] } | undefined;
+  const payload = {
+    systemInstruction: { parts: [{ text: systemPrompt(context) }] },
+    contents: messages.slice(-MAX_TURNS).map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] })),
+    generationConfig: { temperature: 0.6, maxOutputTokens: 1024 },
+  };
+
+  const upstream = await fetch(`${GEMINI}/models/${encodeURIComponent(saved.model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(saved.key)}`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(payload),
+    cache: "no-store",
+  }).catch(() => null);
+
+  if (!upstream || !upstream.ok || !upstream.body) {
+    const detail = upstream ? ((await upstream.json().catch(() => null)) as { error?: { message?: string } } | null)?.error?.message : null;
+    const message = detail ?? (upstream ? `the provider refused this turn (${upstream.status})` : "the provider could not be reached");
+    return Response.json({ error: message }, { status: upstream && upstream.status >= 400 ? upstream.status : 502 });
+  }
+
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const send = (event: StreamEvent) => controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
+      const reader = upstream.body!.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      try {
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const frames = buffer.split("\n\n");
+          buffer = frames.pop() ?? "";
+          for (const frame of frames) {
+            const line = frame.split("\n").find((l) => l.startsWith("data:"));
+            if (!line) continue;
+            const raw = line.slice(5).trim();
+            if (!raw || raw === "[DONE]") continue;
+            let chunk: { candidates?: { content?: { parts?: { text?: string; functionCall?: { name?: string; args?: unknown } }[] } }[]; error?: { message?: string } };
+            try {
+              chunk = JSON.parse(raw);
+            } catch {
+              continue;
+            }
+            if (chunk.error?.message) {
+              send({ type: "error", message: chunk.error.message });
+              continue;
+            }
+            for (const part of chunk.candidates?.[0]?.content?.parts ?? []) {
+              if (typeof part.text === "string" && part.text) send({ type: "text", delta: part.text });
+              // No tools are declared in this build, so a call cannot arrive yet. The mapping is here
+              // so that the day one is declared it lands as the same card the chat already draws.
+              else if (part.functionCall?.name) send({ type: "tool-start", call: { id: `${part.functionCall.name}-${Date.now()}`, name: part.functionCall.name, input: part.functionCall.args } });
+            }
+          }
+        }
+        send({ type: "done" });
+      } catch (error) {
+        send({ type: "error", message: error instanceof Error ? error.message : "the turn did not finish" });
+      } finally {
+        controller.close();
+      }
+    },
+  });
+
+  return new Response(stream, {
+    headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-store, no-transform", connection: "keep-alive" },
+  });
+}
