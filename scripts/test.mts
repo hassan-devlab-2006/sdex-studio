@@ -11,7 +11,7 @@ import type { ForgeNode } from "../src/lib/ast/types";
 let passed = 0;
 const t = async (name: string, fn: () => void | Promise<void>) => { await fn(); passed++; console.log("ok  ", name); };
 
-t("catalog templates have unique ids", () => {
+await t("catalog templates have unique ids", () => {
   assert.ok(TEMPLATE_CATALOG.length > 200);
   assert.equal(new Set(TEMPLATE_CATALOG.map((x) => x.id)).size, TEMPLATE_CATALOG.length);
 });
@@ -38,7 +38,7 @@ await t("every template has no inert buttons", async () => {
     n.children.forEach(w);
   })((await buildCatalogTemplate(tpl.id))!);
 });
-t("dangerous values are rejected or cleaned", () => {
+await t("dangerous values are rejected or cleaned", () => {
   assert.equal(safeImageSrc("javascript:alert(1)"), "");
   const bad: ForgeNode = { id: "a", type: "Heading", name: "x", props: { level: "script onload=1", onClick: "1" }, style: { color: "javascript:x" }, children: [] };
   assert.ok(validateNode(bad).length > 0);
@@ -50,13 +50,21 @@ t("dangerous values are rejected or cleaned", () => {
   assert.ok(!out.map((f) => f.content).join("\n").includes("onClick"));
 });
 await t("multi-screen templates export one route per screen with links", async () => {
-  const nobu = TEMPLATE_CATALOG.find((x) => x.name === "Nobu")!;
-  const files = generateProjectFiles({ id: "n", name: "Nobu", ast: (await buildCatalogTemplate(nobu.id))! } as never);
-  const pages = files.filter((f) => /^app\/(.+\/)?page\.tsx$/.test(f.path));
-  assert.ok(pages.length >= 5);
-  assert.ok(pages.some((f) => f.content.includes("next/link")));
+  // No template is named here on purpose: the catalog changes, and a test that pins one name stops
+  // testing anything the moment that name is retired. Any template with five or more screens counts.
+  let checked = 0;
+  for (const tpl of TEMPLATE_CATALOG) {
+    const ast = (await buildCatalogTemplate(tpl.id))!;
+    const files = generateProjectFiles({ id: "n", name: tpl.name, ast } as never);
+    const pages = files.filter((f) => /^app\/(.+\/)?page\.tsx$/.test(f.path));
+    if (pages.length < 5) continue;
+    assert.ok(pages.some((f) => f.content.includes("next/link")), tpl.name);
+    checked += 1;
+    if (checked >= 3) break;
+  }
+  assert.ok(checked > 0, "no multi-screen template in the catalog to check");
 });
-t("grouping two blocks that are not neighbours is undone into their own slots", () => {
+await t("grouping two blocks that are not neighbours is undone into their own slots", () => {
   const leaf = (id: string): ForgeNode => ({ id, type: "Text", name: id, props: { text: id }, style: {}, children: [] });
   const page: ForgeNode = { id: "page", type: "Page", name: "Page", props: {}, style: {}, children: ["a", "b", "c", "d", "e"].map(leaf) };
 
@@ -83,7 +91,7 @@ t("grouping two blocks that are not neighbours is undone into their own slots", 
   if ("error" in plain) assert.fail(plain.error);
   assert.deepEqual(plain.ast.children.map((c) => c.id), ["a", "b", "d", "c", "e"]);
 });
-t("API keys are hashed, verify, and reject wrong keys", () => {
+await t("API keys are hashed, verify, and reject wrong keys", () => {
   const cred = hashSecret("forge_sk_example");
   assert.ok(!JSON.stringify(cred).includes("forge_sk_example"));
   assert.ok(checkSecret("forge_sk_example", cred));

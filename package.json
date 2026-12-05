@@ -7,7 +7,7 @@
     "build": "node scripts/gen-mascot-source.mjs && next build",
     "start": "next start -p 3100",
     "lint": "tsc --noEmit",
-    "test": "tsx scripts/test.ts",
+    "test": "tsx scripts/test.mts",
     "electron:dev": "electron electron/main.cjs",
     "electron:pack": "electron-builder --win --config electron-builder.yml"
   },
