@@ -268,7 +268,24 @@ export function swapInTree(root: ForgeNode, targetId: string, part: ForgeNode): 
 
 /** One line for a chat or a toast: the shape of the report in words. */
 export function reportLine(r: SwapReport): string {
-  const bits = [`${r.carried.nodes} nodes`, `${r.carried.props} props`, `${r.carried.responsiveRules} responsive rules`, `${r.carried.assets} assets`, `${r.carried.interactions} interactions`];
-  const tail = r.cannotCarry.length ? ` ${r.cannotCarry.length} thing${r.cannotCarry.length === 1 ? "" : "s"} cannot come across.` : " Nothing dropped.";
+  return carriedLine([r]);
+}
+
+/** One line for a set of plans, so a drag that carries several blocks reports once, not once each. */
+export function carriedLine(reports: SwapReport[]): string {
+  if (!reports.length) return "";
+  const total = reports.reduce(
+    (acc, r) => ({
+      nodes: acc.nodes + r.carried.nodes,
+      props: acc.props + r.carried.props,
+      responsiveRules: acc.responsiveRules + r.carried.responsiveRules,
+      assets: acc.assets + r.carried.assets,
+      interactions: acc.interactions + r.carried.interactions,
+      dropped: acc.dropped + r.cannotCarry.length,
+    }),
+    { nodes: 0, props: 0, responsiveRules: 0, assets: 0, interactions: 0, dropped: 0 },
+  );
+  const bits = [`${total.nodes} nodes`, `${total.props} props`, `${total.responsiveRules} responsive rules`, `${total.assets} assets`, `${total.interactions} interactions`];
+  const tail = total.dropped ? ` ${total.dropped} thing${total.dropped === 1 ? "" : "s"} cannot come across.` : " Nothing dropped.";
   return `Carried ${bits.join(", ")}.${tail}`;
 }

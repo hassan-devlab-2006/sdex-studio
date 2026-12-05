@@ -6,6 +6,7 @@ import { projectsKey } from "@/lib/session";
 import { loadProjects, saveProjects, type SaveState } from "@/lib/persist";
 import { dedupeProjectIds, newProjectId } from "@/lib/projects";
 import type { Device, DragMode, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
+import type { SwapReport } from "@/lib/ast/swap";
 import { uid } from "@/lib/ast/types";
 import { groupNodes, isGroupNode, ungroupNode } from "@/lib/ast/group";
 import { seedProjects } from "@/lib/ast/seed";
@@ -34,7 +35,7 @@ import {
 import { buildPreset } from "@/lib/ast/library";
 import { FORGE_BUILD } from "@/lib/build";
 import { DEFAULT_THEME, retheme, retokenProject, themeOf, type ForgeTheme } from "@/lib/ast/theme";
-import { planSwap, swapInTree, reportLine } from "@/lib/ast/swap";
+import { carriedLine, planSwap, swapInTree, reportLine } from "@/lib/ast/swap";
 import { ControlsPanel } from "./ControlsPanel";
 import { Canvas } from "./Canvas";
 import { PropertiesPanel } from "./PropertiesPanel";
@@ -628,14 +629,13 @@ export default function Editor() {
                 : after[at + 1]?.id ?? null;
         const base = refId ? Math.max(0, after.findIndex((child) => child.id === refId)) : after.length;
         const inserted: ForgeNode[] = [];
-        const notes: string[] = [];
+        const plans: SwapReport[] = [];
         picked.forEach((node, offset) => {
           let incoming = copying ? cloneWithNewIds(node) : node;
           if (crossProject) {
             const plan = planSwap(incoming, donor.ast, targetProject.ast);
             incoming = plan.node;
-            const line = reportLine(plan.report);
-            if (line) notes.push(line);
+            plans.push(plan.report);
           }
           targetAst = insertChild(targetAst, parentId, incoming, base + offset);
           inserted.push(incoming);
@@ -651,7 +651,8 @@ export default function Editor() {
         setActiveProjectId(targetProject.id);
         dragStore.end();
         const verb = copying ? "Copied" : "Moved";
-        flash(`${verb} ${inserted.length} blocks to ${targetProject.name}${notes.length ? `. ${notes.join(" ")}` : ""}`);
+        const carried = carriedLine(plans);
+        flash(`${verb} ${inserted.length} blocks to ${targetProject.name}${carried ? `. ${carried}` : ""}`);
         return;
       }
       // A multi-selection with nothing left to carry (stale ids) must not fall through and copy the
