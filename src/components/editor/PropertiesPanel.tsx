@@ -5,6 +5,7 @@ import { CharacterStudio } from "./CharacterStudio";
 import { CHARACTER_DEFAULTS } from "@/lib/ast/character";
 import type { ForgeNode } from "@/lib/ast/types";
 import { ELEMENTS } from "@/lib/ast/registry";
+import { FONTS } from "@/lib/ast/fonts";
 import { Icon } from "./Icon";
 
 const inputClass =
@@ -77,6 +78,29 @@ function SelectField({
         {options.map((option) => (
           <option key={option || "__empty"} value={option} className="bg-[var(--bg-2)]">{option || "Default"}</option>
         ))}
+      </select>
+    </Field>
+  );
+}
+
+function FontField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const known = FONTS.some((font) => font.stack === value);
+  return (
+    <Field label="Font">
+      <select
+        aria-label="Font"
+        data-testid="pp-font"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className="h-[30px] w-full appearance-none rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] text-[#dcdce3] outline-none focus:border-[color:var(--line-2)]"
+      >
+        <option value="" className="bg-[var(--bg-2)]">Theme font</option>
+        {FONTS.map((font) => (
+          <option key={font.id} value={font.stack} style={{ fontFamily: font.stack }} className="bg-[var(--bg-2)]">
+            {font.label}
+          </option>
+        ))}
+        {value && !known && <option value={value} className="bg-[var(--bg-2)]">Custom</option>}
       </select>
     </Field>
   );
@@ -408,6 +432,7 @@ export function PropertiesPanel({
             </Group>
 
             {hasText && <Group title="Typography">
+              <FontField value={node.style.fontFamily ?? ""} onChange={(v) => onStyle("fontFamily", v)} />
               <NumberField label="Size" value={node.style.fontSize ?? ""} onChange={(v) => onStyle("fontSize", v)} placeholder="13" step={1} />
               <SelectField label="Weight" value={node.style.fontWeight ?? ""} options={["", "400", "500", "550", "600", "700"]} onChange={(v) => onStyle("fontWeight", v)} />
               <NumberField label="Line height" value={node.style.lineHeight ?? ""} onChange={(v) => onStyle("lineHeight", v)} placeholder="1.5" step={0.1} suffix="" />
