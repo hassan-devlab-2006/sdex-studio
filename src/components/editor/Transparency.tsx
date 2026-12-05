@@ -17,8 +17,11 @@ export function AgentStatusPill({ onOpen }: { onOpen: () => void }) {
     window.addEventListener(STATUS_EVENT, on);
     return () => window.removeEventListener(STATUS_EVENT, on);
   }, []);
-  const color = st.live ? "var(--success)" : st.connected ? "var(--success)" : "var(--fg-3)";
-  const text = st.live ? "Live Agent working" : st.connected ? "Agent connected" : "No agent connected";
+  // With nothing connected the editor says nothing about an agent: building by hand is the product,
+  // and a permanent "not connected" badge is the editor nagging for a model nobody asked for.
+  if (!st.connected && !st.live) return null;
+  const color = "var(--success)";
+  const text = st.live ? "Live Agent working" : "Agent connected";
   return (
     <button type="button" onClick={onOpen} title="No AI model is connected until you add your own agent key. Click for details." data-testid="agent-status" className="flex h-[28px] items-center gap-1.5 rounded-full bg-[var(--bg-raised)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-hover)]">
       {st.connected || st.live ? <PetIcon state={st.live ? "work" : "idle"} /> : <span className="h-[7px] w-[7px] rounded-full" style={{ background: color }} />}

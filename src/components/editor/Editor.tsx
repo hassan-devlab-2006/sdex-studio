@@ -1513,7 +1513,7 @@ export default function Editor() {
     <TooltipProvider>
       <EditorApiProvider api={api}>
     <div className={`flex h-screen flex-col overflow-x-clip bg-[var(--bg-0)] text-[color:var(--fg-1)] ${mobile ? "" : "pr-[52px]"}`}>
-      <TopBar compact={mobile} projectName={activeProject.name} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} />
+      <TopBar compact={mobile} projectName={activeProject.name} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} onAgent={home ? undefined : () => setChatOpen((v) => !v)} agentOpen={chatOpen} />
       {home && <HomeScreen onDeleteMany={deleteProjects} key={homeTab} initialTab={homeTab} projects={visibleProjects} onOpen={(id) => { openProject(id); setSelection(null); setHome(false); }} onStart={startWith} onGuide={() => setGuideOpen(true)} onPricing={() => setPricingOpen(true)} onAdopt={adoptProject} />}
       {home && pickFor && (
         <div data-testid="pick-banner" dir="rtl" className="fixed inset-x-0 bottom-4 z-[65] mx-auto flex w-max max-w-[94vw] items-center gap-3 rounded-full border border-[color:var(--line-2)] bg-[var(--bg-3)] px-4 py-2 text-[length:var(--text-md)] text-[color:var(--fg-1)] shadow-[0_18px_50px_rgba(0,0,0,0.7)]">
@@ -1709,19 +1709,6 @@ export default function Editor() {
           onChoosePlatform={(id) => { setPickFor(id); setHomeTab("template"); setHome(true); }}
           onScaleChange={setFitScale}
           selectionActions={<SelectionActionsSlot />}
-          toolbarExtra={
-            <button
-              type="button"
-              onClick={() => setChatOpen((v) => !v)}
-              aria-pressed={chatOpen}
-              data-testid="chat-toggle"
-              title="Chat with an agent about this page"
-              className={`flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] border px-2.5 text-[length:var(--text-sm)] ${chatOpen ? "border-[color:var(--line-2)] bg-[var(--fg-1)] text-[color:var(--bg-2)]" : "border-[color:var(--line-1)] bg-[var(--bg-2)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)] hover:text-[color:var(--fg-1)]"}`}
-            >
-              <Icon name="agents" size={13} />
-              Chat
-            </button>
-          }
           templates={TEMPLATE_CATALOG}
           onPickTemplate={(oldId, tplId) => {
             const t = TEMPLATE_CATALOG.find((x) => x.id === tplId);

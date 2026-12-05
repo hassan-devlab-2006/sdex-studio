@@ -19,7 +19,11 @@ export function TopBar({
   projectCount,
   onSettings,
   onPricing,
+  onAgent,
+  agentOpen,
 }: {
+  onAgent?: () => void;
+  agentOpen?: boolean;
   onSettings?: () => void;
   onPricing?: () => void;
   onProjects?: () => void;
@@ -75,6 +79,20 @@ export function TopBar({
               <MenuItem onSelect={onExport}>Export project</MenuItem>
             </MenuContent>
           </Menu>
+        )}
+        {/* The one way into the agent, and it says what it is. Nothing inside the canvas opens the pane. */}
+        {onAgent && !compact && (
+          <button
+            type="button"
+            data-testid="agent-toggle"
+            onClick={onAgent}
+            aria-pressed={agentOpen}
+            title={agentOpen ? "Close the agent pane" : "Open the agent pane: ask for a change in words"}
+            className={`flex h-[36px] items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 text-[length:var(--text-md)] font-medium ${agentOpen ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-0)]" : "border-[color:var(--border)] bg-[var(--bg-raised)] text-[color:var(--text-primary)] hover:bg-[var(--bg-hover)]"}`}
+          >
+            <Icon name="agents" size={14} />
+            Agent
+          </button>
         )}
         <button
           onClick={onExport}
@@ -287,7 +305,7 @@ export function BottomBar({
           >
             −
           </button>
-          <span className="w-[42px] text-center" title="Zoom, including the fit scale of the preview in this frame">{Math.round((effectiveScale ?? zoom) * 100)}%</span>
+          <span className="w-[42px] text-center" title="Zoom: how large the preview is drawn">{Math.round((effectiveScale ?? zoom) * 100)}%</span>
           <button
             onClick={() => onZoomChange(Math.min(1.5, Math.round((zoom + 0.1) * 10) / 10))}
             aria-label="Zoom in"
@@ -314,7 +332,7 @@ export function BottomBar({
         <button
           onClick={onSave}
           data-testid="save-btn"
-          title="Save (Ctrl+S). Nothing is saved until you press this, and Saved appears only after storage confirms the write."
+          title="Save this project now (Ctrl+S)"
           className={`flex h-7 items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 text-[length:var(--text-sm)] ${!dirty && saveState === "saved" ? "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]" : "border-[color:var(--accent)] bg-[var(--accent)] font-semibold text-[color:var(--text-primary)] hover:bg-[var(--accent-hover)]"}`}
         >
           <Icon name={saveState === "saving" ? "save" : saveState === "failed" ? "save" : dirty ? "save" : "check"} size={14} />
