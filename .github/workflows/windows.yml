@@ -11,6 +11,8 @@ on:
 jobs:
   installer:
     runs-on: windows-latest
+    permissions:
+      contents: write   # the Release step creates the tag's release and uploads the installer to it
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
