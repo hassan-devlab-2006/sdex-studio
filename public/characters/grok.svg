@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400"><style>
+.bob{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-6px) scale(1.015,.985)}}
+.blink{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+.wave{animation:wave 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:20% 90%}
+@keyframes wave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(16deg)}}
+.legs{animation:legs 1.1s steps(2,end) infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes legs{0%{transform:scaleY(1)}50%{transform:scaleY(.8)}100%{transform:scaleY(1)}}
+.arms{animation:arms 1.3s steps(2,end) infinite}
+@keyframes arms{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.glow{animation:glow 2s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+</style><filter id="sh"><feGaussianBlur stdDeviation="4"/></filter><ellipse cx="100" cy="182" rx="54" ry="7" fill="#000" opacity=".3" filter="url(#sh)"/><g class="bob"><defs><radialGradient id="ggk" cx="36%" cy="28%" r="85%"><stop offset="0" stop-color="#3a3a44"/><stop offset="1" stop-color="#0b0b0f"/></radialGradient></defs><path d="M100 28C146 28 176 60 176 104C176 148 146 174 100 174C54 174 24 148 24 104C24 60 54 28 100 28Z" fill="url(#ggk)"/><ellipse cx="100" cy="104" rx="52" ry="46" fill="none" stroke="#f4f4f6" stroke-width="7"/><path d="M58 150L146 58" stroke="#f4f4f6" stroke-width="9" stroke-linecap="round"/><g class="blink"><ellipse cx="82" cy="94" rx="6" ry="8" fill="#f4f4f6"/><ellipse cx="118" cy="94" rx="6" ry="8" fill="#f4f4f6"/></g><path d="M88 122Q100 130 112 122" stroke="#f4f4f6" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></svg>
