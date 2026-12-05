@@ -297,3 +297,34 @@ jobs:
         with:
           files: release/*.exe
           generate_release_notes: true
+
+# The gates on the platform we ship to: shell spawning, path handling and process trees all behave
+# differently on Windows, and a Linux runner cannot prove any of them.
+name: Windows gates
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  gates-on-windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Test suite, on Windows
+        run: npm test
+      - name: Launch a real npm script through the shell layer
+        shell: pwsh
+        run: |
+          $scratch = Join-Path $env:RUNNER_TEMP "shell-probe"
+          New-Item -ItemType Directory -Path $scratch -Force | Out-Null
+          Set-Content -LiteralPath (Join-Path $scratch "package.json") -Value '{"name":"probe","scripts":{"dev":"node -e \"console.log(process.platform)\" --"}}'
+          npx tsx scripts/shell-probe.mts $scratch
