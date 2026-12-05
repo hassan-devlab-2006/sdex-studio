@@ -669,6 +669,15 @@ export default function Editor() {
     }
 
 
+    // Swap mode means "put this block where that one is". When the drop has nothing to swap with -
+    // the page background, or the block itself - it must not fall through and quietly copy the block
+    // somewhere, which is what it used to do.
+    if (mode === "swap" && drag && !presetId && !jsonPayload && !shiftKey) {
+      dragStore.end();
+      flash("Swap needs a block to swap with: drop it onto another block");
+      return;
+    }
+
     if (presetId) {
       incoming = buildPreset(presetId);
     } else if (jsonPayload) {
