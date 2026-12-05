@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { projectsKey } from "@/lib/session";
+import { loadProjects, saveProjects, type SaveState } from "@/lib/persist";
 import type { Device, DragMode, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
 import { uid } from "@/lib/ast/types";
 import { seedProjects } from "@/lib/ast/seed";
@@ -168,7 +169,10 @@ export default function Editor() {
   const [versions, setVersions] = useState<ForgeVersion[]>([]);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const [saved, setSaved] = useState(true);
+  const [dirty, setDirty] = useState(false);
+  const [saveState, setSaveState] = useState<SaveState>("saved");
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [savedAt, setSavedAt] = useState<number | null>(null);
   const [railCollapsed, setRailCollapsed] = useState(false);
   const [fitScale, setFitScale] = useState(1);
   const [leftW, setLeftW] = useState(248);
@@ -262,11 +266,11 @@ export default function Editor() {
 
   const autosaveTimer = useRef<number | null>(null);
   useEffect(() => {
-    if (saved) return;
+    if (!dirty) return;
     const h = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
     window.addEventListener("beforeunload", h);
     return () => window.removeEventListener("beforeunload", h);
-  }, [saved]);
+  }, [dirty]);
 
   function flash(message: string) {
     setToast(message);
@@ -276,12 +280,20 @@ export default function Editor() {
   function commit(next: ForgeProject[]) {
     setHistory((prev) => ({ past: [...prev.past.slice(-49), projects], future: [] }));
     setProjects(next);
-    setSaved(false);
-    scheduleSave(next);
+    markDirty();
   }
 
-  // Manual save only: nothing is written to storage until the user presses Save.
-  function scheduleSave(_next: ForgeProject[]) { void _next; setSaved(false); }
+  /**
+   * A change only makes the document dirty. Nothing claims to be saved until storage has
+   * confirmed the write, so the status bar never says saved over an empty store.
+   */
+  function markDirty() {
+    setDirty(true);
+    setSaveState("idle");
+    setSaveError(null);
+  }
+
+  function scheduleSave(_next: ForgeProject[]) { void _next; markDirty(); }
 
   function undo() {
     if (!history.past.length) return;
@@ -685,7 +697,7 @@ export default function Editor() {
   }
 
   function requestHome(tab: "project" | "template") {
-    if (saved || home) { setHomeTab(tab); goHome(); return; }
+    if (!dirty || home) { setHomeTab(tab); goHome(); return; }
     setLeaveAsk(tab);
   }
 
@@ -703,7 +715,9 @@ export default function Editor() {
     setActiveProjectId(next[0].id);
     setHistory({ past: [], future: [] });
     setSelection(null);
-    setSaved(true);
+    setDirty(false);
+    setSaveState("saved");
+    setSaveError(null);
   }
 
   /**
@@ -728,12 +742,12 @@ export default function Editor() {
     const project: ForgeProject = { id: payload.id, name: payload.name || "Agent project", ast: payload.ast, theme: DEFAULT_THEME };
     const next = [...projects.filter((x) => x.id !== project.id), project];
     commit(next);
-    // An adopted project is already saved on the server: persist it here too, so leaving does not ask about unsaved changes.
-    try {
-      window.localStorage.setItem(projectsKey(), JSON.stringify(next));
-      window.localStorage.setItem(`${projectsKey()}.ui`, JSON.stringify({ activeProjectId: project.id, openIds: [project.id, ...openIds.filter((x) => x !== project.id)].slice(0, 2), home: false }));
-    } catch { /* storage full: the project stays open for this session */ }
-    setSaved(true);
+    // An adopted project is already saved on the server: persist it here too, and only report
+    // saved when the local write actually landed.
+    const wrote = await saveProjects(next, { activeProjectId: project.id, openIds: [project.id, ...openIds.filter((x) => x !== project.id)].slice(0, 2), home: false });
+    setSaveState(wrote.ok ? "saved" : "failed");
+    setDirty(!wrote.ok);
+    setSaveError(wrote.ok ? null : wrote.error ?? "the local copy did not save");
     setActiveProjectId(project.id);
     setOpenIds((prev) => [project.id, ...prev.filter((x) => x !== project.id)].slice(0, 2));
     setSelection(null);
@@ -921,16 +935,22 @@ export default function Editor() {
     return () => window.removeEventListener("keydown", onKeyDown);
   });
 
-  function saveProject() {
-    try {
-      window.localStorage.setItem(projectsKey(), JSON.stringify(projects));
-      window.localStorage.setItem(`${projectsKey()}.ui`, JSON.stringify({ activeProjectId, openIds, home }));
-    } catch {
-      flash("Could not save: browser storage is full. Export your work or delete a project.");
-      return;
+  async function saveProject() {
+    setSaveState("saving");
+    setSaveError(null);
+    const result = await saveProjects(projects, { activeProjectId, openIds, home });
+    if (!result.ok) {
+      setSaveState("failed");
+      setSaveError(result.error ?? "the save did not complete");
+      setDirty(true);
+      flash(`Not saved: ${result.error ?? "the save did not complete"}`);
+      return false;
     }
-    setSaved(true);
+    setSaveState("saved");
+    setDirty(false);
+    setSavedAt(result.at ?? Date.now());
     flash("Saved");
+    return true;
   }
 
   const noopHandlers: PreviewHandlers = {
@@ -1010,7 +1030,7 @@ export default function Editor() {
               <div className="text-[length:var(--text-xl)] font-semibold text-[color:var(--fg-1)]">Save changes?</div>
               <p className="mt-1.5 text-[length:var(--text-md)] leading-relaxed text-[color:var(--fg-3)]">You have unsaved changes in this project. Save them before you leave, or discard them.</p>
               <div className="mt-4 flex gap-2">
-                <button type="button" data-testid="leave-save" onClick={() => { const t = leaveAsk; saveProject(); setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)]">Yes, save</button>
+                <button type="button" data-testid="leave-save" onClick={async () => { const t = leaveAsk; const ok = await saveProject(); if (!ok) return; setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)]">Yes, save</button>
                 <button type="button" data-testid="leave-discard" onClick={() => { const t = leaveAsk; discardChanges(); setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[var(--radius-sm)] border border-[#3a2a2a] text-[length:var(--text-md)] text-[color:var(--danger)] hover:bg-[#322022]">No, discard</button>
                 <button type="button" data-testid="leave-cancel" onClick={() => setLeaveAsk(null)} className="h-[34px] rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] px-3 text-[length:var(--text-md)] text-[color:var(--fg-2)]">Cancel</button>
               </div>
@@ -1204,7 +1224,7 @@ export default function Editor() {
         </div>
       </div>
       {mobile ? (
-        <MobileBar sheet={sheet} onSheet={(v) => { setSheet(v); if (v) setSelection((x) => x); }} saved={saved} onSave={saveProject} onPreview={() => setPreviewOpen(true)} onHome={() => requestHome("project")} />
+        <MobileBar sheet={sheet} onSheet={(v) => { setSheet(v); if (v) setSelection((x) => x); }} saveState={saveState} dirty={dirty} onSave={saveProject} onPreview={() => setPreviewOpen(true)} onHome={() => requestHome("project")} />
       ) : (
       <BottomBar
         device={device}
@@ -1214,7 +1234,10 @@ export default function Editor() {
         effectiveScale={zoom * fitScale}
         onPreview={() => setPreviewOpen(true)}
         onSave={saveProject}
-        saved={saved}
+        saveState={saveState}
+        dirty={dirty}
+        saveError={saveError}
+        savedAt={savedAt}
         onVersions={() => {
           const next = !versionsOpen;
           closePanels();
