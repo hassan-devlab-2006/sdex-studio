@@ -5,6 +5,7 @@ import { put, get, del, list, storageOn } from "@/lib/server/storage";
 import { MAX_PROJECTS, idleProjectIds } from "./limits";
 import { after } from "next/server";
 import type { ForgeNode } from "@/lib/ast/types";
+import { dataRoot } from "./dataDir";
 
 /**
  * Server-side store for projects that have an API connection.
@@ -30,7 +31,7 @@ export type ApiProject = {
 };
 type Db = { projects: Record<string, ApiProject> };
 
-const FILE = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "api-store.json"); // Vercel: only /tmp is writable (ephemeral)
+const FILE = path.join(dataRoot(), "api-store.json"); // Vercel: only /tmp is writable (ephemeral)
 const MAX_CREATES_PER_CLIENT = Math.max(5, Number(process.env.MAX_CREATES_PER_CLIENT ?? 60));
 const DAY_MS = 86_400_000;
 

@@ -3,13 +3,14 @@ import path from "node:path";
 import { NextResponse } from "next/server";
 import { validSessionId } from "@/lib/server/sessions";
 import { importFolder, importRepo, readImportedFile } from "@/lib/server/importProject";
+import { dataRoot } from "../../../lib/server/dataDir";
 
 /**
  * Bringing a project in. A session may only read back folders it imported itself, so this route can
  * never be used to read an arbitrary path on the machine.
  */
 
-const ROOT = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "imports");
+const ROOT = path.join(dataRoot(), "imports");
 const registryFile = (session: string) => path.join(ROOT, `${session}.json`);
 
 async function readRegistry(session: string): Promise<{ name: string; dir: string; files: string[] }[]> {

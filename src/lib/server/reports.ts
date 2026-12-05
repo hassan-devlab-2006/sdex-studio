@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { get, put, storageOn } from "@/lib/server/storage";
+import { dataRoot } from "./dataDir";
 
 /**
  * What the agent says it needed. The model reports through a tool whenever a call failed, a tool it
@@ -24,7 +25,7 @@ export type AgentReport = {
   need: string;
 };
 
-const DIR = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "reports");
+const DIR = path.join(dataRoot(), "reports");
 const BLOB_ON = storageOn;
 const KEY = (session: string) => `reports/${session}.json`;
 

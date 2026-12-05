@@ -7,6 +7,7 @@ import path from "node:path";
 import { describeHost, hostShell, killTree, markReviewed, runShell, safeJoin, startDetached } from "./shell";
 import { put, get, storageOn } from "@/lib/server/storage";
 import { Sandbox } from "@vercel/sandbox";
+import { dataRoot } from "./dataDir";
 
 /**
  * Agent machines: one real Linux sandbox per workspace, with a durable record.
@@ -43,7 +44,7 @@ export type Machine = {
 };
 
 const BLOB_ON = storageOn;
-const FILE = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "machines.json");
+const FILE = path.join(dataRoot(), "machines.json");
 /** A workspace on the deployed app is a Linux sandbox; on a machine of its own it is a folder there. */
 const LOCAL = !process.env.VERCEL;
 const CLOUD_DIR = "/home/ubuntu/work";
@@ -317,7 +318,7 @@ async function serveLocal(m: Machine, port: number, cmd?: string): Promise<{ url
   await fsp.mkdir(m.dir, { recursive: true });
   const previous = running.get(m.id);
   if (previous) killTree(previous);
-  const logFile = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", `machine-${m.id}.log`);
+  const logFile = path.join(dataRoot(), `machine-${m.id}.log`);
   await fsp.mkdir(path.dirname(logFile), { recursive: true });
   const hasPackage = await fsp.access(path.join(m.dir, "package.json")).then(() => true, () => false);
   const shell = hostShell();

@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { dataRoot } from "./dataDir";
 
 /**
  * Things that belong to this installation rather than to a person: the token the app presents on its
@@ -9,7 +10,7 @@ import path from "node:path";
  * file under .forge-data, and read again on the next start so a restart does not invalidate them.
  */
 
-const DIR = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data");
+const DIR = path.join(dataRoot());
 
 const cache = new Map<string, string>();
 
