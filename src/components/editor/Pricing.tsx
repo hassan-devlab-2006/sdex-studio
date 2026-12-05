@@ -78,10 +78,16 @@ export function PricingScreen({ onClose }: { onClose: () => void }) {
     else onClose();
   };
   return (
-    <div ref={ref} tabIndex={-1} role="dialog" aria-label="Pricing" data-testid="pricing" className="fixed inset-y-0 left-[var(--rail-w)] right-0 z-[130] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)] outline-none">
+    <div ref={ref} tabIndex={-1} role="dialog" aria-label="Pricing" data-testid="pricing" className="fixed inset-y-0 left-[var(--rail-w)] right-[52px] z-[130] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)] outline-none">
       <header className="flex h-14 flex-none items-center justify-between border-b border-[color:var(--line-1)] bg-[var(--bg-1)] px-5">
         <div className="flex items-center gap-2"><Logo /></div>
-        <button type="button" onClick={onClose} aria-label="Close pricing" className="flex h-[28px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]"><Icon name="close" size={14} />Close</button>
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={onClose} data-testid="ws-back" aria-label="Back to the editor" className="flex h-[34px] items-center gap-1.5 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-3 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--line-3)] hover:bg-[var(--bg-raised)]">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            Back to editor
+          </button>
+          <button type="button" onClick={onClose} aria-label="Close pricing" className="flex h-[28px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]"><Icon name="close" size={14} />Close</button>
+        </div>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-16 pt-10 sm:px-5 sm:pt-12">
         <div className="mx-auto max-w-[1040px]">

@@ -21,7 +21,8 @@ const panel = () => p.evaluate(() => {
     header: (document.querySelector('aside[aria-label="Properties"] [data-testid="panel-header"]')?.innerText || "").replace(/\s+/g, " ").trim(),
     count: (document.querySelector('[data-testid="panel-count"]')?.textContent || "").trim(),
     document: (document.querySelector('[data-testid="panel-document"]')?.textContent || "").trim(),
-    mixedRows: [...document.querySelectorAll('[aria-label="Properties"] input')].filter((i) => (i.placeholder || "") === "Mixed").length,
+    mixedRows: [...document.querySelectorAll('[aria-label="Properties"] input')].filter((i) => (i.placeholder || "") === "Mixed").length +
+      [...document.querySelectorAll('[aria-label="Properties"] div')].filter((d) => d.children.length === 0 && (d.textContent || "").trim() === "Mixed").length,
     inputs: [...document.querySelectorAll('[aria-label="Properties"] input')].slice(0, 8).map((i) => ({ label: i.getAttribute("aria-label"), value: i.value, placeholder: i.placeholder })),
   };
 });
@@ -34,8 +35,11 @@ const canvasWidth = () => p.evaluate(() => {
 const pick = await p.evaluate(() => {
   const texts = [...document.querySelectorAll('[data-forge-type="Text"]')].filter((e) => (e.innerText || "").trim().length > 2 && e.getBoundingClientRect().top > 150);
   // Two blocks that really do differ, so the mixed state is a mixed state.
-  const a = texts.find((e) => parseFloat(getComputedStyle(e).fontSize) > 18) || texts[0];
-  const b2 = texts.find((e) => e !== a && Math.abs(parseFloat(getComputedStyle(e).fontSize) - parseFloat(getComputedStyle(a).fontSize)) > 2) || texts[1];
+  const a = texts[0];
+  // A second block that really carries a different fill, so the panel has something to call mixed.
+  const boxes = [...document.querySelectorAll('[data-forge-type="Box"],[data-forge-type="Card"],[data-forge-type="Stack"]')]
+    .filter((e) => { const bg = getComputedStyle(e).backgroundColor; const r = e.getBoundingClientRect(); return bg && bg !== "rgba(0, 0, 0, 0)" && r.width > 60 && r.height > 30 && r.top > 150; });
+  const b2 = boxes[0] || texts[1];
   if (!a) return null;
   const ra = a.getBoundingClientRect(), rb = b2?.getBoundingClientRect();
   return { a: { x: ra.left + ra.width / 2, y: ra.top + ra.height / 2 }, b: rb ? { x: rb.left + rb.width / 2, y: rb.top + rb.height / 2 } : null };
