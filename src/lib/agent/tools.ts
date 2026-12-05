@@ -194,7 +194,23 @@ export function runRead(name: string, args: Record<string, unknown>, ctx: ToolCo
     case "inspect_page":
     case "get_page_outline": {
       const withText = args.with_text !== false;
-      return { ok: true, revision: rev, result: { page: ctx.page, revision: rev, outline: outline(root, { withText }) } };
+      // The page the agent asked for is the page it gets. Reading the open page instead is how a
+      // run ends up writing About's sections onto Home.
+      const wanted = ["page", "page_id", "view", "screen"]
+        .map((key) => (typeof args[key] === "string" ? String(args[key]).trim() : ""))
+        .find(Boolean) ?? "";
+      const byName = (node: ForgeNode): ForgeNode | null => {
+        const views = typeof node.props?.view === "string" ? node.props.view.split("|") : [];
+        if (views.includes(wanted) || node.name === wanted || node.id === wanted) return node;
+        for (const child of node.children ?? []) {
+          const hit = byName(child);
+          if (hit) return hit;
+        }
+        return null;
+      };
+      const target = wanted ? byName(root) : root;
+      if (!target) return { ok: false, error: `no page called ${wanted}`, revision: rev };
+      return { ok: true, revision: rev, result: { page: wanted || ctx.page, revision: rev, outline: outline(target, { withText }) } };
     }
     case "get_node_detail": {
       const node = findNode(root, id);

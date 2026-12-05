@@ -264,6 +264,10 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
         for (let attempt = 0; ; attempt++) {
           // A step that goes quiet is abandoned and retried: a hung connection must not look like
           // a finished run. The pane shows the stall while this happens.
+          // A retried step starts clean: the same tool-start arriving twice must not be applied
+          // twice, and its early write must not be kept from the previous attempt.
+          calls.length = 0;
+          landed.clear();
           const attemptCtl = new AbortController();
           const stopOnIdle = setInterval(() => {
             if (Date.now() - lastEventRef.current > 75000) attemptCtl.abort();
@@ -411,7 +415,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
     const id = setInterval(() => {
       const turnId = liveTurnRef.current;
       if (!turnId) return;
-      const quiet = Date.now() - lastEventRef.current > 20000;
+      const quiet = Date.now() - lastEventRef.current > 30000;
       patchTurn(turnId, (t) => (Boolean(t.stalled) === quiet ? t : { ...t, stalled: quiet }));
     }, 2000);
     return () => clearInterval(id);

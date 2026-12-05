@@ -148,7 +148,10 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
     case "edit_content": {
       const text = typeof args.text === "string" ? args.text : undefined;
       const label = typeof args.name === "string" ? args.name : undefined;
-      const extra = (args.props && typeof args.props === "object" ? args.props : undefined) as Record<string, unknown> | undefined;
+      const rawExtra = (args.props && typeof args.props === "object" ? args.props : undefined) as Record<string, unknown> | undefined;
+      // An empty props object is not a change: it commits, bumps the revision and reports success
+      // with the document untouched.
+      const extra = rawExtra && Object.keys(rawExtra).length ? rawExtra : undefined;
       if (text === undefined && label === undefined && !extra) return { ok: false, error: "nothing to change: pass text, name or props", revision: rev };
       const done = ctx.commit("Edited content", (ast) => {
         if (!findNode(ast, one)) return { error: `no block with id ${one}` };
@@ -302,17 +305,18 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
       return done.ok ? { ok: true, revision: rev + 1, result: { from, to } } : { ok: false, error: done.error, revision: rev };
     }
     case "delete_page": {
-      const name = typeof args.name === "string" ? args.name : "";
+      const name = typeof args.name === "string" ? args.name.trim() : "";
       if (!name) return { ok: false, error: "name is required", revision: rev };
       let count = 0;
       const done = ctx.commit("Deleted a page", (ast) => {
         if (!screens(ast).includes(name)) return { error: `no screen named ${name}` };
         const kept = ast.children.filter((c) => {
-          const views = typeof c.props.view === "string" ? c.props.view.split("|") : [];
+          const views = typeof c.props.view === "string" ? c.props.view.split("|").map((v) => v.trim()) : [];
           const drop = views.includes(name);
           if (drop) count += 1;
           return !drop;
         });
+        if (!count) return { error: `no screen named ${name}` };
         if (!kept.length) return { error: "that is the only screen on the page" };
         const rest = screens({ ...ast, children: kept });
         const next: ForgeNode = { ...ast, children: kept };
