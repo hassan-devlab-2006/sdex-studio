@@ -40,7 +40,7 @@ jobs:
           "standalone server: $server ($((Get-Item -LiteralPath $server).Length) bytes)"
 
       - name: Package the installer
-        run: npx electron-builder --win --config electron-builder.yml
+        run: npx electron-builder --win --config electron-builder.yml --publish never
 
       - name: Fail if no installer was produced
         shell: pwsh
