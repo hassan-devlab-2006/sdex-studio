@@ -8,7 +8,7 @@ export function openaiPlatform(): ForgeNode {
   const side = (act: string) => n("Stack", "Sidebar", { width: "220px", flex: "none", minHeight: "100%", padding: "14px 10px", gap: "2px", borderRightWidth: "1px", borderColor: p.line, background: "#fafafa" }, [
     n("Row", "Org", { gap: "8px", padding: "4px 8px 14px", alignItems: "center" }, [wt("⬡", 20, p.ink), wt("OpenAI", 16, p.ink, { fontWeight: "600" }), wt("Personal", 12, p.mute, { marginLeft: "auto" })]),
     nav("Playground", "playground", "play", act), nav("Dashboard", "dashboard", "bar-chart", act), nav("API keys", "keys", "key", act), nav("Usage", "dashboard", "activity", act), nav("Docs", "docs", "book", act), nav("Billing", "billing", "credit-card", act),
-    n("Row", "foot", { marginTop: "auto", padding: "10px", gap: "8px", alignItems: "center" }, [tile("avatar", "26px", "26px", "#10a37f", "999px"), wt("Alex Morgan", 12.5, p.ink)]),
+    n("Row", "foot", { marginTop: "auto", padding: "10px", gap: "8px", alignItems: "center" }, [tile("avatar", "26px", "26px", "#10a37f", "999px"), wt("Your account", 12.5, p.ink)]),
   ]);
   const head = (title: string, right: ForgeNode[] = []) => n("Row", "Header", { width: "100%", height: "52px", flex: "none", paddingX: "24px", alignItems: "center", gap: "12px", borderBottomWidth: "1px", borderColor: p.line }, [wt(title, 15, p.ink, { fontWeight: "600" }), ...right]);
   const box = (title: string, body: ForgeNode[], w: string, grow = false) => n("Stack", title, { width: w, ...(grow ? { flex: "1" } : {}), padding: "16px", gap: "8px", borderRadius: "10px", borderWidth: "1px", borderColor: p.line, background: "#fff" }, [wt(title, 12, p.mute, { fontWeight: "600", letterSpacing: "0.05em", textTransform: "uppercase" }), ...body]);
@@ -58,7 +58,7 @@ export function anthropicConsole(): ForgeNode {
   const side = n("Stack", "Sidebar", { width: "232px", flex: "none", minHeight: "100%", padding: "18px 12px", gap: "2px", borderRightWidth: "1px", borderColor: p.line, background: "#f5f3ec" }, [
     wt("ANTHROPIC", 15, p.ink, { fontWeight: "600", letterSpacing: "0.12em", padding: "0 10px 4px" }), wt("Console", 13, p.mute, { padding: "0 10px 16px" }),
     nav("Workbench", "workbench", "workbench"), nav("Dashboard", "dashboard", "x"), nav("API keys", "keys", "x"), nav("Usage", "dashboard", "x"), nav("Cost", "dashboard", "x"), nav("Limits", "plans", "x"), nav("Billing", "plans", "x"), nav("Docs", "docs", "x"),
-    n("Row", "Foot", { marginTop: "auto", padding: "10px", gap: "9px", alignItems: "center" }, [tile("a", "26px", "26px", "#c8c2b0", "999px"), wt("Alex Morgan", 13, p.ink)]),
+    n("Row", "Foot", { marginTop: "auto", padding: "10px", gap: "9px", alignItems: "center" }, [tile("a", "26px", "26px", "#c8c2b0", "999px"), wt("Your account", 13, p.ink)]),
   ]);
   const wb = A(n("Row", "Workbench", { flex: "1", alignItems: "stretch" }, [
     n("Stack", "Prompt", { flex: "1", padding: "24px 28px", gap: "14px", borderRightWidth: "1px", borderColor: p.line }, [

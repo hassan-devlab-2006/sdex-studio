@@ -140,8 +140,8 @@ function claudeSidebar(th: Theme, active: string) {
     A(n("Stack", "Account menu", { marginTop: "auto", gap: "4px" }, [
       A(n("Stack", "Menu", { gap: "1px", padding: "6px", borderRadius: "10px", background: th.raised, borderWidth: "1px", borderColor: th.line }, ["Settings", "Language", "Get help", "Log out"].map((l) => A(wt(l, 12.5, th.sec, { paddingY: "7px", paddingX: "9px", borderRadius: "6px" }), { set: "acct=" }))), { showIf: "acct" }),
       A(    n("Row", "Account", { gap: "9px", paddingY: "10px", paddingX: "8px", alignItems: "center" }, [
-      n("Box", "Avatar", { width: "28px", height: "28px", borderRadius: "999px", background: "#3a3a37", display: "flex", alignItems: "center", justifyContent: "center" }, [wt("AM", 10, th.text)]),
-      n("Stack", "Who", { gap: "0px", flex: "1" }, [wt("Alex Morgan", 12.5, th.text), wt("Max plan", 11, th.mute)]),
+      n("Box", "Avatar", { width: "28px", height: "28px", borderRadius: "999px", background: "#3a3a37", display: "flex", alignItems: "center", justifyContent: "center" }, [wt("Y", 10, th.text)]),
+      n("Stack", "Who", { gap: "0px", flex: "1" }, [wt("Your account", 12.5, th.text), wt("Max plan", 11, th.mute)]),
       ic("chevron-down", 13, th.mute),
     ]), { toggle: "acct" }),
     ]), {}),
@@ -177,7 +177,7 @@ function claudeWebHome(): ForgeNode {
   const wrap = (view: string, title: string, kids: ForgeNode[]) => A(n("Stack", view + " screen", { flex: "1", minWidth: "0px", padding: "56px 0", gap: "18px", alignItems: "flex-start", ...AUTO, width: "100%", maxWidth: "640px" }, [wt(title, 30, th.text, { fontFamily: SERIF, fontWeight: "400" }), ...kids]), { view });
   const listRow = (l: string, i: number) => A(wt(l, 14, th.sec, { width: "100%", paddingY: "12px", borderBottomWidth: "1px", borderColor: th.line }), { go: "chat", set: `rc=${i}` });
   const home = A(n("Stack", "Main", { flex: "1", alignItems: "center", paddingTop: "160px", gap: "30px" }, [
-    n("Row", "Greeting", { gap: "14px", alignItems: "center", ...AUTO }, [mark(th.accent, 34), wt("Good evening, Alex", 38, "#c3c2b7", { fontFamily: SERIF, fontWeight: "300", lineHeight: "1.2" })]),
+    n("Row", "Greeting", { gap: "14px", alignItems: "center", ...AUTO }, [mark(th.accent, 34), wt("Good evening", 38, "#c3c2b7", { fontFamily: SERIF, fontWeight: "300", lineHeight: "1.2" })]),
     composerCard(th, "How can I help you today?", "640px", "cl", true),
     n("Row", "Suggestions", { gap: "8px", ...AUTO }, [chip("Write", "pen", "Help me write "), chip("Learn", "file", "Teach me about "), chip("Code", "code", "Help me with code: "), chip("Life stuff", "smile", "I need advice on "), chip("From Drive", "folder", "Summarize my file ")]),
   ]), { view: "home" });
@@ -839,7 +839,7 @@ function deepseekWeb(): ForgeNode {
       wt("Today", 12, "#8b93a3", { padding: "8px 12px" }), hist("Explain transformer attention", true), hist("Python CSV merge script"), hist("Cairo to Hurghada bus times"),
       wt("Yesterday", 12, "#8b93a3", { padding: "12px 12px 8px" }), hist("Summarize the RAG paper"), hist("Fix my SQL window query"), hist("Translate this email to Arabic"),
       wt("Previous 7 days", 12, "#8b93a3", { padding: "12px 12px 8px" }), hist("Regex for IBAN numbers"), hist("Plan a study schedule"),
-      n("Row", "Account", { marginTop: "auto", gap: "10px", padding: "12px 10px", alignItems: "center" }, [wt("AM", 11, "#fff", { width: "30px", height: "30px", lineHeight: "30px", borderRadius: "999px", background: blue, textAlign: "center" }), wt("Alex", 13.5, ink), ic("settings", 15, "#777")]),
+      n("Row", "Account", { marginTop: "auto", gap: "10px", padding: "12px 10px", alignItems: "center" }, [wt("Y", 11, "#fff", { width: "30px", height: "30px", lineHeight: "30px", borderRadius: "999px", background: blue, textAlign: "center" }), wt("You", 13.5, ink), ic("settings", 15, "#777")]),
     ]),
     n("Stack", "Main", { flex: "1" }, [
       n("Row", "Greeting", { ...AUTO, marginTop: "230px", alignItems: "center", gap: "12px" }, [emo("🐋", 38), wt("Hi, I'm DeepSeek.", 32, ink, { fontWeight: "600", letterSpacing: "-0.02em" })]),

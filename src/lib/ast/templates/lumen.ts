@@ -58,7 +58,7 @@ function sidebar(active: string) {
       wt("Resets in 11 days", 11, C.sideText),
     ]),
     n("Row", "Account", { gap: "10px", alignItems: "center", padding: "12px 8px 2px 8px", borderTopWidth: "1px", borderColor: C.sideLine, marginTop: "10px" }, [
-      avatar("AM", "#6366f1", 32), n("Stack", "Who", { flex: "1", gap: "0px" }, [wt("Alex Morgan", 12.5, "#fff", { fontWeight: "600" }), wt("Owner", 11, C.sideText)]), ic("more-horizontal", 15, C.sideText),
+      avatar("Y", "#6366f1", 32), n("Stack", "Who", { flex: "1", gap: "0px" }, [wt("Your account", 12.5, "#fff", { fontWeight: "600" }), wt("Owner", 11, C.sideText)]), ic("more-horizontal", 15, C.sideText),
     ]),
   ]);
 }
@@ -95,7 +95,7 @@ const tabs = (items: string[], active: number, go: string) => n("Row", "Tabs", {
 
 function overview() {
   return screen("overview", [
-    header("Good morning, Alex", "Here is how Northwind is doing this month.", "overview", "New report", "reports"),
+    header("Good morning", "Here is how Northwind is doing this month.", "overview", "New report", "reports"),
     n("Row", "Stats", { gap: "16px" }, [stat("Revenue", "—", "—", true, "dollar"), stat("Active users", "—", "—", true, "users"), stat("Conversion", "—", "—", false, "target"), stat("Avg. session", "—", "—", true, "clock")]),
     n("Row", "Charts", { gap: "16px", alignItems: "stretch" }, [
       card("Revenue overview", [cardHead("Revenue overview", "Monthly recurring revenue, last 12 months", ghost("Last 12 months", "analytics")), bars([22, 26, 24, 31, 35, 33, 39, 42, 40, 46, 52, 58], ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])], { flex: "2" }),
@@ -202,7 +202,7 @@ function settings() {
     tabs(["Profile", "Notifications", "API keys", "Billing"], 0, "settings"),
     n("Row", "Cols", { gap: "16px", alignItems: "flex-start" }, [
       n("Stack", "Left", { flex: "3", gap: "16px" }, [
-        card("Profile", [cardHead("Profile", "How you appear to your team"), n("Row", "Names", { gap: "14px" }, [input("Full name", "Alex Morgan"), input("Work email", "hassan@northwind.example")]), n("Row", "Org", { gap: "14px" }, [input("Company", "Northwind Co."), input("Timezone", "Africa/Cairo")])]),
+        card("Profile", [cardHead("Profile", "How you appear to your team"), n("Row", "Names", { gap: "14px" }, [input("Full name", "Your account"), input("Work email", "hassan@northwind.example")]), n("Row", "Org", { gap: "14px" }, [input("Company", "Northwind Co."), input("Timezone", "Africa/Cairo")])]),
         card("Notifications", [cardHead("Notifications", "Choose what Lumen tells you about"), toggle("Weekly summary", "A Monday email with the numbers that moved.", true), toggle("Anomaly alerts", "Tell me when a metric moves more than 15%.", true), toggle("Agent activity", "Notify me when an agent finishes a run.", false)]),
       ]),
       n("Stack", "Right", { flex: "2", gap: "16px" }, [

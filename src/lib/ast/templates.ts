@@ -576,7 +576,7 @@ function admin(): ForgeNode {
               borderWidth: "1px",
               borderColor: "#26262e",
             }),
-            text("Alex M.", { fontSize: "10.5px", color: "#a9a9b4" }),
+            text("Your account", { fontSize: "10.5px", color: "#a9a9b4" }),
           ]),
         ],
       ),
