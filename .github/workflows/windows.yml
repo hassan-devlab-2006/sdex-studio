@@ -32,6 +32,24 @@ jobs:
       - name: Build the editor
         run: npm run build
 
+      # Frames are measured where the person actually feels them: a production build, not a dev
+      # server. Same probe as locally, same gesture, so the numbers are comparable.
+      - name: Measure production frames on a drag
+        shell: pwsh
+        run: |
+          $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+          if (-not (Test-Path -LiteralPath $env:CHROME_PATH)) { throw "no Chrome on this runner to measure frames with" }
+          Start-Process -FilePath "cmd.exe" -ArgumentList "/c","npm start" -WindowStyle Hidden
+          $ready = $false
+          for ($i = 0; $i -lt 60; $i++) {
+            Start-Sleep -Seconds 2
+            try { $r = Invoke-WebRequest -Uri "http://localhost:3100/" -TimeoutSec 3 -UseBasicParsing; if ($r.StatusCode -eq 200) { $ready = $true; break } } catch { }
+          }
+          if (-not $ready) { throw "the production server never answered on port 3100" }
+          "production server ready, measuring"
+          node perf.mjs
+          Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "*node*" } | Stop-Process -Force -ErrorAction SilentlyContinue
+
       # The packaged server has to be able to say which build it is serving.
       - name: Stamp the build id into the packaged app
         shell: pwsh
