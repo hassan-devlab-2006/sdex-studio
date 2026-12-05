@@ -232,8 +232,14 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
      * steps leaves everything already applied in place.
      */
     const wire: WireMessage[] = history.map((t) => ({ role: t.role, text: t.text }));
+    // A turn has a ceiling of ten steps. Hitting it is not a finish, so the turn has to say so
+    // instead of going quiet: a run that simply stops reads as the app being broken.
+    let stepsRun = 0;
+    let cutOff = false;
     try {
       for (let step = 0; step < 10; step++) {
+        stepsRun = step + 1;
+        cutOff = false;
         if (controller.signal.aborted) break;
         const calls: { id: string; name: string; input: unknown }[] = [];
         let streamError: string | null = null;
@@ -333,6 +339,14 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
             text: payload.length > 6000 ? `${payload.slice(0, 6000)}… (cut at 6000 characters; ask for a smaller piece)` : payload,
           });
         }
+        // Still asking for tools at the end of a step means there is more to do than ten steps allow.
+        cutOff = calls.length > 0;
+      }
+      if (cutOff && !controller.signal.aborted) {
+        patchTurn(reply.id, (t) => ({
+          ...t,
+          text: `${t.text ? `${t.text}\n\n` : ""}I stopped after ${stepsRun} steps with work still in progress. Say continue and I will carry on from where I stopped.`,
+        }));
       }
     } catch (error) {
       // A stop is not a failure: what arrived stays, marked as stopped, with no error under it.
