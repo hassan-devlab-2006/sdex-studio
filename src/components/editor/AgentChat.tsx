@@ -16,6 +16,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type StreamEvent, type ToolCall, type WireMessage } from "@/lib/agent/provider";
 import { READ_TOOLS, runRead, type ToolContext } from "@/lib/agent/tools";
+import { WRITE_TOOLS, runWrite } from "@/lib/agent/writeTools";
 import { useSelectionIds } from "@/lib/editor/selectionStore";
 import { clearKey, connectIfSaved, saveKey, serverProvider, PROVIDERS } from "@/lib/agent/remote";
 import { Icon } from "./Icon";
@@ -76,6 +77,19 @@ function ToolCard({ call }: { call: ToolCall }) {
       )}
     </div>
   );
+}
+
+/**
+ * The pane shows the answer as typed, so markdown emphasis would appear as literal asterisks. The
+ * prompt asks for plain sentences; this removes the marks anyway when a model writes them.
+ */
+function plain(text: string): string {
+  return text
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^\s*[-*]\s+/gm, "\u2022 ");
 }
 
 export function AgentChat({ agentName, agentKind, context, describeNodes, toolContext, rightInset, onClose }: Props) {
@@ -209,7 +223,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
           {
             messages: wire,
             context: { ...context, selection, selectionNodes: describeNodes(selection) },
-            tools: READ_TOOLS,
+            tools: [...READ_TOOLS, ...WRITE_TOOLS],
             signal: controller.signal,
           },
           (event) => {
@@ -226,7 +240,10 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
         });
         for (const call of calls) {
           if (controller.signal.aborted) break;
-          const outcome = runRead(call.name, (call.input ?? {}) as Record<string, unknown>, ctx);
+          const args = (call.input ?? {}) as Record<string, unknown>;
+          // A write goes through the editor's commit, so it is one undo step and the tree the next
+          // call reads is the tree the last one wrote.
+          const outcome = WRITE_TOOLS.some((t) => t.name === call.name) ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx);
           patchTool(reply.id, call.id, (c) => ({
             ...c,
             state: outcome.ok ? "done" : "error",
@@ -289,7 +306,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
               <div className="max-w-[86%] rounded-[var(--radius-md)] rounded-br-[3px] bg-[var(--bg-4)] px-2.5 py-1.5 text-[length:var(--text-sm)] leading-[1.55] text-[color:var(--fg-1)]">{turn.text}</div>
             ) : (
               <div className="text-[length:var(--text-sm)] leading-[1.6] text-[color:var(--fg-2)]">
-                {turn.text && <p className="whitespace-pre-wrap">{turn.text}{turn.streaming && <span aria-hidden className="ml-0.5 inline-block h-[12px] w-[2px] translate-y-[2px] animate-pulse bg-[var(--fg-2)]" />}</p>}
+                {turn.text && <p className="whitespace-pre-wrap">{plain(turn.text)}{turn.streaming && <span aria-hidden className="ml-0.5 inline-block h-[12px] w-[2px] translate-y-[2px] animate-pulse bg-[var(--fg-2)]" />}</p>}
                 {(turn.tools ?? []).map((call) => <ToolCard key={call.id} call={call} />)}
                 {turn.stopped && !turn.error && <p className="mt-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]" data-testid="chat-stopped">Stopped</p>}
                 {turn.error && <p className="mt-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 py-1.5 text-[length:var(--text-xs)] leading-[1.5] text-[color:var(--fg-3)]">{turn.error}</p>}

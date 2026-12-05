@@ -1,0 +1,195 @@
+/**
+ * The writes. One tool call is one intent, and one intent is one commit through the editor's own
+ * command path, so a single agent action is a single undo step and the history can name the agent.
+ *
+ * Nothing here touches the project store directly: it hands the editor a new tree and the editor
+ * commits it exactly as a button would.
+ */
+
+import type { ForgeNode } from "@/lib/ast/types";
+import { findNode, parentOf, type ToolContext, type ToolDef, type ToolResult } from "./tools";
+
+const obj = (properties: Record<string, unknown>, required: string[] = []) => ({ type: "object", properties, required });
+
+export const WRITE_TOOLS: ToolDef[] = [
+  {
+    name: "edit_content",
+    description: "Change the words of one block. One call, one undo step, however many fields you change.",
+    parameters: obj({ node_id: { type: "string" }, text: { type: "string" }, name: { type: "string" } }, ["node_id"]),
+  },
+  {
+    name: "set_style",
+    description: "Set style keys on a block, for example {\"fontSize\":\"18px\",\"color\":\"#fff\"}. Only the keys you pass change.",
+    parameters: obj({ node_id: { type: "string" }, style: { type: "object" } }, ["node_id", "style"]),
+  },
+  {
+    name: "insert_component",
+    description: "Add a block inside a parent. type is one of the editor's element types (Section, Stack, Row, Grid, Card, Text, Heading, Button, Badge, Input, Image, Icon, Divider, Box).",
+    parameters: obj(
+      {
+        parent_id: { type: "string" },
+        type: { type: "string" },
+        name: { type: "string" },
+        text: { type: "string" },
+        props: { type: "object" },
+        style: { type: "object" },
+        index: { type: "number" },
+      },
+      ["parent_id", "type"],
+    ),
+  },
+  {
+    name: "delete_elements",
+    description: "Delete blocks by id. One call is one undo step.",
+    parameters: obj({ node_ids: { type: "array", items: { type: "string" } } }, ["node_ids"]),
+  },
+  {
+    name: "duplicate_elements",
+    description: "Copy blocks, with their children, right after themselves. New ids are returned.",
+    parameters: obj({ node_ids: { type: "array", items: { type: "string" } } }, ["node_ids"]),
+  },
+  {
+    name: "move_elements",
+    description: "Move blocks into another parent at a position, or reorder them within their own parent.",
+    parameters: obj({ node_ids: { type: "array", items: { type: "string" } }, parent_id: { type: "string" }, index: { type: "number" } }, ["node_ids", "parent_id"]),
+  },
+];
+
+const uid = () => `n_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+
+function clone(node: ForgeNode): ForgeNode {
+  return { ...node, id: uid(), children: node.children.map(clone) };
+}
+
+/** Apply a change to one node anywhere in the tree, returning a new tree. */
+function mapTree(root: ForgeNode, id: string, change: (node: ForgeNode) => ForgeNode | null): ForgeNode {
+  if (root.id === id) return change(root) ?? root;
+  return { ...root, children: root.children.map((c) => mapTree(c, id, change)) };
+}
+
+function removeIds(root: ForgeNode, ids: Set<string>): ForgeNode {
+  return { ...root, children: root.children.filter((c) => !ids.has(c.id)).map((c) => removeIds(c, ids)) };
+}
+
+function detach(root: ForgeNode, ids: Set<string>): { tree: ForgeNode; taken: ForgeNode[] } {
+  const taken: ForgeNode[] = [];
+  const go = (node: ForgeNode): ForgeNode => {
+    const kept: ForgeNode[] = [];
+    for (const child of node.children) {
+      if (ids.has(child.id)) taken.push(child);
+      else kept.push(go(child));
+    }
+    return { ...node, children: kept };
+  };
+  return { tree: go(root), taken };
+}
+
+function insertAt(root: ForgeNode, parentId: string, nodes: ForgeNode[], index: number | undefined): ForgeNode | null {
+  const parent = findNode(root, parentId);
+  if (!parent) return null;
+  return mapTree(root, parentId, (node) => {
+    const children = [...node.children];
+    const at = typeof index === "number" && index >= 0 && index <= children.length ? index : children.length;
+    children.splice(at, 0, ...nodes);
+    return { ...node, children };
+  });
+}
+
+export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolContext): ToolResult {
+  const rev = ctx.revision;
+  const ids = Array.isArray(args.node_ids) ? (args.node_ids as string[]).filter((x) => typeof x === "string") : [];
+  const one = typeof args.node_id === "string" ? args.node_id : "";
+
+  switch (name) {
+    case "edit_content": {
+      const text = typeof args.text === "string" ? args.text : undefined;
+      const label = typeof args.name === "string" ? args.name : undefined;
+      if (text === undefined && label === undefined) return { ok: false, error: "nothing to change: pass text or name", revision: rev };
+      const done = ctx.commit("Edited content", (ast) => {
+        if (!findNode(ast, one)) return { error: `no block with id ${one}` };
+        return mapTree(ast, one, (node) => ({
+          ...node,
+          name: label ?? node.name,
+          props: text === undefined ? node.props : { ...node.props, text },
+        }));
+      });
+      return done.ok ? { ok: true, revision: rev + 1, result: { changed: one, text, name: label } } : { ok: false, error: done.error, revision: rev };
+    }
+    case "set_style": {
+      const style = (args.style ?? {}) as Record<string, string>;
+      if (!Object.keys(style).length) return { ok: false, error: "no style keys given", revision: rev };
+      const done = ctx.commit("Changed style", (ast) => {
+        if (!findNode(ast, one)) return { error: `no block with id ${one}` };
+        return mapTree(ast, one, (node) => ({ ...node, style: { ...node.style, ...style } }));
+      });
+      return done.ok ? { ok: true, revision: rev + 1, result: { changed: one, style } } : { ok: false, error: done.error, revision: rev };
+    }
+    case "insert_component": {
+      const parentId = typeof args.parent_id === "string" ? args.parent_id : "";
+      const type = typeof args.type === "string" ? args.type : "";
+      if (!type) return { ok: false, error: "type is required", revision: rev };
+      const node: ForgeNode = {
+        id: uid(),
+        type,
+        name: typeof args.name === "string" && args.name ? args.name : type,
+        props: { ...((args.props ?? {}) as Record<string, string>), ...(typeof args.text === "string" ? { text: args.text } : {}) },
+        style: (args.style ?? {}) as Record<string, string>,
+        children: [],
+      };
+      let inserted = false;
+      const done = ctx.commit("Added a block", (ast) => {
+        const next = insertAt(ast, parentId, [node], typeof args.index === "number" ? args.index : undefined);
+        if (!next) return { error: `no parent with id ${parentId}` };
+        inserted = true;
+        return next;
+      });
+      return done.ok && inserted
+        ? { ok: true, revision: rev + 1, result: { id: node.id, type, parent: parentId } }
+        : { ok: false, error: done.ok ? "the block was not added" : done.error, revision: rev };
+    }
+    case "delete_elements": {
+      if (!ids.length) return { ok: false, error: "no ids given", revision: rev };
+      const done = ctx.commit("Deleted blocks", (ast) => {
+        const missing = ids.filter((id) => !findNode(ast, id));
+        if (missing.length) return { error: `no block with id ${missing.join(", ")}` };
+        return removeIds(ast, new Set(ids));
+      });
+      return done.ok ? { ok: true, revision: rev + 1, result: { deleted: ids } } : { ok: false, error: done.error, revision: rev };
+    }
+    case "duplicate_elements": {
+      if (!ids.length) return { ok: false, error: "no ids given", revision: rev };
+      const made: string[] = [];
+      const done = ctx.commit("Duplicated blocks", (ast) => {
+        let next = ast;
+        for (const id of ids) {
+          const parent = parentOf(next, id);
+          const node = findNode(next, id);
+          if (!parent || !node) return { error: `no block with id ${id}` };
+          const copy = clone(node);
+          made.push(copy.id);
+          const at = parent.children.findIndex((c) => c.id === id) + 1;
+          const withCopy = insertAt(next, parent.id, [copy], at);
+          if (!withCopy) return { error: `could not place the copy of ${id}` };
+          next = withCopy;
+        }
+        return next;
+      });
+      return done.ok ? { ok: true, revision: rev + 1, result: { copies: made } } : { ok: false, error: done.error, revision: rev };
+    }
+    case "move_elements": {
+      if (!ids.length) return { ok: false, error: "no ids given", revision: rev };
+      const parentId = typeof args.parent_id === "string" ? args.parent_id : "";
+      const done = ctx.commit("Moved blocks", (ast) => {
+        if (!findNode(ast, parentId)) return { error: `no parent with id ${parentId}` };
+        const { tree, taken } = detach(ast, new Set(ids));
+        if (taken.length !== ids.length) return { error: "one of those blocks does not exist" };
+        const next = insertAt(tree, parentId, taken, typeof args.index === "number" ? args.index : undefined);
+        if (!next) return { error: `could not place the blocks in ${parentId}` };
+        return next;
+      });
+      return done.ok ? { ok: true, revision: rev + 1, result: { moved: ids, into: parentId } } : { ok: false, error: done.error, revision: rev };
+    }
+    default:
+      return { ok: false, error: `unknown write tool ${name}`, revision: rev };
+  }
+}

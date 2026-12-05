@@ -129,6 +129,9 @@ function blankSkeleton(name: string, _n: number, existing: Iterable<string> = []
 
 export default function Editor() {
   const [projects, setProjects] = useState<ForgeProject[]>(() => seedProjects());
+  // The tree the last commit wrote, readable before React re-renders. Two agent intents can land in
+  // one turn, and the second must build on the first instead of on the tree from before it.
+  const liveProjects = useRef<ForgeProject[]>(projects);
   /**
    * Selection is not this component's state. A click on a block is the most repeated action in the
    * editor, and while the selection lived here every click re-rendered the shell, both previews and
@@ -468,10 +471,16 @@ export default function Editor() {
   }
 
   function commit(next: ForgeProject[]) {
-    setHistory((prev) => ({ past: [...prev.past.slice(-49), { projects, activeProjectId }], future: [] }));
+    const before = liveProjects.current;
+    liveProjects.current = next;
+    setHistory((prev) => ({ past: [...prev.past.slice(-49), { projects: before, activeProjectId }], future: [] }));
     setProjects(next);
     markDirty();
   }
+
+  useEffect(() => {
+    liveProjects.current = projects;
+  }, [projects]);
 
   /**
    * A change only makes the document dirty. Nothing claims to be saved until storage has
@@ -1766,7 +1775,18 @@ export default function Editor() {
                 page: String(activeProject.ast.props.view0 ?? "") || "Home",
                 selection: sel?.selection ? [sel.selection.nodeId, ...sel.multi] : [],
                 revision: history.past.length + history.future.length,
-                commit: () => ({ ok: false as const, error: "writing is not wired yet" }),
+                // An agent intent goes through the same commit as a button press: one history entry,
+                // one undo step, and the status bar treats it as an unsaved change like any other.
+                commit: (label, change) => {
+                  const current = liveProjects.current.find((p) => p.id === activeProjectId);
+                  if (!current) return { ok: false as const, error: "the open project is gone" };
+                  const next = change(current.ast);
+                  if ("error" in next) return { ok: false as const, error: next.error };
+                  if (next === current.ast) return { ok: false as const, error: "that changed nothing" };
+                  commit(liveProjects.current.map((p) => (p.id === current.id ? { ...p, ast: next } : p)));
+                  flash(`Agent \u00b7 ${label}`);
+                  return { ok: true as const };
+                },
                 select: (ids: string[]) => {
                   if (!ids.length) selectionStore.clear();
                   else selectionStore.selectMany(activeProject.id, ids, ids[0]);

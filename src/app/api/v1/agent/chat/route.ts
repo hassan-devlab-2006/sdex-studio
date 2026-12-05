@@ -26,7 +26,9 @@ type Turn = { role: "user" | "assistant"; text: string; toolCalls?: WireCall[] }
 
 type SelectionNode = { id: string; type: string; name: string; path?: string; text?: string };
 
-function systemPrompt(context: { projectName?: string; page?: string; selection?: string[]; selectionNodes?: SelectionNode[] } | undefined, withTools: boolean): string {
+const WRITE_NAMES = new Set(["edit_content", "set_style", "insert_component", "delete_elements", "duplicate_elements", "move_elements"]);
+
+function systemPrompt(context: { projectName?: string; page?: string; selection?: string[]; selectionNodes?: SelectionNode[] } | undefined, withTools: boolean, withWrites = false): string {
   const picked = context?.selectionNodes ?? [];
   const list = picked.length
     ? ` The selection is: ${picked
@@ -41,8 +43,15 @@ function systemPrompt(context: { projectName?: string; page?: string; selection?
     "You are the agent inside SDEX Studio, an editor for building interfaces.",
     "Answer in the person's language and keep it short. When they ask for a change, say what you would change and where, in one or two sentences, before anything else.",
     withTools
-      ? "You can read the document with your tools: inspect_page, get_page_outline, get_node_detail, get_node_children, search_nodes, get_component_usage, get_related_nodes, inspect_workspace. Call them instead of guessing, and use the ids they return. You cannot change anything yet, so never claim you changed something."
+      ? "You can read the document with your tools: inspect_page, get_page_outline, get_node_detail, get_node_children, search_nodes, get_component_usage, get_related_nodes, inspect_workspace. Call them instead of guessing, and use the ids they return."
       : "You cannot edit the document yourself yet: you have no tools wired in this build, so never claim you changed something.",
+    withWrites
+      ? "You can change the document with edit_content, set_style, insert_component, delete_elements, duplicate_elements and move_elements. One call is one intent and one undo step, so make one call per thing you are asked for, with the smallest change that does it. Read before you write when you need an id. After the calls, say in one short sentence what you changed, and never claim a change you did not make."
+      : withTools
+        ? "You cannot change anything yet, so never claim you changed something."
+        : "",
+    "Never invent numbers, names, testimonials, prices or customer logos. Use only what the person gave you.",
+    "Write plain sentences: no markdown headings, no asterisks, no bullet markers. The pane shows your text as it is typed.",
     "When the person asks about the selection, name the blocks you were told about above instead of saying you cannot see them.",
     where,
   ]
@@ -81,7 +90,7 @@ export async function POST(req: Request) {
 
   const context = (body?.context ?? undefined) as { projectName?: string; page?: string; selection?: string[] } | undefined;
   const recent = messages.slice(-MAX_TURNS);
-  const system = systemPrompt(context, tools.length > 0);
+  const system = systemPrompt(context, tools.length > 0, tools.some((t) => WRITE_NAMES.has(t.name)));
 
   /**
    * Each provider is asked in its own wire format and both are read back as the same frames, so the
