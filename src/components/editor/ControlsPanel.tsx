@@ -102,6 +102,9 @@ export function ControlsPanel({
   onRecolor,
   onReplaceText,
   onReorderNode,
+  onReorderNodes,
+  onTreeDragStart,
+  onTreeDragEnd,
 }: {
   width?: number;
   onResizeStart?: (event: React.PointerEvent) => void;
@@ -125,6 +128,11 @@ export function ControlsPanel({
   onRecolor: (from: string, to: string) => void;
   onReplaceText: (find: string, rep: string) => number;
   onReorderNode: (nodeId: string, parentId: string, index: number) => void;
+  /** The same reorder for a whole selection, in document order, as one change. */
+  onReorderNodes: (ids: string[], parentId: string, index: number) => void;
+  /** A tree row leaving the panel: the canvas needs the drag before it can accept the drop. */
+  onTreeDragStart: (nodeId: string) => void;
+  onTreeDragEnd: () => void;
 }) {
   const [findText, setFindText] = useState("");
   const [repText, setRepText] = useState("");
@@ -158,6 +166,11 @@ export function ControlsPanel({
       onSelectNodes(selectedIds.includes(id) ? selectedIds.filter((other) => other !== id) : [...selectedIds, id]);
     },
     [onSelectNodes, selectedIds],
+  );
+
+  const treeDrag = useMemo(
+    () => ({ start: (id: string) => onTreeDragStart(id), end: () => onTreeDragEnd() }),
+    [onTreeDragStart, onTreeDragEnd],
   );
   const treeHeight = useMemo(
     () => Math.min(Math.max(countNodes(tree ?? activeProject.ast), 5), 18) * 26,
@@ -315,6 +328,7 @@ export function ControlsPanel({
           <div className="py-0.5">
             {tree ? (
               <LayerPick.Provider value={pick}>
+              <LayerDrag.Provider value={treeDrag}>
               <Tree<LayerItem>
                 key={`${activeProject.id}:${needle}`}
                 data={layerData}
@@ -335,21 +349,27 @@ export function ControlsPanel({
                 onMove={({ dragIds, parentId, index }) => {
                   const moved = dragIds[0];
                   if (!moved) return;
-                  onReorderNode(moved, parentId ?? activeProject.ast.id, index);
+                  // A row that is part of a multi-selection drags the whole selection, exactly as on
+                  // the canvas; a row outside it drags on its own.
+                  const carried = selectedIds.length > 1 && selectedIds.includes(moved) ? selectedIds : [moved];
+                  if (carried.length > 1) onReorderNodes(carried, parentId ?? activeProject.ast.id, index);
+                  else onReorderNode(moved, parentId ?? activeProject.ast.id, index);
                 }}
                 renderDragPreview={({ dragIds }) => {
                   const node = dragIds[0] ? findById(activeProject.ast, dragIds[0]) : null;
+                  const count = selectedIds.length > 1 && dragIds[0] && selectedIds.includes(dragIds[0]) ? selectedIds.length : 1;
                   return (
                     <div className="flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--bg-hover)] bg-[var(--bg-3)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-1)] shadow-[0_12px_30px_rgba(0,0,0,0.6)]">
                       <Icon name={node ? ELEMENTS[node.type]?.icon ?? "box" : "box"} size={14} className="text-[color:var(--fg-3)]" />
-                      <span className="max-w-[160px] truncate">{node?.name ?? "Layer"}</span>
-                      <span className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{(node?.type ?? "").toLowerCase()}</span>
+                      <span className="max-w-[160px] truncate">{count > 1 ? `${count} layers` : node?.name ?? "Layer"}</span>
+                      {count === 1 && <span className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{(node?.type ?? "").toLowerCase()}</span>}
                     </div>
                   );
                 }}
               >
                 {LayerNode}
               </Tree>
+              </LayerDrag.Provider>
               </LayerPick.Provider>
             ) : (
               <p className="px-1 py-2 text-[length:var(--text-sm)] text-[color:var(--fg-3)]">No layer matches &ldquo;{query}&rdquo;.</p>
@@ -474,6 +494,7 @@ function toLayerItem(node: ForgeNode, selected: Set<string>): LayerItem {
 
 /** How a layer row asks the panel to change the selection: the id, and whether a modifier was held. */
 const LayerPick = createContext<(id: string, additive: boolean) => void>(() => {});
+const LayerDrag = createContext<{ start: (id: string) => void; end: () => void }>({ start: () => {}, end: () => {} });
 
 function findById(root: ForgeNode, id: string): ForgeNode | null {
   if (root.id === id) return root;
@@ -487,6 +508,7 @@ function findById(root: ForgeNode, id: string): ForgeNode | null {
 function LayerNode({ node, style, dragHandle }: NodeRendererProps<LayerItem>) {
   const selected = node.data.selected;
   const pick = useContext(LayerPick);
+  const treeDrag = useContext(LayerDrag);
   const icon = ELEMENTS[node.data.type]?.icon ?? "box";
   const draggable = node.data.type !== "Page";
 
@@ -518,6 +540,10 @@ function LayerNode({ node, style, dragHandle }: NodeRendererProps<LayerItem>) {
         </button>
         <div
           ref={draggable ? dragHandle : undefined}
+          // The canvas only accepts a drop it knows the source of, so a tree drag announces itself
+          // the same way a canvas drag does. Inside the tree, arborist does its own reordering.
+          onDragStart={draggable ? () => treeDrag.start(node.data.id) : undefined}
+          onDragEnd={draggable ? () => treeDrag.end() : undefined}
           aria-label={draggable ? `Drag ${node.data.name} to reorder` : undefined}
           className={`flex h-[18px] w-[14px] flex-none items-center justify-center rounded-[3px] text-[color:var(--fg-3)] ${
             draggable ? "cursor-grab hover:bg-[var(--bg-4)]" : ""

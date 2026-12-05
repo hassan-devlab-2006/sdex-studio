@@ -470,6 +470,30 @@ export default function Editor() {
     commit(projects.map((p) => (p.id === activeProjectId ? { ...p, ast: moveNode(p.ast, nodeId, parentId, index) } : p)));
   }
 
+  /**
+   * A tree drag that carries a selection. The index the tree reports counts the parent's children
+   * before anything moves, so the blocks taken out from above it are discounted first.
+   */
+  function reorderNodes(ids: string[], parentId: string, index: number) {
+    const project = activeProject;
+    const parent = findNode(project.ast, parentId);
+    if (!parent) return;
+    const above = parent.children.slice(0, index).filter((child) => ids.includes(child.id)).length;
+    const at = Math.max(0, index - above);
+    commit(projects.map((p) => (p.id === project.id ? { ...p, ast: moveNodes(p.ast, ids, parentId, at) } : p)));
+  }
+
+  /**
+   * A drag that starts in the layer tree. The canvas reads the drag from the same store a canvas
+   * drag writes to, so a tree row dropped on another project travels the canvas path exactly.
+   */
+  function treeDragStart(nodeId: string) {
+    const project = activeProject;
+    const inSelection =
+      selection?.projectId === project.id && multi.length > 1 && (multi.includes(nodeId) || selection.nodeId === nodeId);
+    dragStore.begin({ projectId: project.id, nodeId, ids: inSelection ? Array.from(new Set([selection.nodeId, ...multi])) : [nodeId] });
+  }
+
   function moveSelected(direction: -1 | 1) {
     withSelection((project, nodeId) => moveSibling(project.ast, nodeId, direction));
   }
@@ -1278,6 +1302,9 @@ export default function Editor() {
           width={leftW}
           onResizeStart={resizePanel("left")}
           onReorderNode={reorderNode}
+          onReorderNodes={reorderNodes}
+          onTreeDragStart={treeDragStart}
+          onTreeDragEnd={() => dragStore.end()}
           projects={projects}
           activeProjectId={activeProjectId}
           onSelectProject={(id) => {
