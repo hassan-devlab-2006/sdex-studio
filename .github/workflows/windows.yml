@@ -54,6 +54,22 @@ jobs:
           $maps = Get-ChildItem -LiteralPath ".next/standalone" -Recurse -File -Filter *.map -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum
           "PACKAGE source maps = {0} files, {1} MB" -f $maps.Count, [math]::Round(($maps.Sum | ForEach-Object { if ($_) { $_ } else { 0 } }) / 1MB, 1)
 
+      # Next's standalone output does not copy public/ or .next/static by itself, and on Windows it
+      # can be a junction (an absolute path, so it does not relocate). Both are launch bugs waiting.
+      - name: Inspect the standalone output before packaging
+        shell: pwsh
+        run: |
+          $sa = ".next/standalone"
+          "standalone top level:"
+          Get-ChildItem -LiteralPath $sa -Force | Select-Object Name, Mode, LinkType | Format-Table -AutoSize | Out-String | Write-Host
+          $junctions = Get-ChildItem -LiteralPath $sa -Recurse -Force -ErrorAction SilentlyContinue | Where-Object { $_.LinkType -or $_.Attributes -match "ReparsePoint" }
+          if ($junctions) { $junctions | ForEach-Object { "JUNCTION: $($_.FullName)" } } else { "no junctions or reparse points in the standalone output" }
+          foreach ($need in @(".next/static", "public")) {
+            $inStandalone = Join-Path $sa $need
+            "standalone carries {0}: {1}" -f $need, (Test-Path -LiteralPath $inStandalone)
+          }
+          "standalone server.js: {0}" -f (Test-Path -LiteralPath (Join-Path $sa "server.js"))
+
       - name: Package the installer
         run: npx electron-builder --win --config electron-builder.yml --publish never
 
