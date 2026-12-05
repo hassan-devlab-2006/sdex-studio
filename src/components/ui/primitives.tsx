@@ -52,7 +52,7 @@ export function MenuContent({ children, align = "end" }: { children: React.React
       <DropdownPrimitive.Content
         align={align}
         sideOffset={6}
-        className="z-[60] min-w-[190px] rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-1 shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+        className="z-[60] min-w-[190px] rounded-[var(--radius-md)] bg-[var(--bg-raised)] p-1 shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
       >
         {children}
       </DropdownPrimitive.Content>

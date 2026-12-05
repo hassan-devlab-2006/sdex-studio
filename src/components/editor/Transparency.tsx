@@ -20,7 +20,7 @@ export function AgentStatusPill({ onOpen }: { onOpen: () => void }) {
   const color = st.live ? "var(--success)" : st.connected ? "var(--success)" : "var(--fg-3)";
   const text = st.live ? "Live Agent working" : st.connected ? "Agent connected" : "No agent connected";
   return (
-    <button type="button" onClick={onOpen} title="No AI model is connected until you add your own agent key. Click for details." data-testid="agent-status" className="flex h-[28px] items-center gap-1.5 rounded-full border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]">
+    <button type="button" onClick={onOpen} title="No AI model is connected until you add your own agent key. Click for details." data-testid="agent-status" className="flex h-[28px] items-center gap-1.5 rounded-full bg-[var(--bg-raised)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-hover)]">
       {st.connected || st.live ? <PetIcon state={st.live ? "work" : "idle"} /> : <span className="h-[7px] w-[7px] rounded-full" style={{ background: color }} />}
       {text}
     </button>

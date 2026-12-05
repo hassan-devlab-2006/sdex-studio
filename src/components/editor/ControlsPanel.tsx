@@ -165,7 +165,7 @@ export function ControlsPanel({
         <span className="rounded-full bg-[var(--bg-3)] px-1.5 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{needle ? `${treeMatches} on page` : activeProject.ast.children.length + " sections"}</span>
       </div>
 
-      <div className="mx-2.5 mt-2.5 mb-1.5 flex h-[34px] items-center gap-2 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2">
+      <div className="mx-2.5 mt-2.5 mb-1.5 flex h-[34px] items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--bg-raised)] px-2">
         <div className="h-[20px] w-[20px] rounded-[var(--radius-sm)] border border-[#33333c] bg-gradient-to-br from-[var(--line-1)] to-[#212126]" />
         <select
           aria-label="Active project"
@@ -182,7 +182,7 @@ export function ControlsPanel({
       </div>
 
       <div className="px-2.5 pb-2 pt-1">
-        <div className="flex h-[30px] items-center gap-2 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2">
+        <div className="flex h-[30px] items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--bg-raised)] px-2">
           <Icon name="search" size={14} className="text-[color:var(--fg-3)]" />
           <input
             value={query}
@@ -198,7 +198,7 @@ export function ControlsPanel({
       </div>
 
       <div className="flex items-center gap-1.5 px-2.5 pb-2">
-        <div className="flex flex-1 gap-px rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-0.5">
+        <div className="flex flex-1 gap-px rounded-[var(--radius-sm)] bg-[var(--bg-raised)] p-0.5">
           {(["insert", "layers"] as const).map((id) => (
             <button
               key={id}
@@ -254,7 +254,7 @@ export function ControlsPanel({
                           }}
                           onClick={() => onInsertPreset(preset.id)}
                           title={`Insert ${preset.label}`}
-                          className="group flex h-[52px] flex-col items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-[var(--text-secondary)] hover:border-[color:var(--line-2)] hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)]"
+                          className="group flex h-[52px] flex-col items-center justify-center gap-1 rounded-[var(--radius-sm)] bg-[var(--bg-raised)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)]"
                         >
                           <Icon name={preset.icon} size={16} />
                           <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)] group-hover:text-[color:var(--fg-2)]">{preset.label}</span>

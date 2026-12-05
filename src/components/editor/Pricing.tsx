@@ -124,7 +124,7 @@ export function PricingScreen({ onClose }: { onClose: () => void }) {
           <h2 className="mt-14 text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em]">Questions</h2>
           <div className="mt-4 grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
             {FAQ.map(([q, a]) => (
-              <div key={q} className="rounded-[var(--radius-lg)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-4"><div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{q}</div><p className="mt-1.5 text-[length:var(--text-md)] leading-relaxed text-[color:var(--fg-3)]">{a}</p></div>
+              <div key={q} className="rounded-[var(--radius-lg)] bg-[var(--bg-raised)] p-4"><div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{q}</div><p className="mt-1.5 text-[length:var(--text-md)] leading-relaxed text-[color:var(--fg-3)]">{a}</p></div>
             ))}
           </div>
         </div>

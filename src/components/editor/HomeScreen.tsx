@@ -225,7 +225,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
                     <button type="button" aria-label="Select project" data-testid="proj-check" onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); toggle(c.key.slice(1)); }}
                       className={`absolute left-2 top-2 z-10 flex h-[24px] w-[24px] items-center justify-center rounded-full border text-[length:var(--text-md)] transition ${sel.includes(c.key.slice(1)) ? "border-[color:var(--accent)] bg-[var(--accent)] text-[color:var(--bg-0)] opacity-100" : `border-[color:var(--fg-4)] bg-[var(--bg-2)]/80 text-transparent ${selecting ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}`}>✓</button>
                   )}
-                  <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--line-1)] bg-[var(--bg-2)] transition group-hover:border-[color:var(--line-3)]"><div className="pointer-events-none">{c.thumb}</div></div>
+                  <div className="overflow-hidden rounded-[var(--radius-lg)] bg-[var(--bg-raised)] transition group-hover:border-[color:var(--line-3)]"><div className="pointer-events-none">{c.thumb}</div></div>
                   <div className="mt-2 flex items-start justify-between gap-2 px-0.5">
                     <div className="min-w-0">
                       <div className="truncate text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{c.title}</div>
@@ -243,7 +243,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
           <Logo />
         </div>
         {tab === "project" && (
-          <div className={`flex h-[36px] items-center rounded-full ${nar ? "min-w-0 flex-1" : "mx-auto w-[520px]"} border border-[color:var(--line-1)] bg-[var(--bg-2)] px-4`}>
+          <div className={`flex h-[36px] items-center rounded-full ${nar ? "min-w-0 flex-1" : "mx-auto w-[520px]"} bg-[var(--bg-raised)] px-4`}>
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search projects" className="w-full bg-transparent text-[length:var(--text-md)] text-[color:var(--fg-2)] outline-none placeholder:text-[color:var(--fg-3)]" />
           </div>
         )}
@@ -297,7 +297,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
               </div>
             )}
             {onAdopt && (
-              <div data-testid="adopt-agent-project" className="mb-5 mt-6 rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-3">
+              <div data-testid="adopt-agent-project" className="mb-5 mt-6 rounded-[var(--radius-md)] bg-[var(--bg-raised)] p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="min-w-0 flex-1">
                     <div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">An agent built a project for you?</div>
@@ -328,7 +328,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
             {q === "" && (
               <div data-testid="how-it-works" className="mb-5 grid gap-2 sm:grid-cols-3">
                 {[["1", "Pick a design", "Open one of your projects, or start from any real-product template in Templates."], ["2", "Tap anything to change it", "Click any text, image or button in the preview to edit its words, color and font."], ["3", "Save and export", "Press Save when you like it. Export gives you the finished code."]].map(([n, t, d]) => (
-                  <div key={n} className="flex gap-3 rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-3"><span className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-[var(--bg-4)] text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-2)]">{n}</span><div><div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{t}</div><div className="mt-0.5 text-[length:var(--text-sm)] leading-snug text-[color:var(--fg-3)]">{d}</div></div></div>
+                  <div key={n} className="flex gap-3 rounded-[var(--radius-md)] bg-[var(--bg-raised)] p-3"><span className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-[var(--bg-4)] text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-2)]">{n}</span><div><div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{t}</div><div className="mt-0.5 text-[length:var(--text-sm)] leading-snug text-[color:var(--fg-3)]">{d}</div></div></div>
                 ))}
               </div>
             )}

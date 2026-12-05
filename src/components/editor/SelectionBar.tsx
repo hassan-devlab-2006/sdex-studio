@@ -29,7 +29,7 @@ export function SelectionBar(p: Props) {
   const b = "flex h-[26px] w-[26px] items-center justify-center rounded-[var(--radius-sm)] text-[var(--text-primary)] hover:bg-[var(--bg-raised)] hover:text-white";
   const ic = { width: 14, height: 14, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
-    <div data-testid="selection-bar" className="flex flex-none items-center gap-0.5 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-[3px]">
+    <div data-testid="selection-bar" className="flex flex-none items-center gap-0.5 rounded-[var(--radius-sm)] bg-[var(--bg-raised)] px-[3px]">
       <span className="max-w-[130px] truncate pl-1.5 pr-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Editing</span>
       {p.isImage && (<><input ref={fileRef} data-testid="sb-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) p.onPickImage(f); e.currentTarget.value = ""; }} />
         <button type="button" data-testid="sb-image" onClick={() => fileRef.current?.click()} aria-label="Replace image" title="Replace image with your own" className={b}><svg {...ic}><rect x="3.5" y="5" width="17" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5" /></svg></button></>)}

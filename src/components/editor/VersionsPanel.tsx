@@ -91,7 +91,7 @@ export function VersionsPanel({
           {mine.map((version) => (
             <div
               key={version.id}
-              className="flex gap-2 overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-2"
+              className="flex gap-2 overflow-hidden rounded-[var(--radius-md)] bg-[var(--bg-raised)] p-2"
             >
               <div className="flex-none overflow-hidden rounded-[var(--radius-sm)] border border-[color:var(--line-1)]">
                 <Thumb project={{ ...project, ast: version.ast }} />

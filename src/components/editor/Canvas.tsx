@@ -134,7 +134,7 @@ function ProjectPicker({ currentId, currentName, projects, onProject, onPlatform
             <DragHint text="Drag a skin onto a character in a preview to restyle it. Tap to apply it to the selected character." />
             <div className="grid grid-cols-2 gap-2 px-4">
               {SKINS.map((k) => (
-                <button type="button" key={k.id} data-testid="sp-skin-item" {...drag("application/x-forge-skin", { props: k.props, name: k.name })} onClick={() => onSkin(k.props, k.name)} className="rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-3 text-start hover:border-[color:var(--line-3)]">
+                <button type="button" key={k.id} data-testid="sp-skin-item" {...drag("application/x-forge-skin", { props: k.props, name: k.name })} onClick={() => onSkin(k.props, k.name)} className="rounded-[var(--radius-md)] bg-[var(--bg-raised)] p-3 text-start hover:border-[color:var(--line-3)]">
                   <span className="mb-2 flex gap-1.5">{[k.props.bodyColor, k.props.outfitColor, k.props.glowColor, k.props.hatColor].map((c, i) => <span key={i} className="h-[18px] flex-1 rounded-[var(--radius-sm)] border border-white/10" style={{ background: c }} />)}</span>
                   <span className="block text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{k.name}</span>
                   <span className="block text-[length:var(--text-sm)] capitalize text-[color:var(--fg-3)]">{k.props.outfit}{k.props.hat !== "none" ? ` · ${k.props.hat}` : ""}</span>
@@ -146,7 +146,7 @@ function ProjectPicker({ currentId, currentName, projects, onProject, onPlatform
             <DragHint text="Drag a motion onto a character to make it move that way. Tap to apply it to the selected character." />
             <div className="grid grid-cols-2 gap-2 px-4">
               {ANIMS.filter((a) => a.id !== "none").map((a) => (
-                <button type="button" key={a.id} data-testid="sp-anim-item" {...drag("application/x-forge-anim", { anim: a.id, name: a.label })} onClick={() => onAnim(a.id, a.label)} className="rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-3 py-2.5 text-start hover:border-[color:var(--line-3)]">
+                <button type="button" key={a.id} data-testid="sp-anim-item" {...drag("application/x-forge-anim", { anim: a.id, name: a.label })} onClick={() => onAnim(a.id, a.label)} className="rounded-[var(--radius-md)] bg-[var(--bg-raised)] px-3 py-2.5 text-start hover:border-[color:var(--line-3)]">
                   <span className="block text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{a.label}</span>
                   <span className="block text-[length:var(--text-sm)] text-[color:var(--fg-3)]">{ANIM_HINT[a.id] ?? "Motion"}</span>
                 </button>

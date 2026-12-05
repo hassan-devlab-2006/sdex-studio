@@ -12,7 +12,7 @@ export const SelectValue = SelectPrimitive.Value;
 export function SelectTrigger({ className = "", children, ...props }: React.ComponentProps<typeof SelectPrimitive.Trigger>) {
   return (
     <SelectPrimitive.Trigger
-      className={`group flex h-[28px] w-full items-center justify-between gap-1.5 rounded-[6px] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none transition-colors duration-[120ms] hover:border-[color:var(--line-3)] focus-visible:border-[color:var(--accent)] focus-visible:ring-1 focus-visible:ring-[color:var(--accent)]/40 data-[state=open]:border-[color:var(--accent)] ${className}`}
+      className={`group flex h-[28px] w-full items-center justify-between gap-1.5 rounded-[6px] bg-[var(--bg-raised)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none transition-colors duration-[120ms] hover:border-[color:var(--line-3)] focus-visible:border-[color:var(--accent)] focus-visible:ring-1 focus-visible:ring-[color:var(--accent)]/40 data-[state=open]:border-[color:var(--accent)] ${className}`}
       {...props}
     >
       {children}

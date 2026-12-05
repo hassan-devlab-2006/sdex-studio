@@ -219,7 +219,7 @@ export function BottomBar({
         {saveState === "saving" ? "Saving..." : saveState === "failed" ? `Save failed: ${saveError ?? "unknown error"}` : dirty ? "Unsaved changes" : "All changes saved"}
       </span>
       <span className="h-[14px] w-px bg-[var(--line-2)]" />
-      <div className="flex gap-px rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-0.5">
+      <div className="flex gap-px rounded-[var(--radius-sm)] bg-[var(--bg-raised)] p-0.5">
         {(["desktop", "tablet", "mobile"] as Device[]).map((item) => (
           <button
             key={item}
