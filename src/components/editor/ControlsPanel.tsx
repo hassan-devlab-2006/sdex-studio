@@ -91,10 +91,10 @@ export function ControlsPanel({
   const treeMatches = needle && tree ? countNodes(tree) : 0;
 
   return (
-    <aside aria-label="Project controls" className="relative flex min-w-0 flex-col border-r border-[color:var(--line-1)] bg-[var(--bg-2)]" style={{ width }}>
-      <div className="flex h-10 items-center justify-between border-b border-[color:var(--line-1)] px-3">
-        <span className="text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.1em] text-[color:var(--fg-3)]">Build</span>
-        <span className="text-[length:var(--text-xs)] text-[#6f6f7a]">{needle ? `${treeMatches} on page` : activeProject.ast.children.length + " sections"}</span>
+    <aside aria-label="Project controls" className="relative flex min-w-0 flex-col border-r border-[color:var(--line-2)] bg-[var(--bg-2)]" style={{ width }}>
+      <div className="flex h-9 flex-none items-center gap-2 border-b border-[color:var(--line-2)] bg-[var(--bg-1)] px-3" data-testid="panel-header">
+        <span className="forge-label">Build</span>
+        <span className="rounded-full bg-[var(--bg-3)] px-1.5 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{needle ? `${treeMatches} on page` : activeProject.ast.children.length + " sections"}</span>
       </div>
 
       <div className="mx-2.5 mt-2.5 mb-1.5 flex h-[34px] items-center gap-2 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2">

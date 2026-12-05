@@ -164,10 +164,10 @@ export function PropertiesPanel({
   const display = node?.style.display ?? "";
 
   return (
-    <aside aria-label="Properties" className="relative flex min-w-0 flex-col border-l border-[color:var(--line-1)] bg-[var(--bg-2)]" style={{ width }}>
-      <div className="flex h-10 flex-none items-center justify-between border-b border-[color:var(--line-1)] px-3">
-        <span className="text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.1em] text-[color:var(--fg-3)]">Properties</span>
-        <span className="text-[length:var(--text-xs)] text-[#6f6f7a]">{selectionLabel ?? (node ? node.type.toLowerCase() : "page")}</span>
+    <aside aria-label="Properties" className="relative flex min-w-0 flex-col border-l border-[color:var(--line-2)] bg-[var(--bg-2)]" style={{ width }}>
+      <div className="flex h-9 flex-none items-center gap-2 border-b border-[color:var(--line-2)] bg-[var(--bg-1)] px-3" data-testid="panel-header">
+        <span className="forge-label">Properties</span>
+        <span className="rounded-full bg-[var(--bg-3)] px-1.5 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{selectionLabel ?? (node ? node.type.toLowerCase() : "page")}</span>
       </div>
 
       {node ? (
