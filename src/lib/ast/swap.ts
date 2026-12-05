@@ -285,7 +285,8 @@ export function carriedLine(reports: SwapReport[]): string {
     }),
     { nodes: 0, props: 0, responsiveRules: 0, assets: 0, interactions: 0, dropped: 0 },
   );
-  const bits = [`${total.nodes} nodes`, `${total.props} props`, `${total.responsiveRules} responsive rules`, `${total.assets} assets`, `${total.interactions} interactions`];
+  const many = (count: number, one: string, more = `${one}s`) => `${count} ${count === 1 ? one : more}`;
+  const bits = [many(total.nodes, "node"), many(total.props, "prop"), many(total.responsiveRules, "responsive rule"), many(total.assets, "asset"), many(total.interactions, "interaction")];
   const tail = total.dropped ? ` ${total.dropped} thing${total.dropped === 1 ? "" : "s"} cannot come across.` : " Nothing dropped.";
   return `Carried ${bits.join(", ")}.${tail}`;
 }
