@@ -23,14 +23,24 @@ const MAX_CHARS = 8000;
 
 type Turn = { role: "user" | "assistant"; text: string };
 
-function systemPrompt(context: { projectName?: string; page?: string; selection?: string[] } | undefined): string {
+type SelectionNode = { id: string; type: string; name: string; path?: string; text?: string };
+
+function systemPrompt(context: { projectName?: string; page?: string; selection?: string[]; selectionNodes?: SelectionNode[] } | undefined): string {
+  const picked = context?.selectionNodes ?? [];
+  const list = picked.length
+    ? ` The selection is: ${picked
+        .slice(0, 8)
+        .map((n, i) => `${i + 1}) ${n.type} "${n.name}"${n.path ? ` in ${n.path}` : ""}${n.text ? `, text: "${n.text}"` : ""} (id ${n.id})`)
+        .join("; ")}.`
+    : "";
   const where = context
-    ? `The person is editing "${context.projectName ?? "a project"}", page "${context.page ?? "Home"}", with ${context.selection?.length ?? 0} block(s) selected.`
+    ? `The person is editing "${context.projectName ?? "a project"}", page "${context.page ?? "Home"}", with ${context.selection?.length ?? 0} block(s) selected.${list}`
     : "";
   return [
     "You are the agent inside SDEX Studio, an editor for building interfaces.",
     "Answer in the person's language and keep it short. When they ask for a change, say what you would change and where, in one or two sentences, before anything else.",
     "You cannot edit the document yourself yet: you have no tools wired in this build, so never claim you changed something.",
+    "When the person asks about the selection, name the blocks you were told about above instead of saying you cannot see them.",
     where,
   ]
     .filter(Boolean)

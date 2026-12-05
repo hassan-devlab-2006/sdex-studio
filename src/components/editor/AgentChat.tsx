@@ -25,6 +25,8 @@ type Props = {
   agentKind: string;
   /** What the agent is looking at, sent with every turn. The selection is read live below. */
   context: { projectId: string; projectName: string; page: string };
+  /** Turns block ids into what those blocks are, so the agent can name what the person picked. */
+  describeNodes: (ids: string[]) => { id: string; type: string; name: string; path: string; text?: string }[];
   /**
    * The width the properties column is holding, so the pane sits beside it instead of on top of it.
    * The chat never takes canvas space: a person building by hand keeps every pixel of the page.
@@ -73,11 +75,13 @@ function ToolCard({ call }: { call: ToolCall }) {
   );
 }
 
-export function AgentChat({ agentName, agentKind, context, rightInset, onClose }: Props) {
+export function AgentChat({ agentName, agentKind, context, describeNodes, rightInset, onClose }: Props) {
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
+  /** The turn in flight, so it can be stopped. Nothing else writes through it. */
+  const abortRef = useRef<AbortController | null>(null);
   const provider = providerRegistry.get();
   /** What this session is connected to, or null. Set from the server, never from the browser. */
   const [conn, setConn] = useState<{ label: string; model: string } | null>(provider ? { label: provider.label, model: provider.model } : null);
@@ -102,6 +106,21 @@ export function AgentChat({ agentName, agentKind, context, rightInset, onClose }
     (window as unknown as { __forgeProviders?: typeof providerRegistry }).__forgeProviders = providerRegistry;
   }
   const selection = useSelectionIds(context.projectId);
+
+  /**
+   * Escape while a turn is streaming stops the turn and leaves the pane open: closing the pane under
+   * a running request would leave it writing into a component that is gone.
+   */
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || !abortRef.current) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      stop();
+    };
+    window.addEventListener("keydown", onKey, { capture: true });
+    return () => window.removeEventListener("keydown", onKey, { capture: true });
+  });
 
   /**
    * Where the pane sits: against the properties column, measured, not against the window edge.
@@ -129,6 +148,10 @@ export function AgentChat({ agentName, agentKind, context, rightInset, onClose }
     const el = listRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [turns]);
+
+  function stop() {
+    abortRef.current?.abort();
+  }
 
   function patchTurn(id: string, patch: (turn: ChatTurn) => ChatTurn) {
     setTurns((prev) => prev.map((t) => (t.id === id ? patch(t) : t)));
@@ -167,12 +190,20 @@ export function AgentChat({ agentName, agentKind, context, rightInset, onClose }
       else if (event.type === "error") patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: event.message }));
       else if (event.type === "done") patchTurn(reply.id, (t) => ({ ...t, streaming: false }));
     };
+    const controller = new AbortController();
+    abortRef.current = controller;
     try {
-      await active.stream({ messages: history.map((t) => ({ role: t.role, text: t.text })), context: { ...context, selection } }, onEvent);
+      await active.stream(
+        { messages: history.map((t) => ({ role: t.role, text: t.text })), context: { ...context, selection, selectionNodes: describeNodes(selection) }, signal: controller.signal },
+        onEvent,
+      );
     } catch (error) {
-      patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: error instanceof Error ? error.message : "The turn did not finish." }));
+      // A stop is not a failure: what arrived stays, marked as stopped, with no error under it.
+      if (controller.signal.aborted) patchTurn(reply.id, (t) => ({ ...t, streaming: false, stopped: true }));
+      else patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: error instanceof Error ? error.message : "The turn did not finish." }));
     } finally {
-      patchTurn(reply.id, (t) => ({ ...t, streaming: false }));
+      abortRef.current = null;
+      patchTurn(reply.id, (t) => (t.stopped ? t : { ...t, streaming: false }));
       setBusy(false);
     }
   }
@@ -214,6 +245,7 @@ export function AgentChat({ agentName, agentKind, context, rightInset, onClose }
               <div className="text-[length:var(--text-sm)] leading-[1.6] text-[color:var(--fg-2)]">
                 {turn.text && <p className="whitespace-pre-wrap">{turn.text}{turn.streaming && <span aria-hidden className="ml-0.5 inline-block h-[12px] w-[2px] translate-y-[2px] animate-pulse bg-[var(--fg-2)]" />}</p>}
                 {(turn.tools ?? []).map((call) => <ToolCard key={call.id} call={call} />)}
+                {turn.stopped && !turn.error && <p className="mt-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]" data-testid="chat-stopped">Stopped</p>}
                 {turn.error && <p className="mt-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 py-1.5 text-[length:var(--text-xs)] leading-[1.5] text-[color:var(--fg-3)]">{turn.error}</p>}
                 {!turn.text && !turn.error && turn.streaming && <p className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">Thinking…</p>}
               </div>
@@ -286,16 +318,28 @@ export function AgentChat({ agentName, agentKind, context, rightInset, onClose }
           />
           <div className="flex items-center gap-1.5 px-2 pb-2">
             <span className="truncate font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{selection.length ? `${selection.length} selected` : "page"}</span>
-            <button
-              type="button"
-              onClick={() => void send()}
-              disabled={busy || !draft.trim()}
-              data-testid="chat-send"
-              className="ml-auto flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-2.5 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] hover:bg-white disabled:opacity-35"
-            >
-              Send
-              <span className="font-mono text-[length:var(--text-xs)] opacity-70">⏎</span>
-            </button>
+            {busy ? (
+              <button
+                type="button"
+                onClick={stop}
+                data-testid="chat-stop"
+                title="Stop this turn: what has arrived stays, and nothing is written to the page"
+                className="ml-auto flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--danger)] bg-[var(--bg-2)] px-2.5 text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-1)] hover:bg-[var(--bg-3)]"
+              >
+                Stop
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void send()}
+                disabled={!draft.trim()}
+                data-testid="chat-send"
+                className="ml-auto flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-2.5 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] hover:bg-white disabled:opacity-35"
+              >
+                Send
+                <span className="font-mono text-[length:var(--text-xs)] opacity-70">⏎</span>
+              </button>
+            )}
           </div>
         </div>
         <p className="mt-1.5 px-0.5 text-[length:var(--text-xs)] leading-[1.4] text-[color:var(--fg-3)]">

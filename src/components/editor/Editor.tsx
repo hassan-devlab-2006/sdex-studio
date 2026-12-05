@@ -1758,6 +1758,23 @@ export default function Editor() {
             agentKind={crew[0] ? (crew[0].kind === "claude" ? "Anthropic" : crew[0].kind === "chatgpt" ? "OpenAI" : "Any agent") : "Not connected"}
             rightInset={rightW}
             context={{ projectId: activeProject.id, projectName: activeProject.name, page: String(activeProject.ast.props.view0 ?? "") || "Home" }}
+            describeNodes={(ids) => {
+              const pathOf = (id: string) => {
+                const names: string[] = [];
+                let cur = findParent(activeProject.ast, id);
+                for (let i = 0; i < 4 && cur; i++) {
+                  names.unshift(`${cur.type} "${cur.name}"`);
+                  cur = findParent(activeProject.ast, cur.id);
+                }
+                return names.join(" > ");
+              };
+              return ids.slice(0, 8).flatMap((id) => {
+                const n = nodeOf(id);
+                if (!n) return [];
+                const text = typeof n.props.text === "string" ? n.props.text.slice(0, 160) : undefined;
+                return [{ id, type: n.type, name: n.name, path: pathOf(id), ...(text ? { text } : {}) }];
+              });
+            }}
             onClose={() => setChatOpen(false)}
           />
         )}

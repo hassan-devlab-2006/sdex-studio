@@ -18,6 +18,8 @@ export type ChatMessage = {
   streaming?: boolean;
   /** A failed turn keeps the words that did arrive and the reason underneath them. */
   error?: string;
+  /** The person stopped it: what had arrived stays, with a quiet marker and no error. */
+  stopped?: boolean;
 };
 
 /** One tool the model asked for, and what came back. Drawn as a card inside the turn. */
@@ -36,7 +38,14 @@ export type ChatTurn = ChatMessage & { tools?: ToolCall[] };
 export type ChatRequest = {
   messages: { role: ChatRole; text: string }[];
   /** What the agent is looking at: the project, the selection, the open page. */
-  context?: { projectId: string; projectName: string; page: string; selection: string[] };
+  context?: {
+    projectId: string;
+    projectName: string;
+    page: string;
+    selection: string[];
+    /** What the selected blocks are, not just how many: the agent cannot name a block it cannot see. */
+    selectionNodes?: { id: string; type: string; name: string; path?: string; text?: string }[];
+  };
   system?: string;
   signal?: AbortSignal;
 };
