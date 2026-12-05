@@ -26,6 +26,23 @@ win:
     - target: nsis
       arch:
         - x64
+    # The Microsoft Store path. electron-builder grew this target in 27.0.0-alpha, which is why the
+    # builder is pinned to that exact version; 26.18.x has no msix code at all.
+    - target: msix
+      arch:
+        - x64
+# Partner Center hands these out for the reserved name. Until that is done, the package builds for
+# local testing, where publisher is not used.
+msix:
+  identityName: studio.sdex.app
+  applicationId: SDEXStudio
+  displayName: SDEX Studio
+  publisherDisplayName: SDEX Studio
+  publisher: CN=SDEX Studio
+  languages:
+    - en-US
+  capabilities:
+    - runFullTrust
 nsis:
   oneClick: false
   perMachine: false

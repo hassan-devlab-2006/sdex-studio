@@ -166,6 +166,26 @@ jobs:
           path: release/*.exe
           if-no-files-found: error
 
+      # The Store package, checked by the name electron-builder actually wrote rather than assumed.
+      - name: Prove the Store package exists
+        shell: pwsh
+        run: |
+          $msix = Get-ChildItem -Path release -Include *.msix,*.msixupload,*.appx -Recurse -File -ErrorAction SilentlyContinue
+          if (-not $msix) { throw "no msix, msixupload or appx was produced; electron-builder wrote: $((Get-ChildItem -Path release -Recurse -File | Select-Object -ExpandProperty Name) -join ', ')" }
+          $msix | ForEach-Object { "STORE PACKAGE {0} = {1} bytes" -f $_.Name, $_.Length }
+          $first = $msix | Select-Object -First 1
+          "STORE_PACKAGE=$($first.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Upload the Store package
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdex-studio-msix
+          path: |
+            release/*.msix
+            release/*.msixupload
+            release/*.appx
+          if-no-files-found: error
+
       # A green build proves the .exe exists. This proves the app starts: install it, launch the
       # installed exe, wait for a real window, screenshot it, and fail the job if no window appears.
       - name: Install the app silently
