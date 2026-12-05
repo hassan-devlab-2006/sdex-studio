@@ -22,6 +22,7 @@ import { WRITE_TOOLS, runWrite } from "@/lib/agent/writeTools";
 import { useSelectionIds } from "@/lib/editor/selectionStore";
 import { clearKey, connectIfSaved, saveKey, serverProvider, PROVIDERS } from "@/lib/agent/remote";
 import { Icon } from "./Icon";
+import { Environment } from "./Environment";
 
 type Props = {
   /** Who the person is talking to, from the crew: a name and what it is. */
@@ -460,6 +461,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
           </button>
         </p>
       )}
+      <Environment />
       <div className="flex-none border-t border-[color:var(--line-2)] p-2.5">
         <div className="rounded-[var(--radius-md)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] focus-within:border-[color:var(--line-2)]">
           <textarea
