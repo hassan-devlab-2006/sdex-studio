@@ -193,6 +193,10 @@ export function Canvas({
   onReplaceSlot,
   allProjects,
   selection,
+  onUndo,
+  onRedo,
+  canUndo,
+  canRedo,
   device,
   onDeviceChange,
   zoom,
@@ -227,6 +231,10 @@ export function Canvas({
   onReplaceSlot: (oldId: string, newId: string) => void;
   allProjects: { id: string; name: string; ast: ForgeProject["ast"] }[];
   selection: Selection;
+  onUndo: () => void;
+  onRedo: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
   device: Device;
   onDeviceChange: (device: Device) => void;
   zoom: number;
@@ -393,6 +401,36 @@ export function Canvas({
         }}
       />
       <div className={`relative h-[42px] flex-none items-center gap-3 overflow-x-auto whitespace-nowrap border-b border-[color:var(--line-1)] bg-[var(--bg-1)] px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${compact ? "hidden" : "flex"}`}>
+        {/* Undo and redo live with the editing actions, and say their shortcut on the button. */}
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            data-testid="tb-undo"
+            onClick={onUndo}
+            disabled={!canUndo}
+            aria-label="Undo"
+            title="Undo (Ctrl+Z)"
+            className="flex h-[26px] items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)] hover:text-[color:var(--fg-1)] disabled:opacity-35"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5" /><path d="M4 12h9a6 6 0 0 1 0 12h-1" /></svg>
+            Undo
+            <span className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">⌘Z</span>
+          </button>
+          <button
+            type="button"
+            data-testid="tb-redo"
+            onClick={onRedo}
+            disabled={!canRedo}
+            aria-label="Redo"
+            title="Redo (Ctrl+Shift+Z)"
+            className="flex h-[26px] items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)] hover:text-[color:var(--fg-1)] disabled:opacity-35"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 7 5 5-5 5" /><path d="M20 12h-9a6 6 0 0 0 0 12h1" /></svg>
+            Redo
+            <span className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">⇧⌘Z</span>
+          </button>
+        </div>
+        <span aria-hidden className="h-[16px] w-px flex-none bg-[var(--line-2)]" />
         <button
           onClick={() => setLive((v) => !v)}
           className={`h-[26px] rounded-[var(--radius-sm)] border px-2.5 text-[length:var(--text-sm)] ${live ? "border-[color:var(--line-2)] bg-[var(--fg-1)] text-[color:var(--bg-2)]" : "border-[color:var(--line-1)] bg-[var(--bg-2)] text-[color:var(--fg-2)]"}`}

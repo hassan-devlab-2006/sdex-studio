@@ -90,12 +90,6 @@ export function ControlsPanel({
   selectedIds,
   onSelectNodes,
   onInsertPreset,
-  onUndo,
-  onRedo,
-  onDuplicate,
-  onDelete,
-  canUndo,
-  canRedo,
   theme,
   onThemeChange,
   onPalette,
@@ -116,12 +110,6 @@ export function ControlsPanel({
   selectedIds: string[];
   onSelectNodes: (ids: string[]) => void;
   onInsertPreset: (presetId: string) => void;
-  onUndo: () => void;
-  onRedo: () => void;
-  onDuplicate: () => void;
-  onDelete: () => void;
-  canUndo: boolean;
-  canRedo: boolean;
   theme: ForgeTheme;
   onThemeChange: (key: keyof ForgeTheme, value: string) => void;
   onPalette?: (pal: Partial<ForgeTheme>) => void;
@@ -436,25 +424,6 @@ export function ControlsPanel({
         </div>
       </div>
 
-      <div className="flex-none border-t border-[color:var(--line-1)] px-2.5 py-2">
-        {[
-          { label: "Undo", key: "⌘Z", action: onUndo, enabled: canUndo },
-          { label: "Redo", key: "⇧⌘Z", action: onRedo, enabled: canRedo },
-          { label: "Duplicate", key: "⌘D", action: onDuplicate, enabled: Boolean(selection) },
-          { label: "Delete", key: "⌫", action: onDelete, enabled: Boolean(selection) },
-        ].map((row) => (
-          <button
-            key={row.label}
-            onClick={row.action}
-            disabled={!row.enabled}
-            className="flex h-[24px] w-full items-center gap-2 rounded-[var(--radius-sm)] px-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-3)] hover:text-[color:var(--fg-1)] disabled:opacity-35"
-          >
-            <Icon name={row.label === "Undo" ? "up" : row.label === "Redo" ? "down" : row.label === "Duplicate" ? "copy" : "trash"} size={14} className="text-[color:var(--fg-3)]" />
-            {row.label}
-            <span className="ml-auto font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{row.key}</span>
-          </button>
-        ))}
-      </div>
       <div
         role="separator"
         aria-orientation="vertical"

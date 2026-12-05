@@ -145,7 +145,8 @@ export function Library({
   return (
     <aside aria-label="Library" className="fixed bottom-11 left-[var(--rail-w)] top-[72px] z-30 flex w-[672px] flex-col border-r border-[color:var(--line-2)] bg-[var(--bg-2)] shadow-[24px_0_60px_rgba(0,0,0,0.55)]">
       <div className="flex h-9 flex-none items-center gap-3 border-b border-[color:var(--line-2)] bg-[var(--bg-1)] px-3" data-testid="panel-header">
-        <span className="forge-label">Library</span>
+        {/* The header names the destination that opened this panel, so Characters does not read Library. */}
+        <span className="forge-label">{initialSection === "mascots" ? "Characters" : "Library"}</span>
         <div className="flex gap-px rounded-[var(--radius-sm)] bg-[var(--bg-raised)] p-0.5">
           {SECTIONS.map((item) => (
             <button

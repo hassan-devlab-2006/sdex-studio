@@ -1330,12 +1330,6 @@ export default function Editor() {
             setMulti(ids);
           }}
           onInsertPreset={(id) => { insertPreset(id); if (mobile) setSheet(null); }}
-          onUndo={undo}
-          onRedo={redo}
-          onDuplicate={duplicateSelected}
-          onDelete={deleteSelected}
-          canUndo={history.past.length > 0}
-          canRedo={history.future.length > 0}
           theme={themeOf(activeProject)}
           onThemeChange={setTheme}
           onPalette={setPalette}
@@ -1408,6 +1402,10 @@ export default function Editor() {
             setSelection(null);
           }}
           selection={selection}
+          onUndo={undo}
+          onRedo={redo}
+          canUndo={history.past.length > 0}
+          canRedo={history.future.length > 0}
           device={device}
           onDeviceChange={setDevice}
           zoom={zoom}

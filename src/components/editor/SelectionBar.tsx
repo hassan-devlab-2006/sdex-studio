@@ -27,6 +27,7 @@ type Props = {
 export function SelectionBar(p: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const b = "flex h-[26px] w-[26px] items-center justify-center rounded-[var(--radius-sm)] text-[var(--text-primary)] hover:bg-[var(--bg-raised)] hover:text-white";
+  const lb = "flex h-[26px] items-center gap-1 rounded-[var(--radius-sm)] px-1.5 text-[length:var(--text-xs)] text-[var(--text-primary)] hover:bg-[var(--bg-raised)] hover:text-white";
   const ic = { width: 14, height: 14, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
     <div data-testid="selection-bar" className="flex flex-none items-center gap-0.5 rounded-[var(--radius-sm)] bg-[var(--bg-raised)] px-[3px]">
@@ -52,8 +53,17 @@ export function SelectionBar(p: Props) {
         </button>
       )}
       <span className="mx-0.5 h-[16px] w-px bg-[var(--bg-hover)]" />
-      <button type="button" data-testid="sb-add" onClick={p.onAdd} aria-label="Add another like this" title="Add another like this" className={b}><svg {...ic}><path d="M12 5v14M5 12h14" /></svg></button>
-      <button type="button" data-testid="sb-remove" onClick={p.onRemove} aria-label="Remove" title="Remove" className={`${b} hover:!bg-[#3a1f22] hover:!text-[color:var(--danger)]`}><svg {...ic}><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+      {/* Duplicate and Delete belong to the selection, so they only exist while something is selected. */}
+      <button type="button" data-testid="sb-add" onClick={p.onAdd} aria-label="Duplicate" title="Duplicate (Ctrl+D)" className={`${lb}`}>
+        <svg {...ic}><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+        Duplicate
+        <span className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">⌘D</span>
+      </button>
+      <button type="button" data-testid="sb-remove" onClick={p.onRemove} aria-label="Delete" title="Delete (Delete key)" className={`${lb} hover:!bg-[#3a1f22] hover:!text-[color:var(--danger)]`}>
+        <svg {...ic}><path d="M4 7h16" /><path d="M9 7V5h6v2" /><path d="M6 7l1 13h10l1-13" /></svg>
+        Delete
+        <span className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">⌫</span>
+      </button>
     </div>
   );
 }

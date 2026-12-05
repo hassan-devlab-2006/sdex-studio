@@ -234,28 +234,30 @@ export function BottomBar({
         ))}
       </div>
 
-      <div className="flex items-center gap-2.5 font-mono text-[length:var(--text-sm)] text-[var(--text-secondary)]">
-        <button
-          onClick={() => onZoomChange(Math.max(0.5, Math.round((zoom - 0.1) * 10) / 10))}
-          aria-label="Zoom out"
-          className="flex h-[24px] w-[24px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--line-1)] text-[length:var(--text-sm)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
-        >
-          −
-        </button>
-        <span className="w-[42px] text-center" title="Zoom, including the fit scale of the preview in this frame">{Math.round((effectiveScale ?? zoom) * 100)}%</span>
-        <button
-          onClick={() => onZoomChange(Math.min(1.5, Math.round((zoom + 0.1) * 10) / 10))}
-          aria-label="Zoom in"
-          className="flex h-[24px] w-[24px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--line-1)] text-[length:var(--text-sm)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
-        >
-          +
-        </button>
-      </div>
-
       <div className="mx-auto flex min-w-0 items-center gap-3">
       </div>
 
       <div className="flex flex-none items-center gap-2">
+        {/* Zoom is a viewport control, so it sits at the canvas end of the bar with the other
+            canvas actions, not under the left panel. */}
+        <div data-testid="canvas-zoom" className="flex items-center gap-2 font-mono text-[length:var(--text-sm)] text-[var(--text-secondary)]">
+          <button
+            onClick={() => onZoomChange(Math.max(0.5, Math.round((zoom - 0.1) * 10) / 10))}
+            aria-label="Zoom out"
+            className="flex h-[24px] w-[24px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--line-1)] text-[length:var(--text-sm)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
+          >
+            −
+          </button>
+          <span className="w-[42px] text-center" title="Zoom, including the fit scale of the preview in this frame">{Math.round((effectiveScale ?? zoom) * 100)}%</span>
+          <button
+            onClick={() => onZoomChange(Math.min(1.5, Math.round((zoom + 0.1) * 10) / 10))}
+            aria-label="Zoom in"
+            className="flex h-[24px] w-[24px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--line-1)] text-[length:var(--text-sm)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
+          >
+            +
+          </button>
+        </div>
+        <span aria-hidden className="h-[16px] w-px bg-[var(--line-2)]" />
         <button
           onClick={onVersions}
           className="flex h-7 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
