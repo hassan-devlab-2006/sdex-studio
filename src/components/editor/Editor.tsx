@@ -1307,6 +1307,8 @@ export default function Editor() {
           onDelete={deleteSelected}
           onDuplicate={duplicateSelected}
           onMove={moveSelected}
+          onGroup={groupSelected}
+          canGroup={multi.length > 1}
         />
         </div>
       </div>

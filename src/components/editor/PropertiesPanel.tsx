@@ -144,11 +144,10 @@ const CONTENT_FIELDS: FieldSpec[] = [
   ] },
 ];
 
-const LAYOUT_FIELDS: FieldSpec[] = [S.width, S.height, S.display];
-const SPACING_FIELDS: FieldSpec[] = [S.padding, S.margin];
-const TYPE_FIELDS: FieldSpec[] = [S.font, S.fontSize, S.fontWeight, S.lineHeight, S.letterSpacing, S.textAlign];
-const COLOR_FIELDS: FieldSpec[] = [S.background, S.color, S.borderColor, S.borderWidth];
-const EFFECT_FIELDS: FieldSpec[] = [S.radius, S.opacity, S.shadow];
+const TYPE_FIELDS: FieldSpec[] = [S.font, S.fontSize, S.fontWeight, S.lineHeight, S.textAlign];
+const COLOR_FIELDS: FieldSpec[] = [S.background, S.color, S.borderColor, S.radius];
+const SIZE_FIELDS: FieldSpec[] = [S.width, S.height, S.padding, S.margin];
+const ADVANCED_FIELDS: FieldSpec[] = [S.letterSpacing, S.borderWidth, S.opacity, S.shadow];
 
 type Values = { value: string; mixed: boolean };
 
@@ -156,6 +155,45 @@ function readValues(list: ForgeNode[], pick: (node: ForgeNode) => string | undef
   const values = list.map((node) => pick(node) ?? "");
   const first = values[0] ?? "";
   return { value: first, mixed: values.some((value) => value !== first) };
+}
+
+
+/** The first view shows at most three controls per section; the rest are one click away. */
+function FieldList({
+  id,
+  specs,
+  read,
+  onChange,
+  limit = 3,
+}: {
+  id: string;
+  specs: FieldSpec[];
+  read: (key: string) => Values;
+  onChange: (key: string, value: string) => void;
+  limit?: number;
+}) {
+  const [all, setAll] = useState(false);
+  const shown = all ? specs : specs.slice(0, limit);
+  const hidden = specs.length - shown.length;
+  return (
+    <>
+      {shown.map((spec) => {
+        const { value, mixed } = read(spec.key);
+        return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onChange} />;
+      })}
+      {hidden > 0 && (
+        <button
+          type="button"
+          data-testid={`more-${id}`}
+          onClick={() => setAll(true)}
+          className="mt-1 flex h-[22px] items-center gap-1 rounded-[5px] px-1 text-[length:var(--text-xs)] text-[color:var(--fg-4)] transition-colors duration-150 hover:text-[color:var(--fg-2)]"
+        >
+          <Icon name="down" size={10} />
+          {hidden} more
+        </button>
+      )}
+    </>
+  );
 }
 
 const Section = memo(function Section({
@@ -230,6 +268,8 @@ export function PropertiesPanel({
   onDelete,
   onDuplicate,
   onMove,
+  onGroup,
+  canGroup,
   selectionLabel,
 }: {
   width?: number;
@@ -242,6 +282,8 @@ export function PropertiesPanel({
   onDelete: () => void;
   onDuplicate: () => void;
   onMove: (direction: -1 | 1) => void;
+  onGroup?: () => void;
+  canGroup?: boolean;
   selectionLabel?: string;
 }) {
   const list = useMemo(() => (nodes && nodes.length > 0 ? nodes : node ? [node] : []), [nodes, node]);
@@ -254,6 +296,9 @@ export function PropertiesPanel({
   const propFields = !many && node ? ELEMENTS[node.type]?.propFields ?? [] : [];
   const display = styleOf("display").value;
   const hasText = !many && !!node && typeof node.props.text === "string";
+  const isContainer = !many && !!node && (node.children.length > 0 || display === "flex" || display === "grid");
+  // Appearance carries the formatting that belongs to this block: type first, then colour.
+  const appearanceFields = hasText ? [...TYPE_FIELDS, ...COLOR_FIELDS] : COLOR_FIELDS;
 
   const contentFields = useMemo(() => {
     if (many) return [];
@@ -266,11 +311,7 @@ export function PropertiesPanel({
     : node
       ? node.name
       : "Page";
-  const meta = many
-    ? "changes apply to all of them"
-    : node
-      ? `${node.type.toLowerCase()} · ${node.children.length} inside`
-      : "nothing selected";
+  const meta = many ? "selection · changes apply to all" : isPage ? "canvas" : "selected";
 
   return (
     <aside
@@ -297,117 +338,84 @@ export function PropertiesPanel({
           <div className="truncate text-[length:var(--text-sm)] font-medium leading-tight text-[color:var(--fg-1)]">{heading}</div>
           <div className="truncate text-[length:var(--text-xs)] leading-tight text-[color:var(--fg-4)]">{meta}</div>
         </div>
-        {!many && node && (
-          <span className="flex-none font-mono text-[length:var(--text-xs)] text-[color:var(--fg-4)]">{node.id.slice(-5)}</span>
-        )}
+
+      </div>
+
+      <div className="flex-none border-b border-[color:var(--line-1)] px-2 py-1.5">
+        <div className="flex items-center gap-1">
+          <FooterButton icon="up" label="Move up" onClick={() => onMove(-1)} disabled={isPage} />
+          <FooterButton icon="down" label="Move down" onClick={() => onMove(1)} disabled={isPage} />
+          <FooterButton icon="copy" label="Duplicate" onClick={onDuplicate} disabled={isPage} />
+          {onGroup && (
+            <button
+              type="button"
+              onClick={onGroup}
+              disabled={!canGroup}
+              title="Group the selected blocks into one container"
+              aria-label="Group"
+              className="flex h-[26px] items-center gap-1 rounded-[5px] border border-transparent px-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)] transition-colors duration-150 hover:border-[color:var(--line-2)] hover:bg-[var(--bg-3)] hover:text-[color:var(--fg-1)] disabled:pointer-events-none disabled:opacity-30"
+            >
+              <Icon name="components" size={13} />
+            </button>
+          )}
+          <FooterButton icon="trash" label="Delete" onClick={onDelete} disabled={isPage} danger />
+        </div>
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        {(contentFields.length > 0 || isPage) && (
+        {isPage && (
+          <Section title="Canvas" defaultOpen>
+            <AutoField spec={S.background} value={styleOf("background").value} onChange={onStyle} />
+            <AutoField spec={S.width} value={styleOf("width").value} onChange={onStyle} />
+            <p className="pt-1 text-[length:var(--text-xs)] leading-snug text-[color:var(--fg-4)]">
+              Pick a block on the canvas to change its own settings.
+            </p>
+          </Section>
+        )}
+
+        {!isPage && !many && contentFields.length > 0 && (
           <Section title="Content" count={contentFields.length}>
-            {isPage && (
-              <Row label="Name">
-                <input
-                  aria-label="Name"
-                  value={node?.name ?? ""}
-                  onChange={(event) => onName(event.target.value)}
-                  className="h-[26px] w-full rounded-[5px] border border-[color:var(--line-1)] bg-[var(--bg-1)] px-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none transition-colors duration-150 hover:border-[#3a3a44] focus:border-[color:var(--accent)]"
-                />
-              </Row>
-            )}
-            {contentFields.map((spec) => {
-              const { value, mixed } = propOf(spec.key);
-              return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onProp} />;
-            })}
+            <FieldList id="content" specs={contentFields} read={propOf} onChange={onProp} />
           </Section>
         )}
 
-        {isChar && node && (
-          <Section title="Character">
-            <CharacterStudio props={{ ...CHARACTER_DEFAULTS, ...node.props }} onProp={onProp} seed={node.id} />
+        {!isPage && (
+          <Section title="Appearance" count={appearanceFields.length}>
+            <FieldList id="appearance" specs={appearanceFields} read={styleOf} onChange={onStyle} />
           </Section>
         )}
 
-        <Section title="Layout">
-          {[S.width, S.height].map((spec) => {
-            const { value, mixed } = styleOf(spec.key);
-            return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onStyle} />;
-          })}
-          {LAYOUT_FIELDS.slice(2).map((spec) => {
-            const { value, mixed } = styleOf(spec.key);
-            return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onStyle} />;
-          })}
-          {display === "flex" && (
-            <>
-              {[S.direction, S.alignItems, S.justifyContent].map((spec) => {
-                const { value, mixed } = styleOf(spec.key);
-                return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onStyle} />;
-              })}
-            </>
-          )}
-          {display === "grid" && (
-            <>
-              {[S.columns, S.gap].map((spec) => {
-                const { value, mixed } = styleOf(spec.key);
-                return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onStyle} />;
-              })}
-            </>
-          )}
-          {display === "flex" && (
-            <AutoField spec={S.gap} value={styleOf("gap").value} mixed={styleOf("gap").mixed} onChange={onStyle} />
-          )}
-        </Section>
-
-        <Section title="Spacing">
-          {SPACING_FIELDS.map((spec) => {
-            const { value, mixed } = styleOf(spec.key);
-            return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onStyle} />;
-          })}
-        </Section>
-
-        {(hasText || many) && (
-          <Section title="Typography">
-            {TYPE_FIELDS.map((spec) => {
+        {!isPage && (
+          <Section title="Size and position" defaultOpen={false}>
+            {SIZE_FIELDS.map((spec) => {
               const { value, mixed } = styleOf(spec.key);
               return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onStyle} />;
             })}
           </Section>
         )}
 
-        <Section title="Colors">
-          {COLOR_FIELDS.map((spec) => {
-            const { value, mixed } = styleOf(spec.key);
-            return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onStyle} />;
-          })}
-        </Section>
-
-        <Section title="Effects">
-          {EFFECT_FIELDS.map((spec) => {
-            const { value, mixed } = styleOf(spec.key);
-            return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onStyle} />;
-          })}
-        </Section>
-
-        {node && !many && (
-          <Section title="This block" defaultOpen={false}>
-            <Row label="ID">
-              <div className="truncate font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{node.id}</div>
-            </Row>
-            <Row label="Type">
-              <div className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{node.type}</div>
-            </Row>
-            <Row label="Inside">
-              <div className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{node.children.length}</div>
-            </Row>
+        {!isPage && !many && (
+          <Section title="Layout" defaultOpen={isContainer}>
+            <AutoField spec={S.display} value={display} mixed={styleOf("display").mixed} onChange={onStyle} />
+            {display === "flex" && [S.direction, S.alignItems, S.justifyContent, S.gap].map((spec) => {
+              const { value, mixed } = styleOf(spec.key);
+              return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onStyle} />;
+            })}
+            {display === "grid" && [S.columns, S.gap].map((spec) => {
+              const { value, mixed } = styleOf(spec.key);
+              return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onStyle} />;
+            })}
           </Section>
         )}
-      </div>
 
-      <div className="flex flex-none items-center gap-1 border-t border-[color:var(--line-1)] bg-[var(--bg-1)] px-2 py-1.5">
-        <FooterButton icon="up" label="Move up" onClick={() => onMove(-1)} />
-        <FooterButton icon="down" label="Move down" onClick={() => onMove(1)} />
-        <FooterButton icon="copy" label="Duplicate" onClick={onDuplicate} />
-        <FooterButton icon="trash" label="Delete" onClick={onDelete} disabled={!node || node.type === "Page"} danger />
+        {!isPage && (
+          <Section title="Advanced" defaultOpen={false}>
+            {ADVANCED_FIELDS.map((spec) => {
+              const { value, mixed } = styleOf(spec.key);
+              return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onStyle} />;
+            })}
+          </Section>
+        )}
       </div>
 
       <div
