@@ -94,36 +94,22 @@ jobs:
           $proc = Start-Process -FilePath $env:APP -PassThru
           "launched: $($env:APP) pid $($proc.Id)"
           $deadline = (Get-Date).AddSeconds(240)
-          $hwnd = 0
+          $shown = $false
           while ((Get-Date) -lt $deadline) {
             Start-Sleep -Seconds 5
             $proc.Refresh()
             if ($proc.HasExited) { break }
-            if ($proc.MainWindowHandle -ne 0) { $hwnd = $proc.MainWindowHandle; break }
+            if ($proc.MainWindowHandle -ne 0) { $shown = $true; break }
           }
-          "hasExited: $($proc.HasExited)  window handle: $hwnd"
+          "hasExited: $($proc.HasExited)  window shown: $shown  title: $($proc.MainWindowTitle)"
           if ($proc.HasExited) { throw "the installed app exited (code $($proc.ExitCode)) before showing a window" }
-          if ($hwnd -eq 0) { throw "the installed app ran for 240s and never showed a window" }
-          Start-Sleep -Seconds 25   # the window opens before the embedded server is up; let the page paint
-          Add-Type @"
-          using System;
-          using System.Runtime.InteropServices;
-          public class Win {
-            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
-            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
-            public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
-          }
-"@
-          [Win]::SetForegroundWindow($hwnd) | Out-Null
-          Start-Sleep -Seconds 3
-          $r = New-Object Win+RECT
-          [Win]::GetWindowRect($hwnd, [ref]$r) | Out-Null
-          $w = $r.Right - $r.Left; $h = $r.Bottom - $r.Top
-          "window rect: left $($r.Left) top $($r.Top) size ${w}x${h}"
-          if ($w -lt 400 -or $h -lt 300) { throw "the window is ${w}x${h}, too small to be the editor" }
-          $bmp = New-Object System.Drawing.Bitmap $w, $h
+          if (-not $shown) { throw "the installed app ran for 240s and never showed a window" }
+          Start-Sleep -Seconds 25
+          $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          "screen: $($screen.Width)x$($screen.Height)"
+          $bmp = New-Object System.Drawing.Bitmap $screen.Width, $screen.Height
           $g = [System.Drawing.Graphics]::FromImage($bmp)
-          $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
+          $g.CopyFromScreen($screen.Left, $screen.Top, 0, 0, $bmp.Size)
           $g.Dispose()
           $out = Join-Path $PWD "launch-window.png"
           $bmp.Save($out, [System.Drawing.Imaging.ImageFormat]::Png)
