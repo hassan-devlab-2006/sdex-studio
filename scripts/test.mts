@@ -3,7 +3,7 @@ import { TEMPLATE_CATALOG } from "../src/lib/ast/templates/catalog";
 import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
 import { sanitizeNode, validateNode, safeImageSrc } from "../src/lib/ast/validate";
 import { generateProjectFiles } from "../src/lib/codegen/react";
-import { countNodes, findNode, moveNodes } from "../src/lib/ast/ops";
+import { countNodes, findNode, moveNode, moveNodes } from "../src/lib/ast/ops";
 import { groupNodes, ungroupNode } from "../src/lib/ast/group";
 import { hashSecret, checkSecret } from "../src/lib/server/store";
 import { planSwap } from "../src/lib/ast/swap";
@@ -116,6 +116,30 @@ await t("moving a selection takes all of it, in document order, in one change", 
   // A block cannot be moved inside itself or inside one of the blocks coming with it.
   assert.equal(moveNodes(page, ["left"], "left", 0), page);
   assert.equal(moveNodes(page, ["left", "a"], "a", 0), page);
+});
+
+await t("a move with a missing parent keeps every node, and a selection never duplicates ids", () => {
+  const leaf = (id: string): ForgeNode => ({ id, type: "Text", name: id, props: { text: id }, style: {}, children: [] });
+  const box = (id: string, children: ForgeNode[]): ForgeNode => ({ id, type: "Box", name: id, props: {}, style: {}, children });
+  const page: ForgeNode = { id: "page", type: "Page", name: "Page", props: {}, style: {}, children: [box("left", ["a", "b"].map(leaf)), box("right", [leaf("x")])] };
+  const count = (n: ForgeNode) => countNodes(n);
+
+  const one = moveNode(page, "a", "nope", 0);
+  assert.equal(count(one), count(page));
+  assert.ok(findNode(one, "a"));
+
+  const many = moveNodes(page, ["a", "b"], "nope", 0);
+  assert.equal(count(many), count(page));
+  assert.ok(findNode(many, "a") && findNode(many, "b"));
+
+  // A container and its own descendant selected together: the descendant stays inside, once.
+  const both = moveNodes(page, ["left", "a"], "right", 0);
+  const seen: string[] = [];
+  (function w(n: ForgeNode) { seen.push(n.id); n.children.forEach(w); })(both);
+  assert.equal(new Set(seen).size, seen.length);
+  assert.equal(count(both), count(page));
+  assert.deepEqual(findNode(both, "right")!.children.map((c) => c.id), ["left", "x"]);
+  assert.deepEqual(findNode(both, "left")!.children.map((c) => c.id), ["a", "b"]);
 });
 
 await t("a cross-project swap carries the whole part and reports what it changes and what is missing", () => {

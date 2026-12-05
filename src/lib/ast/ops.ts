@@ -85,6 +85,8 @@ export function moveNode(root: ForgeNode, id: string, parentId: string, index?: 
   if (!node) return root;
   if (id === parentId) return root;
   if (findNode(node, parentId)) return root;
+  // Validate the parent before removing anything: insertChild ignores a missing parent, which would drop the node.
+  if (!findNode(root, parentId)) return root;
   const without = removeNode(root, id);
   return insertChild(without, parentId, node, index);
 }
@@ -100,10 +102,14 @@ export function moveNodes(root: ForgeNode, ids: string[], parentId: string, inde
   const wanted = [...new Set(ids)].filter((id) => id && id !== root.id);
   const found = wanted.map((id) => findNode(root, id)).filter((node): node is ForgeNode => Boolean(node));
   if (!found.length) return root;
+  // Validate the parent before removing anything, or the whole selection would be lost.
+  if (!findNode(root, parentId)) return root;
   // A block cannot be moved inside itself, or inside one of the blocks moving with it.
   if (found.some((node) => node.id === parentId || findNode(node, parentId))) return root;
   const documentOrder = flatten(root).map(({ node }) => node.id);
-  const inOrder = [...found].sort((a, b) => documentOrder.indexOf(a.id) - documentOrder.indexOf(b.id));
+  // A block whose ancestor is also selected travels inside that ancestor; moving it too would duplicate its id.
+  const top = found.filter((node) => !found.some((other) => other.id !== node.id && findNode(other, node.id)));
+  const inOrder = [...top].sort((a, b) => documentOrder.indexOf(a.id) - documentOrder.indexOf(b.id));
 
   let ast = root;
   for (const node of inOrder) ast = removeNode(ast, node.id);
