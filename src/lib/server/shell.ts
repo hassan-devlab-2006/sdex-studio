@@ -32,6 +32,12 @@ export function resolveProgram(name: string, platform: NodeJS.Platform = process
   return shims[name] ?? name;
 }
 
+/** A root that belongs to Windows, whatever machine this is running on. */
+function windowsShaped(root: string): boolean {
+  const value = String(root ?? "");
+  return /^[A-Za-z]:[\\/]/.test(value) || value.startsWith("\\\\") || value.includes("\\");
+}
+
 /**
  * A path inside the workspace, or a refusal. Both separators are handled, so a Windows machine
  * refuses "..\\.." the same way a Linux one refuses "../..".
@@ -43,33 +49,39 @@ export function resolveProgram(name: string, platform: NodeJS.Platform = process
 export function safeJoin(
   root: string,
   rel: string,
-  api: Pick<typeof path, "resolve" | "relative" | "isAbsolute" | "dirname"> = path,
-  realpath: ((p: string) => string) | null = api === path ? realpathSync : null,
+  api?: Pick<typeof path, "resolve" | "relative" | "isAbsolute" | "dirname">,
+  realpath?: ((p: string) => string) | null,
 ): string {
+  // The workspace root decides the separator rules, not the machine the app happens to run on:
+  // a container path ("/work/m_abc") is posix even when the host is Windows, and a Windows path
+  // ("C:\\work\\m_abc") is win32 even in a test that runs elsewhere.
+  const win = windowsShaped(root);
+  const mod = api ?? (win ? path.win32 : path.posix);
+  const check = realpath === undefined ? (mod === path.win32 ? null : realpathSync) : realpath;
   const trimmed = String(rel ?? "").replace(/^[\\/]+/, "");
-  const abs = api.resolve(root, trimmed);
-  const outside = (back: string) => back === ".." || back.startsWith("..\\") || back.startsWith("../") || api.isAbsolute(back);
-  if (outside(api.relative(root, abs))) throw new Error("path escapes the workspace");
-  if (realpath) {
+  const abs = mod.resolve(root, trimmed);
+  const outside = (back: string) => back === ".." || back.startsWith("..\\") || back.startsWith("../") || mod.isAbsolute(back);
+  if (outside(mod.relative(root, abs))) throw new Error("path escapes the workspace");
+  if (check) {
     // The target may not exist yet: resolve its deepest existing ancestor and put the rest back.
     const real = (p: string): string => {
       let head = p;
       const tail: string[] = [];
       for (;;) {
         try {
-          const resolved = realpath(head);
-          return tail.length ? api.resolve(resolved, ...tail.reverse()) : resolved;
+          const resolved = check(head);
+          return tail.length ? mod.resolve(resolved, ...tail.reverse()) : resolved;
         } catch (error) {
           const code = (error as NodeJS.ErrnoException)?.code;
           if (code !== "ENOENT" && code !== "ENOTDIR") throw new Error("path cannot be verified inside the workspace");
-          const up = api.dirname(head);
+          const up = mod.dirname(head);
           if (up === head) return p;
           tail.push(head.slice(up.length).replace(/^[\\/]+/, ""));
           head = up;
         }
       }
     };
-    if (outside(api.relative(real(root), real(abs)))) throw new Error("path escapes the workspace");
+    if (outside(mod.relative(real(root), real(abs)))) throw new Error("path escapes the workspace");
   }
   return abs;
 }

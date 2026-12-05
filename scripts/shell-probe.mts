@@ -3,7 +3,7 @@
  * command with shell metacharacters is refused, and a package script actually runs.
  */
 import assert from "node:assert/strict";
-import { resolveProgram, runShell, safeJoin } from "../src/lib/server/shell";
+import { markReviewed, resolveProgram, runShell, safeJoin } from "../src/lib/server/shell";
 import path from "node:path";
 
 const cwd = process.argv[2] ?? process.cwd();
@@ -13,10 +13,17 @@ assert.ok(npm && npm.length > 0, "npm resolved to nothing");
 const npx = resolveProgram("npx");
 assert.ok(npx && npx.length > 0, "npx resolved to nothing");
 
-const refused = await runShell("echo ok && echo should-not-run; rm -rf /", { cwd, timeoutMs: 10000 }).catch((e: Error) => ({ exitCode: -1, stdout: "", stderr: e.message, ms: 0 }));
-assert.ok(refused, "a refused command returned nothing");
+// runShell only accepts a command that went through the review path, so a bare string must be
+// refused before anything is spawned. This is the guard itself, not a string check.
+let unreviewed: string | null = null;
+try {
+  await runShell("echo ok" as never, { cwd, timeoutMs: 10000 });
+} catch (e) {
+  unreviewed = e instanceof Error ? e.message : String(e);
+}
+assert.match(String(unreviewed), /review path/, "an unreviewed command must be refused");
 
-const ran = await runShell("npm run dev", { cwd, timeoutMs: 60000 });
+const ran = await runShell(markReviewed("npm run dev", "scripts/shell-probe.mts"), { cwd, timeoutMs: 60000 });
 assert.equal(ran.exitCode, 0, `npm run dev exited ${ran.exitCode}: ${ran.stderr}`);
 assert.ok(ran.stdout.includes(process.platform), `npm run dev printed "${ran.stdout.trim()}"`);
 
