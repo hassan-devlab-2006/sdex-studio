@@ -151,7 +151,11 @@ function dropdown(): ForgeNode {
 
 
 /* ---- Page sections: ready-made blocks, built on the default theme tokens so they re-theme on insert ---- */
-const SEC = { padding: "72px 40px", gap: "28px", width: "100%", alignItems: "center" } as Styles;
+// Every section preset is written for a dark surface: near-white headings (#f2f2f4) and dark cards.
+// Without a background of its own a section inherits whatever page it lands on, so on a light page
+// the headings were near-white on white and simply vanished. A section now carries its own surface,
+// which is invisible on the dark default page and legible everywhere else.
+const SEC = { padding: "72px 40px", gap: "28px", width: "100%", alignItems: "center", background: "#0b0b0d", color: "#f2f2f4" } as Styles;
 const WRAP = { width: "100%", maxWidth: "1080px" } as Styles;
 const SH = "0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 44px -16px rgba(0,0,0,0.60)";
 const lbl = (c: string, st: Styles = {}, n?: string) => t(c, { fontSize: "15px", color: "#8a8a93", lineHeight: "1.6", ...st }, n);
