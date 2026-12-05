@@ -22,8 +22,10 @@ export function TopBar({
   onAgent,
   agentOpen,
   onImport,
+  userName,
 }: {
   onImport?: () => void;
+  userName?: string;
   onAgent?: () => void;
   agentOpen?: boolean;
   onSettings?: () => void;
@@ -80,7 +82,7 @@ export function TopBar({
             <MenuTrigger asChild>
               <button type="button" data-testid="account-menu" aria-label="Account menu" className="flex items-center gap-2 rounded-[var(--radius-sm)] px-1.5 py-0.5 hover:bg-[var(--bg-hover)] data-[state=open]:bg-[var(--bg-hover)]">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[color:var(--line-2)] bg-[var(--bg-raised)] text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-2)]">G</span>
-                <span className="text-[length:var(--text-md)] text-[color:var(--fg-2)]">Guest</span>
+                <span className="text-[length:var(--text-md)] text-[color:var(--fg-2)]">{userName || "Guest"}</span>
               </button>
             </MenuTrigger>
             <MenuContent>

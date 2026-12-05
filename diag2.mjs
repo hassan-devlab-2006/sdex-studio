@@ -1,19 +1,14 @@
-import fs from 'node:fs';
 import pptr from 'puppeteer-core';
-const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-const url = fs.readFileSync('/tmp/pv4.txt','utf8').trim();
+const sl = (ms) => new Promise((r) => setTimeout(r, ms));
 const b = await pptr.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const p = await b.newPage();
-await p.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
-await p.goto(url, { waitUntil: 'networkidle2' });
-await sleep(1000);
-const info = await p.evaluate(() => {
-  const hits = [];
-  const walk = (n) => { if (n.nodeType === 3 && /linear/i.test(n.textContent||'')) hits.push((n.parentElement?.tagName||'')+':'+(n.textContent||'').trim().slice(0,30)); n.childNodes.forEach(walk); };
-  walk(document.body);
-  const imgs = [...document.querySelectorAll('img')].map(i => (i.getAttribute('src')||'').slice(0,60));
-  return { linearText: hits.slice(0,8), imgs: imgs.slice(0,6) };
-});
-console.log(JSON.stringify(info));
-await p.screenshot({ path: '/downloads/diag-features.png', clip: { x: 0, y: 700, width: 1440, height: 420 } });
+const log = [];
+p.on('console', (m) => log.push(m.type() + ': ' + m.text().slice(0, 160)));
+p.on('pageerror', (e) => log.push('pageerror: ' + e.message.slice(0, 200)));
+p.on('requestfailed', (r) => log.push('failed: ' + r.url().slice(-40) + ' ' + (r.failure()?.errorText || '')));
+await p.goto('http://127.0.0.1:3100/', { waitUntil: 'domcontentloaded' });
+await sl(12000);
+let html = '';
+try { html = await p.evaluate(() => document.body.innerHTML.replace(/\s+/g, ' ').slice(0, 400)); } catch (e) { html = 'eval failed'; }
+console.log(JSON.stringify({ html, log: log.slice(0, 10) }, null, 1));
 await b.close();
