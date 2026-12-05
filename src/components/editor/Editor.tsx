@@ -582,49 +582,81 @@ export default function Editor() {
 
     const jsonPayload = dataTransfer.getData("application/x-forge-json");
 
-    // Dragging a multi-selection moves every selected block, in the order they sit in the document,
-    // as one change so a single undo puts them all back.
+    // Dragging a multi-selection carries every selected block, in the order they sit in the document,
+    // as one change so a single undo puts them all back. Move takes them out of the project they came
+    // from; Copy leaves that project alone and lands fresh copies. Both work across projects: a
+    // selection dragged from one preview to another arrives native to its new home, planned the same
+    // way a single block is, so colours, fonts and links are decided before either tree is written.
     const draggedIds = drag && drag.ids && drag.ids.length > 1 ? drag.ids : null;
-    if (drag && draggedIds && !presetId && !jsonPayload && mode === "move" && drag.projectId === projectId) {
-      const project = targetProject;
-      const documentOrder = flatten(project.ast).map(({ node }) => node.id);
-      const dragged = draggedIds
-        .map((id) => findNode(project.ast, id))
-        .filter((node): node is ForgeNode => Boolean(node))
-        .sort((a, b) => documentOrder.indexOf(a.id) - documentOrder.indexOf(b.id));
-      if (!dragged.length) return;
-      // Dropping a block into itself, or into one of the blocks coming with it, is not a move.
-      if (draggedIds.includes(nodeId) || dragged.some((node) => findNode(node, nodeId))) {
+    if (drag && draggedIds && !presetId && !jsonPayload && (mode === "move" || mode === "copy")) {
+      const copying = mode === "copy";
+      const donor = projects.find((p) => p.id === drag.projectId);
+      // Document order, not click order: the blocks land in the order they sit in the source.
+      const picked = donor
+        ? flatten(donor.ast)
+            .map(({ node }) => node)
+            .filter((node) => draggedIds.includes(node.id))
+        : [];
+      if (donor && picked.length) {
+        // Dropping the selection onto itself, or into one of the blocks coming with it, is not a move.
+        if (picked.some((node) => node.id === nodeId || findNode(node, nodeId))) {
+          dragStore.end();
+          return;
+        }
+        const crossProject = donor.id !== targetProject.id;
+        const targetParent = targetNode.type === "Page" ? null : findParent(targetProject.ast, targetNode.id);
+        const parentId = place === "inside" && canContain(targetNode.type) ? targetNode.id : targetParent?.id ?? targetProject.ast.id;
+        let targetAst = targetProject.ast;
+        let sourceAst = donor.ast;
+        if (!copying) {
+          for (const node of picked) {
+            targetAst = removeNode(targetAst, node.id);
+            sourceAst = removeNode(sourceAst, node.id);
+          }
+        }
+        // Where the first block lands, read from the tree as it stands after the move, so a
+        // selection that already sits next to the target does not jump to the end.
+        const after = findNode(targetAst, parentId)?.children ?? [];
+        const at = after.findIndex((child) => child.id === targetNode.id);
+        const refId =
+          place === "before" && targetNode.type !== "Page"
+            ? targetNode.id
+            : place === "after" && targetNode.type !== "Page"
+              ? after[at + 1]?.id ?? null
+              : place === "inside" && canContain(targetNode.type)
+                ? null
+                : after[at + 1]?.id ?? null;
+        const base = refId ? Math.max(0, after.findIndex((child) => child.id === refId)) : after.length;
+        const inserted: ForgeNode[] = [];
+        const notes: string[] = [];
+        picked.forEach((node, offset) => {
+          let incoming = copying ? cloneWithNewIds(node) : node;
+          if (crossProject) {
+            const plan = planSwap(incoming, donor.ast, targetProject.ast);
+            incoming = plan.node;
+            const line = reportLine(plan.report);
+            if (line) notes.push(line);
+          }
+          targetAst = insertChild(targetAst, parentId, incoming, base + offset);
+          inserted.push(incoming);
+        });
+        const next = projects.map((project) => {
+          if (project.id === targetProject.id) return { ...project, ast: targetAst };
+          if (!copying && project.id === donor.id) return { ...project, ast: sourceAst };
+          return project;
+        });
+        commit(next);
+        setSelection({ projectId: targetProject.id, nodeId: inserted[0].id });
+        setMulti(inserted.map((node) => node.id));
+        setActiveProjectId(targetProject.id);
         dragStore.end();
+        const verb = copying ? "Copied" : "Moved";
+        flash(`${verb} ${inserted.length} blocks to ${targetProject.name}${notes.length ? `. ${notes.join(" ")}` : ""}`);
         return;
       }
-      const targetParent = targetNode.type === "Page" ? null : findParent(project.ast, targetNode.id);
-      const parentId = place === "inside" && canContain(targetNode.type) ? targetNode.id : targetParent?.id ?? project.ast.id;
-      const siblings = findNode(project.ast, parentId)?.children ?? [];
-      const targetIndex = siblings.findIndex((child) => child.id === targetNode.id);
-      const refId =
-        place === "before" && targetNode.type !== "Page"
-          ? targetNode.id
-          : place === "after" && targetNode.type !== "Page"
-            ? siblings[targetIndex + 1]?.id ?? null
-            : place === "inside" && canContain(targetNode.type)
-              ? null
-              : siblings[targetIndex + 1]?.id ?? null;
-
-      let ast = project.ast;
-      for (const node of dragged) ast = removeNode(ast, node.id);
-      const after = findNode(ast, parentId)?.children ?? [];
-      const at = refId ? after.findIndex((child) => child.id === refId) : after.length;
-      dragged.forEach((node, offset) => {
-        ast = insertChild(ast, parentId, node, (at < 0 ? after.length : at) + offset);
-      });
-      commit(projects.map((p) => (p.id === project.id ? { ...p, ast } : p)));
-      const first = dragged[0];
-      setSelection({ projectId: project.id, nodeId: first.id });
-      setMulti(draggedIds);
-      setActiveProjectId(project.id);
+      // A multi-selection with nothing left to carry (stale ids) must not fall through and copy the
+      // one grabbed block: the mode said the whole selection, so it does nothing instead.
       dragStore.end();
-      flash(`Moved ${dragged.length} blocks to ${project.name}`);
       return;
     }
 
