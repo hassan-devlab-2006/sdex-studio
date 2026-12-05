@@ -224,6 +224,49 @@ async function startBundledServer() {
   throw lastError ?? new Error("the editor server did not start on any free port");
 }
 
+/**
+ * Does the editor answer at this address? Used to decide which of the two ways in is the one that
+ * is actually running: a dev server someone started, or the server this app starts itself.
+ */
+function answers(url, timeoutMs = 1500) {
+  return new Promise((resolve) => {
+    let target;
+    try {
+      target = new URL("/api/health", url);
+    } catch {
+      resolve(false);
+      return;
+    }
+    const request = http.get(target, { timeout: timeoutMs }, (response) => {
+      response.resume();
+      resolve(response.statusCode >= 200 && response.statusCode < 500);
+    });
+    request.on("timeout", () => {
+      request.destroy();
+      resolve(false);
+    });
+    request.on("error", () => resolve(false));
+  });
+}
+
+/** A dev run uses the dev server; a packaged run starts its own. Each falls back to the other. */
+async function resolveEditorUrl() {
+  if (isDev) {
+    if (await answers(DEV_URL)) return DEV_URL;
+    logLine(`no dev server at ${DEV_URL}; starting the server from this checkout`);
+    return startBundledServer();
+  }
+  try {
+    return await startBundledServer();
+  } catch (error) {
+    if (await answers(DEV_URL)) {
+      logLine(`the packaged server did not start; using the dev server at ${DEV_URL}`);
+      return DEV_URL;
+    }
+    throw error;
+  }
+}
+
 async function createWindow() {
   win = new BrowserWindow({
     width: 1440,
@@ -252,7 +295,7 @@ async function createWindow() {
 
   await win.loadURL(shellPage({ title: "Starting SDEX Studio", body: "The window is up. The editor starts behind it.", code: "", technical: "", logPath: serverLog() }));
   try {
-    const url = isDev ? DEV_URL : await startBundledServer();
+    const url = await resolveEditorUrl();
     await win.loadURL(url);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
