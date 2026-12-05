@@ -12,7 +12,7 @@
  */
 
 import type { ForgeNode } from "@/lib/ast/types";
-import { passBudget, passEnd, syncPlan, type PlanRun } from "./plan";
+import { passBudget, passEnd, startPlan, syncPlan, type PlanRun } from "./plan";
 import type { TurnOutcome } from "./turn";
 import type { WireMessage } from "./provider";
 
@@ -22,6 +22,8 @@ export type PlannedTurnDeps = {
   setPlan: (plan: PlanRun) => void;
   /** The document as it stands now, read fresh after every pass. */
   tree: () => ForgeNode;
+  /** Every screen name in the document, so a multi-page run is gated even without a plan call. */
+  screens: () => string[];
   /** The conversation the turn is written into; an extra pass appends its reminder here. */
   wire: WireMessage[];
   /** One pass. Without a plan the caller passes no budget and the turn keeps its own default. */
@@ -30,14 +32,26 @@ export type PlannedTurnDeps = {
 
 export type PlannedTurnResult = { outcome: TurnOutcome; passes: number };
 
+/**
+ * The plan the run is held to: the one it made, or, when it never made one, the pages it actually
+ * created. A model that ignores plan_pages still cannot end a run with two empty screens, and the
+ * pages are read from the document, so a plan can never go stale against a rename or a delete.
+ */
+function planFor(deps: PlannedTurnDeps): PlanRun | undefined {
+  const made = deps.plan();
+  if (made) return made;
+  const names = deps.screens();
+  return names.length >= 2 ? startPlan(names) : undefined;
+}
+
 export async function runWithPlan(deps: PlannedTurnDeps): Promise<PlannedTurnResult> {
   let passes = 0;
   for (;;) {
-    const before = deps.plan();
+    const before = planFor(deps);
     const outcome = await deps.turn(before ? passBudget(before, deps.tree()) : undefined);
     // The plan can be made during this very pass: the model's first call is plan_pages, and the
     // pages it left open are the run's problem from that moment, not from the next pass.
-    const plan = deps.plan() ?? before;
+    const plan = planFor(deps) ?? before;
     if (!plan) return { outcome, passes };
     // A stop or a failure is not something another pass can fix.
     if (outcome.end === "cancelled" || outcome.end === "failed") return { outcome, passes };

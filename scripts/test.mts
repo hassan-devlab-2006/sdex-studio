@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { TEMPLATE_CATALOG } from "../src/lib/ast/templates/catalog";
+import { PRESETS, buildPreset } from "../src/lib/ast/library";
+import { PAGE_SURFACE, contrastRatio, firstColor } from "../src/lib/ast/contrast";
 import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
 import { sanitizeNode, validateNode, safeImageSrc } from "../src/lib/ast/validate";
 import { generateProjectFiles } from "../src/lib/codegen/react";
@@ -512,6 +514,7 @@ await t("a plan made during the first pass gates that same pass, and the next on
       plan = p;
     },
     tree: () => h.ast(),
+    screens: () => [],
     wire,
     turn: async (maxSteps?: number) => {
       passes += 1;
@@ -544,11 +547,59 @@ await t("a stop is a stop: an open page does not start another pass", async () =
     plan: () => plan,
     setPlan: () => undefined,
     tree: () => h.ast(),
+    screens: () => [],
     wire: [],
     turn: async () => ({ end: "cancelled", stepsRun: 1, toolFailures: 0 }),
   });
   assert.equal(result.passes, 0);
   assert.equal(result.outcome.end, "cancelled");
+});
+
+
+await t("every page section's headings can be read on the surface they sit on", () => {
+  // The number, not a hex: 4.5:1 is the WCAG floor for body-sized text, and a heading in a colour
+  // its own background swallows fails it however the colour was chosen.
+  const sections = PRESETS.filter((p) => p.group === "Page sections");
+  assert.ok(sections.length >= 10, "the page sections are the presets a run builds a site from");
+  let checked = 0;
+  for (const preset of sections) {
+    const node = buildPreset(preset.id)!;
+    const walk = (n: ForgeNode, ink: string, bg: string) => {
+      const own = n.style.color;
+      const color = own && own !== "inherit" ? own : ink;
+      const surface = firstColor(n.style.background ?? n.style.backgroundColor);
+      const background = surface ?? bg;
+      if (n.type === "Heading") {
+        checked += 1;
+        const ratio = contrastRatio(firstColor(color) ?? color, background);
+        assert.ok(
+          ratio >= 4.5,
+          `${preset.label}: heading "${String(n.props.text ?? n.name).slice(0, 40)}" is ${color} on ${background}, ${ratio.toFixed(2)}:1`,
+        );
+      }
+      n.children.forEach((c) => walk(c, color, background));
+    };
+    walk(node, node.style.color ?? "#111114", firstColor(node.style.background) ?? PAGE_SURFACE);
+  }
+  assert.ok(checked >= 10, `checked ${checked} headings`);
+});
+
+await t("a heading on a white section is dark, and the same heading on a dark one is light", () => {
+  const features = buildPreset("sec-features")!;
+  const hero = buildPreset("sec-hero")!;
+  const heading = (n: ForgeNode): ForgeNode | null => {
+    if (n.type === "Heading") return n;
+    for (const c of n.children) {
+      const found = heading(c);
+      if (found) return found;
+    }
+    return null;
+  };
+  const onWhite = firstColor(heading(features)!.style.color) ?? "";
+  const onDark = firstColor(heading(hero)!.style.color) ?? "";
+  assert.ok(contrastRatio(onWhite, PAGE_SURFACE) >= 4.5, `features heading ${onWhite} on white`);
+  assert.ok(contrastRatio(onDark, firstColor(hero.style.background) ?? "#0a0a0d") >= 4.5, `hero heading ${onDark} on the hero gradient`);
+  assert.notEqual(onWhite, onDark, "the surface decides the ink, not a constant");
 });
 
 console.log(`\n${passed} checks passed`);

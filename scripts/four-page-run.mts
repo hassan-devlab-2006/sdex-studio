@@ -190,6 +190,7 @@ if (planned) {
       planRef = p;
     },
     tree: () => ast,
+    screens: () => screens(),
     wire,
     turn,
   });

@@ -1,4 +1,5 @@
 import type { ForgeNode, Styles } from "./types";
+import { contrastRatio, firstColor } from "./contrast";
 import { uid } from "./types";
 import { ELEMENTS } from "./registry";
 import { POLISH } from "./polish";
@@ -154,8 +155,10 @@ function dropdown(): ForgeNode {
 const SEC = { padding: "72px 40px", gap: "28px", width: "100%", alignItems: "center" } as Styles;
 const WRAP = { width: "100%", maxWidth: "1080px" } as Styles;
 const SH = "0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 44px -16px rgba(0,0,0,0.60)";
-const lbl = (c: string, st: Styles = {}, n?: string) => t(c, { fontSize: "15px", color: "#8a8a93", lineHeight: "1.6", ...st }, n);
-const ttl = (c: string, size = "36px", st: Styles = {}) => mk("Heading", "Title", { fontSize: size, fontWeight: "800", letterSpacing: "-0.03em", lineHeight: "1.08", color: "#f2f2f4", ...st }, [], { text: c, level: "h2" });
+const lbl = (c: string, st: Styles = {}, n?: string) => t(c, { fontSize: "15px", color: "inherit", opacity: "0.72", lineHeight: "1.6", ...st }, n);
+// A heading takes its colour from the section it sits in. It used to assume a dark surface, which
+// made every heading on a white section invisible.
+const ttl = (c: string, size = "36px", st: Styles = {}) => mk("Heading", "Title", { fontSize: size, fontWeight: "800", letterSpacing: "-0.03em", lineHeight: "1.08", ...st }, [], { text: c, level: "h2" });
 const btnP = (c: string) => mk("Button", c, { background: "#f3f3f5", color: "#0a0a0c", borderRadius: "999px", paddingX: "24px", paddingY: "13px", fontWeight: "700", fontSize: "15px", boxShadow: "0 8px 24px rgba(0,0,0,0.35)" }, [], { text: c });
 const btnS = (c: string) => mk("Button", c, { background: "transparent", color: "#f2f2f4", borderWidth: "1px", borderColor: "#26262e", borderRadius: "999px", paddingX: "24px", paddingY: "13px", fontSize: "15px", fontWeight: "600" }, [], { text: c });
 const surf = (name: string, st: Styles, kids: ForgeNode[]) => mk("Card", name, { background: "#101014", borderColor: "#26262e", borderWidth: "1px", borderRadius: "16px", padding: "24px", gap: "10px", boxShadow: SH, ...st }, kids);
@@ -348,9 +351,38 @@ export const PRESETS: Preset[] = [
   ...SECTION_PRESETS,
 ];
 
+/**
+ * The ink a section needs, read from the surface it paints: light words on a dark background, dark
+ * words on the page's own white. A section that names no background sits on the page.
+ */
+const DARK_INK = "#f2f2f4";
+const LIGHT_INK = "#111114";
+
+export function inkFor(style: Styles): string {
+  const surface = firstColor(style.background ?? style.backgroundColor);
+  if (!surface) return LIGHT_INK;
+  return contrastRatio(surface, LIGHT_INK) >= contrastRatio(surface, DARK_INK) ? LIGHT_INK : DARK_INK;
+}
+
 export function buildPreset(id: string): ForgeNode | null {
   const preset = PRESETS.find((p) => p.id === id);
-  return preset ? preset.build() : null;
+  if (!preset) return null;
+  const node = preset.build();
+  /**
+   * Every surface says what colour its words are, once, from the background it paints, and the words
+   * inside inherit it. A heading that carries only the element default is re-inked for the surface
+   * it is actually on, which is what a white section with light headings was getting wrong.
+   */
+  const ink = (n: ForgeNode, inherited: string): void => {
+    const surface = firstColor(n.style.background ?? n.style.backgroundColor);
+    const own = n.style.color;
+    const isDefault = own === undefined || own === POLISH[n.type]?.style?.color;
+    const color = isDefault || own === "inherit" ? (surface ? inkFor(n.style) : inherited) : own;
+    if (color !== own) n.style = { ...n.style, color };
+    n.children.forEach((c) => ink(c, color));
+  };
+  ink(node, LIGHT_INK);
+  return node;
 }
 
 /** Building blocks the whole-platform kit composes from. */

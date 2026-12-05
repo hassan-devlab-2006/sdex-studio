@@ -15,7 +15,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type StreamEvent, type ToolCall, type WireMessage } from "@/lib/agent/provider";
-import { buildContext, READ_TOOLS, runRead, type ToolContext } from "@/lib/agent/tools";
+import { buildContext, READ_TOOLS, runRead, screens, type ToolContext } from "@/lib/agent/tools";
 import { afterStep, planStatus, startPlan, syncPlan, type PlanRun } from "@/lib/agent/plan";
 import { runWithPlan } from "@/lib/agent/run";
 import { RunLog } from "@/lib/agent/dispatcher";
@@ -214,6 +214,9 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
 
     // The run records itself as events from the first moment, so a stop can say what landed.
     const log = new RunLog(reply.id, new Set(WRITE_TOOLS.map((t) => t.name)));
+    // A plan belongs to the turn that made it. A new message starts a new run, and a run that has
+    // no plan is held to the pages it creates, so nothing here can go stale against the document.
+    runRef.current.plan = undefined;
 
     const active = providerRegistry.get();
     if (!active) {
@@ -350,6 +353,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
           runRef.current.plan = next;
         },
         tree: () => toolContext().activeProject.ast,
+        screens: () => screens(toolContext().activeProject.ast),
         wire,
         turn: (maxSteps) => pass(maxSteps),
       });
