@@ -32,7 +32,7 @@ export function DialogContent({
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm data-[state=open]:animate-in" />
       <DialogPrimitive.Content
-        className={`fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100vh-64px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-[#232329] bg-[#19191b] shadow-[0_40px_120px_rgba(0,0,0,0.7)] focus:outline-none ${className}`}
+        className={`fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100vh-64px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-[color:var(--bg-3)] bg-[var(--bg-2)] shadow-[0_40px_120px_rgba(0,0,0,0.7)] focus:outline-none ${className}`}
         style={{ width: `min(${width}, calc(100vw - 64px))` }}
       >
         <DialogPrimitive.Title className="sr-only">{label}</DialogPrimitive.Title>
@@ -52,7 +52,7 @@ export function MenuContent({ children, align = "end" }: { children: React.React
       <DropdownPrimitive.Content
         align={align}
         sideOffset={6}
-        className="z-[60] min-w-[190px] rounded-[9px] border border-[#2b2b30] bg-[#1b1b1f] p-1 shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+        className="z-[60] min-w-[190px] rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-1 shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
       >
         {children}
       </DropdownPrimitive.Content>
@@ -72,8 +72,8 @@ export function MenuItem({
   return (
     <DropdownPrimitive.Item
       onSelect={onSelect}
-      className={`flex h-[30px] cursor-pointer items-center gap-2 rounded-[6px] px-2 text-[11.5px] outline-none data-[highlighted]:bg-[#26262c] ${
-        danger ? "text-[#e8a5a5] data-[highlighted]:text-[#ffb4b4]" : "text-[#c9c9d2] data-[highlighted]:text-[#f2f2f4]"
+      className={`flex h-[30px] cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] px-2 text-[length:var(--text-sm)] outline-none data-[highlighted]:bg-[var(--bg-4)] ${
+        danger ? "text-[#e8a5a5] data-[highlighted]:text-[#ffb4b4]" : "text-[color:var(--fg-2)] data-[highlighted]:text-[color:var(--fg-1)]"
       }`}
     >
       {children}
@@ -81,7 +81,7 @@ export function MenuItem({
   );
 }
 
-export const MenuSeparator = () => <DropdownPrimitive.Separator className="my-1 h-px bg-[#26262c]" />;
+export const MenuSeparator = () => <DropdownPrimitive.Separator className="my-1 h-px bg-[var(--bg-4)]" />;
 
 export function TooltipProvider({ children }: { children: React.ReactNode }) {
   return <TooltipPrimitive.Provider delayDuration={400}>{children}</TooltipPrimitive.Provider>;
@@ -94,7 +94,7 @@ export function Tooltip({ label, children }: { label: string; children: React.Re
       <TooltipPrimitive.Portal>
         <TooltipPrimitive.Content
           sideOffset={6}
-          className="z-[70] rounded-[6px] border border-[#2b2b30] bg-[#202024] px-2 py-1 text-[10.5px] text-[#d5d5dc] shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+          className="z-[70] rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-3)] px-2 py-1 text-[length:var(--text-sm)] text-[color:var(--fg-2)] shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
         >
           {label}
         </TooltipPrimitive.Content>
@@ -110,7 +110,7 @@ export function Toaster({ message, onClose }: { message: string | null; onClose:
         open={Boolean(message)}
         onOpenChange={(open) => { if (!open) onClose(); }}
         duration={2600}
-        className="pointer-events-auto flex items-center gap-3 rounded-[8px] border border-[#2f2f39] bg-[#232328] px-3.5 py-2 text-[11.5px] text-[#e6e6ec] shadow-[0_18px_50px_rgba(0,0,0,0.6)]"
+        className="pointer-events-auto flex items-center gap-3 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-3.5 py-2 text-[length:var(--text-sm)] text-[color:var(--fg-1)] shadow-[0_18px_50px_rgba(0,0,0,0.6)]"
       >
         <ToastPrimitive.Description>{message}</ToastPrimitive.Description>
       </ToastPrimitive.Root>

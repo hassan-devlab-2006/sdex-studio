@@ -29,6 +29,7 @@ import {
 import { buildPreset } from "@/lib/ast/library";
 import { FORGE_BUILD } from "@/lib/build";
 import { DEFAULT_THEME, retheme, retokenProject, themeOf, type ForgeTheme } from "@/lib/ast/theme";
+import { planSwap, swapInTree, reportLine } from "@/lib/ast/swap";
 import { ControlsPanel } from "./ControlsPanel";
 import { Canvas } from "./Canvas";
 import { PropertiesPanel } from "./PropertiesPanel";
@@ -532,32 +533,35 @@ export default function Editor() {
           setDropTarget(null);
           return;
         }
-        const toTarget = sp.id === targetProject.id ? sn : retheme(sn, themeOf(targetProject));
-        const toSource = sp.id === targetProject.id ? targetNode : retheme(targetNode, themeOf(sp));
-        const replaceIn = (node: ForgeNode): ForgeNode => ({
-          ...node,
-          children: node.children.map((c) =>
-            c.id === sn.id && sp.id === targetProject.id ? toSource
-            : c.id === targetNode.id ? toTarget
-            : replaceIn(c),
+        if (sp.id === targetProject.id) {
+          // Same project: the two parts change places inside one tree.
+          const a = swapInTree(sp.ast, targetNode.id, sn);
+          const b = swapInTree(a, sn.id, targetNode);
+          commit(projects.map((project) => (project.id === sp.id ? { ...project, ast: b } : project)));
+          setSelection({ projectId: sp.id, nodeId: targetNode.id });
+          setDrag(null);
+          setDropTarget(null);
+          flash(`Swapped ${sn.name} with ${targetNode.name}`);
+          return;
+        }
+        // Two projects: each part is planned into its new home (recoloured, re-fonted, checked
+        // for assets and links) before either tree is written, so a swap is never half done.
+        const intoTarget = planSwap(sn, sp.ast, targetProject.ast);
+        const intoSource = planSwap(targetNode, targetProject.ast, sp.ast);
+        const targetAst = swapInTree(targetProject.ast, targetNode.id, intoTarget.node);
+        const sourceAst = swapInTree(sp.ast, sn.id, intoSource.node);
+        commit(
+          projects.map((project) =>
+            project.id === targetProject.id ? { ...project, ast: targetAst }
+            : project.id === sp.id ? { ...project, ast: sourceAst }
+            : project,
           ),
-        });
-        const replaceSrc = (node: ForgeNode): ForgeNode => ({
-          ...node,
-          children: node.children.map((c) => (c.id === sn.id ? toSource : replaceSrc(c))),
-        });
-        const swapped = projects.map((project) => {
-          if (sp.id === targetProject.id && project.id === sp.id) return { ...project, ast: replaceIn(project.ast) };
-          if (project.id === targetProject.id) return { ...project, ast: replaceIn(project.ast) };
-          if (project.id === sp.id) return { ...project, ast: replaceSrc(project.ast) };
-          return project;
-        });
-        commit(swapped);
-        setSelection({ projectId: targetProject.id, nodeId: toTarget.id });
+        );
+        setSelection({ projectId: targetProject.id, nodeId: intoTarget.node.id });
         setActiveProjectId(targetProject.id);
         setDrag(null);
         setDropTarget(null);
-        flash(`Swapped ${sn.name} with ${targetNode.name}`);
+        flash(`${sn.name} swapped with ${targetNode.name}. ${reportLine(intoTarget.report)}`);
         return;
       }
     }
@@ -585,7 +589,12 @@ export default function Editor() {
     if (!incoming) return;
     if (incoming.type === "Page") return;
     const fromElsewhere = Boolean(presetId || jsonPayload) || (source !== null && source.projectId !== projectId);
-    if (fromElsewhere) incoming = retheme(incoming, themeOf(targetProject));
+    if (source && source.projectId !== projectId) {
+      // A part dragged out of another project arrives native: colours, fonts and radius follow the
+      // project it lands in, and anything that cannot come across is reported, not discovered later.
+      const donor = projects.find((p) => p.id === source.projectId);
+      if (donor) incoming = planSwap(incoming, donor.ast, targetProject.ast).node;
+    } else if (fromElsewhere) incoming = retheme(incoming, themeOf(targetProject));
     if (source && (source.nodeId === nodeId || findNode(incoming, nodeId))) return;
 
     const inserted = incoming;
@@ -945,13 +954,13 @@ export default function Editor() {
 
   return (
     <TooltipProvider>
-    <div className={`flex h-screen flex-col overflow-x-clip bg-[#141415] text-[#f2f2f4] ${mobile ? "" : "pr-[52px]"}`}>
+    <div className={`flex h-screen flex-col overflow-x-clip bg-[var(--bg-0)] text-[color:var(--fg-1)] ${mobile ? "" : "pr-[52px]"}`}>
       <TopBar compact={mobile} projectName={activeProject.name} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} />
       {home && <HomeScreen onDeleteMany={deleteProjects} key={homeTab} initialTab={homeTab} projects={visibleProjects} onOpen={(id) => { openProject(id); setSelection(null); setHome(false); }} onStart={startWith} onGuide={() => setGuideOpen(true)} onPricing={() => setPricingOpen(true)} onAdopt={adoptProject} />}
       {home && pickFor && (
-        <div data-testid="pick-banner" dir="rtl" className="fixed inset-x-0 bottom-4 z-[65] mx-auto flex w-max max-w-[94vw] items-center gap-3 rounded-full border border-[#3a3a44] bg-[#232328] px-4 py-2 text-[13px] text-[#f2f2f4] shadow-[0_18px_50px_rgba(0,0,0,0.7)]">
+        <div data-testid="pick-banner" dir="rtl" className="fixed inset-x-0 bottom-4 z-[65] mx-auto flex w-max max-w-[94vw] items-center gap-3 rounded-full border border-[color:var(--line-2)] bg-[var(--bg-3)] px-4 py-2 text-[length:var(--text-md)] text-[color:var(--fg-1)] shadow-[0_18px_50px_rgba(0,0,0,0.7)]">
           <span>اختر قالبًا، وسيوضع في المعاينة ثم ترجع تلقائيًا للمحرر</span>
-          <button type="button" onClick={() => { setPickFor(null); setHome(false); }} className="rounded-full border border-[#3a3a44] px-3 py-1 text-[12px] hover:bg-[#2d2d34]">إلغاء</button>
+          <button type="button" onClick={() => { setPickFor(null); setHome(false); }} className="rounded-full border border-[color:var(--line-2)] px-3 py-1 text-[length:var(--text-sm)] hover:bg-[#2d2d34]">إلغاء</button>
         </div>
       )}
       {!mobile && <RightRail projects={visibleProjects} trash={trash} onRestore={restoreFromTrash} onServerRestored={() => flash("Restored")}
@@ -997,13 +1006,13 @@ export default function Editor() {
         />}
         {leaveAsk && (
           <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60" role="dialog" aria-label="Save changes?" data-testid="leave-dialog">
-            <div className="w-[380px] rounded-[14px] border border-[#2c2c36] bg-[#1d1d21] p-5 shadow-2xl">
-              <div className="text-[15px] font-semibold text-[#f2f2f4]">Save changes?</div>
-              <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#9c9ca7]">You have unsaved changes in this project. Save them before you leave, or discard them.</p>
+            <div className="w-[380px] rounded-[var(--radius-lg)] border border-[#2c2c36] bg-[var(--bg-2)] p-5 shadow-2xl">
+              <div className="text-[length:var(--text-xl)] font-semibold text-[color:var(--fg-1)]">Save changes?</div>
+              <p className="mt-1.5 text-[length:var(--text-md)] leading-relaxed text-[color:var(--fg-3)]">You have unsaved changes in this project. Save them before you leave, or discard them.</p>
               <div className="mt-4 flex gap-2">
-                <button type="button" data-testid="leave-save" onClick={() => { const t = leaveAsk; saveProject(); setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[7px] border border-[#f3f3f5] bg-[#f3f3f5] text-[12.5px] font-semibold text-[#18181a]">Yes, save</button>
-                <button type="button" data-testid="leave-discard" onClick={() => { const t = leaveAsk; discardChanges(); setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[7px] border border-[#3a2a2a] text-[12.5px] text-[#f0a0a0] hover:bg-[#322022]">No, discard</button>
-                <button type="button" data-testid="leave-cancel" onClick={() => setLeaveAsk(null)} className="h-[34px] rounded-[7px] border border-[#26262e] px-3 text-[12.5px] text-[#c9c9d2]">Cancel</button>
+                <button type="button" data-testid="leave-save" onClick={() => { const t = leaveAsk; saveProject(); setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)]">Yes, save</button>
+                <button type="button" data-testid="leave-discard" onClick={() => { const t = leaveAsk; discardChanges(); setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[var(--radius-sm)] border border-[#3a2a2a] text-[length:var(--text-md)] text-[color:var(--danger)] hover:bg-[#322022]">No, discard</button>
+                <button type="button" data-testid="leave-cancel" onClick={() => setLeaveAsk(null)} className="h-[34px] rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] px-3 text-[length:var(--text-md)] text-[color:var(--fg-2)]">Cancel</button>
               </div>
             </div>
           </div>
@@ -1011,7 +1020,7 @@ export default function Editor() {
         {settingsOpen && <SettingsScreen project={activeProject} onClose={() => setSettingsOpen(false)} onAgents={() => { setSettingsOpen(false); setAgentsOpen(true); }} />}
         {agentsOpen && <AgentsScreen project={activeProject} onInsert={(n, l) => { setAgentsOpen(false); insertLibraryNode(n, l); }} onPull={(ast) => pullFromApi(activeProject.id, ast)} onClose={() => setAgentsOpen(false)} />}
         {pricingOpen && <PricingScreen onClose={() => setPricingOpen(false)} />}
-        <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[#19191b] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "build" ? "" : "hidden"}` : "relative flex-none transition-[width] duration-200 ease-out"} style={mobile ? undefined : { width: libOpen ? leftW : 0 }} data-testid="library-wrap">
+        <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[var(--bg-2)] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "build" ? "" : "hidden"}` : "relative flex-none transition-[width] duration-200 ease-out"} style={mobile ? undefined : { width: libOpen ? leftW : 0 }} data-testid="library-wrap">
           <div className="flex h-full w-full overflow-hidden" aria-hidden={mobile ? sheet !== "build" : !libOpen} inert={mobile ? sheet !== "build" : !libOpen}>
         <ControlsPanel
           width={leftW}
@@ -1047,7 +1056,7 @@ export default function Editor() {
             aria-expanded={libOpen}
             title={libOpen ? "Hide components panel" : "Show components panel"}
             data-testid="library-toggle"
-            className="absolute -right-3 top-1/2 z-30 flex h-[44px] w-[22px] -translate-y-1/2 items-center justify-center rounded-full border border-[#2a2a33] bg-[#1f1f24] text-[#b9b9c3] shadow-lg hover:border-[#3a3a46] hover:text-white"
+            className="absolute -right-3 top-1/2 z-30 flex h-[44px] w-[22px] -translate-y-1/2 items-center justify-center rounded-full border border-[#2a2a33] bg-[#1f1f24] text-[color:var(--fg-2)] shadow-lg hover:border-[color:var(--line-2)] hover:text-white"
           >
             <span className="inline-block transition-transform duration-200" style={{ transform: libOpen ? "rotate(90deg)" : "rotate(-90deg)" }}><Icon name="chevron" size={12} /></span>
           </button>}
@@ -1154,13 +1163,13 @@ export default function Editor() {
           <>
             <input ref={ghostFileRef} data-testid="ghost-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void placeImage(f); e.currentTarget.value = ""; }} />
             <button type="button" data-testid="add-back" onClick={() => ghostFileRef.current?.click()} aria-label="Place an image here" title="Place image"
-              className="fixed z-[45] flex flex-col items-center justify-center gap-1 rounded-[10px] border-2 border-dashed border-[#6a6a78] bg-[#18181b]/90 text-[12px] text-[#e6e6ec] hover:border-white" style={{ left: ghost.left, top: ghost.top, width: Math.min(ghost.w, 420), height: Math.min(ghost.h, 320) }}>
+              className="fixed z-[45] flex flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] border-2 border-dashed border-[color:var(--fg-4)] bg-[var(--bg-2)]/90 text-[length:var(--text-sm)] text-[color:var(--fg-1)] hover:border-white" style={{ left: ghost.left, top: ghost.top, width: Math.min(ghost.w, 420), height: Math.min(ghost.h, 320) }}>
               <span className="text-[22px] leading-none">+</span>Place image</button>
           </>
         ) : (
           <button type="button" data-testid="add-back" onClick={addBack} aria-label="Add text here" title="Add text"
-            className="fixed z-[45] flex h-[30px] items-center gap-1.5 rounded-[8px] border border-dashed border-[#6a6a78] bg-[#18181b]/90 px-3 text-[12px] text-[#b9b9c3] hover:border-white hover:text-white" style={{ left: ghost.left, top: ghost.top, minWidth: Math.min(ghost.w, 360) }}>
-            <span className="text-[15px] leading-none">+</span> {ghost.node.type === "Text" || ghost.node.type === "Heading" ? "Add text" : "Add back"}</button>
+            className="fixed z-[45] flex h-[30px] items-center gap-1.5 rounded-[var(--radius-md)] border border-dashed border-[color:var(--fg-4)] bg-[var(--bg-2)]/90 px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-white hover:text-white" style={{ left: ghost.left, top: ghost.top, minWidth: Math.min(ghost.w, 360) }}>
+            <span className="text-[length:var(--text-xl)] leading-none">+</span> {ghost.node.type === "Text" || ghost.node.type === "Heading" ? "Add text" : "Add back"}</button>
         ))}
         {selection && selectedNode && !home && !previewOpen && (mobile || qeOpen || selectedNode.type === "Page") && (
           <QuickEdit
@@ -1179,7 +1188,7 @@ export default function Editor() {
             onClose={() => { setQeOpen(false); setSelection(null); }}
           />
         )}
-        <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[#19191b] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "props" ? "" : "hidden"}` : "contents"}>
+        <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[var(--bg-2)] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "props" ? "" : "hidden"}` : "contents"}>
         <PropertiesPanel
           width={rightW}
           onResizeStart={resizePanel("right")}
@@ -1220,18 +1229,18 @@ export default function Editor() {
       )}
 
       {previewOpen && (
-        <div className="fixed inset-0 z-[80] flex flex-col bg-[#141415]">
-          <div className="flex h-14 flex-none items-center gap-3 border-b border-[#2b2b30] px-4">
-            <span className="truncate text-[12px] text-[#b9b9c3]">{activeProject.name} · preview</span>
+        <div className="fixed inset-0 z-[80] flex flex-col bg-[var(--bg-0)]">
+          <div className="flex h-14 flex-none items-center gap-3 border-b border-[color:var(--line-1)] px-4">
+            <span className="truncate text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{activeProject.name} · preview</span>
             <button
               onClick={() => setPreviewOpen(false)}
               aria-label="Close preview and return to the editor (Escape)"
               title="Close preview and return to the editor"
-              className="ml-auto flex h-[46px] flex-none items-center gap-2.5 rounded-[9px] border border-[#4a4a56] bg-[#242429] px-6 text-[13.5px] font-medium text-[#f2f2f4] hover:border-[#f3f3f5] hover:bg-[#2c2c33]"
+              className="ml-auto flex h-[46px] flex-none items-center gap-2.5 rounded-[var(--radius-md)] border border-[color:var(--line-3)] bg-[var(--bg-3)] px-6 text-[13.5px] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--fg-1)] hover:bg-[#2c2c33]"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
               Close preview
-              <kbd className="rounded border border-[#4a4a56] bg-[#1b1b1f] px-1.5 py-0.5 text-[10px] text-[#9a9aa6]">Esc</kbd>
+              <kbd className="rounded border border-[color:var(--line-3)] bg-[var(--bg-2)] px-1.5 py-0.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Esc</kbd>
             </button>
           </div>
           <div className="flex-1 overflow-auto">
@@ -1242,7 +1251,7 @@ export default function Editor() {
 
       <Toaster message={toast} onClose={() => setToast(null)} />
 
-      <div className={`pointer-events-none fixed bottom-2.5 right-3 z-[70] text-[10px] tracking-wide text-[#5c5c66] ${mobile ? "hidden" : ""}`}>
+      <div className={`pointer-events-none fixed bottom-2.5 right-3 z-[70] text-[length:var(--text-xs)] tracking-wide text-[#5c5c66] ${mobile ? "hidden" : ""}`}>
         b{FORGE_BUILD}
       </div>
     </div>

@@ -13,7 +13,7 @@ import * as THREE from "three";
 
 type P = Record<string, string | undefined>;
 const hex = (v: string | undefined, d: string) => (v && /^#[0-9a-fA-F]{6}$/.test(v) ? v : d);
-const AGENT_BODY: Record<string, string> = { bolt: "#e8ecf4", blob: "#7bd88f", chibi: "#f2f2f4", orb: "#c9d6ff", catbot: "#ffd6a5", cube: "#ffcf5c", ghost: "#f4f4fb", dotty: "#ff8a5c", pinchy: "#e8643c", bitpet: "#6ec1ff", fluff: "#eef3fb", bun: "#f6d9e6", gizmo: "#ffd166" };
+const AGENT_BODY: Record<string, string> = { bolt: "#e8ecf4", blob: "#7bd88f", chibi: "var(--fg-1)", orb: "#c9d6ff", catbot: "#ffd6a5", cube: "#ffcf5c", ghost: "#f4f4fb", dotty: "#ff8a5c", pinchy: "#e8643c", bitpet: "#6ec1ff", fluff: "#eef3fb", bun: "#f6d9e6", gizmo: "#ffd166" };
 const KINDS = ["human", "bolt", "blob", "chibi", "orb", "catbot", "cube", "ghost", "dotty", "pinchy", "bitpet", "fluff", "bun", "gizmo"];
 const SKIN = ["#f6d5b8", "#e8b896", "#c68e66", "#8d5a3b", "#5c3a24"];
 // head centre height per kind, and how high hats sit above it
@@ -118,9 +118,9 @@ function Glasses({ id, z, y }: { id: string; z: number; y: number }) {
   if (id === "none") return null;
   if (id === "monocle") return <group><mesh position={[0.2, y, z]}><torusGeometry args={[0.15, 0.022, 8, 24]} /><meshStandardMaterial color="#d4a73a" metalness={0.8} roughness={0.25} /></mesh><mesh position={[0.2, y, z]}><circleGeometry args={[0.145, 24]} /><meshStandardMaterial color="#bfe6ff" transparent opacity={0.22} /></mesh><mesh position={[0.34, y - 0.25, z]} rotation={[0, 0, -0.1]}><cylinderGeometry args={[0.006, 0.006, 0.5, 6]} /><meshStandardMaterial color="#d4a73a" metalness={0.8} /></mesh></group>;
   const dark = id === "sun" || id === "shades" || id === "sunglasses" || id === "visor";
-  const g = (x: number) => <mesh key={x} position={[x, y, z]}><torusGeometry args={[0.13, 0.02, 8, 24]} /><meshStandardMaterial color="#1b1b1f" /></mesh>;
+  const g = (x: number) => <mesh key={x} position={[x, y, z]}><torusGeometry args={[0.13, 0.02, 8, 24]} /><meshStandardMaterial color="var(--bg-2)" /></mesh>;
   const lens = (x: number) => <mesh key={"l" + x} position={[x, y, z]}><circleGeometry args={[0.125, 24]} /><meshStandardMaterial color={dark ? "#111" : "#bfe6ff"} transparent opacity={dark ? 0.9 : 0.25} /></mesh>;
-  return <>{g(-0.2)}{g(0.2)}{lens(-0.2)}{lens(0.2)}<mesh position={[0, y, z]}><boxGeometry args={[0.12, 0.02, 0.02]} /><meshStandardMaterial color="#1b1b1f" /></mesh></>;
+  return <>{g(-0.2)}{g(0.2)}{lens(-0.2)}{lens(0.2)}<mesh position={[0, y, z]}><boxGeometry args={[0.12, 0.02, 0.02]} /><meshStandardMaterial color="var(--bg-2)" /></mesh></>;
 }
 
 type OShape = { t: "band"; r: number; t0: number; sy?: number } | { t: "box"; w: number; h: number; d: number };
@@ -193,10 +193,10 @@ function PixFace({ expr, color, z, y = 0, gap = 0.17, u = 0.085, eyes }: { expr:
 function Character({ p }: { p: P }) {
   const kind = KINDS.includes(p.kind ?? "") ? (p.kind as string) : "human";
   const body = hex(p.bodyColor, AGENT_BODY[kind] ?? "#3d5bd9");
-  const glow = hex(p.glowColor, "#5eead4");
+  const glow = hex(p.glowColor, "var(--accent)");
   const dk = shade(body, -0.18), lt = shade(body, 0.45);
   const skin = hex(p.skin, SKIN[1]), hair = hex(p.hair, "#4a2e1d");
-  const top = hex(p.topColor, "#3d5bd9"), bot = hex(p.bottomColor, "#2a2f45"), shoe = hex(p.shoesColor, "#f2f2f4");
+  const top = hex(p.topColor, "#3d5bd9"), bot = hex(p.bottomColor, "#2a2f45"), shoe = hex(p.shoesColor, "var(--fg-1)");
   const expr = p.expr ?? "happy";
   const anim = p.anim ?? "idle";
   const speed = Math.max(0.25, Math.min(3, parseFloat(p.speed ?? "1") || 1));
@@ -221,7 +221,7 @@ function Character({ p }: { p: P }) {
   const hatC = hex(p.hatColor, "#d94f4f"), accC = hex(p.accColor, "#f0b429");
   const plate = "#14161f";
   const outId = p.outfit ?? "none", outC = hex(p.outfitColor, "#3d5bd9"), outT = hex(p.trimColor, "#f0b429");
-  const ink = "#1b1b1f";
+  const ink = "var(--bg-2)";
   const emis = (c: string) => ({ color: c, emissive: c, emissiveIntensity: 1.2 });
   const arm = (ref: React.RefObject<Group | null>, x: number, color: string, hand: string, len = 0.62, r = 0.1) => (
     <group ref={ref} position={[x, 1.55, 0]}>
@@ -249,7 +249,7 @@ function Character({ p }: { p: P }) {
     headJsx = <>
       <mesh><sphereGeometry args={[H.r, 32, 32]} />{mat(skin, { roughness: 0.6 })}</mesh>
       <mesh position={[0, 0.08, -0.03]} scale={[1.04, 1, 1.02]}><sphereGeometry args={[H.r, 32, 24, 0, Math.PI * 2, 0, Math.PI / 2.1]} />{mat(hair, { roughness: 0.8 })}</mesh>
-      <group ref={eyes}><mesh position={[-0.15, 0.03, H.r - 0.03]} scale={[1, 1.3, 0.6]}><sphereGeometry args={[0.045, 12, 12]} /><meshBasicMaterial color="#1b1b1f" /></mesh><mesh position={[0.15, 0.03, H.r - 0.03]} scale={[1, 1.3, 0.6]}><sphereGeometry args={[0.045, 12, 12]} /><meshBasicMaterial color="#1b1b1f" /></mesh></group>
+      <group ref={eyes}><mesh position={[-0.15, 0.03, H.r - 0.03]} scale={[1, 1.3, 0.6]}><sphereGeometry args={[0.045, 12, 12]} /><meshBasicMaterial color="var(--bg-2)" /></mesh><mesh position={[0.15, 0.03, H.r - 0.03]} scale={[1, 1.3, 0.6]}><sphereGeometry args={[0.045, 12, 12]} /><meshBasicMaterial color="var(--bg-2)" /></mesh></group>
       <Mouth expr="happy" y={-0.14} z={H.r - 0.04} color="#7a3b3b" />
     </>;
   } else if (kind === "bolt" || kind === "catbot") {
@@ -279,8 +279,8 @@ function Character({ p }: { p: P }) {
     headJsx = <>
       <mesh scale={[1, 1.12, 0.95]}><sphereGeometry args={[H.r + 0.2, 40, 32]} />{mat(body, { roughness: 0.2 })}</mesh>
       <mesh position={[-0.28, 0.3, 0.5]} scale={[1, 0.6, 0.5]}><sphereGeometry args={[0.18, 16, 16]} /><meshBasicMaterial color="#fff" transparent opacity={0.35} /></mesh>
-      <group ref={eyes}><Eyes expr={expr} color="#1b1b1f" gap={0.24} y={0.08} z={0.77} size={1.5} /></group>
-      <Mouth expr={expr} y={-0.1} z={0.78} color="#1b1b1f" />
+      <group ref={eyes}><Eyes expr={expr} color="var(--bg-2)" gap={0.24} y={0.08} z={0.77} size={1.5} /></group>
+      <Mouth expr={expr} y={-0.1} z={0.78} color="var(--bg-2)" />
       <mesh position={[-0.48, -0.1, 0.62]} scale={[1, 0.6, 0.3]}><sphereGeometry args={[0.1, 12, 12]} /><meshBasicMaterial color="#ff7a8a" transparent opacity={0.5} /></mesh><mesh position={[0.48, -0.1, 0.62]} scale={[1, 0.6, 0.3]}><sphereGeometry args={[0.1, 12, 12]} /><meshBasicMaterial color="#ff7a8a" transparent opacity={0.5} /></mesh>
       <mesh ref={ant} position={[0, 0.85, 0]} scale={[0.7, 1.3, 0.7]}><sphereGeometry args={[0.12, 16, 16]} /><meshStandardMaterial {...emis(glow)} /></mesh>
     </>;
@@ -293,8 +293,8 @@ function Character({ p }: { p: P }) {
     headJsx = <>
       <mesh><sphereGeometry args={[H.r, 40, 32]} />{mat(skin, { roughness: 0.55 })}</mesh>
       <mesh position={[0, 0.06, -0.04]} scale={[1.05, 1, 1.05]}><sphereGeometry args={[H.r, 32, 24, 0, Math.PI * 2, 0, Math.PI / 1.9]} />{mat(hair, { roughness: 0.7 })}</mesh>
-      <group ref={eyes}><mesh position={[-0.2, -0.02, H.r - 0.06]} scale={[1, 1.3, 0.5]}><sphereGeometry args={[0.1, 20, 20]} /><meshBasicMaterial color="#1b1b1f" /></mesh><mesh position={[0.2, -0.02, H.r - 0.06]} scale={[1, 1.3, 0.5]}><sphereGeometry args={[0.1, 20, 20]} /><meshBasicMaterial color="#1b1b1f" /></mesh><mesh position={[-0.17, 0.03, H.r + 0.01]}><sphereGeometry args={[0.03, 8, 8]} /><meshBasicMaterial color="#fff" /></mesh><mesh position={[0.23, 0.03, H.r + 0.01]}><sphereGeometry args={[0.03, 8, 8]} /><meshBasicMaterial color="#fff" /></mesh></group>
-      <Mouth expr="happy" y={-0.2} z={H.r - 0.06} color="#1b1b1f" />
+      <group ref={eyes}><mesh position={[-0.2, -0.02, H.r - 0.06]} scale={[1, 1.3, 0.5]}><sphereGeometry args={[0.1, 20, 20]} /><meshBasicMaterial color="var(--bg-2)" /></mesh><mesh position={[0.2, -0.02, H.r - 0.06]} scale={[1, 1.3, 0.5]}><sphereGeometry args={[0.1, 20, 20]} /><meshBasicMaterial color="var(--bg-2)" /></mesh><mesh position={[-0.17, 0.03, H.r + 0.01]}><sphereGeometry args={[0.03, 8, 8]} /><meshBasicMaterial color="#fff" /></mesh><mesh position={[0.23, 0.03, H.r + 0.01]}><sphereGeometry args={[0.03, 8, 8]} /><meshBasicMaterial color="#fff" /></mesh></group>
+      <Mouth expr="happy" y={-0.2} z={H.r - 0.06} color="var(--bg-2)" />
       <mesh position={[0, 0.12, 0]} rotation={[0, 0, 0]}><torusGeometry args={[0.66, 0.045, 8, 32, Math.PI]} />{mat(glow)}</mesh>
       <mesh position={[-0.66, -0.02, 0]}><sphereGeometry args={[0.15, 16, 16]} />{mat(glow)}</mesh><mesh position={[0.66, -0.02, 0]}><sphereGeometry args={[0.15, 16, 16]} />{mat(glow)}</mesh>
       <mesh ref={ant} position={[-0.5, -0.32, 0.25]}><sphereGeometry args={[0.05, 12, 12]} /><meshStandardMaterial {...emis("#ffffff")} /></mesh>
@@ -414,8 +414,8 @@ function Character({ p }: { p: P }) {
     </>;
     headJsx = <>
       <mesh scale={[1, 1.05, 0.95]}><sphereGeometry args={[H.r + 0.06, 40, 32]} />{mat(body, { roughness: 0.25 })}</mesh>
-      <group ref={eyes}><mesh position={[-0.22, 0.05, 0.58]} scale={[1, 1.4, 0.5]}><sphereGeometry args={[0.1, 16, 16]} /><meshBasicMaterial color="#1b1b1f" /></mesh><mesh position={[0.22, 0.05, 0.58]} scale={[1, 1.4, 0.5]}><sphereGeometry args={[0.1, 16, 16]} /><meshBasicMaterial color="#1b1b1f" /></mesh></group>
-      <Mouth expr={expr === "happy" ? "wow" : expr} y={-0.16} z={0.62} color="#1b1b1f" />
+      <group ref={eyes}><mesh position={[-0.22, 0.05, 0.58]} scale={[1, 1.4, 0.5]}><sphereGeometry args={[0.1, 16, 16]} /><meshBasicMaterial color="var(--bg-2)" /></mesh><mesh position={[0.22, 0.05, 0.58]} scale={[1, 1.4, 0.5]}><sphereGeometry args={[0.1, 16, 16]} /><meshBasicMaterial color="var(--bg-2)" /></mesh></group>
+      <Mouth expr={expr === "happy" ? "wow" : expr} y={-0.16} z={0.62} color="var(--bg-2)" />
       <mesh ref={ant} position={[0, 0.8, 0]} scale={[1, 0.5, 1]}><torusGeometry args={[0.2, 0.03, 8, 24]} /><meshStandardMaterial {...emis(glow)} /></mesh>
     </>;
   }

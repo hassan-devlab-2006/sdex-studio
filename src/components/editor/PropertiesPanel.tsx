@@ -8,12 +8,12 @@ import { ELEMENTS } from "@/lib/ast/registry";
 import { Icon } from "./Icon";
 
 const inputClass =
-  "h-[30px] w-full rounded-[5px] border border-[#2b2b30] bg-[#1c1c20] px-2 font-mono text-[10.5px] text-[#dcdce3] outline-none focus:border-[#3a3a44]";
+  "h-[30px] w-full rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 font-mono text-[length:var(--text-sm)] text-[#dcdce3] outline-none focus:border-[color:var(--line-2)]";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mb-1.5 flex items-center gap-2">
-      <div className="w-[74px] flex-none text-[10.5px] text-[#85858f]">{label}</div>
+      <div className="w-[84px] flex-none whitespace-nowrap text-[length:var(--text-sm)] text-[color:var(--fg-3)]">{label}</div>
       <div className="min-w-0 flex-1">{children}</div>
     </div>
   );
@@ -31,14 +31,14 @@ function ColorField({
   const isHex = /^#[0-9a-f]{6}$/i.test(value);
   return (
     <Field label={label}>
-      <div className="flex h-[30px] items-center gap-2 rounded-[5px] border border-[#2b2b30] bg-[#1c1c20] px-1.5">
+      <div className="flex h-[30px] items-center gap-2 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-1.5">
         <label
           className="relative block h-[16px] w-[16px] shrink-0 cursor-pointer overflow-hidden rounded-[3px] border border-[#34343d]"
-          style={{ background: isHex ? value : "#0e0e0e" }}
+          style={{ background: isHex ? value : "var(--bg-0)" }}
         >
           <input
             type="color"
-            value={isHex ? value : "#0e0e0e"}
+            value={isHex ? value : "var(--bg-0)"}
             onChange={(event) => onChange(event.target.value.toUpperCase())}
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
             aria-label={label}
@@ -48,7 +48,7 @@ function ColorField({
           aria-label={`${label} value`}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="w-full bg-transparent font-mono text-[10.5px] text-[#dcdce3] outline-none"
+          className="w-full bg-transparent font-mono text-[length:var(--text-sm)] text-[#dcdce3] outline-none"
         />
       </div>
     </Field>
@@ -72,10 +72,10 @@ function SelectField({
         aria-label={label}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-[30px] w-full appearance-none rounded-[5px] border border-[#2b2b30] bg-[#1c1c20] px-2 text-[10.5px] text-[#dcdce3] outline-none focus:border-[#3a3a44]"
+        className="h-[30px] w-full appearance-none rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] text-[#dcdce3] outline-none focus:border-[color:var(--line-2)]"
       >
         {options.map((option) => (
-          <option key={option || "__empty"} value={option} className="bg-[#1c1c20]">{option || "Default"}</option>
+          <option key={option || "__empty"} value={option} className="bg-[var(--bg-2)]">{option || "Default"}</option>
         ))}
       </select>
     </Field>
@@ -118,16 +118,16 @@ function Group({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <section className="border-b border-[#26262c] last:border-b-0">
+    <section className="border-b border-[color:var(--bg-4)] last:border-b-0">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex h-[34px] w-full items-center gap-1.5 px-3 text-left hover:bg-[#1d1d21]"
+        className="flex h-[34px] w-full items-center gap-1.5 px-3 text-left hover:bg-[var(--bg-2)]"
       >
         <span className="w-[8px] text-[7px] text-[#7c7c88]">{open ? "▾" : "▸"}</span>
-        <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-[#92929e]">{title}</span>
-        {hint && <span className="ml-auto truncate font-mono text-[9px] text-[#6f6f7a]">{hint}</span>}
+        <span className="text-[length:var(--text-xs)] font-semibold uppercase tracking-[0.1em] text-[color:var(--fg-3)]">{title}</span>
+        {hint && <span className="ml-auto truncate font-mono text-[length:var(--text-xs)] text-[#6f6f7a]">{hint}</span>}
       </button>
       {open && <div className="px-3 pb-3">{children}</div>}
     </section>
@@ -164,25 +164,25 @@ export function PropertiesPanel({
   const display = node?.style.display ?? "";
 
   return (
-    <aside aria-label="Properties" className="relative flex min-w-0 flex-col border-l border-[#2b2b30] bg-[#19191b]" style={{ width }}>
-      <div className="flex h-10 flex-none items-center justify-between border-b border-[#2b2b30] px-3">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#92929e]">Properties</span>
-        <span className="text-[9px] text-[#6f6f7a]">{selectionLabel ?? (node ? node.type.toLowerCase() : "page")}</span>
+    <aside aria-label="Properties" className="relative flex min-w-0 flex-col border-l border-[color:var(--line-1)] bg-[var(--bg-2)]" style={{ width }}>
+      <div className="flex h-10 flex-none items-center justify-between border-b border-[color:var(--line-1)] px-3">
+        <span className="text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.1em] text-[color:var(--fg-3)]">Properties</span>
+        <span className="text-[length:var(--text-xs)] text-[#6f6f7a]">{selectionLabel ?? (node ? node.type.toLowerCase() : "page")}</span>
       </div>
 
       {node ? (
-        <div className="mx-3 mt-2.5 flex flex-none items-center gap-2 rounded-[7px] border border-[#2b2b30] bg-[#1c1c20] px-2 py-2">
-          <div className="flex h-[20px] w-[20px] flex-none items-center justify-center rounded-[5px] border border-[#34343d] text-[#9a9aa5]">
+        <div className="mx-3 mt-2.5 flex flex-none items-center gap-2 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 py-2">
+          <div className="flex h-[20px] w-[20px] flex-none items-center justify-center rounded-[var(--radius-sm)] border border-[#34343d] text-[#9a9aa5]">
             <Icon name={ELEMENTS[node.type]?.icon ?? "box"} size={11} />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="truncate text-[11.5px] font-medium text-[#f2f2f4]">{node.name}</div>
-            <div className="truncate font-mono text-[9px] text-[#8e8e9a]">{node.type.toLowerCase()} · {node.children.length} inside</div>
+            <div className="truncate text-[length:var(--text-sm)] font-medium text-[color:var(--fg-1)]">{node.name}</div>
+            <div className="truncate font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{node.type.toLowerCase()} · {node.children.length} inside</div>
           </div>
-          <span className="font-mono text-[9px] text-[#8c8c98]">{node.id.slice(-6)}</span>
+          <span className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{node.id.slice(-6)}</span>
         </div>
       ) : (
-        <p className="mx-3 mt-2.5 flex-none rounded-[7px] border border-[#2b2b30] bg-[#1c1c20] px-2.5 py-2 text-[10.5px] leading-snug text-[#9a9aa6]">
+        <p className="mx-3 mt-2.5 flex-none rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2.5 py-2 text-[length:var(--text-sm)] leading-snug text-[color:var(--fg-3)]">
           Nothing selected. These settings apply to the page until you pick an element.
         </p>
       )}
@@ -209,12 +209,12 @@ export function PropertiesPanel({
               if (field.kind === "textarea") {
                 return (
                   <div key={field.key} className="mb-1.5">
-                    <div className="mb-1 text-[10.5px] text-[#85858f]">{field.label}</div>
+                    <div className="mb-1 text-[length:var(--text-sm)] text-[color:var(--fg-3)]">{field.label}</div>
                     <textarea
                       value={value}
                       onChange={(event) => onProp(field.key, event.target.value)}
                       rows={3}
-                      className="w-full resize-none rounded-[5px] border border-[#2b2b30] bg-[#1c1c20] px-2 py-1.5 text-[11px] leading-relaxed text-[#dcdce3] outline-none focus:border-[#3a3a44]"
+                      className="w-full resize-none rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 py-1.5 text-[length:var(--text-sm)] leading-relaxed text-[#dcdce3] outline-none focus:border-[color:var(--line-2)]"
                     />
                   </div>
                 );
@@ -226,7 +226,7 @@ export function PropertiesPanel({
 
         {isChar && node && (
           <Group title="Character">
-            <p className="mb-2 rounded-[6px] border border-[#24242c] bg-[#1d1d21] px-2 py-1.5 text-[10px] leading-snug text-[#9a9aa6]">
+            <p className="mb-2 rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] bg-[var(--bg-2)] px-2 py-1.5 text-[length:var(--text-xs)] leading-snug text-[color:var(--fg-3)]">
               Look, outfit and animation. Size and spacing are under Layout.
             </p>
             <CharacterStudio props={{ ...CHARACTER_DEFAULTS, ...node.props }} onProp={onProp} seed={node.id} />
@@ -287,15 +287,15 @@ export function PropertiesPanel({
 
             <Group title="Advanced" defaultOpen={false} hint={node.id.slice(-6)}>
               <Field label="ID">
-                <div className="truncate font-mono text-[10px] text-[#8a8a95]">{node.id}</div>
+                <div className="truncate font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{node.id}</div>
               </Field>
               <Field label="Type">
-                <div className="font-mono text-[10px] text-[#8a8a95]">{node.type}</div>
+                <div className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{node.type}</div>
               </Field>
               <Field label="Items inside">
-                <div className="font-mono text-[10px] text-[#8a8a95]">{node.children.length}</div>
+                <div className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{node.children.length}</div>
               </Field>
-              <pre className="mt-2 max-h-[260px] overflow-auto rounded-[6px] border border-[#2b2b30] bg-[#18181b] p-2 font-mono text-[9.5px] leading-relaxed text-[#9a9aa5]">
+              <pre className="mt-2 max-h-[260px] overflow-auto rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-2 font-mono text-[9.5px] leading-relaxed text-[#9a9aa5]">
                 {JSON.stringify({ ...node, children: `[${node.children.length} children]` }, null, 2)}
               </pre>
             </Group>
@@ -303,30 +303,30 @@ export function PropertiesPanel({
         )}
       </div>
 
-      <div className="flex-none border-t border-[#2b2b30] p-2.5">
+      <div className="flex-none border-t border-[color:var(--line-1)] p-2.5">
         <div className="flex gap-1.5">
           <button
             onClick={() => onMove(-1)}
-            className="flex h-[28px] flex-1 items-center justify-center gap-1 rounded-[5px] border border-[#2b2b30] bg-[#1d1d21] text-[10.5px] text-[#b9b9c3] hover:border-[#34343d] hover:text-[#f2f2f4]"
+            className="flex h-[28px] flex-1 items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[#34343d] hover:text-[color:var(--fg-1)]"
           >
             <Icon name="up" size={11} /> Up
           </button>
           <button
             onClick={() => onMove(1)}
-            className="flex h-[28px] flex-1 items-center justify-center gap-1 rounded-[5px] border border-[#2b2b30] bg-[#1d1d21] text-[10.5px] text-[#b9b9c3] hover:border-[#34343d] hover:text-[#f2f2f4]"
+            className="flex h-[28px] flex-1 items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[#34343d] hover:text-[color:var(--fg-1)]"
           >
             <Icon name="down" size={11} /> Down
           </button>
           <button
             onClick={onDuplicate}
-            className="flex h-[28px] flex-1 items-center justify-center gap-1 rounded-[5px] border border-[#2b2b30] bg-[#1d1d21] text-[10.5px] text-[#b9b9c3] hover:border-[#34343d] hover:text-[#f2f2f4]"
+            className="flex h-[28px] flex-1 items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[#34343d] hover:text-[color:var(--fg-1)]"
           >
             <Icon name="copy" size={11} /> Copy
           </button>
           <button
             onClick={onDelete}
             disabled={!node || node.type === "Page"}
-            className="flex h-[28px] w-[32px] items-center justify-center rounded-[5px] border border-[#2b2b30] bg-[#1d1d21] text-[#b9b9c3] hover:border-[#4a2a2a] hover:text-[#e8a5a5] disabled:opacity-30"
+            className="flex h-[28px] w-[32px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-[color:var(--fg-2)] hover:border-[#4a2a2a] hover:text-[#e8a5a5] disabled:opacity-30"
             aria-label="Delete component"
           >
             <Icon name="trash" size={12} />
@@ -338,7 +338,7 @@ export function PropertiesPanel({
         aria-orientation="vertical"
         aria-label="Resize the properties panel"
         onPointerDown={onResizeStart}
-        className="absolute -left-[3px] top-0 z-10 h-full w-[6px] cursor-col-resize hover:bg-[#5eead4]/25"
+        className="absolute -left-[3px] top-0 z-10 h-full w-[6px] cursor-col-resize hover:bg-[var(--accent)]/25"
       />
     </aside>
   );

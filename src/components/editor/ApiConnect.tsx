@@ -24,12 +24,12 @@ function CopyBlock({ label, value }: { label: string; value: string }) {
     setOk(true); window.setTimeout(() => setOk(false), 1600);
   }
   return (
-    <div className="rounded-[6px] border border-[#2b2b30] bg-[#131315]" data-testid="copy-block">
-      <div className="flex items-center justify-between border-b border-[#2b2b30] px-2 py-1">
-        <span className="text-[10px] font-semibold text-[#d8d8de]">{label}</span>
-        <button type="button" onClick={() => void copy()} className={`h-[24px] min-w-[64px] rounded-[5px] border px-2 text-[10.5px] font-semibold ${ok ? "border-[#3d7a52] text-[#7fd49a]" : "border-[#3a3a44] text-[#f2f2f4] hover:bg-[#1c1c20]"}`}>{ok ? "Copied" : "Copy"}</button>
+    <div className="rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[#131315]" data-testid="copy-block">
+      <div className="flex items-center justify-between border-b border-[color:var(--line-1)] px-2 py-1">
+        <span className="text-[length:var(--text-xs)] font-semibold text-[#d8d8de]">{label}</span>
+        <button type="button" onClick={() => void copy()} className={`h-[24px] min-w-[64px] rounded-[var(--radius-sm)] border px-2 text-[length:var(--text-sm)] font-semibold ${ok ? "border-[#3d7a52] text-[#7fd49a]" : "border-[color:var(--line-2)] text-[color:var(--fg-1)] hover:bg-[var(--bg-2)]"}`}>{ok ? "Copied" : "Copy"}</button>
       </div>
-      <code style={{ userSelect: "all", WebkitUserSelect: "all", touchAction: "pan-x", overscrollBehavior: "contain" }} className="block overflow-x-auto whitespace-pre p-2 text-[10px] text-[#b9b9c3]">{value}</code>
+      <code style={{ userSelect: "all", WebkitUserSelect: "all", touchAction: "pan-x", overscrollBehavior: "contain" }} className="block overflow-x-auto whitespace-pre p-2 text-[length:var(--text-xs)] text-[color:var(--fg-2)]">{value}</code>
     </div>
   );
 }
@@ -86,13 +86,13 @@ export function ApiConnect({ project, onPull }: { project: ForgeProject; onPull:
       }
     }
   }
-  const btn = "h-[20px] rounded-[4px] border border-[#24242c] px-2 text-[9.5px] text-[#b9b9c3] hover:text-[#f2f2f4]";
-  const code = "block overflow-x-auto whitespace-pre rounded-[4px] border border-[#2b2b30] bg-[#131315] p-1.5 text-[9px] text-[#b9b9c3]";
+  const btn = "h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[9.5px] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]";
+  const code = "block overflow-x-auto whitespace-pre rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[#131315] p-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)]";
   return (
-    <div className="border-t border-[#2b2b30] px-2.5 py-2" data-testid="api-connect">
+    <div className="border-t border-[color:var(--line-1)] px-2.5 py-2" data-testid="api-connect">
       <div className="flex items-center gap-1.5">
-        <span className="text-[9.5px] font-semibold tracking-[0.08em] text-[#8a8a95]">Connect an agent</span>
-        {conn ? <span className="text-[9px] text-[#7fd49a]">connected · rev {conn.rev}</span> : <span className="text-[9px] text-[#8e8e9a]">not connected</span>}
+        <span className="text-[9.5px] font-semibold tracking-[0.08em] text-[color:var(--fg-3)]">Connect an agent</span>
+        {conn ? <span className="text-[length:var(--text-xs)] text-[#7fd49a]">connected · rev {conn.rev}</span> : <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">not connected</span>}
         <span className="ml-auto flex gap-1">
           {!conn && <button type="button" className={btn} onClick={connect}>Create API key</button>}
           {conn && <button type="button" className={btn} onClick={() => setAuto(!auto)}>{auto ? "Auto-sync on" : "Auto-sync off"}</button>}
@@ -102,17 +102,17 @@ export function ApiConnect({ project, onPull }: { project: ForgeProject; onPull:
       </div>
       {key && (
         <div className="mt-1.5 space-y-2">
-          <p className="text-[9px] text-[#e6c36a]">Copy this key now. It is shown once, and only its hash is kept on the server.</p>
+          <p className="text-[length:var(--text-xs)] text-[#e6c36a]">Copy this key now. It is shown once, and only its hash is kept on the server.</p>
           <CopyBlock label="1. Server URL (Claude and ChatGPT)" value={`${origin}/api/mcp`} />
           <CopyBlock label="2. Connection code (paste when it asks you to sign in)" value={`${conn?.id}.${key}`} />
-          <p className="text-[9px] text-[#8e8e9a]">Other clients that cannot sign in: use the direct URL or the API key.</p>
+          <p className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Other clients that cannot sign in: use the direct URL or the API key.</p>
           <CopyBlock label="Direct URL with key" value={`${origin}/api/mcp?project=${conn?.id}&key=${key}`} />
           <CopyBlock label="API key" value={key} />
           <CopyBlock label="MCP config (Claude Code, Cursor)" value={`{ "mcpServers": { "sdex-studio": {\n  "url": "${origin}/api/mcp?project=${conn?.id}",\n  "headers": { "Authorization": "Bearer ${key}" } } } }`} />
         </div>
       )}
-      {conn && !key && <p className="mt-1 text-[9px] text-[#8e8e9a]">Your key was shown once when you created it. Revoke and create a new one if you lost it.</p>}
-      {msg && <p className="mt-1 text-[9px] text-[#8a8a95]">{msg}</p>}
+      {conn && !key && <p className="mt-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Your key was shown once when you created it. Revoke and create a new one if you lost it.</p>}
+      {msg && <p className="mt-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{msg}</p>}
     </div>
   );
 }

@@ -91,22 +91,22 @@ export function ControlsPanel({
   const treeMatches = needle && tree ? countNodes(tree) : 0;
 
   return (
-    <aside aria-label="Project controls" className="relative flex min-w-0 flex-col border-r border-[#2b2b30] bg-[#19191b]" style={{ width }}>
-      <div className="flex h-10 items-center justify-between border-b border-[#2b2b30] px-3">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#92929e]">Build</span>
-        <span className="text-[9px] text-[#6f6f7a]">{needle ? `${treeMatches} on page` : activeProject.ast.children.length + " sections"}</span>
+    <aside aria-label="Project controls" className="relative flex min-w-0 flex-col border-r border-[color:var(--line-1)] bg-[var(--bg-2)]" style={{ width }}>
+      <div className="flex h-10 items-center justify-between border-b border-[color:var(--line-1)] px-3">
+        <span className="text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.1em] text-[color:var(--fg-3)]">Build</span>
+        <span className="text-[length:var(--text-xs)] text-[#6f6f7a]">{needle ? `${treeMatches} on page` : activeProject.ast.children.length + " sections"}</span>
       </div>
 
-      <div className="mx-2.5 mt-2.5 mb-1.5 flex h-[34px] items-center gap-2 rounded-[7px] border border-[#2b2b30] bg-[#1c1c20] px-2">
-        <div className="h-[20px] w-[20px] rounded-[5px] border border-[#33333c] bg-gradient-to-br from-[#2c2c34] to-[#212126]" />
+      <div className="mx-2.5 mt-2.5 mb-1.5 flex h-[34px] items-center gap-2 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2">
+        <div className="h-[20px] w-[20px] rounded-[var(--radius-sm)] border border-[#33333c] bg-gradient-to-br from-[var(--line-1)] to-[#212126]" />
         <select
           aria-label="Active project"
           value={activeProject.id}
           onChange={(event) => onSelectProject(event.target.value)}
-          className="w-full appearance-none bg-transparent text-[12px] text-[#e6e6ec] outline-none"
+          className="w-full appearance-none bg-transparent text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none"
         >
           {projects.map((project) => (
-            <option key={project.id} value={project.id} className="bg-[#1c1c20]">
+            <option key={project.id} value={project.id} className="bg-[var(--bg-2)]">
               {project.name}
             </option>
           ))}
@@ -114,31 +114,31 @@ export function ControlsPanel({
       </div>
 
       <div className="px-2.5 pb-2 pt-1">
-        <div className="flex h-[30px] items-center gap-2 rounded-[6px] border border-[#2b2b30] bg-[#1c1c20] px-2">
-          <Icon name="search" size={12} className="text-[#8e8e9a]" />
+        <div className="flex h-[30px] items-center gap-2 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2">
+          <Icon name="search" size={12} className="text-[color:var(--fg-3)]" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={themeOpen ? "Search theme tokens" : "Search pieces and layers"}
             aria-label="Search pieces and layers"
-            className="w-full bg-transparent text-[11.5px] text-[#d5d5dc] outline-none placeholder:text-[#7c7c88]"
+            className="w-full bg-transparent text-[length:var(--text-sm)] text-[color:var(--fg-2)] outline-none placeholder:text-[#7c7c88]"
           />
           {query && (
-            <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="text-[11px] text-[#8e8e9a] hover:text-[#ededf1]">✕</button>
+            <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="text-[length:var(--text-sm)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]">✕</button>
           )}
         </div>
       </div>
 
       <div className="flex items-center gap-1.5 px-2.5 pb-2">
-        <div className="flex flex-1 gap-px rounded-[7px] border border-[#2b2b30] bg-[#1d1d21] p-0.5">
+        <div className="flex flex-1 gap-px rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-0.5">
           {(["insert", "layers"] as const).map((id) => (
             <button
               key={id}
               type="button"
               onClick={() => { setThemeOpen(false); setTab(id); }}
               aria-pressed={!themeOpen && tab === id}
-              className={`h-[24px] flex-1 rounded-[5px] text-[11px] capitalize ${
-                !themeOpen && tab === id ? "bg-[#2a2a30] text-[#ededf1]" : "text-[#8a8a96] hover:text-[#b9b9c3]"
+              className={`h-[24px] flex-1 rounded-[var(--radius-sm)] text-[length:var(--text-sm)] capitalize ${
+                !themeOpen && tab === id ? "bg-[var(--bg-4)] text-[color:var(--fg-1)]" : "text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"
               }`}
             >
               {id}
@@ -149,8 +149,8 @@ export function ControlsPanel({
           type="button"
           onClick={() => setThemeOpen((v) => !v)}
           aria-pressed={themeOpen}
-          className={`h-[26px] rounded-[6px] border px-2 text-[10.5px] ${
-            themeOpen ? "border-[#ededf1] bg-[#ededf1] text-[#18181b]" : "border-[#2b2b30] text-[#b9b9c3] hover:text-[#f2f2f4]"
+          className={`h-[26px] rounded-[var(--radius-sm)] border px-2 text-[length:var(--text-sm)] ${
+            themeOpen ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-2)]" : "border-[color:var(--line-1)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
           }`}
         >
           Theme
@@ -159,7 +159,7 @@ export function ControlsPanel({
 
       <div className="min-h-0 flex-1 overflow-y-auto px-2.5 pb-4">
         {!themeOpen && tab === "insert" && pieces.length > 0 && (
-          <div className="mt-4 border-t border-[#26262c] pt-2">
+          <div className="mt-4 border-t border-[color:var(--bg-4)] pt-2">
             {pieces.map(({ group, items }) => {
               const closed = closedGroups.has(group);
               return (
@@ -168,7 +168,7 @@ export function ControlsPanel({
                     type="button"
                     onClick={() => setClosedGroups((prev) => { const next = new Set(prev); if (next.has(group)) next.delete(group); else next.add(group); return next; })}
                     aria-expanded={!closed}
-                    className="mb-1 flex w-full items-center gap-1 px-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#92929e] hover:text-[#b9b9c3]"
+                    className="mb-1 flex w-full items-center gap-1 px-0.5 text-[length:var(--text-xs)] font-semibold uppercase tracking-[0.1em] text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"
                   >
                     <span className="w-[8px] text-[7px] text-[#7c7c88]">{closed ? "▸" : "▾"}</span>
                     {group}
@@ -186,10 +186,10 @@ export function ControlsPanel({
                           }}
                           onClick={() => onInsertPreset(preset.id)}
                           title={`Insert ${preset.label}`}
-                          className="group flex h-[52px] flex-col items-center justify-center gap-1 rounded-[7px] border border-[#2b2b30] bg-[#1d1d21] text-[#9a9aa5] hover:border-[#3a3a44] hover:bg-[#25252a] hover:text-[#e8e8ee]"
+                          className="group flex h-[52px] flex-col items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-[#9a9aa5] hover:border-[color:var(--line-2)] hover:bg-[#25252a] hover:text-[#e8e8ee]"
                         >
                           <Icon name={preset.icon} size={15} />
-                          <span className="text-[9px] text-[#85858f] group-hover:text-[#c9c9d2]">{preset.label}</span>
+                          <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)] group-hover:text-[color:var(--fg-2)]">{preset.label}</span>
                         </button>
                       ))}
                     </div>
@@ -202,32 +202,32 @@ export function ControlsPanel({
 
         {!themeOpen && tab === "layers" && (
         <div className="mt-1">
-          <div className="mb-1 flex items-center gap-1 px-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#92929e]">
+          <div className="mb-1 flex items-center gap-1 px-0.5 text-[length:var(--text-xs)] font-semibold uppercase tracking-[0.1em] text-[color:var(--fg-3)]">
             Layers
             <span className="ml-auto font-normal tracking-normal text-[#6f6f7a]">{treeMatches || countNodes(activeProject.ast)}</span>
           </div>
-          <div className="mb-1.5 rounded-[6px] border border-[#26262e] bg-[#1b1b1f]">
+          <div className="mb-1.5 rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)]">
             <button
               type="button"
               onClick={() => setReplaceOpen((v) => !v)}
               aria-expanded={replaceOpen}
-              className="flex h-[26px] w-full items-center gap-1.5 px-2 text-[10.5px] text-[#b9b9c3] hover:text-[#ededf1]"
+              className="flex h-[26px] w-full items-center gap-1.5 px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
             >
               <span className="w-[8px] text-[7px] text-[#7c7c88]">{replaceOpen ? "▾" : "▸"}</span>
               Find &amp; replace
-              <span className="ml-auto font-mono text-[9px] text-[#6f6f7a]">whole project</span>
+              <span className="ml-auto font-mono text-[length:var(--text-xs)] text-[#6f6f7a]">whole project</span>
             </button>
             {replaceOpen && (
               <div className="space-y-1.5 px-2 pb-2" data-testid="replace-text">
-                <input aria-label="Find text" placeholder="Find (e.g. Claude)" value={findText} onChange={(e) => { setFindText(e.target.value); setRepMsg(""); }} className="h-[26px] w-full rounded-[5px] border border-[#26262e] bg-[#1d1d21] px-2 text-[11px] text-[#d5d5dc] outline-none focus:border-[#3a3a44]" />
-                <input aria-label="Replace with" placeholder="Replace with" value={repText} onChange={(e) => { setRepText(e.target.value); setRepMsg(""); }} className="h-[26px] w-full rounded-[5px] border border-[#26262e] bg-[#1d1d21] px-2 text-[11px] text-[#d5d5dc] outline-none focus:border-[#3a3a44]" />
+                <input aria-label="Find text" placeholder="Find (e.g. Claude)" value={findText} onChange={(e) => { setFindText(e.target.value); setRepMsg(""); }} className="h-[26px] w-full rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)] outline-none focus:border-[color:var(--line-2)]" />
+                <input aria-label="Replace with" placeholder="Replace with" value={repText} onChange={(e) => { setRepText(e.target.value); setRepMsg(""); }} className="h-[26px] w-full rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)] outline-none focus:border-[color:var(--line-2)]" />
                 <button
                   type="button"
                   onClick={() => { const n = onReplaceText(findText, repText); setRepMsg(n ? `Replaced in ${n} place${n === 1 ? "" : "s"}` : "No match found"); }}
                   disabled={!findText}
-                  className="h-[26px] w-full rounded-[5px] border border-[#f3f3f5] bg-[#f3f3f5] text-[11px] font-semibold text-[#18181a] hover:bg-white disabled:opacity-40"
+                  className="h-[26px] w-full rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] hover:bg-white disabled:opacity-40"
                 >Replace everywhere</button>
-                {repMsg && <div className="text-[10px] text-[#9c9ca7]" data-testid="replace-msg">{repMsg}</div>}
+                {repMsg && <div className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]" data-testid="replace-msg">{repMsg}</div>}
               </div>
             )}
           </div>
@@ -262,10 +262,10 @@ export function ControlsPanel({
                 renderDragPreview={({ dragIds }) => {
                   const node = dragIds[0] ? findById(activeProject.ast, dragIds[0]) : null;
                   return (
-                    <div className="flex h-[26px] items-center gap-1.5 rounded-[6px] border border-[#4a4a58] bg-[#28282e] px-2 text-[11.5px] text-[#f2f2f4] shadow-[0_12px_30px_rgba(0,0,0,0.6)]">
-                      <Icon name={node ? ELEMENTS[node.type]?.icon ?? "box" : "box"} size={11} className="text-[#9a9aa6]" />
+                    <div className="flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[#4a4a58] bg-[var(--bg-3)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-1)] shadow-[0_12px_30px_rgba(0,0,0,0.6)]">
+                      <Icon name={node ? ELEMENTS[node.type]?.icon ?? "box" : "box"} size={11} className="text-[color:var(--fg-3)]" />
                       <span className="max-w-[160px] truncate">{node?.name ?? "Layer"}</span>
-                      <span className="font-mono text-[9px] text-[#8c8c98]">{(node?.type ?? "").toLowerCase()}</span>
+                      <span className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{(node?.type ?? "").toLowerCase()}</span>
                     </div>
                   );
                 }}
@@ -273,7 +273,7 @@ export function ControlsPanel({
                 {LayerNode}
               </Tree>
             ) : (
-              <p className="px-1 py-2 text-[10.5px] text-[#8e8e9a]">No layer matches &ldquo;{query}&rdquo;.</p>
+              <p className="px-1 py-2 text-[length:var(--text-sm)] text-[color:var(--fg-3)]">No layer matches &ldquo;{query}&rdquo;.</p>
             )}
           </div>
         </div>
@@ -292,9 +292,9 @@ export function ControlsPanel({
                   ["Sand", { canvas: "#f7f3ea", surface: "#ffffff", surfaceAlt: "#efe8d8", border: "#ddd2ba", text: "#2a2418", muted: "#7a6f58", accent: "#c2410c", accentText: "#ffffff" }],
                   ["Forest", { canvas: "#18221c", surface: "#202f28", surfaceAlt: "#183024", border: "#244634", text: "#ecf5ee", muted: "#8fb09a", accent: "#4ade80", accentText: "#052e16" }],
                   ["Rose", { canvas: "#24171d", surface: "#321e28", surfaceAlt: "#341726", border: "#52233b", text: "#fdeef4", muted: "#c493a8", accent: "#fb7185", accentText: "#2a0a14" }],
-                  ["Mono", { canvas: "#18181b", surface: "#1e1e22", surfaceAlt: "#29292f", border: "#26262e", text: "#f2f2f4", muted: "#8a8a93", accent: "#f3f3f5", accentText: "#18181a" }],
+                  ["Mono", { canvas: "var(--bg-2)", surface: "var(--bg-3)", surfaceAlt: "#29292f", border: "var(--bg-4)", text: "var(--fg-1)", muted: "#8a8a93", accent: "var(--fg-1)", accentText: "var(--bg-0)" }],
                 ] as [string, Partial<ForgeTheme>][]).filter(([name]) => !needle || name.toLowerCase().includes(needle)).map(([name, pal]) => (
-                  <button type="button" key={name} onClick={() => onPalette?.(pal)} title={`Apply the ${name} palette`} className="flex h-[40px] flex-col items-stretch justify-center gap-1 rounded-[7px] border border-[#24242c] bg-[#1d1d21] px-1.5 text-[10px] text-[#d5d5dc] hover:border-[#5a5a66]">
+                  <button type="button" key={name} onClick={() => onPalette?.(pal)} title={`Apply the ${name} palette`} className="flex h-[40px] flex-col items-stretch justify-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] bg-[var(--bg-2)] px-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:border-[color:var(--line-3)]">
                     <span className="flex h-[10px] overflow-hidden rounded-[3px]"><i style={{ background: pal.canvas, flex: 1 }} /><i style={{ background: pal.surfaceAlt, flex: 1 }} /><i style={{ background: pal.accent, flex: 1 }} /><i style={{ background: pal.text, flex: 1 }} /></span>
                     {name}
                   </button>
@@ -304,7 +304,7 @@ export function ControlsPanel({
               <SectionTitle right={`${themeFields.length}`}>Design styles</SectionTitle>
               <div className="mt-1.5 space-y-1">
                 {themeFields.map((field) => (
-                  <label key={field.key} className="flex h-[26px] items-center gap-2 rounded-[5px] px-1 hover:bg-[#202025]">
+                  <label key={field.key} className="flex h-[26px] items-center gap-2 rounded-[var(--radius-sm)] px-1 hover:bg-[var(--bg-3)]">
                     <span className="relative block h-[16px] w-[16px] flex-none overflow-hidden rounded-[3px] border border-[#34343d]" style={{ background: theme[field.key] }}>
                       <input
                         type="color"
@@ -314,20 +314,20 @@ export function ControlsPanel({
                         className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                       />
                     </span>
-                    <span className="flex-1 text-[10.5px] text-[#b9b9c3]">{field.label}</span>
-                    <span className="w-[58px] text-right font-mono text-[9px] text-[#8e8e9a]">{theme[field.key]}</span>
+                    <span className="flex-1 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{field.label}</span>
+                    <span className="w-[58px] text-right font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{theme[field.key]}</span>
                   </label>
                 ))}
               </div>
 
               <SectionTitle>Fonts and corners</SectionTitle>
               <label className="flex h-[26px] items-center gap-2 px-1">
-                <span className="flex-1 text-[10.5px] text-[#b9b9c3]">Font</span>
+                <span className="flex-1 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">Font</span>
                 <select
                   aria-label="Theme font"
                   value={theme.font}
                   onChange={(event) => onThemeChange("font", event.target.value)}
-                  className="h-[22px] w-[118px] rounded-[5px] border border-[#26262e] bg-[#1d1d21] px-1 text-[10px] text-[#d5d5dc]"
+                  className="h-[22px] w-[118px] rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] px-1 text-[length:var(--text-xs)] text-[color:var(--fg-2)]"
                 >
                   {FONTS.map((font) => (
                     <option key={font.id} value={font.stack}>
@@ -337,18 +337,18 @@ export function ControlsPanel({
                 </select>
               </label>
               <label className="flex h-[26px] items-center gap-2 px-1">
-                <span className="flex-1 text-[10.5px] text-[#b9b9c3]">Corner roundness</span>
+                <span className="flex-1 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">Corner roundness</span>
                 <input
                   value={theme.radius}
                   onChange={(event) => onThemeChange("radius", event.target.value)}
-                  className="h-[22px] w-[58px] rounded-[5px] border border-[#26262e] bg-[#1d1d21] px-1.5 text-[10px] text-[#d5d5dc]"
+                  className="h-[22px] w-[58px] rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] px-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)]"
                 />
               </label>
 
               <SectionTitle right={`${colors.length}`}>Colors in this project</SectionTitle>
               <div className="mt-1.5 flex flex-wrap gap-1.5" data-testid="project-colors">
                 {colors.map((color) => (
-                  <label key={color} title={`${color} (change everywhere)`} className="relative block h-[22px] w-[22px] cursor-pointer overflow-hidden rounded-[4px] border border-[#34343d]" style={{ background: color }}>
+                  <label key={color} title={`${color} (change everywhere)`} className="relative block h-[22px] w-[22px] cursor-pointer overflow-hidden rounded-[var(--radius-sm)] border border-[#34343d]" style={{ background: color }}>
                     <input type="color" aria-label={`Change ${color} everywhere`} value={color.toLowerCase()} onChange={(event) => onRecolor(color, event.target.value.toUpperCase())} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
                   </label>
                 ))}
@@ -359,7 +359,7 @@ export function ControlsPanel({
         </div>
       </div>
 
-      <div className="flex-none border-t border-[#2b2b30] px-2.5 py-2">
+      <div className="flex-none border-t border-[color:var(--line-1)] px-2.5 py-2">
         {[
           { label: "Undo", key: "⌘Z", action: onUndo, enabled: canUndo },
           { label: "Redo", key: "⇧⌘Z", action: onRedo, enabled: canRedo },
@@ -370,11 +370,11 @@ export function ControlsPanel({
             key={row.label}
             onClick={row.action}
             disabled={!row.enabled}
-            className="flex h-[24px] w-full items-center gap-2 rounded-[5px] px-1.5 text-[10.5px] text-[#9c9ca7] hover:bg-[#202025] hover:text-[#e6e6ec] disabled:opacity-35"
+            className="flex h-[24px] w-full items-center gap-2 rounded-[var(--radius-sm)] px-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-3)] hover:text-[color:var(--fg-1)] disabled:opacity-35"
           >
-            <Icon name={row.label === "Undo" ? "up" : row.label === "Redo" ? "down" : row.label === "Duplicate" ? "copy" : "trash"} size={11} className="text-[#8a8a96]" />
+            <Icon name={row.label === "Undo" ? "up" : row.label === "Redo" ? "down" : row.label === "Duplicate" ? "copy" : "trash"} size={11} className="text-[color:var(--fg-3)]" />
             {row.label}
-            <span className="ml-auto font-mono text-[9px] text-[#8c8c98]">{row.key}</span>
+            <span className="ml-auto font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{row.key}</span>
           </button>
         ))}
       </div>
@@ -383,7 +383,7 @@ export function ControlsPanel({
         aria-orientation="vertical"
         aria-label="Resize the build panel"
         onPointerDown={onResizeStart}
-        className="absolute right-0 top-0 z-10 h-full w-[5px] cursor-col-resize hover:bg-[#5eead4]/25"
+        className="absolute right-0 top-0 z-10 h-full w-[5px] cursor-col-resize hover:bg-[var(--accent)]/25"
       />
     </aside>
   );
@@ -392,8 +392,8 @@ export function ControlsPanel({
 function SectionTitle({ children, right }: { children: React.ReactNode; right?: string }) {
   return (
     <div className="mb-1.5 mt-3 flex items-baseline gap-2 px-0.5">
-      <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-[#92929e]">{children}</span>
-      {right && <span className="ml-auto font-mono text-[9px] text-[#6f6f7a]">{right}</span>}
+      <span className="text-[length:var(--text-xs)] font-semibold uppercase tracking-[0.1em] text-[color:var(--fg-3)]">{children}</span>
+      {right && <span className="ml-auto font-mono text-[length:var(--text-xs)] text-[#6f6f7a]">{right}</span>}
     </div>
   );
 }
@@ -432,8 +432,8 @@ function LayerNode({ node, style, dragHandle }: NodeRendererProps<LayerItem>) {
   return (
     <div style={style}>
       <div
-        className={`group flex h-[26px] items-center gap-1.5 rounded-[5px] pr-1.5 text-[11.5px] ${
-          selected ? "bg-[#28282e] text-[#f2f2f4] shadow-[inset_0_0_0_1px_#2f2f39]" : "text-[#b9b9c3] hover:bg-[#202025]"
+        className={`group flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] pr-1.5 text-[length:var(--text-sm)] ${
+          selected ? "bg-[var(--bg-3)] text-[color:var(--fg-1)] shadow-[inset_0_0_0_1px_#2f2f39]" : "text-[color:var(--fg-2)] hover:bg-[var(--bg-3)]"
         }`}
       >
         <button
@@ -443,23 +443,23 @@ function LayerNode({ node, style, dragHandle }: NodeRendererProps<LayerItem>) {
             if (!node.isLeaf) node.toggle();
           }}
           aria-label={node.isOpen ? "Collapse layer" : "Expand layer"}
-          className={`flex w-[10px] justify-center text-[8px] text-[#8c8c98] ${node.isLeaf ? "opacity-0" : ""}`}
+          className={`flex w-[10px] justify-center text-[8px] text-[color:var(--fg-3)] ${node.isLeaf ? "opacity-0" : ""}`}
         >
           {node.isOpen ? "▾" : "▸"}
         </button>
         <div
           ref={draggable ? dragHandle : undefined}
           aria-label={draggable ? `Drag ${node.data.name} to reorder` : undefined}
-          className={`flex h-[18px] w-[14px] flex-none items-center justify-center rounded-[3px] text-[#8a8a96] ${
-            draggable ? "cursor-grab hover:bg-[#2a2a30]" : ""
+          className={`flex h-[18px] w-[14px] flex-none items-center justify-center rounded-[3px] text-[color:var(--fg-3)] ${
+            draggable ? "cursor-grab hover:bg-[var(--bg-4)]" : ""
           }`}
         >
-          <Icon name={icon} size={12} className={selected ? "text-[#d5d5dc]" : "text-[#8a8a96]"} />
+          <Icon name={icon} size={12} className={selected ? "text-[color:var(--fg-2)]" : "text-[color:var(--fg-3)]"} />
         </div>
         <span title={node.data.name} className="flex-1 truncate text-left">
           {node.data.name}
         </span>
-        <span className="font-mono text-[9px] text-[#8c8c98] group-hover:text-[#8a8a96]">{node.data.type.toLowerCase()}</span>
+        <span className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)] group-hover:text-[color:var(--fg-3)]">{node.data.type.toLowerCase()}</span>
       </div>
     </div>
   );

@@ -1,13 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --forge-bg: #161618;
-  --forge-panel: #1b1b1e;
-  --forge-panel-2: #202024;
-  --forge-border: #232329;
-  --forge-border-strong: #2e2e36;
-  --forge-text: #f2f2f4;
-  --forge-muted: #8b8b96;
+  /* One colour set for the whole app: six surfaces, three lines, four text levels, one accent. */
+  --bg-0: #101012;   /* app base, canvas well */
+  --bg-1: #161618;   /* chrome: top bar, rails, toolbars */
+  --bg-2: #1b1b1f;   /* panels: build, library, properties */
+  --bg-3: #202025;   /* raised: cards, inputs, popovers */
+  --bg-4: #26262c;   /* controls: pressed, selected, segmented */
+  --line-1: #26262c; /* hairline between panels */
+  --line-2: #33333c; /* control borders */
+  --line-3: #45454f; /* emphasis, hover borders, drag targets */
+  --fg-1: #f3f3f5;   /* primary text */
+  --fg-2: #b9b9c3;   /* secondary text */
+  --fg-3: #8e8e9a;   /* muted text, labels */
+  --fg-4: #5f5f6b;   /* disabled, faint hints */
+  --accent: #5eead4; /* the one accent: focus, active tab, live state */
+  --danger: #e5484d;
+
+  /* One type scale, one spacing scale, one radius set. */
+  --text-xs: 10px;
+  --text-sm: 11px;
+  --text-md: 12px;
+  --text-lg: 13px;
+  --text-xl: 15px;
+  --text-2xl: 18px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+
+  --forge-bg: var(--bg-1);
+  --forge-panel: var(--bg-2);
+  --forge-panel-2: var(--bg-3);
+  --forge-border: var(--line-1);
+  --forge-border-strong: var(--line-2);
+  --forge-text: var(--fg-1);
+  --forge-muted: var(--fg-3);
+}
+
+/* One focus treatment, everywhere, including inside popovers and sheets. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Hover only where a pointer exists, so a touch or a phone never sticks a hover state on. */
+@media (hover: hover) {
+  button:not(:disabled):hover,
+  [role="button"]:not([aria-disabled="true"]):hover {
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
 }
 
 html,
@@ -19,7 +72,7 @@ body {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2c2c34 transparent;
+  scrollbar-color: var(--line-2) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -28,7 +81,7 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #2c2c34;
+  background: var(--line-2);
   border-radius: 999px;
 }
 
@@ -37,7 +90,8 @@ body {
 }
 
 ::selection {
-  background: #3a3a46;
+  background: var(--line-3);
+  color: var(--fg-1);
 }
 
 input[type="color"] {

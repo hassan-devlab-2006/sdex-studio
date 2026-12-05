@@ -388,15 +388,15 @@ function PreviewFrameInner({
   return (
     <div className="forge-keep forge-exact relative h-full w-full">
       {showViews && views.length > 1 && !interactive ? (
-        <div className="absolute bottom-2 right-3 z-10 opacity-80 hover:opacity-100 flex gap-1 rounded-md border border-[#2a2a30] bg-[#1a1a1d]/90 p-1 text-[10px] text-[#aaa]" onClick={(e) => e.stopPropagation()}>
+        <div className="absolute bottom-2 right-3 z-10 opacity-80 hover:opacity-100 flex gap-1 rounded-md border border-[color:var(--bg-4)] bg-[#1a1a1d]/90 p-1 text-[length:var(--text-xs)] text-[#aaa]" onClick={(e) => e.stopPropagation()}>
           {views.map((v) => (
-            <button type="button" key={v} onClick={() => setViewRaw(v)} className={`rounded px-1.5 py-0.5 ${rt.view === v ? "bg-[#26262c] text-white" : ""}`}>{v}</button>
+            <button type="button" key={v} onClick={() => setViewRaw(v)} className={`rounded px-1.5 py-0.5 ${rt.view === v ? "bg-[var(--bg-4)] text-white" : ""}`}>{v}</button>
           ))}
         </div>
       ) : null}
       <HandlersRef.Provider value={handlersRef}><RT.Provider value={rt}>
         <div
-          tabIndex={0} aria-label="Canvas preview" className="forge-canvas-root h-full w-full overflow-auto bg-[#18181b]"
+          tabIndex={0} aria-label="Canvas preview" className="forge-canvas-root h-full w-full overflow-auto bg-[var(--bg-2)]"
           style={{ zoom, maxWidth, margin: "0 auto" }}
           onClick={() => !interactive && handlers.onSelect(node.id)}
         >
@@ -413,7 +413,7 @@ class PreviewErrorBoundary extends Component<{ children: ReactNode }, { failed: 
   static getDerivedStateFromError() { return { failed: true }; }
   componentDidCatch(error: unknown) { console.error("preview render failed", error); }
   render() {
-    if (this.state.failed) return <div style={{ padding: 24, fontSize: 13, color: "#8b8b96" }}>This preview could not be drawn. Edit or remove the last element you changed.</div>;
+    if (this.state.failed) return <div style={{ padding: 24, fontSize: 13, color: "var(--fg-3)" }}>This preview could not be drawn. Edit or remove the last element you changed.</div>;
     return this.props.children;
   }
 }

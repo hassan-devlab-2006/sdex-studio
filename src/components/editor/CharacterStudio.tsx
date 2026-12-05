@@ -15,10 +15,10 @@ function Thumb({ props, id, active, label, onClick, view = "0 -40 200 330" }: { 
     <button
       onClick={onClick}
       title={label}
-      className={`flex flex-col items-center gap-0.5 rounded-[6px] border p-1 ${active ? "border-[#ededf1] bg-[#25252a]" : "border-[#2d2d34] bg-[#1d1d21] hover:border-[#34343e]"}`}
+      className={`flex flex-col items-center gap-0.5 rounded-[var(--radius-sm)] border p-1 ${active ? "border-[color:var(--fg-1)] bg-[#25252a]" : "border-[#2d2d34] bg-[var(--bg-2)] hover:border-[#34343e]"}`}
     >
       <svg viewBox={view} className="h-[46px] w-[36px]" dangerouslySetInnerHTML={{ __html: renderCharacter({ ...props, anim: "none" }, `t${id}`) }} />
-      <span className="max-w-full truncate text-[8.5px] text-[#8b8b96]">{label}</span>
+      <span className="max-w-full truncate text-[8.5px] text-[color:var(--fg-3)]">{label}</span>
     </button>
   );
 }
@@ -27,9 +27,9 @@ function Swatches({ colors, value, onPick }: { colors: string[]; value: string; 
   return (
     <div className="flex flex-wrap gap-1">
       {colors.map((c) => (
-        <button type="button" key={c} onClick={() => onPick(c)} aria-label={c} className={`h-[18px] w-[18px] rounded-full border ${value.toLowerCase() === c.toLowerCase() ? "border-white ring-1 ring-white" : "border-[#2c2c34]"}`} style={{ background: c }} />
+        <button type="button" key={c} onClick={() => onPick(c)} aria-label={c} className={`h-[18px] w-[18px] rounded-full border ${value.toLowerCase() === c.toLowerCase() ? "border-white ring-1 ring-white" : "border-[color:var(--line-1)]"}`} style={{ background: c }} />
       ))}
-      <label className="relative h-[18px] w-[18px] cursor-pointer overflow-hidden rounded-full border border-dashed border-[#4a4a55] text-center text-[10px] leading-[16px] text-[#8b8b96]">
+      <label className="relative h-[18px] w-[18px] cursor-pointer overflow-hidden rounded-full border border-dashed border-[#4a4a55] text-center text-[length:var(--text-xs)] leading-[16px] text-[color:var(--fg-3)]">
         +
         <input type="color" value={/^#[0-9a-f]{6}$/i.test(value) ? value : "#808080"} onChange={(e) => onPick(e.target.value)} className="absolute inset-0 cursor-pointer opacity-0" />
       </label>
@@ -40,7 +40,7 @@ function Swatches({ colors, value, onPick }: { colors: string[]; value: string; 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="border-b border-[#25252a] px-3 py-2.5">
-      <div className="mb-1.5 text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#8a8a96]">{title}</div>
+      <div className="mb-1.5 text-[9.5px] font-medium uppercase tracking-[0.12em] text-[color:var(--fg-3)]">{title}</div>
       {children}
     </div>
   );
@@ -94,20 +94,20 @@ export function CharacterStudio({ props, onProp, seed }: Props) {
   const human = !agent;
   return (
     <div className="pb-4">
-      <div className="relative border-b border-[#25252a] bg-[#161618]">
-        <div className="h-[230px] w-full"><LazyMascot props={props} fallback={<div className="text-[10px] text-[#8b8b96]">Loading 3D...</div>} /></div>
-        <span className="pointer-events-none absolute bottom-1.5 left-0 right-0 text-center text-[9.5px] text-[#8b8b96]">Drag to rotate 360°</span>
+      <div className="relative border-b border-[#25252a] bg-[var(--bg-1)]">
+        <div className="h-[230px] w-full"><LazyMascot props={props} fallback={<div className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Loading 3D...</div>} /></div>
+        <span className="pointer-events-none absolute bottom-1.5 left-0 right-0 text-center text-[9.5px] text-[color:var(--fg-3)]">Drag to rotate 360°</span>
       </div>
 
       <Group title="Character type">
         <div className="flex flex-wrap gap-1">
           {AGENT_KINDS.map((k) => (
-            <button type="button" key={k.id} onClick={() => onProp("*", JSON.stringify({ kind: k.id, ...(k.id === "human" ? {} : { bodyColor: AGENT_BODY[k.id] }) }))} className={`rounded-full border px-2 py-[3px] text-[10.5px] ${(props.kind || "human") === k.id ? "border-[#ededf1] bg-[#ededf1] text-[#18181b]" : "border-[#26262e] text-[#b9b9c3] hover:border-[#3a3a46]"}`}>{k.label}</button>
+            <button type="button" key={k.id} onClick={() => onProp("*", JSON.stringify({ kind: k.id, ...(k.id === "human" ? {} : { bodyColor: AGENT_BODY[k.id] }) }))} className={`rounded-full border px-2 py-[3px] text-[length:var(--text-sm)] ${(props.kind || "human") === k.id ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-2)]" : "border-[color:var(--bg-4)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]"}`}>{k.label}</button>
           ))}
         </div>
-        <div className="mt-2 flex items-center justify-between text-[10.5px] text-[#b9b9c3]">
+        <div className="mt-2 flex items-center justify-between text-[length:var(--text-sm)] text-[color:var(--fg-2)]">
           <span>Auto-rotate</span>
-          <button type="button" onClick={() => onProp("rotate", props.rotate === "off" ? "auto" : "off")} aria-pressed={props.rotate !== "off"} className={`h-[18px] w-[32px] rounded-full border ${props.rotate !== "off" ? "border-[#ededf1] bg-[#ededf1]" : "border-[#2c2c34] bg-transparent"}`}><span className={`block h-[12px] w-[12px] rounded-full transition-transform ${props.rotate !== "off" ? "translate-x-[16px] bg-[#18181b]" : "translate-x-[2px] bg-[#8b8b96]"}`} /></button>
+          <button type="button" onClick={() => onProp("rotate", props.rotate === "off" ? "auto" : "off")} aria-pressed={props.rotate !== "off"} className={`h-[18px] w-[32px] rounded-full border ${props.rotate !== "off" ? "border-[color:var(--fg-1)] bg-[var(--fg-1)]" : "border-[color:var(--line-1)] bg-transparent"}`}><span className={`block h-[12px] w-[12px] rounded-full transition-transform ${props.rotate !== "off" ? "translate-x-[16px] bg-[var(--bg-2)]" : "translate-x-[2px] bg-[var(--fg-3)]"}`} /></button>
         </div>
       </Group>
 
@@ -116,7 +116,7 @@ export function CharacterStudio({ props, onProp, seed }: Props) {
           <Group title="Expression">
             <div className="flex flex-wrap gap-1">
               {EXPRESSIONS.map((x) => (
-                <button type="button" key={x.id} onClick={() => onProp("expr", x.id)} className={`rounded-full border px-2 py-[3px] text-[10.5px] ${(props.expr || "happy") === x.id ? "border-[#ededf1] bg-[#ededf1] text-[#18181b]" : "border-[#26262e] text-[#b9b9c3] hover:border-[#3a3a46]"}`}>{x.label}</button>
+                <button type="button" key={x.id} onClick={() => onProp("expr", x.id)} className={`rounded-full border px-2 py-[3px] text-[length:var(--text-sm)] ${(props.expr || "happy") === x.id ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-2)]" : "border-[color:var(--bg-4)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]"}`}>{x.label}</button>
               ))}
             </div>
           </Group>
@@ -125,42 +125,42 @@ export function CharacterStudio({ props, onProp, seed }: Props) {
             <>
               <Group title="Outfit"><Grid list={OUTFITS} field="outfit" props={props} onProp={onProp} />
                 <div className="mt-1.5"><Swatches colors={CLOTH_COLORS} value={props.outfitColor} onPick={(c) => onProp("outfitColor", c)} /></div>
-                <div className="mt-1.5 text-[9.5px] text-[#8b8b96]">Trim color</div>
-                <div className="mt-1"><Swatches colors={["#c1121f", "#e6c36a", "#f8fafc", "#303030", "#f472b6", "#5eead4"]} value={props.trimColor} onPick={(c) => onProp("trimColor", c)} /></div>
+                <div className="mt-1.5 text-[9.5px] text-[color:var(--fg-3)]">Trim color</div>
+                <div className="mt-1"><Swatches colors={["#c1121f", "#e6c36a", "#f8fafc", "#303030", "#f472b6", "var(--accent)"]} value={props.trimColor} onPick={(c) => onProp("trimColor", c)} /></div>
               </Group>
             </>
           )}
-          <Group title="Glow color"><Swatches colors={["#5eead4", "#7aa2ff", "#ff7ab8", "#ffd166", "#a78bfa", "#86efac", "#ffffff"]} value={props.glowColor || "#5eead4"} onPick={(c) => onProp("glowColor", c)} /></Group>
+          <Group title="Glow color"><Swatches colors={["var(--accent)", "#7aa2ff", "#ff7ab8", "#ffd166", "#a78bfa", "#86efac", "#ffffff"]} value={props.glowColor || "var(--accent)"} onPick={(c) => onProp("glowColor", c)} /></Group>
         </>
       )}
 
       <Group title={`Animation · ${ANIMS.length} presets`}>
         <div className="flex flex-wrap gap-1">
           {ANIMS.map((a) => (
-            <button type="button" key={a.id} onClick={() => onProp("anim", a.id)} className={`rounded-full border px-2 py-[3px] text-[10.5px] ${props.anim === a.id ? "border-[#ededf1] bg-[#ededf1] text-[#18181b]" : "border-[#26262e] text-[#b9b9c3] hover:border-[#3a3a46]"}`}>{a.label}</button>
+            <button type="button" key={a.id} onClick={() => onProp("anim", a.id)} className={`rounded-full border px-2 py-[3px] text-[length:var(--text-sm)] ${props.anim === a.id ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-2)]" : "border-[color:var(--bg-4)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]"}`}>{a.label}</button>
           ))}
         </div>
         <div className="mt-2.5 flex items-center gap-2">
-          <span className="text-[10px] text-[#8b8b96]">Speed</span>
+          <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Speed</span>
           <input type="range" min="0.25" max="3" step="0.05" value={props.speed || "1"} onChange={(e) => onProp("speed", e.target.value)} className="h-1 flex-1 accent-white" />
-          <span className="w-8 text-right text-[10px] tabular-nums text-[#b9b9c3]">{Number(props.speed || 1).toFixed(2)}x</span>
+          <span className="w-8 text-right text-[length:var(--text-xs)] tabular-nums text-[color:var(--fg-2)]">{Number(props.speed || 1).toFixed(2)}x</span>
         </div>
       </Group>
 
       {human && <Group title="Photo to outfit">
         <div className="mb-1.5 flex gap-1">
           {(["top", "bottom"] as const).map((t) => (
-            <button type="button" key={t} onClick={() => setTarget(t)} className={`flex-1 rounded-[6px] border py-1 text-[10.5px] ${target === t ? "border-[#ededf1] text-[#f2f2f4]" : "border-[#26262e] text-[#8b8b96]"}`}>{t === "top" ? "Top" : "Bottom"}</button>
+            <button type="button" key={t} onClick={() => setTarget(t)} className={`flex-1 rounded-[var(--radius-sm)] border py-1 text-[length:var(--text-sm)] ${target === t ? "border-[color:var(--fg-1)] text-[color:var(--fg-1)]" : "border-[color:var(--bg-4)] text-[color:var(--fg-3)]"}`}>{t === "top" ? "Top" : "Bottom"}</button>
           ))}
         </div>
         <input ref={fileRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => fromPhoto(e.target.files?.[0])} />
         <div className="flex gap-1">
-          <button type="button" disabled={busy} onClick={() => fileRef.current?.click()} className="flex-1 rounded-[6px] bg-[#ededf1] py-1.5 text-[11px] font-medium text-[#18181b] disabled:opacity-50">{busy ? "Working..." : "Take or upload photo"}</button>
+          <button type="button" disabled={busy} onClick={() => fileRef.current?.click()} className="flex-1 rounded-[var(--radius-sm)] bg-[var(--fg-1)] py-1.5 text-[length:var(--text-sm)] font-medium text-[color:var(--bg-2)] disabled:opacity-50">{busy ? "Working..." : "Take or upload photo"}</button>
           {(props.topTex || props.bottomTex) && (
-            <button type="button" onClick={() => { onProp("*", JSON.stringify({ topTex: "", bottomTex: "" })); setNote("Photo fabric removed."); }} className="rounded-[6px] border border-[#26262e] px-2 text-[10.5px] text-[#b9b9c3]">Clear</button>
+            <button type="button" onClick={() => { onProp("*", JSON.stringify({ topTex: "", bottomTex: "" })); setNote("Photo fabric removed."); }} className="rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">Clear</button>
           )}
         </div>
-        {note && <p className="mt-1.5 text-[10px] leading-[1.4] text-[#8b8b96]">{note}</p>}
+        {note && <p className="mt-1.5 text-[length:var(--text-xs)] leading-[1.4] text-[color:var(--fg-3)]">{note}</p>}
       </Group>}
 
       {human && <Group title="Top"><Grid list={TOPS} field="top" props={props} onProp={onProp} /><div className="mt-1.5"><Swatches colors={CLOTH_COLORS} value={props.topColor} onPick={(c) => onProp("*", JSON.stringify({ topColor: c, topTex: "" }))} /></div></Group>}

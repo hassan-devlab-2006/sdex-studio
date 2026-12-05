@@ -31,30 +31,30 @@ export function TopBar({
   onGuide?: () => void;
 }) {
   return (
-    <header className={`relative flex flex-none items-center border-b border-[#2b2b30] bg-[#101012] ${compact ? "h-12 gap-2 px-2.5" : "h-14 gap-4 px-4"}`}>
+    <header className={`relative flex flex-none items-center border-b border-[color:var(--line-1)] bg-[var(--bg-0)] ${compact ? "h-12 gap-2 px-2.5" : "h-14 gap-4 px-4"}`}>
       <button type="button" onClick={onHome} title="Back to the home feed" aria-label="Home" className={`flex items-center text-left ${compact ? "w-auto" : "w-[168px]"}`}>
         <Logo />
       </button>
       {onProjects && (
-        <button type="button" onClick={onProjects} data-testid="my-projects" title={`All my projects${typeof projectCount === "number" ? ` (${projectCount})` : ""}`} aria-label="All my projects" className="flex h-[30px] w-[30px] items-center justify-center rounded-[7px] text-[#9a9aa6] hover:bg-[#222227] hover:text-[#f2f2f4]">
+        <button type="button" onClick={onProjects} data-testid="my-projects" title={`All my projects${typeof projectCount === "number" ? ` (${projectCount})` : ""}`} aria-label="All my projects" className="flex h-[30px] w-[30px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[#222227] hover:text-[color:var(--fg-1)]">
           <Icon name="projects" size={15} />
         </button>
       )}
       {onTemplates && (
-        <button type="button" onClick={onTemplates} data-testid="back-to-templates" aria-label="Templates" title="Back to the templates gallery" className="flex h-[30px] w-[30px] items-center justify-center rounded-[7px] text-[#9a9aa6] hover:bg-[#222227] hover:text-[#f2f2f4]">
+        <button type="button" onClick={onTemplates} data-testid="back-to-templates" aria-label="Templates" title="Back to the templates gallery" className="flex h-[30px] w-[30px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[#222227] hover:text-[color:var(--fg-1)]">
           <span className="inline-block rotate-180"><Icon name="chevron" size={14} /></span>
         </button>
       )}
 
       <div className="ml-auto flex items-center gap-3 max-sm:gap-2 max-sm:[&>*:not(:last-child)]:hidden">
         {onGuide && !compact && (
-          <button type="button" onClick={onGuide} data-testid="guide-btn" aria-label="Guide" title="Guide" className="flex h-[30px] w-[30px] items-center justify-center rounded-[7px] text-[#9a9aa6] hover:bg-[#222227] hover:text-[#f2f2f4]">
+          <button type="button" onClick={onGuide} data-testid="guide-btn" aria-label="Guide" title="Guide" className="flex h-[30px] w-[30px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[#222227] hover:text-[color:var(--fg-1)]">
             <Icon name="help" size={15} />
           </button>
         )}
         {!compact && <ThemeToggle />}
 
-        {!compact && <div className="h-[22px] w-px bg-[#2b2b30]" />}
+        {!compact && <div className="h-[22px] w-px bg-[var(--line-1)]" />}
         {!compact && (
           <Menu>
             <MenuTrigger asChild>
@@ -62,11 +62,11 @@ export function TopBar({
                 type="button"
                 data-testid="account-menu"
                 aria-label="Account menu"
-                className="flex items-center gap-2 rounded-[7px] px-1.5 py-1 hover:bg-[#222227] data-[state=open]:bg-[#222227]"
+                className="flex items-center gap-2 rounded-[var(--radius-sm)] px-1.5 py-1 hover:bg-[#222227] data-[state=open]:bg-[#222227]"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#2e2e37] bg-[#28282d] text-[11px] font-semibold text-[#dcdce3]">G</span>
-                <span className="text-[12px] text-[#b9b9c3]">Guest</span>
-                <span className="text-[9px] text-[#7c7c88]">▾</span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#2e2e37] bg-[#28282d] text-[length:var(--text-sm)] font-semibold text-[#dcdce3]">G</span>
+                <span className="text-[length:var(--text-sm)] text-[color:var(--fg-2)]">Guest</span>
+                <span className="text-[length:var(--text-xs)] text-[#7c7c88]">▾</span>
               </button>
             </MenuTrigger>
             <MenuContent>
@@ -82,7 +82,7 @@ export function TopBar({
         )}
         <button
           onClick={onExport}
-          className="flex h-[30px] items-center gap-1.5 rounded-[6px] border border-[#f3f3f5] bg-[#f3f3f5] px-3 text-[12px] font-semibold text-[#18181a] hover:bg-white"
+          className="flex h-[30px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-3 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] hover:bg-white"
         >
           <Icon name="export" size={12} strokeWidth={1.9} />
           Export
@@ -131,10 +131,10 @@ export function Rail({
     card: onPricing,
   };
   return (
-    <nav aria-label="Workspace" className="flex w-[var(--rail-w)] min-w-[var(--rail-w)] flex-col border-r border-[#26262c] bg-[#141416] px-2 py-3 transition-[width] duration-150">
+    <nav aria-label="Workspace" className="flex w-[var(--rail-w)] min-w-[var(--rail-w)] flex-col border-r border-[color:var(--bg-4)] bg-[#141416] px-2 py-3 transition-[width] duration-150">
       {groups.map((g, gi) => (
         <div key={g.label} className={gi ? "mt-2 border-t border-[#222228] pt-2" : ""}>
-          <div className={`px-1 pb-1 text-[8.5px] font-medium uppercase tracking-[0.14em] text-[#5f5f6b] ${collapsed ? "sr-only" : ""}`}>{g.label}</div>
+          <div className={`px-1 pb-1 text-[8.5px] font-medium uppercase tracking-[0.14em] text-[color:var(--fg-4)] ${collapsed ? "sr-only" : ""}`}>{g.label}</div>
           <div className="flex flex-col gap-1">
             {g.items.map(([icon, label]) => (
               <Tooltip key={icon} label={label}>
@@ -142,13 +142,13 @@ export function Rail({
                 onClick={handlers[icon]}
                 title={label}
                 aria-current={active === icon ? "page" : undefined}
-                className={`relative flex h-[48px] flex-col items-center justify-center gap-1 rounded-[8px] text-[9.5px] transition-colors ${
+                className={`relative flex h-[48px] flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] text-[9.5px] transition-colors ${
                   active === icon
-                    ? "bg-[#222228] text-[#f2f2f4]"
-                    : "text-[#8a8a96] hover:bg-[#1c1c20] hover:text-[#d5d5dc]"
+                    ? "bg-[#222228] text-[color:var(--fg-1)]"
+                    : "text-[color:var(--fg-3)] hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]"
                 }`}
               >
-                {active === icon && <span className="absolute left-0 top-[10px] bottom-[10px] w-[2px] rounded-full bg-[#5eead4]" />}
+                {active === icon && <span className="absolute left-0 top-[10px] bottom-[10px] w-[2px] rounded-full bg-[var(--accent)]" />}
                 <Icon name={icon} size={18} />
                 {!collapsed && <span className="leading-none">{label}</span>}
               </button>
@@ -159,11 +159,11 @@ export function Rail({
       ))}
       <div className="flex-1" />
       {onToggle && (
-        <button type="button" onClick={onToggle} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"} className="mb-1 flex h-[32px] items-center justify-center rounded-[8px] text-[#7c7c88] hover:bg-[#1c1c20] hover:text-[#d5d5dc]">
+        <button type="button" onClick={onToggle} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"} className="mb-1 flex h-[32px] items-center justify-center rounded-[var(--radius-md)] text-[#7c7c88] hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]">
           <span className={`inline-block transition-transform ${collapsed ? "rotate-180" : ""}`}><Icon name="chevron" size={14} /></span>
         </button>
       )}
-      <button type="button" onClick={onHelp} title="Help" className="flex h-[44px] flex-col items-center justify-center gap-1 rounded-[8px] text-[9.5px] text-[#7c7c88] transition-colors hover:bg-[#1c1c20] hover:text-[#d5d5dc]">
+      <button type="button" onClick={onHelp} title="Help" className="flex h-[44px] flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] text-[9.5px] text-[#7c7c88] transition-colors hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]">
         <Icon name="help" size={18} />
         {!collapsed && <span className="leading-none">Help</span>}
       </button>
@@ -195,15 +195,15 @@ export function BottomBar({
   hint?: React.ReactNode;
 }) {
   return (
-    <footer className="flex h-14 flex-none items-center gap-3 border-t border-[#2b2b30] bg-[#101012] px-4">
-      <div className="flex gap-px rounded-[7px] border border-[#2b2b30] bg-[#1d1d21] p-0.5">
+    <footer className="flex h-14 flex-none items-center gap-3 border-t border-[color:var(--line-1)] bg-[var(--bg-0)] px-4">
+      <div className="flex gap-px rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-0.5">
         {(["desktop", "tablet", "mobile"] as Device[]).map((item) => (
           <button
             key={item}
             onClick={() => onDeviceChange(item)}
             title={item}
-            className={`flex h-[26px] w-[32px] items-center justify-center rounded-[5px] ${
-              device === item ? "bg-[#2a2a30] text-[#ededf1]" : "text-[#8e8e9a] hover:text-[#b9b9c3]"
+            className={`flex h-[26px] w-[32px] items-center justify-center rounded-[var(--radius-sm)] ${
+              device === item ? "bg-[var(--bg-4)] text-[color:var(--fg-1)]" : "text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"
             }`}
           >
             <Icon name={item} size={13} />
@@ -211,11 +211,11 @@ export function BottomBar({
         ))}
       </div>
 
-      <div className="flex items-center gap-2.5 font-mono text-[11.5px] text-[#9a9aa5]">
+      <div className="flex items-center gap-2.5 font-mono text-[length:var(--text-sm)] text-[#9a9aa5]">
         <button
           onClick={() => onZoomChange(Math.max(0.5, Math.round((zoom - 0.1) * 10) / 10))}
           aria-label="Zoom out"
-          className="flex h-[24px] w-[24px] items-center justify-center rounded-[5px] border border-[#2b2b30] text-[12px] text-[#8a8a95] hover:text-[#f2f2f4]"
+          className="flex h-[24px] w-[24px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--line-1)] text-[length:var(--text-sm)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
         >
           −
         </button>
@@ -223,7 +223,7 @@ export function BottomBar({
         <button
           onClick={() => onZoomChange(Math.min(1.5, Math.round((zoom + 0.1) * 10) / 10))}
           aria-label="Zoom in"
-          className="flex h-[24px] w-[24px] items-center justify-center rounded-[5px] border border-[#2b2b30] text-[12px] text-[#8a8a95] hover:text-[#f2f2f4]"
+          className="flex h-[24px] w-[24px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--line-1)] text-[length:var(--text-sm)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
         >
           +
         </button>
@@ -236,14 +236,14 @@ export function BottomBar({
       <div className="flex flex-none items-center gap-2">
         <button
           onClick={onVersions}
-          className="flex h-8 items-center gap-1.5 rounded-[6px] border border-[#292930] bg-[#212125] px-3 text-[12px] text-[#b9b9c3] hover:text-[#f2f2f4]"
+          className="flex h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[#292930] bg-[#212125] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
         >
           <Icon name="layers" size={12} />
           Versions
         </button>
         <button
           onClick={onPreview}
-          className="flex h-8 items-center gap-1.5 rounded-[6px] border border-[#292930] bg-[#212125] px-3 text-[12px] text-[#b9b9c3] hover:text-[#f2f2f4]"
+          className="flex h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[#292930] bg-[#212125] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
         >
           <Icon name="preview" size={12} />
           Preview
@@ -252,7 +252,7 @@ export function BottomBar({
           onClick={onSave}
           data-testid="save-btn"
           title="Save (Ctrl+S). Nothing is saved until you press this."
-          className={`flex h-8 items-center gap-1.5 rounded-[6px] border px-3 text-[12px] ${saved ? "border-[#292930] bg-[#212125] text-[#b9b9c3] hover:text-[#f2f2f4]" : "border-[#f3f3f5] bg-[#f3f3f5] font-semibold text-[#18181a] hover:bg-white"}`}
+          className={`flex h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 text-[length:var(--text-sm)] ${saved ? "border-[#292930] bg-[#212125] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]" : "border-[color:var(--fg-1)] bg-[var(--fg-1)] font-semibold text-[color:var(--bg-0)] hover:bg-white"}`}
         >
           <Icon name={saved ? "check" : "save"} size={12} />
           {saved ? "Saved" : "Save changes"}

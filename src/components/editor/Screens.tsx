@@ -7,7 +7,7 @@ import { ApiConnect, readConn } from "./ApiConnect";
 import { useState } from "react";
 import { getSessionId } from "@/lib/session";
 
-const card = "rounded-[14px] border border-[#26262c] bg-[#161618]";
+const card = "rounded-[var(--radius-lg)] border border-[color:var(--bg-4)] bg-[var(--bg-1)]";
 const STEPS: [string, string][] = [
   ["Create an API key", "Press Create API key below. The key is shown once, so copy it. Only its hash is stored."],
   ["Claude", "Customize, Connectors, Add custom connector. Paste the Server URL (block 1), press Connect, and when the sign-in page opens paste the Connection code (block 2)."],
@@ -22,12 +22,12 @@ export function AgentsScreen({ project, onInsert, onPull, onClose }: { project: 
         <div className="flex min-w-0 flex-col gap-6">
           <AgentCrew project={project} onInsert={onInsert} />
           <div className={`${card} p-4`}>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8e8e9a]">How to connect</p>
+            <p className="text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.12em] text-[color:var(--fg-3)]">How to connect</p>
             <ol className="mt-3 grid gap-2.5">
               {STEPS.map(([t, d], i) => (
                 <li key={t} className="flex gap-3 rounded-[11px] border border-[#25252b] bg-[#1a1a1e] p-3">
-                  <span className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full border border-[#3a3a44] bg-[#222228] text-[12px] font-semibold text-[#ededf1]">{i + 1}</span>
-                  <span className="min-w-0"><span className="block text-[13px] font-medium text-[#f2f2f4]">{t}</span><span className="mt-0.5 block text-[12px] leading-[1.55] text-[#9a9aa6]">{d}</span></span>
+                  <span className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full border border-[color:var(--line-2)] bg-[#222228] text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-1)]">{i + 1}</span>
+                  <span className="min-w-0"><span className="block text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{t}</span><span className="mt-0.5 block text-[length:var(--text-sm)] leading-[1.55] text-[color:var(--fg-3)]">{d}</span></span>
                 </li>
               ))}
             </ol>
@@ -35,11 +35,11 @@ export function AgentsScreen({ project, onInsert, onPull, onClose }: { project: 
         </div>
         <div className="flex min-w-0 flex-col gap-4">
           <div className={`${card} p-4`}>
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8e8e9a]">Connection for {project.name}</p>
+            <p className="mb-3 text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.12em] text-[color:var(--fg-3)]">Connection for {project.name}</p>
             <ApiConnect project={project} onPull={onPull} />
           </div>
-          <a href="/sign-in" className={`${card} flex items-center justify-between px-4 py-3 text-[13px] font-medium text-[#ededf1] hover:border-[#4a4a56]`}>Sign in (simulated)<span className="text-[#8e8e9a]">/sign-in</span></a>
-          <a href="/docs" target="_blank" rel="noreferrer" className={`${card} flex items-center justify-between px-4 py-3 text-[13px] font-medium text-[#ededf1] hover:border-[#4a4a56]`}>Open the agent docs<span className="text-[#8e8e9a]">/docs</span></a>
+          <a href="/sign-in" className={`${card} flex items-center justify-between px-4 py-3 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--line-3)]`}>Sign in (simulated)<span className="text-[color:var(--fg-3)]">/sign-in</span></a>
+          <a href="/docs" target="_blank" rel="noreferrer" className={`${card} flex items-center justify-between px-4 py-3 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--line-3)]`}>Open the agent docs<span className="text-[color:var(--fg-3)]">/docs</span></a>
         </div>
       </div>
     </Workspace>
@@ -49,10 +49,10 @@ export function AgentsScreen({ project, onInsert, onPull, onClose }: { project: 
 export function SettingsScreen({ project, onAgents, onClose }: { project: ForgeProject; onAgents: () => void; onClose: () => void }) {
   const [, force] = useState(0);
   const conn = typeof window !== "undefined" ? readConn(project.id) : null;
-  const btn = "h-[34px] shrink-0 rounded-[9px] border border-[#2e2e36] bg-[#1c1c20] px-3.5 text-[12.5px] font-medium text-[#e6e6ec] hover:border-[#4a4a56] hover:bg-[#25252b]";
+  const btn = "h-[34px] shrink-0 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-3.5 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--line-3)] hover:bg-[#25252b]";
   const row = (title: string, desc: string, action: React.ReactNode) => (
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#222228] px-4 py-3.5 first:border-t-0">
-      <div className="min-w-0 flex-1"><div className="text-[13.5px] font-medium text-[#f2f2f4]">{title}</div><div className="mt-0.5 text-[12px] leading-[1.5] text-[#8e8e9a]">{desc}</div></div>{action}
+      <div className="min-w-0 flex-1"><div className="text-[13.5px] font-medium text-[color:var(--fg-1)]">{title}</div><div className="mt-0.5 text-[length:var(--text-sm)] leading-[1.5] text-[color:var(--fg-3)]">{desc}</div></div>{action}
     </div>
   );
   const sid = typeof window !== "undefined" ? getSessionId() : "";
@@ -61,7 +61,7 @@ export function SettingsScreen({ project, onAgents, onClose }: { project: ForgeP
     <Workspace testid="screen-settings" title="Settings" subtitle="API keys, connections, agent linking and preferences" onClose={onClose}>
       <div className="grid gap-6">
         <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8e8e9a]">Agents and API</p>
+          <p className="mb-2 text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.12em] text-[color:var(--fg-3)]">Agents and API</p>
           <div className={card}>
             {row("API keys", "One key per project. Created in Agents, shown once, stored hashed.", <button type="button" className={btn} onClick={onAgents}>Manage keys</button>)}
             {row("Link your agent", "Claude or ChatGPT through the MCP connector URL, or any agent with the REST API and a Bearer key.", <button type="button" className={btn} onClick={onAgents}>Open agent setup</button>)}
@@ -70,7 +70,7 @@ export function SettingsScreen({ project, onAgents, onClose }: { project: ForgeP
           </div>
         </div>
         <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8e8e9a]">Preferences</p>
+          <p className="mb-2 text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.12em] text-[color:var(--fg-3)]">Preferences</p>
           <div className={card}>
             {row("Show the welcome again", "Replays the quick start and the first-swap hint.", <button type="button" className={btn} onClick={() => { clear("notice", "coach"); force((n) => n + 1); }}>Show</button>)}
             {row("Reset starting projects", "Brings back the two starting projects. Unsaved edits in them are lost.", <button type="button" className={btn} onClick={() => clear("projects")}>Reset</button>)}

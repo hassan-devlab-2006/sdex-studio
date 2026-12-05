@@ -78,53 +78,53 @@ export function PricingScreen({ onClose }: { onClose: () => void }) {
     else onClose();
   };
   return (
-    <div ref={ref} tabIndex={-1} role="dialog" aria-label="Pricing" data-testid="pricing" className="fixed inset-0 z-[130] flex flex-col bg-[#141415] text-[#f2f2f4] outline-none">
-      <header className="flex h-14 flex-none items-center justify-between border-b border-[#2b2b30] bg-[#161618] px-5">
+    <div ref={ref} tabIndex={-1} role="dialog" aria-label="Pricing" data-testid="pricing" className="fixed inset-0 z-[130] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)] outline-none">
+      <header className="flex h-14 flex-none items-center justify-between border-b border-[color:var(--line-1)] bg-[var(--bg-1)] px-5">
         <div className="flex items-center gap-2"><Logo /></div>
-        <button type="button" onClick={onClose} aria-label="Close pricing" className="flex h-[28px] items-center gap-1.5 rounded-[7px] border border-[#24242b] px-2.5 text-[11.5px] text-[#c9c9d2] hover:border-[#3a3a46]"><Icon name="close" size={12} />Close</button>
+        <button type="button" onClick={onClose} aria-label="Close pricing" className="flex h-[28px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]"><Icon name="close" size={12} />Close</button>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-16 pt-10 sm:px-5 sm:pt-12">
         <div className="mx-auto max-w-[1040px]">
           <div className="text-center">
-            <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#5eead4]">Pricing</div>
+            <div className="text-[length:var(--text-sm)] font-medium uppercase tracking-[0.14em] text-[color:var(--accent)]">Pricing</div>
             <h1 className="mt-3 text-[28px] font-semibold tracking-[-0.025em] sm:text-[34px]">Simple plans. Start free.</h1>
-            <p className="mx-auto mt-3 max-w-[520px] text-[14px] leading-relaxed text-[#9a9aa6]">Compose interfaces from real product UIs, edit them visually, and export working code. Pick the plan that fits how you build.</p>
+            <p className="mx-auto mt-3 max-w-[520px] text-[length:var(--text-xl)] leading-relaxed text-[color:var(--fg-3)]">Compose interfaces from real product UIs, edit them visually, and export working code. Pick the plan that fits how you build.</p>
           </div>
           <div className="mt-10 grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
             {TIERS.map((t) => (
-              <div key={t.id} className={`relative flex flex-col rounded-[14px] border p-6 ${t.hot ? "border-[#5eead4]/60 bg-[#1c2021]" : "border-[#2b2b30] bg-[#19191c]"}`}>
-                {t.hot && <span className="absolute -top-2.5 left-6 rounded-full bg-[#5eead4] px-2.5 py-[2px] text-[10px] font-semibold text-[#142e2a]">Most popular</span>}
-                <div className="text-[13px] font-medium text-[#c9c9d2]">{t.name}</div>
-                <div className="mt-3 flex items-baseline gap-2"><span className="text-[38px] font-semibold tracking-[-0.03em]">{t.price}</span><span className="text-[12px] text-[#8e8e9a]">{t.per}</span></div>
-                <p className="mt-2 min-h-[40px] text-[12.5px] leading-snug text-[#9a9aa6]">{t.blurb}</p>
-                <button type="button" onClick={() => pick(t)} className={`mt-4 h-[38px] rounded-[9px] text-[13px] font-medium ${t.hot ? "bg-[#f2f2f4] text-[#18181a] hover:bg-white" : "border border-[#2a2a33] text-[#e4e4ea] hover:border-[#3a3a46]"}`}>{t.cta}</button>
-                <ul className="mt-5 space-y-2.5 border-t border-[#2b2b30] pt-5">
+              <div key={t.id} className={`relative flex flex-col rounded-[var(--radius-lg)] border p-6 ${t.hot ? "border-[color:var(--accent)]/60 bg-[#1c2021]" : "border-[color:var(--line-1)] bg-[var(--bg-2)]"}`}>
+                {t.hot && <span className="absolute -top-2.5 left-6 rounded-full bg-[var(--accent)] px-2.5 py-[2px] text-[length:var(--text-xs)] font-semibold text-[#142e2a]">Most popular</span>}
+                <div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-2)]">{t.name}</div>
+                <div className="mt-3 flex items-baseline gap-2"><span className="text-[38px] font-semibold tracking-[-0.03em]">{t.price}</span><span className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">{t.per}</span></div>
+                <p className="mt-2 min-h-[40px] text-[length:var(--text-md)] leading-snug text-[color:var(--fg-3)]">{t.blurb}</p>
+                <button type="button" onClick={() => pick(t)} className={`mt-4 h-[38px] rounded-[var(--radius-md)] text-[length:var(--text-md)] font-medium ${t.hot ? "bg-[var(--fg-1)] text-[color:var(--bg-0)] hover:bg-white" : "border border-[#2a2a33] text-[#e4e4ea] hover:border-[color:var(--line-2)]"}`}>{t.cta}</button>
+                <ul className="mt-5 space-y-2.5 border-t border-[color:var(--line-1)] pt-5">
                   {t.feats.map((f) => (
-                    <li key={f} className="flex gap-2.5 text-[12.5px] leading-snug text-[#d0d0d8]"><span className="mt-[2px] flex-none text-[#5eead4]"><Icon name="check" size={13} /></span>{f}</li>
+                    <li key={f} className="flex gap-2.5 text-[length:var(--text-md)] leading-snug text-[#d0d0d8]"><span className="mt-[2px] flex-none text-[color:var(--accent)]"><Icon name="check" size={13} /></span>{f}</li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
-          {note && <p role="status" className="mt-4 text-center text-[12.5px] text-[#9a9aa6]">{note}</p>}
-          <p className="mt-4 text-center text-[11.5px] text-[#7c7c88]">* Fair-use limits apply. Prices are shown for planning. Payments are not switched on yet.</p>
+          {note && <p role="status" className="mt-4 text-center text-[length:var(--text-md)] text-[color:var(--fg-3)]">{note}</p>}
+          <p className="mt-4 text-center text-[length:var(--text-sm)] text-[#7c7c88]">* Fair-use limits apply. Prices are shown for planning. Payments are not switched on yet.</p>
 
-          <h2 className="mt-14 text-[18px] font-semibold tracking-[-0.01em]">Compare plans</h2>
-          <div className="mt-4 overflow-x-auto rounded-[12px] border border-[#2b2b30]">
-            <table className="w-full min-w-[520px] border-collapse text-left text-[12.5px]">
-              <thead><tr className="bg-[#19191c] text-[#9a9aa6]"><th className="px-4 py-3 font-medium">Feature</th><th className="px-4 py-3 font-medium">Free</th><th className="px-4 py-3 font-medium text-[#5eead4]">Pro</th><th className="px-4 py-3 font-medium">Business</th></tr></thead>
+          <h2 className="mt-14 text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em]">Compare plans</h2>
+          <div className="mt-4 overflow-x-auto rounded-[var(--radius-lg)] border border-[color:var(--line-1)]">
+            <table className="w-full min-w-[520px] border-collapse text-left text-[length:var(--text-md)]">
+              <thead><tr className="bg-[var(--bg-2)] text-[color:var(--fg-3)]"><th className="px-4 py-3 font-medium">Feature</th><th className="px-4 py-3 font-medium">Free</th><th className="px-4 py-3 font-medium text-[color:var(--accent)]">Pro</th><th className="px-4 py-3 font-medium">Business</th></tr></thead>
               <tbody>
                 {ROWS.map((r) => (
-                  <tr key={r[0]} className="border-t border-[#2b2b30]"><td className="px-4 py-3 text-[#d0d0d8]">{r[0]}</td><td className="px-4 py-3 text-[#9a9aa6]">{r[1]}</td><td className="px-4 py-3 text-[#e4e4ea]">{r[2]}</td><td className="px-4 py-3 text-[#9a9aa6]">{r[3]}</td></tr>
+                  <tr key={r[0]} className="border-t border-[color:var(--line-1)]"><td className="px-4 py-3 text-[#d0d0d8]">{r[0]}</td><td className="px-4 py-3 text-[color:var(--fg-3)]">{r[1]}</td><td className="px-4 py-3 text-[#e4e4ea]">{r[2]}</td><td className="px-4 py-3 text-[color:var(--fg-3)]">{r[3]}</td></tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <h2 className="mt-14 text-[18px] font-semibold tracking-[-0.01em]">Questions</h2>
+          <h2 className="mt-14 text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em]">Questions</h2>
           <div className="mt-4 grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
             {FAQ.map(([q, a]) => (
-              <div key={q} className="rounded-[12px] border border-[#2b2b30] bg-[#19191c] p-4"><div className="text-[13px] font-medium text-[#f2f2f4]">{q}</div><p className="mt-1.5 text-[12.5px] leading-relaxed text-[#9a9aa6]">{a}</p></div>
+              <div key={q} className="rounded-[var(--radius-lg)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-4"><div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{q}</div><p className="mt-1.5 text-[length:var(--text-md)] leading-relaxed text-[color:var(--fg-3)]">{a}</p></div>
             ))}
           </div>
         </div>

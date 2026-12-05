@@ -1,9 +1,13 @@
-import puppeteer from 'puppeteer-core';
-const sl=(ms)=>new Promise(r=>setTimeout(r,ms));
-const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
-const p = await b.newPage(); await p.setViewport({ width: 1440, height: 900 });
-await p.goto(process.env.BASE||'http://localhost:3100',{waitUntil:'domcontentloaded'}); await sl(2500);
-await p.evaluate(()=>{const t=[...document.querySelectorAll('button')].find(e=>/start building/i.test(e.textContent||''));t&&t.click()}); await sl(1500);
-console.log(await p.evaluate(()=>[...document.querySelectorAll('button,[role=button]')].filter(e=>e.offsetParent).map(e=>(e.textContent||'').trim().slice(0,30)).filter(Boolean).slice(0,40).join(' | ')));
-await p.screenshot({path:'/downloads/probe1.png'});
+import pptr from 'puppeteer-core';
+const b = await pptr.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage(); await p.setViewport({ width: 1440, height: 950 });
+await p.goto('http://localhost:3000/', { waitUntil: 'networkidle2' });
+await new Promise(r => setTimeout(r, 4000));
+const out = await p.evaluate(() => {
+  const btns = [...document.querySelectorAll('button')].filter(e => /export|save changes/i.test(e.innerText || ''));
+  return btns.map(e => { const cs = getComputedStyle(e); return { text: (e.innerText||'').trim(), cls: e.className.slice(0, 160), color: cs.color, bg: cs.backgroundColor, childColor: e.firstElementChild ? getComputedStyle(e.firstElementChild).color : null }; });
+});
+console.log(JSON.stringify(out, null, 1).slice(0, 1200));
+const root = await p.evaluate(() => { const cs = getComputedStyle(document.documentElement); return { bg0: cs.getPropertyValue('--bg-0'), fg1: cs.getPropertyValue('--fg-1'), line1: cs.getPropertyValue('--line-1') }; });
+console.log('vars', JSON.stringify(root));
 await b.close();
