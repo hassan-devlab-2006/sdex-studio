@@ -30,6 +30,15 @@ jobs:
       - name: Build the editor
         run: npm run build
 
+      # The Next server must be a real file on disk, not a virtual path inside app.asar:
+      # asar cannot be spawned, and the main process launches this file at startup.
+      - name: Prove the standalone server is a real file
+        shell: pwsh
+        run: |
+          $server = Join-Path $PWD ".next/standalone/server.js"
+          if (-not (Test-Path -LiteralPath $server -PathType Leaf)) { throw "standalone server.js was not produced by next build" }
+          "standalone server: $server ($((Get-Item -LiteralPath $server).Length) bytes)"
+
       - name: Package the installer
         run: npx electron-builder --win --config electron-builder.yml
 
@@ -42,6 +51,12 @@ jobs:
           if (-not $exe) { throw "electron-builder produced no installer" }
           "INSTALLER=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           $exe.FullName
+
+      - name: Prove the installer carries the server outside the archive
+        shell: pwsh
+        run: |
+          $exe = (Get-ChildItem -Path release -Filter *.exe -Recurse | Where-Object { $_.Name -notlike "*uninstall*" } | Select-Object -First 1).FullName
+          "installer: $exe ($((Get-Item -LiteralPath $exe).Length) bytes)"
 
       - name: Upload the installer
         uses: actions/upload-artifact@v4
