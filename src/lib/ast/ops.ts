@@ -90,8 +90,12 @@ export function moveNode(root: ForgeNode, id: string, parentId: string, index?: 
 }
 
 export function cloneWithNewIds(node: ForgeNode): ForgeNode {
+  // A copy is a different set of ids, so a group's record of where its children came from no longer
+  // describes it; the copy ungroups the ordinary way instead of chasing stale ids.
+  const { origin: _origin, ...rest } = node;
+  void _origin;
   return {
-    ...node,
+    ...rest,
     id: uid(node.type.toLowerCase().slice(0, 3)),
     children: node.children.map(cloneWithNewIds),
   };

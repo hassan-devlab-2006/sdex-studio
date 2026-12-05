@@ -68,6 +68,9 @@ export function groupNodes(root: ForgeNode, ids: string[], newId: () => string):
     props: {},
     style,
     children: inOrder,
+    // Remember the slots the children came from. Grouped blocks do not have to be neighbours, so
+    // the group's own index is not enough to put them back where they were.
+    origin: { parentId: parent.id, order },
   };
 
   let ast = root;
@@ -76,7 +79,14 @@ export function groupNodes(root: ForgeNode, ids: string[], newId: () => string):
   return { ast, groupId: group.id, count: inOrder.length };
 }
 
-/** Puts a group's children back where the group was, in order, each one keeping its own styles. */
+/**
+ * Puts a group's children back where the group was, in order, each one keeping its own styles.
+ *
+ * When the group carries the sibling order it was made from, each child goes back into its own
+ * slot, so grouping two blocks that were not neighbours is undone exactly rather than collapsing
+ * them together. A group with no record (or one moved into a different container since) falls back
+ * to dropping the children in at the group's index, in their current order.
+ */
 export function ungroupNode(root: ForgeNode, id: string): UngroupResult {
   const node = findNode(root, id);
   if (!node) return { error: "That block is not on the page." };
@@ -86,9 +96,23 @@ export function ungroupNode(root: ForgeNode, id: string): UngroupResult {
 
   const index = siblingIndex(root, id);
   const childIds = node.children.map((child) => child.id);
+  const order = node.origin && node.origin.parentId === parent.id ? node.origin.order : null;
+  const rank = (childId: string) => {
+    const at = order ? order.indexOf(childId) : -1;
+    return at < 0 ? Number.POSITIVE_INFINITY : at;
+  };
+
   let ast = removeNode(root, id);
   node.children.forEach((child, offset) => {
-    ast = insertChild(ast, parent.id, child, index + offset);
+    let at = index + offset;
+    if (order) {
+      // Land before the first sibling that used to sit after this child.
+      const siblings = findNode(ast, parent.id)?.children ?? [];
+      const mine = rank(child.id);
+      const before = siblings.findIndex((sibling) => sibling.id !== child.id && rank(sibling.id) > mine);
+      at = before >= 0 ? before : siblings.length;
+    }
+    ast = insertChild(ast, parent.id, child, at);
   });
   return { ast, childIds, parentId: parent.id };
 }

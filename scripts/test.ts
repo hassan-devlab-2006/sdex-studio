@@ -3,7 +3,8 @@ import { TEMPLATE_CATALOG } from "../src/lib/ast/templates/catalog";
 import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
 import { sanitizeNode, validateNode, safeImageSrc } from "../src/lib/ast/validate";
 import { generateProjectFiles } from "../src/lib/codegen/react";
-import { countNodes } from "../src/lib/ast/ops";
+import { countNodes, findNode } from "../src/lib/ast/ops";
+import { groupNodes, ungroupNode } from "../src/lib/ast/group";
 import { hashSecret, checkSecret } from "../src/lib/server/store";
 import type { ForgeNode } from "../src/lib/ast/types";
 
@@ -54,6 +55,33 @@ await t("multi-screen templates export one route per screen with links", async (
   const pages = files.filter((f) => /^app\/(.+\/)?page\.tsx$/.test(f.path));
   assert.ok(pages.length >= 5);
   assert.ok(pages.some((f) => f.content.includes("next/link")));
+});
+t("grouping two blocks that are not neighbours is undone into their own slots", () => {
+  const leaf = (id: string): ForgeNode => ({ id, type: "Text", name: id, props: { text: id }, style: {}, children: [] });
+  const page: ForgeNode = { id: "page", type: "Page", name: "Page", props: {}, style: {}, children: ["a", "b", "c", "d", "e"].map(leaf) };
+
+  const grouped = groupNodes(page, ["b", "d"], () => "grp_1");
+  if ("error" in grouped) assert.fail(grouped.error);
+  // The group takes the first slot; the blocks that sat between them keep their relative order.
+  assert.deepEqual(grouped.ast.children.map((c) => c.id), ["a", "grp_1", "c", "e"]);
+  assert.deepEqual(findNode(grouped.ast, "grp_1")!.children.map((c) => c.id), ["b", "d"]);
+
+  const back = ungroupNode(grouped.ast, "grp_1");
+  if ("error" in back) assert.fail(back.error);
+  assert.deepEqual(back.ast.children.map((c) => c.id), ["a", "b", "c", "d", "e"]);
+
+  // The record of those slots is part of the document, so it survives a save and a reload.
+  const safe = sanitizeNode(grouped.ast)!;
+  assert.deepEqual(findNode(safe, "grp_1")!.origin, { parentId: "page", order: ["a", "b", "c", "d", "e"] });
+  const afterSave = ungroupNode(safe, "grp_1");
+  if ("error" in afterSave) assert.fail(afterSave.error);
+  assert.deepEqual(afterSave.ast.children.map((c) => c.id), ["a", "b", "c", "d", "e"]);
+
+  // A group with no record (or one dragged somewhere else) still ungroups, in its own order.
+  const orphan = { ...grouped.ast, children: grouped.ast.children.map((c) => (c.id === "grp_1" ? { ...c, origin: undefined } : c)) };
+  const plain = ungroupNode(orphan, "grp_1");
+  if ("error" in plain) assert.fail(plain.error);
+  assert.deepEqual(plain.ast.children.map((c) => c.id), ["a", "b", "d", "c", "e"]);
 });
 t("API keys are hashed, verify, and reject wrong keys", () => {
   const cred = hashSecret("forge_sk_example");

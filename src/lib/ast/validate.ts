@@ -113,6 +113,18 @@ export function sanitizeNode(node: ForgeNode, depth = 0, counter = { count: 0 })
     if (clean) children.push(clean);
   }
 
+  // A group's record of the slots its children came from is part of the document: ids only, so it
+  // gets the same treatment as an id and nothing free-form comes back from a saved file.
+  let origin: ForgeNode["origin"];
+  const rawOrigin = node.origin as ForgeNode["origin"] | undefined;
+  if (rawOrigin && typeof rawOrigin === "object" && typeof rawOrigin.parentId === "string" && Array.isArray(rawOrigin.order)) {
+    const order = rawOrigin.order
+      .filter((id): id is string => typeof id === "string" && id.length > 0)
+      .slice(0, LIMITS.maxChildren)
+      .map((id) => clip(id, 80));
+    if (order.length) origin = { parentId: clip(rawOrigin.parentId, 80), order };
+  }
+
   return {
     id: clip(String(node.id ?? ""), 80) || `n_${counter.count}`,
     type: node.type,
@@ -120,6 +132,7 @@ export function sanitizeNode(node: ForgeNode, depth = 0, counter = { count: 0 })
     props,
     style,
     children,
+    ...(origin ? { origin } : {}),
   };
 }
 
