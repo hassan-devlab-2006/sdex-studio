@@ -15,7 +15,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type StreamEvent, type ToolCall, type WireMessage } from "@/lib/agent/provider";
-import { READ_TOOLS, runRead, type ToolContext } from "@/lib/agent/tools";
+import { buildContext, READ_TOOLS, runRead, type ToolContext } from "@/lib/agent/tools";
 import { WRITE_TOOLS, runWrite } from "@/lib/agent/writeTools";
 import { useSelectionIds } from "@/lib/editor/selectionStore";
 import { clearKey, connectIfSaved, saveKey, serverProvider, PROVIDERS } from "@/lib/agent/remote";
@@ -222,7 +222,17 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
         await active.stream(
           {
             messages: wire,
-            context: { ...context, selection, selectionNodes: describeNodes(selection) },
+            context: {
+              ...context,
+              selection,
+              selectionNodes: describeNodes(selection),
+              // Built fresh each step: after a write the tree the model should see is the new one.
+              // Over the budget, buildContext sends the outline and says so instead of the whole tree.
+              ...(() => {
+                const built = buildContext(toolContext(), `${window.innerWidth}x${window.innerHeight}`);
+                return { tree: built.text, treeMode: built.mode, treeTokens: built.tokens };
+              })(),
+            },
             tools: [...READ_TOOLS, ...WRITE_TOOLS],
             signal: controller.signal,
           },

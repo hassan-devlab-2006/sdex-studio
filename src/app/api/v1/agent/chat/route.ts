@@ -28,7 +28,11 @@ type SelectionNode = { id: string; type: string; name: string; path?: string; te
 
 const WRITE_NAMES = new Set(["edit_content", "set_style", "insert_component", "delete_elements", "duplicate_elements", "move_elements", "create_page", "rename_page", "delete_page", "show_page"]);
 
-function systemPrompt(context: { projectName?: string; page?: string; selection?: string[]; selectionNodes?: SelectionNode[] } | undefined, withTools: boolean, withWrites = false): string {
+function systemPrompt(
+  context: { projectName?: string; page?: string; selection?: string[]; selectionNodes?: SelectionNode[]; tree?: string } | undefined,
+  withTools: boolean,
+  withWrites = false,
+): string {
   const picked = context?.selectionNodes ?? [];
   const list = picked.length
     ? ` The selection is: ${picked
@@ -54,6 +58,7 @@ function systemPrompt(context: { projectName?: string; page?: string; selection?
     "Write plain sentences: no markdown headings, no asterisks, no bullet markers. The pane shows your text as it is typed.",
     "When the person asks about the selection, name the blocks you were told about above instead of saying you cannot see them.",
     where,
+    context?.tree ? `The document as it stands:\n${context.tree}` : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -88,7 +93,7 @@ export async function POST(req: Request) {
   const saved = await readAgentKey(session);
   if (!saved) return Response.json({ error: "No model is connected yet. Your message stays here until one is." }, { status: 409 });
 
-  const context = (body?.context ?? undefined) as { projectName?: string; page?: string; selection?: string[] } | undefined;
+  const context = (body?.context ?? undefined) as { projectName?: string; page?: string; selection?: string[]; tree?: string } | undefined;
   const recent = messages.slice(-MAX_TURNS);
   const system = systemPrompt(context, tools.length > 0, tools.some((t) => WRITE_NAMES.has(t.name)));
 
