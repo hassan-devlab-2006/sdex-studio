@@ -377,4 +377,20 @@ await t("a run with a project cannot start a second one or write into another", 
   assert.equal(allowed.ok, true);
 });
 
+// A screen name is what a person reads in navigation, so case does not make a second screen:
+// "features" next to "Features" is a dead route that shows up nowhere and ships broken.
+await t("create_page refuses a name that matches an existing screen in any case", () => {
+  const { ctx, state } = noopFixture();
+  const before = state.commits;
+  const dup = runWrite("create_page", { name: "about" }, ctx);
+  assert.equal(dup.ok, false);
+  assert.match(String(dup.error), /About/, "the error names the screen that already exists");
+  const upper = runWrite("create_page", { name: "CONTACT" }, ctx);
+  assert.equal(upper.ok, false);
+  assert.equal(state.commits, before, "a refused page must not commit");
+  const fresh = runWrite("create_page", { name: "Pricing" }, ctx);
+  assert.ok(fresh.ok, "a name nobody has used still makes a screen");
+  assert.ok(state.ast.children.some((c) => c.props?.view === "Pricing"));
+});
+
 console.log(`\n${passed} checks passed`);
