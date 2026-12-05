@@ -231,6 +231,29 @@ export function Canvas({
    */
   const dragging = useSyncExternalStore(dragStore.subscribe, isDragging, isDragging);
   const dropTarget = useSyncExternalStore(dragStore.subscribe, readDropTarget, readDropTarget);
+  /**
+   * The insertion line is moved by writing its position straight to the element, not through state:
+   * a pointer move must not cost a React render. One line at the exact cursor height replaces the
+   * three-zone highlight, which used to jump between above, inside and below.
+   */
+  const insertLine = useRef<HTMLDivElement>(null);
+  useEffect(
+    () =>
+      dragStore.subscribe(() => {
+        const el = insertLine.current;
+        if (!el) return;
+        const { drag, pointer } = dragStore.get();
+        if (!drag || !pointer) {
+          el.style.opacity = "0";
+          return;
+        }
+        el.style.opacity = "1";
+        el.style.left = `${Math.round(pointer.left)}px`;
+        el.style.top = `${Math.round(pointer.y)}px`;
+        el.style.width = `${Math.round(pointer.width)}px`;
+      }),
+    [],
+  );
   const [marquee, setMarquee] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   /** Set once a marquee actually moved, so the click that ends it does not select a single block over the top. */
   const marqueeMoved = useRef(false);
@@ -299,6 +322,7 @@ export function Canvas({
   return (
     <main className="relative flex min-w-0 flex-1 flex-col bg-[#151516]">
       <style dangerouslySetInnerHTML={{ __html: previewResponsiveCss() }} />
+      <div ref={insertLine} aria-hidden data-testid="insert-line" className="pointer-events-none fixed z-[70] h-[2px] rounded-full bg-[#5eead4] opacity-0 shadow-[0_0_0_1px_rgba(0,0,0,0.55)]" />
       <div
         className="pointer-events-none absolute inset-0 opacity-60"
         style={{
@@ -394,7 +418,12 @@ export function Canvas({
               </div>
 
               <div
-                onDragOver={(event) => event.preventDefault()}
+                onDragOver={(event) => {
+                  event.preventDefault();
+                  // Over the frame itself there is no block to insert beside: the line still follows the cursor.
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  dragStore.over(null, { x: event.clientX, y: event.clientY, left: rect.left, width: rect.width });
+                }}
                 onDrop={(event) => {
                   event.preventDefault();
                   onFrameDrop(project.id, event.dataTransfer);

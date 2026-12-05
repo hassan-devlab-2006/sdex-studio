@@ -72,7 +72,7 @@ export type PreviewHandlers = {
   selectedIds?: string[];
   onSelect: (id: string, additive?: boolean) => void;
   onNodeDragStart: (id: string) => void;
-  onNodeDragOver: (id: string, shiftKey: boolean, place: Place) => void;
+  onNodeDragOver: (id: string, shiftKey: boolean, place: Place, pointer: { x: number; y: number; left: number; width: number }) => void;
   onNodeDrop: (id: string, shiftKey: boolean, dataTransfer: DataTransfer, place: Place) => void;
   onDragEnd: () => void;
 };
@@ -204,7 +204,13 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
       if (node.type === "Page") return;
       event.preventDefault();
       event.stopPropagation();
-      handlers.onNodeDragOver(node.id, event.shiftKey, placeFor(event, canContain(node.type)));
+      const rect = event.currentTarget.getBoundingClientRect();
+      handlers.onNodeDragOver(node.id, event.shiftKey, placeFor(event, canContain(node.type)), {
+        x: event.clientX,
+        y: event.clientY,
+        left: rect.left,
+        width: rect.width,
+      });
     },
     onDrop: (event: DragEvent<Element>) => {
       if (node.type === "Page") return;

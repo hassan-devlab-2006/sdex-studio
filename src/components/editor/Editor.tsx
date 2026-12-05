@@ -918,7 +918,7 @@ export default function Editor() {
         setSelection(next.length ? { projectId, nodeId: next[next.length - 1] } : null);
       },
       onNodeDragStart: (nodeId) => dragStore.begin({ projectId, nodeId }),
-      onNodeDragOver: (nodeId, _s, place) => dragStore.over({ projectId, nodeId, place }),
+      onNodeDragOver: (nodeId, _s, place, pointer) => dragStore.over({ projectId, nodeId, place }, pointer),
       onNodeDrop: (nodeId, shiftKey, dataTransfer, place) => dropOnNode(projectId, nodeId, shiftKey, dataTransfer, place),
       onDragEnd: () => dragStore.end(),
     };

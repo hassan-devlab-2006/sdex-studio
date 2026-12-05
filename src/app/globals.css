@@ -160,14 +160,7 @@ input[type="color"]::-webkit-color-swatch {
   outline-offset: -2px;
   background: rgba(94, 234, 212, 0.1) !important;
 }
-.forge-canvas-root [data-drop="before"],
-.forge-canvas-root [data-drop="before"]:hover {
-  box-shadow: inset 0 4px 0 0 #5eead4, 0 -2px 0 0 #5eead4 !important;
-}
-.forge-canvas-root [data-drop="after"],
-.forge-canvas-root [data-drop="after"]:hover {
-  box-shadow: inset 0 -4px 0 0 #5eead4, 0 2px 0 0 #5eead4 !important;
-}
+/* Where a block will land is drawn as one insertion line at the cursor, not as a per-block edge. */
 
 .forge-canvas-root input,
 .forge-canvas-root button {

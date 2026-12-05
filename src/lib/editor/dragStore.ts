@@ -11,10 +11,12 @@
 export type DropPlace = "before" | "inside" | "after";
 export type DraggedNode = { projectId: string; nodeId: string };
 export type DropTarget = { projectId: string; nodeId: string; place?: DropPlace };
+/** Where the pointer is, in viewport coordinates, plus the width of whatever it is over. */
+export type DropPointer = { x: number; y: number; left: number; width: number };
 
-type DragState = { drag: DraggedNode | null; drop: DropTarget | null };
+type DragState = { drag: DraggedNode | null; drop: DropTarget | null; pointer: DropPointer | null };
 
-const idle: DragState = { drag: null, drop: null };
+const idle: DragState = { drag: null, drop: null, pointer: null };
 
 let state: DragState = idle;
 const listeners = new Set<() => void>();
@@ -38,16 +40,22 @@ export const dragStore = {
   begin(drag: DraggedNode) {
     const cur = state.drag;
     if (cur && cur.projectId === drag.projectId && cur.nodeId === drag.nodeId) return;
-    publish({ drag, drop: null });
+    publish({ drag, drop: null, pointer: null });
   },
-  /** Called on every dragOver: a move over the block and edge already marked publishes nothing. */
-  over(drop: DropTarget) {
+  /**
+   * Called on every dragOver. The pointer position is published on every move so the insertion line
+   * can follow the cursor; the drop target only gets a new object when the block or the edge under
+   * the pointer actually changed, so subscribers that draw the highlight do not re-render on a move.
+   */
+  over(drop: DropTarget | null, pointer: DropPointer | null) {
     const cur = state.drop;
-    if (cur && cur.projectId === drop.projectId && cur.nodeId === drop.nodeId && cur.place === drop.place) return;
-    publish({ drag: state.drag, drop });
+    const same =
+      (cur === null && drop === null) ||
+      (cur !== null && drop !== null && cur.projectId === drop.projectId && cur.nodeId === drop.nodeId && cur.place === drop.place);
+    publish({ drag: state.drag, drop: same ? cur : drop, pointer });
   },
   end() {
-    if (state.drag === null && state.drop === null) return;
+    if (state.drag === null && state.drop === null && state.pointer === null) return;
     publish(idle);
   },
 };
@@ -59,4 +67,5 @@ export const dragStore = {
 export const dropNodeId = () => state.drop?.nodeId ?? null;
 export const dropPlace = () => state.drop?.place ?? null;
 export const dropTarget = () => state.drop;
+export const dragPointer = () => state.pointer;
 export const isDragging = () => state.drag !== null;
