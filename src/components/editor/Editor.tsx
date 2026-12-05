@@ -17,12 +17,14 @@ import {
   cloneWithNewIds,
   findNode,
   findParent,
+  flatten,
   insertAfter,
   insertBefore,
   insertChild,
   siblingIndex,
   moveSibling,
   moveNode,
+  moveNodes,
   removeNode,
   updateNode,
   recolorAll,
@@ -580,6 +582,52 @@ export default function Editor() {
 
     const jsonPayload = dataTransfer.getData("application/x-forge-json");
 
+    // Dragging a multi-selection moves every selected block, in the order they sit in the document,
+    // as one change so a single undo puts them all back.
+    const draggedIds = drag && drag.ids && drag.ids.length > 1 ? drag.ids : null;
+    if (drag && draggedIds && !presetId && !jsonPayload && mode === "move" && drag.projectId === projectId) {
+      const project = targetProject;
+      const documentOrder = flatten(project.ast).map(({ node }) => node.id);
+      const dragged = draggedIds
+        .map((id) => findNode(project.ast, id))
+        .filter((node): node is ForgeNode => Boolean(node))
+        .sort((a, b) => documentOrder.indexOf(a.id) - documentOrder.indexOf(b.id));
+      if (!dragged.length) return;
+      // Dropping a block into itself, or into one of the blocks coming with it, is not a move.
+      if (draggedIds.includes(nodeId) || dragged.some((node) => findNode(node, nodeId))) {
+        dragStore.end();
+        return;
+      }
+      const targetParent = targetNode.type === "Page" ? null : findParent(project.ast, targetNode.id);
+      const parentId = place === "inside" && canContain(targetNode.type) ? targetNode.id : targetParent?.id ?? project.ast.id;
+      const siblings = findNode(project.ast, parentId)?.children ?? [];
+      const targetIndex = siblings.findIndex((child) => child.id === targetNode.id);
+      const refId =
+        place === "before" && targetNode.type !== "Page"
+          ? targetNode.id
+          : place === "after" && targetNode.type !== "Page"
+            ? siblings[targetIndex + 1]?.id ?? null
+            : place === "inside" && canContain(targetNode.type)
+              ? null
+              : siblings[targetIndex + 1]?.id ?? null;
+
+      let ast = project.ast;
+      for (const node of dragged) ast = removeNode(ast, node.id);
+      const after = findNode(ast, parentId)?.children ?? [];
+      const at = refId ? after.findIndex((child) => child.id === refId) : after.length;
+      dragged.forEach((node, offset) => {
+        ast = insertChild(ast, parentId, node, (at < 0 ? after.length : at) + offset);
+      });
+      commit(projects.map((p) => (p.id === project.id ? { ...p, ast } : p)));
+      const first = dragged[0];
+      setSelection({ projectId: project.id, nodeId: first.id });
+      setMulti(draggedIds);
+      setActiveProjectId(project.id);
+      dragStore.end();
+      flash(`Moved ${dragged.length} blocks to ${project.name}`);
+      return;
+    }
+
     if (!presetId && !jsonPayload && drag && mode === "swap" && !shiftKey) {
       const sp = projects.find((p) => p.id === drag.projectId);
       const sn = sp ? findNode(sp.ast, drag.nodeId) : null;
@@ -981,7 +1029,13 @@ export default function Editor() {
         setMulti(next);
         setSelection(next.length ? { projectId, nodeId: next[next.length - 1] } : null);
       },
-      onNodeDragStart: (nodeId) => dragStore.begin({ projectId, nodeId }),
+      onNodeDragStart: (nodeId) => {
+        // Grabbing a block that is part of a multi-selection drags the whole selection; grabbing
+        // anything else drags just that block, exactly as before.
+        const inSelection =
+          selection?.projectId === projectId && multi.length > 1 && (multi.includes(nodeId) || selection.nodeId === nodeId);
+        dragStore.begin({ projectId, nodeId, ids: inSelection ? Array.from(new Set([selection.nodeId, ...multi])) : [nodeId] });
+      },
       onNodeDragOver: (nodeId, _s, place, pointer) => dragStore.over({ projectId, nodeId, place }, pointer),
       onNodeDrop: (nodeId, shiftKey, dataTransfer, place) => dropOnNode(projectId, nodeId, shiftKey, dataTransfer, place),
       onDragEnd: () => dragStore.end(),

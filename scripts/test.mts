@@ -3,7 +3,7 @@ import { TEMPLATE_CATALOG } from "../src/lib/ast/templates/catalog";
 import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
 import { sanitizeNode, validateNode, safeImageSrc } from "../src/lib/ast/validate";
 import { generateProjectFiles } from "../src/lib/codegen/react";
-import { countNodes, findNode } from "../src/lib/ast/ops";
+import { countNodes, findNode, moveNodes } from "../src/lib/ast/ops";
 import { groupNodes, ungroupNode } from "../src/lib/ast/group";
 import { hashSecret, checkSecret } from "../src/lib/server/store";
 import type { ForgeNode } from "../src/lib/ast/types";
@@ -91,6 +91,27 @@ await t("grouping two blocks that are not neighbours is undone into their own sl
   if ("error" in plain) assert.fail(plain.error);
   assert.deepEqual(plain.ast.children.map((c) => c.id), ["a", "b", "d", "c", "e"]);
 });
+await t("moving a selection takes all of it, in document order, in one change", () => {
+  const leaf = (id: string): ForgeNode => ({ id, type: "Text", name: id, props: { text: id }, style: {}, children: [] });
+  const box = (id: string, children: ForgeNode[]): ForgeNode => ({ id, type: "Box", name: id, props: {}, style: {}, children });
+  const page: ForgeNode = { id: "page", type: "Page", name: "Page", props: {}, style: {}, children: [box("left", ["a", "b", "c"].map(leaf)), box("right", ["x"].map(leaf))] };
+  const ids = (node: ForgeNode) => node.children.map((c) => c.id);
+
+  // Selected in the order the clicks happened, not the order on the page: the move still keeps the
+  // page's order.
+  const moved = moveNodes(page, ["c", "a"], "right", 0);
+  assert.deepEqual(ids(findNode(moved, "left")!), ["b"]);
+  assert.deepEqual(ids(findNode(moved, "right")!), ["a", "c", "x"]);
+
+  // The same parent, a new index: both land together.
+  const reordered = moveNodes(page, ["a", "b"], "left", 1);
+  assert.deepEqual(ids(findNode(reordered, "left")!), ["c", "a", "b"]);
+
+  // A block cannot be moved inside itself or inside one of the blocks coming with it.
+  assert.equal(moveNodes(page, ["left"], "left", 0), page);
+  assert.equal(moveNodes(page, ["left", "a"], "a", 0), page);
+});
+
 await t("API keys are hashed, verify, and reject wrong keys", () => {
   const cred = hashSecret("forge_sk_example");
   assert.ok(!JSON.stringify(cred).includes("forge_sk_example"));

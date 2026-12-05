@@ -9,7 +9,11 @@
  */
 
 export type DropPlace = "before" | "inside" | "after";
-export type DraggedNode = { projectId: string; nodeId: string };
+/**
+ * What is being dragged. `ids` is the whole set when the block under the pointer is part of a
+ * multi-selection, so a drag can move every selected block; `nodeId` is always the one grabbed.
+ */
+export type DraggedNode = { projectId: string; nodeId: string; ids?: string[] };
 export type DropTarget = { projectId: string; nodeId: string; place?: DropPlace };
 /** Where the pointer is, in viewport coordinates, plus the width of whatever it is over. */
 export type DropPointer = { x: number; y: number; left: number; width: number };
