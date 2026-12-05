@@ -35,7 +35,7 @@ const ThemeSwatches = memo(
     return (
       <div className="mt-1.5 space-y-1">
         {fields.map((field) => (
-          <label key={field.key} className="flex h-[26px] items-center gap-2 rounded-[var(--radius-sm)] px-1 transition-colors duration-150 hover:bg-[var(--bg-3)]">
+          <label key={field.key} className="flex h-[26px] items-center gap-2 rounded-[var(--radius-sm)] px-1 transition-colors duration-[var(--motion-hover)] hover:bg-[var(--bg-3)]">
             <span className="relative block h-[16px] w-[16px] flex-none overflow-hidden rounded-[3px] border border-[var(--bg-hover)]" style={{ background: theme[field.key] }}>
               <input
                 type="color"
@@ -64,7 +64,7 @@ const ProjectColors = memo(
     return (
       <div className="mt-1.5 flex flex-wrap gap-1.5" data-testid="project-colors">
         {colors.map((color) => (
-          <label key={color} title={`${color} (change everywhere)`} className="relative block h-[22px] w-[22px] cursor-pointer overflow-hidden rounded-[var(--radius-sm)] border border-[var(--bg-hover)] transition-transform duration-150 hover:scale-[1.08]" style={{ background: color }}>
+          <label key={color} title={`${color} (change everywhere)`} className="relative block h-[22px] w-[22px] cursor-pointer overflow-hidden rounded-[var(--radius-sm)] border border-[var(--bg-hover)] transition-transform duration-[var(--motion-hover)] hover:scale-[1.08]" style={{ background: color }}>
             <input
               type="color"
               aria-label={`Change ${color} everywhere`}

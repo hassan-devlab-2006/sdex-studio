@@ -79,7 +79,7 @@ export function SelectionActionBar({
   const top = box.top - 30 < paneTop + 2 ? box.top + 2 : box.top - 30;
 
   const button =
-    "flex h-[22px] w-[22px] items-center justify-center rounded-[4px] text-[color:var(--fg-2)] transition-colors duration-150 hover:bg-[var(--bg-4)] hover:text-[color:var(--fg-1)] disabled:pointer-events-none disabled:opacity-25";
+    "flex h-[22px] w-[22px] items-center justify-center rounded-[4px] text-[color:var(--fg-2)] transition-colors duration-[var(--motion-hover)] hover:bg-[var(--bg-4)] hover:text-[color:var(--fg-1)] disabled:pointer-events-none disabled:opacity-25";
 
   return createPortal(
     <div

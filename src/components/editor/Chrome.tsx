@@ -144,7 +144,7 @@ export function Rail({
     card: onPricing,
   };
   return (
-    <nav aria-label="Workspace" className="flex w-[var(--rail-w)] min-w-[var(--rail-w)] flex-col border-r border-[color:var(--bg-4)] bg-[var(--bg-canvas)] px-2 py-3 transition-[width] duration-150">
+    <nav aria-label="Workspace" className="flex w-[var(--rail-w)] min-w-[var(--rail-w)] flex-col border-r border-[color:var(--bg-4)] bg-[var(--bg-canvas)] px-2 py-3 transition-[width] duration-[var(--motion-hover)]">
       {groups.map((g, gi) => (
         <div key={g.label} className={gi ? "mt-2 border-t border-[var(--bg-raised)] pt-2" : ""}>
           <div className={`px-1 pb-1 text-[8.5px] font-medium uppercase tracking-[0.14em] text-[color:var(--fg-4)] ${collapsed ? "sr-only" : ""}`}>{g.label}</div>

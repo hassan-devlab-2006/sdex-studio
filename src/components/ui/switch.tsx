@@ -7,10 +7,10 @@ import { Switch as SwitchPrimitive } from "radix-ui";
 export function Switch({ className = "", ...props }: React.ComponentProps<typeof SwitchPrimitive.Root>) {
   return (
     <SwitchPrimitive.Root
-      className={`peer inline-flex h-[16px] w-[28px] flex-none cursor-pointer items-center rounded-full border border-transparent transition-colors duration-[120ms] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent)]/50 data-[state=checked]:bg-[color:var(--text-primary)] data-[state=unchecked]:bg-[#33333B] ${className}`}
+      className={`peer inline-flex h-[16px] w-[28px] flex-none cursor-pointer items-center rounded-full border border-transparent transition-colors duration-[var(--motion-dropdown)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent)]/50 data-[state=checked]:bg-[color:var(--text-primary)] data-[state=unchecked]:bg-[#33333B] ${className}`}
       {...props}
     >
-      <SwitchPrimitive.Thumb className="pointer-events-none block h-[12px] w-[12px] rounded-full bg-white shadow transition-transform duration-[120ms] data-[state=checked]:translate-x-[13px] data-[state=unchecked]:translate-x-[2px]" />
+      <SwitchPrimitive.Thumb className="pointer-events-none block h-[12px] w-[12px] rounded-full bg-white shadow transition-transform duration-[var(--motion-dropdown)] data-[state=checked]:translate-x-[13px] data-[state=unchecked]:translate-x-[2px]" />
     </SwitchPrimitive.Root>
   );
 }

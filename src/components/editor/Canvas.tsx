@@ -86,7 +86,7 @@ function ProjectPicker({ currentId, currentName, projects, onProject, onPlatform
   return (
     <>
       <aside aria-hidden={!open} inert={!open} data-testid="picker-drawer" onClick={(e) => e.stopPropagation()}
-        className={`fixed right-0 top-0 z-[90] flex h-full w-[min(360px,92vw)] flex-col border-l border-[var(--border)] bg-[var(--bg-2)] shadow-[-20px_0_50px_rgba(0,0,0,0.45)] transition-transform duration-200 ${open ? "translate-x-0" : "translate-x-full"}`}>
+        className={`fixed right-0 top-0 z-[90] flex h-full w-[min(360px,92vw)] flex-col border-l border-[var(--border)] bg-[var(--bg-2)] shadow-[-20px_0_50px_rgba(0,0,0,0.45)] transition-transform duration-[var(--motion-panel)] ${open ? "translate-x-0" : "translate-x-full"}`}>
         <div className="flex flex-none items-center justify-between px-4 pb-2 pt-4">
           <p className="text-[length:var(--text-xl)] font-semibold text-[color:var(--fg-1)]">Side picker</p>
           <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="h-[28px] w-[28px] rounded-[var(--radius-md)] text-[length:var(--text-2xl)] text-[color:var(--fg-3)] hover:bg-[var(--bg-4)] hover:text-white">×</button>

@@ -1106,7 +1106,7 @@ export default function Editor() {
         {settingsOpen && <SettingsScreen project={activeProject} onClose={() => setSettingsOpen(false)} onAgents={() => { setSettingsOpen(false); setAgentsOpen(true); }} />}
         {agentsOpen && <AgentsScreen project={activeProject} onInsert={(n, l) => { setAgentsOpen(false); insertLibraryNode(n, l); }} onPull={(ast) => pullFromApi(activeProject.id, ast)} onClose={() => setAgentsOpen(false)} />}
         {pricingOpen && <PricingScreen onClose={() => setPricingOpen(false)} />}
-        <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[var(--bg-2)] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "build" ? "" : "hidden"}` : "relative flex-none transition-[width] duration-200 ease-out"} style={mobile ? undefined : { width: libOpen ? leftW : 0 }} data-testid="library-wrap">
+        <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[var(--bg-2)] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "build" ? "" : "hidden"}` : "relative flex-none transition-[width] duration-[var(--motion-panel)] ease-out"} style={mobile ? undefined : { width: libOpen ? leftW : 0 }} data-testid="library-wrap">
           <div className="flex h-full w-full overflow-hidden" aria-hidden={mobile ? sheet !== "build" : !libOpen} inert={mobile ? sheet !== "build" : !libOpen}>
         <ControlsPanel
           width={leftW}
@@ -1144,7 +1144,7 @@ export default function Editor() {
             data-testid="library-toggle"
             className="absolute -right-3 top-1/2 z-30 flex h-[44px] w-[22px] -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-panel)] text-[color:var(--fg-2)] shadow-lg hover:border-[color:var(--line-2)] hover:text-white"
           >
-            <span className="inline-block transition-transform duration-200" style={{ transform: libOpen ? "rotate(90deg)" : "rotate(-90deg)" }}><Icon name="chevron" size={14} /></span>
+            <span className="inline-block transition-transform duration-[var(--motion-panel)]" style={{ transform: libOpen ? "rotate(90deg)" : "rotate(-90deg)" }}><Icon name="chevron" size={14} /></span>
           </button>}
         </div>
         {versionsOpen && (

@@ -94,7 +94,7 @@ export function RightRail({ projects, onHome, onOpenProject, onPricing, onAgents
         {rail("settings", "settings", "Settings")}
       </nav>
       <aside data-testid="rr-drawer" aria-hidden={!open} inert={!open}
-        className={`fixed inset-y-0 right-[52px] z-[74] flex w-[min(360px,calc(100vw-52px))] flex-col border-l border-[var(--border)] bg-[var(--bg-2)] shadow-[-20px_0_50px_rgba(0,0,0,0.4)] transition-transform duration-200 ${open ? "translate-x-0" : "translate-x-[calc(100%+60px)]"}`}>
+        className={`fixed inset-y-0 right-[52px] z-[74] flex w-[min(360px,calc(100vw-52px))] flex-col border-l border-[var(--border)] bg-[var(--bg-2)] shadow-[-20px_0_50px_rgba(0,0,0,0.4)] transition-transform duration-[var(--motion-panel)] ${open ? "translate-x-0" : "translate-x-[calc(100%+60px)]"}`}>
         <div className="flex flex-none items-center justify-between border-b border-[color:var(--bg-4)] px-4 py-3.5">
           <p className="text-[length:var(--text-xl)] font-semibold text-[color:var(--fg-1)]">Menu</p>
           <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="flex h-[28px] w-[28px] items-center justify-center rounded-[var(--radius-md)] text-[color:var(--fg-3)] hover:bg-[var(--bg-4)] hover:text-white"><Ic n="close" s={15} /></button>

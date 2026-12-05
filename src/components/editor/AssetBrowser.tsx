@@ -137,7 +137,7 @@ export function AssetBrowser({
                   e.dataTransfer.setData(item.drag.mime, typeof item.drag.payload === "string" ? item.drag.payload : JSON.stringify(item.drag.payload));
                   e.dataTransfer.setData("text/plain", "forge");
                 }}
-                className={`group flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--line-2)] bg-[var(--bg-3)] text-left transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-[1px] hover:border-[color:var(--line-3)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.4)] ${draggable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer"}`}
+                className={`group flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--line-2)] bg-[var(--bg-3)] text-left transition-[border-color,box-shadow,transform] duration-[var(--motion-hover)] hover:-translate-y-[1px] hover:border-[color:var(--line-3)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.4)] ${draggable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer"}`}
               >
                 {renderThumb && (
                   <span className="pointer-events-none block w-full overflow-hidden border-b border-[color:var(--line-2)] bg-[var(--bg-2)]">{renderThumb(item)}</span>

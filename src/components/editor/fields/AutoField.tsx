@@ -44,7 +44,7 @@ export function parseLength(value: string): { n: number | null; unit: string } {
 }
 
 const field =
-  "h-[26px] w-full rounded-[5px] border border-[color:var(--line-1)] bg-[var(--bg-1)] px-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none transition-colors duration-150 placeholder:text-[color:var(--fg-4)] hover:border-[var(--bg-hover)] focus:border-[color:var(--accent)] focus:bg-[var(--bg-0)]";
+  "h-[26px] w-full rounded-[5px] border border-[color:var(--line-1)] bg-[var(--bg-1)] px-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none transition-colors duration-[var(--motion-hover)] placeholder:text-[color:var(--fg-4)] hover:border-[var(--bg-hover)] focus:border-[color:var(--accent)] focus:bg-[var(--bg-0)]";
 
 /** The label sits in its own column so every control in the panel starts on the same line. */
 export function Row({ label, children, mixed }: { label: string; children: React.ReactNode; mixed?: boolean }) {
@@ -93,7 +93,7 @@ function LengthInput({
   };
   const bump = (direction: 1 | -1, multiplier = 1) => commit((n ?? 0) + direction * step * multiplier);
   return (
-    <div className="relative flex h-[26px] items-center overflow-hidden rounded-[5px] border border-[color:var(--line-1)] bg-[var(--bg-1)] transition-colors duration-150 focus-within:border-[color:var(--accent)] hover:border-[var(--bg-hover)]">
+    <div className="relative flex h-[26px] items-center overflow-hidden rounded-[5px] border border-[color:var(--line-1)] bg-[var(--bg-1)] transition-colors duration-[var(--motion-hover)] focus-within:border-[color:var(--accent)] hover:border-[var(--bg-hover)]">
       <input
         aria-label={ariaLabel}
         inputMode="decimal"
@@ -116,7 +116,7 @@ function LengthInput({
 function ColorInput({ value, onChange, ariaLabel }: { value: string; onChange: (next: string) => void; ariaLabel: string }) {
   const isHex = /^#[0-9a-f]{6}$/i.test(value);
   return (
-    <div className="flex h-[26px] items-center gap-1.5 rounded-[5px] border border-[color:var(--line-1)] bg-[var(--bg-1)] px-1 transition-colors duration-150 hover:border-[var(--bg-hover)] focus-within:border-[color:var(--accent)]">
+    <div className="flex h-[26px] items-center gap-1.5 rounded-[5px] border border-[color:var(--line-1)] bg-[var(--bg-1)] px-1 transition-colors duration-[var(--motion-hover)] hover:border-[var(--bg-hover)] focus-within:border-[color:var(--accent)]">
       <label
         className="relative block h-[14px] w-[14px] shrink-0 cursor-pointer overflow-hidden rounded-[3px] ring-1 ring-inset ring-white/10"
         style={{ background: isHex ? value : "transparent" }}
@@ -161,7 +161,7 @@ function Control({ spec, value, onChange }: { spec: FieldSpec; value: string; on
           rows={spec.rows ?? 3}
           placeholder={spec.placeholder}
           onChange={(event) => set(event.target.value)}
-          className="w-full resize-none rounded-[5px] border border-[color:var(--line-1)] bg-[var(--bg-1)] px-1.5 py-1 text-[length:var(--text-sm)] leading-relaxed text-[color:var(--fg-1)] outline-none transition-colors duration-150 hover:border-[var(--bg-hover)] focus:border-[color:var(--accent)]"
+          className="w-full resize-none rounded-[5px] border border-[color:var(--line-1)] bg-[var(--bg-1)] px-1.5 py-1 text-[length:var(--text-sm)] leading-relaxed text-[color:var(--fg-1)] outline-none transition-colors duration-[var(--motion-hover)] hover:border-[var(--bg-hover)] focus:border-[color:var(--accent)]"
         />
       );
     case "length":
@@ -208,7 +208,7 @@ function Control({ spec, value, onChange }: { spec: FieldSpec; value: string; on
                 aria-label={`${spec.label}: ${option.label}`}
                 title={option.label}
                 onClick={() => set(option.value)}
-                className={`flex min-w-0 flex-1 items-center justify-center gap-1 rounded-[3px] text-[length:var(--text-xs)] transition-colors duration-150 ${
+                className={`flex min-w-0 flex-1 items-center justify-center gap-1 rounded-[3px] text-[length:var(--text-xs)] transition-colors duration-[var(--motion-hover)] ${
                   active
                     ? "bg-[var(--bg-4)] text-[color:var(--fg-1)] shadow-[inset_0_0_0_1px_var(--line-3)]"
                     : "text-[color:var(--fg-3)] hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]"
@@ -248,10 +248,10 @@ function Control({ spec, value, onChange }: { spec: FieldSpec; value: string; on
           aria-checked={on}
           aria-label={spec.label}
           onClick={() => set(on ? "" : "1")}
-          className={`relative h-[16px] w-[28px] rounded-full border transition-colors duration-150 ${on ? "border-[color:var(--accent)] bg-[color:var(--accent)]/25" : "border-[color:var(--line-2)] bg-[var(--bg-1)]"}`}
+          className={`relative h-[16px] w-[28px] rounded-full border transition-colors duration-[var(--motion-hover)] ${on ? "border-[color:var(--accent)] bg-[color:var(--accent)]/25" : "border-[color:var(--line-2)] bg-[var(--bg-1)]"}`}
         >
           <span
-            className={`absolute top-[2px] h-[10px] w-[10px] rounded-full transition-all duration-150 ${on ? "left-[15px] bg-[var(--accent)]" : "left-[2px] bg-[var(--fg-4)]"}`}
+            className={`absolute top-[2px] h-[10px] w-[10px] rounded-full transition-all duration-[var(--motion-hover)] ${on ? "left-[15px] bg-[var(--accent)]" : "left-[2px] bg-[var(--fg-4)]"}`}
           />
         </button>
       );

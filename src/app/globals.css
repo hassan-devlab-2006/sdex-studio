@@ -133,7 +133,7 @@ button:disabled,
 @media (hover: hover) {
   button:not(:disabled):hover,
   [role="button"]:not([aria-disabled="true"]):hover {
-    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    transition: background-color var(--motion-hover) var(--motion-ease), border-color var(--motion-hover) var(--motion-ease), color var(--motion-hover) var(--motion-ease);
   }
 }
 
@@ -205,6 +205,10 @@ input[type="color"]::-webkit-color-swatch {
 /* SDEX Studio preview: selection and drop affordances */
 .forge-canvas-root [data-forge-id] {
   cursor: default;
+  /* Selection and hover are the only things on a block that animate, and they use the spec's time. */
+  transition: outline-color var(--motion-selection) var(--motion-ease),
+    box-shadow var(--motion-selection) var(--motion-ease),
+    background-color var(--motion-selection) var(--motion-ease);
 }
 
 .forge-canvas-root [data-forge-id]:hover {
