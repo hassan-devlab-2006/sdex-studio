@@ -25,8 +25,11 @@ type Props = {
   agentKind: string;
   /** What the agent is looking at, sent with every turn. The selection is read live below. */
   context: { projectId: string; projectName: string; page: string };
-  /** Too narrow to give the pane its own column: it floats over the canvas instead of squeezing it. */
-  floating?: boolean;
+  /**
+   * The width the properties column is holding, so the pane sits beside it instead of on top of it.
+   * The chat never takes canvas space: a person building by hand keeps every pixel of the page.
+   */
+  rightInset: number;
   onClose: () => void;
 };
 
@@ -70,7 +73,7 @@ function ToolCard({ call }: { call: ToolCall }) {
   );
 }
 
-export function AgentChat({ agentName, agentKind, context, floating = false, onClose }: Props) {
+export function AgentChat({ agentName, agentKind, context, rightInset, onClose }: Props) {
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -99,6 +102,27 @@ export function AgentChat({ agentName, agentKind, context, floating = false, onC
     (window as unknown as { __forgeProviders?: typeof providerRegistry }).__forgeProviders = providerRegistry;
   }
   const selection = useSelectionIds(context.projectId);
+
+  /**
+   * Where the pane sits: against the properties column, measured, not against the window edge.
+   * The properties column is the only docked panel and the pane must never cover it, so it reads
+   * that panel's own left edge and follows it when the panel is resized.
+   */
+  const [left, setLeft] = useState<number | null>(null);
+  useEffect(() => {
+    const place = () => {
+      const panel = document.querySelector('aside[aria-label="Properties"]');
+      const edge = panel ? panel.getBoundingClientRect().left : window.innerWidth - rightInset;
+      setLeft(Math.max(8, Math.round(edge - 12 - 360)));
+    };
+    place();
+    const settle = setTimeout(place, 80);
+    window.addEventListener("resize", place);
+    return () => {
+      clearTimeout(settle);
+      window.removeEventListener("resize", place);
+    };
+  }, [rightInset]);
 
   // The newest line is the one being written, so the list stays with it.
   useEffect(() => {
@@ -154,13 +178,14 @@ export function AgentChat({ agentName, agentKind, context, floating = false, onC
   }
 
   const what = `${context.projectName} · ${context.page}`;
+  // Fixed, not in the flow: the previews keep their size, the properties column keeps its width,
+  // and the pane sits in the gap beside that column with the toolbar and status bar clear.
   return (
     <aside
       aria-label="Agent chat"
       data-testid="agent-chat"
-      className={`flex w-[360px] flex-none flex-col ${floating ? "" : "h-full"} border-l border-[color:var(--line-2)] bg-[var(--bg-1)] ${
-        floating ? "absolute bottom-0 right-0 top-[44px] z-30 shadow-[-20px_0_50px_rgba(0,0,0,0.45)]" : ""
-      }`}
+      style={left === null ? { right: rightInset + 10, top: 52, bottom: 52 } : { left, top: 52, bottom: 52 }}
+      className="fixed z-30 flex w-[360px] flex-col overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-1)] shadow-[0_18px_60px_rgba(0,0,0,0.55)]"
     >
       <div className="flex h-9 flex-none items-center gap-2 border-b border-[color:var(--line-2)] px-3" data-testid="chat-header">
         <span aria-hidden className={`h-[7px] w-[7px] flex-none rounded-full ${provider ? "bg-[#3f9f6f]" : "bg-[var(--fg-3)]"}`} />

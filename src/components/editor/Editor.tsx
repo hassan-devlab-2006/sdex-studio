@@ -149,17 +149,12 @@ export default function Editor() {
   const [agentsOpen, setAgentsOpen] = useState(false);
   useEffect(() => { const h = () => { setLibraryOpen(false); setAgentsOpen(true); }; window.addEventListener("forge-open-agents", h); return () => window.removeEventListener("forge-open-agents", h); }, []);
   const [pricingOpen, setPricingOpen] = useState(false);
-  /** The in-product chat, docked on the right. Nothing behind it is connected yet. */
+  /**
+   * The in-product chat. It floats over the canvas at every width and never takes space from it:
+   * building by hand is the product, and the agent is an addition that must not push the page around.
+   * It opens only from the Chat button.
+   */
   const [chatOpen, setChatOpen] = useState(false);
-  /** Below this the canvas is too narrow to lose a column: the chat floats over it instead. */
-  const [roomForChat, setRoomForChat] = useState(true);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1600px)");
-    const read = () => setRoomForChat(mq.matches);
-    read();
-    mq.addEventListener("change", read);
-    return () => mq.removeEventListener("change", read);
-  }, []);
   /**
    * A cross-project change waits here until its migration report is confirmed: the plans, the
    * wording, and the one commit that writes them. Nothing touches the document before that.
@@ -1391,6 +1386,12 @@ export default function Editor() {
         return;
       }
       if (event.key === "Escape") {
+        // Escape closes the chat first, and closing it never touches the selection: a person who
+        // opened the pane to ask about a block should still have that block selected afterwards.
+        if (chatOpen) {
+          setChatOpen(false);
+          return;
+        }
         selectionStore.clear();
         setPreviewOpen(false);
         setExportOpen(false);
@@ -1768,7 +1769,7 @@ export default function Editor() {
           <AgentChat
             agentName={crew[0]?.name ?? "Agent"}
             agentKind={crew[0] ? (crew[0].kind === "claude" ? "Anthropic" : crew[0].kind === "chatgpt" ? "OpenAI" : "Any agent") : "Not connected"}
-            floating={!roomForChat}
+            rightInset={rightW}
             context={{ projectId: activeProject.id, projectName: activeProject.name, page: String(activeProject.ast.props.view0 ?? "") || "Home" }}
             onClose={() => setChatOpen(false)}
           />
