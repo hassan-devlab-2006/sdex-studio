@@ -8,7 +8,7 @@ import { countNodes, findNode } from "@/lib/ast/ops";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
 import { Icon } from "./Icon";
 import { AssetBrowser } from "./AssetBrowser";
-import { templateItems } from "@/lib/assets/catalog";
+import { catChips, TEMPLATE_CAT_LABELS, templateItems } from "@/lib/assets/catalog";
 import { previewResponsiveCss } from "@/lib/ast/responsive";
 import { Frame, Lazy, TemplateThumb } from "./HomeScreen";
 import { TEMPLATE_CATALOG } from "@/lib/ast/templates/catalog";
@@ -96,6 +96,7 @@ function ProjectPicker({ currentId, currentName, projects, onProject, onPlatform
             <AssetBrowser
               items={templateItems()}
               kinds={["template"]}
+              cats={catChips(templateItems(), TEMPLATE_CAT_LABELS)}
               searchPlaceholder="Search templates"
               emptyTitle="No template matches"
               emptyBody="Try another word, or clear the search to see them all."

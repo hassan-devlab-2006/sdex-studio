@@ -1,5 +1,5 @@
 import type { ForgeNode } from "@/lib/ast/types";
-import { TEMPLATE_CATALOG } from "@/lib/ast/templates/catalog";
+import { CATALOG_CATEGORIES, TEMPLATE_CATALOG } from "@/lib/ast/templates/catalog";
 
 /**
  * One catalog for everything a person can browse and put on a page.
@@ -83,4 +83,21 @@ export function kindCounts(items: AssetItem[]): Record<AssetKind, number> {
   const out = { template: 0, section: 0, element: 0, character: 0, mascot: 0, icon: 0, font: 0 } as Record<AssetKind, number>;
   for (const item of items) out[item.kind] += 1;
   return out;
+}
+
+/** Category labels for template chips, keyed by the same ids the items carry. */
+export const TEMPLATE_CAT_LABELS: Record<string, string> = Object.fromEntries(
+  CATALOG_CATEGORIES.map((c) => [c.id as string, c.label]),
+);
+
+/**
+ * Category chips for one kind, counted from the items actually present, so a chip can never
+ * promise a bucket the grid cannot fill. Biggest buckets first.
+ */
+export function catChips(items: AssetItem[], labels: Record<string, string> = {}): { id: string; label: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const it of items) if (it.cat) counts.set(it.cat, (counts.get(it.cat) ?? 0) + 1);
+  return [...counts.entries()]
+    .map(([id, count]) => ({ id, label: labels[id] ?? id, count }))
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 }

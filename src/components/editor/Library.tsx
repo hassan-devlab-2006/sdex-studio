@@ -17,7 +17,7 @@ import { PACKS, PACK_FAMILIES, packNode } from "@/lib/ast/mascotPacks";
 import { CHARS2D, CHAR2D_GROUPS, charNode } from "@/lib/ast/characters";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
 import { AssetBrowser } from "./AssetBrowser";
-import { templateItems } from "@/lib/assets/catalog";
+import { catChips, TEMPLATE_CAT_LABELS, templateItems } from "@/lib/assets/catalog";
 
 const NOOP: PreviewHandlers = {
   selectedId: null,
@@ -371,7 +371,7 @@ export function Library({
               <AssetBrowser
                 items={templateItems()}
                 kinds={["template"]}
-                cats={CATALOG_CATEGORIES.map((c) => ({ id: c.id, label: c.label, count: c.count }))}
+                cats={catChips(templateItems(), TEMPLATE_CAT_LABELS)}
                 searchPlaceholder="Search templates"
                 emptyTitle="No template matches"
                 emptyBody="Try another word, or clear the search to see them all."

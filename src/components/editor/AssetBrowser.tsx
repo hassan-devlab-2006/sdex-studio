@@ -47,8 +47,13 @@ export function AssetBrowser({
   const [query, setQuery] = useState("");
 
   const counts = useMemo(() => kindCounts(items), [items]);
-  const shown = useMemo(() => searchAssets(items, query, kind, cat), [items, query, kind, cat]);
+  // A surface that offers one kind has nothing to switch between, so it starts on that kind
+  // instead of "everything" - otherwise its category row has no parent kind to hang off.
+  const onlyKind = kinds && kinds.length === 1 ? kinds[0] : null;
+  const activeKind: AssetKind | "all" = onlyKind ?? kind;
+  const shown = useMemo(() => searchAssets(items, query, activeKind, cat), [items, query, activeKind, cat]);
   const chipKinds = (kinds ?? KIND_ORDER).filter((k) => counts[k] > 0);
+  const showCats = !!cats && cats.length > 1 && (activeKind === "template" || activeKind === "all");
 
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="asset-browser">
@@ -68,6 +73,8 @@ export function AssetBrowser({
         </div>
       </div>
 
+      {/* One kind means there is nothing to switch between, so the row would only add noise. */}
+      {chipKinds.length > 1 && (
       <div className="flex flex-none items-center gap-1 overflow-x-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {(["all", ...chipKinds] as (AssetKind | "all")[]).map((k) => {
           const active = kind === k;
@@ -87,8 +94,9 @@ export function AssetBrowser({
           );
         })}
       </div>
+      )}
 
-      {cats && cats.length > 1 && kind === "template" && (
+      {showCats && cats && (
         <div className="flex flex-none items-center gap-1 overflow-x-auto px-3 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {[{ id: "all", label: "All", count: counts.template }, ...cats].map((c) => (
             <button
