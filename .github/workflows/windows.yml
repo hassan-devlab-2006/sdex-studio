@@ -4,7 +4,7 @@ name: Windows installer
 
 on:
   push:
-    branches: [master, main]
+    branches: [master, main, "fix/**", "ci/**"]   # a fix branch gets the same gates before it merges
     tags: ["v*"]
   workflow_dispatch:
 
