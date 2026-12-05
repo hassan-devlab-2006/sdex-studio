@@ -15,7 +15,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const html = (body: string, status: number) =>
     new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer", "x-robots-tag": "noindex" } });
   if (!p || p.trashedAt) return html(`<!doctype html><meta charset="utf-8"><title>Not found</title><body style="font:15px Inter,system-ui,sans-serif;background:#0b0b0d;color:#f2f2f4;padding:64px"><h1 style="font-size:20px;margin:0 0 8px">This project is not available</h1><p style="color:#9a9aa6;margin:0">The link may be wrong, or the project was deleted.</p></body>`, 404);
-  if (!p.share || t !== p.share) return html(`<!doctype html><meta charset="utf-8"><title>Link not valid</title><body style="font:15px Inter,system-ui,sans-serif;background:#0b0b0d;color:#f2f2f4;padding:64px"><h1 style="font-size:20px;margin:0 0 8px">This link is not valid</h1><p style="color:#9a9aa6;margin:0">Ask whoever sent it for the project's share link.</p></body>`, 401);
+  if (!p.share || t !== p.share) return html(`<!doctype html><meta charset="utf-8"><title>Link not valid</title><body style="font:15px Inter,system-ui,sans-serif;background:#0b0b0d;color:#f2f2f4;padding:64px"><h1 style="font-size:20px;margin:0 0 8px">This link is not valid</h1><p style="color:#9a9aa6;margin:0">Ask whoever sent it for the project's share link.</p></body>`, 404);
   const items = screenLabels(p.ast);
   const screens = items.map((i) => i.view);
   const screen = url.searchParams.get("screen") ?? undefined;

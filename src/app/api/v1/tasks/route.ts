@@ -23,6 +23,7 @@ export async function POST(req: Request) {
     {
       id: t.id,
       status: t.status,
+      claimToken: t.claimToken,
       machineId: t.machineId,
       machineKey: t.machineKey,
       how: "An agent claims it with GET /api/v1/tasks?claim=1&agent=<name>, works in machineId with machineKey (machine_exec, machine_write, machine_serve), then reports with POST /api/v1/tasks/<id>/report.",
@@ -34,7 +35,7 @@ export async function POST(req: Request) {
 export async function GET(req: Request) {
   const url = new URL(req.url);
   if (url.searchParams.get("claim") === "1") {
-    const t = await claimTask(String(url.searchParams.get("agent") ?? "outside agent"), clientFingerprint(req));
+    const t = await claimTask(String(url.searchParams.get("agent") ?? "outside agent"), clientFingerprint(req), url.searchParams.get("claimToken") ?? undefined);
     if (!t) return NextResponse.json({ task: null, note: "nothing waiting" }, { headers: CORS });
     return NextResponse.json({ task: t }, { headers: CORS });
   }

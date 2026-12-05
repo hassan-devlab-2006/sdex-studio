@@ -355,10 +355,10 @@ export async function POST(req: Request) {
         if (!body0) return rpc(msg.id, text("task required", true));
         if (sandboxCreateBlocked(req)) return rpc(msg.id, text("too many workspaces created, try later", true));
         const t = await createTask(body0, typeof a0.name === "string" ? a0.name : undefined, clientFingerprint(req));
-        return rpc(msg.id, text({ taskId: t.id, status: t.status, machineId: t.machineId, machineKey: t.machineKey, next: "Claim it with task_claim, work in it with machine_exec / machine_write / machine_serve, then task_report." }));
+        return rpc(msg.id, text({ taskId: t.id, status: t.status, claimToken: t.claimToken, machineId: t.machineId, machineKey: t.machineKey, next: "Claim it with task_claim, work in it with machine_exec / machine_write / machine_serve, then task_report." }));
       }
       if (tool0 === "task_claim") {
-        const t = await claimTask(String(a0.agent ?? "outside agent"), clientFingerprint(req));
+        const t = await claimTask(String(a0.agent ?? "outside agent"), clientFingerprint(req), typeof a0.claimToken === "string" ? a0.claimToken : undefined);
         if (!t) return rpc(msg.id, text({ task: null, note: "nothing waiting" }));
         return rpc(msg.id, text({ taskId: t.id, task: t.text, machineId: t.machineId, machineKey: t.machineKey, tools: ["machine_exec", "machine_write", "machine_read", "machine_serve", "machine_preview"], next: "Do the work in the workspace, then task_report with the task id." }));
       }

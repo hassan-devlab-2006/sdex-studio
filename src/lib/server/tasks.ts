@@ -18,6 +18,8 @@ export type Task = {
   agent?: string;
   /** Hashed client that posted the task. Only this client may list it. */
   owner?: string;
+  /** Random token handed to the creator at create. Whoever holds it may claim this task from anywhere. */
+  claimToken?: string;
   /** Hashed client that claimed it, so a claimer can see what it took. */
   claimFingerprint?: string;
   machineId: string;
@@ -41,6 +43,7 @@ export async function createTask(text: string, name?: string, owner?: string): P
     status: "open",
     createdAt: now,
     updatedAt: now,
+    claimToken: `tclaim_${crypto.randomBytes(18).toString("base64url")}`,
     machineId: machine.id,
     machineKey: key,
     owner,
@@ -94,9 +97,11 @@ export async function listTasks(): Promise<Task[]> {
 }
 
 /** Claim the oldest open task for an agent. Returns null when there is nothing waiting. */
-export async function claimTask(agent: string, claimFingerprint?: string): Promise<Task | null> {
+export async function claimTask(agent: string, claimFingerprint?: string, claimToken?: string): Promise<Task | null> {
   const all = await listTasks();
-  const open = all.filter((t) => t.status === "open").sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
+  // Claimable by the client that posted it, or by whoever was handed its claim token.
+  const mine = all.filter((t) => ownedBy(t, claimFingerprint ?? "") || (Boolean(claimToken) && sameKey(claimToken ?? "", t.claimToken ?? "")));
+  const open = mine.filter((t) => t.status === "open").sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
   if (!open) return null;
   open.status = "claimed";
   open.agent = agent.slice(0, 60) || "outside agent";
