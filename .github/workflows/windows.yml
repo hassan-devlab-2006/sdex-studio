@@ -63,7 +63,7 @@ jobs:
           $bytes = ($files | Measure-Object -Property Length -Sum).Sum
           "library: {0} files, {1} bytes" -f $files.Count, $bytes
           if ($files.Count -ne 5833) { throw "the image library unpacked $($files.Count) files, expected 5833" }
-          if ($bytes -ne 319117681) { throw "the image library unpacked $bytes bytes, expected 319117681" }
+          if ($bytes -ne 318282097) { throw "the image library unpacked $bytes bytes, expected 318282097" }
 
       # The Next server must be a real file on disk, not a virtual path inside app.asar:
       # asar cannot be spawned, and the main process launches this file at startup.
