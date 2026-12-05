@@ -124,7 +124,10 @@ export class RunLog {
 
   push(event: RunEvent): void {
     if (event.type === "tool.started" && this.writeNames.has(event.name)) this.writeCalls.add(event.callId);
-    if (event.type === "tool.result" && this.writeCalls.has(event.callId)) this.applied.add(event.callId);
+    if (event.type === "tool.result" && this.writeCalls.has(event.callId)) {
+      const result = event.result as { ok?: boolean } | null;
+      if (!result || result.ok !== false) this.applied.add(event.callId);
+    }
     this.events.push(event);
     for (const listener of this.listeners) listener(event);
   }
