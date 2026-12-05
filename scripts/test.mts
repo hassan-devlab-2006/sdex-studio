@@ -6,6 +6,7 @@ import { generateProjectFiles } from "../src/lib/codegen/react";
 import { countNodes, findNode, moveNodes } from "../src/lib/ast/ops";
 import { groupNodes, ungroupNode } from "../src/lib/ast/group";
 import { hashSecret, checkSecret } from "../src/lib/server/store";
+import { planSwap } from "../src/lib/ast/swap";
 import type { ForgeNode } from "../src/lib/ast/types";
 
 let passed = 0;
@@ -110,6 +111,43 @@ await t("moving a selection takes all of it, in document order, in one change", 
   // A block cannot be moved inside itself or inside one of the blocks coming with it.
   assert.equal(moveNodes(page, ["left"], "left", 0), page);
   assert.equal(moveNodes(page, ["left", "a"], "a", 0), page);
+});
+
+await t("a cross-project swap carries the whole part and reports what it changes and what is missing", () => {
+  const donorPage: ForgeNode = {
+    id: "donor-page", type: "Page", name: "Donor", props: {}, style: { background: "#101014", fontFamily: "Inter" },
+    children: [
+      { id: "hero", type: "Box", name: "Hero", props: { view: "home" }, style: { background: "#101014", color: "#F5F5F5", fontFamily: "Inter", borderRadius: "8px" }, children: [
+        { id: "h1", type: "Heading", name: "Title", props: { text: "Welcome" }, style: { color: "#F5F5F5", fontFamily: "Inter", borderRadius: "8px" }, children: [] },
+        { id: "btn", type: "Button", name: "Go", props: { text: "Start", go: "pricing" }, style: { background: "#7C5CFF", color: "#FFFFFF" }, children: [] },
+        { id: "img", type: "Image", name: "Shot", props: { src: "/brandimg/shot.png" }, style: { borderRadius: "8px" }, children: [] },
+        { id: "card", type: "Box", name: "Card", props: {}, style: { background: "#101014" }, children: [
+          { id: "deep", type: "Text", name: "Deep", props: { text: "deep" }, style: { color: "#F5F5F5" }, children: [] },
+        ] },
+      ] },
+    ],
+  };
+  const targetPage: ForgeNode = {
+    id: "target-page", type: "Page", name: "Target", props: {}, style: { background: "#FFFFFF", fontFamily: "Georgia" },
+    children: [
+      { id: "slot", type: "Box", name: "Slot", props: {}, style: { background: "#FFFFFF", color: "#111111", fontFamily: "Georgia" }, children: [] },
+    ],
+  };
+  const hero = findNode(donorPage, "hero")!;
+  const { node, report } = planSwap(hero, donorPage, targetPage);
+
+  assert.deepEqual(node.children.map((c) => c.id), ["h1", "btn", "img", "card"]);
+  assert.equal(findNode(node, "deep")!.props.text, "deep");
+  assert.equal(findNode(node, "btn")!.props.go, "pricing");
+  assert.equal(findNode(node, "h1")!.props.text, "Welcome");
+  assert.deepEqual(node.children.map((c) => Object.keys(c.style).sort()), hero.children.map((c) => Object.keys(c.style).sort()));
+  assert.equal(findNode(node, "img")!.props.src, "/brandimg/shot.png");
+  assert.ok(report.carried.assets >= 1);
+  assert.equal(node.style.background, "#FFFFFF");
+  assert.ok(report.fonts.some((f) => f.from === "Inter" && f.to === "Georgia"));
+  assert.ok(report.cannotCarry.some((c) => /asset/i.test(c.what)), "the missing asset is reported");
+  assert.ok(report.cannotCarry.some((c) => /screen/i.test(c.what)), "the link to a screen this project lacks is reported");
+  assert.ok(report.carried.nodes === 6 && report.carried.props >= 4);
 });
 
 await t("API keys are hashed, verify, and reject wrong keys", () => {

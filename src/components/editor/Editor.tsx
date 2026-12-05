@@ -36,6 +36,7 @@ import { buildPreset } from "@/lib/ast/library";
 import { FORGE_BUILD } from "@/lib/build";
 import { DEFAULT_THEME, retheme, retokenProject, themeOf, type ForgeTheme } from "@/lib/ast/theme";
 import { carriedLine, planSwap, swapInTree, reportLine } from "@/lib/ast/swap";
+import { MigrationReport } from "./MigrationReport";
 import { ControlsPanel } from "./ControlsPanel";
 import { Canvas } from "./Canvas";
 import { PropertiesPanel } from "./PropertiesPanel";
@@ -135,6 +136,13 @@ export default function Editor() {
   const [agentsOpen, setAgentsOpen] = useState(false);
   useEffect(() => { const h = () => { setLibraryOpen(false); setAgentsOpen(true); }; window.addEventListener("forge-open-agents", h); return () => window.removeEventListener("forge-open-agents", h); }, []);
   const [pricingOpen, setPricingOpen] = useState(false);
+  /** A cross-project swap waits here until its migration report is confirmed. */
+  const [pendingSwap, setPendingSwap] = useState<null | {
+    sourceProjectId: string; sourceProject: string; sourceNodeId: string; sourcePart: string;
+    targetProjectId: string; targetProject: string; targetNodeId: string; targetPart: string;
+    intoTarget: { node: ForgeNode; report: SwapReport };
+    intoSource: { node: ForgeNode; report: SwapReport };
+  }>(null);
   const phone = usePhoneGate();
   // Phones get the real mobile layout (bottom bar + sheets) instead of a 1280px desktop squeezed into 390px.
   const [mobile, setMobile] = useState(false);
@@ -708,22 +716,16 @@ export default function Editor() {
           return;
         }
         // Two projects: each part is planned into its new home (recoloured, re-fonted, checked
-        // for assets and links) before either tree is written, so a swap is never half done.
+        // for assets and links) before either tree is written, so a swap is never half done. The
+        // plans wait for the migration report: nothing is saved until it is confirmed.
         const intoTarget = planSwap(sn, sp.ast, targetProject.ast);
         const intoSource = planSwap(targetNode, targetProject.ast, sp.ast);
-        const targetAst = swapInTree(targetProject.ast, targetNode.id, intoTarget.node);
-        const sourceAst = swapInTree(sp.ast, sn.id, intoSource.node);
-        commit(
-          projects.map((project) =>
-            project.id === targetProject.id ? { ...project, ast: targetAst }
-            : project.id === sp.id ? { ...project, ast: sourceAst }
-            : project,
-          ),
-        );
-        setSelection({ projectId: targetProject.id, nodeId: intoTarget.node.id });
-        setActiveProjectId(targetProject.id);
         dragStore.end();
-        flash(`Swapped ${sn.name} with ${targetNode.name}. ${reportLine(intoTarget.report)}`);
+        setPendingSwap({
+          sourceProjectId: sp.id, sourceProject: sp.name, sourceNodeId: sn.id, sourcePart: sn.name,
+          targetProjectId: targetProject.id, targetProject: targetProject.name, targetNodeId: targetNode.id, targetPart: targetNode.name,
+          intoTarget, intoSource,
+        });
         return;
       }
     }
@@ -805,6 +807,25 @@ export default function Editor() {
           ? `${moving ? "Moved" : "Copied"} ${inserted.name}${where}`
           : `${moving ? "Moved" : "Copied"} ${inserted.name} to ${targetProject.name}`,
     );
+  }
+
+  /** Write a confirmed swap: both trees in one change, so one undo puts both back. */
+  function applyPendingSwap() {
+    const plan = pendingSwap;
+    if (!plan) return;
+    setPendingSwap(null);
+    const targetAst = swapInTree(projects.find((p) => p.id === plan.targetProjectId)?.ast ?? activeProject.ast, plan.targetNodeId, plan.intoTarget.node);
+    const sourceAst = swapInTree(projects.find((p) => p.id === plan.sourceProjectId)?.ast ?? activeProject.ast, plan.sourceNodeId, plan.intoSource.node);
+    commit(
+      projects.map((project) =>
+        project.id === plan.targetProjectId ? { ...project, ast: targetAst }
+        : project.id === plan.sourceProjectId ? { ...project, ast: sourceAst }
+        : project,
+      ),
+    );
+    setSelection({ projectId: plan.targetProjectId, nodeId: plan.intoTarget.node.id });
+    setActiveProjectId(plan.targetProjectId);
+    flash(`Swapped ${plan.sourcePart} with ${plan.targetPart}. ${reportLine(plan.intoTarget.report)}`);
   }
 
   function dropOnFrame(projectId: string, dataTransfer: DataTransfer) {
@@ -1302,6 +1323,14 @@ export default function Editor() {
               </div>
             </div>
           </div>
+        )}
+        {pendingSwap && (
+          <MigrationReport
+            a={{ project: pendingSwap.targetProject, part: pendingSwap.sourcePart, report: pendingSwap.intoTarget.report }}
+            b={{ project: pendingSwap.sourceProject, part: pendingSwap.targetPart, report: pendingSwap.intoSource.report }}
+            onApply={applyPendingSwap}
+            onCancel={() => setPendingSwap(null)}
+          />
         )}
         {settingsOpen && <SettingsScreen project={activeProject} onClose={() => setSettingsOpen(false)} onAgents={() => { setSettingsOpen(false); setAgentsOpen(true); }} />}
         {agentsOpen && <AgentsScreen project={activeProject} onInsert={(n, l) => { setAgentsOpen(false); insertLibraryNode(n, l); }} onPull={(ast) => pullFromApi(activeProject.id, ast)} onClose={() => setAgentsOpen(false)} />}
