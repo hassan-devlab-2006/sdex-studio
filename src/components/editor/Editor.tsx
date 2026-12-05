@@ -37,6 +37,8 @@ import { DEFAULT_THEME, retheme, retokenProject, themeOf, type ForgeTheme } from
 import { carriedLine, combineReports, planSwap, swapInTree, reportLine, type SwapReport } from "@/lib/ast/swap";
 import { MigrationReport, type MigrationSide } from "./MigrationReport";
 import { ControlsPanel } from "./ControlsPanel";
+import { AgentChat } from "./AgentChat";
+import { useCrew } from "./AgentCrew";
 import { EditorApiProvider, GhostSlot, QuickEditSlot, RightPanelSlot, SelectionActionsSlot, type EditorApi } from "./SelectionSlots";
 import { selectionStore } from "@/lib/editor/selectionStore";
 import { Canvas } from "./Canvas";
@@ -147,6 +149,8 @@ export default function Editor() {
   const [agentsOpen, setAgentsOpen] = useState(false);
   useEffect(() => { const h = () => { setLibraryOpen(false); setAgentsOpen(true); }; window.addEventListener("forge-open-agents", h); return () => window.removeEventListener("forge-open-agents", h); }, []);
   const [pricingOpen, setPricingOpen] = useState(false);
+  /** The in-product chat, docked on the right. Nothing behind it is connected yet. */
+  const [chatOpen, setChatOpen] = useState(false);
   /**
    * A cross-project change waits here until its migration report is confirmed: the plans, the
    * wording, and the one commit that writes them. Nothing touches the document before that.
@@ -281,6 +285,8 @@ export default function Editor() {
   }, [projects]);
 
   const activeProject = projects.find((p) => p.id === activeProjectId) ?? projects[0];
+  /** Whoever the person put in the crew is who the chat talks to; with an empty crew it is a plain agent. */
+  const crew = useCrew(activeProjectId);
   useEffect(() => {
     if (!activeProject) return;
     const idle = setTimeout(() => { getExportFiles(activeProject); }, 350);
@@ -1693,6 +1699,19 @@ export default function Editor() {
           onChoosePlatform={(id) => { setPickFor(id); setHomeTab("template"); setHome(true); }}
           onScaleChange={setFitScale}
           selectionActions={<SelectionActionsSlot />}
+          toolbarExtra={
+            <button
+              type="button"
+              onClick={() => setChatOpen((v) => !v)}
+              aria-pressed={chatOpen}
+              data-testid="chat-toggle"
+              title="Chat with an agent about this page"
+              className={`flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] border px-2.5 text-[length:var(--text-sm)] ${chatOpen ? "border-[color:var(--line-2)] bg-[var(--fg-1)] text-[color:var(--bg-2)]" : "border-[color:var(--line-1)] bg-[var(--bg-2)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)] hover:text-[color:var(--fg-1)]"}`}
+            >
+              <Icon name="agents" size={13} />
+              Chat
+            </button>
+          }
           templates={TEMPLATE_CATALOG}
           onPickTemplate={(oldId, tplId) => {
             const t = TEMPLATE_CATALOG.find((x) => x.id === tplId);
@@ -1736,6 +1755,14 @@ export default function Editor() {
         <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[var(--bg-2)] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "props" ? "" : "hidden"}` : "contents"}>
         <RightPanelSlot />
         </div>
+        {chatOpen && !mobile && (
+          <AgentChat
+            agentName={crew[0]?.name ?? "Agent"}
+            agentKind={crew[0] ? (crew[0].kind === "claude" ? "Anthropic" : crew[0].kind === "chatgpt" ? "OpenAI" : "Any agent") : "Not connected"}
+            context={{ projectId: activeProject.id, projectName: activeProject.name, page: String(activeProject.ast.props.view0 ?? "") || "Home" }}
+            onClose={() => setChatOpen(false)}
+          />
+        )}
       </div>
       {mobile ? (
         <MobileBar sheet={sheet} onSheet={(v) => setSheet(v)} saveState={saveState} dirty={dirty} onSave={saveProject} onPreview={() => setPreviewOpen(true)} onHome={() => requestHome("project")} />

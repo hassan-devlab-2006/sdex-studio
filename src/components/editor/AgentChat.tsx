@@ -1,0 +1,201 @@
+"use client";
+
+/**
+ * The in-product chat.
+ *
+ * A pane docked on the right: the agent at the top, the conversation under it, the composer at the
+ * bottom. It is built against `ModelProvider` and nothing else, so the day a model is connected the
+ * only thing that changes is the header line and what happens after the send button.
+ *
+ * What is drawn here is the whole shape of a turn: the words as they stream, the tool calls the
+ * model asks for and what came back from them, a turn that failed, and a composer that stays locked
+ * while a turn is in flight. With no provider connected, a send keeps the message and says so,
+ * rather than inventing a reply.
+ */
+
+import { useEffect, useRef, useState } from "react";
+import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type StreamEvent, type ToolCall } from "@/lib/agent/provider";
+import { useSelectionIds } from "@/lib/editor/selectionStore";
+import { Icon } from "./Icon";
+
+type Props = {
+  /** Who the person is talking to, from the crew: a name and what it is. */
+  agentName: string;
+  agentKind: string;
+  /** What the agent is looking at, sent with every turn. The selection is read live below. */
+  context: { projectId: string; projectName: string; page: string };
+  onClose: () => void;
+};
+
+const uid = () => `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+
+function toolLine(name: string): string {
+  const clean = name.replace(/[_.]/g, " ");
+  return clean.charAt(0).toUpperCase() + clean.slice(1);
+}
+
+function ToolCard({ call }: { call: ToolCall }) {
+  const [open, setOpen] = useState(false);
+  const dot = call.state === "running" ? "bg-[var(--accent)] animate-pulse" : call.state === "error" ? "bg-[var(--danger)]" : "bg-[#3f9f6f]";
+  return (
+    <div className="mt-2 overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-1)]" data-testid="chat-tool">
+      <button type="button" onClick={() => setOpen((v) => !v)} className="flex h-[30px] w-full items-center gap-2 px-2.5 text-start">
+        <span aria-hidden className={`h-[6px] w-[6px] flex-none rounded-full ${dot}`} />
+        <span className="truncate font-mono text-[length:var(--text-xs)] text-[color:var(--fg-2)]">{toolLine(call.name)}</span>
+        <span className="ml-auto text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
+          {call.state === "running" ? "running" : call.state === "error" ? "failed" : "done"}
+        </span>
+        <span aria-hidden className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{open ? "▾" : "▸"}</span>
+      </button>
+      {open && (
+        <div className="border-t border-[color:var(--line-1)] px-2.5 py-2">
+          {call.input !== undefined && (
+            <>
+              <p className="text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-3)]">Sent</p>
+              <pre className="mt-1 max-h-[120px] overflow-auto whitespace-pre-wrap break-words font-mono text-[length:var(--text-xs)] leading-[1.5] text-[color:var(--fg-2)]">{JSON.stringify(call.input, null, 1)}</pre>
+            </>
+          )}
+          {(call.result !== undefined || call.error) && (
+            <>
+              <p className="mt-2 text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-3)]">{call.error ? "Failed" : "Returned"}</p>
+              <pre className="mt-1 max-h-[160px] overflow-auto whitespace-pre-wrap break-words font-mono text-[length:var(--text-xs)] leading-[1.5] text-[color:var(--fg-2)]">{call.error ?? JSON.stringify(call.result, null, 1)}</pre>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function AgentChat({ agentName, agentKind, context, onClose }: Props) {
+  const [turns, setTurns] = useState<ChatTurn[]>([]);
+  const [draft, setDraft] = useState("");
+  const [busy, setBusy] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
+  const provider = providerRegistry.get();
+  const selection = useSelectionIds(context.projectId);
+
+  // The newest line is the one being written, so the list stays with it.
+  useEffect(() => {
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [turns]);
+
+  function patchTurn(id: string, patch: (turn: ChatTurn) => ChatTurn) {
+    setTurns((prev) => prev.map((t) => (t.id === id ? patch(t) : t)));
+  }
+
+  function patchTool(turnId: string, callId: string, patch: (call: ToolCall) => ToolCall) {
+    patchTurn(turnId, (turn) => ({ ...turn, tools: (turn.tools ?? []).map((c) => (c.id === callId ? patch(c) : c)) }));
+  }
+
+  async function send() {
+    const text = draft.trim();
+    if (!text || busy) return;
+    const mine: ChatTurn = { id: uid(), role: "user", text, at: Date.now() };
+    const reply: ChatTurn = { id: uid(), role: "assistant", text: "", at: Date.now(), streaming: true, tools: [] };
+    const history = [...turns, mine];
+    setTurns([...history, reply]);
+    setDraft("");
+
+    const active = providerRegistry.get();
+    if (!active) {
+      // Nothing to send to: the message stays, the reply explains itself and stops streaming.
+      patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: NO_PROVIDER_LINE }));
+      return;
+    }
+
+    setBusy(true);
+    const onEvent = (event: StreamEvent) => {
+      if (event.type === "text") patchTurn(reply.id, (t) => ({ ...t, text: t.text + event.delta }));
+      else if (event.type === "tool-start") patchTool(reply.id, event.call.id, () => ({ id: event.call.id, name: event.call.name, input: event.call.input, state: "running" }));
+      else if (event.type === "tool-result") patchTool(reply.id, event.id, (c) => ({ ...c, state: event.error ? "error" : "done", result: event.result, error: event.error }));
+      else if (event.type === "error") patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: event.message }));
+      else if (event.type === "done") patchTurn(reply.id, (t) => ({ ...t, streaming: false }));
+    };
+    try {
+      await active.stream({ messages: history.map((t) => ({ role: t.role, text: t.text })), context: { ...context, selection } }, onEvent);
+    } catch (error) {
+      patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: error instanceof Error ? error.message : "The turn did not finish." }));
+    } finally {
+      patchTurn(reply.id, (t) => ({ ...t, streaming: false }));
+      setBusy(false);
+    }
+  }
+
+  const what = `${context.projectName} · ${context.page}`;
+  return (
+    <aside aria-label="Agent chat" data-testid="agent-chat" className="flex h-full w-[360px] flex-none flex-col border-l border-[color:var(--line-2)] bg-[var(--bg-1)]">
+      <div className="flex h-9 flex-none items-center gap-2 border-b border-[color:var(--line-2)] px-3" data-testid="chat-header">
+        <span aria-hidden className={`h-[7px] w-[7px] flex-none rounded-full ${provider ? "bg-[#3f9f6f]" : "bg-[var(--fg-3)]"}`} />
+        <span className="truncate text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-1)]">{agentName}</span>
+        <span className="truncate text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{provider ? `${provider.label} · ${provider.model}` : agentKind}</span>
+        <button type="button" onClick={onClose} aria-label="Close chat" className="ml-auto flex h-[24px] w-[24px] flex-none items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-4)] hover:text-white">
+          <Icon name="close" size={13} />
+        </button>
+      </div>
+
+      <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto px-3 py-3" data-testid="chat-list">
+        {turns.length === 0 && (
+          <div className="mt-6 rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-3">
+            <p className="text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-1)]">Ask for a change in words</p>
+            <p className="mt-1 text-[length:var(--text-sm)] leading-[1.55] text-[color:var(--fg-3)]">
+              The agent sees what you have selected and the page you are on. Ask it to rewrite a section, add a block, or explain what it would change before it does.
+            </p>
+            <p className="mt-2 font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{what}</p>
+          </div>
+        )}
+        {turns.map((turn) => (
+          <div key={turn.id} className={turn.role === "user" ? "mb-3 flex justify-end" : "mb-3"} data-testid={`chat-${turn.role}`}>
+            {turn.role === "user" ? (
+              <div className="max-w-[86%] rounded-[var(--radius-md)] rounded-br-[3px] bg-[var(--bg-4)] px-2.5 py-1.5 text-[length:var(--text-sm)] leading-[1.55] text-[color:var(--fg-1)]">{turn.text}</div>
+            ) : (
+              <div className="text-[length:var(--text-sm)] leading-[1.6] text-[color:var(--fg-2)]">
+                {turn.text && <p className="whitespace-pre-wrap">{turn.text}{turn.streaming && <span aria-hidden className="ml-0.5 inline-block h-[12px] w-[2px] translate-y-[2px] animate-pulse bg-[var(--fg-2)]" />}</p>}
+                {(turn.tools ?? []).map((call) => <ToolCard key={call.id} call={call} />)}
+                {turn.error && <p className="mt-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 py-1.5 text-[length:var(--text-xs)] leading-[1.5] text-[color:var(--fg-3)]">{turn.error}</p>}
+                {!turn.text && !turn.error && turn.streaming && <p className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">Thinking…</p>}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div className="flex-none border-t border-[color:var(--line-2)] p-2.5">
+        <div className="rounded-[var(--radius-md)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] focus-within:border-[color:var(--line-2)]">
+          <textarea
+            aria-label="Message the agent"
+            data-testid="chat-composer"
+            rows={2}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                void send();
+              }
+            }}
+            placeholder="Describe the change you want"
+            className="block max-h-[160px] min-h-[52px] w-full resize-none bg-transparent px-2.5 pt-2 text-[length:var(--text-sm)] leading-[1.5] text-[color:var(--fg-1)] outline-none placeholder:text-[color:var(--fg-3)]"
+          />
+          <div className="flex items-center gap-1.5 px-2 pb-2">
+            <span className="truncate font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{selection.length ? `${selection.length} selected` : "page"}</span>
+            <button
+              type="button"
+              onClick={() => void send()}
+              disabled={busy || !draft.trim()}
+              data-testid="chat-send"
+              className="ml-auto flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-2.5 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] hover:bg-white disabled:opacity-35"
+            >
+              Send
+              <span className="font-mono text-[length:var(--text-xs)] opacity-70">⏎</span>
+            </button>
+          </div>
+        </div>
+        <p className="mt-1.5 px-0.5 text-[length:var(--text-xs)] leading-[1.4] text-[color:var(--fg-3)]">
+          {provider ? "Enter sends, Shift+Enter starts a new line." : NO_PROVIDER_LINE}
+        </p>
+      </div>
+    </aside>
+  );
+}

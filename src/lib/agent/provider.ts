@@ -1,0 +1,80 @@
+/**
+ * The model behind the in-product chat.
+ *
+ * This file is the seam, and only the seam: what a conversation looks like, what a provider has to
+ * implement, and what the chat does when no provider is connected. No vendor SDK is imported and no
+ * key is read here. Connecting a model means writing one `ModelProvider` and registering it, which
+ * is a switch, not a rebuild.
+ */
+
+export type ChatRole = "user" | "assistant";
+
+export type ChatMessage = {
+  id: string;
+  role: ChatRole;
+  text: string;
+  at: number;
+  /** Still arriving: the composer stays locked and the last line shows a caret. */
+  streaming?: boolean;
+  /** A failed turn keeps the words that did arrive and the reason underneath them. */
+  error?: string;
+};
+
+/** One tool the model asked for, and what came back. Drawn as a card inside the turn. */
+export type ToolCall = {
+  id: string;
+  name: string;
+  /** The arguments as the model sent them, already parsed when it sent JSON. */
+  input?: unknown;
+  result?: unknown;
+  state: "running" | "done" | "error";
+  error?: string;
+};
+
+export type ChatTurn = ChatMessage & { tools?: ToolCall[] };
+
+export type ChatRequest = {
+  messages: { role: ChatRole; text: string }[];
+  /** What the agent is looking at: the project, the selection, the open page. */
+  context?: { projectId: string; projectName: string; page: string; selection: string[] };
+  system?: string;
+  signal?: AbortSignal;
+};
+
+/**
+ * What a provider reports while a turn is being written. The chat renders these as they arrive;
+ * a provider that cannot stream can send one text event and a done.
+ */
+export type StreamEvent =
+  | { type: "text"; delta: string }
+  | { type: "tool-start"; call: { id: string; name: string; input?: unknown } }
+  | { type: "tool-result"; id: string; result?: unknown; error?: string }
+  | { type: "error"; message: string }
+  | { type: "done" };
+
+export type ModelProvider = {
+  /** Stable id, e.g. "anthropic" or "openai". */
+  id: string;
+  /** What the person sees in the chat header, e.g. "Claude". */
+  label: string;
+  /** The model this provider is set to use, shown in the header so nobody has to guess. */
+  model: string;
+  /** Write one turn. Resolve when the turn is finished or aborted. */
+  stream(request: ChatRequest, onEvent: (event: StreamEvent) => void): Promise<void>;
+};
+
+let current: ModelProvider | null = null;
+
+export const providerRegistry = {
+  /** The connected provider, or null. Null is the honest state until somebody connects one. */
+  get(): ModelProvider | null {
+    return current;
+  },
+  /** Called once a provider is written and the person has chosen it. Nothing calls it yet. */
+  set(provider: ModelProvider | null) {
+    current = provider;
+  },
+};
+
+/** What the composer says when there is nothing behind it. */
+export const NO_PROVIDER_LINE = "No model is connected yet. Your message stays here until one is.";

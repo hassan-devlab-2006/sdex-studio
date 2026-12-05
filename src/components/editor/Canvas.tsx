@@ -209,6 +209,7 @@ export function Canvas({
   onInsertChar,
   onApplyCharacter,
   selectionActions,
+  toolbarExtra,
   onScaleChange,
   onMarqueeSelect,
   onRenameProject,
@@ -218,6 +219,8 @@ export function Canvas({
   onScaleChange?: (scale: number) => void;
   onMarqueeSelect: (projectId: string, ids: string[]) => void;
   selectionActions?: React.ReactNode;
+  /** A control of the editor's own that belongs in this row, next to the block strip. */
+  toolbarExtra?: React.ReactNode;
   onInsertChar?: (node: ForgeNode, label: string) => void;
   onApplyCharacter?: (patch: { props: Record<string, string> }, label: string) => void;
   onChoosePlatform?: (oldId: string) => void;
@@ -439,6 +442,7 @@ export function Canvas({
 
         <div className="ml-auto flex items-center gap-2">
           {!compact && selectionActions}
+          {!compact && toolbarExtra}
           {/* Only while a drag is in flight: the gesture carries the intent, so this line says what
               this drop will do and the toolbar holds nothing permanent. */}
           {dragging && (
