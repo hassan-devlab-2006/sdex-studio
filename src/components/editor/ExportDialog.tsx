@@ -67,6 +67,7 @@ export function ExportDialog({ project: live, onClose, docked = false }: { proje
               onClick={onClose}
               className="flex h-[30px] w-[30px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
               aria-label="Close export"
+              title="Close without exporting"
             >
               <Icon name="close" size={14} />
             </button>
