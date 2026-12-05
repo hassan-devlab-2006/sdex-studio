@@ -217,10 +217,10 @@ function analytics(): ForgeNode {
           ],
         ),
         node("Row", "KPI row", { gap: "12px", alignItems: "stretch" }, [
-          kpi("Revenue", "$48,290", "+12.4% vs last month", true),
-          kpi("Active users", "12,884", "+3.1% vs last month", true),
+          kpi("Revenue", "—", "No data yet", true),
+          kpi("Active users", "—", "No data yet", true),
           kpi("Churn", "1.9%", "-0.4% vs last month", false),
-          kpi("Avg. order", "$86.40", "+1.2% vs last month", true),
+          kpi("Avg. order", "—", "No data yet", true),
         ]),
         node("Row", "Chart row", { gap: "12px", alignItems: "stretch" }, [
           node(
@@ -301,9 +301,9 @@ function analytics(): ForgeNode {
                 text("View all", { fontSize: "10px", color: "#75757f" }),
               ],
             ),
-            orderRow("#4021", "Amina Fathy", "Paid", "$128.00"),
-            orderRow("#4020", "Kareem Salah", "Pending", "$64.50"),
-            orderRow("#4019", "Nour Adel", "Paid", "$212.00"),
+            orderRow("#4021", "Amina Fathy", "Paid", "—"),
+            orderRow("#4020", "Kareem Salah", "Pending", "—"),
+            orderRow("#4019", "Nour Adel", "Paid", "—"),
           ],
         ),
       ]),
@@ -374,7 +374,7 @@ function storefront(): ForgeNode {
           justifyContent: "center",
           background: "#101014",
         },
-        [text("Free shipping over $80 — orders ship in 24h", { fontSize: "10px", color: "#ededf0" })],
+        [text("Free shipping on every order — orders ship in 24h", { fontSize: "10px", color: "#ededf0" })],
       ),
       node(
         "Row",
@@ -478,10 +478,10 @@ function storefront(): ForgeNode {
           text("View all", { fontSize: "10.5px", color: "#75757f" }),
         ]),
         node("Grid", "Product grid", { gridColumns: "4", gap: "14px" }, [
-          product("Heavy tee — stone", "$48"),
-          product("Boxy overshirt", "$124"),
-          product("Wide trouser", "$96"),
-          product("Knit cap", "$38"),
+          product("Heavy tee — stone", "—"),
+          product("Boxy overshirt", "—"),
+          product("Wide trouser", "—"),
+          product("Knit cap", "—"),
         ]),
       ]),
       node(

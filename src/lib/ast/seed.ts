@@ -185,15 +185,15 @@ function dashboardProject(): ForgeProject {
             ]),
           ]),
           node("Stack", "Page heading", { gap: "4px", marginTop: "4px" }, [
-            heading("Welcome back, Ahmed", { fontSize: "17px", fontWeight: "600", color: "#f2f2f4" }, "Welcome heading"),
+            heading("Welcome back", { fontSize: "17px", fontWeight: "600", color: "#f2f2f4" }, "Welcome heading"),
             text("Here's what's happening with your store today.", { fontSize: "10px", color: "#6f6f7a" }, "Welcome subtext"),
           ]),
           node("Row", "Stats and chart", { alignItems: "stretch", gap: "10px", marginTop: "4px" }, [
             node("Grid", "Stats", { flex: "1", gridColumns: "2", gap: "8px" }, [
-              statCard("Total Sales", "$24,780", "+12.5% vs last week"),
-              statCard("Total Users", "8,430", "+8.2% vs last week"),
-              statCard("Total Orders", "1,250", "+14.7% vs last week"),
-              statCard("Revenue", "$48,320", "+11.3% vs last week"),
+              statCard("Total Sales", "—", "No data yet"),
+              statCard("Total Users", "—", "No data yet"),
+              statCard("Total Orders", "—", "No data yet"),
+              statCard("Revenue", "—", "No data yet"),
             ]),
             node(
               "Card",
@@ -218,9 +218,9 @@ function dashboardProject(): ForgeProject {
             { marginTop: "2px", padding: "6px 11px 4px", gap: "0px", borderRadius: "8px", background: "#0d0d11", borderColor: "#1c1c23" },
             [
               tableRow(["Order", "Customer", "Status", "Total"], true),
-              tableRow(["#4821", "Amina Khalil", "Paid", "$240.00"]),
-              tableRow(["#4820", "Youssef Hassan", "Paid", "$88.00"]),
-              tableRow(["#4819", "Mariam Adel", "Pending", "$412.50"]),
+              tableRow(["—", "Customer", "Paid", "—"]),
+              tableRow(["—", "Customer", "Paid", "—"]),
+              tableRow(["—", "Customer", "Pending", "—"]),
             ],
           ),
         ]),
@@ -250,7 +250,7 @@ function storeProject(): ForgeProject {
               "Hero heading",
             ),
             text(
-              "Discover premium products with unbeatable prices. Free shipping on every order over $50.",
+              "Discover premium products at a fair price. Free shipping on every order.",
               { fontSize: "11px", color: "#8a8a95", lineHeight: "1.55" },
               "Hero paragraph",
             ),

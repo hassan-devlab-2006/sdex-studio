@@ -28,7 +28,7 @@ export function openaiPlatform(): ForgeNode {
   ]), { view: "playground" });
   const dash = screen("dashboard", { padding: "26px 28px", gap: "18px" }, [
     wt("Dashboard", 26, p.ink, { fontWeight: "600" }),
-    n("Row", "Stats", { gap: "14px" }, [stat("Total spend", "$38.42", "This month", p), stat("Total tokens", "12.8M", "This month", p), stat("Requests", "48,210", "This month", p)]),
+    n("Row", "Stats", { gap: "14px" }, [stat("Total spend", "—", "This month", p), stat("Total tokens", "—", "This month", p), stat("Requests", "—", "This month", p)]),
     n("Row", "Charts", { gap: "14px", height: "200px" }, [box("Spend by day", [n("Row", "bars", { gap: "7px", alignItems: "flex-end", height: "130px" }, [40, 62, 35, 80, 55, 92, 48, 70, 60, 85, 50, 66].map((h, i) => tile("b" + i, "18px", h + "%", p.accent, "3px")))], "50%", true), box("Tokens by model", [setting("gpt-5", "7.9M"), setting("gpt-5-mini", "3.7M"), setting("text-embedding-3-large", "1.2M")], "50%", true)]),
   ]);
   const keys = screen("keys", { padding: "26px 28px", gap: "16px" }, [
@@ -43,8 +43,8 @@ export function openaiPlatform(): ForgeNode {
   ]);
   const billing = screen("billing", { padding: "26px 28px", gap: "14px", width: "760px" }, [
     wt("Billing", 26, p.ink, { fontWeight: "600" }), wt("Display only. Nothing here takes payment.", 13, p.mute),
-    n("Row", "Cards", { gap: "14px" }, [stat("Credit balance", "$12.58", "Auto recharge off", p), stat("Usage limit", "$120", "Monthly budget", p)]),
-    tableRows(["INVOICE", "DATE", "AMOUNT", "STATUS"], [["INV-0192", "Nov 01, 2026", "$31.07", "Paid"], ["INV-0178", "Oct 01, 2026", "$27.90", "Paid"]], ["25%", "25%", "25%", "25%"], p),
+    n("Row", "Cards", { gap: "14px" }, [stat("Credit balance", "—", "Auto recharge off", p), stat("Usage limit", "—", "Monthly budget", p)]),
+    tableRows(["INVOICE", "DATE", "AMOUNT", "STATUS"], [["INV-0192", "Nov 01, 2026", "—", "Paid"], ["INV-0178", "Oct 01, 2026", "—", "Paid"]], ["25%", "25%", "25%", "25%"], p),
   ]);
   return page("OpenAI Platform web template", "#fff", "column", [
     n("Row", "Shell", { width: "100%", alignItems: "stretch", minHeight: "100%" }, [side("playground"), n("Stack", "Content", { flex: "1" }, [head("Playground", [pill("Save", "playground", "#fff", p.ink, { h: 32, size: 12.5, line: p.line }), pill("Compare", "dashboard", "#fff", p.ink, { h: 32, size: 12.5, line: p.line }), pill("Get code", "docs", p.ink, "#fff", { h: 32, size: 12.5 })]), playground, dash, keys, docs, billing])]),
@@ -78,8 +78,8 @@ export function anthropicConsole(): ForgeNode {
   ]), { view: "workbench" });
   const dash = screen("dashboard", { padding: "28px 32px", gap: "18px" }, [
     wt("Usage", 26, p.ink, { fontFamily: SERIF }),
-    n("Row", "s", { gap: "14px" }, [stat("Spend this month", "$64.18", "Nov 1 to Nov 30", p), stat("Input tokens", "18.2M", "Across 3 models", p), stat("Output tokens", "3.4M", "Across 3 models", p)]),
-    tableRows(["MODEL", "INPUT", "OUTPUT", "COST"], [["claude-sonnet-4-5", "11.4M", "2.1M", "$41.70"], ["claude-haiku-4-5", "5.9M", "1.0M", "$7.88"], ["claude-opus-4-1", "0.9M", "0.3M", "$14.60"]], ["34%", "22%", "22%", "22%"], p),
+    n("Row", "s", { gap: "14px" }, [stat("Spend this month", "—", "Nov 1 to Nov 30", p), stat("Input tokens", "—", "Across 3 models", p), stat("Output tokens", "—", "Across 3 models", p)]),
+    tableRows(["MODEL", "INPUT", "OUTPUT", "COST"], [["claude-sonnet-4-5", "11.4M", "2.1M", "—"], ["claude-haiku-4-5", "5.9M", "1.0M", "—"], ["claude-opus-4-1", "0.9M", "0.3M", "—"]], ["34%", "22%", "22%", "22%"], p),
   ]);
   const keys = screen("keys", { padding: "28px 32px", gap: "16px" }, [
     n("Row", "t", { justifyContent: "space-between", alignItems: "center" }, [wt("API keys", 26, p.ink, { fontFamily: SERIF }), pill("Create key", "keys", p.accent, "#fff", { h: 38, size: 13.5, radius: "8px" })]),
@@ -88,8 +88,8 @@ export function anthropicConsole(): ForgeNode {
   const plans = screen("plans", { padding: "28px 32px", gap: "14px" }, [
     wt("Limits and billing", 26, p.ink, { fontFamily: SERIF }), wt("Display only. Buttons never take payment.", 13, p.mute),
     plansRow([
-      { name: "Tier 1", price: "$5", per: "min deposit", blurb: "Start building.", feats: ["50 requests per minute", "$100 monthly limit"], cta: "Add credits" },
-      { name: "Tier 2", price: "$40", per: "min deposit", blurb: "Scale up.", feats: ["1,000 requests per minute", "$500 monthly limit"], cta: "Add credits", hot: true },
+      { name: "Tier 1", price: "Your price", per: "min deposit", blurb: "Start building.", feats: ["50 requests per minute", "— monthly limit"], cta: "Add credits" },
+      { name: "Tier 2", price: "Your price", per: "min deposit", blurb: "Scale up.", feats: ["1,000 requests per minute", "— monthly limit"], cta: "Add credits", hot: true },
       { name: "Enterprise", price: "Custom", per: "", blurb: "Custom limits.", feats: ["Priority tier", "Dedicated support"], cta: "Contact sales" },
     ], p, "keys"),
   ]);
@@ -168,9 +168,9 @@ export function replicate(): ForgeNode {
   const pricing = screen("pricing", { padding: "56px 36px", gap: "10px", width: "980px", ...AUTO }, [
     wt("Pricing", 44, p.ink, { fontWeight: "700", letterSpacing: "-0.03em" }), wt("Pay for what you use. Billed per second of compute.", 16, p.mute),
     plansRow([
-      { name: "CPU", price: "$0.000100", per: "/sec", blurb: "Small CPU, 2 GB RAM.", feats: ["$0.36 per hour", "Pay per second"], cta: "Get started" },
-      { name: "Nvidia A100 (80GB)", price: "$0.001400", per: "/sec", blurb: "Popular for training and inference.", feats: ["$5.04 per hour", "Pay per second"], cta: "Get started", hot: true },
-      { name: "Nvidia H100", price: "$0.001525", per: "/sec", blurb: "Top performance for large models.", feats: ["$5.49 per hour", "Pay per second"], cta: "Get started" },
+      { name: "CPU", price: "Your price", per: "/sec", blurb: "Small CPU, 2 GB RAM.", feats: ["— per hour", "Pay per second"], cta: "Get started" },
+      { name: "Nvidia A100 (80GB)", price: "Your price", per: "/sec", blurb: "Popular for training and inference.", feats: ["— per hour", "Pay per second"], cta: "Get started", hot: true },
+      { name: "Nvidia H100", price: "Your price", per: "/sec", blurb: "Top performance for large models.", feats: ["— per hour", "Pay per second"], cta: "Get started" },
     ], p, "login", "12px"),
     wt("Display only. Buttons never take payment.", 12, p.mute, { paddingTop: "12px" }),
   ]);
@@ -204,10 +204,10 @@ export function midjourney(): ForgeNode {
   const plans = screen("plans", { padding: "44px 40px", gap: "12px", width: "980px" }, [
     wt("Choose your plan", 34, p.ink, { fontWeight: "700", letterSpacing: "-0.02em" }), wt("Display only. Buttons never take payment.", 13, p.mute),
     plansRow([
-      { name: "Basic", price: "$10", per: "/month", blurb: "Try it out.", feats: ["3.3 fast GPU hours", "About 200 images", "General commercial terms"], cta: "Subscribe" },
-      { name: "Standard", price: "$30", per: "/month", blurb: "Most popular.", feats: ["15 fast GPU hours", "Unlimited relaxed images", "General commercial terms"], cta: "Subscribe", hot: true },
-      { name: "Pro", price: "$60", per: "/month", blurb: "Stealth mode.", feats: ["30 fast GPU hours", "12 concurrent jobs", "Stealth mode"], cta: "Subscribe" },
-      { name: "Mega", price: "$120", per: "/month", blurb: "Heavy use.", feats: ["60 fast GPU hours", "12 concurrent jobs", "Stealth mode"], cta: "Subscribe" },
+      { name: "Basic", price: "Your price", per: "/month", blurb: "Try it out.", feats: ["3.3 fast GPU hours", "About 200 images", "General commercial terms"], cta: "Subscribe" },
+      { name: "Standard", price: "Your price", per: "/month", blurb: "Most popular.", feats: ["15 fast GPU hours", "Unlimited relaxed images", "General commercial terms"], cta: "Subscribe", hot: true },
+      { name: "Pro", price: "Your price", per: "/month", blurb: "Stealth mode.", feats: ["30 fast GPU hours", "12 concurrent jobs", "Stealth mode"], cta: "Subscribe" },
+      { name: "Mega", price: "Your price", per: "/month", blurb: "Heavy use.", feats: ["60 fast GPU hours", "12 concurrent jobs", "Stealth mode"], cta: "Subscribe" },
     ], p, "explore"),
   ]);
   return page("Midjourney web template", "#0b0b0d", "row", [side, n("Stack", "Content", { flex: "1" }, [explore, create, plans])], SANS, "explore");
@@ -238,10 +238,10 @@ export function elevenlabs(): ForgeNode {
   const pricing = screen("pricing", { padding: "56px 36px", gap: "12px", width: "1040px", ...AUTO }, [
     wt("Pricing", 44, p.ink, { fontWeight: "600", letterSpacing: "-0.03em", ...AUTO }), wt("Display only. Buttons never take payment.", 13, p.mute, { ...AUTO }),
     plansRow([
-      { name: "Free", price: "$0", per: "/month", blurb: "Try it out.", feats: ["10k credits per month", "Text to Speech", "Up to 3 custom voices"], cta: "Get started" },
-      { name: "Starter", price: "$5", per: "/month", blurb: "For hobbyists.", feats: ["30k credits per month", "Commercial license", "Instant voice cloning"], cta: "Get started" },
-      { name: "Creator", price: "$22", per: "/month", blurb: "For creators.", feats: ["100k credits per month", "Professional voice cloning", "192 kbps audio"], cta: "Get started", hot: true },
-      { name: "Pro", price: "$99", per: "/month", blurb: "For teams.", feats: ["500k credits per month", "44.1kHz PCM output", "Priority queue"], cta: "Get started" },
+      { name: "Free", price: "Your price", per: "/month", blurb: "Try it out.", feats: ["10k credits per month", "Text to Speech", "Up to 3 custom voices"], cta: "Get started" },
+      { name: "Starter", price: "Your price", per: "/month", blurb: "For hobbyists.", feats: ["30k credits per month", "Commercial license", "Instant voice cloning"], cta: "Get started" },
+      { name: "Creator", price: "Your price", per: "/month", blurb: "For creators.", feats: ["100k credits per month", "Professional voice cloning", "192 kbps audio"], cta: "Get started", hot: true },
+      { name: "Pro", price: "Your price", per: "/month", blurb: "For teams.", feats: ["500k credits per month", "44.1kHz PCM output", "Priority queue"], cta: "Get started" },
     ], p, "login", "20px"),
   ]);
   const docs = screen("docs", { padding: "50px 36px", gap: "12px", width: "760px", ...AUTO }, [wt("Developers", 38, p.ink, { fontWeight: "600" }), wt("Build with the ElevenLabs API and SDKs.", 15, p.mute), ...["Quickstart", "Text to Speech API", "Agents Platform", "Speech to Text", "Sound effects"].map((l) => lnk(l, "docs", p.ink, 16, { padding: "12px 0", borderBottomWidth: "1px", borderColor: p.line, width: "720px" }))]);

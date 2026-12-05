@@ -39,8 +39,8 @@ export type Preset = {
 function statCard(): ForgeNode {
   return mk("Card", "Stat card", { padding: "14px", gap: "4px", width: "200px" }, [
     t("Total Sales", { fontSize: "10px", color: "#6d6d78" }, "Label"),
-    h("$24,780", { fontSize: "20px", fontWeight: "600", marginTop: "2px" }, "Value"),
-    t("+12.5% vs last week", { fontSize: "9px", color: "#7d7d88" }, "Delta"),
+    h("—", { fontSize: "20px", fontWeight: "600", marginTop: "2px" }, "Value"),
+    t("No data yet", { fontSize: "9px", color: "#7d7d88" }, "Delta"),
   ]);
 }
 
@@ -84,9 +84,9 @@ function dataTable(): ForgeNode {
     );
   return mk("Card", "Data table", { padding: "12px 14px", gap: "0px", width: "100%" }, [
     row(["Order", "Customer", "Status", "Total"], true),
-    row(["#4821", "Amina Khalil", "Paid", "$240.00"]),
-    row(["#4820", "Youssef Hassan", "Paid", "$88.00"]),
-    row(["#4819", "Mariam Adel", "Pending", "$412.50"]),
+    row(["#4821", "Amina Khalil", "Paid", "—"]),
+    row(["#4820", "Youssef Hassan", "Paid", "—"]),
+    row(["#4819", "Mariam Adel", "Pending", "—"]),
   ]);
 }
 
@@ -174,7 +174,7 @@ function productWindow(width = "100%"): ForgeNode {
     mk("Row", "Window body", { gap: "0px", alignItems: "stretch", background: "#0a0a0d" }, [
       mk("Stack", "Side nav", { width: "170px", padding: "20px 16px", gap: "14px", borderColor: "#26262e", borderRightWidth: "1px" }, [navLine("70%", true), navLine("90%"), navLine("60%"), navLine("80%")]),
       mk("Stack", "Main area", { flex: "1", padding: "20px", gap: "16px" }, [
-        mk("Row", "KPIs", { gap: "12px", width: "100%" }, [kpi("24.8k", "Visitors"), kpi("3.9%", "Conversion"), kpi("$48k", "Revenue")]),
+        mk("Row", "KPIs", { gap: "12px", width: "100%" }, [kpi( "—", "Visitors"), kpi( "—", "Conversion"), kpi( "—", "Revenue")]),
         mk("Row", "Chart", { gap: "10px", alignItems: "flex-end", height: "100px", padding: "0px 4px" }, bars),
       ]),
     ]),
@@ -239,7 +239,7 @@ function pricing(): ForgeNode {
     ...feats.map((x) => checkRow(x)), mk("Box", "Spacer", { height: "6px" }), hot ? btnP("Choose " + n) : btnS("Choose " + n),
   ]);
   return mk("Section", "Pricing", SEC as Styles, [eyebrow("Pricing"), ttl("Simple, honest pricing", "40px", { textAlign: "center" }), lbl("Start free. Upgrade when you need more room.", { textAlign: "center" }, "Intro"),
-    mk("Grid", "Plans", { ...WRAP, gridColumns: "3", gap: "20px", marginTop: "12px", alignItems: "stretch" }, [plan("Free", "$0", "forever", ["1 project", "Community help"]), plan("Pro", "$12", "per month", ["Unlimited projects", "Priority help", "Export code"], true), plan("Team", "$29", "per seat, per month", ["Everything in Pro", "Shared workspace", "Roles and audit log"])])]);
+    mk("Grid", "Plans", { ...WRAP, gridColumns: "3", gap: "20px", marginTop: "12px", alignItems: "stretch" }, [plan("Free", "—", "forever", ["1 project", "Community help"]), plan("Pro", "—", "per month", ["Unlimited projects", "Priority help", "Export code"], true), plan("Team", "—", "per seat, per month", ["Everything in Pro", "Shared workspace", "Roles and audit log"])])]);
 }
 function testimonials(): ForgeNode {
   const q = (who: string, role: string, text: string, ini: string) => surf("Quote " + who, { gap: "18px" }, [
@@ -290,7 +290,7 @@ function footer(): ForgeNode {
   ]);
 }
 function productCard(): ForgeNode {
-  return surf("Product card", { width: "280px", padding: "0px", gap: "0px", overflow: "hidden" }, [mk("Box", "Photo", { width: "100%", height: "190px", background: "linear-gradient(150deg, #26262e 0%, #101014 100%)" }), mk("Stack", "Details", { padding: "18px", gap: "6px" }, [h("Product name", { fontSize: "17px", fontWeight: "700" }, "Name"), lbl("Short description of the product.", { fontSize: "14px" }, "Description"), mk("Row", "Buy row", { justifyContent: "space-between", alignItems: "center", marginTop: "10px" }, [t("$48", { fontSize: "20px", fontWeight: "800", color: "#f2f2f4" }, "Price"), btnP("Add to cart")])])]);
+  return surf("Product card", { width: "280px", padding: "0px", gap: "0px", overflow: "hidden" }, [mk("Box", "Photo", { width: "100%", height: "190px", background: "linear-gradient(150deg, #26262e 0%, #101014 100%)" }), mk("Stack", "Details", { padding: "18px", gap: "6px" }, [h("Product name", { fontSize: "17px", fontWeight: "700" }, "Name"), lbl("Short description of the product.", { fontSize: "14px" }, "Description"), mk("Row", "Buy row", { justifyContent: "space-between", alignItems: "center", marginTop: "10px" }, [t("—", { fontSize: "20px", fontWeight: "800", color: "#f2f2f4" }, "Price"), btnP("Add to cart")])])]);
 }
 function newsletter(): ForgeNode {
   return mk("Section", "Newsletter", { ...SEC, background: "#101014", borderColor: "#26262e", borderTopWidth: "1px", borderBottomWidth: "1px" }, [ttl("Get the monthly digest", "32px", { textAlign: "center" }), lbl("One short email a month. Unsubscribe anytime.", { textAlign: "center" }, "Subtitle"), mk("Row", "Signup", { gap: "10px", width: "480px", maxWidth: "100%" }, [mk("Input", "Email", { flex: "1" }, [], { placeholder: "you@example.com" }), btnP("Subscribe")])]);
