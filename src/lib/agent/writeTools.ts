@@ -131,6 +131,23 @@ function insertAt(root: ForgeNode, parentId: string, nodes: ForgeNode[], index: 
 
 export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolContext): ToolResult {
   const rev = ctx.revision;
+  // A run builds in one project. The map the model is told about is a hint; this is the rule: a run
+  // that has a project cannot start a second one, and its writes land there or nowhere.
+  const locked = ctx.runProjectId ?? "";
+  if (locked && ctx.activeProject.id !== locked) {
+    return {
+      ok: false,
+      error: `this run is building in project ${locked}. Its pages are the ones to work on; do not write into ${ctx.activeProject.id}.`,
+      revision: rev,
+    };
+  }
+  if (name === "create_project" && locked) {
+    return {
+      ok: false,
+      error: `this run already has a project (${locked}). Add a page to it with create_page instead of starting a second project.`,
+      revision: rev,
+    };
+  }
   const ids = Array.isArray(args.node_ids) ? (args.node_ids as string[]).filter((x) => typeof x === "string") : [];
   const one = typeof args.node_id === "string" ? args.node_id : "";
 

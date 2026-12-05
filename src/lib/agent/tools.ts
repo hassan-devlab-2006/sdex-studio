@@ -26,6 +26,8 @@ export type ToolContext = {
   /** A new project, opened and ready. The agent needs a clean document, not somebody's template. */
   newProject: (name: string) => { ok: true; id: string; name: string } | { ok: false; error: string };
   select: (ids: string[]) => void;
+  /** The project this run is building in. Set once the run has one, and then it is a constraint. */
+  runProjectId?: string;
 };
 
 /** Rough token cost, the same rule of thumb the context builder uses. */

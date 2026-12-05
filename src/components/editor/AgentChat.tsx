@@ -298,7 +298,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
           // A write goes through the editor's commit, so it is one undo step and the tree the next
           // call reads is the tree the last one wrote. It runs here, after the stream succeeded,
           // never inside the stream callback.
-          const ctx = contextRef.current();
+          const ctx = { ...contextRef.current(), runProjectId: runRef.current.projectId };
           const done = WRITE_TOOLS.some((t) => t.name === call.name) ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx);
           if (done.ok) {
             const r = (done.result ?? {}) as Record<string, unknown>;

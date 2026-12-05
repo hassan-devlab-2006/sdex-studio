@@ -12,6 +12,7 @@ import { abandonedClones, classifyCloneFailure, looksLikeProject, packageManager
 import type { ForgeNode } from "../src/lib/ast/types";
 import { detectFramework } from "../src/lib/import/framework";
 import { resolveProgram, safeJoin } from "../src/lib/server/shell";
+import { runWrite } from "../src/lib/agent/writeTools";
 import path from "node:path";
 import { runRead, type ToolContext } from "../src/lib/agent/tools";
 import { runWrite } from "../src/lib/agent/writeTools";
@@ -348,3 +349,32 @@ await t("edit_content with empty props is rejected and leaves no revision or und
 });
 
 console.log(`\n${passed} test groups passed`);
+
+// The run's project is a constraint, not advice: the model cannot start a second project mid-run
+// and cannot write into one that is not the run's.
+await t("a run with a project cannot start a second one or write into another", () => {
+  const page = { id: "root", type: "Page", name: "Home", props: {}, style: {}, children: [] };
+  const proj = (id: string) => ({ id, name: id, ast: page });
+  const ctx = {
+    projects: [proj("p_run"), proj("p_other")],
+    activeProject: proj("p_other"),
+    page: "Home",
+    selection: [] as string[],
+    revision: 1,
+    commit: () => ({ ok: false as const, error: "should not commit" }),
+    newProject: () => ({ ok: false as const, error: "should not create" }),
+    select: () => undefined,
+    runProjectId: "p_run",
+  };
+  const second = runWrite("create_project", { name: "Another" }, ctx as never);
+  assert.equal(second.ok, false);
+  assert.match(String(second.error), /p_run/);
+  const elsewhere = runWrite("add_section", { preset: "Hero" }, ctx as never);
+  assert.equal(elsewhere.ok, false);
+  assert.match(String(elsewhere.error), /p_other/);
+  const unbound = { ...ctx, runProjectId: undefined, activeProject: proj("p_other"), newProject: () => ({ ok: true as const, id: "p_new", name: "Another" }) };
+  const allowed = runWrite("create_project", { name: "Another" }, unbound as never);
+  assert.equal(allowed.ok, true);
+});
+
+console.log(`\n${passed} checks passed`);
