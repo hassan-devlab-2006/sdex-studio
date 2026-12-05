@@ -42,6 +42,8 @@ export type ChatTurn = ChatMessage & {
   /** Writes that came back applied when the run ended, and calls still in flight. */
   applied?: number;
   pending?: number;
+  /** Seconds until the next attempt, while a rate limit or an outage is being waited out. */
+  retryIn?: number;
 };
 
 /** What goes on the wire: the visible turns plus the tool calls and their results. */

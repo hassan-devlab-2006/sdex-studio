@@ -247,7 +247,9 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
       if (!preset) return { ok: false, error: `no section called ${args.preset}`, revision: rev };
       const built = buildPreset(preset.id);
       if (!built) return { ok: false, error: `${preset.label} could not be built`, revision: rev };
-      const view = typeof args.view === "string" ? args.view.trim() : "";
+      // A section lands on the screen the person is looking at unless the model names one, so a
+      // build never leaves the start screen empty while the sections sit on screens nobody opened.
+      const view = typeof args.view === "string" && args.view.trim() ? args.view.trim() : ctx.page;
       const node: ForgeNode = { ...built, id: uid(), props: view ? { ...built.props, view } : built.props };
       const parentId = typeof args.parent_id === "string" && args.parent_id ? args.parent_id : ctx.activeProject.ast.id;
       let placed = false;

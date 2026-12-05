@@ -47,7 +47,7 @@ for (let i = 0; i < 40; i++) { await sl(400); const h = await p.evaluate(() => d
 const t0 = Date.now();
 const turns = [];
 let message = BRIEF;
-for (let turn = 1; turn <= 10 && Date.now() - t0 < budgetMs; turn++) {
+for (let turn = 1; turn <= 8 && Date.now() - t0 < budgetMs; turn++) {
   await click('[data-testid="chat-composer"]');
   await p.keyboard.type(message);
   await click('[data-testid="chat-send"]');
@@ -65,7 +65,7 @@ for (let turn = 1; turn <= 10 && Date.now() - t0 < budgetMs; turn++) {
   console.log(JSON.stringify({ turn, ms: Date.now() - started, newCards: seen.cards.length - cardsBefore, wrote, notes: seen.notes.length }));
   // A turn that adds nothing is only a stop if it happens twice: the model often answers with a
   // plan and does the work on the next turn.
-  if (seen.cards.length === cardsBefore && turn > 1) break;
+  if (seen.cards.length === cardsBefore && turn > 3) break;
   message = "Do it now with tool calls only, no explanation: add the hero, features and footer sections to the Home screen, create the Features, Pricing and Contact screens, fill each with add_section and edit_content, and point the navbar links at them. Keep calling tools until all four screens exist and the links work.";
 }
 

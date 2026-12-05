@@ -235,7 +235,12 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
       for (let step = 0; step < 10; step++) {
         if (controller.signal.aborted) break;
         const calls: { id: string; name: string; input: unknown }[] = [];
-        await active.stream(
+        let streamError: string | null = null;
+        // A free tier that blinks is not the end of a run: back off, keep what is already applied,
+        // and ask the same step again. Everything the model planned stays in the wire.
+        for (let attempt = 0; ; attempt++) {
+          try {
+            await active.stream(
           {
             messages: wire,
             context: {
@@ -252,11 +257,26 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
             tools: [...READ_TOOLS, ...WRITE_TOOLS, REPORT_TOOL],
             signal: controller.signal,
           },
-          (event) => {
-            if (event.type === "tool-start") calls.push({ id: event.call.id, name: event.call.name, input: event.call.input });
-            onEvent(event);
-          },
-        );
+              (event) => {
+                if (event.type === "tool-start") calls.push({ id: event.call.id, name: event.call.name, input: event.call.input });
+                if (event.type === "error") streamError = event.message;
+                onEvent(event);
+              },
+            );
+            // The route reports a provider refusal as an error event, so a retryable one is thrown
+            // here to reach the backoff below instead of ending the turn.
+            if (streamError) throw new Error(streamError);
+            break;
+          } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            const transient = /\b(429|503|rate limit|too many requests|no_available_workers|service unavailable|overloaded)\b/i.test(message);
+            if (!transient || attempt >= 4 || controller.signal.aborted) throw error;
+            const wait = Math.min(30000, 2000 * 2 ** attempt);
+            patchTurn(reply.id, (t) => ({ ...t, retryIn: Math.ceil(wait / 1000) }));
+            await new Promise((resolve) => setTimeout(resolve, wait));
+            patchTurn(reply.id, (t) => ({ ...t, retryIn: undefined }));
+          }
+        }
         if (controller.signal.aborted || !calls.length) break;
         const ctx = contextRef.current();
         wire.push({
