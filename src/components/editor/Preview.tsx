@@ -4,6 +4,7 @@ import { addLine, bumpLine, cartCount, cartTotal, fmtMoney, type Cart } from "@/
 import { safeImageSrc } from "@/lib/ast/validate";
 import { Component, createContext, memo, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { DragEvent, ReactNode } from "react";
+import { useDraggable, useDroppable } from "@dnd-kit/core";
 import { ELEMENTS } from "@/lib/ast/registry";
 import { ICON_MAP } from "@/lib/ast/icons";
 import { LazyMascot } from "@/components/mascot/LazyMascot";
@@ -67,6 +68,8 @@ export function placeFor(event: { clientY: number; currentTarget: Element }, can
 }
 
 export type PreviewHandlers = {
+  /** Which document this preview shows. Static previews (library cards, thumbnails) leave it out. */
+  projectId?: string;
   selectedId: string | null;
   dropTargetId: string | null;
   dropPlace?: Place;
@@ -177,15 +180,28 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
   if (!visible(node, rt)) return null;
   const live = !!rt?.interactive;
 
+  // Blocks move with dnd-kit (pointer and keyboard), so the same engine serves the canvas, the
+  // cross-pane drop and, later, the layer tree. Only the selected block is draggable, which keeps a
+  // plain click a selection and nothing else. The native drop handlers stay for the selection bar's
+  // grab handle, which is still an HTML5 drag.
+  const owner = handlers.projectId ?? "static";
+  const blockId = `${owner}:${node.id}`;
+  const drag = useDraggable({
+    id: blockId,
+    data: { projectId: handlers.projectId, nodeId: node.id },
+    disabled: node.type === "Page" || live || !isSelected,
+  });
+  const drop = useDroppable({
+    id: `drop:${blockId}`,
+    data: { projectId: handlers.projectId, nodeId: node.id, canContain: canContain(node.type) },
+    disabled: node.type === "Page" || live,
+  });
   const dragProps = {
-    // Only the selected element can be dragged. A plain click or tap never starts a drag, so no drag ghost box and no selection flicker.
-    draggable: node.type !== "Page" && !live && isSelected,
-    onDragStart: (event: DragEvent<Element>) => {
-      event.stopPropagation();
-      event.dataTransfer.effectAllowed = "copyMove";
-      event.dataTransfer.setData("application/x-forge-node", node.id);
-      handlers.onNodeDragStart(node.id);
-    },
+    ref: (el: Element | null) => { drag.setNodeRef(el as HTMLElement | null); drop.setNodeRef(el as HTMLElement | null); },
+    draggable: false,
+    "data-block-dragging": drag.isDragging ? "true" : undefined,
+    "data-block-over": drop.isOver ? "true" : undefined,
+    ...(node.type !== "Page" && !live && isSelected ? { ...drag.listeners, ...drag.attributes } : {}),
     onDragEnd: () => handlers.onDragEnd(),
     onDragOver: (event: DragEvent<Element>) => {
       if (node.type === "Page") return;

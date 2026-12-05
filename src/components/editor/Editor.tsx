@@ -882,6 +882,7 @@ export default function Editor() {
 
   function handlersFor(projectId: string): PreviewHandlers {
     return {
+      projectId,
       selectedId: selection?.projectId === projectId ? selection.nodeId : null,
       dropTargetId: dropTarget?.projectId === projectId ? dropTarget.nodeId : null,
       dropPlace: dropTarget?.place,

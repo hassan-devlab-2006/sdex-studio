@@ -1,6 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  DndContext,
+  DragOverlay,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  pointerWithin,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+  type DragOverEvent,
+  type DragStartEvent,
+} from "@dnd-kit/core";
 import { createPortal } from "react-dom";
 import { ExportDialog } from "./ExportDialog";
 import type { Device, DragMode, ForgeProject, Selection } from "@/lib/ast/types";
@@ -226,12 +239,82 @@ export function Canvas({
   dragging: boolean;
 }) {
   const [live, setLive] = useState(false);
+  const [blockLabel, setBlockLabel] = useState<string | null>(null);
+  // One engine for every block move: pointer drag with a small activation distance so a click stays
+  // a selection, and the keyboard sensor so a block can be moved without a mouse.
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(KeyboardSensor),
+  );
+
+  type BlockData = { projectId?: string; nodeId?: string; canContain?: boolean };
+
+  /** Where the pointer sits in the block under it: the top and bottom bands mean before/after, the middle means inside. */
+  function placeForPointer(canContainKids: boolean, pointerY: number, rect: { top: number; height: number }) {
+    const y = pointerY - rect.top;
+    if (!canContainKids) return y < rect.height / 2 ? "before" : "after";
+    const edge = Math.min(Math.max(rect.height * 0.28, 14), 70);
+    if (y < edge) return "before";
+    if (y > rect.height - edge) return "after";
+    return "inside";
+  }
+
+  function pointerY(event: { activatorEvent: Event; delta: { y: number } }) {
+    const start = event.activatorEvent as PointerEvent;
+    return (typeof start.clientY === "number" ? start.clientY : 0) + event.delta.y;
+  }
+
+  function blockDragStart(event: DragStartEvent) {
+    const data = event.active.data.current as BlockData | undefined;
+    if (process.env.NODE_ENV !== "production") console.log("[dnd] start", JSON.stringify(data));
+    if (!data?.projectId || !data.nodeId) return;
+    handlersFor(data.projectId).onNodeDragStart(data.nodeId);
+    const project = projects.find((p) => p.id === data.projectId);
+    const node = project ? findNode(project.ast, data.nodeId) : null;
+    setBlockLabel(node?.name ?? "Block");
+  }
+
+  function blockDragOver(event: DragOverEvent) {
+    const over = event.over?.data.current as BlockData | undefined;
+    if (!over?.projectId || !over.nodeId || !event.over) return;
+    handlersFor(over.projectId).onNodeDragOver(over.nodeId, false, placeForPointer(Boolean(over.canContain), pointerY(event), event.over.rect));
+  }
+
+  function blockDragEnd(event: DragEndEvent) {
+    const active = event.active.data.current as BlockData | undefined;
+    const over = event.over?.data.current as BlockData | undefined;
+    setBlockLabel(null);
+    if (!active?.projectId) return;
+    if (!over?.projectId || !over.nodeId || !event.over) {
+      handlersFor(active.projectId).onDragEnd();
+      return;
+    }
+    const place = placeForPointer(Boolean(over.canContain), pointerY(event), event.over.rect);
+    // The drop path is the same one the native drag used: an empty transfer means "move the block
+    // that is already being dragged", which is the drag state set on drag start.
+    if (process.env.NODE_ENV !== "production") console.log("[dnd] drop", JSON.stringify({ active: active.nodeId, over: over.nodeId, place }));
+    const empty = { getData: () => "" } as unknown as DataTransfer;
+    handlersFor(over.projectId).onNodeDrop(over.nodeId, event.activatorEvent instanceof KeyboardEvent ? true : false, empty, place);
+  }
+
+  function blockDragCancel() {
+    setBlockLabel(null);
+    projects.forEach((p) => handlersFor(p.id).onDragEnd());
+  }
   const [codeFor, setCodeFor] = useState<string | null>(null);
   const altRef = useRef(0);
   const targetProject = dropTarget ? projects.find((p) => p.id === dropTarget.projectId) : null;
   const targetNode = targetProject && dropTarget ? findNode(targetProject.ast, dropTarget.nodeId) : null;
 
   return (
+    <DndContext
+      sensors={sensors}
+      collisionDetection={pointerWithin}
+      onDragStart={blockDragStart}
+      onDragOver={blockDragOver}
+      onDragEnd={blockDragEnd}
+      onDragCancel={blockDragCancel}
+    >
     <main className="relative flex min-w-0 flex-1 flex-col bg-[#151516]">
       <style dangerouslySetInnerHTML={{ __html: previewResponsiveCss() }} />
       <div
@@ -366,6 +449,14 @@ export function Canvas({
         onSkin={(p, l) => onApplyCharacter?.({ props: p }, l)}
         onAnim={(a, l) => onApplyCharacter?.({ props: { anim: a } }, l)}
       />
+      <DragOverlay dropAnimation={null}>
+        {blockLabel ? (
+          <div className="rounded-[var(--radius-sm)] border border-[color:var(--accent-line)] bg-[var(--bg-3)] px-2.5 py-1 text-[length:var(--text-sm)] text-[color:var(--fg-1)] shadow-[0_10px_30px_rgba(0,0,0,0.55)]">
+            {blockLabel}
+          </div>
+        ) : null}
+      </DragOverlay>
     </main>
+    </DndContext>
   );
 }
