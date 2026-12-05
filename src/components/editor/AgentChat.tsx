@@ -17,6 +17,7 @@ import { useEffect, useRef, useState } from "react";
 import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type StreamEvent, type ToolCall, type WireMessage } from "@/lib/agent/provider";
 import { buildContext, READ_TOOLS, runRead, type ToolContext } from "@/lib/agent/tools";
 import { RunLog } from "@/lib/agent/dispatcher";
+import { postReport, REPORT_TOOL, type AgentNote } from "@/lib/agent/reports";
 import { WRITE_TOOLS, runWrite } from "@/lib/agent/writeTools";
 import { useSelectionIds } from "@/lib/editor/selectionStore";
 import { clearKey, connectIfSaved, saveKey, serverProvider, PROVIDERS } from "@/lib/agent/remote";
@@ -243,7 +244,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
                 return { tree: built.text, treeMode: built.mode, treeTokens: built.tokens };
               })(),
             },
-            tools: [...READ_TOOLS, ...WRITE_TOOLS],
+            tools: [...READ_TOOLS, ...WRITE_TOOLS, REPORT_TOOL],
             signal: controller.signal,
           },
           (event) => {
@@ -261,6 +262,21 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
         for (const call of calls) {
           if (controller.signal.aborted) break;
           const args = (call.input ?? {}) as Record<string, unknown>;
+          if (call.name === "report_problem") {
+            // The agent's complaint about the editor is shown in the conversation and kept on the
+            // server. It changes nothing in the document, so it is not a write and has no undo step.
+            const note: AgentNote = {
+              ...(typeof args.tool === "string" && args.tool ? { tool: args.tool } : {}),
+              tried: String(args.tried ?? "").slice(0, 1200) || "not said",
+              failed: String(args.failed ?? "").slice(0, 1200) || "not said",
+              need: String(args.need ?? "").slice(0, 1200) || "not said",
+            };
+            void postReport(note);
+            patchTurn(reply.id, (t) => ({ ...t, notes: [...(t.notes ?? []), note] }));
+            log.push({ type: "tool.result", callId: call.id, result: { reported: true } });
+            patchTool(reply.id, call.id, (c) => ({ ...c, state: "done", result: { reported: true } }));
+            continue;
+          }
           // A write goes through the editor's commit, so it is one undo step and the tree the next
           // call reads is the tree the last one wrote.
           const outcome = WRITE_TOOLS.some((t) => t.name === call.name) ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx);
@@ -340,6 +356,14 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
               <div className="text-[length:var(--text-sm)] leading-[1.6] text-[color:var(--fg-2)]">
                 {turn.text && <p className="whitespace-pre-wrap">{plain(turn.text)}{turn.streaming && <span aria-hidden className="ml-0.5 inline-block h-[12px] w-[2px] translate-y-[2px] animate-pulse bg-[var(--fg-2)]" />}</p>}
                 {(turn.tools ?? []).map((call) => <ToolCard key={call.id} call={call} />)}
+                {(turn.notes ?? []).map((note, i) => (
+                  <div key={`${turn.id}-note-${i}`} data-testid="chat-note" className="mt-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-2 py-1.5 text-[length:var(--text-xs)] leading-[1.5] text-[color:var(--fg-2)]">
+                    <span className="text-[color:var(--fg-1)]">Agent feedback{note.tool ? ` · ${note.tool}` : ""}</span>
+                    <div>I tried: {note.tried}</div>
+                    <div>What failed: {note.failed}</div>
+                    <div>What I need: {note.need}</div>
+                  </div>
+                ))}
                 {turn.stopped && !turn.error && (
                   <p className="mt-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]" data-testid="chat-stopped">
                     Stopped

@@ -37,6 +37,8 @@ export type ChatTurn = ChatMessage & {
   tools?: ToolCall[];
   /** The run as events, so any renderer can rebuild the message from the same stream. */
   events?: import("./dispatcher").RunEvent[];
+  /** What the agent said it needed, in its own words, shown in the same turn. */
+  notes?: import("./reports").AgentNote[];
   /** Writes that came back applied when the run ended, and calls still in flight. */
   applied?: number;
   pending?: number;

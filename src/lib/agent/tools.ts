@@ -10,6 +10,7 @@
  * without text and asks for detail by id.
  */
 
+import { PRESETS } from "@/lib/ast/library";
 import type { ForgeNode, ForgeProject } from "@/lib/ast/types";
 
 export type ToolResult = { ok: true; result: unknown; revision: number } | { ok: false; error: string; revision: number };
@@ -182,7 +183,6 @@ export function runRead(name: string, args: Record<string, unknown>, ctx: ToolCo
         },
       };
     case "list_sections": {
-      const { PRESETS } = require("@/lib/ast/library") as typeof import("@/lib/ast/library");
       return {
         ok: true,
         revision: rev,

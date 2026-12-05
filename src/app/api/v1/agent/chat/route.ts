@@ -55,6 +55,7 @@ function systemPrompt(
         ? "You cannot change anything yet, so never claim you changed something."
         : "",
     "Never invent numbers, names, testimonials, prices or customer logos. Use only what the person gave you.",
+    "When a tool fails, when you need a tool that does not exist, when a result is not what you expected, or when you have to work around something, call report_problem with what you tried, what failed and what you need. Say it there rather than only in your answer.",
     "Write plain sentences: no markdown headings, no asterisks, no bullet markers. The pane shows your text as it is typed.",
     "When the person asks about the selection, name the blocks you were told about above instead of saying you cannot see them.",
     where,
