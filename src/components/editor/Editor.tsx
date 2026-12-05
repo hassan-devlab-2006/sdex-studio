@@ -37,6 +37,8 @@ import { DEFAULT_THEME, retheme, retokenProject, themeOf, type ForgeTheme } from
 import { carriedLine, combineReports, planSwap, swapInTree, reportLine, type SwapReport } from "@/lib/ast/swap";
 import { MigrationReport, type MigrationSide } from "./MigrationReport";
 import { ControlsPanel } from "./ControlsPanel";
+import { EditorApiProvider, GhostSlot, QuickEditSlot, RightPanelSlot, SelectionActionsSlot, type EditorApi } from "./SelectionSlots";
+import { selectionStore } from "@/lib/editor/selectionStore";
 import { Canvas } from "./Canvas";
 import { PropertiesPanel } from "./PropertiesPanel";
 const ExportDialog = dynamic(() => import("./ExportDialog").then((m) => m.ExportDialog), { ssr: false });
@@ -125,9 +127,19 @@ function blankSkeleton(name: string, _n: number, existing: Iterable<string> = []
 
 export default function Editor() {
   const [projects, setProjects] = useState<ForgeProject[]>(() => seedProjects());
-  const [selection, setSelection] = useState<Selection>(null);
-  /** Extra blocks picked with shift-click or a marquee, same project as `selection`. */
-  const [multi, setMulti] = useState<string[]>([]);
+  /**
+   * Selection is not this component's state. A click on a block is the most repeated action in the
+   * editor, and while the selection lived here every click re-rendered the shell, both previews and
+   * the whole layer tree - on a 2,501-node document that was about 50ms before the highlight moved
+   * one row. The store holds it; the blocks, the tree rows and the right panel subscribe to it, and
+   * nothing else renders. These two names stay the write path, so the rest of the editor reads the
+   * same as before.
+   */
+  const setSelection = selectionStore.setSelection;
+  const setMulti = selectionStore.setMulti;
+  /** The selection as it is right now, read at call time: a handler made before a click still sees it. */
+  const sel = () => selectionStore.get().selection;
+  const multiNow = () => selectionStore.get().multi;
   const [home, setHome] = useState(true);
   const [openIds, setOpenIds] = useState<string[]>(() => seedProjects().slice(0, 2).map((x) => x.id));
   const [guideOpen, setGuideOpen] = useState(false);
@@ -178,7 +190,8 @@ export default function Editor() {
   const sessionRef = useRef<{ projectId: string; nodeId: string; text: string } | null>(null);
   const [ghostFileRef, ghostFileSet] = [useRef<HTMLInputElement>(null), 0];
   const [ghost, setGhost] = useState<{ w: number; h: number; projectId: string; parentId: string; index: number; node: ForgeNode; left: number; top: number } | null>(null);
-  useEffect(() => { setQeOpen(false); }, [selection?.nodeId]);
+  // The quick editor belongs to one block: picking another closes it, the same as before.
+  useEffect(() => selectionStore.subscribe(() => setQeOpen(false)), []);
   useEffect(() => { setTrash(loadTrash()); }, []);
   const toTrash = (list: ForgeProject[]) => setTrash((t) => { const n = [...list.map((project) => ({ project, deletedAt: new Date().toISOString() })), ...t.filter((x) => !list.some((p) => p.id === x.project.id))]; saveTrash(n); return n; });
   function restoreFromTrash(id: string) {
@@ -273,40 +286,42 @@ export default function Editor() {
     const idle = setTimeout(() => { getExportFiles(activeProject); }, 350);
     return () => clearTimeout(idle);
   }, [activeProject]);
-  const selectedProject = projects.find((p) => p.id === selection?.projectId) ?? null;
   /**
-   * One id-to-node index per tree. Looking each selected block up by walking the tree cost a
-   * twenty-block selection fifty thousand node visits on a 2,500-node document, on every click.
+   * One id-to-node index per tree, cached against the tree object itself. It is not rebuilt when
+   * the selection changes, and a twenty-block selection costs twenty lookups instead of fifty
+   * thousand node visits.
    */
-  const nodeIndex = useMemo(() => {
+  const indexCache = useRef<{ ast: ForgeNode; map: Map<string, ForgeNode> } | null>(null);
+  function indexFor(ast: ForgeNode): Map<string, ForgeNode> {
+    if (indexCache.current && indexCache.current.ast === ast) return indexCache.current.map;
     const map = new Map<string, ForgeNode>();
-    if (selectedProject) {
-      const walk = (node: ForgeNode) => {
-        map.set(node.id, node);
-        for (const child of node.children) walk(child);
-      };
-      walk(selectedProject.ast);
-    }
+    const walk = (node: ForgeNode) => {
+      map.set(node.id, node);
+      for (const child of node.children) walk(child);
+    };
+    walk(ast);
+    indexCache.current = { ast, map };
     return map;
-  }, [selectedProject]);
-  const selectedNode = useMemo(
-    () => (selection ? nodeIndex.get(selection.nodeId) ?? null : null),
-    [nodeIndex, selection],
-  );
-  /** Every selected block, primary first: the properties panel shows their shared values. */
-  const selectionNodes = useMemo(() => {
-    if (!selection) return [];
+  }
+  const projectOf = (projectId: string | null | undefined) => (projectId ? projects.find((p) => p.id === projectId) ?? null : null);
+  /** The selected block, or null. Read at call time, never captured. */
+  const nodeOf = (nodeId: string | null | undefined) => {
+    const project = projectOf(sel()?.projectId);
+    return project && nodeId ? indexFor(project.ast).get(nodeId) ?? null : null;
+  };
+  /** Every selected block, anchor first, no duplicates: the properties panel shows their shared values. */
+  const nodesFor = (ids: string[]) => {
+    const project = projectOf(sel()?.projectId);
+    if (!project) return [];
+    const index = indexFor(project.ast);
     const out: ForgeNode[] = [];
-    const seen = new Set<string>();
-    for (const id of [selection.nodeId, ...multi]) {
-      const found = nodeIndex.get(id);
-      if (found && !seen.has(found.id)) {
-        seen.add(found.id);
-        out.push(found);
-      }
+    for (const id of ids) {
+      const found = index.get(id);
+      if (found && !out.includes(found)) out.push(found);
     }
     return out;
-  }, [nodeIndex, selection, multi]);
+  };
+  const selectedNodeNow = () => nodeOf(sel()?.nodeId);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(projectsKey());
@@ -480,10 +495,11 @@ export default function Editor() {
 
   function withSelection(mutate: (project: ForgeProject, nodeId: string) => ForgeNode) {
     // With nothing selected the page itself is the target, so page-wide settings stay reachable.
-    const target = selection ?? { projectId: activeProjectId, nodeId: activeProject.ast.id };
+    const anchor = sel();
+    const target = anchor ?? { projectId: activeProjectId, nodeId: activeProject.ast.id };
     // A shift-clicked set edits together, in one undo step: the panel shows their shared value and
     // every one of them receives the change.
-    const ids = selection ? [selection.nodeId, ...multi.filter((id) => id !== selection.nodeId)] : [target.nodeId];
+    const ids = anchor ? selectionStore.idsFor(anchor.projectId) : [target.nodeId];
     commit(
       projects.map((project) => {
         if (project.id !== target.projectId) return project;
@@ -531,30 +547,35 @@ export default function Editor() {
   }
 
   function moveGroup(direction: -1 | 1) {
-    if (!selection || !selectedNode) return;
-    const project = projects.find((p) => p.id === selection.projectId);
+    const selectedNode = selectedNodeNow();
+    const anchor = sel();
+    if (!anchor || !selectedNode) return;
+    const project = projects.find((p) => p.id === anchor.projectId);
     const parent = project ? findParent(project.ast, selectedNode.id) : null;
     if (!project || !parent || parent.type === "Page") return;
     commit(projects.map((p) => (p.id === project.id ? { ...p, ast: moveSibling(p.ast, parent.id, direction) } : p)));
   }
 
   function deleteSelected() {
-    if (!selection) return;
-    const project = projects.find((p) => p.id === selection.projectId);
+    const anchor = sel();
+    if (!anchor) return;
+    const project = projects.find((p) => p.id === anchor.projectId);
     if (!project) return;
-    const ids = (multi.length > 1 ? multi : [selection.nodeId]).filter((id) => id !== project.ast.id);
+    const multi = multiNow();
+    const ids = (multi.length > 1 ? multi : [anchor.nodeId]).filter((id) => id !== project.ast.id);
     if (!ids.length) return;
     let ast = project.ast;
     for (const id of ids) ast = removeNode(ast, id);
     commit(projects.map((p) => (p.id === project.id ? { ...p, ast } : p)));
-    setSelection(null);
-    setMulti([]);
+    selectionStore.clear();
     flash(ids.length > 1 ? `Removed ${ids.length} blocks` : "Removed");
   }
 
   function removeWithGhost() {
-    if (!selection || !selectedNode || selectedNode.type === "Page") return;
-    const pr = projects.find((x) => x.id === selection.projectId);
+    const selectedNode = selectedNodeNow();
+    const anchor = sel();
+    if (!anchor || !selectedNode || selectedNode.type === "Page") return;
+    const pr = projects.find((x) => x.id === anchor.projectId);
     const par = pr ? findParent(pr.ast, selectedNode.id) : null;
     const el = document.querySelector(`[data-forge-id="${selectedNode.id}"]`) as HTMLElement | null;
     const r = el?.getBoundingClientRect();
@@ -587,13 +608,16 @@ export default function Editor() {
     setSelection({ projectId: ghost.projectId, nodeId: ghost.node.id });
     setGhost(null);
   }
-  useEffect(() => { if (selection) setGhost(null); }, [selection?.nodeId]);
+  // A dashed slot only exists while nothing is selected: selecting anything puts it away.
+  useEffect(() => selectionStore.subscribe(() => { if (selectionStore.get().selection) setGhost(null); }), []);
 
   function duplicateSelected() {
-    if (!selection || !selectedNode || selectedNode.type === "Page") return;
+    const selectedNode = selectedNodeNow();
+    const anchor = sel();
+    if (!anchor || !selectedNode || selectedNode.type === "Page") return;
     const copy = cloneWithNewIds(selectedNode);
     withSelection((project, nodeId) => insertAfter(project.ast, nodeId, copy));
-    setSelection({ projectId: selection.projectId, nodeId: copy.id });
+    selectionStore.select(anchor.projectId, copy.id);
   }
 
   /** Drag-to-reorder from the layer tree: land the node at an index inside its own parent. */
@@ -621,8 +645,8 @@ export default function Editor() {
   function treeDragStart(nodeId: string) {
     const project = activeProject;
     const inSelection =
-      selection?.projectId === project.id && multi.length > 1 && (multi.includes(nodeId) || selection.nodeId === nodeId);
-    dragStore.begin({ projectId: project.id, nodeId, ids: inSelection ? Array.from(new Set([selection.nodeId, ...multi])) : [nodeId] });
+      selectionStore.idsFor(project.id).length > 1 && selectionStore.has(nodeId);
+    dragStore.begin({ projectId: project.id, nodeId, ids: inSelection ? selectionStore.idsFor(project.id) : [nodeId] });
   }
 
   function moveSelected(direction: -1 | 1) {
@@ -634,8 +658,9 @@ export default function Editor() {
     const built = buildPreset(presetId);
     if (!built) return;
     const preset = retheme(built, themeOf(project));
+    const anchor = sel();
     const target =
-      selection && selection.projectId === project.id ? findNode(project.ast, selection.nodeId) : null;
+      anchor && anchor.projectId === project.id ? findNode(project.ast, anchor.nodeId) : null;
     const parent = target ? (canContain(target.type) ? target : findParent(project.ast, target.id)) : null;
     // Whole page sections (Navbar, Hero, Pricing...) always go on the page itself, right after the section you are in. They never nest inside each other.
     let ast: ForgeNode;
@@ -684,9 +709,10 @@ export default function Editor() {
       };
     }
     if (!wholeTemplate) incoming = retheme(incoming, themeOf(project));
+    const anchor = sel();
     const target =
-      !wholeTemplate && selection && selection.projectId === project.id
-        ? findNode(project.ast, selection.nodeId)
+      !wholeTemplate && anchor && anchor.projectId === project.id
+        ? findNode(project.ast, anchor.nodeId)
         : null;
     const parent = target ? (canContain(target.type) ? target : findParent(project.ast, target.id)) : null;
     const page = project.ast;
@@ -704,8 +730,9 @@ export default function Editor() {
 
   function applyFont(stack: string, label: string) {
     const project = activeProject;
+    const anchor = sel();
     const targetId =
-      selection && selection.projectId === project.id ? selection.nodeId : project.ast.id;
+      anchor && anchor.projectId === project.id ? anchor.nodeId : project.ast.id;
     const ast = updateNode(project.ast, targetId, (node) => ({
       ...node,
       style: { ...node.style, fontFamily: stack },
@@ -1176,7 +1203,7 @@ export default function Editor() {
     const next = projects.filter((project) => project.id !== id);
     commit(next);
     if (activeProjectId === id) setActiveProjectId(next[0].id);
-    if (selection?.projectId === id) setSelection(null);
+    if (sel()?.projectId === id) selectionStore.clear();
     flash("Moved to Trash");
   }
 
@@ -1187,7 +1214,8 @@ export default function Editor() {
     commit(next);
     setOpenIds((prev) => { const k = prev.filter((x) => next.some((n) => n.id === x)); return k.length ? k : next.slice(0, 2).map((n) => n.id); });
     if (!next.some((x) => x.id === activeProjectId)) setActiveProjectId(next[0].id);
-    if (selection && !next.some((x) => x.id === selection.projectId)) setSelection(null);
+    const anchor = sel();
+    if (anchor && !next.some((x) => x.id === anchor.projectId)) selectionStore.clear();
     flash(`${ids.length} project${ids.length === 1 ? "" : "s"} moved to Trash`);
   }
 
@@ -1260,39 +1288,41 @@ export default function Editor() {
 
   // Selecting anything else closes the session first, so clicking another block commits what was
   // written and selects the new block, with nothing to confirm.
-  useEffect(() => {
-    const session = sessionRef.current;
-    if (!session) return;
-    if (selection?.projectId !== session.projectId || selection.nodeId !== session.nodeId) endSession();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selection?.projectId, selection?.nodeId]);
+  const endSessionRef = useRef(endSession);
+  endSessionRef.current = endSession;
+  useEffect(
+    () =>
+      selectionStore.subscribe(() => {
+        const session = sessionRef.current;
+        if (!session) return;
+        const anchor = selectionStore.get().selection;
+        if (!anchor || anchor.projectId !== session.projectId || anchor.nodeId !== session.nodeId) endSessionRef.current();
+      }),
+    [],
+  );
 
   function handlersFor(projectId: string): PreviewHandlers {
+    const anchor = sel();
     return {
-      selectedId: selection?.projectId === projectId ? selection.nodeId : null,
-      selectedIds: selection?.projectId === projectId ? Array.from(new Set([selection.nodeId, ...multi])) : [],
+      selectedId: anchor?.projectId === projectId ? anchor.nodeId : null,
+      selectedIds: selectionStore.idsFor(projectId),
       editingId: editSession?.projectId === projectId ? editSession.nodeId : null,
       onStartEdit: (nodeId) => startSession(nodeId),
       onEditText: (nodeId, text) => updateSessionText(nodeId, text),
       onExitEdit: () => endSession(),
       onSelect: (nodeId, additive) => {
         setActiveProjectId(projectId);
-        if (!additive) {
-          setSelection({ projectId, nodeId });
-          setMulti([nodeId]);
-          return;
-        }
-        const base = selection?.projectId === projectId ? (multi.length ? multi : [selection.nodeId]) : [];
-        const next = base.includes(nodeId) ? base.filter((id) => id !== nodeId) : [...base, nodeId];
-        setMulti(next);
-        setSelection(next.length ? { projectId, nodeId: next[next.length - 1] } : null);
+        // Both of these publish to the selection store; the block that gained the highlight and the
+        // block that lost it redraw themselves, and this editor does not render at all.
+        if (!additive) selectionStore.select(projectId, nodeId);
+        else selectionStore.toggle(projectId, nodeId);
       },
       onNodeDragStart: (nodeId) => {
         // Grabbing a block that is part of a multi-selection drags the whole selection; grabbing
         // anything else drags just that block, exactly as before.
-        const inSelection =
-          selection?.projectId === projectId && multi.length > 1 && (multi.includes(nodeId) || selection.nodeId === nodeId);
-        dragStore.begin({ projectId, nodeId, ids: inSelection ? Array.from(new Set([selection.nodeId, ...multi])) : [nodeId] });
+        const ids = selectionStore.idsFor(projectId);
+        const inSelection = ids.length > 1 && ids.includes(nodeId);
+        dragStore.begin({ projectId, nodeId, ids: inSelection ? ids : [nodeId] });
       },
       onNodeDragOver: (nodeId, _s, place, pointer) => dragStore.over({ projectId, nodeId, place }, pointer),
       onNodeDrop: (nodeId, shiftKey, dataTransfer, place) => dropOnNode(projectId, nodeId, shiftKey, dataTransfer, place),
@@ -1313,10 +1343,11 @@ export default function Editor() {
         return;
       }
       const mod = event.metaKey || event.ctrlKey;
-      if (event.key === "Enter" && !mod && selection && !el?.closest("button")) {
+      const anchor = sel();
+      if (event.key === "Enter" && !mod && anchor && !el?.closest("button")) {
         // Enter on a selected block starts writing in it. Double-click does the same on the canvas.
         event.preventDefault();
-        startSession(selection.nodeId);
+        startSession(anchor.nodeId);
         return;
       }
       if (mod && event.key.toLowerCase() === "s") { event.preventDefault(); saveProject(); return; }
@@ -1338,15 +1369,14 @@ export default function Editor() {
         return;
       }
       if (event.key === "Delete" || event.key === "Backspace") {
-        if (selection) {
+        if (sel()) {
           event.preventDefault();
           deleteSelected();
         }
         return;
       }
       if (event.key === "Escape") {
-        setSelection(null);
-        setMulti([]);
+        selectionStore.clear();
         setPreviewOpen(false);
         setExportOpen(false);
         setSettingsOpen(false);
@@ -1359,28 +1389,29 @@ export default function Editor() {
 
   /** Wrap the selected blocks in a container. One commit, so a single undo puts the page back. */
   function groupSelected() {
-    if (!selection) return;
-    const project = projects.find((p) => p.id === selection.projectId);
+    const anchor = sel();
+    if (!anchor) return;
+    const project = projects.find((p) => p.id === anchor.projectId);
     if (!project) return;
-    const ids = multi.length > 1 ? multi : [selection.nodeId];
+    const multi = multiNow();
+    const ids = multi.length > 1 ? multi : [anchor.nodeId];
     const result = groupNodes(project.ast, ids, () => uid("grp"));
     if ("error" in result) { flash(result.error); return; }
     commit(projects.map((p) => (p.id === project.id ? { ...p, ast: result.ast } : p)));
-    setSelection({ projectId: project.id, nodeId: result.groupId });
-    setMulti([result.groupId]);
+    selectionStore.select(project.id, result.groupId);
     flash(`Grouped ${result.count} blocks`);
   }
 
   /** Take a group apart: its children go back where it was, each one keeping its own styles. */
   function ungroupSelected() {
-    if (!selection) return;
-    const project = projects.find((p) => p.id === selection.projectId);
+    const anchor = sel();
+    if (!anchor) return;
+    const project = projects.find((p) => p.id === anchor.projectId);
     if (!project) return;
-    const result = ungroupNode(project.ast, selection.nodeId);
+    const result = ungroupNode(project.ast, anchor.nodeId);
     if ("error" in result) { flash(result.error); return; }
     commit(projects.map((p) => (p.id === project.id ? { ...p, ast: result.ast } : p)));
-    setSelection({ projectId: project.id, nodeId: result.childIds[0] });
-    setMulti(result.childIds);
+    selectionStore.selectMany(project.id, result.childIds);
     flash(`Ungrouped ${result.childIds.length} blocks`);
   }
 
@@ -1407,6 +1438,43 @@ export default function Editor() {
     return true;
   }
 
+  /**
+   * What the selection-driven parts of the editor read. The object itself never changes, so passing
+   * it down costs nothing; its fields are refreshed on every render of this component, which is what
+   * lets a slot act on the latest document while redrawing only when the selection changes.
+   */
+  const apiRef = useRef<EditorApi | null>(null);
+  apiRef.current = {
+    projects,
+    activeProject,
+    home,
+    previewOpen,
+    mobile,
+    qeOpen,
+    rightW,
+    editSession,
+    projectOf,
+    nodeOf,
+    nodesFor,
+    setQeOpen,
+    setSelection,
+    setStyle,
+    setStyleDeep,
+    setProp,
+    setName,
+    moveSelected,
+    moveGroup,
+    deleteSelected,
+    duplicateSelected,
+    groupSelected,
+    ungroupSelected,
+    removeWithGhost,
+    replaceSelectedImage: (file: File) => void replaceSelectedImage(file),
+    handlersFor,
+    resizePanel,
+  };
+  const api = useMemo(() => new Proxy({} as EditorApi, { get: (_target, key) => (apiRef.current as EditorApi)[key as keyof EditorApi] }), []);
+
   const noopHandlers: PreviewHandlers = {
     selectedId: null,
     onSelect: () => {},
@@ -1427,6 +1495,7 @@ export default function Editor() {
 
   return (
     <TooltipProvider>
+      <EditorApiProvider api={api}>
     <div className={`flex h-screen flex-col overflow-x-clip bg-[var(--bg-0)] text-[color:var(--fg-1)] ${mobile ? "" : "pr-[52px]"}`}>
       <TopBar compact={mobile} projectName={activeProject.name} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} />
       {home && <HomeScreen onDeleteMany={deleteProjects} key={homeTab} initialTab={homeTab} projects={visibleProjects} onOpen={(id) => { openProject(id); setSelection(null); setHome(false); }} onStart={startWith} onGuide={() => setGuideOpen(true)} onPricing={() => setPricingOpen(true)} onAdopt={adoptProject} />}
@@ -1524,13 +1593,9 @@ export default function Editor() {
             openProject(id);
             setSelection(null);
           }}
-          selection={selection}
-          selectedIds={selection?.projectId === activeProjectId ? Array.from(new Set([selection.nodeId, ...multi])) : []}
           onSelectNodes={(ids) => {
-            setActiveProjectId(activeProjectId);
-            if (!ids.length) { setSelection(null); setMulti([]); return; }
-            setSelection({ projectId: activeProjectId, nodeId: ids[ids.length - 1] });
-            setMulti(ids);
+            if (!ids.length) { selectionStore.clear(); return; }
+            selectionStore.selectMany(activeProjectId, ids);
           }}
           onInsertPreset={(id) => { insertPreset(id); if (mobile) setSheet(null); }}
           theme={themeOf(activeProject)}
@@ -1604,7 +1669,6 @@ export default function Editor() {
             setActiveProjectId(newId);
             setSelection(null);
           }}
-          selection={selection}
           onUndo={undo}
           onRedo={redo}
           canUndo={history.past.length > 0}
@@ -1616,8 +1680,8 @@ export default function Editor() {
           handlersFor={handlersFor}
           onMarqueeSelect={(projectId, ids) => {
             setActiveProjectId(projectId);
-            setMulti(ids);
-            setSelection(ids.length ? { projectId, nodeId: ids[0] } : null);
+            if (!ids.length) { selectionStore.clear(); return; }
+            selectionStore.selectMany(projectId, ids, ids[0]);
           }}
           onFrameDrop={dropOnFrame}
           onRenameProject={renameProject}
@@ -1625,17 +1689,10 @@ export default function Editor() {
           onDeleteProject={deleteProject}
           compact={mobile}
           onInsertChar={insertLibraryNode}
-          onApplyCharacter={(patch, label) => { const sel = selection && selection.projectId === activeProjectId ? selection.nodeId : null; applyCharacterPatch(activeProjectId, sel, patch, label); }}
+          onApplyCharacter={(patch, label) => { const anchor = sel(); applyCharacterPatch(activeProjectId, anchor && anchor.projectId === activeProjectId ? anchor.nodeId : null, patch, label); }}
           onChoosePlatform={(id) => { setPickFor(id); setHomeTab("template"); setHome(true); }}
           onScaleChange={setFitScale}
-          selectionActions={selection && selectedNode && !home && !previewOpen && selectedNode.type !== "Page" ? (
-            <SelectionBar nodeId={selectedNode.id} canEdit={typeof selectedNode.props.text === "string"} isImage={selectedNode.type === "Image"} onPickImage={(f) => void replaceSelectedImage(f)} gone={false} onRestoreGone={() => {}}
-              canGroup={multi.length > 1} onGroup={groupSelected} groupCount={multi.length}
-              canUngroup={isGroupNode(selectedNode)} onUngroup={ungroupSelected}
-              onEdit={() => setQeOpen((v) => !v)} onRemove={removeWithGhost} onAdd={duplicateSelected}
-              onUp={() => moveSelected(-1)} onDown={() => moveSelected(1)}
-              onGrab={() => handlersFor(selection.projectId).onNodeDragStart(selectedNode.id)} onGrabEnd={() => handlersFor(selection.projectId).onDragEnd()} />
-          ) : null}
+          selectionActions={<SelectionActionsSlot />}
           templates={TEMPLATE_CATALOG}
           onPickTemplate={(oldId, tplId) => {
             const t = TEMPLATE_CATALOG.find((x) => x.id === tplId);
@@ -1659,7 +1716,9 @@ export default function Editor() {
             })();
           }}
         />
-        {ghost && !selection && !home && (ghost.node.type === "Image" ? (
+        {ghost && (
+        <GhostSlot>
+        {ghost.node.type === "Image" ? (
           <>
             <input ref={ghostFileRef} data-testid="ghost-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void placeImage(f); e.currentTarget.value = ""; }} />
             <button type="button" data-testid="add-back" onClick={() => ghostFileRef.current?.click()} aria-label="Place an image here" title="Place image"
@@ -1670,61 +1729,16 @@ export default function Editor() {
           <button type="button" data-testid="add-back" onClick={addBack} aria-label="Add text here" title="Add text"
             className="fixed z-[45] flex h-[30px] items-center gap-1.5 rounded-[var(--radius-md)] border border-dashed border-[color:var(--fg-4)] bg-[var(--bg-2)]/90 px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-white hover:text-white" style={{ left: ghost.left, top: ghost.top, minWidth: Math.min(ghost.w, 360) }}>
             <span className="text-[length:var(--text-xl)] leading-none">+</span> {ghost.node.type === "Text" || ghost.node.type === "Heading" ? "Add text" : "Add back"}</button>
-        ))}
-        {selection && selectedNode && !home && !previewOpen && (mobile || qeOpen || selectedNode.type === "Page") && (
-          <QuickEdit
-            mobile={mobile}
-            node={selectedNode}
-            parent={(() => { const pr = projects.find((x) => x.id === selection.projectId); return pr ? findParent(pr.ast, selectedNode.id) : null; })()}
-            projectColors={collectColors(activeProject.ast, 8)}
-            onStyle={setStyleDeep}
-            onName={setName}
-            onProp={setProp}
-            onMoveElement={moveSelected}
-            onMoveGroup={moveGroup}
-            onSelectParent={() => { const pr = projects.find((x) => x.id === selection.projectId); const par = pr ? findParent(pr.ast, selectedNode.id) : null; if (par) setSelection({ projectId: selection.projectId, nodeId: par.id }); }}
-            onDuplicate={duplicateSelected}
-            onDelete={deleteSelected}
-            onClose={() => { setQeOpen(false); setSelection(null); }}
-          />
         )}
+        </GhostSlot>
+        )}
+        <QuickEditSlot />
         <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[var(--bg-2)] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "props" ? "" : "hidden"}` : "contents"}>
-        <PropertiesPanel
-          width={rightW}
-          onResizeStart={resizePanel("right")}
-          node={selectedNode ?? activeProject.ast}
-          nodes={selectionNodes}
-          selectionLabel={selectedNode ? undefined : "page"}
-          documentLabel={`${activeProject.name} / ${String(activeProject.ast.props.view0 ?? "") || "Home"}`}
-          onStyle={setStyle}
-          onProp={setProp}
-          onName={setName}
-          onDelete={deleteSelected}
-          onDuplicate={duplicateSelected}
-          onMove={moveSelected}
-          onGroup={groupSelected}
-          canGroup={multi.length > 1}
-          editing={!!editSession && !!selectedNode && editSession.nodeId === selectedNode.id}
-        />
-        {selection && selectedNode && !home && !previewOpen && selectedNode.type !== "Page" && (
-          <SelectionActionBar
-            nodeId={selectedNode.id}
-            canGroup={multi.length > 1}
-            canUngroup={isGroupNode(selectedNode)}
-            editing={qeOpen}
-            onEdit={() => setQeOpen((v) => !v)}
-            onDuplicate={duplicateSelected}
-            onGroup={groupSelected}
-            onUngroup={ungroupSelected}
-            onUp={() => moveSelected(-1)}
-            onDown={() => moveSelected(1)}
-            onMore={removeWithGhost}
-          />
-        )}
+        <RightPanelSlot />
         </div>
       </div>
       {mobile ? (
-        <MobileBar sheet={sheet} onSheet={(v) => { setSheet(v); if (v) setSelection((x) => x); }} saveState={saveState} dirty={dirty} onSave={saveProject} onPreview={() => setPreviewOpen(true)} onHome={() => requestHome("project")} />
+        <MobileBar sheet={sheet} onSheet={(v) => setSheet(v)} saveState={saveState} dirty={dirty} onSave={saveProject} onPreview={() => setPreviewOpen(true)} onHome={() => requestHome("project")} />
       ) : (
       <BottomBar
         device={device}
@@ -1780,6 +1794,7 @@ export default function Editor() {
         b{FORGE_BUILD}
       </div>
     </div>
+      </EditorApiProvider>
     </TooltipProvider>
   );
 }

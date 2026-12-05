@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { selectionStore, useSelectionIds } from "@/lib/editor/selectionStore";
 import { Tree, type NodeRendererProps } from "react-arborist";
 import type { ForgeProject, ForgeNode, Selection } from "@/lib/ast/types";
 import { PRESETS } from "@/lib/ast/library";
@@ -86,8 +87,6 @@ export function ControlsPanel({
   projects,
   activeProjectId,
   onSelectProject,
-  selection,
-  selectedIds,
   onSelectNodes,
   onInsertPreset,
   theme,
@@ -105,9 +104,6 @@ export function ControlsPanel({
   projects: ForgeProject[];
   activeProjectId: string;
   onSelectProject: (id: string) => void;
-  selection: Selection;
-  /** Every selected block, in the order it was picked; the layer tree draws the same set as the canvas. */
-  selectedIds: string[];
   onSelectNodes: (ids: string[]) => void;
   onInsertPreset: (presetId: string) => void;
   theme: ForgeTheme;
@@ -153,16 +149,16 @@ export function ControlsPanel({
     [activeProject.ast, treeNeedle],
   );
 
-  const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
   const layerData = useMemo(() => (tree ? [toLayerItem(tree)] : []), [tree]);
 
   /** One click selects, shift or ctrl/cmd adds or removes, exactly like a click on the canvas. */
   const pick = useCallback(
     (id: string, additive: boolean) => {
       if (!additive) { onSelectNodes([id]); return; }
-      onSelectNodes(selectedIds.includes(id) ? selectedIds.filter((other) => other !== id) : [...selectedIds, id]);
+      const ids = selectionStore.idsFor(activeProjectId);
+      onSelectNodes(ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id]);
     },
-    [onSelectNodes, selectedIds],
+    [onSelectNodes, activeProjectId],
   );
 
   const treeDrag = useMemo(
@@ -328,7 +324,7 @@ export function ControlsPanel({
             {tree ? (
               <LayerPick.Provider value={pick}>
               <LayerDrag.Provider value={treeDrag}>
-              <LayerSelection.Provider value={selectedSet}>
+              <SelectionScope projectId={activeProject.id}>
               <Tree<LayerItem>
                 key={`${activeProject.id}:${treeNeedle}`}
                 data={layerData}
@@ -351,13 +347,15 @@ export function ControlsPanel({
                   if (!moved) return;
                   // A row that is part of a multi-selection drags the whole selection, exactly as on
                   // the canvas; a row outside it drags on its own.
-                  const carried = selectedIds.length > 1 && selectedIds.includes(moved) ? selectedIds : [moved];
+                  const picked = selectionStore.idsFor(activeProjectId);
+                  const carried = picked.length > 1 && picked.includes(moved) ? picked : [moved];
                   if (carried.length > 1) onReorderNodes(carried, parentId ?? activeProject.ast.id, index);
                   else onReorderNode(moved, parentId ?? activeProject.ast.id, index);
                 }}
                 renderDragPreview={({ dragIds }) => {
                   const node = dragIds[0] ? findById(activeProject.ast, dragIds[0]) : null;
-                  const count = selectedIds.length > 1 && dragIds[0] && selectedIds.includes(dragIds[0]) ? selectedIds.length : 1;
+                  const picked = selectionStore.idsFor(activeProjectId);
+                  const count = picked.length > 1 && dragIds[0] && picked.includes(dragIds[0]) ? picked.length : 1;
                   return (
                     <div className="flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--bg-hover)] bg-[var(--bg-3)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-1)] shadow-[0_12px_30px_rgba(0,0,0,0.6)]">
                       <Icon name={node ? ELEMENTS[node.type]?.icon ?? "box" : "box"} size={14} className="text-[color:var(--fg-3)]" />
@@ -369,7 +367,7 @@ export function ControlsPanel({
               >
                 {LayerNode}
               </Tree>
-              </LayerSelection.Provider>
+              </SelectionScope>
               </LayerDrag.Provider>
               </LayerPick.Provider>
             ) : (
@@ -480,6 +478,17 @@ function toLayerItem(node: ForgeNode): LayerItem {
 }
 
 const LayerSelection = createContext<Set<string>>(new Set());
+
+/**
+ * The set a layer row reads. It subscribes to the selection store on its own and passes the tree
+ * through untouched, so picking a row redraws the rows that changed highlight and leaves the tree
+ * (and its 2,500-node node model) exactly as it was.
+ */
+function SelectionScope({ projectId, children }: { projectId: string; children: React.ReactNode }) {
+  const ids = useSelectionIds(projectId);
+  const set = useMemo(() => new Set(ids), [ids]);
+  return <LayerSelection.Provider value={set}>{children}</LayerSelection.Provider>;
+}
 
 /** How a layer row asks the panel to change the selection: the id, and whether a modifier was held. */
 const LayerPick = createContext<(id: string, additive: boolean) => void>(() => {});

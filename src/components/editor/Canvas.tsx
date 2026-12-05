@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ExportDialog } from "./ExportDialog";
-import type { Device, ForgeProject, Selection } from "@/lib/ast/types";
+import type { Device, ForgeProject } from "@/lib/ast/types";
 import { countNodes, findNode } from "@/lib/ast/ops";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
 import { dragAlt, dragNodeId, dragProjectId, dragStore, dropTarget as readDropTarget, isDragging } from "@/lib/editor/dragStore";
@@ -192,7 +192,6 @@ export function Canvas({
   onSelectProject,
   onReplaceSlot,
   allProjects,
-  selection,
   onUndo,
   onRedo,
   canUndo,
@@ -230,7 +229,6 @@ export function Canvas({
   onSelectProject: (id: string) => void;
   onReplaceSlot: (oldId: string, newId: string) => void;
   allProjects: { id: string; name: string; ast: ForgeProject["ast"] }[];
-  selection: Selection;
   onUndo: () => void;
   onRedo: () => void;
   canUndo: boolean;
@@ -572,6 +570,7 @@ export function Canvas({
                   interactive={live}
                   showViews
                   trackDrag={!live}
+                  trackSelection={true}
                 />
                 </FitBox>
               </div>

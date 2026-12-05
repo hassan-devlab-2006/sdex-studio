@@ -12,6 +12,7 @@ import { responsiveHooks } from "@/lib/ast/responsive";
 import type { ForgeNode } from "@/lib/ast/types";
 import { TextEditor } from "./TextEditor";
 import { editStore } from "@/lib/editor/editStore";
+import { useIsSelected } from "@/lib/editor/selectionStore";
 import { collectFonts, fontFaceCss, googleFontsHref, onGoogleFonts } from "@/lib/fonts";
 import { dragNodeId, dragStore, dropNodeId, dropPlace } from "@/lib/editor/dragStore";
 
@@ -159,25 +160,17 @@ const HandlersRef = createContext<{ current: PreviewHandlers } | null>(null);
  * inert: they subscribe to nothing, so a drag never re-renders them.
  */
 const DragTrack = createContext(false);
+/** Which previews draw the editor's selection. Separate from drag, which is off in Try it mode. */
+const SelectTrack = createContext(false);
 const NO_SUBSCRIBE = () => () => {};
 
-function hasId(n: ForgeNode, id: string): boolean {
-  if (n.id === id) return true;
-  for (const c of n.children) if (hasId(c, id)) return true;
-  return false;
-}
-
-/** A node re-renders only when it, or something inside it, gained or lost selection / drop-target state. */
+/**
+ * A node re-renders only when its own tree changed. Selection is not compared here any more: a
+ * block asks the selection store whether it is selected, so a click redraws the two blocks that
+ * gained and lost the highlight instead of walking the tree to find out which ones were affected.
+ */
 function nodeViewEqual(a: { node: ForgeNode; handlers: PreviewHandlers }, b: { node: ForgeNode; handlers: PreviewHandlers }) {
-  if (a.node !== b.node) return false;
-  const n = a.node;
-  const ah = a.handlers, bh = b.handlers;
-  const aSel = ah.selectedIds ?? (ah.selectedId ? [ah.selectedId] : []);
-  const bSel = bh.selectedIds ?? (bh.selectedId ? [bh.selectedId] : []);
-  if (aSel.length !== bSel.length || aSel.some((id) => !bSel.includes(id))) {
-    if (aSel.some((id) => hasId(n, id)) || bSel.some((id) => hasId(n, id))) return false;
-  }
-  return true;
+  return a.node === b.node;
 }
 
 const NodeView = memo(NodeViewImpl, nodeViewEqual);
@@ -189,8 +182,10 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
   const tag = node.type === "Heading" ? (/^h[1-6]$/.test(node.props.level ?? "") ? node.props.level : "h2") : def?.tag ?? "div";
   const Tag = tag as unknown as React.ElementType;
   const style = styleToCss(node.style);
-  const selectedSet = handlers.selectedIds ?? (handlers.selectedId ? [handlers.selectedId] : []);
-  const isSelected = selectedSet.includes(node.id);
+  // The flag comes from the selection store, not from a list passed down the tree: this block
+  // redraws when its own highlight changes and stays put when somebody else's does.
+  const tracksSelection = useContext(SelectTrack);
+  const isSelected = useIsSelected(node.id, tracksSelection);
   // The hovered block reads the drag store itself, so a dragOver re-renders this block and the
   // canvas overlay, not the editor shell around them.
   const tracksDrag = useContext(DragTrack);
@@ -411,6 +406,7 @@ function PreviewFrameInner({
   interactive = false,
   showViews = false,
   trackDrag = false,
+  trackSelection = false,
 }: {
   node: ForgeNode;
   handlers: PreviewHandlers;
@@ -419,6 +415,8 @@ function PreviewFrameInner({
   interactive?: boolean;
   showViews?: boolean;
   trackDrag?: boolean;
+  /** The editor canvas: blocks draw the selection and follow it without the tree re-rendering. */
+  trackSelection?: boolean;
 }) {
   const views = useMemo(() => { const o = new Set<string>(); collectViews(node, o); return Array.from(o); }, [node]);
   useFontLinks(node);
@@ -461,7 +459,7 @@ function PreviewFrameInner({
           ))}
         </div>
       ) : null}
-      <HandlersRef.Provider value={handlersRef}><DragTrack.Provider value={trackDrag}><RT.Provider value={rt}>
+      <HandlersRef.Provider value={handlersRef}><DragTrack.Provider value={trackDrag}><SelectTrack.Provider value={trackSelection}><RT.Provider value={rt}>
         <div
           tabIndex={0} aria-label="Canvas preview" className="forge-canvas-root h-full w-full overflow-auto bg-[var(--bg-2)]"
           style={{ zoom, maxWidth, margin: "0 auto" }}
@@ -469,7 +467,7 @@ function PreviewFrameInner({
         >
           <NodeView node={node} handlers={handlers} />
         </div>
-      </RT.Provider></DragTrack.Provider></HandlersRef.Provider>
+      </RT.Provider></SelectTrack.Provider></DragTrack.Provider></HandlersRef.Provider>
     </div>
   );
 }
@@ -493,6 +491,7 @@ export function PreviewFrame(props: {
   interactive?: boolean;
   showViews?: boolean;
   trackDrag?: boolean;
+  trackSelection?: boolean;
 }) {
   return (
     <PreviewErrorBoundary>
