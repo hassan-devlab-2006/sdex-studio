@@ -201,6 +201,31 @@ input[type="color"]::-webkit-color-swatch {
 }
 
 
+/* In-canvas text session: the block keeps its own type, the editor only adds a caret. */
+.forge-text-session-host {
+  display: block;
+  min-width: 2ch;
+}
+.forge-text-session {
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  caret-color: var(--accent);
+}
+.forge-text-session p {
+  margin: 0;
+}
+.forge-text-session p + p {
+  margin-top: 0.35em;
+}
+.forge-text-session p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--fg-4);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
 /* SDEX Studio preview: selection and drop affordances */
 .forge-canvas-root [data-forge-id] {
   cursor: default;

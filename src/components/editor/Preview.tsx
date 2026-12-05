@@ -10,6 +10,8 @@ import { LazyMascot } from "@/components/mascot/LazyMascot";
 import { styleToCss } from "@/lib/ast/style";
 import { responsiveHooks } from "@/lib/ast/responsive";
 import type { ForgeNode } from "@/lib/ast/types";
+import { TextEditor } from "./TextEditor";
+import { editStore } from "@/lib/editor/editStore";
 import { collectFonts, fontFaceCss, googleFontsHref, onGoogleFonts } from "@/lib/fonts";
 import { dragStore, dropNodeId, dropPlace } from "@/lib/editor/dragStore";
 
@@ -75,6 +77,11 @@ export function placeFor(event: { clientY: number; currentTarget: Element }, can
 export type PreviewHandlers = {
   selectedId: string | null;
   selectedIds?: string[];
+  /** The block whose text session is open, if any. Only that block shows the in-canvas editor. */
+  editingId?: string | null;
+  onStartEdit?: (id: string) => void;
+  onEditText?: (id: string, text: string) => void;
+  onExitEdit?: (id: string) => void;
   onSelect: (id: string, additive?: boolean) => void;
   onNodeDragStart: (id: string) => void;
   onNodeDragOver: (id: string, shiftKey: boolean, place: Place, pointer: { x: number; y: number; left: number; width: number }) => void;
@@ -195,9 +202,15 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
   if (!visible(node, rt)) return null;
   const live = !!rt?.interactive;
 
+  const hasText = ["Text", "Heading", "Button", "Badge"].includes(node.type);
+  // The session is read from its own store, so this block redraws when it gains or loses one
+  // without the memoized canvas above it having to re-render.
+  const editingNodeId = useSyncExternalStore(editStore.subscribe, editStore.nodeId, editStore.nodeId);
+  const editing = hasText && editingNodeId === node.id && !live;
+
   const dragProps = {
     // Only the selected element can be dragged. A plain click or tap never starts a drag, so no drag ghost box and no selection flicker.
-    draggable: node.type !== "Page" && !live && isSelected,
+    draggable: node.type !== "Page" && !live && isSelected && !editing,
     onDragStart: (event: DragEvent<Element>) => {
       event.stopPropagation();
       event.dataTransfer.effectAllowed = "copyMove";
@@ -232,6 +245,8 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
     "data-selected": isSelected ? "true" : undefined,
     "data-drop": isDropTarget ? liveDropPlace ?? "inside" : undefined,
     onClick: (event: React.MouseEvent<Element>) => {
+      // A click inside an open session moves the caret; it never re-selects and never closes it.
+      if (editing) { event.stopPropagation(); return; }
       if (live && rt) {
         if (hasAction(node)) {
           event.stopPropagation();
@@ -241,6 +256,11 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
       }
       event.stopPropagation();
       handlers.onSelect(node.id, event.shiftKey);
+    },
+    onDoubleClick: (event: React.MouseEvent<Element>) => {
+      if (!hasText || live) return;
+      event.stopPropagation();
+      handlers.onStartEdit?.(node.id);
     },
     ...(live && hasAction(node) ? { style: { cursor: "pointer" } } : {}),
     ...dragProps,
@@ -314,7 +334,6 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
     return <Tag {...common} style={style} />;
   }
 
-  const hasText = ["Text", "Heading", "Button", "Badge"].includes(node.type);
   const children = node.children.map((child) => <NodeView key={child.id} node={child} handlers={handlers} />);
   if (rt && node.props.feed) {
     (rt.feeds[node.props.feed] ?? []).forEach((raw, i) => {
@@ -349,11 +368,22 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
     return <Tag {...common} style={style}><span style={{ opacity: 0.6, fontSize: 13, padding: 8 }}>Items added to the cart appear here.</span></Tag>;
   }
   const liveText = liveCart && rt ? (node.props.cartCount ? String(cartCount(rt.cart)) : node.props.cartTotal ? (cartCount(rt.cart) ? cartTotal(rt.cart) : "0.00") : null) : null;
+  // A session replaces the block's own element with a neutral container: a caret cannot live inside
+  // a <p> or a <button>, and the block's style already carries how it should look.
+  const EditingTag = (editing ? "div" : Tag) as React.ElementType;
   return (
-    <Tag {...common} type={node.type === "Button" ? "button" : undefined} style={style}>
+    <EditingTag {...common} type={!editing && node.type === "Button" ? "button" : undefined} style={style} data-editing={editing ? "true" : undefined}>
       {children}
-      {hasText ? liveText ?? node.props.text ?? "" : null}
-    </Tag>
+      {editing ? (
+        <TextEditor
+          key={node.id}
+          text={node.props.text ?? ""}
+          placeholder="Type to write"
+          onText={(value) => handlers.onEditText?.(node.id, value)}
+          onExit={() => handlers.onExitEdit?.(node.id)}
+        />
+      ) : hasText ? liveText ?? node.props.text ?? "" : null}
+    </EditingTag>
   );
 }
 

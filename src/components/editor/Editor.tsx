@@ -61,6 +61,7 @@ import { CrewBar } from "./AgentCrew";
 import { AgentSync } from "./ApiConnect";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
 import { dragStore } from "@/lib/editor/dragStore";
+import { editStore } from "@/lib/editor/editStore";
 
 
 function findByLabel(root: ForgeNode, label: string): ForgeNode | null {
@@ -157,6 +158,13 @@ export default function Editor() {
   const [projectsOpen, setProjectsOpen] = useState(false);
   const [trash, setTrash] = useState<TrashItem[]>([]);
   const [qeOpen, setQeOpen] = useState(false);
+  /**
+   * The open text session, if any: the one block that has a caret in it. The ref is the truth
+   * (it is read inside click and key handlers that run before the next render); the state only
+   * exists so the canvas knows which block to give the editor to.
+   */
+  const [editSession, setEditSession] = useState<{ projectId: string; nodeId: string } | null>(null);
+  const sessionRef = useRef<{ projectId: string; nodeId: string; text: string } | null>(null);
   const [ghostFileRef, ghostFileSet] = [useRef<HTMLInputElement>(null), 0];
   const [ghost, setGhost] = useState<{ w: number; h: number; projectId: string; parentId: string; index: number; node: ForgeNode; left: number; top: number } | null>(null);
   useEffect(() => { setQeOpen(false); }, [selection?.nodeId]);
@@ -901,10 +909,66 @@ export default function Editor() {
     flash("Theme updated");
   }
 
+  /** Open a text session on one block. Only a block that holds text can be written in. */
+  function startSession(nodeId: string) {
+    if (sessionRef.current) return;
+    const project = projects.find((p) => p.id === activeProjectId) ?? activeProject;
+    const node = findNode(project.ast, nodeId);
+    if (!node || typeof node.props.text !== "string") return;
+    sessionRef.current = { projectId: project.id, nodeId, text: node.props.text };
+    editStore.set({ projectId: project.id, nodeId });
+    setEditSession({ projectId: project.id, nodeId });
+    setSelection({ projectId: project.id, nodeId });
+    setMulti([nodeId]);
+  }
+
+  /** Every keystroke lands here, in a ref: the document is not touched while someone is writing. */
+  function updateSessionText(nodeId: string, text: string) {
+    const session = sessionRef.current;
+    if (session && session.nodeId === nodeId) session.text = text;
+  }
+
+  /**
+   * Close the session. The whole session becomes one document operation, so one undo puts the
+   * block back the way it was before the first keystroke, not one character at a time.
+   */
+  function endSession() {
+    const session = sessionRef.current;
+    if (!session) return;
+    sessionRef.current = null;
+    editStore.set(null);
+    setEditSession(null);
+    const project = projects.find((p) => p.id === session.projectId);
+    const node = project ? findNode(project.ast, session.nodeId) : null;
+    if (!project || !node) return;
+    const before = node.props.text ?? "";
+    if (session.text === before) return;
+    commit(
+      projects.map((p) =>
+        p.id === session.projectId
+          ? { ...p, ast: updateNode(p.ast, session.nodeId, (n) => ({ ...n, props: { ...n.props, text: session.text } })) }
+          : p,
+      ),
+    );
+  }
+
+  // Selecting anything else closes the session first, so clicking another block commits what was
+  // written and selects the new block, with nothing to confirm.
+  useEffect(() => {
+    const session = sessionRef.current;
+    if (!session) return;
+    if (selection?.projectId !== session.projectId || selection.nodeId !== session.nodeId) endSession();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selection?.projectId, selection?.nodeId]);
+
   function handlersFor(projectId: string): PreviewHandlers {
     return {
       selectedId: selection?.projectId === projectId ? selection.nodeId : null,
       selectedIds: selection?.projectId === projectId ? Array.from(new Set([selection.nodeId, ...multi])) : [],
+      editingId: editSession?.projectId === projectId ? editSession.nodeId : null,
+      onStartEdit: (nodeId) => startSession(nodeId),
+      onEditText: (nodeId, text) => updateSessionText(nodeId, text),
+      onExitEdit: () => endSession(),
       onSelect: (nodeId, additive) => {
         setActiveProjectId(projectId);
         if (!additive) {
@@ -937,6 +1001,12 @@ export default function Editor() {
         return;
       }
       const mod = event.metaKey || event.ctrlKey;
+      if (event.key === "Enter" && !mod && selection && !el?.closest("button")) {
+        // Enter on a selected block starts writing in it. Double-click does the same on the canvas.
+        event.preventDefault();
+        startSession(selection.nodeId);
+        return;
+      }
       if (mod && event.key.toLowerCase() === "s") { event.preventDefault(); saveProject(); return; }
       if (mod && event.key.toLowerCase() === "z") {
         event.preventDefault();
@@ -1294,6 +1364,7 @@ export default function Editor() {
           onMove={moveSelected}
           onGroup={groupSelected}
           canGroup={multi.length > 1}
+          editing={!!editSession && !!selectedNode && editSession.nodeId === selectedNode.id}
         />
         {selection && selectedNode && !home && !previewOpen && selectedNode.type !== "Page" && (
           <SelectionActionBar

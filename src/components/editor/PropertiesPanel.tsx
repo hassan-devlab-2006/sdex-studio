@@ -271,6 +271,7 @@ export function PropertiesPanel({
   onGroup,
   canGroup,
   selectionLabel,
+  editing,
 }: {
   width?: number;
   onResizeStart?: (event: React.PointerEvent) => void;
@@ -285,6 +286,8 @@ export function PropertiesPanel({
   onGroup?: () => void;
   canGroup?: boolean;
   selectionLabel?: string;
+  /** A text session is open on this block: the panel turns into type controls, with no copy of the text. */
+  editing?: boolean;
 }) {
   const list = useMemo(() => (nodes && nodes.length > 0 ? nodes : node ? [node] : []), [nodes, node]);
   const many = list.length > 1;
@@ -363,7 +366,18 @@ export function PropertiesPanel({
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        {isPage && (
+        {editing && !many && !isPage ? (
+          // While the caret is in the block, the panel is the type around that caret and nothing
+          // else: no second copy of the words, no size, layout or colour competing with them.
+          <Section title="Typography" count={TYPE_FIELDS.length}>
+            <FieldList id="typography" specs={TYPE_FIELDS} read={styleOf} onChange={onStyle} />
+            <p className="px-3 pb-2 pt-1 text-[length:var(--text-xs)] leading-snug text-[color:var(--fg-4)]">
+              Escape finishes writing and keeps the block selected. One undo takes back the whole session.
+            </p>
+          </Section>
+        ) : null}
+
+        {!editing && isPage && (
           <Section title="Canvas" defaultOpen>
             <AutoField spec={S.background} value={styleOf("background").value} onChange={onStyle} />
             <AutoField spec={S.width} value={styleOf("width").value} onChange={onStyle} />
@@ -373,19 +387,19 @@ export function PropertiesPanel({
           </Section>
         )}
 
-        {!isPage && !many && contentFields.length > 0 && (
+        {!editing && !isPage && !many && contentFields.length > 0 && (
           <Section title="Content" count={contentFields.length}>
             <FieldList id="content" specs={contentFields} read={propOf} onChange={onProp} />
           </Section>
         )}
 
-        {!isPage && (
+        {!editing && !isPage && (
           <Section title="Appearance" count={appearanceFields.length}>
             <FieldList id="appearance" specs={appearanceFields} read={styleOf} onChange={onStyle} />
           </Section>
         )}
 
-        {!isPage && (
+        {!editing && !isPage && (
           <Section title="Size and position" defaultOpen={false}>
             {SIZE_FIELDS.map((spec) => {
               const { value, mixed } = styleOf(spec.key);
@@ -394,7 +408,7 @@ export function PropertiesPanel({
           </Section>
         )}
 
-        {!isPage && !many && (
+        {!editing && !isPage && !many && (
           <Section title="Layout" defaultOpen={isContainer}>
             <AutoField spec={S.display} value={display} mixed={styleOf("display").mixed} onChange={onStyle} />
             {display === "flex" && [S.direction, S.alignItems, S.justifyContent, S.gap].map((spec) => {
@@ -408,7 +422,7 @@ export function PropertiesPanel({
           </Section>
         )}
 
-        {!isPage && (
+        {!editing && !isPage && (
           <Section title="Advanced" defaultOpen={false}>
             {ADVANCED_FIELDS.map((spec) => {
               const { value, mixed } = styleOf(spec.key);
