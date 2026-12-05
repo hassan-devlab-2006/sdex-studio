@@ -1,0 +1,421 @@
+{
+ "id": "masterdev",
+ "kind": "education",
+ "name": "Master.dev",
+ "country": "United States",
+ "site": "https://master.dev",
+ "blurb": "In-depth courses and learning paths for frontend, backend, cloud and AI engineering, taught by working engineers. Formerly Frontend Masters.",
+ "verified": "partial",
+ "note": "Course titles, summaries, authors, durations and lesson counts from the master.dev course library; cover images from each course page; plans and prices from master.dev/join; features and FAQ from master.dev/features. Enterprise pricing is not published and is left out.",
+ "theme": {
+  "bg": "#111111",
+  "ink": "#f2f2f2",
+  "mute": "#a9a9a9",
+  "line": "#333333",
+  "card": "#1b1b1b",
+  "accent": "#e5423c",
+  "accentFg": "#ffffff",
+  "navBg": "#111111",
+  "navInk": "#f2f2f2",
+  "heroBg": "#161616",
+  "heroInk": "#f2f2f2",
+  "radius": "6px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "Master.dev",
+  "image": "/brandlogos/masterdev.svg"
+ },
+ "hero": {
+  "headline": "Master Full Stack. Build with AI.",
+  "sub": "Learn the Dev Skills to Thrive in the Age of AI. Hands-on training across frontend, backend, data, cloud, and AI, taught by engineers who ship real systems.",
+  "cta": "Browse our courses",
+  "cta2": "Pricing",
+  "image": "/brandimg/masterdev/hero.webp"
+ },
+ "stats": [
+  {
+   "label": "Courses",
+   "value": "300+",
+   "sub": "In-depth courses"
+  },
+  {
+   "label": "Learning paths",
+   "value": "24",
+   "sub": "Guided roadmaps"
+  },
+  {
+   "label": "Developers",
+   "value": "500k+",
+   "sub": "Learning on the platform"
+  }
+ ],
+ "features": [
+  {
+   "title": "Learning paths",
+   "body": "Pick your goal, and get a recommended set of courses complete with electives, editor notes, and progress tracking.",
+   "icon": "layers"
+  },
+  {
+   "title": "Advanced player",
+   "body": "Annotations, notes, transcripts, lesson descriptions and progress syncing in a custom built player.",
+   "icon": "box"
+  },
+  {
+   "title": "Live workshops",
+   "body": "Join live streamed workshops with Q&A and chat, and learn alongside the masters.",
+   "icon": "globe"
+  },
+  {
+   "title": "Completion certificates",
+   "body": "After completing a course, you receive a certificate that serves as proof of your achievement.",
+   "icon": "check"
+  }
+ ],
+ "items": [
+  {
+   "name": "AI Agents Fundamentals, v2",
+   "kind": "Courses",
+   "meta": "Scott Moss, Netflix · 7 hours · 37 lessons",
+   "desc": "Create a CLI agent with custom tool calling, evals, context window management, and a human-in-the-loop approval flow.",
+   "price": "",
+   "image": "/brandimg/masterdev/01-ai-agents-fundamentals-v2.webp",
+   "v": true
+  },
+  {
+   "name": "Practical Prompt Engineering",
+   "kind": "Courses",
+   "meta": "Sabrina Goldfarb, GitHub · 3 hours · 24 lessons",
+   "desc": "Generate higher quality code from AI tools! Learn prompting techniques that work consistently across Claude, ChatGPT, Copilot, and Cursor.",
+   "price": "",
+   "image": "/brandimg/masterdev/02-practical-prompt-engineering.webp",
+   "v": true
+  },
+  {
+   "name": "Claude Code",
+   "kind": "Courses",
+   "meta": "Lydia Hallie, Anthropic · 1 hours · 16 lessons",
+   "desc": "Learn Claude Code for free! Customize Claude Code for your codebase. Build reusable skills tailored to your processes and wire up hooks so Claude behaves consistently across the whole team. Generate and ship higher-quality code!",
+   "price": "",
+   "image": "/brandimg/masterdev/03-claude-code.webp",
+   "v": true
+  },
+  {
+   "name": "JavaScript: The Hard Parts, v3",
+   "kind": "Courses",
+   "meta": "Will Sentance, Codesmith · 9 hours · 54 lessons",
+   "desc": "Build a rock-solid understanding of JavaScript paradigms that challenge even seasoned developers like closure, async code execution, prototypal inheritance, and OOP. Follow the thread of execution through the call stack, callback queue, and microtask queue while understanding memory allocation, class syntax, and type coercion metaprogramming techniques.",
+   "price": "",
+   "image": "/brandimg/masterdev/04-javascript-the-hard-parts-v3.webp",
+   "v": true
+  },
+  {
+   "name": "Practical AI Agent Workflows",
+   "kind": "Courses",
+   "meta": "Sabrina Goldfarb, GitHub · 4 hours · 29 lessons",
+   "desc": "Learn to build and evaluate single and multi-agent systems. Balance tradeoffs and design systems that manage context, improve reliability, and control cost.",
+   "price": "",
+   "image": "/brandimg/masterdev/05-practical-ai-agent-workflows.webp",
+   "v": true
+  },
+  {
+   "name": "Applied AI Engineering Fundamentals",
+   "kind": "Courses",
+   "meta": "Scott Moss, Netflix · 9 hours · 49 lessons",
+   "desc": "Discover the discipline of AI Engineering and build better AI features that get more accurate over time. Establish rigorous eval harnesses to improve AI agents through context engineering, advanced tool use, RAG, and reliable production feedback loops.",
+   "price": "",
+   "image": "/brandimg/masterdev/06-applied-ai-engineering-fundamentals.webp",
+   "v": true
+  },
+  {
+   "name": "Complete Intro to React, v9",
+   "kind": "Courses",
+   "meta": "Brian Holt, Microsoft · 8 hours · 50 lessons",
+   "desc": "Learn to build real-world apps with React 18 and React 19. Use tools like Vite, ESLint, and Prettier to scaffold a project and the latest React and TanStack features to build a complete e-commerce application.",
+   "price": "",
+   "image": "/brandimg/masterdev/07-complete-intro-to-react-v9.webp",
+   "v": true
+  },
+  {
+   "name": "The Last Algorithms Course You'll Need",
+   "kind": "Courses",
+   "meta": "ThePrimeagen, terminal · 9 hours · 60 lessons",
+   "desc": "The last algorithms course you’ll need to pass tough interview questions that use arrays, lists, trees, graphs, maps, and searching and sorting algorithms.",
+   "price": "",
+   "image": "/brandimg/masterdev/08-the-last-algorithms-course-you-ll-need.webp",
+   "v": true
+  },
+  {
+   "name": "Full Stack Fundamentals, v3",
+   "kind": "Courses",
+   "meta": "Jem Young, Netflix · 8 hours · 54 lessons",
+   "desc": "Learn what it means to become a full-stack engineer, and get hands-on with setting up your own server to build and deploy web applications from scratch!",
+   "price": "",
+   "image": "/brandimg/masterdev/09-full-stack-fundamentals-v3.webp",
+   "v": true
+  },
+  {
+   "name": "Complete Intro to Web Development, v3",
+   "kind": "Courses",
+   "meta": "Brian Holt, Microsoft · 12 hours · 69 lessons",
+   "desc": "This web development course will take you from building your first website to having the foundation for becoming a professional web developer. Start learning for free!",
+   "price": "",
+   "image": "/brandimg/masterdev/10-complete-intro-to-web-development-v3.webp",
+   "v": true
+  },
+  {
+   "name": "Backend System Design",
+   "kind": "Courses",
+   "meta": "Jem Young, Netflix · 7 hours · 41 lessons",
+   "desc": "Everything is a System! Grab your favorite diagramming tool and develop the system-thinking skills to solve complex distributed system design challenges related to scaling, data storage, reliability, and performance.",
+   "price": "",
+   "image": "/brandimg/masterdev/11-backend-system-design.webp",
+   "v": true
+  },
+  {
+   "name": "Harness Engineering & Agent Orchestration",
+   "kind": "Courses",
+   "meta": "Scott Moss, Netflix · 5 hours · 27 lessons",
+   "desc": "Build a durable agent harness covering workflows, secure sandboxes, memory systems, and multi-agent handoffs, making your agent recoverable, trustworthy, and production-ready.",
+   "price": "",
+   "image": "/brandimg/masterdev/12-harness-engineering-agent-orchestration.webp",
+   "v": true
+  },
+  {
+   "name": "JavaScript: From First Steps to Professional",
+   "kind": "Courses",
+   "meta": "Anjana Vakil, Software Engineer & Educator · 14 hours · 92 lessons",
+   "desc": "Take your first steps into the wide world of JavaScript and walk away with the core skills needed to become a professional JavaScript programmer!",
+   "price": "",
+   "image": "/brandimg/masterdev/13-javascript-from-first-steps-to-professio.webp",
+   "v": true
+  },
+  {
+   "name": "API Design in Node.js, v5",
+   "kind": "Courses",
+   "meta": "Scott Moss, Netflix · 9 hours · 62 lessons",
+   "desc": "Build scalable APIs with Node.js and Express. Learn RESTful API design best practices, secure your API with JWT-based authentication, and keep your API running with runtime schema validation and integration testing strategies. Create a production deployment and ship your next API today!",
+   "price": "",
+   "image": "/brandimg/masterdev/14-api-design-in-node-js-v5.webp",
+   "v": true
+  },
+  {
+   "name": "Agentic Frontend Development with Codex",
+   "kind": "Courses",
+   "meta": "Katia Gil Guzman, OpenAI · 3 hours · 22 lessons",
+   "desc": "Build ambitious, modern frontend interfaces faster with OpenAI Codex. Plan, debug, and reimagine modern interfaces while keeping control over the quality, accessibility, responsiveness, and polish.",
+   "price": "",
+   "image": "/brandimg/masterdev/15-agentic-frontend-development-with-codex.webp",
+   "v": true
+  },
+  {
+   "name": "Own Your AI Stack with Local Models",
+   "kind": "Courses",
+   "meta": "Web Dev Simplified, YouTube · 4 hours · 25 lessons",
+   "desc": "Own your AI stack end to end. Run open-source models locally with LM Studio, tuned for your hardware, and get a private, free coding environment that no vendor can rate-limit, reprice, or switch off.",
+   "price": "",
+   "image": "/brandimg/masterdev/16-own-your-ai-stack-with-local-models.webp",
+   "v": true
+  },
+  {
+   "name": "Deep JavaScript Foundations, v3",
+   "kind": "Courses",
+   "meta": "Kyle Simpson, You Don't Know JS · 10 hours · 114 lessons",
+   "desc": "Dive into JavaScript's core language features; types & coercion, scope & closure, and JavaScript's object-oriented system.",
+   "price": "",
+   "image": "/brandimg/masterdev/17-deep-javascript-foundations-v3.webp",
+   "v": true
+  },
+  {
+   "name": "Python for Professional Developers",
+   "kind": "Courses",
+   "meta": "Nina Zakharenko, Principal Software Engineer · 8 hours · 59 lessons",
+   "desc": "Build modern and reliable Python applications. Get hands-on with the professional workflows behind shipping backend services while learning the language powering AI, automation, and infrastructure all over the world.",
+   "price": "",
+   "image": "/brandimg/masterdev/18-python-for-professional-developers.webp",
+   "v": true
+  },
+  {
+   "name": "Frontend Architecture: Monoliths to Microfrontends",
+   "kind": "Courses",
+   "meta": "Maxi Ferreira, Staff Software Engineer · 3 hours · 25 lessons",
+   "desc": "Become your team's expert in software Architecture! Apply practical architectural patterns to a real-world project, scaling it from a single monolith all the way to a complex microfrontend.",
+   "price": "",
+   "image": "/brandimg/masterdev/19-frontend-architecture-monoliths-to-micro.webp",
+   "v": true
+  },
+  {
+   "name": "Cloud CI/CD with GitHub Actions",
+   "kind": "Courses",
+   "meta": "Erik Reinert, TheAltF4Stream · 4 hours · 29 lessons",
+   "desc": "Build production-ready CI/CD pipelines with GitHub Actions. Learn to debug, harden, and ship reliable workflows for real projects.",
+   "price": "",
+   "image": "/brandimg/masterdev/20-cloud-ci-cd-with-github-actions.webp",
+   "v": true
+  },
+  {
+   "name": "TypeScript: From First Steps to Professional",
+   "kind": "Courses",
+   "meta": "Anjana Vakil, Software Engineer & Educator · 7 hours · 45 lessons",
+   "desc": "Learn TypeScript step by step and gain confidence writing code you can trust. Add strong types, reuse interfaces, and apply type safety throughout your app with hands-on projects that convert real JavaScript code to TypeScript.",
+   "price": "",
+   "image": "/brandimg/masterdev/21-typescript-from-first-steps-to-professio.webp",
+   "v": true
+  },
+  {
+   "name": "Complete Intro to MCP",
+   "kind": "Courses",
+   "meta": "Brian Holt, Microsoft · 3 hours · 27 lessons",
+   "desc": "Build an MCP server from scratch and extend Claude with custom tools, APIs, and resources. Learn best practices for prompting, security, and safe AI agent deployment.",
+   "price": "",
+   "image": "/brandimg/masterdev/22-complete-intro-to-mcp.webp",
+   "v": true
+  },
+  {
+   "name": "TypeScript 5+ Fundamentals, v4",
+   "kind": "Courses",
+   "meta": "Mike North, Stripe · 5 hours · 34 lessons",
+   "desc": "TypeScript adds a powerful type system to JavaScript, adding type aliases, union/intersection types, and generics. Migrate to TypeScript, enhancing code reliability and error detection in your codebase.",
+   "price": "",
+   "image": "/brandimg/masterdev/23-typescript-5-fundamentals-v4.webp",
+   "v": true
+  },
+  {
+   "name": "Kubernetes: Production-Grade Container Orchestration",
+   "kind": "Courses",
+   "meta": "Erik Reinert, TheAltF4Stream · 7 hours · 46 lessons",
+   "desc": "Learn Kubernetes as you take a containerized app from a local cluster to autoscaling, durable, GitOps-managed infrastructure on Amazon EKS.",
+   "price": "",
+   "image": "/brandimg/masterdev/24-kubernetes-production-grade-container-or.webp",
+   "v": true
+  },
+  {
+   "name": "Job Hunting in the Age of AI",
+   "kind": "Courses",
+   "meta": "Jerome Hardaway, Vets Who Code · 3 hours · 19 lessons",
+   "desc": "Run a smarter job search using real market data and AI-assisted prep. Strengthen your resume, LinkedIn, and portfolio, and build a system for landing your next role and growing your career.",
+   "price": "",
+   "image": "/brandimg/masterdev/25-job-hunting-in-the-age-of-ai.webp",
+   "v": true
+  },
+  {
+   "name": "Front-End System Design",
+   "kind": "Courses",
+   "meta": "Evgenii Ray, Staff UI Engineer · 4 hours · 35 lessons",
+   "desc": "Learn best practices for building scalable, high-performance web applications. Deep dive into front-end engineering: DOM APIs, virtualization, state management, and performance.",
+   "price": "",
+   "image": "/brandimg/masterdev/26-front-end-system-design.webp",
+   "v": true
+  },
+  {
+   "name": "Cursor & Claude Code: Professional AI Setup",
+   "kind": "Courses",
+   "meta": "Steve Kinney, 3Play Media · 3 hours · 25 lessons",
+   "desc": "Boost your coding productivity with AI-assisted tools and agents. Use Cursor and Claude Code for precise inline edits or to delegate larger tasks to background agents.",
+   "price": "",
+   "image": "/brandimg/masterdev/27-cursor-claude-code-professional-ai-setup.webp",
+   "v": true
+  },
+  {
+   "name": "Complete Intro to Databases, v2",
+   "kind": "Courses",
+   "meta": "Brian Holt, Microsoft · 6 hours · 40 lessons",
+   "desc": "Get hands-on with relational, document, graph, key-value, and columnar databases. Gain foundational database skills, including schema design, query writing, performance optimization, and even AI-powered features with vector search and RAG. Confidently choose the right database for your next app!",
+   "price": "",
+   "image": "/brandimg/masterdev/28-complete-intro-to-databases-v2.webp",
+   "v": true
+  }
+ ],
+ "itemLabels": {
+  "list": "Courses",
+  "one": "Course",
+  "cta": "View course"
+ },
+ "groups": [
+  "Courses"
+ ],
+ "billing": {
+  "annual": "Yearly",
+  "monthly": "Monthly",
+  "note": "Save 17% with yearly billing"
+ },
+ "plans": [
+  {
+   "name": "For Individuals",
+   "price": "$390",
+   "per": "per year",
+   "monthly": "$39",
+   "monthlyPer": "per month",
+   "blurb": "Access all in-depth courses, workshops, and mobile apps.",
+   "feats": [
+    "All in-depth courses",
+    "Live workshops",
+    "iOS and Android apps with offline playback",
+    "Learning paths and certificates"
+   ],
+   "cta": "Start learning",
+   "v": true
+  },
+  {
+   "name": "For Teams",
+   "price": "$245",
+   "per": "per seat, per year",
+   "monthly": "$24.50",
+   "monthlyPer": "per seat, per month",
+   "blurb": "Access all courses and live workshops for 10+ users.",
+   "feats": [
+    "Reassignable seats with flexible management",
+    "Team reporting to track progress"
+   ],
+   "cta": "Start learning",
+   "v": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the difference between a workshop and a course?",
+   "a": "Workshops are live-streamed events where members can participate and ask questions in the chatroom. The final course is broken into sections and lessons and has additional enhancements such as annotations, Q&A, progress tracking, and bookmarking."
+  },
+  {
+   "q": "Do you offer a free trial?",
+   "a": "Free trials are not available at this time. You can create a free account to gain access to five full courses for free, and the online bootcamp is a free, two-week curriculum to get you started with web development."
+  },
+  {
+   "q": "Can courses be downloaded?",
+   "a": "Members can download courses with the Android and iOS apps, for mobile and offline learning."
+  },
+  {
+   "q": "Do you offer a student discount?",
+   "a": "Master.dev partners with the GitHub Student Developer Pack to offer students six months of free access to the platform."
+  }
+ ],
+ "about": {
+  "title": "Go deep on every layer of the stack",
+  "body": "Hands-on training across frontend, backend, data, cloud, and AI, taught by engineers who ship real systems. Master.dev is proudly made in Minneapolis, MN."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "courses, authors, durations",
+    "url": "https://master.dev/courses/"
+   },
+   {
+    "what": "plans and prices",
+    "url": "https://master.dev/join/"
+   },
+   {
+    "what": "features, FAQ",
+    "url": "https://master.dev/features/"
+   },
+   {
+    "what": "hero",
+    "url": "https://master.dev/"
+   }
+  ],
+  "missing": [
+   "Enterprise price: not published"
+  ]
+ }
+}

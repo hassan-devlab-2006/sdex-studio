@@ -1,0 +1,778 @@
+{
+ "moisturizer": [
+  {
+   "name": "CERADAN Hydra Moisturizer (Light-textured Moisturizer + Suitable For Eczema-prone + Dry & Sensitive Skin) 80g",
+   "href": "https://www.watsons.com.sg/ceradan-hydra-moisturizer-light-textured-moisturizer-suitable-for-eczema-prone-dry-sensitive-skin-80g/p/BP_55994",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-55994-front-Nxq4fKiO-ZxnhOMnZ-prodcat.png?version=1795623359",
+   "price": "S$39.50"
+  },
+  {
+   "name": "CERADAN Hydra Moisturizer (Light-Textured Moisturizer + Suitable For Eczema-Prone + Dry & Sensitive Skin) 300g",
+   "href": "https://www.watsons.com.sg/ceradan-hydra-moisturizer-light-textured-moisturizer-suitable-for-eczema-prone-dry-sensitive-skin-300g/p/BP_53865",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-53865-front-itl6DHVc-MpSV1EkK-prodcat.png?version=1795623738",
+   "price": "S$82.40  S$96.90  S$"
+  },
+  {
+   "name": "DR. G A'Clear Balancing Moisturiser (Oil And Moisture Balancing Moisturiser To Control Sebum And Replenish Dewy Moisture) 70ml",
+   "href": "https://www.watsons.com.sg/dr.-g-a-clear-balancing-moisturiser-oil-and-moisture-balancing-moisturiser-to-control-sebum-and-replenish-dewy-moisture-70ml/p/BP_35322",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-35322-front-prodcat.jpg?version=1729254639",
+   "price": "S$28.82  S$52.40"
+  },
+  {
+   "name": "NEUTROGENA Visible Repair Night Moisturizer 30ml",
+   "href": "https://www.watsons.com.sg/neutrogena-visible-repair-night-moisturizer-30ml/p/BP_41174",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-41174-front-dObgFO34-0MSpoOi4-prodcat.png?version=1795623193",
+   "price": "S$54.40"
+  },
+  {
+   "name": "SUKIN Facial Moisturizer Signature 125ml",
+   "href": "https://www.watsons.com.sg/sukin-facial-moisturizer-signature-125ml/p/BP_93498",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-93498-front-kl2DtuP7-vjYR1uUh-prodcat.png?version=1795624120",
+   "price": "S$18.40  S$11.04"
+  },
+  {
+   "name": "BEAUTY OF JOSEON Revive Firming Moisturizer with Ginseng + Retinol 60ml",
+   "href": "https://www.watsons.com.sg/beauty-of-joseon-revive-firming-moisturizer-with-ginseng-retinol-60ml/p/BP_61573",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-61573-front-niEkuufV-ciH7XtcI-prodcat.png?version=1795623191",
+   "price": "S$35.95"
+  },
+  {
+   "name": "LELO Personal Moisturizer Water-Based Lubricant 75ml",
+   "href": "https://www.watsons.com.sg/lelo-personal-moisturizer-water-based-lubricant-75ml/p/BP_40701",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-40701-front-prodcat.jpg?version=1790891453",
+   "price": "S$38.00"
+  },
+  {
+   "name": "OLAY Regenerist Retinol24 Moisturiser 50G",
+   "href": "https://www.watsons.com.sg/olay-regenerist-retinol24-moisturiser-50g/p/BP_22454",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-22454-front-prodcat.jpg?version=1729242564",
+   "price": "S$39.10  S$55.90"
+  },
+  {
+   "name": "ERNEST SUPPLIES Nature Inspired Protective Matte Moisturizer 100ml",
+   "href": "https://www.watsons.com.sg/ernest-supplies-nature-inspired-protective-matte-moisturizer-100ml/p/BP_92656",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-92656-front-prodcat.jpg?version=1729635376",
+   "price": "S$66.20"
+  },
+  {
+   "name": "GLAD2GLOW Pomegranate 5% Niacinamide Brightening Moisturizer 30g",
+   "href": "https://www.watsons.com.sg/glad2glow-pomegranate-5-niacinamide-brightening-moisturizer-30g/p/BP_76116",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-76116-front-prodcat.jpg?version=1788295867",
+   "price": "S$8.20"
+  },
+  {
+   "name": "ICM PHARMA Basic Aquacream Moisturiser 15g",
+   "href": "https://www.watsons.com.sg/icm-pharma-basic-aquacream-moisturiser-15g/p/BP_88826",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-88826-front-YYaDIUzt-IWWyVSNg-prodcat.png?version=1795623966",
+   "price": "S$4.95  S$3.46"
+  },
+  {
+   "name": "GLAD2GLOW Blueberry Ceramide Barrier Repair Moisturizer 30g",
+   "href": "https://www.watsons.com.sg/glad2glow-blueberry-ceramide-barrier-repair-moisturizer-30g/p/BP_76111",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-76111-front-prodcat.jpg?version=1788295098",
+   "price": "S$8.20"
+  },
+  {
+   "name": "GLAD2GLOW Centella Allantoin Soothing Gel Moisturizer 30g",
+   "href": "https://www.watsons.com.sg/glad2glow-centella-allantoin-soothing-gel-moisturizer-30g/p/BP_76112",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-76112-front-prodcat.jpg?version=1788295086",
+   "price": "S$8.20"
+  },
+  {
+   "name": "MODERN MOLECULES PDRN Restoring Moisturiser 50g",
+   "href": "https://www.watsons.com.sg/modern-molecules-pdrn-restoring-moisturiser-50g/p/BP_92789",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-92789-front-rkM1xVgU-yiqnOSz5-prodcat.png?version=1795623191",
+   "price": "S$49.00  S$31.85"
+  },
+  {
+   "name": "SUKIN Signature Facial Moisturiser 50ml",
+   "href": "https://www.watsons.com.sg/sukin-signature-facial-moisturiser-50ml/p/BP_63489",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-63489-front-MdB6sd2K-pdIEmcWl-prodcat.png?version=1795623891",
+   "price": "S$6.10  S$3.66"
+  },
+  {
+   "name": "JERGENS Daily Moisture Moisturizer (Soothes & Refreshes Dry Skin) 621ml",
+   "href": "https://www.watsons.com.sg/jergens-daily-moisture-moisturizer-soothes-refreshes-dry-skin-621ml/p/BP_11301",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-11301-front-gquFswhQ-nm83LvC2-prodcat.png?version=1795623194",
+   "price": "S$12.10  S$9.05"
+  },
+  {
+   "name": "ANTHONY All-Purpose Facial Moisturizer for All Skin Types 90ml",
+   "href": "https://www.watsons.com.sg/anthony-all-purpose-facial-moisturizer-for-all-skin-types-90ml/p/BP_44150",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-44150-front-prodcat.jpg?version=1729537931",
+   "price": "S$54.00"
+  },
+  {
+   "name": "CETAPHIL Daily Facial Moisturizer SPF 15 118ml",
+   "href": "https://www.watsons.com.sg/cetaphil-daily-facial-moisturizer-spf-15-118ml/p/BP_25610",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-25610-front-Uoyq1nb1-QudU1qzR-prodcat.png?version=1795624197",
+   "price": "S$28.15  S$19.70"
+  },
+  {
+   "name": "OLAY Regenerist Collagen Peptide 24 Moisturiser (Effectively Lock Skin's Moisture) 50g",
+   "href": "https://www.watsons.com.sg/olay-regenerist-collagen-peptide-24-moisturiser-effectively-lock-skin-s-moisture-50g/p/BP_17151",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-17151-front-prodcat.jpg?version=1729280733",
+   "price": "S$39.10  S$55.90"
+  },
+  {
+   "name": "VYTLE Daily Ceramide Moisturiser 450ml",
+   "href": "https://www.watsons.com.sg/vytle-daily-ceramide-moisturiser-450ml/p/BP_59301",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-59301-front-F6vpljsW-p4ilwiFJ-prodcat.png?version=1795623285",
+   "price": "S$54.90  S$38.40"
+  },
+  {
+   "name": "VYTLE Daily Ceramide Moisturiser 100ml",
+   "href": "https://www.watsons.com.sg/vytle-daily-ceramide-moisturiser-100ml/p/BP_59302",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-59302-front-prodcat.jpg?version=1758566042",
+   "price": "S$20.31  S$23.90"
+  },
+  {
+   "name": "NEUTROGENA Hydro Boost Water Gel Moisturizer Bundle Set 1s",
+   "href": "https://www.watsons.com.sg/neutrogena-hydro-boost-water-gel-moisturizer-bundle-set-1s/p/BP_84107",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-84107-front-prodcat.jpg?version=1788720019",
+   "price": "S$69.35  S$86.70"
+  },
+  {
+   "name": "LELO Personal Moisturizer Water-Based Lubricant Bottle 150 ml",
+   "href": "https://www.watsons.com.sg/lelo-personal-moisturizer-water-based-lubricant-bottle-150-ml/p/BP_40521",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-40521-front-prodcat.jpg?version=1790890832",
+   "price": "S$55.80"
+  },
+  {
+   "name": "CETAPHIL Moisturizing Cream Face & Body Moisturizer (For Dry and Sensitive Skin) 100g",
+   "href": "https://www.watsons.com.sg/cetaphil-moisturizing-cream-face-body-moisturizer-for-dry-and-sensitive-skin-100g/p/BP_31907",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-31907-front-quVeuCMy-wiBgxwVQ-prodcat.png?version=1795623358",
+   "price": "S$22.40  S$15.68"
+  },
+  {
+   "name": "SUKIN Nutrient Rich Facial Moisturizer Super Greens 125ml",
+   "href": "https://www.watsons.com.sg/sukin-nutrient-rich-facial-moisturizer-super-greens-125ml/p/BP_64144",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-64144-front-JlscPqQ3-the82p4P-prodcat.png?version=1795623430",
+   "price": "S$19.90  S$11.94"
+  },
+  {
+   "name": "PALMER'S Coconut Oil Formula® with Vitamin E Coconut Hydrate Facial Moisturizer 50g",
+   "href": "https://www.watsons.com.sg/palmer-s-coconut-oil-formula%C2%AE-with-vitamin-e-coconut-hydrate-facial-moisturizer-50g/p/BP_92342",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-92342-front-zO46sEx2-CIoDuB8a-prodcat.png?version=1795624270",
+   "price": "S$25.90  S$18.13"
+  },
+  {
+   "name": "SUU BALM Ceramide Moisturiser Rapid Itch Relief Packset consists of Moisturiser 350ml + Refill Pack 285ml",
+   "href": "https://www.watsons.com.sg/suu-balm-ceramide-moisturiser-rapid-itch-relief-packset-consists-of-moisturiser-350ml-refill-pack-285ml/p/BP_38209",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-38209-front-prodcat.jpg?version=1787678406",
+   "price": "S$70.20  S$93.60"
+  },
+  {
+   "name": "EVANS Aesthetic Formula Aqua Cream Gel Moisturiser 50ml",
+   "href": "https://www.watsons.com.sg/evans-aesthetic-formula-aqua-cream-gel-moisturiser-50ml/p/BP_93055",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-93055-front-4K9PTzVd-eK56rzYo-prodcat.png?version=1795623737",
+   "price": "S$49.90  S$34.93"
+  },
+  {
+   "name": "BIOTHERM Aquasource+ Electrolyte Dewy Gel Supplemented Daily Moisturizer 100ml",
+   "href": "https://www.watsons.com.sg/biotherm-aquasource-electrolyte-dewy-gel-supplemented-daily-moisturizer-100ml/p/BP_70466",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-70466-front-6MZ0Cwv6-PKK5MvGS-prodcat.png?version=1795623891",
+   "price": "S$40.50  S$45.00  S$"
+  },
+  {
+   "name": "EGO QV Renew + Hydrate Day Moisturiser SPF30 75g",
+   "href": "https://www.watsons.com.sg/ego-qv-renew-hydrate-day-moisturiser-spf30-75g/p/BP_23467",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-23467-front-A79WVuQ2-QJOTjiWD-prodcat.png?version=1795623361",
+   "price": "S$21.68  S$27.10  S$"
+  },
+  {
+   "name": "CETAPHIL Moisturizing Cream Face & Body Moisturizer (For Dry and Sensitive Skin) 550g",
+   "href": "https://www.watsons.com.sg/cetaphil-moisturizing-cream-face-body-moisturizer-for-dry-and-sensitive-skin-550g/p/BP_96842",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-96842-front-Jrc6ZGIv-SacD5wtX-prodcat.png?version=1795623738",
+   "price": "S$43.80  S$30.66"
+  },
+  {
+   "name": "SUU BALM Cooling Body Spray Moisturiser 50ml",
+   "href": "https://www.watsons.com.sg/suu-balm-cooling-body-spray-moisturiser-50ml/p/BP_60900",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-60900-front-prodcat.jpg?version=1787680811",
+   "price": "S$20.31  S$23.90"
+  }
+ ],
+ "shampoo": [
+  {
+   "name": "PANTENE Miracles Shampoo Collagen Repair Silicone-Free Shampoo 500ml",
+   "href": "https://www.watsons.com.sg/pantene-miracles-shampoo-collagen-repair-silicone-free-shampoo-500ml/p/BP_22871",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-22871-front-x1tejGHW-l1w1MHEK-prodcat.png?version=1795623811",
+   "price": "S$11.90  S$14.90  S$"
+  },
+  {
+   "name": "PANTENE Miracles Shampoo Biotin Strength Silicone-Free Shampoo 500ml",
+   "href": "https://www.watsons.com.sg/pantene-miracles-shampoo-biotin-strength-silicone-free-shampoo-500ml/p/BP_22872",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-22872-front-unahzokn-Fn6v9noA-prodcat.png?version=1795623817",
+   "price": "S$11.90  S$14.90  S$"
+  },
+  {
+   "name": "PANTENE Miracles Shampoo Biotin Strength Silicone-Free Shampoo 300ml",
+   "href": "https://www.watsons.com.sg/pantene-miracles-shampoo-biotin-strength-silicone-free-shampoo-300ml/p/BP_22867",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-22867-front-FhaYaYmc-Wulnd4ii-prodcat.png?version=1795623814",
+   "price": "S$7.60  S$9.50  S$5."
+  },
+  {
+   "name": "PANTENE Miracles Shampoo Collagen Repair Silicone-Free Shampoo 300ml",
+   "href": "https://www.watsons.com.sg/pantene-miracles-shampoo-collagen-repair-silicone-free-shampoo-300ml/p/BP_22868",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-22868-front-oekgM7yE-zehul6BQ-prodcat.png?version=1795623812",
+   "price": "S$7.60  S$9.50  S$5."
+  },
+  {
+   "name": "ICM PHARMA Growell Shampoo Extra Care for Thinning Hair 75ml",
+   "href": "https://www.watsons.com.sg/icm-pharma-growell-shampoo-extra-care-for-thinning-hair-75ml/p/BP_71171",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-71171-front-prodcat.jpg?version=1781631206",
+   "price": "S$6.80"
+  },
+  {
+   "name": "DOVE Nourishment Shampoo 340ml",
+   "href": "https://www.watsons.com.sg/dove-nourishment-shampoo-340ml/p/BP_42715",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-42715-front-prodcat.jpg?version=1761067626",
+   "price": "S$8.05"
+  },
+  {
+   "name": "PANTENE Anti-Dandruff Shampoo 680ml",
+   "href": "https://www.watsons.com.sg/pantene-anti-dandruff-shampoo-680ml/p/BP_92963",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-92963-front-KD79Or2N-exBYbrsm-prodcat.png?version=1795623362",
+   "price": "S$11.90"
+  },
+  {
+   "name": "MOROCCAN Hydro Repair Shampoo 430ml",
+   "href": "https://www.watsons.com.sg/moroccan-hydro-repair-shampoo-430ml/p/BP_81950",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-81950-front-prodcat.jpg?version=1752773937",
+   "price": "S$18.78  S$28.90"
+  },
+  {
+   "name": "CUREL Shampoo 420Ml",
+   "href": "https://www.watsons.com.sg/curel-shampoo-420ml/p/BP_54908",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-54908-front-urllSFJs-EFTnDMkn-prodcat.png?version=1795623582",
+   "price": "S$20.20  S$14.15"
+  },
+  {
+   "name": "PANTENE Hairfall Control Shampoo 680ml",
+   "href": "https://www.watsons.com.sg/pantene-hairfall-control-shampoo-680ml/p/BP_93046",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-93046-front-bYl8xmfg-qt4JH8c2-prodcat.png?version=1795623738",
+   "price": "S$11.90 200+ Sold"
+  },
+  {
+   "name": "ICM PHARMA Septon Antiseptic Shampoo 200ml",
+   "href": "https://www.watsons.com.sg/icm-pharma-septon-antiseptic-shampoo-200ml/p/BP_27275",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-27275-front-prodcat.jpg?version=1783099759",
+   "price": "S$13.00"
+  },
+  {
+   "name": "SPES Ginger Collagen Shampoo 500ml",
+   "href": "https://www.watsons.com.sg/spes-ginger-collagen-shampoo-500ml/p/BP_41853",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-41853-front-prodcat.jpg?version=1784933427",
+   "price": "S$26.90"
+  },
+  {
+   "name": "DIANE BONHEUR Grasse Rose Shampoo",
+   "href": "https://www.watsons.com.sg/diane-bonheur-grasse-rose-shampoo/p/BP_18990",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-18990-front-prodcat.jpg?version=1729239081",
+   "price": "S$14.34  S$23.90"
+  },
+  {
+   "name": "SPES Fluffy and Volumising Shampoo 500ml",
+   "href": "https://www.watsons.com.sg/spes-fluffy-and-volumising-shampoo-500ml/p/BP_41860",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-41860-front-prodcat.jpg?version=1784933433",
+   "price": "S$26.90"
+  },
+  {
+   "name": "PANTENE Smooth & Silky Shampoo 680ml",
+   "href": "https://www.watsons.com.sg/pantene-smooth-silky-shampoo-680ml/p/BP_93054",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-93054-front-RaEvHiAW-N9lErgQW-prodcat.png?version=1795623737",
+   "price": "S$11.90 300+ Sold"
+  },
+  {
+   "name": "SUKIN Hydrating Shampoo 1L",
+   "href": "https://www.watsons.com.sg/sukin-hydrating-shampoo-1l/p/BP_46671",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-46671-front-wwH98chU-IwEmEdj9-prodcat.png?version=1795623657",
+   "price": "S$42.90"
+  },
+  {
+   "name": "DAENG GI MEO RI Premium Vitalizing Shampoo 500ml",
+   "href": "https://www.watsons.com.sg/daeng-gi-meo-ri-premium-vitalizing-shampoo-500ml/p/BP_90379",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-90379-front-prodcat.jpg?version=1757697033",
+   "price": "S$32.13  S$45.90"
+  },
+  {
+   "name": "NARD Damage RX Shampoo 500ml",
+   "href": "https://www.watsons.com.sg/nard-damage-rx-shampoo-500ml/p/BP_88491",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-88491-front-prodcat.jpg?version=1746650440",
+   "price": "S$24.90"
+  },
+  {
+   "name": "NAKHAIR Nourish Shampoo 350ml",
+   "href": "https://www.watsons.com.sg/nakhair-nourish-shampoo-350ml/p/BP_98518",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-98518-front-prodcat.jpg?version=1764183742",
+   "price": "S$25.48  S$36.40"
+  },
+  {
+   "name": "BOTANIST Wellp Scalp Smooth Shampoo 370ml",
+   "href": "https://www.watsons.com.sg/botanist-wellp-scalp-smooth-shampoo-370ml/p/BP_82116",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-82116-front-prodcat.jpg?version=1752774322",
+   "price": "S$15.90  S$28.90"
+  },
+  {
+   "name": "NAKHAIR Volume Shampoo 350ml",
+   "href": "https://www.watsons.com.sg/nakhair-volume-shampoo-350ml/p/BP_98649",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-98649-front-prodcat.jpg?version=1764184341",
+   "price": "S$25.48  S$36.40"
+  },
+  {
+   "name": "MORETHAN8 Thickening Shampoo 300ml",
+   "href": "https://www.watsons.com.sg/morethan8-thickening-shampoo-300ml/p/BP_48924",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-48924-front-QuB9xWJh-kq9XWUaO-prodcat.png?version=1795623433",
+   "price": "S$36.90"
+  },
+  {
+   "name": "PANTENE Smooth & Silky Shampoo 900ml",
+   "href": "https://www.watsons.com.sg/pantene-smooth-silky-shampoo-900ml/p/BP_93139",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-93139-front-prodcat.jpg?version=1729635386",
+   "price": "S$12.05  S$14.95"
+  },
+  {
+   "name": "SUPER MILD Fresh Floral Fragrance Shampoo 600ml",
+   "href": "https://www.watsons.com.sg/super-mild-fresh-floral-fragrance-shampoo-600ml/p/BP_49730",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-49730-front-hgbnV0xZ-8TEZWYOd-prodcat.png?version=1795623106",
+   "price": "S$18.90  S$13.23"
+  },
+  {
+   "name": "NATURVITAL Ecocert Shampoo Repairing 300ml",
+   "href": "https://www.watsons.com.sg/naturvital-ecocert-shampoo-repairing-300ml/p/BP_18768",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-18768-front-qpiGDTkq-CpfUcUnB-prodcat.png?version=1795623285",
+   "price": "S$30.20  S$21.14"
+  },
+  {
+   "name": "HERBAL ESSENCES Rose Petal Soft Shampoo 600ml",
+   "href": "https://www.watsons.com.sg/herbal-essences-rose-petal-soft-shampoo-600ml/p/BP_10369",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-10369-front-abKem4MM-I0yTZ3Ul-prodcat.png?version=1795623429",
+   "price": "S$10.70  S$15.30  S$"
+  },
+  {
+   "name": "L'OREAL PARIS ELSEVE Glycolic Gloss Shampoo 620ml",
+   "href": "https://www.watsons.com.sg/l-oreal-paris-elseve-glycolic-gloss-shampoo-620ml/p/BP_97004",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-97004-front-gguZduJS-zc6A4q8e-prodcat.png?version=1795624040",
+   "price": "S$18.90"
+  },
+  {
+   "name": "SUPER MILD Fresh Floral Fragrance Shampoo 220ml",
+   "href": "https://www.watsons.com.sg/super-mild-fresh-floral-fragrance-shampoo-220ml/p/BP_49715",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-49715-front-wOOAlejw-arm1P3wv-prodcat.png?version=1795623028",
+   "price": "S$8.90  S$6.23"
+  },
+  {
+   "name": "HERBAL ESSENCES Argan Oil Repair Shampoo 400ml",
+   "href": "https://www.watsons.com.sg/herbal-essences-argan-oil-repair-shampoo-400ml/p/BP_15968",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-15968-front-WKSvI3MV-EsIKrRGY-prodcat.png?version=1795624043",
+   "price": "S$7.50  S$10.70  S$6"
+  },
+  {
+   "name": "HERBAL ESSENCES Lavender Calm Frizz Shampoo 600ml",
+   "href": "https://www.watsons.com.sg/herbal-essences-lavender-calm-frizz-shampoo-600ml/p/BP_11855",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-11855-front-QVwrFNDN-KAgUXCC2-prodcat.png?version=1795623583",
+   "price": "S$10.70  S$15.30  S$"
+  },
+  {
+   "name": "HERBAL ESSENCES Rose Petal Soft Shampoo 100ml",
+   "href": "https://www.watsons.com.sg/herbal-essences-rose-petal-soft-shampoo-100ml/p/BP_10449",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-10449-front-prodcat.jpg?version=1770402130",
+   "price": "S$2.20  S$2.90"
+  },
+  {
+   "name": "HERBAL ESSENCES Rose Petal Soft Shampoo 400ml",
+   "href": "https://www.watsons.com.sg/herbal-essences-rose-petal-soft-shampoo-400ml/p/BP_10274",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-10274-front-EEV1bIUM-2COsfG3b-prodcat.png?version=1795623432",
+   "price": "S$7.50  S$10.70  S$6"
+  }
+ ],
+ "lipstick": [
+  {
+   "name": "JUDYDOLL Stay Glazed Lipstick #106 3g",
+   "href": "https://www.watsons.com.sg/judydoll-stay-glazed-lipstick-106-3g/p/BP_28854",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-28854-front-Lc1NORXy-kaOvsO69-prodcat.png?version=1795623737",
+   "price": "S$21.90  S$19.71"
+  },
+  {
+   "name": "JUDYDOLL Stay Glazed Lipstick #105 3g",
+   "href": "https://www.watsons.com.sg/judydoll-stay-glazed-lipstick-105-3g/p/BP_28855",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-28855-front-6KDPDLbu-hKA4cMeF-prodcat.png?version=1795623740",
+   "price": "S$21.90  S$19.71"
+  },
+  {
+   "name": "JUDYDOLL Stay Glazed Lipstick #103 3g",
+   "href": "https://www.watsons.com.sg/judydoll-stay-glazed-lipstick-103-3g/p/BP_28853",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-28853-front-Q4ftoW6Y-GdhA33aE-prodcat.png?version=1795623735",
+   "price": "S$21.90  S$19.71"
+  },
+  {
+   "name": "REVLON Super Lustrous Ultra Lipstick #010 Heatwave 1s",
+   "href": "https://www.watsons.com.sg/revlon-super-lustrous-ultra-lipstick-010-heatwave-1s/p/BP_28528",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-28528-front-prodcat.jpg?version=1795545605",
+   "price": "S$17.50  S$25.00"
+  },
+  {
+   "name": "REVLON Super Lustrous Ultra Lipstick #012 Blackberry 1s",
+   "href": "https://www.watsons.com.sg/revlon-super-lustrous-ultra-lipstick-012-blackberry-1s/p/BP_28530",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-28530-front-prodcat.jpg?version=1795546206",
+   "price": "S$17.50  S$25.00"
+  },
+  {
+   "name": "REVLON Super Lustrous Ultra Lipstick #007 Sedona 1s",
+   "href": "https://www.watsons.com.sg/revlon-super-lustrous-ultra-lipstick-007-sedona-1s/p/BP_28524",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-28524-front-prodcat.jpg?version=1795545008",
+   "price": "S$17.50  S$25.00"
+  },
+  {
+   "name": "JUDYDOLL Velvet Matte Lipstick #03 Oat Latte 3.6g",
+   "href": "https://www.watsons.com.sg/judydoll-velvet-matte-lipstick-03-oat-latte-3.6g/p/BP_94606",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-94606-front-SmneP4As-votKJ6s5-prodcat.png?version=1795623890",
+   "price": "S$15.90  S$14.31"
+  },
+  {
+   "name": "COLORROSE Queens Lipstick 05 Alice 3.6g",
+   "href": "https://www.watsons.com.sg/colorrose-queens-lipstick-05-alice-3.6g/p/BP_48692",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-48692-front-prodcat.jpg?version=1729527021",
+   "price": "S$24.90"
+  },
+  {
+   "name": "REVLON Suede Ink Lipstick #006 In the Money 1s",
+   "href": "https://www.watsons.com.sg/revlon-suede-ink-lipstick-006-in-the-money-1s/p/BP_43475",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-43475-front-SS9jOeWP-bOGUEdib-prodcat.png?version=1795624271",
+   "price": "S$15.60  S$22.30  S$"
+  },
+  {
+   "name": "REVLON Suede Ink Lipstick #016 Breadwinner 1s",
+   "href": "https://www.watsons.com.sg/revlon-suede-ink-lipstick-016-breadwinner-1s/p/BP_43478",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-43478-front-2FF7gjgL-JmwlZ0bO-prodcat.png?version=1795624271",
+   "price": "S$15.60  S$22.30  S$"
+  },
+  {
+   "name": "REVLON Suede Ink Lipstick #003 Want It All 1s",
+   "href": "https://www.watsons.com.sg/revlon-suede-ink-lipstick-003-want-it-all-1s/p/BP_43423",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-43423-front-FN3PcbS9-UFjyM8xu-prodcat.png?version=1795624199",
+   "price": "S$15.60  S$22.30  S$"
+  },
+  {
+   "name": "REVLON Suede Ink Lipstick #002 No Rules 1s",
+   "href": "https://www.watsons.com.sg/revlon-suede-ink-lipstick-002-no-rules-1s/p/BP_43398",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-43398-front-8pskWNt3-Rndg9LFP-prodcat.png?version=1795624120",
+   "price": "S$15.60  S$22.30  S$"
+  },
+  {
+   "name": "REVLON Super Lustrous Lipstick #801 After Glow 1s",
+   "href": "https://www.watsons.com.sg/revlon-super-lustrous-lipstick-801-after-glow-1s/p/BP_97834",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-97834-front-SRIDhWr6-5RFQQXti-zoom.png?version=1795623508",
+   "price": "S$16.70  S$20.90  S$"
+  },
+  {
+   "name": "3CE Cashmere Hug Lipstick 07 Knit 1s",
+   "href": "https://www.watsons.com.sg/3ce-cashmere-hug-lipstick-07-knit-1s/p/BP_80478",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-80478-front-g8DhJtke-T8KPDveR-zoom.png?version=1795623029",
+   "price": "S$29.00  S$20.30"
+  },
+  {
+   "name": "3CE Cashmere Hug Lipstick 01 Oat 1s",
+   "href": "https://www.watsons.com.sg/3ce-cashmere-hug-lipstick-01-oat-1s/p/BP_80484",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-80484-front-7czSXpnm-gr8VIwYi-zoom.png?version=1795623029",
+   "price": "S$29.00  S$20.30"
+  },
+  {
+   "name": "3CE Cashmere Hug Lipstick 04 Text Me 1s",
+   "href": "https://www.watsons.com.sg/3ce-cashmere-hug-lipstick-04-text-me-1s/p/BP_80492",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-80492-front-1HnDBJRT-Tm07TzS8-zoom.png?version=1795623030",
+   "price": "S$29.00  S$20.30"
+  },
+  {
+   "name": "3CE Cashmere Hug Lipstick 10 Dreamy 1s",
+   "href": "https://www.watsons.com.sg/3ce-cashmere-hug-lipstick-10-dreamy-1s/p/BP_80488",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-80488-front-VKIARfoK-WSGT6kwB-zoom.png?version=1795623031",
+   "price": "S$29.00  S$20.30"
+  },
+  {
+   "name": "3CE Cashmere Hug Lipstick 03 Your Side 1s",
+   "href": "https://www.watsons.com.sg/3ce-cashmere-hug-lipstick-03-your-side-1s/p/BP_80487",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-80487-front-wDgEwrT8-7CiUyqhL-zoom.png?version=1795623027",
+   "price": "S$29.00  S$20.30"
+  },
+  {
+   "name": "JUDYDOLL Velvet Matte Lipstick #02 Peach Milk Tea 3.6g",
+   "href": "https://www.watsons.com.sg/judydoll-velvet-matte-lipstick-02-peach-milk-tea-3.6g/p/BP_94605",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-94605-front-YwXRbbZP-Aw4p6aRr-prodcat.png?version=1795623889",
+   "price": "S$15.90  S$14.31"
+  },
+  {
+   "name": "JUDYDOLL Velvet Matte Lipstick #04 Rosy Mulled Wine 3.6g",
+   "href": "https://www.watsons.com.sg/judydoll-velvet-matte-lipstick-04-rosy-mulled-wine-3.6g/p/BP_94607",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-94607-front-jR1aSInL-RPQRvHxl-prodcat.png?version=1795623888",
+   "price": "S$15.90  S$14.31"
+  },
+  {
+   "name": "JUDYDOLL Velvet Matte Lipstick #01 Black Tea Cocoa 3.6g",
+   "href": "https://www.watsons.com.sg/judydoll-velvet-matte-lipstick-01-black-tea-cocoa-3.6g/p/BP_94604",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-94604-front-VD2dNsVp-lEp7Av1S-prodcat.png?version=1795623889",
+   "price": "S$15.90  S$14.31"
+  },
+  {
+   "name": "REVLON Super Lustrous Lipstick #423 Pink Velvet 1s",
+   "href": "https://www.watsons.com.sg/revlon-super-lustrous-lipstick-423-pink-velvet-1s/p/BP_90240",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-90240-front-Vq8RSNmM-QoO1BNDM-zoom.png?version=1795623285",
+   "price": "S$16.70  S$20.90  S$"
+  },
+  {
+   "name": "REVLON Super Lustrous Lipstick #809 Wild Saffron 1s",
+   "href": "https://www.watsons.com.sg/revlon-super-lustrous-lipstick-809-wild-saffron-1s/p/BP_71501",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-71501-front-3f87Dh2z-FhdEzhVb-prodcat.png?version=1795623581",
+   "price": "S$16.70  S$20.90  S$"
+  },
+  {
+   "name": "REVLON Super Lustrous Lipstick #130 Rose Velvet 1s",
+   "href": "https://www.watsons.com.sg/revlon-super-lustrous-lipstick-130-rose-velvet-1s/p/BP_34430",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-34430-front-O8aqnrbe-m6Y72qmO-zoom.png?version=1795623508",
+   "price": "S$16.70  S$20.90  S$"
+  },
+  {
+   "name": "REVLON Super Lustrous Lipstick #535 Rum Raisin 1s",
+   "href": "https://www.watsons.com.sg/revlon-super-lustrous-lipstick-535-rum-raisin-1s/p/BP_55627",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-55627-front-i0lNTgcm-Y4NRPeG8-prodcat.png?version=1795623105",
+   "price": "S$16.70  S$20.90  S$"
+  },
+  {
+   "name": "BOM My Lipstick #806 My Rose 3.5g",
+   "href": "https://www.watsons.com.sg/bom-my-lipstick-806-my-rose-3.5g/p/BP_19968",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-19968-front-hcWe4qqT-7PqS5fG6-prodcat.png?version=1795623192",
+   "price": "S$20.90  S$12.54"
+  },
+  {
+   "name": "REVLON Super Lustrous Lipstick #808 Dirty Shirley 1s",
+   "href": "https://www.watsons.com.sg/revlon-super-lustrous-lipstick-808-dirty-shirley-1s/p/BP_97842",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-97842-front-AZmN7qsG-32w6rrh7-prodcat.png?version=1795623506",
+   "price": "S$16.70  S$20.90  S$"
+  },
+  {
+   "name": "REVLON Super Lustrous Lipstick #415 Pink in the Afternoon 1s",
+   "href": "https://www.watsons.com.sg/revlon-super-lustrous-lipstick-415-pink-in-the-afternoon-1s/p/BP_34431",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-34431-front-lCjJljAy-wCgWUkCJ-zoom.png?version=1795623505",
+   "price": "S$16.70  S$20.90  S$"
+  },
+  {
+   "name": "REVLON Super Lustrous Lipstick #225 Rose Wine 1s",
+   "href": "https://www.watsons.com.sg/revlon-super-lustrous-lipstick-225-rose-wine-1s/p/BP_34435",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-34435-front-5wU3sypH-nuuDiwL4-zoom.png?version=1795623505",
+   "price": "S$16.70  S$20.90  S$"
+  },
+  {
+   "name": "REVLON Super Lustrous Lipstick #804 Rum Berry 1s",
+   "href": "https://www.watsons.com.sg/revlon-super-lustrous-lipstick-804-rum-berry-1s/p/BP_97835",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-97835-front-GEz2kHKu-NCcoDG4F-zoom.png?version=1795623506",
+   "price": "S$16.70  S$20.90  S$"
+  },
+  {
+   "name": "BOM My Lipstick #804 My Coral 3.5g",
+   "href": "https://www.watsons.com.sg/bom-my-lipstick-804-my-coral-3.5g/p/BP_19965",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-19965-front-QA9Og6U4-KSla7JbE-prodcat.png?version=1795623193",
+   "price": "S$20.90  S$12.54"
+  },
+  {
+   "name": "BOM My Lipstick #803 My Orange 3.5g",
+   "href": "https://www.watsons.com.sg/bom-my-lipstick-803-my-orange-3.5g/p/BP_19964",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-19964-front-l7AYfBYK-4jYIDIJf-prodcat.png?version=1795623190",
+   "price": "S$20.90  S$12.54"
+  }
+ ],
+ "bodywash": [
+  {
+   "name": "DOVE Gentle Exfoliating Bodywash 1L",
+   "href": "https://www.watsons.com.sg/dove-gentle-exfoliating-bodywash-1l/p/BP_55613",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-55613-front-prodcat.jpg?version=1767642625",
+   "price": "S$5.90  S$9.95"
+  },
+  {
+   "name": "PLU Therapy  Bodywash Basil Eucalyptus 500g",
+   "href": "https://www.watsons.com.sg/plu-therapy-bodywash-basil-eucalyptus-500g/p/BP_59113",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-59113-front-prodcat.jpg?version=1729548818",
+   "price": "S$24.90"
+  },
+  {
+   "name": "PLU Therapy B Bodywash Lily Vanilla 500g",
+   "href": "https://www.watsons.com.sg/plu-therapy-b-bodywash-lily-vanilla-500g/p/BP_59115",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-59115-front-prodcat.jpg?version=1729548863",
+   "price": "S$24.90"
+  },
+  {
+   "name": "LIFEBUOY Antibacterial Cool Fresh Bodywash 100ml",
+   "href": "https://www.watsons.com.sg/lifebuoy-antibacterial-cool-fresh-bodywash-100ml/p/BP_84351",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-84351-front-prodcat.jpg?version=1729629757",
+   "price": "S$2.20"
+  },
+  {
+   "name": "DETTOL Anti-Bacterial pH-Balanced Original Bodywash 250ml",
+   "href": "https://www.watsons.com.sg/dettol-anti-bacterial-ph-balanced-original-bodywash-250ml/p/BP_58601",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-58601-front-prodcat.jpg?version=1729484556",
+   "price": "S$4.05"
+  },
+  {
+   "name": "DOVE Go Fresh Bodywash Japanese Yuzu x Glacier Water 1L",
+   "href": "https://www.watsons.com.sg/dove-go-fresh-bodywash-japanese-yuzu-x-glacier-water-1l/p/BP_92853",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-92853-front-prodcat.jpg?version=1767646248",
+   "price": "S$5.90  S$9.95"
+  },
+  {
+   "name": "DOVE Go Fresh Pomegranate & Lemon Verbena Scent Revive Bodywash 1L",
+   "href": "https://www.watsons.com.sg/dove-go-fresh-pomegranate-lemon-verbena-scent-revive-bodywash-1l/p/BP_53140",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-53140-front-prodcat.jpg?version=1767640835",
+   "price": "S$5.90  S$9.95"
+  },
+  {
+   "name": "LIFEBUOY Sensitive Care Bodywash Lavender + Oatmeal Extract (Suitable for Sensitive Skin + Detox From Germs) 900ml",
+   "href": "https://www.watsons.com.sg/lifebuoy-sensitive-care-bodywash-lavender-oatmeal-extract-suitable-for-sensitive-skin-detox-from-germs-900ml/p/BP_55721",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-55721-front-prodcat.jpg?version=1729532437",
+   "price": "S$6.45  S$10.60"
+  },
+  {
+   "name": "NATURIE Skin Conditioning Milk Fragrance Free Emulsion Bodywash (Deep Moisturising) 230ml",
+   "href": "https://www.watsons.com.sg/naturie-skin-conditioning-milk-fragrance-free-emulsion-bodywash-deep-moisturising-230ml/p/BP_15713",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-15713-front-prodcat.jpg?version=1729246916",
+   "price": "S$13.90"
+  },
+  {
+   "name": "CLEAR Men 3 in 1 Shampoo & Bodywash Active Cool 618g",
+   "href": "https://www.watsons.com.sg/clear-men-3-in-1-shampoo-bodywash-active-cool-618g/p/BP_20141",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-20141-front-prodcat.jpg?version=1767637848",
+   "price": "S$9.75  S$16.50"
+  },
+  {
+   "name": "CLEAR Men 3 in 1 Shampoo & Bodywash Active Clean 618g",
+   "href": "https://www.watsons.com.sg/clear-men-3-in-1-shampoo-bodywash-active-clean-618g/p/BP_20181",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-20181-front-prodcat.jpg?version=1767637824",
+   "price": "S$9.75  S$16.50"
+  },
+  {
+   "name": "DETTOL Berry Cool Anti-Bacterial Body Wash Shower Gel 950ml",
+   "href": "https://www.watsons.com.sg/dettol-berry-cool-anti-bacterial-body-wash-shower-gel-950ml/p/BP_26087",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-26087-front-DRVR4Oyu-OPR8ANBH-prodcat.png?version=1795623586",
+   "price": "S$11.60 100+ Sold"
+  },
+  {
+   "name": "LIFEBUOY Lifebuoy Charcoal & Mint Antibacterial Body Wash 900ml",
+   "href": "https://www.watsons.com.sg/lifebuoy-lifebuoy-charcoal-mint-antibacterial-body-wash-900ml/p/BP_71278",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-71278-front-prodcat.jpg?version=1729624104",
+   "price": "S$6.45  S$10.60 200+"
+  },
+  {
+   "name": "DOVE Nutrium Moisture Beauty Nourishing Body Wash 1L",
+   "href": "https://www.watsons.com.sg/dove-nutrium-moisture-beauty-nourishing-body-wash-1l/p/BP_55327",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-55327-front-prodcat.jpg?version=1767642064",
+   "price": "S$5.90  S$9.95 2000 "
+  },
+  {
+   "name": "DOVE Hydration Boost Serum Body Wash 547ml",
+   "href": "https://www.watsons.com.sg/dove-hydration-boost-serum-body-wash-547ml/p/BP_41854",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-41854-front-VnPlz1ky-BjgpvWOi-prodcat.png?version=1795623812",
+   "price": "S$10.90  S$12.85  S$"
+  },
+  {
+   "name": "DOVE Acne Control Serum Body Wash 547ml",
+   "href": "https://www.watsons.com.sg/dove-acne-control-serum-body-wash-547ml/p/BP_41873",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-41873-front-j41DQnhU-gXWl2nLU-prodcat.png?version=1795623811",
+   "price": "S$10.90  S$12.85  S$"
+  },
+  {
+   "name": "DOVE Sensitive Skin Body Wash 1L",
+   "href": "https://www.watsons.com.sg/dove-sensitive-skin-body-wash-1l/p/BP_55614",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-55614-front-prodcat.jpg?version=1767643261",
+   "price": "S$5.90  S$9.95"
+  },
+  {
+   "name": "LIFEBUOY Lifebuoy Total 10 Antibacterial Body Wash 920ml",
+   "href": "https://www.watsons.com.sg/lifebuoy-lifebuoy-total-10-antibacterial-body-wash-920ml/p/BP_44814",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-44814-front-prodcat.jpg?version=1746040517",
+   "price": "S$6.45  S$10.60"
+  },
+  {
+   "name": "LIFEBUOY Lifebuoy Cool Fresh Antibacterial Body Wash 920ml",
+   "href": "https://www.watsons.com.sg/lifebuoy-lifebuoy-cool-fresh-antibacterial-body-wash-920ml/p/BP_44809",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-44809-front-prodcat.jpg?version=1746039755",
+   "price": "S$6.45  S$10.60"
+  },
+  {
+   "name": "AVEENO Skin Relief Moisturizing Body Wash Fragrance Free 1L",
+   "href": "https://www.watsons.com.sg/aveeno-skin-relief-moisturizing-body-wash-fragrance-free-1l/p/BP_67499",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-67499-front-sbIjhzqu-1avZVyB5-prodcat.png?version=1795624195",
+   "price": "S$44.70"
+  },
+  {
+   "name": "LIFEBUOY Moisture Plus Antibacterial Body Wash 920ml",
+   "href": "https://www.watsons.com.sg/lifebuoy-moisture-plus-antibacterial-body-wash-920ml/p/BP_29649",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-29649-front-prodcat.jpg?version=1747244233",
+   "price": "S$6.45  S$10.60"
+  },
+  {
+   "name": "DOVE Nutrium Moisture Beauty Nourishing Body Wash 200ml",
+   "href": "https://www.watsons.com.sg/dove-nutrium-moisture-beauty-nourishing-body-wash-200ml/p/BP_44732",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-44732-front-prodcat.jpg?version=1729489695",
+   "price": "S$3.70"
+  },
+  {
+   "name": "DOVE Sensitive Skin Body Wash 200ml",
+   "href": "https://www.watsons.com.sg/dove-sensitive-skin-body-wash-200ml/p/BP_55328",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-55328-front-prodcat.jpg?version=1729485615",
+   "price": "S$3.70"
+  },
+  {
+   "name": "AVEENO Skin Relief Moisturizing Body Wash Fragrance Free 354ml",
+   "href": "https://www.watsons.com.sg/aveeno-skin-relief-moisturizing-body-wash-fragrance-free-354ml/p/BP_85475",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-85475-front-58ZrGb7P-c4DOZ9p1-prodcat.png?version=1795623105",
+   "price": "S$23.50  S$16.45"
+  },
+  {
+   "name": "LIFEBUOY Lifebuoy Antibacterial Lemon Fresh Body Wash 920ml",
+   "href": "https://www.watsons.com.sg/lifebuoy-lifebuoy-antibacterial-lemon-fresh-body-wash-920ml/p/BP_70801",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-70801-front-prodcat.jpg?version=1746048028",
+   "price": "S$6.45  S$10.60 200+"
+  },
+  {
+   "name": "DOVE Go Fresh Cucumber + Green Tea Hydration Body Wash 1L",
+   "href": "https://www.watsons.com.sg/dove-go-fresh-cucumber-green-tea-hydration-body-wash-1l/p/BP_53141",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-53141-front-prodcat.jpg?version=1767641446",
+   "price": "S$5.90  S$9.95 400 S"
+  },
+  {
+   "name": "SIMPLE Kind To Skin Nourishing Shower Gel 1L",
+   "href": "https://www.watsons.com.sg/simple-kind-to-skin-nourishing-shower-gel-1l/p/BP_33084",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-33084-front-prodcat.jpg?version=1729257221",
+   "price": "S$15.20 200 Sold"
+  },
+  {
+   "name": "SIMPLE Kind To Skin Refreshing Shower Gel 1L",
+   "href": "https://www.watsons.com.sg/simple-kind-to-skin-refreshing-shower-gel-1l/p/BP_33083",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-33083-front-prodcat.jpg?version=1755105227",
+   "price": "S$15.20 200 Sold"
+  },
+  {
+   "name": "DETTOL Progentle Habbatus Sauda & White Jasmine Body Wash 900ml",
+   "href": "https://www.watsons.com.sg/dettol-progentle-habbatus-sauda-white-jasmine-body-wash-900ml/p/BP_31241",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-31241-front-oJ41n5Qs-4U9Tu0SX-prodcat.png?version=1795624040",
+   "price": "S$11.60"
+  },
+  {
+   "name": "LIFEBUOY Refresh & Protect Body + Hand Wash Bundle Set 1s",
+   "href": "https://www.watsons.com.sg/lifebuoy-refresh-protect-body-hand-wash-bundle-set-1s/p/BP_94431",
+   "img": "https://medias.watsons.com.sg/publishing/94431_MO1-7rKnrOHW-prodcat.jpg?version=1760113490",
+   "price": "S$8.85  S$13.60"
+  },
+  {
+   "name": "LIFEBUOY Body & Hand Total Protection Bundle Set 1s",
+   "href": "https://www.watsons.com.sg/lifebuoy-body-hand-total-protection-bundle-set-1s/p/BP_94766",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-94766-front-prodcat.jpg?version=1760397614",
+   "price": "S$8.85  S$13.60"
+  },
+  {
+   "name": "LIFEBUOY Cool Fresh Antibacterial Body + Hand Wash Bundle Set 1s",
+   "href": "https://www.watsons.com.sg/lifebuoy-cool-fresh-antibacterial-body-hand-wash-bundle-set-1s/p/BP_94471",
+   "img": "https://medias.watsons.com.sg/publishing/WTCSG-94471-front-prodcat.jpg?version=1760392217",
+   "price": "S$8.85  S$13.60"
+  }
+ ]
+}

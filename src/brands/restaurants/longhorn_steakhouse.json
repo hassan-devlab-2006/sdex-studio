@@ -1,0 +1,652 @@
+{
+ "id": "longhorn_steakhouse",
+ "domain": "restaurants",
+ "name": "LongHorn Steakhouse",
+ "country": "US",
+ "site": "https://www.longhornsteakhouse.com/",
+ "blurb": "LongHorn Steakhouse: American steakhouse - fire-grilled steaks, ribs and steakhouse appetizers.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://menusprices.us/longhorn-steakhouse-menu/ (2026-11-27), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#44403c",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#f3ede4",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "LONGHORN STEAKHOUSE"
+ },
+ "hero": {
+  "headline": "Fire-grilled steaks",
+  "sub": "Fresh, never frozen steaks, grilled to order.",
+  "cta": "Order now",
+  "cta2": "Find a LongHorn"
+ },
+ "categories": [
+  {
+   "title": "Steakhouse Lunch Plates",
+   "items": [
+    {
+     "name": "Pick Two: Soup & Salad",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Buttermilk Chicken Sandwich, 6 oz",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Half-Pound Steakhouse Cheeseburger",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken & Strawberry Lunch Salad",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "7-Pepper Sirloin Lunch Salad",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lunch Renegade Sirloin (smaller cut)",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Appetizers",
+   "items": [
+    {
+     "name": "Spicy Chicken Bites",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Texas Tonion",
+     "price": "$8.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Firecracker Chicken Wraps",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasoned Steakhouse Wings",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wild West Shrimp",
+     "price": "$10.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "White Cheddar Stuffed Mushrooms",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Parmesan Crusted Spinach Dip",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Texas Brisket Queso",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Legendary Steaks",
+   "items": [
+    {
+     "name": "Renegade Sirloin, 6 oz",
+     "price": "$12.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Renegade Sirloin, 8 oz",
+     "price": "$15.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Flo’s Filet, 6 oz",
+     "price": "$20.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Flo’s Filet, 9 oz",
+     "price": "$24.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ribeye, 12 oz",
+     "price": "$20.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York Strip, 12 oz",
+     "price": "$20.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Outlaw Ribeye, 20 oz bone-in",
+     "price": "$25.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "More Steaks & Chop Steak",
+   "items": [
+    {
+     "name": "Fire-Grilled T-Bone, 18 oz",
+     "price": "$24.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The LongHorn Porterhouse, 22 oz",
+     "price": "$27.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "USDA Prime Delmonico, 16 oz",
+     "price": "$34.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chop Steak, 10 oz",
+     "price": "$13.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cowboy Pork Chops",
+     "price": "$16.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Grill Master Combos",
+   "items": [
+    {
+     "name": "Renegade Sirloin 6 oz + Redrock Shrimp",
+     "price": "$18.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "BBQ Chicken 9 oz + Redrock Shrimp",
+     "price": "$23.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Parmesan Crusted Chicken 9 oz + Half-Rack Ribs",
+     "price": "$25.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Flo’s Filet 6 oz + Lobster Tail 4 oz",
+     "price": "$26.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Chicken & Country Dinners",
+   "items": [
+    {
+     "name": "Parmesan Crusted Chicken, 6 / 9 / 12 oz",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hand-Breaded Chicken Tenders, 6 pc",
+     "price": "$12.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hand-Breaded Chicken Tenders, 9 pc",
+     "price": "$15.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Fried Chicken",
+     "price": "$14.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Seafood & Ribs",
+   "items": [
+    {
+     "name": "LongHorn Salmon, 7 oz",
+     "price": "$18.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "LongHorn Salmon, 10 oz",
+     "price": "$21.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Redrock Grilled Shrimp, 8 ct",
+     "price": "$17.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Redrock Grilled Shrimp, 12 ct",
+     "price": "$17.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baby Back Ribs, half-rack",
+     "price": "$16.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baby Back Ribs, full-rack",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Burgers & Sandwiches",
+   "items": [
+    {
+     "name": "The LH Burger",
+     "price": "$15.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Half-Pound Steakhouse Cheeseburger",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Buttermilk Chicken Sandwich",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shaved Prime Rib Sandwich",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Salads & Soups",
+   "items": [
+    {
+     "name": "Grilled Chicken & Strawberry Salad",
+     "price": "$13.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farm Fresh Field Greens with Crispy Tenders",
+     "price": "$12.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farm Fresh Field Greens with Grilled Salmon",
+     "price": "$17.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "7-Pepper Sirloin Salad",
+     "price": "$15.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "LongHorn Homemade Chili, cup",
+     "price": "$3.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "LongHorn Homemade Chili, bowl",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp & Lobster Chowder, cup",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sides",
+   "items": [
+    {
+     "name": "Fresh Steamed Broccoli",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Steamed Asparagus",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasoned Rice Pilaf",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Plain Sweet Potato",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Plain Idaho Baked Potato",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Brussels Sprouts",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mashed Potatoes",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Loaded Idaho Baked Potato",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasoned French Fries",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steakhouse Mac & Cheese",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kids Meals",
+   "items": [
+    {
+     "name": "Kid’s Sirloin Steak",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Tenders",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Tenders",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kraft Macaroni & Cheese",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheeseburger",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Cheese",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Chocolate Stampede",
+     "price": "$10.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "THE Cheesecake with Pecans",
+     "price": "$10.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "THE Cheesecake with Strawberry",
+     "price": "$10.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Molten Lava Cake",
+     "price": "$8.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberries & Cream Shortcake",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caramel Apple Goldrush",
+     "price": "$8",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Drinks & Margaritas",
+   "items": [
+    {
+     "name": "Texas Margarita",
+     "price": "$6.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Perfect Margarita",
+     "price": "$11.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Margarita",
+     "price": "$11.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mango Margarita",
+     "price": "$11.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Watermelon Margarita",
+     "price": "$10.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Patrón Dragon Fruit Margarita",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smoked LongHorn Old Fashioned",
+     "price": "$11.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Texas Tea",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Jack & Coke",
+     "price": "$6.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blazing Berry Sangria",
+     "price": "$10.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spiked Strawberry Lemonade",
+     "price": "$11.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bottomless Soft Drinks, Tea, Lemonade, Coffee",
+     "price": "$3.59",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "US locations",
+   "address": "Steakhouses across the US",
+   "hours": "See longhornsteakhouse.com for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "LongHorn Steakhouse is an American casual-dining steakhouse chain serving fire-grilled steaks and ribs."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and Nov 2026 prices",
+    "url": "https://menusprices.us/longhorn-steakhouse-menu/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://menusprices.us/longhorn-steakhouse-menu/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://menusprices.us/longhorn-steakhouse-menu/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://menusprices.us/longhorn-steakhouse-menu/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (neutral palette used)",
+   "full location list",
+   "hero photo"
+  ]
+ }
+}

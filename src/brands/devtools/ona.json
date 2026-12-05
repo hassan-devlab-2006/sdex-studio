@@ -1,0 +1,201 @@
+{
+ "id": "ona",
+ "domain": "devtools",
+ "name": "Ona",
+ "country": "DE",
+ "site": "https://ona.com/",
+ "blurb": "Run background agents in the cloud. Orchestrated, governed, secured at the kernel.",
+ "kind": "host",
+ "verified": "partial",
+ "note": "Home page and use case pages of ona.com (the site states it was formerly Gitpod). No prices are published, plans are by contact sales. Card images and texts are from each use case page.",
+ "theme": {
+  "bg": "#f9f9f9",
+  "ink": "#0a0e19",
+  "mute": "#0a0e19",
+  "line": "#0a0e19",
+  "card": "#ffffff",
+  "accent": "#0a0e19",
+  "accentFg": "#ffffff",
+  "navBg": "#f9f9f9",
+  "navInk": "#0a0e19",
+  "heroBg": "#f9f9f9",
+  "heroInk": "#0a0e19",
+  "radius": "8px",
+  "font": "inter",
+  "fontNote": "ABC Diatype (body) and Martina Plantijn (headings) are proprietary and not shipped; Inter (OFL, shipped with its own licence) is next in the stack, Georgia for headings",
+  "fontFamily": "ABC Diatype, Inter, system-ui, sans-serif",
+  "headFont": "Martina Plantijn, Georgia, serif",
+  "headWeight": "300",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "Ona",
+  "image": "/brandlogos/ona.svg",
+  "wide": true,
+  "ratio": 2.9
+ },
+ "hero": {
+  "headline": "The Enterprise software factory",
+  "sub": "Run background agents in the cloud. Orchestrated, governed, secured at the kernel.",
+  "cta": "Contact sales",
+  "ctaPage": "products"
+ },
+ "nav": [
+  {
+   "label": "Use cases",
+   "page": "products",
+   "go": "products"
+  },
+  {
+   "label": "Docs",
+   "page": "docs",
+   "go": "docs"
+  }
+ ],
+ "auth": {
+  "login": "Sign in",
+  "signup": "Contact sales",
+  "signupPage": "products"
+ },
+ "categories": [
+  {
+   "title": "Use cases",
+   "items": [
+    {
+     "name": "Coding agents need your laptop. Background agents don't.",
+     "price": "",
+     "desc": "Hand off tasks and walk away. Ona runs background agents in isolated cloud environments, triggered by events, running across the SDLC without a human at the keyboard.",
+     "v": true,
+     "image": "/brandimg/ona/01-trigger-from-any-event.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Scanners find vulnerabilities. Ona fixes them.",
+     "price": "",
+     "desc": "Unleash an agent fleet to take on your CVEs for you.",
+     "v": true,
+     "image": "/brandimg/ona/02-cve-remediation.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Code migration & modernization at scale",
+     "price": "",
+     "desc": "Accelerate Java, .NET, and Angular migrations across thousands of repositories with AI software engineer fleets.",
+     "v": true,
+     "image": "/brandimg/ona/03-cobol-migration.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "A cloud computer for every developer and coding agent.",
+     "price": "",
+     "desc": "On-demand, secure cloud environments for developers and coding agents. Pre-configured, ephemeral, and ready in seconds.",
+     "v": true,
+     "image": "/brandimg/ona/04-env-starting.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Give agents autonomy, the kernel keeps control",
+     "price": "",
+     "desc": "Kernel-level enforcement for AI agents. Control what agents can execute, access, connect to, and read from memory.",
+     "v": true,
+     "image": "/brandimg/ona/05-env-guardrails-info.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Standardize coding agent adoption across every team",
+     "price": "",
+     "desc": "Standardize coding agent adoption with a central control plane for environments, tools, permissions, workflows, and audit trails.",
+     "v": true,
+     "image": "/brandimg/ona/06-standardization-control-.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Bring coding agent power to every team.",
+     "price": "",
+     "desc": "Give analysts, operators, quants, and domain teams a governed agent platform for knowledge work with full cloud environments and guardrails.",
+     "v": true,
+     "image": "/brandimg/ona/07-beyond-coding-hero.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "AI software engineers that review every pull request",
+     "price": "",
+     "desc": "AI software engineers that review every pull request with Ona",
+     "v": true,
+     "image": "/brandimg/ona/08-code-review.webp",
+     "cta": "Learn more"
+    }
+   ]
+  }
+ ],
+ "features": [],
+ "plans": [],
+ "about": {
+  "title": "About Ona",
+  "body": "The AI engineering workforce. Set the direction. Ona runs the execution. Continuously and autonomously."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://ona.com/"
+   },
+   {
+    "what": "use case",
+    "url": "https://ona.com/cases/background-agent"
+   },
+   {
+    "what": "logo",
+    "url": "https://ona.com/"
+   },
+   {
+    "what": "page background #f9f9f9 = computed html background rgb(249,249,249); ink and primary button #0a0e19 = computed text colour and button background rgb(10,14,25) with white text on ona.com; header Menu button background rgb(10,14,25). Read with Chrome on ona.com",
+    "url": "https://ona.com/"
+   },
+   {
+    "what": "colours (page background #f9f9f9, ink #0a0e19, accent #0a0e19, nav #f9f9f9) and font read from the site's CSS",
+    "url": "https://ona.com/"
+   },
+   {
+    "what": "card images downscaled to at most 900 px wide and saved as png, no other edit",
+    "url": "https://ona.com/"
+   }
+  ],
+  "missing": [
+   "font: ABC Diatype (body) and Martina Plantijn (headings) are proprietary and not shipped; Inter (OFL, shipped with its own licence) is next in the stack, Georgia for headings",
+   "font: ABC Diatype (body, proprietary)",
+   "font: Martina Plantijn (headings, proprietary)",
+   "nav labels not built, no screen: Platform, Resources, Blog",
+   "pricing (none published, contact sales)"
+  ]
+ },
+ "home": {
+  "productsTitle": "Put agents to work across your SDLC.",
+  "plansTitle": "",
+  "closingTitle": "The AI engineering workforce.",
+  "closingCta": "Contact sales",
+  "order": [
+   "products"
+  ]
+ },
+ "docs": {
+  "title": "Docs",
+  "searchLabel": "Search docs",
+  "sections": [
+   {
+    "title": "Docs",
+    "pages": [
+     {
+      "title": "Overview",
+      "body": [
+       "The platform for background agents.",
+       "Documentation Index Fetch the complete documentation index at: /docs/llms.txt",
+       "Use this file to discover all available pages before exploring further."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

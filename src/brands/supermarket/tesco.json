@@ -1,0 +1,676 @@
+{
+  "id": "tesco",
+  "domain": "supermarket",
+  "name": "Tesco",
+  "country": "United Kingdom",
+  "site": "https://www.tesco.com/",
+  "blurb": "Tesco Groceries",
+  "currency": "GBP",
+  "verified": "yes",
+  "note": "Names, GBP prices, unit prices, descriptions and pack photos from tesco.com/shop category and product pages fetched on 2026-12-01 through the cloud browser; logo is the site's own inline SVG with its computed fills; colours #00539f, #e81c2d and font Tesco Modern read from the site's computed styles.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#333333",
+    "mute": "#666666",
+    "line": "#e5e5e5",
+    "card": "#ffffff",
+    "accent": "#00539f",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#00539f",
+    "heroBg": "#00539f",
+    "heroInk": "#ffffff",
+    "deal": "#e81c2d",
+    "stock": "#2a7d3f",
+    "radius": "24px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Tesco Modern, Figtree",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "headFont": "Tesco Modern, Figtree",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "Tesco",
+    "image": "/brandlogos/tesco.svg"
+  },
+  "labels": {
+    "shop": "Groceries & Essentials",
+    "cart": "Basket",
+    "about": "About Tesco"
+  },
+  "hero": {
+    "headline": "Groceries & Essentials",
+    "sub": "",
+    "cta": "Shop now",
+    "cta2": "About Tesco"
+  },
+  "departments": [
+    {
+      "title": "Bakery",
+      "products": [
+        {
+          "name": "New York Bakery Co The Original Plain Bagels 5 Pack",
+          "price": "£2.00",
+          "desc": "5 Plain Bagels. Packed with authentic New York flavour, our sliced bagels are perfectly stonebaked for a soft, chewy bite that's made for loading up with your favourite toppings. Pre-sliced for convenience and perfect for toasting, they're just as good piled high with cream cheese and smoked salmon as they are with smashed avocado or simply a generous spread of butter.",
+          "v": true,
+          "image": "/brandimg/tesco/bak00.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/250774576",
+          "specs": [
+            [
+              "Price per unit",
+              "£0.40/each"
+            ]
+          ]
+        },
+        {
+          "name": "Tesco Chocolate Chip Brioche Rolls 8 Pack",
+          "price": "£1.75",
+          "desc": "8 Brioche rolls with dark chocolate chips. Traditionally made by a family run bakery, our brioche rolls are enriched with eggs for a golden finish. FRENCH INSPIRED. Enriched with egg and mixed with dark chocolate chips for richness.",
+          "v": true,
+          "image": "/brandimg/tesco/bak01.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/316639176",
+          "specs": [
+            [
+              "Price per unit",
+              "£0.22/each"
+            ]
+          ]
+        },
+        {
+          "name": "Jason's Recipe The Great White Sourdough Loaf 450g",
+          "price": "£2.15",
+          "desc": "Sliced White Sourdough Bread. It's the original for a reason-just simple, high quality ingredients for that perfect, tangy flavour and delicious chewy texture of a great sourdough. Our Great White is created under the watchful eye of dough legend Jason Geary, a modern maverick, blending traditional methods with new ideas. We make our sourdough culture on-site and leave it to ferment properly for a whole day. Corners are never cut. Nothing is ever rushed.",
+          "v": true,
+          "image": "/brandimg/tesco/bak04.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/310109865",
+          "specs": [
+            [
+              "Pack size",
+              "450G"
+            ],
+            [
+              "Price per unit",
+              "£4.78/kg"
+            ]
+          ]
+        },
+        {
+          "name": "Warburtons Original Farmhouse 800g",
+          "price": "£1.65",
+          "desc": "Thick Sliced White Bread. 150 Years. 1876 - 2026.",
+          "v": true,
+          "image": "/brandimg/tesco/bak05.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/250168194",
+          "specs": [
+            [
+              "Pack size",
+              "800G"
+            ],
+            [
+              "Price per unit",
+              "£2.06/kg"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fresh Fruit",
+      "products": [
+        {
+          "name": "Tesco Walnuts 225G",
+          "price": "£3.00",
+          "desc": "Walnut kernels. Ready to eat.",
+          "v": true,
+          "image": "/brandimg/tesco/fru00.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/274669428",
+          "specs": [
+            [
+              "Pack size",
+              "225G"
+            ],
+            [
+              "Price per unit",
+              "£13.33/kg"
+            ]
+          ]
+        },
+        {
+          "name": "Tesco Roasted Cashew & Raisin Mix 225G",
+          "price": "£3.00",
+          "desc": "Mixed raisins with roasted cashew nuts.",
+          "v": true,
+          "image": "/brandimg/tesco/fru02.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/293587450",
+          "specs": [
+            [
+              "Pack size",
+              "225G"
+            ],
+            [
+              "Price per unit",
+              "£13.33/kg"
+            ]
+          ]
+        },
+        {
+          "name": "Tesco Walnuts In Shell 350G",
+          "price": "£3.00",
+          "desc": "Walnuts in Shell. Cracking flavour.",
+          "v": true,
+          "image": "/brandimg/tesco/fru03.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/297648545",
+          "specs": [
+            [
+              "Pack size",
+              "350G"
+            ],
+            [
+              "Price per unit",
+              "£8.57/kg"
+            ]
+          ]
+        },
+        {
+          "name": "Tesco Pink Lady Apples 5 Pack",
+          "price": "£2.95",
+          "desc": "Apples. Sweet & Sparkling Hand picked and grown longer for their pink blush and distinctive fizz At Tesco we believe in the importance of expertly selecting our seasonal produce for its freshness and quality. All our Pink Lady ® apples come from trusted growers around the world. A longer growing season with warm days and cool nights means our Pink Lady apples spend more time in the sun to give them their distinctive pink blush and fizzy flavour.",
+          "v": true,
+          "image": "/brandimg/tesco/fru04.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/284477542",
+          "specs": [
+            [
+              "Price per unit",
+              "£0.59/each"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Food Cupboard",
+      "products": [
+        {
+          "name": "Raffaello 400g",
+          "price": "£11.00",
+          "desc": "Crisp Coconut Specially with Smooth Coconut Filling and a Whole Almond.",
+          "v": true,
+          "image": "/brandimg/tesco/cup00.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/325032203",
+          "specs": [
+            [
+              "Pack size",
+              "400G"
+            ],
+            [
+              "Price per unit",
+              "£27.50/kg"
+            ]
+          ]
+        },
+        {
+          "name": "Lindt Festive Edition Chocolate Gifting Box 469g",
+          "price": "£20.00",
+          "desc": "Assorted finest milk, dark and white chocolate pralines. MAITRE CHOCOLATIER SUISSE DEPUIS 1845. Enchant your festive celebrations with the most magical assortment.",
+          "v": true,
+          "image": "/brandimg/tesco/cup01.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/330771257",
+          "specs": [
+            [
+              "Pack size",
+              "469G"
+            ],
+            [
+              "Price per unit",
+              "£42.64/kg"
+            ]
+          ]
+        },
+        {
+          "name": "Ferrero Collection Experience 35 pieces 311g",
+          "price": "£16.00",
+          "desc": "Crispy Speciality with a Cocoa and Milk Coating (52.5%) with a Milk & Coffee Filling (42.5%). Crispy Speciality Coated with Dark Chocolate and With a Cocoa Filling (42.5%). Crispy Speciality Coated with Milk Chocolate and With a Hazelnut-Flavoured Filling (42.5%).",
+          "v": true,
+          "image": "/brandimg/tesco/cup02.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/330749793",
+          "specs": [
+            [
+              "Pack size",
+              "311G"
+            ],
+            [
+              "Price per unit",
+              "£51.45/kg"
+            ]
+          ]
+        },
+        {
+          "name": "Lindt Lindor Milk Chocolate Truffles 600G",
+          "price": "£19.50",
+          "desc": "Milk chocolate truffles with a smooth melting filling. Discover our classic Lindor Milk Chocolate Truffles. Inside this iconic red box lies luxuriously smooth and delicate milk chocolate shells, hiding irresistibly creamy, melt-in-the-mouth, chocolate centres perfect for treating yourself, or your loved ones. Made with the finest ingredients by the Lindt Master Chocolatiers since 1845. The Lindt Difference: passion for chocolate at every step.",
+          "v": true,
+          "image": "/brandimg/tesco/cup03.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/301715881",
+          "specs": [
+            [
+              "Pack size",
+              "600G"
+            ],
+            [
+              "Price per unit",
+              "£32.50/kg"
+            ]
+          ]
+        },
+        {
+          "name": "Quality Street Chocolate Sharing Tin 700g",
+          "price": "£12.00",
+          "desc": "Assorted milk and dark chocolates and toffees.",
+          "v": true,
+          "image": "/brandimg/tesco/cup04.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/330762090",
+          "specs": [
+            [
+              "Pack size",
+              "700G"
+            ],
+            [
+              "Price per unit",
+              "£17.14/kg"
+            ]
+          ]
+        },
+        {
+          "name": "KitKat F1 Christmas Collection Chocolate Tin 132g",
+          "price": "£10.00",
+          "desc": "Milk chocolate shell (53.8%) with chocolatey filling, including rice based crispy pieces (3.6%). Official Partner of Formula 1®. KitKat® Formula 1® Collectable Tin.",
+          "v": true,
+          "image": "/brandimg/tesco/cup05.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/330783394",
+          "specs": [
+            [
+              "Pack size",
+              "132G"
+            ],
+            [
+              "Price per unit",
+              "£75.76/kg"
+            ]
+          ]
+        },
+        {
+          "name": "Lindt Lindor Assorted Dark Chocolate Truffles 337g",
+          "price": "£12.00",
+          "desc": "Assorted dark* chocolate truffles with a smooth melting filling. Discover the ultimate dark chocolate indulgence with Lindt LINDOR Dark Chocolate Assorted Truffles. This premium selection features Dark 45%, Dark 60% and Dark 70% chocolate truffles, each with an irresistibly smooth melting centre and delicate dark chocolate shell. Crafted by Lindt Master Chocolatiers, these luxurious truffles are perfect for sharing, gifting or enjoying as an indulgent chocolate treat.",
+          "v": true,
+          "image": "/brandimg/tesco/cup06.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/330771258",
+          "specs": [
+            [
+              "Pack size",
+              "337G"
+            ],
+            [
+              "Price per unit",
+              "£35.61/kg"
+            ]
+          ]
+        },
+        {
+          "name": "Wonka Magic Hats 18 chocolates 174g",
+          "price": "£7.50",
+          "desc": "Milk, White & Dark Chocolate with Mixed Fillings, Assortment of Filled Milk (34.5%), Dark (9%) & White (9%) Chocolate Pralines. A refined collection of delicious hat-shaped chocolate pralines. Each magic hat is a journey into Wonka's world of wonder and imagination.",
+          "v": true,
+          "image": "/brandimg/tesco/cup07.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/330772851",
+          "specs": [
+            [
+              "Pack size",
+              "174G"
+            ],
+            [
+              "Price per unit",
+              "£43.10/kg"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Drinks",
+      "products": [
+        {
+          "name": "Pepsi Max No Sugar Cola Cans 8x330ml",
+          "price": "£4.19",
+          "desc": "Carbonated Low Calorie Cola Flavoured Soft Drink with Sweeteners.",
+          "v": true,
+          "image": "/brandimg/tesco/dri00.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/266829442",
+          "specs": [
+            [
+              "Pack size",
+              "2.64L"
+            ],
+            [
+              "Price per unit",
+              "£1.59/litre"
+            ]
+          ]
+        },
+        {
+          "name": "Oatly Barista Edition Oat Drink Long Life 1L",
+          "price": "£2.20",
+          "desc": "Foamable oat drink with added vitamins and minerals. The best oat drink for coffee experts and people who like to play one at home. We try not to overuse expressions like “super-premium,” but if you’re an oat drink and/or coffee connoisseur who strongly believes coffee should stay plant-based even when mixed with other beverages, this rich, creamy, and micro-foamable drink is the super-premium product we made to go with your super-premium lifestyle. It can be stored for a really long time.",
+          "v": true,
+          "image": "/brandimg/tesco/dri01.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/292990463",
+          "specs": [
+            [
+              "Pack size",
+              "1L"
+            ],
+            [
+              "Price per unit",
+              "£2.20/litre"
+            ]
+          ]
+        },
+        {
+          "name": "Tesco British Natural Mineral Water Still 12 x 500ml",
+          "price": "£2.50",
+          "desc": "Still natural mineral water. Naturally filtered through ancient rocks in Eden Valley. Naturally filtered through ancient rocks in Elmhurst. Still.",
+          "v": true,
+          "image": "/brandimg/tesco/dri02.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/322325711",
+          "specs": [
+            [
+              "Pack size",
+              "6000ML"
+            ],
+            [
+              "Price per unit",
+              "£0.42/litre"
+            ]
+          ]
+        },
+        {
+          "name": "Alpro Barista Cinnamon Flavour Oat Soya Drink 1L",
+          "price": "£2.30",
+          "desc": "Oat-soya drink, cinnamon roll flavour, with added calcium and vitamins B2, D2, UHT sterilised. A plant-based drink that brings the warm, spiced sweet flavour of a cinnamon roll straight to your cup. The best of both worlds: oat and soya, with the flavour already added for you. No syrups needed! Like all our Barista drinks, it's creamy, and made to perform brilliantly in coffee.",
+          "v": true,
+          "image": "/brandimg/tesco/dri03.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/390099136",
+          "specs": [
+            [
+              "Pack size",
+              "1L"
+            ],
+            [
+              "Price per unit",
+              "£2.30/litre"
+            ]
+          ]
+        },
+        {
+          "name": "Nestle Pure Life Still Spring Water Multipack 12x500ml",
+          "price": "£2.65",
+          "desc": "A future full of possibilities starts by drinking pure quality water now. Pure Life® Begins Now. Committed to Quality.",
+          "v": true,
+          "image": "/brandimg/tesco/dri04.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/259738623",
+          "specs": [
+            [
+              "Pack size",
+              "6000ML"
+            ],
+            [
+              "Price per unit",
+              "£0.44/litre"
+            ]
+          ]
+        },
+        {
+          "name": "The Estate Dairy Organic Unhomogenised Whole Milk 1L",
+          "price": "£3.00",
+          "desc": "The EST Dairy ORG Whole Milk 1L. Exceptional Dairy with the Respect it Deserves. Established in 2016, we are a B-Corp certified, family-owned dairy devoted to exceptional quality.",
+          "v": true,
+          "image": "/brandimg/tesco/dri05.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/390101227",
+          "specs": [
+            [
+              "Pack size",
+              "1L"
+            ],
+            [
+              "Price per unit",
+              "£3.00/litre"
+            ]
+          ]
+        },
+        {
+          "name": "Oatly Fibre Barista Edition Oat Drink 1L",
+          "price": "£2.40",
+          "desc": "Foamable oat drink, with added fibre, vitamins and minerals. If you’re looking to increase your dietary fibre intake, the fibre barista edition contains 20 grams per litre, or 5 grams per serving of 250 milliliters. An easy way to get more fibre without making any changes in your lifestyle. Here's some great fibre content for your afternoon coffee break.",
+          "v": true,
+          "image": "/brandimg/tesco/dri06.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/390093382",
+          "specs": [
+            [
+              "Pack size",
+              "1L"
+            ],
+            [
+              "Price per unit",
+              "£2.40/litre"
+            ]
+          ]
+        },
+        {
+          "name": "PerfectTed Banana Bread Matcha Latte 250ml",
+          "price": "£2.20",
+          "desc": "Flavoured Oat Drink with Matcha Green Tea and Sweetener. Two of our favourite things, banana bread and matcha - a matcha made in heaven. Love, Sophia & Cinzia.",
+          "v": true,
+          "image": "/brandimg/tesco/dri07.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/330778420",
+          "specs": [
+            [
+              "Pack size",
+              "250ML"
+            ],
+            [
+              "Price per unit",
+              "£8.80/litre"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Household",
+      "products": [
+        {
+          "name": "Cushelle Seriously Clean Tubeless Toilet Roll 12 Rolls",
+          "price": "£11.85",
+          "desc": "Average 270 sheets per roll. *50% more sheets than Cushelle Seriously Clean standard rolls.​. 2ply tissue.",
+          "v": true,
+          "image": "/brandimg/tesco/hou00.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/330743677",
+          "specs": [
+            [
+              "Pack size",
+              "3240SHT"
+            ],
+            [
+              "Price per unit",
+              "£0.37/100sht"
+            ]
+          ]
+        },
+        {
+          "name": "Andrex Ultimate Quilts Toilet Tissue 16 Standard Rolls",
+          "price": "£11.50",
+          "desc": "Ultimate Quilts is our softest and most comforting for skin. Dermatologically tested, our thick, super soft sheets have a unique Air Pocket™ texture. To feel even fresher, pair with Andrex® Hygiene Wipes.",
+          "v": true,
+          "image": "/brandimg/tesco/hou01.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/311780061",
+          "specs": [
+            [
+              "Pack size",
+              "2480SHT"
+            ],
+            [
+              "Price per unit",
+              "£0.46/100sht"
+            ]
+          ]
+        },
+        {
+          "name": "Tesco Luxury Soft White Toilet Tissue 16 Long Rolls",
+          "price": "£8.00",
+          "desc": "For softness and strength every time.",
+          "v": true,
+          "image": "/brandimg/tesco/hou02.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/320987932",
+          "specs": [
+            [
+              "Price per unit",
+              "£0.15/100sht"
+            ]
+          ]
+        },
+        {
+          "name": "Regina Blitz Kitchen Roll 140 Supersized Sheets 2 Roll",
+          "price": "£4.75",
+          "desc": "Triple Layered Strength. Super-Sized Sheets. Don't Just Clean It, Blitz It!.",
+          "v": true,
+          "image": "/brandimg/tesco/hou03.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/262374000",
+          "specs": [
+            [
+              "Pack size",
+              "140SHT"
+            ],
+            [
+              "Price per unit",
+              "£3.39/100sht"
+            ]
+          ]
+        },
+        {
+          "name": "Tesco Kitchen Towel 4 Roll",
+          "price": "£4.00",
+          "desc": "Tesco Kitchen Towel 4 rolls. strong & absorbent for everyday cleaning 400 sheets per pack 4 rolls. Kitchen towel - 4 rolls. Tesco kitchen towels have been developed to be strong and absorbent enough for your everyday household needs. From cleaning surfaces to mopping up spills; Tesco kitchen towels are the simple and hygienic solution for a variety of household tasks and chores.",
+          "v": true,
+          "image": "/brandimg/tesco/hou04.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/305965105",
+          "specs": [
+            [
+              "Price per unit",
+              "£1.00/100sht"
+            ]
+          ]
+        },
+        {
+          "name": "Andrex Family Soft Toilet Tissue Standard 24 Rolls",
+          "price": "£11.75",
+          "desc": "Embossed with Puppies on every sheet. To feel even fresher, pair with Andrex® Hygiene Wipes. For a pure & gentle clean.",
+          "v": true,
+          "image": "/brandimg/tesco/hou05.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/302321901",
+          "specs": [
+            [
+              "Pack size",
+              "4080SHT"
+            ],
+            [
+              "Price per unit",
+              "£0.29/100sht"
+            ]
+          ]
+        },
+        {
+          "name": "Tesco Tie Top Refuse Sacks 20PK 75L",
+          "price": "£3.25",
+          "desc": "Tesco 20 Tie Top Refuse Sacks 75L. 75L 20PK Minimum 85% recycled content. Including tie top. Made with a minimum of 85% recycled plastic, of which 10% is soft plastic collected from our Tesco stores (such as old carrier bags and cleaned packaging).",
+          "v": true,
+          "image": "/brandimg/tesco/hou06.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/321531071",
+          "specs": [
+            [
+              "Price per unit",
+              "£0.16/each"
+            ]
+          ]
+        },
+        {
+          "name": "Andrex Family Soft Toilet Tissue 9 Rolls",
+          "price": "£4.95",
+          "desc": "For a pure & gentle clean. Embossed with Puppies on every sheet. To feel even fresher, pair with Andrex® Hygiene Wipes.",
+          "v": true,
+          "image": "/brandimg/tesco/hou07.webp",
+          "url": "https://www.tesco.com/shop/en-GB/products/302320948",
+          "specs": [
+            [
+              "Pack size",
+              "1530SHT"
+            ],
+            [
+              "Price per unit",
+              "£0.32/100sht"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Welwyn Garden City",
+      "London",
+      "Manchester",
+      "Glasgow"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Tesco",
+      "address": "Welwyn Garden City, England",
+      "detail": "Tesco Stores Limited"
+    }
+  ],
+  "about": {
+    "title": "About Tesco",
+    "body": "As a leading multinational retailer, with more than 330,000 colleagues, we aim to serve customers every day with affordable, healthy and sustainable food, to help them enjoy a better quality of life and an easier way of living. Our history: from market stall to UK's biggest supermarket."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, GBP prices, descriptions and photos",
+        "url": "https://www.tesco.com/shop/en-GB/browse/groceries-and-essentials/bakery/all (plus fresh-food/fresh-fruit, food-cupboard, drinks, household)"
+      },
+      {
+        "what": "Colours and font (read from the site's computed styles)",
+        "url": "https://www.tesco.com/ (computed styles, hex): #00539f (links, buttons, header strip), #e81c2d (logo), text #333333, font Tesco Modern 400 and 700"
+      },
+      {
+        "what": "About text",
+        "url": "https://www.tescoplc.com/about"
+      }
+    ],
+    "missing": [
+      "Font: Tesco Modern (400, 700) is Tesco's proprietary typeface, so its files are not shipped; Figtree is the closest open match, named after it in the font stack. Site nav items My Favourites, Special Offers, Tesco Clubcard, F&F Clothing and Marketplace have no screen here and are omitted. The hero subtitle is left empty because the live site has none."
+    ]
+  },
+  "nav": [
+    {
+      "label": "Groceries & Essentials",
+      "go": "shop"
+    },
+    {
+      "label": "About Tesco",
+      "go": "about"
+    }
+  ]
+}

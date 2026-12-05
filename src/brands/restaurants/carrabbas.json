@@ -1,0 +1,1250 @@
+{
+ "id": "carrabbas",
+ "domain": "restaurants",
+ "name": "Carrabba's Italian Grill",
+ "country": "US",
+ "site": "https://www.carrabbas.com/",
+ "blurb": "Carrabba's Italian Grill: Italian-American grill - chicken Bryan, pasta and wood-grilled dishes.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the realmenuprices.com Carrabba's page (October 2026 capture), loaded 1 Dec 2026; prices stay in the data and vary by location.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#232222",
+  "mute": "#5f5d5b",
+  "line": "#e6e2dd",
+  "card": "#ffffff",
+  "accent": "#8c1d18",
+  "accentFg": "#ffffff",
+  "navBg": "#232222",
+  "navInk": "#ffffff",
+  "heroBg": "#232222",
+  "heroInk": "#ffffff",
+  "radius": "6px",
+  "font": "serif",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "CARRABBA'S ITALIAN GRILL"
+ },
+ "hero": {
+  "headline": "Italian-American grill - chicken Bryan, pasta and wood-grilled dishes",
+  "sub": "Full menu with prices.",
+  "cta": "Order now",
+  "cta2": "See the menu"
+ },
+ "categories": [
+  {
+   "title": "Menu",
+   "items": [
+    {
+     "name": "Calamari",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasonal Chicken, Bacon And Sundried Tomato Flatbread",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasonal Meatball And Ricotta Flatbread",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mozzarella Marinara",
+     "price": "$9.20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Zucchini Fritte",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cozze In Bianco",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tomatoes Caprese",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Arancini",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp Diavolo",
+     "price": "$8.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasonal Bruschette Paolo",
+     "price": "$7.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasonal Brick Oven Baked Fontina Bruschette",
+     "price": "$7.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Antipasti Plate",
+     "price": "$11.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Calamari",
+     "price": "$9.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasonal Bruschette Paolo",
+     "price": "$7.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Arancini",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tomatoes Caprese",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Zucchini Fritte",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cozze In Bianco",
+     "price": "$9.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Roman-Style Pizze",
+   "items": [
+    {
+     "name": "Chicken Bryan",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Margherita",
+     "price": "$10.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Quattro Formaggi",
+     "price": "$10.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carnevale",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Create Your Own",
+     "price": "$12.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Zuppe E Insalate",
+   "items": [
+    {
+     "name": "Soup Of The Day",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mama Mandola's Sicilian Chicken Soup",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Minestrone",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Johnny Rocco Salad",
+     "price": "$15.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasonal Parmesan Crusted Chicken Salad",
+     "price": "$13.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Side Salads",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Caesar Salad",
+   "items": [
+    {
+     "name": "Caesar Salad",
+     "price": "$12.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caesar Salad",
+     "price": "$14.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Pollo",
+   "items": [
+    {
+     "name": "Chicken Bryan",
+     "price": "$17.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pollo La Scala",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Marsala",
+     "price": "$15.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pollo Sorrento",
+     "price": "$15.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pollo Rosa Maria",
+     "price": "$15.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wood-Grilled Chicken",
+     "price": "$12.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Carne",
+   "items": [
+    {
+     "name": "Sirloin Marsala",
+     "price": "$16.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Tuscan Skewers",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Filet Fiorentina",
+     "price": "$24.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Filet Fiorentina",
+     "price": "$27.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Filet Fiorentina",
+     "price": "$28.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Veal Marsala",
+     "price": "$18.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Prosciutto-Wrapped Pork Tenderloin",
+     "price": "$13.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pork Chop Marsala",
+     "price": "$16.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pork Chop Marsala",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Frutti Di Mare",
+   "items": [
+    {
+     "name": "Spiedino Di Mare",
+     "price": "$18.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tilapia Nocciola",
+     "price": "$16.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mahi Wulfe",
+     "price": "$19.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wood-Grilled Salmon",
+     "price": "$18.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp Risotto",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Al Forno",
+   "items": [
+    {
+     "name": "Chicken Parmesan",
+     "price": "$15.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lasagne",
+     "price": "$14.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lobster Mac & Cheese",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baked Ravioli Parmesan",
+     "price": "$12.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Signature Combinations",
+   "items": [
+    {
+     "name": "The Johnny",
+     "price": "$20.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Damian",
+     "price": "$21.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Trio",
+     "price": "$21.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carrabbas Italian Classics",
+     "price": "$18.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Pasta",
+   "items": [
+    {
+     "name": "Fettuccine Carrabba",
+     "price": "$14.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lobster Ravioli",
+     "price": "$17.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fettuccine Weesie",
+     "price": "$15.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp And Scallop Linguine Alla Vodka",
+     "price": "$15.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Conchiglie Ai Formaggi",
+     "price": "$11.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Conchiglie Ai Formaggi",
+     "price": "$14.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rigatoni Martino",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spaghetti",
+     "price": "$11.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spaghetti",
+     "price": "$13.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spaghetti",
+     "price": "$14.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tag Pic Pac",
+     "price": "$11.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tag Pic Pac",
+     "price": "$14.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tag Pic Pac",
+     "price": "$15.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mezzaluna",
+     "price": "$13.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fettuccine Weesie",
+     "price": "$11.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lasagne",
+     "price": "$8.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fettuccine Carrabba",
+     "price": "$10.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Quattro Formaggi Ravioli",
+     "price": "$9.20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tag Pic Pac",
+     "price": "$7.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tag Pic Pac",
+     "price": "$10.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tag Pic Pac",
+     "price": "$12.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spaghetti",
+     "price": "$7.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spaghetti",
+     "price": "$9.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spaghetti",
+     "price": "$9.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mezzaluna",
+     "price": "$9.20",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "The Carrabbas Signature",
+   "items": [
+    {
+     "name": "Housemade Limoncello",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Limoncello Gimlet",
+     "price": "$7.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Raspberry Limoncello Drop",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Contorni",
+   "items": [
+    {
+     "name": "Garlic Mashed Potatoes",
+     "price": "$3.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Vegetable Of The Day",
+     "price": "$3.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cavatappi Amatriciana",
+     "price": "$3.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fettuccine Alfredo",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Dolci",
+   "items": [
+    {
+     "name": "Dessert Rosa",
+     "price": "$7.20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sogno Di Cioccolata \"Chocolate Dream\"",
+     "price": "$7.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mini Cannoli",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "John Cole",
+     "price": "$7.20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Panna Cotta",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tiramisú",
+     "price": "$7.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Signature Dessert Trio",
+     "price": "$9.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sogno Di Cioccolata \"Chocolate Dream\"",
+     "price": "$7.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "John Cole",
+     "price": "$6.70",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mini Cannoli",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cannoli & & Cappuccino To-Go!",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Razzamatini",
+   "items": [
+    {
+     "name": "Toast Of Tuscany",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chianti Kiss",
+     "price": "$6.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Italian Sandwiches",
+   "items": [
+    {
+     "name": "Chicken Parmesan",
+     "price": "$9.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak",
+     "price": "$11.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Bryan",
+     "price": "$9.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caprese",
+     "price": "$7.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caprese",
+     "price": "$9.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Meatball",
+     "price": "$8.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Lunch Combinations",
+   "items": [
+    {
+     "name": "Soup & Salad",
+     "price": "$7.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "1/2 Italian Sandwich & Soup Or Salad",
+     "price": "$8.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Zuppe E Insalate & Housemade Soups And Salads",
+   "items": [
+    {
+     "name": "Soup Of The Day",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mama Mandolas Sicilian Chicken Soup",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Minestrone",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Side Salads",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Caesar Salad",
+   "items": [
+    {
+     "name": "Caesar Salad",
+     "price": "$10.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caesar Salad",
+     "price": "$12.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasonal Parmesan Crusted Chicken Salad",
+     "price": "$11.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Johnny Rocco Salad",
+     "price": "$14.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mediterranean Salad",
+     "price": "$14.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp, Orzo & Arugula Salad",
+     "price": "$12.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tuscan Strawberry Salad",
+     "price": "$11.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Chicken, Steak And Seafood",
+   "items": [
+    {
+     "name": "Chicken Parmesan",
+     "price": "$12.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Bryan",
+     "price": "$12.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wood-Grilled Salmon",
+     "price": "$15.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Marsala",
+     "price": "$12.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wood-Grilled Mahi",
+     "price": "$15.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wood-Grilled Chicken",
+     "price": "$9.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sirloin Marsala",
+     "price": "$14.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Appetizer",
+   "items": [
+    {
+     "name": "Crab Cakes",
+     "price": "$9.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Entrées",
+   "items": [
+    {
+     "name": "Prosciutto-Wrapped Pork Tenderloin",
+     "price": "$13.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pollo Al Prosecco",
+     "price": "$17.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chianti-Glazed Cedar Plank Salmon",
+     "price": "$19.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Champagne Shrimp & Scallop Linguine",
+     "price": "$14.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Marsala",
+     "price": "$17.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sirloin Marsala With Crab Cake",
+     "price": "$21.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Dessert",
+   "items": [
+    {
+     "name": "Tiramisú",
+     "price": "$7.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sparkling",
+   "items": [
+    {
+     "name": "Rosa Regale",
+     "price": "$8.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spumante",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Prosecco",
+     "price": "$8.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "White - Light-Bodied, Slightly Sweet And Crisp",
+   "items": [
+    {
+     "name": "White Zinfandel",
+     "price": "$6.70",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "White Zinfandel",
+     "price": "$6.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Moscato",
+     "price": "$7.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Riesling",
+     "price": "$8.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pinot Grigio",
+     "price": "$8.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pinot Grigio",
+     "price": "$9.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pinot Grigio",
+     "price": "$11.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sauvignon Blanc",
+     "price": "$8.90",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "White - Medium-Bodied, Soft And Smooth",
+   "items": [
+    {
+     "name": "Chardonnay, Cavit Oak Zero",
+     "price": "$8.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chardonnay, Copper Ridge",
+     "price": "$6.70",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chardonnay, Kendall-Jackson",
+     "price": "$10.20",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "White - Full-Bodied And Flavorful",
+   "items": [
+    {
+     "name": "Chardonnay",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Red - Light-Bodied And Fruity",
+   "items": [
+    {
+     "name": "Roscato",
+     "price": "$7.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sangiovese",
+     "price": "$8.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pinot Noir, Estancia Pinnacles",
+     "price": "$10.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pinot Noir, Francis Coppola",
+     "price": "$10.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pinot Noir, Bogle",
+     "price": "$8.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Merlot",
+     "price": "$7.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Red - Medium-Bodied, Soft And Savory",
+   "items": [
+    {
+     "name": "Cabernet Sauvignon",
+     "price": "$6.70",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Merlot",
+     "price": "$8.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chianti",
+     "price": "$8.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Super Tuscan",
+     "price": "$10.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chianti Riserva",
+     "price": "$9.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Merlot",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Zinfandel, Ravenswood",
+     "price": "$8.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Red - Full-Bodied And Robust",
+   "items": [
+    {
+     "name": "Claret",
+     "price": "$10.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chianti Classico Riserva",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cabernet Sauvignon, J. Lohr \"Seven Oaks\"",
+     "price": "$10.20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cabernet Sauvignon, Folie À Deux",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Malbec",
+     "price": "$8.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Malbec, Pascual Toso Reserve",
+     "price": "$11.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Super Tuscan",
+     "price": "$11.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Carrabba's Italian Grill",
+   "address": "See the brand site for restaurants",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Carrabba's Italian Grill is a restaurant chain serving the menu listed below."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (October 2026)",
+    "url": "https://realmenuprices.com/carrabbas-menu-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.carrabbas.com/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (site palette used)"
+  ]
+ }
+}

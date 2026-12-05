@@ -1,0 +1,1887 @@
+{
+ "id": "autoscout24",
+ "family": "mobility",
+ "domain": "autos",
+ "mode": "buy",
+ "name": "AutoScout24",
+ "country": "Europe",
+ "site": "https://www.autoscout24.com/",
+ "blurb": "Pan-European online car market.",
+ "verified": "partial",
+ "note": "Listings read from the public /lst/<make> pages (the robots-disallowed /lst? query paths are not used). Title, price, vehicle details and photos as the site shows them. Logo: the site's own inverse logo file, unedited, on its dark header. Colours and the system-ui font stack read from computed styles. Hero headline and nav labels are the site's own. Save / Enquire wording is generic UI wording, not verified.",
+ "theme": {
+  "bg": "#f4f4f4",
+  "ink": "#333333",
+  "mute": "#666666",
+  "line": "#dddddd",
+  "card": "#ffffff",
+  "accent": "#028484",
+  "accentFg": "#ffffff",
+  "navBg": "#1e2832",
+  "navInk": "#ffffff",
+  "heroBg": "#f4f4f4",
+  "heroInk": "#333333",
+  "radius": "8px",
+  "font": "system-ui",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+ },
+ "logo": {
+  "text": "AutoScout24",
+  "image": "/brandlogos/autoscout24.svg"
+ },
+ "nav": [
+  {
+   "label": "Used and New Cars",
+   "go": "browse",
+   "cat": 0
+  }
+ ],
+ "hero": {
+  "headline": "Find used vehicles and new vehicles",
+  "sub": "Welcome to AutoScout24 - the largest pan-European online car market",
+  "cta": "Search cars",
+  "cta2": "Contact a seller"
+ },
+ "search": {
+  "title": "Find used cars at AutoScout24",
+  "cta": "Show cars",
+  "chipsLabel": "Make"
+ },
+ "filters": [
+  {
+   "label": "Diesel",
+   "match": "Diesel"
+  },
+  {
+   "label": "Petrol",
+   "match": "Petrol"
+  },
+  {
+   "label": "Electric",
+   "match": "Electric"
+  },
+  {
+   "label": "Automatic",
+   "match": "Automatic"
+  },
+  {
+   "label": "Manual",
+   "match": "Manual"
+  }
+ ],
+ "departments": [
+  {
+   "title": "BMW",
+   "sub": "Used cars",
+   "items": [
+    {
+     "name": "BMW 318",
+     "sub": "318d Gran Turismo 318 d",
+     "price": "€7,250",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "153,886 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "04/2014"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Diesel"
+      },
+      {
+       "label": "Power",
+       "value": "105 kW (143 hp)"
+      },
+      {
+       "label": "Location",
+       "value": "3071 Erps-Kwerps, BE"
+      },
+      {
+       "label": "Seller",
+       "value": "D.B.I USED CARS"
+      }
+     ],
+     "image": "/brandimg/autoscout24/01-bmw-318.webp",
+     "images": [
+      "/brandimg/autoscout24/01-bmw-318.webp",
+      "/brandimg/autoscout24/01-bmw-318-1.webp",
+      "/brandimg/autoscout24/01-bmw-318-2.webp"
+     ],
+     "tags": [
+      "Diesel",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "BMW 118",
+     "sub": "118d d Limousine *SCHECKHEFT/SHZ/PDC*",
+     "price": "€2,299",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "266,692 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "09/2009"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Diesel"
+      },
+      {
+       "label": "Power",
+       "value": "105 kW (143 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "5.3 l/100 km (comb.)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "141 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "30916 Isernhagen, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "Automobile A7"
+      }
+     ],
+     "image": "/brandimg/autoscout24/02-bmw-118.webp",
+     "images": [
+      "/brandimg/autoscout24/02-bmw-118.webp",
+      "/brandimg/autoscout24/02-bmw-118-1.webp",
+      "/brandimg/autoscout24/02-bmw-118-2.webp"
+     ],
+     "tags": [
+      "Diesel",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "BMW 328",
+     "sub": "328i 3-serie 328i Executive Sedan 2012 NL Auto",
+     "price": "€6,950",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "228,317 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "05/2012"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "180 kW (245 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "- (l/100 km)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "149 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "7961 EA RUINERWOLD, NL"
+      },
+      {
+       "label": "Seller",
+       "value": "Autobedrijf Huisman De Graaf"
+      }
+     ],
+     "image": "/brandimg/autoscout24/03-bmw-328.webp",
+     "images": [
+      "/brandimg/autoscout24/03-bmw-328.webp",
+      "/brandimg/autoscout24/03-bmw-328-1.webp",
+      "/brandimg/autoscout24/03-bmw-328-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "BMW X2",
+     "sub": "sDrive18i 1.5iA sDrive18 *FULL LED*AUTO*GPS*CLIM*BLUETOOTH*GARANTIE 12 MOIS",
+     "price": "€13,990",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "100,000 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "06/2018"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "100 kW (136 hp)"
+      },
+      {
+       "label": "Location",
+       "value": "5660 Couvin, BE"
+      },
+      {
+       "label": "Seller",
+       "value": "PCS AUTOMOBILES"
+      }
+     ],
+     "image": "/brandimg/autoscout24/04-bmw-x2.webp",
+     "images": [
+      "/brandimg/autoscout24/04-bmw-x2.webp",
+      "/brandimg/autoscout24/04-bmw-x2-1.webp",
+      "/brandimg/autoscout24/04-bmw-x2-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Automatic"
+     ],
+     "v": true
+    },
+    {
+     "name": "BMW X1",
+     "sub": "sDrive18i sDrive18i Executive 150PK Trekhaak Navigatie LMV C",
+     "price": "€6,499",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "176,323 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "06/2011"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "110 kW (150 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "- (l/100 km)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "191 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "8531 WB LEMMER, NL"
+      },
+      {
+       "label": "Seller",
+       "value": "A6.nl"
+      }
+     ],
+     "image": "/brandimg/autoscout24/05-bmw-x1.webp",
+     "images": [
+      "/brandimg/autoscout24/05-bmw-x1.webp",
+      "/brandimg/autoscout24/05-bmw-x1-1.webp",
+      "/brandimg/autoscout24/05-bmw-x1-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "BMW 318",
+     "sub": "318d d  *Sportline*LED*Navi*Sitzh*TÜV*",
+     "price": "€8,999",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "170,889 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "07/2016"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Diesel"
+      },
+      {
+       "label": "Power",
+       "value": "110 kW (150 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "4.3 l/100 km (comb.)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "113 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "85276 Pfaffenhofen an der Ilm, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "MYAUTOCENTER OHG"
+      }
+     ],
+     "image": "/brandimg/autoscout24/06-bmw-318.webp",
+     "images": [
+      "/brandimg/autoscout24/06-bmw-318.webp",
+      "/brandimg/autoscout24/06-bmw-318-1.webp",
+      "/brandimg/autoscout24/06-bmw-318-2.webp"
+     ],
+     "tags": [
+      "Diesel",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "BMW 320",
+     "sub": "320 3-serie Coupé 320i M Sport|Harman Kardon|Navi|Leer",
+     "price": "€8,950",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "183,637 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "07/2011"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "120 kW (163 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "- (l/100 km)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "159 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "2872 ZR Schoonhoven, NL"
+      },
+      {
+       "label": "Seller",
+       "value": "Benschop Automotive"
+      }
+     ],
+     "image": "/brandimg/autoscout24/07-bmw-320.webp",
+     "images": [
+      "/brandimg/autoscout24/07-bmw-320.webp",
+      "/brandimg/autoscout24/07-bmw-320-1.webp",
+      "/brandimg/autoscout24/07-bmw-320-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Automatic"
+     ],
+     "v": true
+    },
+    {
+     "name": "BMW X2",
+     "sub": "sDrive20i sDrive 20 i Advantage BusiPaket RFK PDC AHK",
+     "price": "€16,950",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "108,924 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "07/2020"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "141 kW (192 hp)"
+      },
+      {
+       "label": "Location",
+       "value": "67663 Kaiserslautern, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "VHG Rittersbacher GmbH"
+      }
+     ],
+     "image": "/brandimg/autoscout24/08-bmw-x2.webp",
+     "images": [
+      "/brandimg/autoscout24/08-bmw-x2.webp",
+      "/brandimg/autoscout24/08-bmw-x2-1.webp",
+      "/brandimg/autoscout24/08-bmw-x2-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Automatic"
+     ],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Audi",
+   "sub": "Used cars",
+   "items": [
+    {
+     "name": "Audi A5",
+     "sub": "2.0 TFSI Coupe 2.0 TFSI*AUTOMATIK*LEDER*Sportsitze*",
+     "price": "€3,790",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "213,900 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "11/2009"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "132 kW (179 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "7.1 l/100 km (comb.)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "167 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "72072 Tübingen, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "Autoforum Tübingen GmbH"
+      }
+     ],
+     "image": "/brandimg/autoscout24/09-audi-a5.webp",
+     "images": [
+      "/brandimg/autoscout24/09-audi-a5.webp",
+      "/brandimg/autoscout24/09-audi-a5-1.webp",
+      "/brandimg/autoscout24/09-audi-a5-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Automatic"
+     ],
+     "v": true
+    },
+    {
+     "name": "Audi A1",
+     "sub": "1.0 TFSI Sportback 1.0 TFSI 95PK S-Line•Airco•Cruise",
+     "price": "€5,995",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "237,674 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "01/2017"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "70 kW (95 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "- (l/100 km)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "97 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "7021 BZ ZELHEM, NL"
+      },
+      {
+       "label": "Seller",
+       "value": "AMV Wenting"
+      }
+     ],
+     "image": "/brandimg/autoscout24/10-audi-a1.webp",
+     "images": [
+      "/brandimg/autoscout24/10-audi-a1.webp",
+      "/brandimg/autoscout24/10-audi-a1-1.webp",
+      "/brandimg/autoscout24/10-audi-a1-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "Audi A6",
+     "sub": "2.0 TDI 2.0 TDI S-Line  ultra, HU/AU 02.2028 Memory",
+     "price": "€10,490",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "167,100 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "10/2014"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Diesel"
+      },
+      {
+       "label": "Power",
+       "value": "140 kW (190 hp)"
+      },
+      {
+       "label": "Location",
+       "value": "35236 Breidenbach, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "ACI GmbH"
+      }
+     ],
+     "image": "/brandimg/autoscout24/11-audi-a6.webp",
+     "images": [
+      "/brandimg/autoscout24/11-audi-a6.webp",
+      "/brandimg/autoscout24/11-audi-a6-1.webp",
+      "/brandimg/autoscout24/11-audi-a6-2.webp"
+     ],
+     "tags": [
+      "Diesel",
+      "Automatic"
+     ],
+     "v": true
+    },
+    {
+     "name": "Audi A3",
+     "sub": "1.2 TFSI #A3 #Cabriolet 1,2 #TFSI #Attraction #Leder #Sitzheizung #PDC #AKUSTIKVERDECK #Komfortausstattung",
+     "price": "€4,690",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "208,040 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "05/2011"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "77 kW (105 hp)"
+      },
+      {
+       "label": "Location",
+       "value": "50739 Köln, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "Star Automobile GmbH & Co. KG"
+      }
+     ],
+     "image": "/brandimg/autoscout24/12-audi-a3.webp",
+     "images": [
+      "/brandimg/autoscout24/12-audi-a3.webp",
+      "/brandimg/autoscout24/12-audi-a3-1.webp",
+      "/brandimg/autoscout24/12-audi-a3-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "Audi A4",
+     "sub": "40 TDI A4  Avant 40 2.0 tdi quattro 190cv s-tronic",
+     "price": "€8,700",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "280,000 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "02/2016"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Diesel"
+      },
+      {
+       "label": "Power",
+       "value": "140 kW (190 hp)"
+      },
+      {
+       "label": "Location",
+       "value": "20055 Vimodrone - MI, IT"
+      },
+      {
+       "label": "Seller",
+       "value": "Rossi Garage Srls"
+      }
+     ],
+     "image": "/brandimg/autoscout24/13-audi-a4.webp",
+     "images": [
+      "/brandimg/autoscout24/13-audi-a4.webp",
+      "/brandimg/autoscout24/13-audi-a4-1.webp",
+      "/brandimg/autoscout24/13-audi-a4-2.webp"
+     ],
+     "tags": [
+      "Diesel",
+      "Automatic"
+     ],
+     "v": true
+    },
+    {
+     "name": "Audi A4",
+     "sub": "2.0 2.0 Pro Line Business CLIMA RIJDT GOED NAP APK 3-2",
+     "price": "€1,195",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "325,724 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "08/2005"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "96 kW (131 hp)"
+      },
+      {
+       "label": "Location",
+       "value": "3076 JA ROTTERDAM, NL"
+      },
+      {
+       "label": "Seller",
+       "value": "Ed-Kar Import en Export"
+      }
+     ],
+     "image": "/brandimg/autoscout24/14-audi-a4.webp",
+     "images": [
+      "/brandimg/autoscout24/14-audi-a4.webp",
+      "/brandimg/autoscout24/14-audi-a4-1.webp",
+      "/brandimg/autoscout24/14-audi-a4-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "Audi A3",
+     "sub": "1.0 TFSI Sportback 1.0 TFSI Sport Lease Edition. 100 % onde",
+     "price": "€11,999",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "118,946 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "08/2018"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "85 kW (116 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "- (l/100 km)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "107 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "7954 GD ROUVEEN, NL"
+      },
+      {
+       "label": "Seller",
+       "value": "Van der Veen auto's"
+      }
+     ],
+     "image": "/brandimg/autoscout24/15-audi-a3.webp",
+     "images": [
+      "/brandimg/autoscout24/15-audi-a3.webp",
+      "/brandimg/autoscout24/15-audi-a3-1.webp",
+      "/brandimg/autoscout24/15-audi-a3-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "Audi A5",
+     "sub": "1.8 TFSI Sportback 1.8 TFSI Pro Line|LED|FACELIFT|NL AUTO|N",
+     "price": "€7,745",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "238,876 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "11/2012"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "125 kW (170 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "- (l/100 km)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "136 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "4264 KK VEEN, NL"
+      },
+      {
+       "label": "Seller",
+       "value": "Autowijs B.V."
+      }
+     ],
+     "image": "/brandimg/autoscout24/16-audi-a5.webp",
+     "images": [
+      "/brandimg/autoscout24/16-audi-a5.webp",
+      "/brandimg/autoscout24/16-audi-a5-1.webp",
+      "/brandimg/autoscout24/16-audi-a5-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Manual"
+     ],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Volkswagen",
+   "sub": "Used cars",
+   "items": [
+    {
+     "name": "Volkswagen Passat Variant",
+     "sub": "1.6 TDI 1.6 TDI Highline Business R Automaat",
+     "price": "€6,999",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "274,265 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "06/2019"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Diesel"
+      },
+      {
+       "label": "Power",
+       "value": "88 kW (120 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "- (l/100 km)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "112 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "1506 SZ ZAANDAM, NL"
+      },
+      {
+       "label": "Seller",
+       "value": "Autohuys Jager B.V."
+      }
+     ],
+     "image": "/brandimg/autoscout24/17-volkswagen-passat-varian.webp",
+     "images": [
+      "/brandimg/autoscout24/17-volkswagen-passat-varian.webp",
+      "/brandimg/autoscout24/17-volkswagen-passat-varian-1.webp",
+      "/brandimg/autoscout24/17-volkswagen-passat-varian-2.webp"
+     ],
+     "tags": [
+      "Diesel",
+      "Automatic"
+     ],
+     "v": true
+    },
+    {
+     "name": "Volkswagen Golf Variant",
+     "sub": "1.2 TSI 1.2 TSI Highline BlueMotion|PANO|NAVI|LM-VELG|",
+     "price": "€3,435",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "195,427 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "12/2011"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "77 kW (105 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "- (l/100 km)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "136 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "4264 KK VEEN, NL"
+      },
+      {
+       "label": "Seller",
+       "value": "Autowijs B.V."
+      }
+     ],
+     "image": "/brandimg/autoscout24/18-volkswagen-golf-variant.webp",
+     "images": [
+      "/brandimg/autoscout24/18-volkswagen-golf-variant.webp",
+      "/brandimg/autoscout24/18-volkswagen-golf-variant-1.webp",
+      "/brandimg/autoscout24/18-volkswagen-golf-variant-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "Volkswagen Polo",
+     "sub": "1.2 Polo 1.2i Trendline/Véhicule vendu en l’état.",
+     "price": "€1,990",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "232,000 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "07/2012"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "44 kW (60 hp)"
+      },
+      {
+       "label": "Location",
+       "value": "1020 Bruxelles, BE"
+      },
+      {
+       "label": "Seller",
+       "value": "Transakauto Bruxelles"
+      }
+     ],
+     "image": "/brandimg/autoscout24/19-volkswagen-polo.webp",
+     "images": [
+      "/brandimg/autoscout24/19-volkswagen-polo.webp",
+      "/brandimg/autoscout24/19-volkswagen-polo-1.webp",
+      "/brandimg/autoscout24/19-volkswagen-polo-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "Volkswagen Polo",
+     "sub": "1.4 1.4-16V Optive. Airco. Elek Pakket!",
+     "price": "€1,949",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "220,785 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "01/2007"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "60 kW (82 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "- (l/100 km)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "155 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "3771 AG BARNEVELD, NL"
+      },
+      {
+       "label": "Seller",
+       "value": "Auto Valk"
+      }
+     ],
+     "image": "/brandimg/autoscout24/20-volkswagen-polo.webp",
+     "images": [
+      "/brandimg/autoscout24/20-volkswagen-polo.webp",
+      "/brandimg/autoscout24/20-volkswagen-polo-1.webp",
+      "/brandimg/autoscout24/20-volkswagen-polo-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "Volkswagen Golf",
+     "sub": "1.4 TSI Golf 1.4 TSI Highline",
+     "price": "€4,500",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "137,000 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "06/2011"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "118 kW (160 hp)"
+      },
+      {
+       "label": "Location",
+       "value": "1930 Zaventem, BE"
+      },
+      {
+       "label": "Seller",
+       "value": "St-cars"
+      }
+     ],
+     "image": "/brandimg/autoscout24/21-volkswagen-golf.webp",
+     "images": [
+      "/brandimg/autoscout24/21-volkswagen-golf.webp",
+      "/brandimg/autoscout24/21-volkswagen-golf-1.webp",
+      "/brandimg/autoscout24/21-volkswagen-golf-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "Volkswagen Polo",
+     "sub": "1.4 1.4-16V Turijn / Airco / Elektrische Ramen / Parke",
+     "price": "€2,650",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "162,978 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "04/2006"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "55 kW (75 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "- (l/100 km)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "158 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "2231 GX Rijnsburg, NL"
+      },
+      {
+       "label": "Seller",
+       "value": "Billy Cars"
+      }
+     ],
+     "image": "/brandimg/autoscout24/22-volkswagen-polo.webp",
+     "images": [
+      "/brandimg/autoscout24/22-volkswagen-polo.webp",
+      "/brandimg/autoscout24/22-volkswagen-polo-1.webp",
+      "/brandimg/autoscout24/22-volkswagen-polo-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "Volkswagen Golf",
+     "sub": "1.4 TSI 1.4 TSI Highline l Pano l Bi-Xenon l Camera l Auto",
+     "price": "€7,949",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "289,674 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "04/2013"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "90 kW (122 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "- (l/100 km)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "116 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "5015 BA TILBURG, NL"
+      },
+      {
+       "label": "Seller",
+       "value": "Zwaard Auto's"
+      }
+     ],
+     "image": "/brandimg/autoscout24/23-volkswagen-golf.webp",
+     "images": [
+      "/brandimg/autoscout24/23-volkswagen-golf.webp",
+      "/brandimg/autoscout24/23-volkswagen-golf-1.webp",
+      "/brandimg/autoscout24/23-volkswagen-golf-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Automatic"
+     ],
+     "v": true
+    },
+    {
+     "name": "Volkswagen Passat Variant",
+     "sub": "2.0 TDI 2.0 TDI Comfortline AHK NAV KLIMA",
+     "price": "€4,870",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "202,100 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "11/2012"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Diesel"
+      },
+      {
+       "label": "Power",
+       "value": "103 kW (140 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "4.6 l/100 km (comb.)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "120 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "89407 Dillingen, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "Dillinger Automarkt"
+      }
+     ],
+     "image": "/brandimg/autoscout24/24-volkswagen-passat-varian.webp",
+     "images": [
+      "/brandimg/autoscout24/24-volkswagen-passat-varian.webp",
+      "/brandimg/autoscout24/24-volkswagen-passat-varian-1.webp",
+      "/brandimg/autoscout24/24-volkswagen-passat-varian-2.webp"
+     ],
+     "tags": [
+      "Diesel",
+      "Manual"
+     ],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Mercedes-Benz",
+   "sub": "Used cars",
+   "items": [
+    {
+     "name": "Mercedes-Benz E 220",
+     "sub": "E 220 CDI  T BlueEfficiency*AHK*Bi-Xenon*S.Dach*",
+     "price": "€6,950",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "239,652 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "07/2012"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Diesel"
+      },
+      {
+       "label": "Power",
+       "value": "125 kW (170 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "5.8 l/100 km (comb.)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "- (g/km)"
+      },
+      {
+       "label": "Location",
+       "value": "12357 Berlin, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "Autohaus Maletzki GmbH"
+      }
+     ],
+     "image": "/brandimg/autoscout24/25-mercedes-benz-e-220.webp",
+     "images": [
+      "/brandimg/autoscout24/25-mercedes-benz-e-220.webp",
+      "/brandimg/autoscout24/25-mercedes-benz-e-220-1.webp",
+      "/brandimg/autoscout24/25-mercedes-benz-e-220-2.webp"
+     ],
+     "tags": [
+      "Diesel",
+      "Automatic"
+     ],
+     "v": true
+    },
+    {
+     "name": "Mercedes-Benz CLA 220",
+     "sub": "CLA 220 d Coupé AMG *LED*Kamera*Navigation*MBUX",
+     "price": "€22,860",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "124,998 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "11/2020"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Diesel"
+      },
+      {
+       "label": "Power",
+       "value": "140 kW (190 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "5.4 l/100 km (comb.)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "142 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "99734 Nordhausen, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "Autohaus Peter GmbH"
+      }
+     ],
+     "image": "/brandimg/autoscout24/26-mercedes-benz-cla-220.webp",
+     "images": [
+      "/brandimg/autoscout24/26-mercedes-benz-cla-220.webp",
+      "/brandimg/autoscout24/26-mercedes-benz-cla-220-1.webp",
+      "/brandimg/autoscout24/26-mercedes-benz-cla-220-2.webp"
+     ],
+     "tags": [
+      "Diesel",
+      "Automatic"
+     ],
+     "v": true
+    },
+    {
+     "name": "Mercedes-Benz S 500",
+     "sub": "S 500 CGI  *LANG*SOFT*MEMORY*MASAGE*PANO*",
+     "price": "€8,999",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "321,676 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "08/2011"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "320 kW (435 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "9.5 l/100 km (comb.)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "225 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "85276 Pfaffenhofen an der Ilm, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "MYAUTOCENTER OHG"
+      }
+     ],
+     "image": "/brandimg/autoscout24/27-mercedes-benz-s-500.webp",
+     "images": [
+      "/brandimg/autoscout24/27-mercedes-benz-s-500.webp",
+      "/brandimg/autoscout24/27-mercedes-benz-s-500-1.webp",
+      "/brandimg/autoscout24/27-mercedes-benz-s-500-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Automatic"
+     ],
+     "v": true
+    },
+    {
+     "name": "Mercedes-Benz GLA 200",
+     "sub": "GLA 200 GLA 200 StandHz.*Navi*SitzHz.",
+     "price": "€13,890",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "94,925 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "09/2015"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Gasoline"
+      },
+      {
+       "label": "Power",
+       "value": "115 kW (156 hp)"
+      },
+      {
+       "label": "Location",
+       "value": "14979 Großbeeren, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "V&M Automobil GmbH"
+      }
+     ],
+     "image": "/brandimg/autoscout24/28-mercedes-benz-gla-200.webp",
+     "images": [
+      "/brandimg/autoscout24/28-mercedes-benz-gla-200.webp",
+      "/brandimg/autoscout24/28-mercedes-benz-gla-200-1.webp",
+      "/brandimg/autoscout24/28-mercedes-benz-gla-200-2.webp"
+     ],
+     "tags": [
+      "Gasoline",
+      "Automatic"
+     ],
+     "v": true
+    },
+    {
+     "name": "Mercedes-Benz A 180",
+     "sub": "A 180 CDI 5-türig Automatik TÜV neu Servicen neu",
+     "price": "€4,990",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "172,171 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "07/2011"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Diesel"
+      },
+      {
+       "label": "Power",
+       "value": "80 kW (109 hp)"
+      },
+      {
+       "label": "Location",
+       "value": "66482 Zweibrücken, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "Autocenter Zweibrücken"
+      }
+     ],
+     "image": "/brandimg/autoscout24/29-mercedes-benz-a-180.webp",
+     "images": [
+      "/brandimg/autoscout24/29-mercedes-benz-a-180.webp",
+      "/brandimg/autoscout24/29-mercedes-benz-a-180-1.webp",
+      "/brandimg/autoscout24/29-mercedes-benz-a-180-2.webp"
+     ],
+     "tags": [
+      "Diesel",
+      "Automatic"
+     ],
+     "v": true
+    },
+    {
+     "name": "Mercedes-Benz C 220",
+     "sub": "C 220 T-Modell BlueTEC LED Tempomat SHZ 2-Zonen-Klima",
+     "price": "€8,990",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "187,836 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "02/2015"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Diesel"
+      },
+      {
+       "label": "Power",
+       "value": "125 kW (170 hp)"
+      },
+      {
+       "label": "Consumption",
+       "value": "4.3 l/100 km (comb.)"
+      },
+      {
+       "label": "CO2 emissions",
+       "value": "114 g/km (comb.)"
+      },
+      {
+       "label": "Location",
+       "value": "34123 Kassel, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "Veloqar GmbH"
+      }
+     ],
+     "image": "/brandimg/autoscout24/30-mercedes-benz-c-220.webp",
+     "images": [
+      "/brandimg/autoscout24/30-mercedes-benz-c-220.webp",
+      "/brandimg/autoscout24/30-mercedes-benz-c-220-1.webp",
+      "/brandimg/autoscout24/30-mercedes-benz-c-220-2.webp"
+     ],
+     "tags": [
+      "Diesel",
+      "Manual"
+     ],
+     "v": true
+    },
+    {
+     "name": "Mercedes-Benz A 180",
+     "sub": "A 180 W177  d Business Extra auto",
+     "price": "€14,100",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "112,502 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Automatic"
+      },
+      {
+       "label": "First registration",
+       "value": "03/2019"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Diesel"
+      },
+      {
+       "label": "Power",
+       "value": "85 kW (116 hp)"
+      },
+      {
+       "label": "Location",
+       "value": "27100 Pavia - Pv, IT"
+      },
+      {
+       "label": "Seller",
+       "value": "Tucar Srl"
+      }
+     ],
+     "image": "/brandimg/autoscout24/31-mercedes-benz-a-180.webp",
+     "images": [
+      "/brandimg/autoscout24/31-mercedes-benz-a-180.webp",
+      "/brandimg/autoscout24/31-mercedes-benz-a-180-1.webp",
+      "/brandimg/autoscout24/31-mercedes-benz-a-180-2.webp"
+     ],
+     "tags": [
+      "Diesel",
+      "Automatic"
+     ],
+     "v": true
+    },
+    {
+     "name": "Mercedes-Benz B 180",
+     "sub": "B 180 CDI Sport Navi SHZ Park-Assistent PDC",
+     "price": "€6,849",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Mileage",
+       "value": "192,370 km"
+      },
+      {
+       "label": "Gear",
+       "value": "Manual"
+      },
+      {
+       "label": "First registration",
+       "value": "09/2013"
+      },
+      {
+       "label": "Fuel type",
+       "value": "Diesel"
+      },
+      {
+       "label": "Power",
+       "value": "80 kW (109 hp)"
+      },
+      {
+       "label": "Location",
+       "value": "64569 Nauheim, DE"
+      },
+      {
+       "label": "Seller",
+       "value": "Automobilzentrum Rhein-Main"
+      }
+     ],
+     "image": "/brandimg/autoscout24/32-mercedes-benz-b-180.webp",
+     "images": [
+      "/brandimg/autoscout24/32-mercedes-benz-b-180.webp",
+      "/brandimg/autoscout24/32-mercedes-benz-b-180-1.webp",
+      "/brandimg/autoscout24/32-mercedes-benz-b-180-2.webp"
+     ],
+     "tags": [
+      "Diesel",
+      "Manual"
+     ],
+     "v": true
+    }
+   ]
+  }
+ ],
+ "services": {
+  "title": "",
+  "items": []
+ },
+ "places": {
+  "title": "",
+  "items": []
+ },
+ "faq": {
+  "title": "Help",
+  "items": []
+ },
+ "enquiry": {
+  "title": "Contact the seller",
+  "sub": "Send your details and the seller will reply.",
+  "cta": "Send message",
+  "fields": [
+   {
+    "label": "Name",
+    "placeholder": "Name",
+    "bind": "enq-name"
+   },
+   {
+    "label": "Email address",
+    "placeholder": "Email address",
+    "bind": "enq-email"
+   },
+   {
+    "label": "Phone number",
+    "placeholder": "Phone number",
+    "bind": "enq-phone"
+   },
+   {
+    "label": "Message",
+    "placeholder": "Message",
+    "bind": "enq-msg"
+   }
+  ],
+  "note": "Sending is switched off in this build."
+ },
+ "done": {
+  "title": "Message sent",
+  "sub": "The seller will be in touch."
+ },
+ "about": {
+  "title": "AutoScout24",
+  "body": "Welcome to AutoScout24 - the largest pan-European online car market. AutoScout24: the largest pan-European online car market.",
+  "points": []
+ },
+ "labels": {
+  "noun": "car",
+  "saveCta": "Save",
+  "savedCta": "Saved",
+  "enquireCta": "Contact seller",
+  "savedTitle": "Saved cars",
+  "emptySaved": "You have not saved any cars yet.",
+  "photoFit": "contain",
+  "browseTitle": "Used and New Cars",
+  "specsTitle": "Vehicle details",
+  "descTitle": "Description"
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "homepage",
+    "url": "https://www.autoscout24.com/"
+   },
+   {
+    "what": "BMW listings",
+    "url": "https://www.autoscout24.com/lst/bmw"
+   },
+   {
+    "what": "Audi listings",
+    "url": "https://www.autoscout24.com/lst/audi"
+   },
+   {
+    "what": "Volkswagen listings",
+    "url": "https://www.autoscout24.com/lst/volkswagen"
+   },
+   {
+    "what": "Mercedes-Benz listings",
+    "url": "https://www.autoscout24.com/lst/mercedes-benz"
+   },
+   {
+    "what": "logo",
+    "url": "https://www.autoscout24.com/assets/as24-header-footer/as24-horizontal-rebrand-inverse.be3431cc.svg"
+   },
+   {
+    "what": "hero headline, sub and About text: the site's own h1 and meta description, read live 2026-12-01",
+    "url": "https://www.autoscout24.com/"
+   }
+  ],
+  "missing": [
+   "hero photo: none used",
+   "font: the site computes the system-ui stack, so no font file is needed or shipped",
+   "header nav labels with no screen in this build (hidden, not faked): Motorbikes, Caravans, Trucks, Trailers",
+   "hero photo and search form of the live home: hero photo not used (not sharp and text-free); our search card filters departments, it does not search the site"
+  ]
+ }
+}

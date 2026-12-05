@@ -1,0 +1,245 @@
+{
+  "id": "plt",
+  "domain": "fashion",
+  "name": "PrettyLittleThing",
+  "country": "United Kingdom",
+  "site": "https://www.prettylittlething.com/",
+  "blurb": "Online women's fashion retailer",
+  "currency": "GBP",
+  "verified": "yes",
+  "note": "Products, GBP prices and photos captured from prettylittlething.com category pages (womens-dresses, womens-tops, womens-coats-jackets, womens-shoes) via the cloud browser on 2026-12-01; photos from mediahub.prettylittlething.com; logo is PLT's own header logo from mediahub.debenhams.com; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#000000",
+    "mute": "#6b6b6b",
+    "line": "#e6e6e6",
+    "card": "#ffffff",
+    "accent": "#000000",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#000000",
+    "heroBg": "#000000",
+    "heroInk": "#ffffff",
+    "deal": "#d4145a",
+    "stock": "#1e7e34",
+    "radius": "0px",
+    "font": "sans",
+    "caps": true,
+    "variant": "split",
+    "fontFamily": "Roboto",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/plt/Roboto-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/plt/Roboto-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "PrettyLittleThing",
+    "image": "/brandlogos/plt.png"
+  },
+  "hero": {
+    "headline": "Women's clothing and shoes",
+    "sub": "Dresses, tops, coats and boots from PrettyLittleThing.",
+    "cta": "Shop now",
+    "cta2": "Dresses"
+  },
+  "departments": [
+    {
+      "title": "Dresses",
+      "icon": "sparkles",
+      "products": [
+        {
+          "name": "Woven Halterneck Backless Mini Shift Dress",
+          "price": "£23.45",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/dre00.webp",
+          "url": "https://www.prettylittlething.com/product/prettylittlething-woven-halterneck-backless-mini-shift-dress_xll00713?colour=black"
+        },
+        {
+          "name": "Satin Scoop Fringe Hem Mini Dress",
+          "price": "£20.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/dre02.webp",
+          "url": "https://www.prettylittlething.com/product/prettylittlething-satin-scoop-fringe-hem-mini-dress_xll00454?colour=wine"
+        },
+        {
+          "name": "Satin Cup Detail Bodycon Mini Dress",
+          "price": "£24.12",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/dre05.webp",
+          "url": "https://www.prettylittlething.com/product/satin-cup-detail-bodycon-mini-dress_plt106435?colour=chocolate"
+        },
+        {
+          "name": "Satin Off The Shoulder Mini Dress",
+          "price": "£14.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/dre10.webp",
+          "url": "https://www.prettylittlething.com/product/satin-off-the-shoulder-mini-dress_plt02742?colour=wine"
+        }
+      ]
+    },
+    {
+      "title": "Tops",
+      "icon": "heart",
+      "products": [
+        {
+          "name": "Soft Rib Square Neck Long Sleeve Top",
+          "price": "£7.50",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/top00.webp",
+          "url": "https://www.prettylittlething.com/product/soft-rib-square-neck-long-sleeve-top_plt105482?colour=chocolate"
+        },
+        {
+          "name": "Soft Rib Crew Neck Short Sleeve Top",
+          "price": "£6.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/top03.webp",
+          "url": "https://www.prettylittlething.com/product/soft-rib-crew-neck-short-sleeve-top_plt105478?colour=dark+chocolate"
+        },
+        {
+          "name": "Textured Sheer Floral Lace Corset",
+          "price": "£18.76",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/top05.webp",
+          "url": "https://www.prettylittlething.com/product/textured-sheer-floral-lace-corset_plt06654?colour=white"
+        },
+        {
+          "name": "Cotton Funnel Neck Boxy Shirt",
+          "price": "£15.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/top10.webp",
+          "url": "https://www.prettylittlething.com/product/cotton-funnel-neck-boxy-shirt_plt01437?colour=cream"
+        }
+      ]
+    },
+    {
+      "title": "Coats & Jackets",
+      "icon": "shield",
+      "products": [
+        {
+          "name": "Ribbed Hem Crop Puffer Jacket",
+          "price": "£30.82",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/coa00.webp",
+          "url": "https://www.prettylittlething.com/product/ribbed-hem-crop-puffer-jacket_plt98713?colour=black"
+        },
+        {
+          "name": "Faux Suede Bomber Jacket",
+          "price": "£25.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/coa02.webp",
+          "url": "https://www.prettylittlething.com/product/faux-suede-bomber-jacket_plt06697?colour=pale+yellow"
+        },
+        {
+          "name": "Plush Faux Fur Cropped Bomber Style Coat",
+          "price": "£36.85",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/coa04.webp",
+          "url": "https://www.prettylittlething.com/product/plush-faux-fur-cropped-bomber-style-coat_plt06632?colour=white"
+        },
+        {
+          "name": "Low Belt Funnel Neck Wool Look Coat",
+          "price": "£45.56",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/coa06.webp",
+          "url": "https://www.prettylittlething.com/product/low-belt-funnel-neck-wool-look-coat_plt99765?colour=camel"
+        }
+      ]
+    },
+    {
+      "title": "Shoes",
+      "icon": "tag",
+      "products": [
+        {
+          "name": "Matte PU Point Toe Fold Over Knee High Block Heeled Boot",
+          "price": "£33.50",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/sho00.webp",
+          "url": "https://www.prettylittlething.com/product/matte-pu-point-toe-fold-over-knee-high-block-heeled-boot_plt17268?colour=black"
+        },
+        {
+          "name": "Faux Leather Square Toe Block Heel Knee High Boots",
+          "price": "£28.14",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/sho01.webp",
+          "url": "https://www.prettylittlething.com/product/faux-leather-square-toe-block-heel-knee-high-boots_plt97285?colour=chocolate"
+        },
+        {
+          "name": "PU Point Toe Kitten Heel Knee High Boots",
+          "price": "£30.82",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/sho03.webp",
+          "url": "https://www.prettylittlething.com/product/pu-point-toe-kitten-heel-knee-high-boots_plt17332?colour=black"
+        },
+        {
+          "name": "Distressed Faux Leather High Heel Knee High Boot",
+          "price": "£30.15",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/plt/sho12.webp",
+          "url": "https://www.prettylittlething.com/product/distressed-faux-leather-high-heel-knee-high-boot_plt106838?colour=black"
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "London",
+      "Manchester",
+      "Birmingham",
+      "Leeds"
+    ]
+  },
+  "stores": [
+    {
+      "name": "PrettyLittleThing",
+      "address": "Manchester, United Kingdom",
+      "detail": "Online only"
+    }
+  ],
+  "about": {
+    "title": "About PrettyLittleThing",
+    "body": "PrettyLittleThing is a British online fashion retailer founded in 2012 and based in Manchester. It sells women's clothing, shoes and accessories, and is owned by Debenhams Group."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, GBP prices and photos",
+        "url": "https://www.prettylittlething.com/categories/womens-dresses (plus womens-tops, womens-coats-jackets, womens-shoes)"
+      },
+      {
+        "what": "Logo (own header logo)",
+        "url": "https://www.prettylittlething.com/"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/PrettyLittleThing"
+      }
+    ],
+    "missing": []
+  },
+  "labels": {
+    "search": "SEARCH"
+  }
+}

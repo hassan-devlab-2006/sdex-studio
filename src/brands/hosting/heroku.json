@@ -1,0 +1,607 @@
+{
+ "id": "heroku",
+ "domain": "hosting",
+ "name": "Heroku",
+ "country": "United States",
+ "site": "https://www.heroku.com/pricing",
+ "blurb": "Cloud application platform with dynos, managed Postgres, Key-Value Store and Kafka.",
+ "verified": "partial",
+ "note": "Prices in USD per month as listed on heroku.com/pricing 2026-12-01.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#181818",
+  "mute": "#5c5c66",
+  "line": "#eef1f6",
+  "card": "#f9f9fb",
+  "accent": "#0176d3",
+  "accentFg": "#ffffff",
+  "navBg": "#300b60",
+  "navInk": "#ffffff",
+  "heroBg": "#300b60",
+  "heroInk": "#ffffff",
+  "radius": "4px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Salesforce Sans",
+  "headFont": "Avant Garde",
+  "headWeight": "600"
+ },
+ "logo": {
+  "text": "Heroku",
+  "image": "/brandlogos/heroku.png"
+ },
+ "nav": [
+  {
+   "label": "Dyno Pricing",
+   "go": "dept-0"
+  },
+  {
+   "label": "Data Services Pricing",
+   "go": "dept-1"
+  },
+  {
+   "label": "Heroku Success",
+   "go": "support"
+  }
+ ],
+ "hero": {
+  "headline": "Heroku Product Pricing for Every Stage of Your App’s Journey",
+  "sub": "From dynos to data to AI, Heroku’s cloud application platform helps developers ship faster with less ops friction so you can focus on your apps.",
+  "cta": "Show Cedar Dynos",
+  "ctaGo": "dept-0"
+ },
+ "departments": [
+  {
+   "title": "Dyno Pricing",
+   "items": [
+    {
+     "name": "Eco",
+     "price": "$5",
+     "desc": "Heroku Dynos",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "0.5 GB"
+      },
+      {
+       "k": "Compute",
+       "v": "1x-4x"
+      },
+      {
+       "k": "Requires Private Space",
+       "v": "No"
+      }
+     ],
+     "features": [
+      "Deploy with Git and Docker",
+      "Custom domains",
+      "Unified logs",
+      "2 process types",
+      "Container orchestration",
+      "Automatic OS patching",
+      "Automated certificate management",
+      "Personal accounts only",
+      "Sleeps after 30 minutes of inactivity"
+     ]
+    },
+    {
+     "name": "Basic",
+     "price": "$7",
+     "desc": "Heroku Dynos",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "0.5 GB"
+      },
+      {
+       "k": "Compute",
+       "v": "1x-4x"
+      },
+      {
+       "k": "Requires Private Space",
+       "v": "No"
+      },
+      {
+       "k": "Dyno Units / Month",
+       "v": "0.28"
+      }
+     ],
+     "features": [
+      "Includes all Eco features",
+      "Free SSL",
+      "10 process types",
+      "Always on"
+     ]
+    },
+    {
+     "name": "Standard-1X",
+     "price": "$25",
+     "desc": "Heroku Dynos",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "0.5 GB"
+      },
+      {
+       "k": "Compute",
+       "v": "1x-4x"
+      },
+      {
+       "k": "Requires Private Space",
+       "v": "No"
+      },
+      {
+       "k": "Dyno Units / Month",
+       "v": "1"
+      }
+     ],
+     "features": [
+      "Includes all Basic features",
+      "Simple horizontal scalability",
+      "App metrics and threshold alerts",
+      "Preboot and zero-downtime deploys",
+      "Unlimited process types",
+      "Unlimited background workers",
+      "Can combine with Performance dynos"
+     ]
+    },
+    {
+     "name": "Standard-2X",
+     "price": "$50",
+     "desc": "Heroku Dynos",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "1 GB"
+      },
+      {
+       "k": "Compute",
+       "v": "2x-8x"
+      },
+      {
+       "k": "Requires Private Space",
+       "v": "No"
+      },
+      {
+       "k": "Dyno Units / Month",
+       "v": "2"
+      }
+     ],
+     "features": [
+      "Includes all Basic features",
+      "Simple horizontal scalability",
+      "App metrics and threshold alerts",
+      "Preboot and zero-downtime deploys",
+      "Unlimited process types",
+      "Unlimited background workers",
+      "Can combine with Performance dynos"
+     ]
+    },
+    {
+     "name": "Performance-M",
+     "price": "$250",
+     "desc": "Heroku Dynos",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "2.5 GB"
+      },
+      {
+       "k": "Compute",
+       "v": "12x"
+      },
+      {
+       "k": "Requires Private Space",
+       "v": "No"
+      },
+      {
+       "k": "Dyno Units / Month",
+       "v": "8"
+      }
+     ],
+     "features": [
+      "Includes all Standard features",
+      "Predictable performance for your highest traffic applications",
+      "Dedicated compute resources",
+      "Autoscaling",
+      "Can mix with Standard dynos"
+     ]
+    },
+    {
+     "name": "Performance-L",
+     "price": "$500",
+     "desc": "Heroku Dynos",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "14 GB"
+      },
+      {
+       "k": "Compute",
+       "v": "50x"
+      },
+      {
+       "k": "Requires Private Space",
+       "v": "No"
+      },
+      {
+       "k": "Dyno Units / Month",
+       "v": "16"
+      }
+     ],
+     "features": [
+      "Includes all Standard features",
+      "Predictable performance for your highest traffic applications",
+      "Dedicated compute resources",
+      "Autoscaling",
+      "Can mix with Standard dynos"
+     ]
+    },
+    {
+     "name": "Performance-L-RAM",
+     "price": "$500",
+     "desc": "Heroku Dynos",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "30 GB"
+      },
+      {
+       "k": "Compute",
+       "v": "24x"
+      },
+      {
+       "k": "Requires Private Space",
+       "v": "No"
+      },
+      {
+       "k": "Dyno Units / Month",
+       "v": "16"
+      }
+     ],
+     "features": [
+      "Includes all Standard features",
+      "Predictable performance for your highest traffic applications",
+      "Dedicated compute resources",
+      "Autoscaling",
+      "Can mix with Standard dynos"
+     ]
+    },
+    {
+     "name": "Performance-XL",
+     "price": "$750",
+     "desc": "Heroku Dynos",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "62 GB"
+      },
+      {
+       "k": "Compute",
+       "v": "50x"
+      },
+      {
+       "k": "Requires Private Space",
+       "v": "No"
+      },
+      {
+       "k": "Dyno Units / Month",
+       "v": "30"
+      }
+     ],
+     "features": [
+      "Includes all Standard features",
+      "Predictable performance for your highest traffic applications",
+      "Dedicated compute resources",
+      "Autoscaling",
+      "Can mix with Standard dynos"
+     ]
+    },
+    {
+     "name": "Performance-2XL",
+     "price": "$1,500",
+     "desc": "Heroku Dynos",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "126 GB"
+      },
+      {
+       "k": "Compute",
+       "v": "100x"
+      },
+      {
+       "k": "Requires Private Space",
+       "v": "No"
+      },
+      {
+       "k": "Dyno Units / Month",
+       "v": "60"
+      }
+     ],
+     "features": [
+      "Includes all Standard features",
+      "Predictable performance for your highest traffic applications",
+      "Dedicated compute resources",
+      "Autoscaling",
+      "Can mix with Standard dynos"
+     ]
+    }
+   ],
+   "blurb": "Dynos are the heart of every Heroku app, lightweight, isolated containers that handle your code, dependencies, and scaling."
+  },
+  {
+   "title": "Data Services Pricing",
+   "items": [
+    {
+     "name": "Essential-0",
+     "price": "$5",
+     "desc": "Heroku Postgres, Essential tier",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "0 Bytes"
+      },
+      {
+       "k": "Disk Size",
+       "v": "1 GB"
+      },
+      {
+       "k": "Connection Limit",
+       "v": "20"
+      }
+     ],
+     "features": [
+      "Essential Shared RAM",
+      "No row limitations",
+      "Encryption-at-rest",
+      "Max downtime 4 hour per month",
+      "Table Limit: 4,000 tables"
+     ]
+    },
+    {
+     "name": "Essential-1",
+     "price": "$9",
+     "desc": "Heroku Postgres, Essential tier",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "0 Bytes"
+      },
+      {
+       "k": "Disk Size",
+       "v": "10 GB"
+      },
+      {
+       "k": "Connection Limit",
+       "v": "20"
+      }
+     ],
+     "features": [
+      "Essential Shared RAM",
+      "No row limitations",
+      "Encryption-at-rest",
+      "Max downtime 4 hour per month",
+      "Table Limit: 4,000 tables"
+     ]
+    },
+    {
+     "name": "Essential-2",
+     "price": "$20",
+     "desc": "Heroku Postgres, Essential tier",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "0 Bytes"
+      },
+      {
+       "k": "Disk Size",
+       "v": "32 GB"
+      },
+      {
+       "k": "Connection Limit",
+       "v": "40"
+      }
+     ],
+     "features": [
+      "Essential Shared RAM",
+      "No row limitations",
+      "Encryption-at-rest",
+      "Max downtime 4 hour per month",
+      "Table Limit: 4,000 tables"
+     ]
+    },
+    {
+     "name": "Standard-0",
+     "price": "$50",
+     "desc": "Heroku Postgres, Standard tier",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "4 GB"
+      },
+      {
+       "k": "Disk Size",
+       "v": "64 GB"
+      },
+      {
+       "k": "Connection Limit",
+       "v": "120"
+      }
+     ],
+     "features": [
+      "Dedicated server (not shared)",
+      "No row limitations",
+      "Increasing amounts of in-memory cache",
+      "Fork and follow support",
+      "Rollback up to 4 days",
+      "Priority service restoration on disruptions",
+      "Credential Management",
+      "Max downtime 1 hour per month"
+     ]
+    },
+    {
+     "name": "Standard-2",
+     "price": "$200",
+     "desc": "Heroku Postgres, Standard tier",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "8 GB"
+      },
+      {
+       "k": "Disk Size",
+       "v": "256 GB"
+      },
+      {
+       "k": "Connection Limit",
+       "v": "400"
+      }
+     ],
+     "features": [
+      "Dedicated server (not shared)",
+      "No row limitations",
+      "Increasing amounts of in-memory cache",
+      "Fork and follow support",
+      "Rollback up to 4 days",
+      "Priority service restoration on disruptions",
+      "Credential Management",
+      "Max downtime 1 hour per month"
+     ]
+    },
+    {
+     "name": "Standard-3",
+     "price": "$400",
+     "desc": "Heroku Postgres, Standard tier",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "15 GB"
+      },
+      {
+       "k": "Disk Size",
+       "v": "512 GB"
+      },
+      {
+       "k": "Connection Limit",
+       "v": "500"
+      }
+     ],
+     "features": [
+      "Dedicated server (not shared)",
+      "No row limitations",
+      "Increasing amounts of in-memory cache",
+      "Fork and follow support",
+      "Rollback up to 4 days",
+      "Priority service restoration on disruptions",
+      "Credential Management",
+      "Max downtime 1 hour per month"
+     ]
+    },
+    {
+     "name": "Standard-4",
+     "price": "$750",
+     "desc": "Heroku Postgres, Standard tier",
+     "v": true,
+     "per": "/ month",
+     "specs": [
+      {
+       "k": "RAM",
+       "v": "30 GB"
+      },
+      {
+       "k": "Disk Size",
+       "v": "768 GB"
+      },
+      {
+       "k": "Connection Limit",
+       "v": "500"
+      }
+     ],
+     "features": [
+      "Dedicated server (not shared)",
+      "No row limitations",
+      "Increasing amounts of in-memory cache",
+      "Fork and follow support",
+      "Rollback up to 4 days",
+      "Priority service restoration on disruptions",
+      "Credential Management",
+      "Max downtime 1 hour per month"
+     ]
+    }
+   ],
+   "blurb": "Heroku's fully managed data services simplify data management, enabling developers to build and scale applications with ease."
+  }
+ ],
+ "about": {
+  "title": "About Heroku",
+  "body": "Heroku’s dyno management makes it easy for you to build and run flexible, scalable apps, freeing you from managing infrastructure, so you can focus on building and running great apps."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Cedar dyno prices, specs and features; Postgres Essential and Standard plans (hidden behind the Show buttons, read from the page text), hero copy",
+    "url": "https://www.heroku.com/pricing"
+   },
+   {
+    "what": "Logo: the site's own served file Heroku-Logo-KO-RGB-300 (white version shown on the purple hero), unedited, saved as heroku.png because the file the site names .webp is PNG data",
+    "url": "https://www.heroku.com/wp-content/uploads/2025/03/Heroku-Logo-KO-RGB-300.webp"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01: hero section gradient from #300b60 to #5a1ba9 with white h1 (solid #300b60 used, the gradient start), section headings #240643, body text #181818, blue buttons #0176d3 text #ffffff radius 4px, page panels #f9f9fb and #eef1f6; h1/h2 Avant Garde 600, body Salesforce Sans 400; page tabs Dyno Pricing, Data Services Pricing, Heroku AI Pricing",
+    "url": "https://www.heroku.com/pricing"
+   }
+  ],
+  "missing": [
+   "no photo: the pricing page has no product photos",
+   "fonts Salesforce Sans and Avant Garde for Salesforce are licensed and not copied; the names are declared and the system sans shows instead",
+   "only Cedar dynos, Postgres Essential and Standard plans are built; Fir dynos, Private-tier dynos, Postgres Premium/Private/Shield, Key-Value Store, Kafka, Heroku AI pricing and Enterprise are not",
+   "header menus Products, Developers, Customers, Resources are not built; nav uses the pricing page's own tab labels",
+   "the live hero is a gradient from #300b60 to #5a1ba9; the generator takes a solid, so #300b60 is used"
+  ]
+ },
+ "support": {
+  "title": "Support",
+  "faq": [
+   {
+    "q": "What does Basic Support include?",
+    "a": "Basic Support is free for all Heroku customers and includes access to documentation, Trailhead, Trailblazer communities, and our Help Portal."
+   },
+   {
+    "q": "How are add-on services purchased?",
+    "a": "Heroku Add-on services are purchased through the Heroku Elements Marketplace. For Enterprise customers, the Heroku Elements Marketplace uses add-on credits. One credit equals $1 worth of any service."
+   }
+  ]
+ }
+}

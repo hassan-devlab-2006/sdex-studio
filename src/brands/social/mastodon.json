@@ -1,0 +1,449 @@
+{
+  "id": "mastodon",
+  "family": "social",
+  "layout": "feed",
+  "name": "Mastodon",
+  "country": "Germany",
+  "site": "https://joinmastodon.org",
+  "blurb": "Learn more about Mastodon, the radically different, free and open-source decentralized social media platform.",
+  "verified": "yes",
+  "note": "Colours from the mastodon.social web app CSS and joinmastodon.org CSS. Labels from the Mastodon open-source locale strings and the web app. Posts, counts, tags, news links and accounts from the public mastodon.social API. Images served from files.mastodon.social.",
+  "theme": {
+    "bg": "#15151E",
+    "ink": "#EEEDF3",
+    "mute": "#B2B1C8",
+    "line": "#383842",
+    "card": "#21212C",
+    "accent": "#6364FF",
+    "accentFg": "#FFFFFF",
+    "navBg": "#15151E",
+    "navInk": "#EEEDF3",
+    "heroBg": "#6364FF",
+    "heroInk": "#FFFFFF",
+    "radius": "8px",
+    "font": "sans",
+    "variant": "dark"
+  },
+  "logo": {
+    "text": "Mastodon",
+    "image": "/brandlogos/mastodon.svg"
+  },
+  "avatars": [
+    {
+      "name": "Tapir Girl",
+      "image": "/brandimg/mastodon/avatar-TapirGirl.webp"
+    },
+    {
+      "name": "Jesse",
+      "image": "/brandimg/mastodon/avatar-Jesse.webp"
+    },
+    {
+      "name": "Zack Labe",
+      "image": "/brandimg/mastodon/avatar-ZackLabe.webp"
+    },
+    {
+      "name": "donni saphire",
+      "image": "/brandimg/mastodon/avatar-donnisaphire.webp"
+    },
+    {
+      "name": "mcc",
+      "image": "/brandimg/mastodon/avatar-mcc.webp"
+    },
+    {
+      "name": "Adam Caudill",
+      "image": "/brandimg/mastodon/avatar-AdamCaudill.webp"
+    },
+    {
+      "name": "Sally Monster",
+      "image": "/brandimg/mastodon/avatar-SallyMonster.webp"
+    },
+    {
+      "name": "Zumbador",
+      "image": "/brandimg/mastodon/avatar-Zumbador.webp"
+    },
+    {
+      "name": "Edge",
+      "image": "/brandimg/mastodon/avatar-Edge.webp"
+    },
+    {
+      "name": "Violet Blue",
+      "image": "/brandimg/mastodon/avatar-VioletBlue.webp"
+    },
+    {
+      "name": "Marcus Hutchins",
+      "image": "/brandimg/mastodon/avatar-MarcusHutchins.webp"
+    },
+    {
+      "name": "Kevin Beaumont",
+      "image": "/brandimg/mastodon/avatar-KevinBeaumont.webp"
+    },
+    {
+      "name": "Mastodon",
+      "image": "/brandimg/mastodon/avatar-Mastodon.webp"
+    },
+    {
+      "name": "Sheena, Joey & Eric",
+      "image": "/brandimg/mastodon/avatar-SheenaJoeyEric.webp"
+    },
+    {
+      "name": "Ken Gibson",
+      "image": "/brandimg/mastodon/avatar-KenGibson.webp"
+    }
+  ],
+  "photos": [],
+  "hero": {
+    "headline": "Social networking that’s not for sale.",
+    "sub": "Mastodon is the radically different, free and open-source decentralized social media platform.",
+    "cta": "Sign up",
+    "cta2": "Log in"
+  },
+  "labels": {
+    "home": "Home",
+    "explore": "Explore",
+    "notifications": "Notifications",
+    "messages": "Private mentions",
+    "profile": "Profile",
+    "settings": "Preferences",
+    "bookmarks": "Bookmarks",
+    "feeds": "News",
+    "lists": "Lists",
+    "network": "Network",
+    "jobs": "Jobs",
+    "post": "Publish",
+    "composer": "What is on your mind?",
+    "reply": "Reply",
+    "like": "Favourite",
+    "repost": "Boost",
+    "share": "Share",
+    "save": "Bookmark",
+    "follow": "Follow",
+    "following": "Following",
+    "followers": "followers",
+    "editProfile": "Edit profile",
+    "search": "Search",
+    "trending": "Trending",
+    "discoverFeeds": "News",
+    "homeTabs": [
+      "Posts",
+      "Hashtags"
+    ],
+    "profileTabs": [
+      "Posts",
+      "Replies",
+      "Media"
+    ],
+    "signIn": "Log in",
+    "join": "Sign up",
+    "joined": "Joined",
+    "community": "Communities",
+    "postPage": "Post"
+  },
+  "nav": [
+    "home",
+    "explore",
+    "profile"
+  ],
+  "posts": [
+    {
+      "author": "Tapir Girl",
+      "handle": "@tapirgirl@flipping.rocks",
+      "time": "Dec 1",
+      "text": "My dad and I recently collaborated on a cabinet featuring marquetry irises. He made the top case and one of the iris panels, and I made the legs and drawers and the other iris panel. #Woodworking #Marquetry (Photo credit: John Polak Photography) \n\nhttps://www.sashakopf.com/woodworking/blog/2026-11-30-iris-cabinet",
+      "likes": "89",
+      "replies": "7",
+      "reposts": "54",
+      "image": "/brandimg/mastodon/post-4432627bb6133fd2.webp"
+    },
+    {
+      "author": "Sheena, Joey & Eric",
+      "handle": "@EricIndiana",
+      "time": "Dec 1",
+      "text": "They do this #cats #catsofmastodon",
+      "likes": "20",
+      "replies": "0",
+      "reposts": "8",
+      "image": "/brandimg/mastodon/post-18c3cef0a271e56f.webp"
+    },
+    {
+      "author": "Jesse",
+      "handle": "@jessta@aus.social",
+      "time": "Dec 1",
+      "text": "I've been reading about the advantages of putting up solar panels on farms to shade livestock and places that have mandated solar panels over car parks.\n\nOne of the advantages is that the power produced from the solar panels offsets the cost of constructing the shelter.\n\nSo many train stations across Melbourne lack shelter across the whole platform to save cost of construction. What is we put solar panels over all the train stations to offset the cost of constructing shelter.\n\n#melbourne #PublicTransport",
+      "likes": "75",
+      "replies": "3",
+      "reposts": "54",
+      "image": "/brandimg/mastodon/post-9257c9cd17d20306.webp"
+    },
+    {
+      "author": "Ken Gibson",
+      "handle": "@kengibsonphotography",
+      "time": "Dec 1",
+      "text": "Commencement Bay was eerily calm.  I was surprised to see the clarity of the water in the photo - especially in a minute-long exposure. Tacoma, WA. \n@mia_pinhole_cameras Mezzaluna 66\n#pinhole #pinholephotography #photography #filmphotography #lighthouse",
+      "likes": "1",
+      "replies": "0",
+      "reposts": "0",
+      "image": "/brandimg/mastodon/post-eed3b7c215a8d474.webp"
+    },
+    {
+      "author": "Zack Labe",
+      "handle": "@ZLabe@fediscience.org",
+      "time": "Nov 30",
+      "text": "I am afraid I do not have any good adjectives left to describe this stretch of historic global warmth, but do know that I find it alarming.\n\nThe latest daily update now pushed us to about 2.3°C for the anomaly. Download graphics at https://zacklabe.com/climate-change-indicators/",
+      "likes": "122",
+      "replies": "11",
+      "reposts": "201",
+      "image": "/brandimg/mastodon/post-9a49587d8c24a3e7.webp"
+    },
+    {
+      "author": "donni saphire",
+      "handle": "@donni",
+      "time": "Dec 1",
+      "text": "I would hate to have a fish body, and yet, fish prefer it. Lots of things in life are like that",
+      "likes": "54",
+      "replies": "1",
+      "reposts": "35"
+    },
+    {
+      "author": "mcc",
+      "handle": "@mcc",
+      "time": "Dec 1",
+      "text": "Everyone's saying \"your plan requires more atoms than fits in the universe\" but what you're forgetting is if we use quarks for qubits then we can improve our qubit-per-universe ratio by a factor of 3",
+      "likes": "119",
+      "replies": "12",
+      "reposts": "49"
+    },
+    {
+      "author": "Adam Caudill",
+      "handle": "@adam_caudill@infosec.exchange",
+      "time": "Nov 30",
+      "text": "Research papers should clearly state how many laws of physics need to be changed for an attack to be practical.",
+      "likes": "151",
+      "replies": "4",
+      "reposts": "88"
+    }
+  ],
+  "thread": {
+    "title": "Tapir Girl",
+    "community": "",
+    "author": "Tapir Girl",
+    "handle": "@tapirgirl@flipping.rocks",
+    "time": "Dec 1",
+    "body": "My dad and I recently collaborated on a cabinet featuring marquetry irises. He made the top case and one of the iris panels, and I made the legs and drawers and the other iris panel. #Woodworking #Marquetry (Photo credit: John Polak Photography) \n\nhttps://www.sashakopf.com/woodworking/blog/2026-11-30-iris-cabinet",
+    "votes": "89",
+    "comments": [
+      {
+        "author": "Tapir Girl",
+        "handle": "@tapirgirl@flipping.rocks",
+        "time": "Dec 1",
+        "text": "As a joke, we also made marquetry fencing insects to go in the bottoms of the drawers. They're removable and can be swapped out for regular drawers, but the client liked them and is going to keep them in.",
+        "likes": "43"
+      },
+      {
+        "author": "Sally Monster",
+        "handle": "@SallyMonster@sunny.garden",
+        "time": "Dec 1",
+        "text": "@tapirgirl This is incredible! Wow!",
+        "likes": "0"
+      },
+      {
+        "author": "Zumbador",
+        "handle": "@Zumbador@mefi.social",
+        "time": "Dec 1",
+        "text": "@tapirgirl\nThat's remarkable! I love that it's a collaboration as well, with your father",
+        "likes": "0"
+      },
+      {
+        "author": "Edge",
+        "handle": "@czarbucks@m.ai6yr.org",
+        "time": "Dec 1",
+        "text": "@tapirgirl \n\nWow, that is spectacular, and I love the fencing insects!",
+        "likes": "0"
+      }
+    ]
+  },
+  "profile": {
+    "name": "Mastodon",
+    "handle": "@Mastodon@mastodon.social",
+    "bio": "Our mission is to connect the world through thriving online communities.\n\nThis is the primary account for the Mastodon project.\n\nFor technical software updates, follow @MastodonEngineering\n\nFor news and updates on the Mastodon servers that we operate (like this one!), follow @staff",
+    "location": "",
+    "joined": "November 2016",
+    "followers": "878,927",
+    "following": "51",
+    "postCount": "568",
+    "posts": [
+      {
+        "author": "Mastodon",
+        "handle": "@Mastodon@mastodon.social",
+        "time": "Nov 16",
+        "text": "Update on #Plushtodon pre-orders: The plushies are going through German customs on the way to our warehouse, after which they’ll start getting shipped out. Unfortunately we could not meet the early November deadline that we promised due to delays outside our control. You will get an email once your order is dispatched. You can still pre-order if you haven’t yet!\n\nhttps://shop.joinmastodon.org/products/pre-order-mastodon-plushie-20cm-plushtodon",
+        "likes": "148",
+        "replies": "6",
+        "reposts": "64"
+      },
+      {
+        "author": "Mastodon",
+        "handle": "@Mastodon@mastodon.social",
+        "time": "Oct 19",
+        "text": "#Mastodon is getting a new look in our upcoming 5.0 release.\n\nWe wrote a bit more about our design process and how we approach community input. If you’re on mastodon.social you will see the new design tomorrow, on Tuesday. We rely on your feedback!\n\nhttps://blog.joinmastodon.org/2026/10/5.0-a-closer-look/",
+        "likes": "767",
+        "replies": "65",
+        "reposts": "436"
+      },
+      {
+        "author": "Mastodon",
+        "handle": "@Mastodon@mastodon.social",
+        "time": "Oct 9",
+        "text": "New #Plushtodon colours now available for pre-orders on our shop! This is a way to support our work and get a squishy friend at the same time.\n\nhttps://blog.joinmastodon.org/2026/10/plushtodon-pre-orders-now-open/\n\n#Merchtodon",
+        "likes": "192",
+        "replies": "16",
+        "reposts": "125"
+      },
+      {
+        "author": "Mastodon",
+        "handle": "@Mastodon@mastodon.social",
+        "time": "Aug 25",
+        "text": "Hannah Aubry is leaving Mastodon after her time with us as community director and board member. We’re very grateful for her contributions, ideas, and commitment to Mastodon and the fediverse. Thank you, Hannah! We wish you all the very best for what comes next.",
+        "likes": "470",
+        "replies": "17",
+        "reposts": "95"
+      },
+      {
+        "author": "Mastodon",
+        "handle": "@Mastodon@mastodon.social",
+        "time": "Aug 18",
+        "text": "After publishing the results of Discovery Week, we can now give you a first sneak peak at Mastodon 5.0, our next big version. It will bring a new visual look to your screens, a refreshed and calmer layout, as well as a new composer.\n\nhttps://blog.joinmastodon.org/2026/08/5.0-laying-the-foundation/\n\n#mastodon #mastodon5.0",
+        "likes": "957",
+        "replies": "129",
+        "reposts": "541"
+      }
+    ]
+  },
+  "notifications": [],
+  "chats": [],
+  "conversation": [],
+  "trends": [
+    {
+      "title": "#Monsterdon",
+      "meta": "2,848 posts"
+    },
+    {
+      "title": "#SilentSunday",
+      "meta": "983 posts"
+    },
+    {
+      "title": "#CyberMonday",
+      "meta": "448 posts"
+    },
+    {
+      "title": "#MondayActionMovie",
+      "meta": "372 posts"
+    },
+    {
+      "title": "#cellardweller1987",
+      "meta": "305 posts"
+    },
+    {
+      "title": "#personalspaceasong",
+      "meta": "251 posts"
+    },
+    {
+      "title": "#GenerationalDanceNames",
+      "meta": "154 posts"
+    }
+  ],
+  "feeds": [
+    {
+      "name": "Government Malware Was Just Sitting on the Apple App Store f",
+      "by": "404 Media",
+      "desc": "Researchers found what they call “UltraMob,” a piece of government malware, on the Apple App Store. It could turn on a p"
+    },
+    {
+      "name": "Mastodon 5.0 for Developers",
+      "by": "Mastodon Blog",
+      "desc": "Mastodon 5.0 contains several technical changes that developers will want to learn about."
+    },
+    {
+      "name": "How to Vet a Nonprofit Before You Donate",
+      "by": "ProPublica",
+      "desc": "Most tax-exempt organizations are required to send a Form 990 financial disclosure to the IRS every year. We built Nonpr"
+    },
+    {
+      "name": "More than 6 million UK adults would refuse vaccinations, stu",
+      "by": "The Guardian",
+      "desc": "Exclusive: Poll shows 12% of Britons are rejecting jabs and 7% say they will not allow their children to be inoculated"
+    }
+  ],
+  "lists": [],
+  "suggestions": [
+    {
+      "name": "Violet Blue",
+      "handle": "@violetblue",
+      "desc": ""
+    },
+    {
+      "name": "Marcus Hutchins",
+      "handle": "@malwaretech@infosec.exchange",
+      "desc": ""
+    },
+    {
+      "name": "Kevin Beaumont",
+      "handle": "@GossiTheDog@cyberplace.social",
+      "desc": ""
+    }
+  ],
+  "communities": [],
+  "jobs": [],
+  "about": {
+    "title": "About Mastodon",
+    "body": "Mastodon is the radically different, free and open-source decentralized social media platform."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Dark theme colours (background, card, border, text) from the web app theme CSS",
+        "url": "https://mastodon.social/packs/assets/themes/default-SynB1Ipz.css"
+      },
+      {
+        "what": "Brand blurple #6364FF and tagline \"Social networking that’s not for sale.\"",
+        "url": "https://joinmastodon.org/"
+      },
+      {
+        "what": "About and blurb text",
+        "url": "https://joinmastodon.org/"
+      },
+      {
+        "what": "UI labels (Home, Explore, Publish, Boost, Favourite, Bookmark, Preferences, Edit profile, News, Posts, Hashtags, Media, Replies)",
+        "url": "https://github.com/mastodon/mastodon/blob/main/app/javascript/mastodon/locales/en.json"
+      },
+      {
+        "what": "Trending posts, authors, counts and images",
+        "url": "https://mastodon.social/api/v1/trends/statuses"
+      },
+      {
+        "what": "Trending hashtags and post counts",
+        "url": "https://mastodon.social/api/v1/trends/tags"
+      },
+      {
+        "what": "News links",
+        "url": "https://mastodon.social/api/v1/trends/links"
+      },
+      {
+        "what": "Official Mastodon account bio, counts and posts",
+        "url": "https://mastodon.social/api/v1/accounts/13179/statuses"
+      },
+      {
+        "what": "Replies to the cabinet post",
+        "url": "https://mastodon.social/api/v1/statuses/117708811416129525/context"
+      },
+      {
+        "what": "Two feed posts and their photos",
+        "url": "https://mastodon.social/api/v1/timelines/tag/CatsOfMastodon"
+      },
+      {
+        "what": "One feed post and its photo",
+        "url": "https://mastodon.social/api/v1/timelines/tag/photography"
+      }
+    ],
+    "missing": []
+  }
+}

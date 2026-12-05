@@ -1,0 +1,447 @@
+{
+ "id": "mortons",
+ "domain": "restaurants",
+ "name": "Morton's The Steakhouse",
+ "country": "US",
+ "site": "https://www.mortons.com/",
+ "blurb": "Morton's The Steakhouse: fine-dining steakhouse with prime steaks, seafood and classic sides.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the official mortons.com dinner menu page, loaded 1 Dec 2026; prices stay in the data and vary by location.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1d1d1d",
+  "mute": "#5c5c5c",
+  "line": "#e8e4de",
+  "card": "#ffffff",
+  "accent": "#8a1c2b",
+  "accentFg": "#ffffff",
+  "navBg": "#1a1a1a",
+  "navInk": "#ffffff",
+  "heroBg": "#1a1a1a",
+  "heroInk": "#ffffff",
+  "radius": "8px",
+  "font": "serif",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "MORTON'S THE STEAKHOUSE"
+ },
+ "hero": {
+  "headline": "Prime steaks and seafood",
+  "sub": "Full menu with prices.",
+  "cta": "Order now",
+  "cta2": "See the menu"
+ },
+ "categories": [
+  {
+   "title": "Chilled",
+   "items": [
+    {
+     "name": "Jumbo Shrimp Cocktail",
+     "price": "$36",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chef's Selection of Fresh Oysters",
+     "price": "$34",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seared Ahi Tuna",
+     "price": "$33",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lobster & Crab Cocktail",
+     "price": "$48",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Hot",
+   "items": [
+    {
+     "name": "Roasted Bacon Steak",
+     "price": "$30",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Onion Meatballs",
+     "price": "$30",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seared Sea Scallops",
+     "price": "$43",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wagyu Beef Dumplings",
+     "price": "$33",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Oysters Rockefeller",
+     "price": "$34",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp Calabria",
+     "price": "$34",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Soups & Salads",
+   "items": [
+    {
+     "name": "Steakhouse Wedge Salad",
+     "price": "$23",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Caesar",
+     "price": "$23",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chopped House Salad",
+     "price": "$23",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lobster Bisque",
+     "price": "$27",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Onion Soup Gratinée",
+     "price": "$21",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Beefsteak Tomato Salad",
+     "price": "$23",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Midwest Beef",
+   "items": [
+    {
+     "name": "8 oz. Filet Mignon",
+     "price": "$89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "12 oz. Filet Mignon",
+     "price": "$104",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "16 oz. Ribeye",
+     "price": "$104",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "16 oz. New York Strip",
+     "price": "$101",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "20 oz. Bone-In Ribeye",
+     "price": "$113",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Butcher Cuts",
+   "items": [
+    {
+     "name": "14 oz. Dry-Aged Ribeye",
+     "price": "$99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "14 oz. Bone-In Filet Mignon",
+     "price": "$122",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "16 oz. Proprietary Prime Cajun Ribeye",
+     "price": "$104",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Wagyu Features",
+   "items": [
+    {
+     "name": "7 oz. Westholme Filet Mignon",
+     "price": "$110",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "12 oz. Westholme NY Strip",
+     "price": "$158",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "For The Table",
+   "items": [
+    {
+     "name": "36 oz. Tomahawk Ribeye",
+     "price": "$210",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Enhancements",
+   "items": [
+    {
+     "name": "Blue Cheese Butter",
+     "price": "$8",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garlic Butter",
+     "price": "$8",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Black Truffle Butter",
+     "price": "$8",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caymus Butter",
+     "price": "$11",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Béarnaise Sauce",
+     "price": "$6",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rémy Martin Sauce Au Poivre",
+     "price": "$8",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Oscar Style Crab",
+     "price": "$27",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Whipped Horseradish Cream",
+     "price": "$8",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cold-Water Lobster Tail",
+     "price": "$38",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Jumbo Grilled Shrimp",
+     "price": "$18",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Chef Selections",
+   "items": [
+    {
+     "name": "Chicken Christopher",
+     "price": "$51",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Miso Glazed Sea Bass",
+     "price": "$73",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ora King Salmon",
+     "price": "$63",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rack of Lamb",
+     "price": "$96",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Filet Mignon & Lobster Tail",
+     "price": "$99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sides",
+   "items": [
+    {
+     "name": "Truffled Mashed Cauliflower",
+     "price": "$21",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Creamed Spinach",
+     "price": "$21",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sautéed Spinach & Button Mushrooms",
+     "price": "$20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Brussels Sprouts",
+     "price": "$23",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Charred Broccolini",
+     "price": "$21",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Roasted Jumbo Asparagus",
+     "price": "$21",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "King Crab Whipped Potatoes",
+     "price": "$55",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lobster Macaroni Shells & Cheese",
+     "price": "$42",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sour Cream Mashed Potatoes",
+     "price": "$21",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Loaded Baked Potato",
+     "price": "$20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Thick Cut Onion Rings",
+     "price": "$20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Parmesan & Truffle Matchstick Fries",
+     "price": "$20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smoked Gouda & Bacon Au Gratin Potatoes",
+     "price": "$24",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Morton's The Steakhouse",
+   "address": "See the brand site for restaurants",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Morton's The Steakhouse is a restaurant brand serving the menu listed below."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (1 Dec 2026)",
+    "url": "https://www.mortons.com/menu/dinner-mtto/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.mortons.com/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (site palette used)"
+  ]
+ }
+}

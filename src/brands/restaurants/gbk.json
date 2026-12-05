@@ -1,0 +1,529 @@
+{
+ "id": "gbk",
+ "domain": "restaurants",
+ "name": "Gourmet Burger Kitchen",
+ "country": "GB",
+ "site": "https://www.gbk.co.uk/",
+ "blurb": "Gourmet Burger Kitchen: burger restaurant with beef, chicken and plant-based burgers.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the menusprices.uk GBK page (November 2026 capture), loaded 1 Dec 2026; prices stay in the data and vary by site.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1d1d1d",
+  "mute": "#5c5c5c",
+  "line": "#e8e4de",
+  "card": "#ffffff",
+  "accent": "#f26b21",
+  "accentFg": "#ffffff",
+  "navBg": "#1a1a1a",
+  "navInk": "#ffffff",
+  "heroBg": "#fff3e8",
+  "heroInk": "#1a1a1a",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "GBK"
+ },
+ "hero": {
+  "headline": "Burgers made properly",
+  "sub": "Full menu with prices.",
+  "cta": "Order now",
+  "cta2": "See the menu"
+ },
+ "categories": [
+  {
+   "title": "Meal Deals",
+   "items": [
+    {
+     "name": "The Munch Box",
+     "price": "£19.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hero Night In",
+     "price": "£28.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Lover",
+     "price": "£19.95",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "SMASHED BEEF BURGERS",
+   "items": [
+    {
+     "name": "Smashed Classic Burger",
+     "price": "£10.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smashed Blue Cheese",
+     "price": "£11.95",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "BEEF BURGERS",
+   "items": [
+    {
+     "name": "The Slaw and Order Meal",
+     "price": "£17.45",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Slaw & Order",
+     "price": "£13.45",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Classic Beef",
+     "price": "£10.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Cheese",
+     "price": "£11.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Taxi Driver",
+     "price": "£13.45",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Gravy Train",
+     "price": "£13.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Texan Burger",
+     "price": "£12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rocket Man",
+     "price": "£13.45",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "CHICKEN BURGER",
+   "items": [
+    {
+     "name": "Classic Chicken",
+     "price": "£11.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "K Town",
+     "price": "£12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Satay Bomb",
+     "price": "£12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Smokey Clucker",
+     "price": "£13.45",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "BEAN & BEYOND",
+   "items": [
+    {
+     "name": "The Classic Veggie",
+     "price": "£12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Californian",
+     "price": "£13.95",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "PREMIUM SIDES",
+   "items": [
+    {
+     "name": "3 Chicken Tenders",
+     "price": "£6.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "6 Chicken Tenders",
+     "price": "£9.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "4 Crispy Chicken Wings",
+     "price": "£6.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "8 Crispy Chicken Wings",
+     "price": "£11.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Truffle Mac",
+     "price": "£6.95",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "CLASSIC SIDES",
+   "items": [
+    {
+     "name": "Skinny Fries",
+     "price": "£4.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chunky Fries",
+     "price": "£4.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Onion Rings",
+     "price": "£5.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mixed Salad",
+     "price": "£4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "GBK Homeslaw",
+     "price": "£4.50",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "HOUSE RECIPE SAUCES",
+   "items": [
+    {
+     "name": "Garlic Mayo",
+     "price": "£1.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chipotle Mayo",
+     "price": "£1.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "House Mayo",
+     "price": "£1.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baconnaise",
+     "price": "£1.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Habanero Jam",
+     "price": "£1.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "GBK House Relish",
+     "price": "£1.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Satay Sauce",
+     "price": "£1.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blue Cheese Mayo",
+     "price": "£1.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Honey Butter",
+     "price": "£1.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spicy BBQ",
+     "price": "£1.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fiery Red Root Relish",
+     "price": "£1.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Truffle Mayo",
+     "price": "£1.75",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "SHAKES",
+   "items": [
+    {
+     "name": "Lotus Biscoff Milkshake",
+     "price": "£6.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Milkshake",
+     "price": "£6.45",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Vanilla Milkshake",
+     "price": "£6.45",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caramel Milkshake",
+     "price": "£6.45",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Oreo Milkshake",
+     "price": "£6.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Milkshake",
+     "price": "£6.45",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "SOFT DRINKS",
+   "items": [
+    {
+     "name": "Coca Cola Can",
+     "price": "£3.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coke Zero Can",
+     "price": "£3.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Diet Coke Can",
+     "price": "£3.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sprite Zero Can",
+     "price": "£3.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fanta Zero Can 330ml",
+     "price": "£3.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Still Water",
+     "price": "£3.20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sparkling Water",
+     "price": "£3.20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Monster Mango Loco",
+     "price": "£4.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Monster Ultra Zero",
+     "price": "£4.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "J20 Orange and Passionfruit",
+     "price": "£3.20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "J20 Apple and Raspberry",
+     "price": "£3.20",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "BEER & CIDER",
+   "items": [
+    {
+     "name": "Brixton Cold Harbour Lager",
+     "price": "£5.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Brixton Reliance Pale Ale",
+     "price": "£5.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Brixton Atlantic American Pale",
+     "price": "£6.45",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "INCHS Cider",
+     "price": "£5.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lucky Saint",
+     "price": "£5.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cruzcampo Bottle",
+     "price": "£6.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "WINES",
+   "items": [
+    {
+     "name": "Prosecco 20cl",
+     "price": "£8.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Merlot",
+     "price": "£19.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sauvignon Blanc",
+     "price": "£26.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Gourmet Burger Kitchen",
+   "address": "See the brand site for restaurants",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Gourmet Burger Kitchen is a restaurant brand serving the menu listed below."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (November 2026)",
+    "url": "https://menusprices.uk/menu/gourmet-burger-kitchen/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.gbk.co.uk/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (site palette used)"
+  ]
+ }
+}

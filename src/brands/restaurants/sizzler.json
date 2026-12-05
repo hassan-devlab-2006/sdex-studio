@@ -1,0 +1,590 @@
+{
+ "id": "sizzler",
+ "domain": "restaurants",
+ "name": "Sizzler",
+ "country": "US",
+ "site": "https://sizzler.com/",
+ "blurb": "Sizzler: American steak and seafood grill with salad bar and hand-cut steaks.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://fastfoodmenuprices.com/sizzler-menu-prices/ (2019-12-19), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#8c1d18",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#fbeeee",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "SIZZLER"
+ },
+ "hero": {
+  "headline": "American steak and seafood grill with salad bar and hand-cut steaks",
+  "sub": "Prices from a 2026 menu capture; they vary by location.",
+  "cta": "Order now",
+  "cta2": "Find a location"
+ },
+ "categories": [
+  {
+   "title": "How Sizzler Compares",
+   "items": [
+    {
+     "name": "LongHorn Steakhouse",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ponderosa",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Outback Steakhouse",
+     "price": "$15.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sizzler",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Logan's Roadhouse",
+     "price": "$16.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ruth's Chris Steakhouse",
+     "price": "$17.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Saltgrass",
+     "price": "$17.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ted's Montana Grill",
+     "price": "$19.75",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Steak Combos",
+   "items": [
+    {
+     "name": "Steak & Jumbo Crispy Shrimp 6 jumbo crispy shrimp served with 6oz hand-cut tri-tip sirloin and choice of side. Contains: Soy, Wheat, Shellfish",
+     "price": "$26.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak & Lobster Sizzler favorite – wild-caught cold water lobster tail served with at 6oz tri-tip sirloin and choice of side. Contains: Milk, Shellfish",
+     "price": "$44.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak & Grilled Shrimp Skewers NEW! All natural wild-caught jumbo shrimp served with hand-cut 6oz tri-tip sirloin and choice of side. Contains: Milk, Soy, Shellfish",
+     "price": "$31.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak & Italian Herb Chicken 7oz Italian herb-seasoned chicken breast served with 6oz tri-tip sirloin and choice of side. Contains: Milk",
+     "price": "$27.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak & Malibu Chicken Sizzler's Famous Malibu Chicken served with a hand-cut 6oz tri-tip sirloin and choice of side. Contains: Milk, Soy, Wheat",
+     "price": "$25.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Trio Get it all! 6oz tri-tip sirloin, Malibu Chicken & jumbo crispy shrimp with a choice of side. Contains: Eggs, Milk, Soy, Wheat, Shellfish",
+     "price": "$28.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak & Crispy Shrimp Mini crispy shrimp served with hand-cut 6oz tri-tip steak and choice of side. Contains: Soy, Wheat, Shellfish",
+     "price": "$31.89",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Hand Cut Steaks",
+   "items": [
+    {
+     "name": "Tri-Tip Sirloin (8 oz) Our signature steak perfectly seasoned and full of flavor. Includes choice of side.",
+     "price": "$24.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rib Eye (14 oz) Well-marbled, tender, juicy, and delicious. Choice of side included.",
+     "price": "$44.90",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York Strip (12 oz) The steak lovers cut. Lean, juicy, and tender. Choice of side included",
+     "price": "$36.89",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Family Meals for 4",
+   "items": [
+    {
+     "name": "Crispy Shrimp Family Meal A Sizzler favorite! Includes choice of 2 sides and cheese toast for 4. Each side serves 4. Contains: Soy, Wheat, Shellfish",
+     "price": "$73.20",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Shrimp Skewers Family Meal All natural, wild-caught jumbo shrimp. Served with 8 skewers. Includes choice of 2 sides and cheese toast for 4. Each side serves 4. Contains: Milk, Soy, Shellfish",
+     "price": "$89.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baby Back Ribs & Crispy Chicken Strips Includes choice of 2 sides and cheese toast for 4. Each side serves 4. Contains: Soy",
+     "price": "$96.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sliced Grilled Chicken Family Meal Italian herb seasoned and sliced chicken breast. Includes choice of 2 sides and cheese toast for 4. Each side serves 4. Contains: Milk",
+     "price": "$73.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sliced Grilled Tri-Tip Family Meal Our signature steak, perfectly seasoned and full of flavor. Includes choice of 2 sides and cheese toast for 4. Each side serves 4.",
+     "price": "$113.89",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Savory Seafood",
+   "items": [
+    {
+     "name": "Double Lobster Tail Sizzler Favorite! Two wild caught, cold water lobster tails. Choice of side included. Contains: Milk, Shellfish",
+     "price": "$64.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fish & Chips Served with fries. Contains: Eggs, Milk, Soy, Wheat, Fish",
+     "price": "$20.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp! Shrimp! Shrimp! Mini crispy shrimp, jumbo crispy shrimp and shrimp skewer. Side not included. Contains: Milk, Soy, Wheat, Shellfish",
+     "price": "$23.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Shrimp Skewers New! All natural, wild caught jumbo shrimp. Choice of side included. Contains: Milk, Soy, Shellfish",
+     "price": "$24.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Grilled Salmon Choice of side included. Contains: Fish",
+     "price": "$28.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cilantro Lime Barramundi The sustainable seabass! Choice of side included. Contains: Milk, Fish",
+     "price": "$27.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Ribs & Chicken",
+   "items": [
+    {
+     "name": "BBQ Ribs (3) & Chicken 3 bone ribs served with grilled BBQ chicken breast. Choice of side included.",
+     "price": "$25.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Malibu Chicken Sizzler Favorite! Choice of side included.",
+     "price": "$21.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "BBQ Ribs (6 Bone) Choice of side included",
+     "price": "$28.59",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Smaller Plates",
+   "items": [
+    {
+     "name": "Tri-Tip Sirloin (6 oz) Includes side salad or soup & choice of side.",
+     "price": "$22.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Italian Herb Chicken Includes side salad or soup & choice of side.",
+     "price": "$21.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Malibu Chicken Includes side salad or soup & choice of side.",
+     "price": "$20.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Jumbo Crispy Shrimp (6) Includes side salad or soup & choice of side.",
+     "price": "$22.19",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Hand-Crafted Burgers",
+   "items": [
+    {
+     "name": "Crispy Bacon Burger 1/3 pound burger served on a cheese toast brioche bun. Lettuce, tomato, onions, thick cut American cheese, crispy bacon, and burger sauce. Served with fries and pickles on the side.",
+     "price": "$17.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Prime Rib Burger 1/3 pound burger served on a cheese toast brioche bun. Lettuce, tomato, onions, thick cut American cheese, and burger sauce. Served with fries and pickles on the side.",
+     "price": "$16.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Club Served with fries.",
+     "price": "$17.39",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Soups & Salads",
+   "items": [
+    {
+     "name": "Caesar Side Salad The unlimited salad bar is not available for delivery at this time. special requests from the salad bar cannot be fulfilled.",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Clam Chowder Clam chowder",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Noodle Soup Chicken noodle",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "House Side Salad Romaine/Iceberg mix, Grape Tomatoes, Cucumber, Red Onion, Shredded Carrot, Croutons with choice of dressing.",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caesar Entrée Salad",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sides & Add-Ons",
+   "items": [
+    {
+     "name": "Mac & Cheese, Serves 2",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mac & Cheese, Serves 4",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Vegetable Medley Fresh Steamed Vegetable Blend of Broccoli and Carrots.",
+     "price": "$4.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seafood Salad, Serves 2",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheese Toast Sizzler's Famous Cheese Toast by the slice!",
+     "price": "$2.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rice Pilaf Homemade, traditional style. 170 cal.",
+     "price": "$4.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mashed Potatoes Topped with Herb Butter",
+     "price": "$4.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seafood Salad, Serves 4",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Traditional Potato Salad, Serves 2",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Traditional Potato Salad, Serves 4",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Fries Our signature crispy street fries. 500 cal.",
+     "price": "$4.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baked Potato Oven slow-roasted. includes side of margarine, cream and chives. 510 cal.",
+     "price": "$4.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Banana Pudding",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Cake Chocolate cake square with chocolate buttrcreme icing and rainbow sprinkles.",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carrot Cake Carrot cake",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Beverages",
+   "items": [
+    {
+     "name": "Strawberry Lemonade",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Root Beer",
+     "price": "$4.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coca-Cola The cold, refreshing, sparkling classic that america loves.",
+     "price": "$4.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Iced Tea (unsweetened)",
+     "price": "$4.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemonade",
+     "price": "$4.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Milk",
+     "price": "$4.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Apple Juice",
+     "price": "$4.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Orange Juice",
+     "price": "$4.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cranberry Juice",
+     "price": "$4.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Aquafina Bottled Water",
+     "price": "$4.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Diet Coke A crisp, refreshing taste you know and love with zero calories.",
+     "price": "$4.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sprite The cold, refreshing flavors of lemon and lime, perfectly blended.",
+     "price": "$4.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Milk",
+     "price": "$4.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mango Lemonade",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Locations",
+   "address": "See the brand site for restaurants and local prices",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Sizzler is a US restaurant chain. Prices below come from a 2026 menu-price capture (August 2026, San Diego) and can vary by location."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (August 2026, San Diego)",
+    "url": "https://fastfoodmenuprices.com/sizzler-menu-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://sizzler.com/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/sizzler-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/sizzler-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/sizzler-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/sizzler-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/sizzler-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/sizzler-menu-prices/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (neutral palette used)",
+   "official price list"
+  ]
+ }
+}

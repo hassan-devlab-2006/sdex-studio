@@ -1,0 +1,367 @@
+{
+  "id": "itsu",
+  "domain": "restaurants",
+  "name": "itsu",
+  "country": "GB",
+  "site": "https://www.itsu.com/",
+  "blurb": "itsu: Asian-inspired sushi, rice bowls, noodles, steamed gyoza, soups and breakfast, freshly made every day.",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names, kcal data and photos from itsu.com/menu and its sub-category pages (loaded 1 Dec 2026). The site lists calories, not prices, so none are shown (verified=partial). Departments rebalanced to even counts: Sushi & Salads 12 (added the avo baby rolls), Desserts & Snacks 12 (added dark chocolate moons, 3 corn cakes, yuzu cheesecake mochi, pineapple & coconut twist; dropped fiery ginger kombucha and strawberry & matcha mochi, whose only site image is a 517px shared category tile), Cold Drinks 12. Noodles and rice bowls excluded: their only site images are 517x540. Hero is the chicken bento salad photo, distinct from all item photos.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#1d1d1b",
+    "mute": "#6b6b68",
+    "line": "#ececec",
+    "card": "#ffffff",
+    "accent": "#e70095",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#1d1d1b",
+    "heroBg": "#fff0f8",
+    "heroInk": "#1d1d1b",
+    "radius": "16px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "'VAG Rounded Std', Nunito, 'Arial Rounded MT Bold', Arial, sans-serif",
+    "headFont": "'VAG Rounded Std', Nunito, 'Arial Rounded MT Bold', Arial, sans-serif",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "itsu",
+    "image": "/brandlogos/itsu.svg"
+  },
+  "hero": {
+    "headline": "eat beautiful",
+    "sub": "Asian-inspired dishes freshly made in our 83 restaurants.",
+    "cta": "Explore the menu",
+    "cta2": "Find a restaurant",
+    "image": "/brandimg/itsu/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "Sushi & Salads",
+      "items": [
+        {
+          "name": "the spicy tuna dragon",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/000.webp",
+          "v": false
+        },
+        {
+          "name": "the salmon dragon",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/001.webp",
+          "v": false
+        },
+        {
+          "name": "the salmon baby rolls",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/003.webp",
+          "v": false
+        },
+        {
+          "name": "the sushi festival",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/005.webp",
+          "v": false
+        },
+        {
+          "name": "the super salmon light",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/006.webp",
+          "v": false
+        },
+        {
+          "name": "the tuna & salmon sushi",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/007.webp",
+          "v": false
+        },
+        {
+          "name": "the tuna & salmon sashimi",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/008.webp",
+          "v": false
+        },
+        {
+          "name": "the California rolls",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/009.webp",
+          "v": false
+        },
+        {
+          "name": "the salmon & avo rolls",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/010.webp",
+          "v": false
+        },
+        {
+          "name": "the salmon full house",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/011.webp",
+          "v": false
+        },
+        {
+          "name": "the best of itsu",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/012.webp",
+          "v": false
+        },
+        {
+          "name": "the avo baby rolls",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/104.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Desserts & Snacks",
+      "items": [
+        {
+          "name": "original prawn crackers",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/067.webp",
+          "v": false
+        },
+        {
+          "name": "Chinese prawn crackers",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/068.webp",
+          "v": false
+        },
+        {
+          "name": "Thai prawn crackers",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/069.webp",
+          "v": false
+        },
+        {
+          "name": "Japanese prawn crackers",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/070.webp",
+          "v": false
+        },
+        {
+          "name": "chocolate edamame",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/074.webp",
+          "v": false
+        },
+        {
+          "name": "raspberry & elderflower kombucha",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/088.webp",
+          "v": false
+        },
+        {
+          "name": "60% dark chocolate moons",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/105.webp",
+          "v": false
+        },
+        {
+          "name": "dark chocolate corn cakes",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/106.webp",
+          "v": false
+        },
+        {
+          "name": "milk chocolate corn cakes",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/107.webp",
+          "v": false
+        },
+        {
+          "name": "salted caramel corn cakes",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/108.webp",
+          "v": false
+        },
+        {
+          "name": "yuzu cheesecake mochi",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/109.webp",
+          "v": false
+        },
+        {
+          "name": "pineapple & coconut twist",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/110.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Cold Drinks",
+      "items": [
+        {
+          "name": "mango passionfruit bubble tea",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/090.webp",
+          "v": false
+        },
+        {
+          "name": "lychee rose bubble tea",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/091.webp",
+          "v": false
+        },
+        {
+          "name": "lemon bubble tea",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/092.webp",
+          "v": false
+        },
+        {
+          "name": "itsu sparkling water",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/093.webp",
+          "v": false
+        },
+        {
+          "name": "sparkling refill flask",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/094.webp",
+          "v": false
+        },
+        {
+          "name": "raspberry & dragon fruit zen'water can",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/095.webp",
+          "v": false
+        },
+        {
+          "name": "cucumber & mint zen'water can",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/096.webp",
+          "v": false
+        },
+        {
+          "name": "peach & lychee zen'water can",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/097.webp",
+          "v": false
+        },
+        {
+          "name": "ginger & lime zen'water can",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/098.webp",
+          "v": false
+        },
+        {
+          "name": "lemon & yuzu zen'water can",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/099.webp",
+          "v": false
+        },
+        {
+          "name": "coca cola zero sugar",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/102.webp",
+          "v": false
+        },
+        {
+          "name": "asahi",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/itsu/103.webp",
+          "v": false
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "name": "itsu",
+      "address": "Restaurants across the UK",
+      "hours": "Hours vary by restaurant"
+    }
+  ],
+  "about": {
+    "title": "eat beautiful",
+    "body": "Asian-inspired dishes freshly made in our 83 restaurants. Noodles, brown rice, dumplings, soups & sushi. Steamed [not fried], packed with wholegrains, fibre, protein & greens."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "item names, kcal, photos (official menu + sub-category pages)",
+        "url": "https://www.itsu.com/menu/"
+      },
+      {
+        "what": "logo, brand magenta #e70095, VAG Rounded Std font stack (site stylesheet /css/fonts.css)",
+        "url": "https://www.itsu.com/"
+      },
+      {
+        "what": "hero headline and about copy",
+        "url": "https://www.itsu.com/"
+      }
+    ],
+    "missing": [
+      "VAG Rounded Std thin/light/bold webfonts (commercial, site-licensed; not redistributable). Nunito (OFL) shipped in brandfonts as the open rounded fallback; VAG Rounded Std named first in the stacks."
+    ]
+  },
+  "nav": [
+    {
+      "label": "restaurants",
+      "go": "https://www.itsu.com/restaurant/"
+    },
+    {
+      "label": "health[ier] menu",
+      "go": "https://www.itsu.com/menu/"
+    },
+    {
+      "label": "find us",
+      "go": "https://www.itsu.com/location/"
+    },
+    {
+      "label": "loyalty",
+      "go": "https://www.itsu.com/loyalty/"
+    },
+    {
+      "label": "catering",
+      "go": "https://www.itsu.com/catering/"
+    },
+    {
+      "label": "grocery",
+      "go": "https://www.itsu.com/grocery/"
+    }
+  ]
+}

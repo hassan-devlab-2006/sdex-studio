@@ -1,0 +1,429 @@
+{
+ "id": "n26",
+ "family": "fintech",
+ "kind": "bank",
+ "name": "N26",
+ "country": "DE",
+ "site": "https://n26.com/",
+ "blurb": "N26",
+ "verified": "yes",
+ "note": "Plan names, monthly prices and plan features read on n26.com/en-eu/pricing (1 December 2026). Company age, licence and customer numbers from n26.com/en-eu/security. Brand colour teal #045E58 from n26.com. Balances, transactions, payees and bills in the app screens are the built-in account's own figures.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#0b0b0b",
+  "mute": "#5f6668",
+  "line": "#e4e7e6",
+  "card": "#ffffff",
+  "accent": "#045e58",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#0b0b0b",
+  "heroBg": "#eef3f2",
+  "heroInk": "#0b0b0b",
+  "appBg": "#ffffff",
+  "appCard": "#f4f6f6",
+  "appInk": "#0b0b0b",
+  "appMute": "#5f6668",
+  "appLine": "#e4e7e6",
+  "cardArt": [
+   "#045e58",
+   "#022f2c"
+  ],
+  "radius": "14px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "N26",
+  "image": "/brandlogos/n26.svg"
+ },
+ "hero": {
+  "image": "/brandimg/n26/hero.webp",
+  "headline": "The first bank you'll love",
+  "cta": {
+   "label": "Open bank account",
+   "go": "products"
+  },
+  "cta2": {
+   "label": "Compare personal plans",
+   "go": "pricing"
+  },
+  "shape": "center"
+ },
+ "products": [
+  {
+   "name": "Standard",
+   "blurb": "Bank for free",
+   "price": "Free",
+   "features": [
+    "Open your account in minutes and enjoy 100% mobile banking."
+   ],
+   "icon": "wallet",
+   "v": true
+  },
+  {
+   "name": "Smart",
+   "blurb": "Bank with more control",
+   "price": "€4.90 a month",
+   "features": [
+    "Everything in Standard",
+    "Up to 10 Spaces sub-accounts",
+    "Shared Spaces"
+   ],
+   "icon": "layers",
+   "v": true
+  },
+  {
+   "name": "Go",
+   "blurb": "Bank at home or on the go",
+   "price": "€9.90 a month",
+   "features": [
+    "Everything in Smart",
+    "Free ATM withdrawals outside the eurozone",
+    "1% cashback while traveling",
+    "Travel insurance"
+   ],
+   "icon": "plane",
+   "v": true
+  },
+  {
+   "name": "Metal",
+   "blurb": "Make a statement",
+   "price": "€16.90 a month",
+   "features": [
+    "Everything in Go",
+    "Metal debit card",
+    "Mobile phone insurance",
+    "Purchase protection"
+   ],
+   "icon": "credit-card",
+   "v": true
+  }
+ ],
+ "cards": [
+  {
+   "name": "N26 debit card",
+   "network": "Mastercard",
+   "blurb": "Get a free virtual card and monthly ATM withdrawals.",
+   "fee": "Included",
+   "features": [],
+   "image": "/brandimg/n26/card.webp",
+   "v": true
+  },
+  {
+   "name": "N26 Metal card",
+   "network": "Mastercard",
+   "blurb": "",
+   "fee": "€16.90 a month with Metal",
+   "features": [
+    "Make a statement"
+   ],
+   "image": "/brandimg/n26/card1.webp",
+   "v": true
+  }
+ ],
+ "fees": [
+  {
+   "title": "Plans",
+   "items": [
+    {
+     "label": "Standard",
+     "value": "Free",
+     "v": true
+    },
+    {
+     "label": "Smart",
+     "value": "€4.90 a month",
+     "v": true
+    },
+    {
+     "label": "Go",
+     "value": "€9.90 a month",
+     "v": true
+    },
+    {
+     "label": "Metal",
+     "value": "€16.90 a month",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Cash",
+   "items": [
+    {
+     "label": "ATM withdrawals in euros on Standard",
+     "value": "2 free a month",
+     "v": true
+    },
+    {
+     "label": "ATM withdrawals outside the eurozone on Go and Metal",
+     "value": "Free",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Savings",
+   "items": [
+    {
+     "label": "Instant Savings interest",
+     "value": "0.25% p.a. to 0.55% p.a.",
+     "note": "Depends on your plan",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Travel",
+   "items": [
+    {
+     "label": "Travel cashback on Go and Metal",
+     "value": "1%",
+     "v": true
+    },
+    {
+     "label": "Travel insurance on Go and Metal",
+     "value": "Included",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "security": {
+  "title": "Security you can bank on",
+  "body": "As a fully-licensed German bank built on the latest technology, N26 works to keep your money in safe hands.",
+  "points": [
+   {
+    "title": "A fully licensed bank",
+    "body": "",
+    "icon": "shield"
+   },
+   {
+    "title": "Deposit protection",
+    "body": "",
+    "icon": "lock"
+   }
+  ]
+ },
+ "faq": [],
+ "stats": [
+  {
+   "label": "customers",
+   "value": "7 million+"
+  },
+  {
+   "label": "markets",
+   "value": "25"
+  },
+  {
+   "label": "founded",
+   "value": "2013"
+  },
+  {
+   "label": "European banking licence since",
+   "value": "2016"
+  }
+ ],
+ "about": {
+  "title": "",
+  "body": "",
+  "mission": ""
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "plan names, monthly prices, plan features",
+    "url": "https://n26.com/en-eu/pricing"
+   },
+   {
+    "what": "founding year, licence, markets, customers, security",
+    "url": "https://n26.com/en-eu/security"
+   },
+   {
+    "what": "logo",
+    "url": "https://n26.com/"
+   },
+   {
+    "what": "card images",
+    "url": "https://images.ctfassets.net/q33z48p65a6w/5hHTIBMb1bH5bSiIeE73Gy/f2c75f274ba1288607daa508b94fb4a4/360x144-Personal-Standard.png"
+   },
+   {
+    "what": "hero visual",
+    "url": "https://images.ctfassets.net/q33z48p65a6w/3lY8Xpq0IsnbZqFMQ8unTz/d0b91b89f96c063855e48f84020757d1/Bottom_Module_Snap_Fullsize_Desktop_EN.png"
+   }
+  ],
+  "missing": [
+   "app screenshots"
+  ]
+ },
+ "lang": "en-EU",
+ "nav": [
+  {
+   "label": "Compare personal plans",
+   "go": "pricing"
+  },
+  {
+   "label": "Banking features",
+   "go": "products"
+  },
+  {
+   "label": "Mastercard",
+   "go": "cards"
+  },
+  {
+   "label": "Security",
+   "go": "security"
+  },
+  {
+   "label": "About us",
+   "go": "company"
+  }
+ ],
+ "navCta": {
+  "label": "Open bank account",
+  "go": "products"
+ },
+ "footer": [
+  {
+   "title": "Company",
+   "links": [
+    {
+     "label": "About us",
+     "go": "company"
+    },
+    {
+     "label": "Leadership Team"
+    },
+    {
+     "label": "Investor Relations"
+    },
+    {
+     "label": "Sustainability"
+    },
+    {
+     "label": "Careers"
+    },
+    {
+     "label": "Press"
+    }
+   ]
+  },
+  {
+   "title": "Help",
+   "links": [
+    {
+     "label": "Customer Support"
+    },
+    {
+     "label": "Sitemap"
+    },
+    {
+     "label": "Financial crime policies"
+    }
+   ]
+  },
+  {
+   "title": "LEARN",
+   "links": [
+    {
+     "label": "Blog"
+    },
+    {
+     "label": "Banking basics"
+    },
+    {
+     "label": "Trading glossary"
+    }
+   ]
+  },
+  {
+   "title": "More",
+   "links": [
+    {
+     "label": "Security",
+     "go": "security"
+    },
+    {
+     "label": "Refer a friend"
+    },
+    {
+     "label": "Expats"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "kind": "products",
+   "title": "Choose your plan",
+   "source": "n26.com/en-eu",
+   "link": {
+    "label": "Compare personal plans",
+    "go": "pricing"
+   },
+   "count": 3,
+   "sub": "Find the N26 plan that's best for you and open your account in minutes.",
+   "style": "cols2"
+  },
+  {
+   "kind": "stats",
+   "title": "Bank and invest in one app",
+   "source": "n26.com/en-eu",
+   "sub": "Invest in 5,000+ stocks, ETFs, ready-made funds, and more without switching apps.",
+   "style": "cards"
+  },
+  {
+   "kind": "cards",
+   "title": "The card made for travel",
+   "source": "n26.com/en-eu",
+   "link": {
+    "label": "Mastercard",
+    "go": "cards"
+   },
+   "sub": "Travel stress-free thanks to free ATM withdrawals abroad and insurance."
+  },
+  {
+   "kind": "text",
+   "title": "Bank for free with no hidden fees",
+   "source": "n26.com/en-eu",
+   "sub": "Open your account in minutes and enjoy 100% mobile banking."
+  },
+  {
+   "kind": "cta",
+   "title": "Make your money work harder",
+   "source": "n26.com/en-eu",
+   "link": {
+    "label": "Open bank account",
+    "go": "products"
+   }
+  }
+ ],
+ "pages": {
+  "products": {
+   "title": "Banking features",
+   "sub": ""
+  },
+  "pricing": {
+   "title": "Choose your plan",
+   "sub": ""
+  },
+  "cards": {
+   "title": "The card made for travel",
+   "sub": ""
+  },
+  "security": {
+   "title": "Security",
+   "sub": ""
+  },
+  "company": {
+   "title": "About us",
+   "sub": ""
+  },
+  "help": {
+   "title": "",
+   "sub": ""
+  }
+ }
+}

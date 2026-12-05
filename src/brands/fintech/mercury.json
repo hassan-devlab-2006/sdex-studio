@@ -1,0 +1,359 @@
+{
+ "id": "mercury",
+ "family": "fintech",
+ "kind": "bank",
+ "name": "Mercury",
+ "country": "US",
+ "site": "https://mercury.com",
+ "blurb": "Mercury",
+ "verified": "partial",
+ "note": "Pricing and plan facts read from mercury.com/pricing; copy from mercury.com home, security and about pages.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1e1e2a",
+  "mute": "#535366",
+  "line": "#e4e4ec",
+  "card": "#f7f7fb",
+  "accent": "#4c5fd5",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1e1e2a",
+  "heroBg": "#272735",
+  "heroInk": "#ffffff",
+  "cardArt": [
+   "#272735",
+   "#4c5fd5"
+  ],
+  "radius": "12px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "lang": "en-US",
+ "nav": [
+  {
+   "label": "Checking & Savings",
+   "go": "products"
+  },
+  {
+   "label": "Business Credit Cards",
+   "go": "cards"
+  },
+  {
+   "label": "Pricing",
+   "go": "pricing"
+  }
+ ],
+ "navCta": {
+  "label": "Open account",
+  "go": "products"
+ },
+ "footer": [
+  {
+   "title": "Products",
+   "links": [
+    {
+     "label": "Business Checking & Savings",
+     "go": "products"
+    },
+    {
+     "label": "Treasury"
+    },
+    {
+     "label": "Business Credit Cards",
+     "go": "cards"
+    },
+    {
+     "label": "Working Capital Loans"
+    },
+    {
+     "label": "Venture Debt"
+    },
+    {
+     "label": "Personal Banking"
+    },
+    {
+     "label": "Pricing",
+     "go": "pricing"
+    }
+   ]
+  },
+  {
+   "title": "Company",
+   "links": [
+    {
+     "label": "Our Story"
+    },
+    {
+     "label": "Careers"
+    },
+    {
+     "label": "Security"
+    },
+    {
+     "label": "Status"
+    }
+   ]
+  },
+  {
+   "title": "Resources",
+   "links": [
+    {
+     "label": "Blog"
+    },
+    {
+     "label": "Tools"
+    },
+    {
+     "label": "Events"
+    },
+    {
+     "label": "Help Center"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "kind": "products",
+   "title": "Business banking & more",
+   "link": {
+    "label": "Pricing",
+    "go": "pricing"
+   },
+   "count": 3,
+   "source": "mercury.com/"
+  },
+  {
+   "kind": "cards",
+   "title": "Get a credit card instantly",
+   "source": "mercury.com/"
+  },
+  {
+   "kind": "stats",
+   "title": "Loved by 450K+ of the most ambitious entrepreneurs on the planet",
+   "source": "mercury.com/"
+  },
+  {
+   "kind": "cta",
+   "title": "Apply online in 10 minutes",
+   "link": {
+    "label": "Open account",
+    "go": "products"
+   },
+   "source": "mercury.com/"
+  }
+ ],
+ "pages": {
+  "products": {
+   "title": "Business banking & more",
+   "sub": ""
+  },
+  "pricing": {
+   "title": "Pricing that fits your business",
+   "sub": "Banking services and essential tools are always $0/mo"
+  },
+  "cards": {
+   "title": "Cards & expense management",
+   "sub": ""
+  },
+  "security": {
+   "title": "Banking with built-in peace of mind",
+   "sub": ""
+  },
+  "company": {
+   "title": "Transformative banking for ambitious entrepreneurs",
+   "sub": ""
+  },
+  "help": {
+   "title": "",
+   "sub": ""
+  }
+ },
+ "logo": {
+  "text": "Mercury",
+  "image": "/brandlogos/mercury.png"
+ },
+ "hero": {
+  "headline": "Radically different banking",
+  "cta": {
+   "label": "Open account",
+   "go": "products"
+  },
+  "cta2": {
+   "label": "Pricing",
+   "go": "pricing"
+  },
+  "image": "/brandimg/mercury/hero.webp",
+  "shape": "center",
+  "sub": "For $0/month, get started with business banking that helps you accomplish everything you want to do with your money."
+ },
+ "products": [
+  {
+   "name": "Mercury",
+   "price": "$0/mo",
+   "blurb": "Powerful banking and finance essentials included with every account.",
+   "features": [
+    "No monthly fees, overdraft penalties, or minimum balances",
+    "Business checking and savings"
+   ],
+   "v": true
+  },
+  {
+   "name": "Mercury Plus",
+   "price": "$29.90/mo",
+   "blurb": "For businesses that need more efficiencies and streamlined invoicing.",
+   "features": [
+    "Recurring invoices",
+    "Unlimited 1099 tax filings",
+    "Priority Support"
+   ],
+   "v": true
+  },
+  {
+   "name": "Mercury Pro",
+   "price": "$299/mo",
+   "blurb": "For businesses with complex operations that need a relationship manager.",
+   "features": [
+    "Relationship manager",
+    "NetSuite categorizations"
+   ],
+   "v": true
+  }
+ ],
+ "cards": [
+  {
+   "name": "IO Credit Card",
+   "network": "Mastercard",
+   "blurb": "Earn 1.5% cashback on credit spend",
+   "fee": "1.5% cashback",
+   "features": [
+    "Virtual and physical debit and credit cards",
+    "Custom spend limits and merchant-locked cards"
+   ],
+   "image": "/brandimg/mercury/card.webp",
+   "v": true
+  }
+ ],
+ "fees": [
+  {
+   "title": "Sending and receiving money",
+   "items": [
+    {
+     "label": "ACH (same-day & next-day)",
+     "value": "$0",
+     "v": true
+    },
+    {
+     "label": "Domestic wires (same-day & next-day)",
+     "value": "$0",
+     "v": true
+    },
+    {
+     "label": "Real-time payments",
+     "value": "$0",
+     "v": true
+    },
+    {
+     "label": "Checkbooks",
+     "value": "$0",
+     "v": true
+    },
+    {
+     "label": "USD international wires",
+     "value": "$0",
+     "v": true
+    },
+    {
+     "label": "Non-USD international wires",
+     "value": "1% currency exchange fee",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Company cards",
+   "items": [
+    {
+     "label": "Non-USD card transactions",
+     "value": "3% currency exchange fee",
+     "v": true
+    },
+    {
+     "label": "Corporate credit cards",
+     "value": "1.5% cashback",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "security": {
+  "title": "Banking with built-in peace of mind",
+  "points": [
+   {
+    "title": "Controls that keep you in control",
+    "body": "",
+    "icon": "shield"
+   }
+  ]
+ },
+ "faq": [],
+ "stats": [
+  {
+   "label": "businesses",
+   "value": "450K+"
+  },
+  {
+   "label": "annualized revenue",
+   "value": "$1B"
+  },
+  {
+   "label": "FDIC insurance through partner banks",
+   "value": "Up to $5M"
+  },
+  {
+   "label": "to apply online",
+   "value": "10 minutes"
+  }
+ ],
+ "about": {
+  "title": "",
+  "body": "",
+  "mission": ""
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://mercury.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://mercury.com/pricing"
+   },
+   {
+    "what": "security",
+    "url": "https://mercury.com/security"
+   },
+   {
+    "what": "about",
+    "url": "https://mercury.com/about"
+   },
+   {
+    "what": "logo",
+    "url": "https://www.datocms-assets.com/115132/1743087413-mercury-logo.png"
+   },
+   {
+    "what": "hero image",
+    "url": "https://www.datocms-assets.com/115132/1764029696-2025_fem_homepage-cards_4x5.webp"
+   },
+   {
+    "what": "card image",
+    "url": "https://www.datocms-assets.com/115132/1764618964-2025_fem_homepage-cashback_4x5.webp"
+   }
+  ],
+  "missing": [
+   "Plan prices from the pricing page; security paragraphs not on the page text"
+  ]
+ }
+}

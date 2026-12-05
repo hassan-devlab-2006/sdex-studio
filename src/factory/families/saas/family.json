@@ -1,0 +1,9 @@
+{
+  "id": "saas",
+  "label": "SaaS & productivity",
+  "domains": {
+    "productivity": "Productivity",
+    "crm": "CRM & sales",
+    "design": "Design & creative"
+  }
+}

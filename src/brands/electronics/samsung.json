@@ -1,0 +1,237 @@
+{
+  "id": "samsung",
+  "domain": "electronics",
+  "name": "Samsung",
+  "country": "United Kingdom",
+  "site": "https://www.samsung.com/uk/",
+  "blurb": "Consumer electronics maker",
+  "currency": "GBP",
+  "verified": "yes",
+  "note": "Products, GBP prices and photos captured from samsung.com/uk category pages (smartphones, tablets, watches, audio devices) via the cloud browser on 2026-12-01; photos from images.samsung.com; logo is Samsung's own header SVG; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#f5f5f5",
+    "ink": "#000000",
+    "mute": "#5f5f5f",
+    "line": "#e5e5e5",
+    "card": "#ffffff",
+    "accent": "#1428a0",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#000000",
+    "heroBg": "#1428a0",
+    "heroInk": "#ffffff",
+    "deal": "#d4145a",
+    "stock": "#1e7e34",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "SamsungOne",
+    "fontFallback": "Figtree, Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "text": "Samsung",
+    "image": "/brandlogos/samsung.svg"
+  },
+  "hero": {
+    "headline": "Galaxy phones, tablets, watches and soundbars",
+    "sub": "Shop the latest Samsung devices.",
+    "cta": "Shop now",
+    "cta2": "Smartphones"
+  },
+  "departments": [
+    {
+      "title": "Smartphones",
+      "icon": "phone",
+      "products": [
+        {
+          "name": "Galaxy S26 FE",
+          "price": "£699.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/sma00.webp",
+          "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-fe-pistachio-128gb-sm-s741blgdeub/"
+        },
+        {
+          "name": "Galaxy S26 Ultra",
+          "price": "£1,529.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/sma01.webp",
+          "url": "https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/"
+        },
+        {
+          "name": "Galaxy Z Flip8",
+          "price": "£1,149.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/sma05.webp",
+          "url": "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/"
+        },
+        {
+          "name": "Galaxy A57 5G",
+          "price": "£479.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/sma06.webp",
+          "url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbdeub/"
+        }
+      ]
+    },
+    {
+      "title": "Tablets",
+      "icon": "layout",
+      "products": [
+        {
+          "name": "Galaxy Tab S12 Ultra 14.6\"",
+          "price": "£1,599.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/tab00.webp",
+          "url": "https://www.samsung.com/uk/tablets/galaxy-tab-s/galaxy-tab-s12-ultra-silver-512gb-sm-x940nzspeub/"
+        },
+        {
+          "name": "Galaxy Tab S11 11\"",
+          "price": "£779.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/tab06.webp",
+          "url": "https://www.samsung.com/uk/tablets/galaxy-tab-s/galaxy-tab-s11-silver-512gb-wi-fi-sm-x730nzsteub/"
+        },
+        {
+          "name": "Galaxy Tab S10 FE 10.9\" Wi-Fi",
+          "price": "£429.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/tab10.webp",
+          "url": "https://www.samsung.com/uk/tablets/galaxy-tab-s/galaxy-tab-s10-fe-grey-128gb-wi-fi-sm-x520nzareub/"
+        },
+        {
+          "name": "Galaxy Tab S10 Lite 10.9\" Wi-Fi",
+          "price": "£459.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/tab13.webp",
+          "url": "https://www.samsung.com/uk/tablets/galaxy-tab-s/galaxy-tab-s10-lite-coralred-256gb-wi-fi-sm-x400nzrpeub/"
+        }
+      ]
+    },
+    {
+      "title": "Watches",
+      "icon": "clock",
+      "products": [
+        {
+          "name": "Galaxy Watch Ultra2",
+          "price": "£649.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/wat00.webp",
+          "url": "https://www.samsung.com/uk/watches/galaxy-watch/galaxy-watch-ultra2-titanium-silver-lte-sm-l715fzsaeub/"
+        },
+        {
+          "name": "Galaxy Watch9 40mm Bluetooth",
+          "price": "£349.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/wat01.webp",
+          "url": "https://www.samsung.com/uk/watches/galaxy-watch/galaxy-watch9-40mm-graphite-bluetooth-sm-l340nzkaeub/"
+        },
+        {
+          "name": "Galaxy Watch8 Classic 46mm Bluetooth",
+          "price": "£339.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/wat05.webp",
+          "url": "https://www.samsung.com/uk/watches/galaxy-watch/galaxy-watch8-classic-46mm-black-bluetooth-sm-l500nzkaeua/"
+        },
+        {
+          "name": "Galaxy Watch8 44mm LTE",
+          "price": "£279.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/wat10.webp",
+          "url": "https://www.samsung.com/uk/watches/galaxy-watch/galaxy-watch8-44mm-graphite-lte-sm-l335fdaaeua/"
+        }
+      ]
+    },
+    {
+      "title": "Soundbars",
+      "icon": "speaker",
+      "products": [
+        {
+          "name": "Q600H Q-Series 3.1.2ch Soundbar",
+          "price": "£299.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/aud02.webp",
+          "url": "https://www.samsung.com/uk/audio-devices/soundbar/q600h-black-hw-q600h-xu/"
+        },
+        {
+          "name": "Q800H Q-Series 5.1.2ch Soundbar",
+          "price": "£649.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/aud03.webp",
+          "url": "https://www.samsung.com/uk/audio-devices/soundbar/q800h-black-hw-q800h-xu/"
+        },
+        {
+          "name": "Q930H Q-Series 9.1.4ch Soundbar",
+          "price": "£899.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/aud04.webp",
+          "url": "https://www.samsung.com/uk/audio-devices/soundbar/q930h-black-hw-q930h-xu/"
+        },
+        {
+          "name": "QS700F Q-Series 3.1.2ch Soundbar",
+          "price": "£529.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/samsung/aud06.webp",
+          "url": "https://www.samsung.com/uk/audio-devices/soundbar/qs700f-q-series-soundbar-with-subwoofer-black-hw-qs700f-xu/"
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "London",
+      "Manchester",
+      "Birmingham",
+      "Leeds"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Samsung Electronics",
+      "address": "Suwon, South Korea",
+      "detail": "Headquarters"
+    }
+  ],
+  "about": {
+    "title": "About Samsung",
+    "body": "Samsung Electronics is a South Korean electronics company founded in 1969 and headquartered in Suwon. It makes smartphones, tablets, watches, televisions, home appliances and semiconductors."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, GBP prices and photos",
+        "url": "https://www.samsung.com/uk/smartphones/all-smartphones/ (plus tablets/all-tablets, watches/all-watches, audio-devices/all-audio-devices)"
+      },
+      {
+        "what": "Logo (own header SVG)",
+        "url": "https://www.samsung.com/uk/"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Samsung_Electronics"
+      }
+    ],
+    "missing": [
+      "Font: SamsungOne is the site's proprietary typeface, so no files are shipped; Figtree is the closest open match, next in the font stack."
+    ]
+  },
+  "labels": {
+    "search": "Search"
+  }
+}

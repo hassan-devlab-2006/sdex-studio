@@ -1,0 +1,874 @@
+{
+  "id": "zizzi",
+  "domain": "restaurants",
+  "name": "Zizzi",
+  "country": "GB",
+  "site": "https://www.zizzi.co.uk/",
+  "blurb": "Zizzi: Italian restaurant with pizza, pasta, salads and desserts.",
+  "mode": "order",
+  "verified": "yes",
+  "note": "Every item, description, price and photo comes from the structured menu data on zizzi.co.uk/menus, loaded 1 Dec 2026; prices vary by restaurant. Colours from the site CSS.",
+  "theme": {
+    "bg": "#fffef1",
+    "ink": "#1d3e4b",
+    "mute": "#5c6e75",
+    "line": "#e6e3cf",
+    "card": "#ffffff",
+    "accent": "#e21907",
+    "accentFg": "#ffffff",
+    "navBg": "#1d3e4b",
+    "navInk": "#fffef1",
+    "heroBg": "#1d3e4b",
+    "heroInk": "#fffef1",
+    "radius": "4px",
+    "font": "sans",
+    "caps": true,
+    "variant": "center",
+    "fontFamily": "Arial, 'Helvetica Neue', sans-serif",
+    "headFont": "'Knockout 74', Oswald, Arial, sans-serif",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "ZIZZI",
+    "image": "/brandlogos/zizzi.svg"
+  },
+  "hero": {
+    "headline": "Come hungry. Leave happy.",
+    "sub": "Bowlfuls of pasta, pizzas with light, crispy bases, generous portions and food that makes you go 'oooooo' when it hits the table. And dessert? Always.",
+    "cta": "Book a table",
+    "cta2": "View the menu",
+    "image": "/brandimg/zizzi/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "Starters",
+      "items": [
+        {
+          "name": "Pasta Crisps",
+          "price": "£3.25",
+          "desc": "Smoked paprika. Garlic. Salt & pepper. Calabrese dip.",
+          "image": "/brandimg/zizzi/000.webp",
+          "v": true
+        },
+        {
+          "name": "Olive Bowl",
+          "price": "£4.25",
+          "desc": "Queen Green. Nocellara. Purple Kalamata.",
+          "image": "/brandimg/zizzi/001.webp",
+          "v": true
+        },
+        {
+          "name": "Dough Crusts",
+          "price": "£7.75",
+          "desc": "Freshly baked. Maldon Sea Salt. Garlic aioli.",
+          "image": "/brandimg/zizzi/002.webp",
+          "v": true
+        },
+        {
+          "name": "Garlic Bread",
+          "price": "£6.75",
+          "desc": "Garlic. Rosemary.",
+          "image": "/brandimg/zizzi/006.webp",
+          "v": true
+        },
+        {
+          "name": "Chorizo & Mozzarella Bombe",
+          "price": "£8.25",
+          "desc": "Large freshly baked gooey cheesy dough ball. Hot honey.",
+          "image": "/brandimg/zizzi/007.webp",
+          "v": true
+        },
+        {
+          "name": "Garlic & Mozzarella Bombe",
+          "price": "£8.25",
+          "desc": "Large freshly baked gooey cheesy dough ball. Hot honey.",
+          "image": "/brandimg/zizzi/008.webp",
+          "v": true
+        },
+        {
+          "name": "Garlic Bread with Mozzarella",
+          "price": "£7.25",
+          "desc": "Just cheese",
+          "image": "/brandimg/zizzi/009.webp",
+          "v": true
+        },
+        {
+          "name": "Garlic Bread with Mozzarella & Caramelised Onions",
+          "price": "£7.25",
+          "desc": "with caramelised balsamic onions.",
+          "image": "/brandimg/zizzi/010.webp",
+          "v": true
+        },
+        {
+          "name": "Cheesy Chilli Garlic Bread",
+          "price": "£7.45",
+          "desc": "",
+          "image": "/brandimg/zizzi/011.webp",
+          "v": true
+        },
+        {
+          "name": "Burrata Caprese",
+          "price": "£8.95",
+          "desc": "Whole burrata. Red & orange baby plum tomatoes. Red onion.",
+          "image": "/brandimg/zizzi/012.webp",
+          "v": true
+        },
+        {
+          "name": "La Bomba Meatballs",
+          "price": "£8.45",
+          "desc": "Pork, fennel & mozzarella meatballs. Fiery La Bomba sauce. Melted mozzarella.",
+          "image": "/brandimg/zizzi/013.webp",
+          "v": true
+        },
+        {
+          "name": "Aubergine Fritti",
+          "price": "£8.25",
+          "desc": "Polenta-coated aubergine wedges. Calabrese dip.",
+          "image": "/brandimg/zizzi/014.webp",
+          "v": true
+        },
+        {
+          "name": "Bruschetta Classica",
+          "price": "£7.95",
+          "desc": "Red & orange baby plum tomatoes. Red onion. Freshly baked bread. Balsamic drizzle.",
+          "image": "/brandimg/zizzi/015.webp",
+          "v": true
+        },
+        {
+          "name": "Mushroom Brindisi",
+          "price": "£8.25",
+          "desc": "Creamy Portobello & Porcini mushrooms. Riserva cheese. Crispy sage. Freshly baked dough crusts.",
+          "image": "/brandimg/zizzi/016.webp",
+          "v": true
+        },
+        {
+          "name": "King Prawn Spiedini",
+          "price": "£9.25",
+          "desc": "Harissa-marinated king prawns roasted on a skewer. Calabrese sauce.",
+          "image": "/brandimg/zizzi/017.webp",
+          "v": true
+        },
+        {
+          "name": "Calamari Small",
+          "price": "£8.95",
+          "desc": "Crispy squid. Garlic aioli.",
+          "image": "/brandimg/zizzi/018.webp",
+          "v": true
+        },
+        {
+          "name": "Calamari Large",
+          "price": "£16.75",
+          "desc": "Crispy squid. Garlic aioli.",
+          "image": "/brandimg/zizzi/019.webp",
+          "v": true
+        },
+        {
+          "name": "Chilli Calamari - Small",
+          "price": "£8.95",
+          "desc": "Crispy squid. Hot honey. Crispy chilli oil. Garlic aioli.",
+          "image": "/brandimg/zizzi/020.webp",
+          "v": true
+        },
+        {
+          "name": "Chilli Calamari - Large",
+          "price": "£16.95",
+          "desc": "Crispy squid. Hot honey. Crispy chilli oil. Garlic aioli.",
+          "image": "/brandimg/zizzi/021.webp",
+          "v": true
+        },
+        {
+          "name": "Fonduta Formaggi",
+          "price": "£7.95",
+          "desc": "Five cheese fondue. Freshly baked dough crusts to dip.",
+          "image": "/brandimg/zizzi/022.webp",
+          "v": true
+        },
+        {
+          "name": "Mozzarella Arancini",
+          "price": "£7.75",
+          "desc": "Calabrese dip.",
+          "image": "/brandimg/zizzi/023.webp",
+          "v": true
+        },
+        {
+          "name": "Pollo Fritti Double Portion",
+          "price": "£16.75",
+          "desc": "Breadcrumbed chicken. Riserva cheese. Garlic aioli.",
+          "image": "/brandimg/zizzi/025.webp",
+          "v": true
+        },
+        {
+          "name": "Chicken Spiedini with Calabrese Dip",
+          "price": "£8.75",
+          "desc": "Garlic chicken breast roasted on a skewer. Sunblush tomatoes.",
+          "image": "/brandimg/zizzi/026.webp",
+          "v": true
+        },
+        {
+          "name": "Fonduta Board",
+          "price": "£17.95",
+          "desc": "Five cheese fondue. Garlic & Mozzarella Bombe. Hot honey. Mozzarella arancini. Courgetti fritti. Freshly baked dough crusts. Calabrese dip.",
+          "image": "/brandimg/zizzi/034.webp",
+          "v": true
+        },
+        {
+          "name": "Grande Antipasto",
+          "price": "£17.95",
+          "desc": "Prosciutto. Truffle salami. Spianata salami. Garlic & Mozzarella Bombe.  Hot honey. Olives. Tomato & mozzarella salad.",
+          "image": "/brandimg/zizzi/036.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "The Rustica",
+      "items": [
+        {
+          "name": "Venison Pepperoni",
+          "price": "£18.75",
+          "desc": "Venison pepperoni. Candied jalapenos. Mozzarella. Roquito pepper pearls. Crispy Riserva. Hot honey. Sage.",
+          "image": "/brandimg/zizzi/037.webp",
+          "v": true
+        },
+        {
+          "name": "Pepperoni Campagna",
+          "price": "£17.95",
+          "desc": "Pepperoni. Ham. Mushrooms. Mozzarella.",
+          "image": "/brandimg/zizzi/038.webp",
+          "v": true
+        },
+        {
+          "name": "Chicken & Fiery Roquito",
+          "price": "£17.95",
+          "desc": "Harissa chicken breast. Mozzarella. Roquito chillies.  Fiery La Bomba base.",
+          "image": "/brandimg/zizzi/039.webp",
+          "v": true
+        },
+        {
+          "name": "Margherita",
+          "price": "£15.45",
+          "desc": "Tomato. Mozzarella. Fresh basil.",
+          "image": "/brandimg/zizzi/040.webp",
+          "v": true
+        },
+        {
+          "name": "Vegan Margherita",
+          "price": "£15.45",
+          "desc": "Tomato. MozzaRisella. Fresh basil.",
+          "image": "/brandimg/zizzi/041.webp",
+          "v": true
+        },
+        {
+          "name": "Carne Sofia",
+          "price": "£17.95",
+          "desc": "Harissa chicken breast. Pepperoni. Chorizo. Mozzarella. Roquito chillies.",
+          "image": "/brandimg/zizzi/042.webp",
+          "v": true
+        },
+        {
+          "name": "Piccante",
+          "price": "£18.25",
+          "desc": "‘Nduja. Pepperoni. Spianata salami. Chilli. Mushrooms. Mozzarella. Mascarpone. Rocket.",
+          "image": "/brandimg/zizzi/043.webp",
+          "v": true
+        },
+        {
+          "name": "Sticky Pig",
+          "price": "£18.25",
+          "desc": "Slow-cooked pulled pork. Crumbled meatballs. ‘Nduja. Mozzarella. Riserva cheese. Crackling. Hot honey. A pizza of two halves. One side tomato, the other bechamel.",
+          "image": "/brandimg/zizzi/044.webp",
+          "v": true
+        },
+        {
+          "name": "Pinoli",
+          "price": "£17.25",
+          "desc": "Goat's cheese. Mozzarella. Caramelised balsamic onions. Sunblush tomatoes. Toasted pine nuts.",
+          "image": "/brandimg/zizzi/045.webp",
+          "v": true
+        },
+        {
+          "name": "Pepperoni Premio",
+          "price": "£16.95",
+          "desc": "Pepperoni. Mozzarella.",
+          "image": "/brandimg/zizzi/046.webp",
+          "v": true
+        },
+        {
+          "name": "Truffle Salami",
+          "price": "£18.25",
+          "desc": "Black truffle salami. Mozzarella. Mushrooms. Crispy prosciutto. Riserva cheese. Truffle & bechamel base.",
+          "image": "/brandimg/zizzi/047.webp",
+          "v": true
+        },
+        {
+          "name": "Primavera",
+          "price": "£16.95",
+          "desc": "Goat's cheese. Mozzarella. Artichokes. Rocket. Olives. Fire-roasted peppers. Sunblush tomatoes. Genovese pesto.",
+          "image": "/brandimg/zizzi/048.webp",
+          "v": true
+        },
+        {
+          "name": "Aubergine Parmigiana",
+          "price": "£16.75",
+          "desc": "Crispy aubergine. Candied jalapenos. Roquito pepper pearls.  Vegan MozzaRisella. Spicy harissa.",
+          "image": "/brandimg/zizzi/049.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Pizza",
+      "items": [
+        {
+          "name": "Calzone Carne Piccante",
+          "price": "£16.95",
+          "desc": "Crumbled meatballs. Harissa chicken breast. Bolognese. Mozzarella. Roquito chillies. Mushrooms.",
+          "image": "/brandimg/zizzi/050.webp",
+          "v": true
+        },
+        {
+          "name": "Calzone Pollo Spinaci",
+          "price": "£16.95",
+          "desc": "Roasted chicken breast. Prosciutto. Spinach. Mushrooms. Mozzarella. Bechamel sauce.",
+          "image": "/brandimg/zizzi/051.webp",
+          "v": true
+        },
+        {
+          "name": "Classic Margherita",
+          "price": "£13.95",
+          "desc": "Tomato. Mozzarella. Fresh basil.",
+          "image": "/brandimg/zizzi/052.webp",
+          "v": true
+        },
+        {
+          "name": "Classic Vegan Margherita Pizza",
+          "price": "£13.45",
+          "desc": "Tomato. MozzaRisella. Fresh basil.",
+          "image": "/brandimg/zizzi/053.webp",
+          "v": true
+        },
+        {
+          "name": "Classico Pepperoni Campagna",
+          "price": "£15.95",
+          "desc": "Pepperoni. Ham. Mushrooms. Mozzarella.",
+          "image": "/brandimg/zizzi/054.webp",
+          "v": true
+        },
+        {
+          "name": "Classic Pinoli",
+          "price": "£15.25",
+          "desc": "Goat's cheese. Mozzarella. Caramelised balsamic onions. Sunblush tomatoes. Toasted pine nuts.",
+          "image": "/brandimg/zizzi/055.webp",
+          "v": true
+        },
+        {
+          "name": "Pollo & Pesto",
+          "price": "£15.95",
+          "desc": "Roasted chicken breast. Genovese pesto. Pine nuts. Red & orange baby plum tomatoes. Mixed leaves. Riserva cheese.",
+          "image": "/brandimg/zizzi/056.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Superiore Pasta",
+      "items": [
+        {
+          "name": "Truffle Carbonara",
+          "price": "£19.25",
+          "desc": "Four cheese, black pepper & truffle sauce. Pancetta. Crispy prosciutto. Riserva cheese crisp. Fresh Mafaldine pasta.",
+          "image": "/brandimg/zizzi/058.webp",
+          "v": true
+        },
+        {
+          "name": "Meatballs Alla Vodka",
+          "price": "£19.45",
+          "desc": "Pork, fennel & mozzarella meatballs. Spicy Alla Vodka sauce. Cherry tomatoes. Riserva cheese. Flamed chilli. Fresh Mafaldine pasta.",
+          "image": "/brandimg/zizzi/060.webp",
+          "v": true
+        },
+        {
+          "name": "Seafood Vongole",
+          "price": "£19.45",
+          "desc": "King prawns. Clams. Wild garlic, lemon, caper & parsley butter sauce. Fresh Mafaldine pasta.",
+          "image": "/brandimg/zizzi/061.webp",
+          "v": true
+        },
+        {
+          "name": "Chianti Beef Ragu",
+          "price": "£18.75",
+          "desc": "Slow-cooked beef brisket & beef rib ragu. Black garlic. Chianti red wine. Slow-roasted tomatoes. Fresh Mafaldine pasta.",
+          "image": "/brandimg/zizzi/062.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Pasta",
+      "items": [
+        {
+          "name": "Vegan Pomodoro",
+          "price": "£13.95",
+          "desc": "Baby plum tomatoes. Pomodoro sauce. Spaghetti.",
+          "image": "/brandimg/zizzi/064.webp",
+          "v": true
+        },
+        {
+          "name": "Pollo Piccante",
+          "price": "£17.75",
+          "desc": "Spicy harissa chicken breast. Creamy harissa sauce. Baby plum tomatoes. Spinach. Flamed chilli. Casareccia pasta.",
+          "image": "/brandimg/zizzi/065.webp",
+          "v": true
+        },
+        {
+          "name": "Vegan Lentil Ragu",
+          "price": "£15.45",
+          "desc": "Du Berry lentils. Baby plum tomatoes. Spinach. Genovese pesto.  Spaghetti.",
+          "image": "/brandimg/zizzi/066.webp",
+          "v": true
+        },
+        {
+          "name": "Ravioli Di Capra",
+          "price": "£17.45",
+          "desc": "Spinach & goat's cheese ravioli. Pomodoro sauce. Baby plum tomatoes. Genovese pesto. Pine nuts.",
+          "image": "/brandimg/zizzi/067.webp",
+          "v": true
+        },
+        {
+          "name": "Bolognese Classico",
+          "price": "£15.95",
+          "desc": "Slow-cooked British beef & tomato ragu. Spaghetti.",
+          "image": "/brandimg/zizzi/068.webp",
+          "v": true
+        },
+        {
+          "name": "Pomodoro",
+          "price": "£13.95",
+          "desc": "Baby plum tomatoes. Pomodoro sauce. Fior di Latte mozzarella. Spaghetti.",
+          "image": "/brandimg/zizzi/070.webp",
+          "v": true
+        },
+        {
+          "name": "Chorizo Carbonara",
+          "price": "£16.95",
+          "desc": "Chorizo & pancetta carbonara sauce. Spaghetti.",
+          "image": "/brandimg/zizzi/071.webp",
+          "v": true
+        },
+        {
+          "name": "Six Layer Lasagne",
+          "price": "£17.25",
+          "desc": "Six layers of egg pasta. Rich beef ragu. Bechamel. Breadcrumbs. Riserva cheese.",
+          "image": "/brandimg/zizzi/072.webp",
+          "v": true
+        },
+        {
+          "name": "All Out Lasagne",
+          "price": "£20.25",
+          "desc": "Six layers of egg pasta. Rich beef ragu. Bechamel. Breadcrumbs. Riserva cheese. More beef ragu. More mozzarella. More bechamel.",
+          "image": "/brandimg/zizzi/073.webp",
+          "v": true
+        },
+        {
+          "name": "Vegan Rainbow Lasagne",
+          "price": "£16.25",
+          "desc": "Butternut squash. Spinach. Beetroot & red onion. Slow-roasted tomato sauce. Genovese pesto. Pangrattato crumb.",
+          "image": "/brandimg/zizzi/074.webp",
+          "v": true
+        },
+        {
+          "name": "Pollo Della Casa",
+          "price": "£16.95",
+          "desc": "Roasted chicken breast. Pancetta. Mascarpone, Portobello & Porcini mushroom sauce. Crispy prosciutto. Casareccia pasta.",
+          "image": "/brandimg/zizzi/075.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Signature Dishes & Salads",
+      "items": [
+        {
+          "name": "Funghi Risotto",
+          "price": "£16.75",
+          "desc": "Portobello & Porcini mushrooms. Mascarpone. Crispy sage. Riserva cheese.",
+          "image": "/brandimg/zizzi/079.webp",
+          "v": true
+        },
+        {
+          "name": "Hot Honey Glazed Duck",
+          "price": "£19.25",
+          "desc": "Slow-cooked duck leg. Crispy Riserva potatoes. Green beans, kale & spinach. Smoky garlic oil. Lemon & herb pangrattato. Hot honey.",
+          "image": "/brandimg/zizzi/080.webp",
+          "v": true
+        },
+        {
+          "name": "Pollo Calabrese",
+          "price": "£17.75",
+          "desc": "Roasted chicken breast. 'Nduja. Baby potatoes. Calabrese sauce. Mascarpone. Flamed chilli.",
+          "image": "/brandimg/zizzi/081.webp",
+          "v": true
+        },
+        {
+          "name": "Butter Bean Stufato",
+          "price": "£16.75",
+          "desc": "Butter Beans. Fiery La Bomba sauce. Lentils. Sundried tomatoes. Seasonal greens. Spicy harissa. Dough bowl.",
+          "image": "/brandimg/zizzi/082.webp",
+          "v": true
+        },
+        {
+          "name": "Mediterranean Sea Bass",
+          "price": "£19.45",
+          "desc": "Pan-fried sea bass. Courgette ribbons. Baby potatoes. Green beans. Artichokes. Fire-roasted red peppers. Baby plum tomatoes. Olives. Lemon & herb pangrattato crumb.",
+          "image": "/brandimg/zizzi/083.webp",
+          "v": true
+        },
+        {
+          "name": "Pollo Milanese",
+          "price": "£17.95",
+          "desc": "Lemon & black pepper breadcrumbed chicken breast. Crispy Riserva cheese potatoes. Caesar salad.",
+          "image": "/brandimg/zizzi/084.webp",
+          "v": true
+        },
+        {
+          "name": "Salmon & Pesto Risotto",
+          "price": "£18.25",
+          "desc": "Pan-fried salmon fillet. Genovese pesto. Spinach. Courgette ribbons. Charred lemon.",
+          "image": "/brandimg/zizzi/085.webp",
+          "v": true
+        },
+        {
+          "name": "Butter Bean Salad",
+          "price": "£15.25",
+          "desc": "Butter Beans. Red & orange baby plum tomatoes. Green beans. Spinach. Cucumber. Mint. Rocket. Dough Crusts. Balsamic drizzle.",
+          "image": "/brandimg/zizzi/086.webp",
+          "v": true
+        },
+        {
+          "name": "Chicken Caesar Salad",
+          "price": "£16.95",
+          "desc": "Roasted chicken breast. Crispy pancetta.  Mixed leaves. Baby gem. Riserva cheese.  Homemade croutons. Crispy prosciutto. Caesar dressing.",
+          "image": "/brandimg/zizzi/087.webp",
+          "v": true
+        },
+        {
+          "name": "Salmon & Tomato Caesar Salad",
+          "price": "£16.95",
+          "desc": "Pan-fried salmon. Red & orange baby plum tomatoes. Green beans. Baby potatoes. Mixed leaves. Baby gem. Caesar dressing.",
+          "image": "/brandimg/zizzi/088.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "On The Side",
+      "items": [
+        {
+          "name": "Chips",
+          "price": "£5.45",
+          "desc": "Skin on. Rosemary. Maldon Sea Salt.",
+          "image": "/brandimg/zizzi/090.webp",
+          "v": true
+        },
+        {
+          "name": "Sweet Potato Fries",
+          "price": "£5.45",
+          "desc": "Crispy sweet potato fries.",
+          "image": "/brandimg/zizzi/091.webp",
+          "v": true
+        },
+        {
+          "name": "Loaded Bolognese Chips",
+          "price": "£6.25",
+          "desc": "Skin on chips. Rich beef ragu. Mozzarella.",
+          "image": "/brandimg/zizzi/092.webp",
+          "v": true
+        },
+        {
+          "name": "Mixed Leaf Salad",
+          "price": "£5.25",
+          "desc": "Baby gem. Mixed leaves. Caesar dressing. Riserva cheese.",
+          "image": "/brandimg/zizzi/093.webp",
+          "v": true
+        },
+        {
+          "name": "Fresca Greens",
+          "price": "£5.25",
+          "desc": "Green beans. Spinach. Kale. Garlic.",
+          "image": "/brandimg/zizzi/094.webp",
+          "v": true
+        },
+        {
+          "name": "Courgetti Fritti",
+          "price": "£4.95",
+          "desc": "Crispy courgette chips.",
+          "image": "/brandimg/zizzi/095.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Desserts",
+      "items": [
+        {
+          "name": "Tiramisu",
+          "price": "£7.95",
+          "desc": "Espresso & coffee liqueur-soaked sponge. Mascarpone cream. Cocoa. Dark chocolate shavings.",
+          "image": "/brandimg/zizzi/098.webp",
+          "v": true
+        },
+        {
+          "name": "Salted Caramel Chocolate Brownie",
+          "price": "£6.95",
+          "desc": "Warm brownie with a gooey salted caramel centre. Vanilla gelato. Salted caramel drizzle.",
+          "image": "/brandimg/zizzi/101.webp",
+          "v": true
+        },
+        {
+          "name": "Honeycomb Cheesecake",
+          "price": "£7.95",
+          "desc": "Salted caramel gelato. Salted caramel sauce. Honeycomb.",
+          "image": "/brandimg/zizzi/102.webp",
+          "v": true
+        },
+        {
+          "name": "Fudge Cake",
+          "price": "£7.45",
+          "desc": "Warm chocolate & salted caramel fudge cake. Honeycomb.",
+          "image": "/brandimg/zizzi/105.webp",
+          "v": true
+        },
+        {
+          "name": "Gelato & Sorbet (3 scoops)",
+          "price": "£5.95",
+          "desc": "Vanilla | Chocolate Chip | Panna Cotta & Wild Strawberry | Salted Caramel | Coconut & Lime | Strawberry Sorbet | Dragon Fruit Sorbet",
+          "image": "/brandimg/zizzi/106.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Non-Gluten Pizzas",
+      "items": [
+        {
+          "name": "Non-Gluten Venison Pepperoni",
+          "price": "£18.45",
+          "desc": "Venison pepperoni. Candied jalapenos. Mozzarella. Roquito pepper pearls. Crispy Riserva. Hot honey. Sage.",
+          "image": "/brandimg/zizzi/107.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Pepperoni Campagna Pizza",
+          "price": "£15.95",
+          "desc": "Pepperoni. Ham. Mushrooms. Mozzarella. Rosemary.",
+          "image": "/brandimg/zizzi/108.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Chicken & Fiery Roquito",
+          "price": "£17.95",
+          "desc": "Harissa chicken breast. Mozzarella. Roquito chillies. Fiery La Bomba base.",
+          "image": "/brandimg/zizzi/109.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Margherita Pizza",
+          "price": "£15.45",
+          "desc": "Tomato. Mozzarella. Fresh basil.",
+          "image": "/brandimg/zizzi/110.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Vegan Margherita Pizza",
+          "price": "£15.45",
+          "desc": "Tomato. MozzaRisella. Fresh basil.",
+          "image": "/brandimg/zizzi/111.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Carne Sofia",
+          "price": "£17.95",
+          "desc": "Harissa chicken breast. Pepperoni. Chorizo. Mozzarella. Roquito chillies.",
+          "image": "/brandimg/zizzi/112.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Piccante Pizza",
+          "price": "£17.95",
+          "desc": "'Nduja. Pepperoni. Spianata salami. Chilli. Mushrooms. Mozzarella. Mascarpone. Rocket.",
+          "image": "/brandimg/zizzi/113.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Sticky Pig Pizza",
+          "price": "£17.95",
+          "desc": "Slow-cooked pulled pork. Crumbled meatballs. ‘Nduja. Mozzarella. Riserva cheese. Crackling. Hot honey. A pizza of two halves. One side tomato, the other bechamel.",
+          "image": "/brandimg/zizzi/114.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Pinoli Pizza",
+          "price": "£17.25",
+          "desc": "Goat's cheese. Mozzarella. Caramelised balsamic onions. Sunblush tomatoes. Toasted pine nuts.",
+          "image": "/brandimg/zizzi/115.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Pepperoni Premio Pizza",
+          "price": "£16.76",
+          "desc": "Pepperoni. Mozzarella.",
+          "image": "/brandimg/zizzi/116.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Truffle Salami",
+          "price": "£18.45",
+          "desc": "Black truffle salami. Mozzarella. Mushrooms. Crispy prosciutto. Riserva cheese. Truffle & bechamel base.",
+          "image": "/brandimg/zizzi/117.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Primavera",
+          "price": "£16.95",
+          "desc": "Goat's cheese. Mozzarella. Artichokes. Rocket. Olives. Fire-roasted peppers. Sunblush tomatoes. Genovese pesto.",
+          "image": "/brandimg/zizzi/118.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Aubergine Parmigiana",
+          "price": "£16.45",
+          "desc": "Crispy aubergine. Candied jalapenos. Roquito pepper pearls. Vegan MozzaRisella. Spicy harissa.",
+          "image": "/brandimg/zizzi/119.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Roast Pollo & Pesto",
+          "price": "£15.75",
+          "desc": "Roasted chicken breast. Genovese pesto. Pine nuts. Isle of Wight heritage tomatoes. Mixed leaves.",
+          "image": "/brandimg/zizzi/120.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Non-Gluten Pastas",
+      "items": [
+        {
+          "name": "Non-Gluten Pasta Truffle Carbonara",
+          "price": "£19.45",
+          "desc": "Four cheese, black pepper & truffle sauce. Pancetta. Crispy prosciutto. Riserva cheese crisp.",
+          "image": "/brandimg/zizzi/121.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Truffle Carbonara Sharepan",
+          "price": "£36.50",
+          "desc": "Four cheese, black pepper & truffle sauce. Crispy prosciutto. Pancetta. Riserva cheese crisp.",
+          "image": "/brandimg/zizzi/122.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Meatballs Alla Vodka",
+          "price": "£19.45",
+          "desc": "Pork, fennel & mozzarella meatballs. Spicy Alla Vodka sauce. Cherry tomatoes. Riserva cheese. Flamed chilli.",
+          "image": "/brandimg/zizzi/123.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Pasta Chianti Beef Ragu",
+          "price": "£18.75",
+          "desc": "Slow-cooked beef brisket & beef rib ragu. Black garlic. Chianti red wine. Slow-roasted tomatoes.",
+          "image": "/brandimg/zizzi/124.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Pasta Chilli King Prawn",
+          "price": "£19.25",
+          "desc": "King prawn spiedini. Seafood & Roquito chilli bisque. Courgette ribbons.",
+          "image": "/brandimg/zizzi/125.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Seafood Vongole",
+          "price": "£19.75",
+          "desc": "King prawns. Clams. Wild garlic, lemon, caper & parsley butter sauce.",
+          "image": "/brandimg/zizzi/126.webp",
+          "v": true
+        },
+        {
+          "name": "Non-gluten Pasta Chorizo Carbonara",
+          "price": "£17.25",
+          "desc": "Chorizo & pancetta carbonara sauce.",
+          "image": "/brandimg/zizzi/127.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Pasta Pollo Piccante",
+          "price": "£17.45",
+          "desc": "Spicy harissa chicken breast. Creamy harissa sauce. Baby plum tomatoes. Spinach. Flamed chilli.",
+          "image": "/brandimg/zizzi/128.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Pomodoro",
+          "price": "£13.95",
+          "desc": "Baby plum tomatoes. Pomodoro sauce. Fior di Latte mozzarella.",
+          "image": "/brandimg/zizzi/131.webp",
+          "v": true
+        },
+        {
+          "name": "Non-Gluten Pasta Vegan Pomodoro",
+          "price": "£13.95",
+          "desc": "Datterini tomatoes. Pomodoro sauce.",
+          "image": "/brandimg/zizzi/132.webp",
+          "v": true
+        },
+        {
+          "name": "Non-gluten Pasta Lentil Ragu",
+          "price": "£15.45",
+          "desc": "Du Berry lentils. Baby plum tomatoes. Spinach. Genovese pesto.",
+          "image": "/brandimg/zizzi/133.webp",
+          "v": true
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "name": "Zizzi",
+      "address": "Restaurants across the UK, see zizzi.co.uk",
+      "hours": "Hours vary by restaurant"
+    }
+  ],
+  "about": {
+    "title": "About Zizzi",
+    "body": "Zizzi is a UK Italian restaurant group serving pizza, pasta, salads, desserts and drinks."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu items, prices and photos",
+        "url": "https://www.zizzi.co.uk/menus/main-menu"
+      },
+      {
+        "what": "official site",
+        "url": "https://www.zizzi.co.uk/"
+      },
+      {
+        "what": "colours, from CSS custom properties in the live stylesheet (--zizzi-accent-bright-red #e21907, --zizzi-primary-blue #1d3e4b, --zizzi-primary-cream #fffef1)",
+        "url": "https://www.zizzi.co.uk/"
+      },
+      {
+        "what": "fonts: Knockout 74 (headings), Roboto (body), from the [data-theme=zizzi] block of the site stylesheet",
+        "url": "https://www.zizzi.co.uk/_next/static/chunks/0tnib_geckbx3.css"
+      },
+      {
+        "what": "hero headline and sub: the brand paragraph in the homepage footer ('Come hungry. Leave happy.' ends the same paragraph)",
+        "url": "https://www.zizzi.co.uk/"
+      }
+    ],
+    "missing": [
+      "\"Knockout 74\" condensed display face (commercial, Hoefler&Co) - not shipped; Oswald-400/700 (OFL) shipped as the display fallback; live body computes as Arial, so the body stack is Arial-first with no shipped body font"
+    ]
+  }
+}

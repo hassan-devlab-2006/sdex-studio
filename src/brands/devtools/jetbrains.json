@@ -1,0 +1,159 @@
+{
+ "id": "jetbrains",
+ "domain": "devtools",
+ "name": "JetBrains",
+ "country": "CZ",
+ "site": "https://www.jetbrains.com/",
+ "blurb": "Prompt an agent or write it yourself - JetBrains IDEs make sure your code holds up either way.",
+ "kind": "editor",
+ "verified": "partial",
+ "note": "JetBrains IDEs page (jetbrains.com/ides/). Prices are not shown because the store paths are disallowed in robots.txt. Card images and texts are the four feature sections of the page.",
+ "theme": {
+  "bg": "#eeede9",
+  "ink": "#19191c",
+  "mute": "#19191c",
+  "line": "#cfcecb",
+  "card": "#ffffff",
+  "accent": "#19191c",
+  "accentFg": "#ffffff",
+  "navBg": "#19191c",
+  "navInk": "#ffffff",
+  "heroBg": "#eeede9",
+  "heroInk": "#19191c",
+  "radius": "8px",
+  "font": "inter",
+  "fontNote": "JetBrains Sans (not shipped, licence not confirmed); Inter (OFL, shipped with its own licence) next in the stack",
+  "fontFamily": "JetBrains Sans, Inter, system-ui, sans-serif",
+  "headFont": "JetBrains Sans, Inter, system-ui, sans-serif",
+  "headWeight": "600",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "JetBrains",
+  "image": "/brandlogos/jetbrains.svg",
+  "wide": true,
+  "ratio": 4.6
+ },
+ "hero": {
+  "headline": "JetBrains IDEs",
+  "sub": "Prompt an agent or write it yourself – JetBrains IDEs make sure your code holds up either way.",
+  "cta": "Find your IDE",
+  "ctaPage": "products"
+ },
+ "nav": [
+  {
+   "label": "Products",
+   "page": "products",
+   "go": "products"
+  }
+ ],
+ "auth": {
+  "login": "",
+  "signup": "Find your IDE",
+  "signupPage": "products"
+ },
+ "categories": [
+  {
+   "title": "JetBrains IDEs",
+   "items": [
+    {
+     "name": "Configure how you work",
+     "price": "",
+     "desc": "Choose how each agent launches, in the GUI or the terminal, and what the IDE keeps front and center – your code or the agent session.",
+     "v": true,
+     "image": "/brandimg/jetbrains/01-configure-BStLIoEl.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Move in parallel without losing context",
+     "price": "",
+     "desc": "Work with multiple agents at once, in one project or across several, without re-explaining state or codebase context.",
+     "v": true,
+     "image": "/brandimg/jetbrains/02-context-D3NVaHkc.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Keep track of every session",
+     "price": "",
+     "desc": "See which sessions are currently running, done, or waiting on you. Comment on a line in the diff and send it back for the agent to act on.",
+     "v": true,
+     "image": "/brandimg/jetbrains/03-session-Etx423C4.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Review and verify your code works",
+     "price": "",
+     "desc": "Debugging, testing, profiling, and databases are all one click away, so you can confirm that nothing breaks before you merge the change.",
+     "v": true,
+     "image": "/brandimg/jetbrains/04-review-Cx5KVF7H.webp",
+     "cta": "Learn more"
+    }
+   ]
+  }
+ ],
+ "features": [],
+ "plans": [],
+ "about": {
+  "title": "About JetBrains IDEs",
+  "body": "Prompt an agent or write it yourself – JetBrains IDEs make sure your code holds up either way."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://www.jetbrains.com/ides/"
+   },
+   {
+    "what": "logo",
+    "url": "https://www.jetbrains.com/ides/"
+   },
+   {
+    "what": "page background #eeede9 = computed background rgb(238,237,233) of the ides page container; header #19191c = computed header background rgb(25,25,28) with white text; ink #19191c = computed header/background-dark colour used for text; cards white = computed rgb(255,255,255) column background; card line #cfcecb is a blend of the computed rule colour rgba(25,25,28,0.2) over #eeede9 (a blend, not a computed value); accent #19191c is the dark button colour used on the page. Read with Chrome on jetbrains.com/ides/",
+    "url": "https://www.jetbrains.com/"
+   },
+   {
+    "what": "colours (page background #eeede9, ink #19191c, accent #19191c, nav #19191c) and font read from the site's CSS",
+    "url": "https://www.jetbrains.com/"
+   },
+   {
+    "what": "card images downscaled to at most 900 px wide and saved as png, no other edit",
+    "url": "https://www.jetbrains.com/"
+   }
+  ],
+  "missing": [
+   "font: JetBrains Sans (not shipped, licence not confirmed); Inter (OFL, shipped with its own licence) next in the stack",
+   "font: JetBrains Sans (licence not confirmed)",
+   "pricing (store paths disallowed in robots.txt)",
+   "nav labels not built, no screen: For Business, Education, Solutions, Support, Pricing"
+  ]
+ },
+ "home": {
+  "productsTitle": "JetBrains IDEs",
+  "plansTitle": "",
+  "closingTitle": "Find the right IDE for your job",
+  "closingCta": "Find your IDE",
+  "order": [
+   "products"
+  ]
+ },
+ "docs": {
+  "title": "Products",
+  "searchLabel": "Search",
+  "sections": [
+   {
+    "title": "Products",
+    "pages": [
+     {
+      "title": "JetBrains IDEs",
+      "body": [
+       "One place to run AI agents and verify their work – JetBrains IDEs, built for every stack. Free 30-day trial.",
+       "JetBrains IDEs What's New Pricing Find your IDE JetBrains IDEs Code your way. Ship with confidence.",
+       "Prompt an agent or write it yourself – JetBrains IDEs make sure your code holds up either way."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

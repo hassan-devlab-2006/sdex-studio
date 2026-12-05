@@ -1,0 +1,310 @@
+{
+ "id": "vimeo",
+ "domain": "media",
+ "kind": "video",
+ "mode": "subscribe",
+ "name": "Vimeo",
+ "country": "United States",
+ "site": "https://vimeo.com",
+ "blurb": "Video hosting, at its best: ad-free, in full quality, ready to share anywhere",
+ "verified": "2026-12-01",
+ "note": "2026-12-01 patch: plans replaced with the live upgrade-plan lineup (Creator $9/mo, Core $24.50/mo, Professional $71/mo, billed annually), names, prices and feature bullets verbatim from a Chrome browser DOM on vimeo.com/upgrade-plan; stale Starter/Standard/Advanced removed; stale Dropout customer-story source ref removed (card was already dropped for the one-company-once rule). Customer stories (companies, descriptions, images) from vimeo.com/customers/ story pages, which robots.txt explicitly allows; images served from the brand's own CDN at 1920px. Logo is the inline SVG wordmark from vimeo.com's header. Fidelity re-check 2026-12-01: theme converted to vimeo.com's real light theme; CTA label is dark #17272e on the brand blue (Vimeo's real white-on-blue is 2.55:1 and fails the 4.5:1 gate). 2026-12-02 fidelity tool: heroBg #0f161c -> #000000 (matches the live homepage hero's computed background; only affects the no-image fallback, the rendered hero is image+scrim).",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#17272e",
+  "mute": "#68727c",
+  "line": "#dfe4ea",
+  "card": "#f6f8fa",
+  "accent": "#00adef",
+  "accentFg": "#17272e",
+  "navBg": "#ffffff",
+  "navInk": "#17272e",
+  "heroBg": "#000000",
+  "heroInk": "#ffffff",
+  "radius": 8,
+  "font": "sans",
+  "caps": false,
+  "variant": "dark",
+  "fontFamily": "ABC Repro, Inter Tight, system-ui, sans-serif",
+  "headFont": "ABC Repro, Inter Tight, system-ui, sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "Vimeo",
+  "image": "/brandlogos/vimeo.svg"
+ },
+ "hero": {
+  "headline": "Video hosting, at its best.",
+  "sub": "Ad-free, in full quality, ready to share anywhere. Trusted by creators and brands.",
+  "cta": "Start for free",
+  "cta2": "Learn more"
+ },
+ "rails": [
+  {
+   "title": "Customer stories",
+   "refs": [
+    "columbia-university",
+    "me-and-my-golf",
+    "starbucks",
+    "wise",
+    "stellantis",
+    "coles-supermarkets",
+    "vermicular"
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "id": "columbia-university",
+   "name": "Columbia University",
+   "artist": "Vimeo Customer Spotlight",
+   "year": "",
+   "meta": "Higher education",
+   "kind": "film",
+   "desc": "Learn why Columbia University trusts Vimeo's platform and production services to power and produce its most important occasion of the year.",
+   "image": "/brandimg/vimeo/columbia-university.webp",
+   "tracks": [],
+   "v": true,
+   "typeLabel": "Customer story",
+   "poster": "/brandimg/vimeo/columbia-university-card.webp",
+   "line": ""
+  },
+  {
+   "id": "me-and-my-golf",
+   "name": "Me and My Golf",
+   "artist": "Vimeo Customer Spotlight",
+   "year": "",
+   "meta": "Golf instruction",
+   "kind": "film",
+   "desc": "Learn how partnering with Vimeo resulted in Me and My Golf increasing its video plays by 27% and boosting customer retention, too.",
+   "image": "/brandimg/vimeo/me-and-my-golf.webp",
+   "tracks": [],
+   "v": true,
+   "typeLabel": "Customer story"
+  },
+  {
+   "id": "starbucks",
+   "name": "Starbucks",
+   "artist": "Vimeo Customer Spotlight",
+   "year": "",
+   "meta": "Retail food and beverage",
+   "kind": "film",
+   "desc": "Learn how the international coffee brand uses Vimeo to turn training programs into engaging educational video experiences for employees around the world.",
+   "image": "/brandimg/vimeo/starbucks.webp",
+   "tracks": [],
+   "v": true,
+   "typeLabel": "Customer story"
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "artist": "Vimeo Customer Spotlight",
+   "year": "",
+   "meta": "Fintech / Employee communications",
+   "kind": "film",
+   "desc": "Learn how this fintech company scaled employee communications with Vimeo to reach workers and collaborate across 17 countries on 4 continents.",
+   "image": "/brandimg/vimeo/wise.webp",
+   "tracks": [],
+   "v": true,
+   "typeLabel": "Customer story"
+  },
+  {
+   "id": "stellantis",
+   "name": "Stellantis",
+   "artist": "Vimeo Customer Spotlight",
+   "year": "",
+   "meta": "Automotive manufacturing",
+   "kind": "film",
+   "desc": "One of the largest automotive manufacturers in the world, Stellantis relies on Vimeo to educate and empower its employees throughout the U.K.",
+   "image": "/brandimg/vimeo/stellantis.webp",
+   "tracks": [],
+   "v": true,
+   "typeLabel": "Customer story"
+  },
+  {
+   "id": "coles-supermarkets",
+   "name": "Coles Supermarkets",
+   "artist": "Vimeo Customer Spotlight",
+   "year": "",
+   "meta": "Australian retail",
+   "kind": "film",
+   "desc": "Learn how Coles, one of the largest Australian retailers, leverages video to train its 130,000 employees with Vimeo's accessible, intuitive platform.",
+   "image": "/brandimg/vimeo/coles-supermarkets.webp",
+   "tracks": [],
+   "v": true,
+   "typeLabel": "Customer story"
+  },
+  {
+   "id": "vermicular",
+   "name": "Vermicular",
+   "artist": "Vimeo Customer Spotlight",
+   "year": "",
+   "meta": "Japanese cookware",
+   "kind": "film",
+   "desc": "Learn how this Japanese cookware company uses Vimeo to create brand storytelling videos that engage customers globally and across languages.",
+   "image": "/brandimg/vimeo/vermicular.webp",
+   "tracks": [],
+   "v": true,
+   "typeLabel": "Customer story"
+  }
+ ],
+ "plans": [
+  {
+   "id": "creator",
+   "name": "Creator",
+   "price": "9",
+   "per": "/mo",
+   "blurb": "per month, billed annually, plus applicable tax",
+   "feats": [
+    "1 user",
+    "Unlimited public storage and bandwidth",
+    "50GB managed storage",
+    "1TB/mo managed bandwidth",
+    "Everything in Free, plus:",
+    "Password protection",
+    "Review and collaboration tools",
+    "Transfer video files",
+    "AI-powered video tools",
+    "Teleprompter",
+    "Text-based video editing"
+   ],
+   "cta": "Start free trial",
+   "v": true
+  },
+  {
+   "id": "core",
+   "name": "Core",
+   "price": "24.50",
+   "per": "/mo",
+   "blurb": "per month, billed annually, plus applicable tax",
+   "feats": [
+    "3 users",
+    "Unlimited public storage and bandwidth",
+    "500GB managed storage",
+    "2TB/mo managed bandwidth",
+    "Everything in Creator, plus:",
+    "Brand kit",
+    "Custom fonts",
+    "Unlisted links for sharing",
+    "Embed domain level privacy"
+   ],
+   "cta": "Start free trial",
+   "hot": true,
+   "v": true
+  },
+  {
+   "id": "professional",
+   "name": "Professional",
+   "price": "71",
+   "per": "/mo",
+   "blurb": "per month, billed annually, plus applicable tax",
+   "feats": [
+    "10 users (up to 20)",
+    "Unlimited public storage and bandwidth",
+    "7TB managed storage",
+    "2TB/mo managed bandwidth",
+    "Key features:",
+    "Virtual events and webinars",
+    "Branding in the player",
+    "Third party player support",
+    "Stock photos, videos, and music",
+    "Lead capture",
+    "Custom intros and outros"
+   ],
+   "cta": "Start free trial",
+   "v": true
+  }
+ ],
+ "features": [
+  {
+   "title": "Video player",
+   "body": "Completely customizable"
+  },
+  {
+   "title": "Video hosting",
+   "body": "Ad-free, HD, fast, and secure"
+  },
+  {
+   "title": "Vimeo AI",
+   "body": "Smart editing and translation"
+  },
+  {
+   "title": "Analytics",
+   "body": "Track engagement data"
+  }
+ ],
+ "about": {
+  "title": "Vimeo",
+  "body": "Video hosting, at its best. Ad-free, in full quality, ready to share anywhere. Trusted by creators and brands."
+ },
+ "assets": {
+  "sources": [
+   {
+    "label": "Plan names, prices and feature bullets verified live in a Chrome browser DOM on vimeo.com/upgrade-plan (2026-12-01): Creator $9/mo, Core $24.50/mo, Professional $71/mo, all billed annually",
+    "url": "https://vimeo.com/upgrade-plan"
+   },
+   {
+    "label": "Logo SVG (inline in vimeo.com header)",
+    "url": "https://vimeo.com/",
+    "local": "/brandlogos/vimeo.svg"
+   },
+   {
+    "label": "Customer story: Starbucks",
+    "url": "https://vimeo.com/customers/starbucks",
+    "local": "/brandimg/vimeo/starbucks.webp"
+   },
+   {
+    "label": "Customer story: Wise (served as PNG; file extension corrected 2026-12-02)",
+    "url": "https://vimeo.com/customers/wise",
+    "local": "/brandimg/vimeo/wise.webp"
+   },
+   {
+    "label": "Customer story: Stellantis",
+    "url": "https://vimeo.com/customers/stellantis",
+    "local": "/brandimg/vimeo/stellantis.webp"
+   },
+   {
+    "label": "Customer story: Coles Supermarkets",
+    "url": "https://vimeo.com/customers/coles-supermarkets",
+    "local": "/brandimg/vimeo/coles-supermarkets.webp"
+   },
+   {
+    "label": "Customer story: Columbia University",
+    "url": "https://vimeo.com/customers/columbia-university",
+    "local": "/brandimg/vimeo/columbia-university.webp"
+   },
+   {
+    "label": "Customer story: Me and My Golf",
+    "url": "https://vimeo.com/customers/me-and-my-golf",
+    "local": "/brandimg/vimeo/me-and-my-golf.webp"
+   },
+   {
+    "label": "Customer story: Vermicular",
+    "url": "https://vimeo.com/customers/vermicular",
+    "local": "/brandimg/vimeo/vermicular.webp"
+   },
+   {
+    "label": "Fonts: var(--font-ABCRepro), var(--font-InterTight) per vimeo.com CSS; Inter Tight var (OFL, unmodified) shipped",
+    "url": "https://f.vimeocdn.com/cms/_next/static/css/6821eff8adb7edb6.css",
+    "local": "/brandfonts/vimeo/Inter-Tight-var.woff2"
+   },
+   {
+    "label": "Light theme colours from vimeo.com: bg #f6f8fa/#fff, ink #17272e, mute #68727c, line #dfe4ea, accent #00adef",
+    "url": "https://vimeo.com/"
+   }
+  ],
+  "missing": [
+   "ABC Repro (commercial, ABC Dinamo) - real site font per vimeo.com CSS var(--font-ABCRepro); no file shipped, their own declared fallback Inter Tight (OFL) is the shipped font"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Customer stories",
+   "go": "browse"
+  },
+  {
+   "label": "Pricing",
+   "go": "plans"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "food",
+  "label": "Food and drink",
+  "domains": {
+    "fastfood": "Fast food",
+    "restaurants": "Restaurants",
+    "cafes": "Cafes"
+  }
+}

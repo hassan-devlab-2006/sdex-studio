@@ -1,0 +1,253 @@
+{
+  "id": "cultbeauty",
+  "domain": "beauty",
+  "name": "Cult Beauty",
+  "country": "United Kingdom",
+  "site": "https://www.cultbeauty.co.uk/",
+  "blurb": "British online beauty retailer",
+  "currency": "GBP",
+  "verified": "yes",
+  "note": "Names, prices (GBP) and photos from cultbeauty.co.uk category pages (moisturisers, foundation) on 2026-12-01 with the declared ForgeBot UA; logo is the site's own inline header SVG; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#121212",
+    "mute": "#8c8c8c",
+    "line": "#e5e7eb",
+    "card": "#ffffff",
+    "accent": "#121212",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#121212",
+    "heroBg": "#121212",
+    "heroInk": "#ffffff",
+    "deal": "#d80027",
+    "stock": "#1e7e34",
+    "radius": "4px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Inter",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/cultbeauty/Inter-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/cultbeauty/Inter-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "Cult Beauty",
+    "image": "/brandlogos/cultbeauty.svg"
+  },
+  "hero": {
+    "headline": "British online beauty retailer",
+    "sub": "Skincare, make-up and fragrance from the brands everyone talks about.",
+    "cta": "Shop skincare",
+    "cta2": "About Cult Beauty"
+  },
+  "departments": [
+    {
+      "title": "Moisturisers",
+      "products": [
+        {
+          "name": "La Roche-Posay Cicaplast Balm B5 Multi-Purpose Repairing Balm 100ml",
+          "price": "£19.90",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/la-roche-posay-cicaplast-balm-b5-multi-purpose-repairing-balm-100ml/13938508/",
+          "image": "/brandimg/cultbeauty/moi01-la-roche-posay-cicaplast-balm-b5-m.webp"
+        },
+        {
+          "name": "SUMMER FRIDAYS Jet Lag Mask",
+          "price": "£26.00",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/summer-fridays-jet-lag-mask/13322277/",
+          "image": "/brandimg/cultbeauty/moi02-summer-fridays-jet-lag-mask.webp"
+        },
+        {
+          "name": "Medik8 Advanced Night Restore, Multi-Ceramide Night Cream 50ml",
+          "price": "£62.00",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/medik8-advanced-night-restore-multi-ceramide-night-cream-50ml/11899389/",
+          "image": "/brandimg/cultbeauty/moi03-medik8-advanced-night-restore-mult.webp"
+        },
+        {
+          "name": "LANEIGE Water Bank Blue Hyaluronic Acid Cream Moisturiser 50ml",
+          "price": "£33.50",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/laneige-water-bank-blue-hyaluronic-acid-cream-moisturiser-50ml/14979949/",
+          "image": "/brandimg/cultbeauty/moi04-laneige-water-bank-blue-hyaluronic.webp"
+        },
+        {
+          "name": "Sunday Riley C.E.O. Vitamin C Rich Hydration Cream 50g",
+          "price": "£60.00",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/sunday-riley-c.e.o.-vitamin-c-rich-hydration-cream-50g/11588289/",
+          "image": "/brandimg/cultbeauty/moi05-sunday-riley-c-e-o-vitamin-c-rich.webp"
+        },
+        {
+          "name": "La Roche-Posay Baby Lipikar AP+M Moisturiser for Dry Skin 400ml",
+          "price": "£25.50",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/la-roche-posay-baby-lipikar-ap-m-moisturiser-for-dry-skin-400ml/17745348/",
+          "image": "/brandimg/cultbeauty/moi06-la-roche-posay-baby-lipikar-ap-m-m.webp"
+        },
+        {
+          "name": "Medik8 Total Moisture Daily Facial Cream, Moisturiser 50ml",
+          "price": "£50.00",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/medik8-total-moisture-daily-facial-cream-moisturiser-50ml/15082444/",
+          "image": "/brandimg/cultbeauty/moi07-medik8-total-moisture-daily-facial.webp"
+        },
+        {
+          "name": "Elemis Pro-Collagen Marine Cream SPF 30 50ml",
+          "price": "£100.00",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/elemis-pro-collagen-marine-cream-spf-30-50ml/11419327/",
+          "image": "/brandimg/cultbeauty/moi08-elemis-pro-collagen-marine-cream-s.webp"
+        },
+        {
+          "name": "Pro-Collagen Peptide Plumping Moisturizer 50ml",
+          "price": "£49.00",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/paula-s-choice-pro-collagen-peptide-plumping-moisturiser-50ml/15833747/",
+          "image": "/brandimg/cultbeauty/moi09-pro-collagen-peptide-plumping-mois.webp"
+        }
+      ],
+      "icon": "droplet"
+    },
+    {
+      "title": "Foundation",
+      "products": [
+        {
+          "name": "VIEVE Skin Nova Complexion Balm (Various Shades) 30ml",
+          "price": "£55",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/vieve-skin-nova-complexion-balm-various-shades-30ml/15461651/",
+          "image": "/brandimg/cultbeauty/fou01-vieve-skin-nova-complexion-balm-va.webp"
+        },
+        {
+          "name": "Huda Beauty Easy Blur Foundation 30ml (Various Shades)",
+          "price": "£32.00",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/huda-beauty-easy-blur-foundation-30ml-various-shades/15452568/",
+          "image": "/brandimg/cultbeauty/fou02-huda-beauty-easy-blur-foundation-3.webp"
+        },
+        {
+          "name": "Danessa Myricks Beauty Yummy Skin Blurring Balm Powder 18g (Various Shades)",
+          "price": "£42.50",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/danessa-myricks-beauty-yummy-skin-blurring-balm-powder-18g-various-shades/14571461/",
+          "image": "/brandimg/cultbeauty/fou03-danessa-myricks-beauty-yummy-skin.webp"
+        },
+        {
+          "name": "NARS Light Reflecting Foundation 30ml (Various Shades)",
+          "price": "£60",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/nars-light-reflecting-foundation-30ml-various-shades/13496963/",
+          "image": "/brandimg/cultbeauty/fou04-nars-light-reflecting-foundation-3.webp"
+        },
+        {
+          "name": "Armani Luminous Silk Foundation 30ml (Various Shades)",
+          "price": "£49.00",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/armani-luminous-silk-foundation-30ml-various-shades/11918789/",
+          "image": "/brandimg/cultbeauty/fou05-armani-luminous-silk-foundation-30.webp"
+        },
+        {
+          "name": "Natasha Denona HY-GLAM foundation (Various Shades) 30ml",
+          "price": "£49.00",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/natasha-denona-hy-glam-foundation-various-shades-30ml/17041411/",
+          "image": "/brandimg/cultbeauty/fou06-natasha-denona-hy-glam-foundation.webp"
+        },
+        {
+          "name": "Charlotte Tilbury Mini Hollywood Flawless Filter 5.5ml (Various Shades)",
+          "price": "£80",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/charlotte-tilbury-mini-hollywood-flawless-filter-5.5ml-various-shades/14996140/",
+          "image": "/brandimg/cultbeauty/fou07-charlotte-tilbury-mini-hollywood-f.webp"
+        },
+        {
+          "name": "NARS Natural Radiant Longwear Foundation (Various Shades)",
+          "price": "£60",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/nars-natural-radiant-longwear-foundation-various-shades/11640948/",
+          "image": "/brandimg/cultbeauty/fou08-nars-natural-radiant-longwear-foun.webp"
+        },
+        {
+          "name": "Sculpted By Aimee Cream Cushion Foundation 15g (Various Shades)",
+          "price": "£28.00",
+          "desc": "",
+          "v": true,
+          "url": "https://www.cultbeauty.co.uk/p/sculpted-by-aimee-cream-cushion-foundation-15g-various-shades/17374912/",
+          "image": "/brandimg/cultbeauty/fou09-sculpted-by-aimee-cream-cushion-fo.webp"
+        }
+      ],
+      "icon": "paint"
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "London",
+      "Manchester",
+      "Edinburgh",
+      "Bristol"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Cult Beauty (THG Beauty)",
+      "address": "Manchester, United Kingdom",
+      "detail": "Founded 2008 by Alexia Inge and Jessica DeLuca; owned by THG plc"
+    }
+  ],
+  "about": {
+    "title": "About Cult Beauty",
+    "body": "Cult Beauty is a British online beauty retailer founded in 2008 by Alexia Inge and Jessica DeLuca. Part of THG Beauty, it sells skincare, make-up, haircare and fragrance from independent and established brands, shipping from the United Kingdom."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, prices and photos: moisturisers",
+        "url": "https://www.cultbeauty.co.uk/c/skin-care/moisturisers/"
+      },
+      {
+        "what": "Products, prices and photos: foundation",
+        "url": "https://www.cultbeauty.co.uk/c/make-up/complexion/foundation/"
+      },
+      {
+        "what": "Logo",
+        "url": "https://www.cultbeauty.co.uk/"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Cult_Beauty"
+      }
+    ],
+    "missing": []
+  },
+  "labels": {
+    "search": "Search for a product or brand"
+  }
+}

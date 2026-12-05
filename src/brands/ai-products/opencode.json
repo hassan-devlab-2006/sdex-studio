@@ -1,0 +1,287 @@
+{
+  "id": "opencode",
+  "domain": "ai-products",
+  "name": "OpenCode",
+  "country": "United States",
+  "site": "https://opencode.ai/",
+  "blurb": "OpenCode is an open source coding agent. Use it in the desktop app, in the terminal, on your phone or from your own code with the SDK.",
+  "mode": "assistant",
+  "verified": "yes",
+  "note": "Screened 2026-12-01 bot UA: opencode.ai 200, /enterprise 200, /subscriptions 404 (pricing lives on home). Own media at opencode.ai/media/card-loops (720x900 product UI) and /files/site/og.",
+  "theme": {
+    "bg": "#0C0C0E",
+    "ink": "#F5F5F4",
+    "mute": "#A1A1A6",
+    "line": "#2C2C2E",
+    "card": "#161618",
+    "accent": "#F5F5F4",
+    "accentFg": "#0B0B0C",
+    "navBg": "#0C0C0E",
+    "navInk": "#F5F5F4",
+    "heroBg": "#0C0C0E",
+    "heroInk": "#F5F5F4",
+    "radius": "6px",
+    "font": "'OpenMono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "'OpenMono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+  },
+  "logo": {
+    "text": "OpenCode",
+    "image": "/brandlogos/opencode.svg",
+    "wide": true,
+    "ratio": 5.57
+  },
+  "hero": {
+    "headline": "The open source coding agent",
+    "sub": "Start with free models or bring any of 200+ providers. OpenCode works on your machine, and you can use it from your desktop, the terminal, your phone or your own code.",
+    "cta": "Download",
+    "ctaPage": "download",
+    "cta2": "Get started",
+    "cta2Page": "app",
+    "image": "/brandimg/opencode/terminal-hero.webp",
+    "imageH": 520,
+    "imageFit": "cover"
+  },
+  "home": {
+    "layout": "cards",
+    "featuresTitle": "Products"
+  },
+  "nav": [
+    {
+      "label": "Models",
+      "page": "explore",
+      "go": "explore"
+    },
+    {
+      "label": "Subscriptions",
+      "page": "plans",
+      "go": "plans"
+    },
+    {
+      "label": "Enterprise",
+      "page": "safety",
+      "go": "safety"
+    }
+  ],
+  "app": {
+    "product": "OpenCode",
+    "space": "OpenCode",
+    "membersLabel": "Members",
+    "prefix": "",
+    "composer": "Ask anything, / for commands, @ for context…",
+    "models": [
+      {
+        "name": "Claude Opus 5.5",
+        "note": "Via Models.dev"
+      }
+    ],
+    "prompts": [
+      "Any model",
+      "Multi-session",
+      "MCP servers",
+      "Agent skills"
+    ],
+    "groups": [
+      {
+        "label": "Recent",
+        "channels": [
+          {
+            "name": "what-is",
+            "label": "What is OpenCode?",
+            "topic": "The open source coding agent",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "What is OpenCode?",
+                "time": ""
+              },
+              {
+                "author": "OpenCode",
+                "role": "",
+                "text": "OpenCode is an open source coding agent. Use it in the desktop app, in the terminal, on your phone or from your own code with the SDK.",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "any-model",
+            "label": "Any model",
+            "topic": "200+ providers",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "Which models can I use?",
+                "time": ""
+              },
+              {
+                "author": "OpenCode",
+                "role": "",
+                "text": "200+ LLM providers through Models.dev, including local models.",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "free-models",
+            "label": "Free models",
+            "topic": "No account needed",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "Do I need an account to start?",
+                "time": ""
+              },
+              {
+                "author": "OpenCode",
+                "role": "",
+                "text": "OpenCode comes with a set of free models. No account needed.",
+                "time": ""
+              }
+            ]
+          },
+          {
+            "name": "undo",
+            "label": "Undo and redo",
+            "topic": "Roll back changes",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "text": "Can I roll back a change?",
+                "time": ""
+              },
+              {
+                "author": "OpenCode",
+                "role": "",
+                "text": "Roll back recent changes to your files and conversation with /undo.",
+                "time": ""
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": []
+  },
+  "features": [
+    {
+      "title": "Desktop",
+      "body": "Sessions, tabs, diffs, built-in browser, and extensions on macOS, Windows and Linux.",
+      "v": true,
+      "image": "/brandimg/opencode/desktop.webp"
+    },
+    {
+      "title": "Terminal",
+      "body": "A fast terminal UI that works in any shell, editor or remote server.",
+      "v": true,
+      "image": "/brandimg/opencode/terminal.webp"
+    },
+    {
+      "title": "SDK",
+      "body": "Drive OpenCode from your own scripts, CI jobs and tools.",
+      "v": true,
+      "image": "/brandimg/opencode/sdk.webp"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Free models",
+      "price": "Free",
+      "per": "",
+      "blurb": "OpenCode comes with a set of free models. No account needed.",
+      "feats": [
+        "Desktop, terminal or mobile",
+        "200+ LLM providers through Models.dev",
+        "No account needed"
+      ],
+      "cta": "Download"
+    },
+    {
+      "name": "OpenCode Go",
+      "price": "$10",
+      "per": "per month",
+      "blurb": "OpenCode Go's curated models from $10/month.",
+      "feats": [
+        "Curated models",
+        "High-quality inference for frontier and open-weight models",
+        "Low-cost subscriptions with generous limits"
+      ],
+      "cta": "Get started",
+      "hot": true
+    }
+  ],
+  "faq": [
+    {
+      "q": "MIT licensed",
+      "a": "Built in the open by Anomaly and 1,104 contributors."
+    },
+    {
+      "q": "Permissions",
+      "a": "Choose which actions run automatically and which need your approval."
+    },
+    {
+      "q": "Plugins",
+      "a": "Write plugins to hook into events and extend OpenCode with your own logic."
+    },
+    {
+      "q": "Custom agents",
+      "a": "Create specialized agents with their own prompts, models and tools."
+    },
+    {
+      "q": "Enterprise",
+      "a": "Members sign in through Okta, Microsoft Entra ID, Google Workspace or any OIDC or SAML 2.0 provider. Discuss volume pricing, inference commitments, and contract terms that fit your team."
+    }
+  ],
+  "communities": [],
+  "download": [
+    {
+      "platform": "Desktop",
+      "note": "Sessions, tabs, diffs, built-in browser, and extensions on macOS, Windows and Linux."
+    },
+    {
+      "platform": "Terminal",
+      "note": "A fast terminal UI that works in any shell, editor or remote server."
+    },
+    {
+      "platform": "Mobile",
+      "note": "Start, steer and approve sessions from your phone, wherever you are."
+    }
+  ],
+  "about": {
+    "title": "Open source",
+    "body": "With over 220,000 GitHub stars, 1,000+ contributors, and over 20,000 commits, OpenCode is used and trusted by over 22M developers every month."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Home: hero 'The open source coding agent', product card copy, feature list, open-source stats",
+        "url": "https://opencode.ai/"
+      },
+      {
+        "what": "Enterprise: SSO/SCIM, budgets, volume pricing copy",
+        "url": "https://opencode.ai/enterprise"
+      },
+      {
+        "what": "Hero: terminal landscape still 1920x1200; cards: desktop/terminal loop mid-frames 1064x1330 + sdk landscape 1920x1200",
+        "url": "https://opencode.ai/media/heroes/terminal-landscape-dark.1920.0fabde00.avif"
+      },
+      {
+        "what": "OpenCode wordmark logo SVG, unmodified official file from the project repo (.github/assets/logo-ornate-dark.svg)",
+        "url": "https://raw.githubusercontent.com/anomalyco/opencode/HEAD/.github/assets/logo-ornate-dark.svg"
+      },
+      {
+        "what": "Fidelity: bg #0C0C0E, surface #161618, border #2C2C2E, muted #A1A1A6 from opencode.ai --color-* dark tokens; white CTA accent as on site; font = verbatim --font-mono stack (OpenMono, ui-monospace fallbacks); body text on site is Inter (--font-sans); structure mirrors opencode.ai home/enterprise + TUI",
+        "url": "https://opencode.ai/_build/assets/shell-B4EuLr11.css"
+      }
+    ],
+    "missing": [
+      "Font files: OpenMono and Inter woff2 served openly at opencode.ai/_build/assets/; codegen cannot embed font files, so the real family is declared with ui-monospace fallbacks (closest open match: IBM Plex Mono)",
+      "Nav labels Product: no matching screen, hidden (no stand-in)",
+      "Nav labels Docs, Data, Console: no matching screen, hidden"
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "domain": "chat",
+  "mode": "workspace",
+  "plans": [],
+  "communities": [],
+  "faq": [],
+  "download": [],
+  "id": "flock",
+  "name": "Flock",
+  "country": "India",
+  "site": "https://www.flock.com",
+  "blurb": "One shared space for all your cross-functional work.",
+  "verified": "yes",
+  "note": "All copy and images seen on flock.com on 2026-12-01.",
+  "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#1B1B33",
+    "mute": "#7D8698",
+    "line": "#E8EAF0",
+    "card": "#F7F8FB",
+    "accent": "#09A344",
+    "accentFg": "#FFFFFF",
+    "navBg": "#171729",
+    "navInk": "#FFFFFF",
+    "heroBg": "#171729",
+    "heroInk": "#FFFFFF",
+    "ctaBg": "#09A344",
+    "ctaFg": "#FFFFFF",
+    "radius": "16px",
+    "font": "serif",
+    "caps": true,
+    "variant": "dark"
+  },
+  "logo": {
+    "text": "Flock",
+    "image": "/brandlogos/flock.svg",
+    "wide": true,
+    "ratio": 2.94
+  },
+  "hero": {
+    "headline": "Your new home for collaboration.",
+    "sub": "One shared space for all your cross-functional work",
+    "cta": "Get Flocking",
+    "ctaPage": "login",
+    "cta2": "Sign In",
+    "cta2Page": "login",
+    "image": "/brandimg/flock/hero.webp",
+    "imageH": 320,
+    "imageFit": "contain"
+  },
+  "home": {
+    "order": [
+      "features"
+    ],
+    "layout": "rows",
+    "featuresTitle": "When teams align, work flows"
+  },
+  "nav": [
+    {
+      "label": "Chats",
+      "page": "app"
+    }
+  ],
+  "app": {
+    "product": "Flock",
+    "space": "Flock",
+    "prefix": "",
+    "composerPlain": true,
+    "membersLabel": "Members",
+    "composer": "Type a message",
+    "groups": [
+      {
+        "label": "Chats",
+        "channels": [
+          {
+            "name": "marketing",
+            "topic": "",
+            "messages": [
+              {
+                "author": "Chris Baxter",
+                "role": "",
+                "text": "Where are we on the product illustration?",
+                "time": ""
+              },
+              {
+                "author": "Nicole Evans",
+                "role": "",
+                "text": "On track! Jane will send them this evening.",
+                "time": ""
+              },
+              {
+                "author": "Asana",
+                "role": "",
+                "text": "Task created by Nicole E: Product Illustrations",
+                "time": ""
+              },
+              {
+                "author": "Brad Pearson",
+                "role": "",
+                "text": "Hi there, can someone share where all the marketing metrics are tracked?",
+                "time": ""
+              },
+              {
+                "author": "Amanda Jones",
+                "role": "",
+                "text": "Marketing Funnel Metrics.pdf",
+                "time": ""
+              },
+              {
+                "author": "Nicole Evans",
+                "role": "",
+                "text": "Check our monetization numbers:",
+                "time": ""
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": []
+  },
+  "features": [
+    {
+      "title": "Communicate in channels",
+      "body": "Channels in Flock help streamline decision making and problem-solving. Organize your conversations and manage all your work in channels to hit your business objectives.",
+      "v": true,
+      "image": "/brandimg/flock/channels.webp"
+    },
+    {
+      "title": "Connect with video conferencing",
+      "body": "Flock's built-in video and voice calling system keeps your employees engaged and connected across all your devices, wherever work takes them.",
+      "v": true,
+      "image": "/brandimg/flock/video.webp"
+    },
+    {
+      "title": "Engage with productivity tools",
+      "body": "Flock is stacked with features and tools that make communication effortless and collaboration seamless from top to bottom, throughout the whole company.",
+      "v": true,
+      "image": "/brandimg/flock/productivity.webp"
+    }
+  ],
+  "about": {
+    "title": "Gain peace of mind when your teams align",
+    "body": "Growing businesses use Flock to break silos, bridge gaps, and build stronger working relationships."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Homepage copy and product screenshots",
+        "url": "https://www.flock.com/"
+      },
+      {
+        "what": "Inverted color wordmark SVG from the site",
+        "url": "https://www.flock.com/"
+      }
+    ],
+    "missing": []
+  }
+}

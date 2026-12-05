@@ -1,0 +1,259 @@
+{
+ "id": "treehouse",
+ "kind": "education",
+ "name": "Treehouse",
+ "country": "United States",
+ "site": "https://teamtreehouse.com",
+ "blurb": "Online technology education with video courses, workshops and guided tracks in web development, programming, data analysis, design and AI.",
+ "verified": "partial",
+ "note": "Course, workshop and practice titles, levels, durations, teachers, descriptions and stills from the course pages on teamtreehouse.com/library. Plans, prices and FAQ from teamtreehouse.com/plans. Tracks and techdegrees are not listed as items because the site shows them with illustrations only.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#2b2b2b",
+  "mute": "#5d6470",
+  "line": "#e1e6e2",
+  "card": "#ffffff",
+  "accent": "#2c9a49",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#2b2b2b",
+  "heroBg": "#eef8f0",
+  "heroInk": "#2b2b2b",
+  "radius": "22px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "Treehouse",
+  "image": "/brandlogos/treehouse.svg"
+ },
+ "hero": {
+  "headline": "Learn to code or build with AI",
+  "sub": "Browse 100s of video courses and workshops in JavaScript, Python, AI, web development, design, and more. Learn at your own pace with content ranging from beginner to advanced.",
+  "cta": "Browse courses",
+  "cta2": "Plans"
+ },
+ "stats": [
+  {
+   "label": "Courses",
+   "value": "700+",
+   "sub": "Self-paced, video-based"
+  },
+  {
+   "label": "Learning videos",
+   "value": "15,000+",
+   "sub": "In the learning library"
+  },
+  {
+   "label": "Guided tracks",
+   "value": "50+",
+   "sub": "With certificates"
+  }
+ ],
+ "features": [
+  {
+   "title": "Learning library",
+   "body": "Over 15,000 learning videos with auto-graded quizzes, practice resources and exclusive conference videos.",
+   "icon": "layers"
+  },
+  {
+   "title": "Skills mastery",
+   "body": "50+ guided learning tracks, a browser-based coding environment and code challenges.",
+   "icon": "box"
+  },
+  {
+   "title": "Support and networking",
+   "body": "A community forum, a Discord server and optional peer reviews.",
+   "icon": "globe"
+  },
+  {
+   "title": "Techdegree",
+   "body": "A structured bootcamp with real-world projects, graded code reviews from staff and a certificate when you finish.",
+   "icon": "check"
+  }
+ ],
+ "items": [
+  {
+   "name": "JavaScript Basics",
+   "kind": "Course",
+   "meta": "Beginner · 234 minutes · Guil Hernandez",
+   "desc": "JavaScript is a programming language that drives the web: from front-end user interface design to server-side backend programming, you'll find JavaScript at every stage of a website and web application. In this course, you'll learn the fundamental programming concepts and syntax of the JavaScript programming language.",
+   "price": "",
+   "image": "/brandimg/treehouse/01-javascript-basics.webp",
+   "v": true
+  },
+  {
+   "name": "HTML Basics",
+   "kind": "Course",
+   "meta": "Beginner · 183 minutes · Guil Hernandez",
+   "desc": "Learn HTML (HyperText Markup Language), the language common to every website. HTML describes the basic structure and content of a web page. If you want to build a website or web application, you'll need to know HTML.",
+   "price": "",
+   "image": "/brandimg/treehouse/02-html-basics.webp",
+   "v": true
+  },
+  {
+   "name": "Python Basics",
+   "kind": "Course",
+   "meta": "Beginner · 234 minutes · Craig Dennis",
+   "desc": "Learn the building blocks of the wonderful general purpose programming language Python.",
+   "price": "",
+   "image": "/brandimg/treehouse/03-python-basics.webp",
+   "v": true
+  },
+  {
+   "name": "JavaScript Search",
+   "kind": "Workshop",
+   "meta": "Beginner · 9 minutes · Dustin Usey",
+   "desc": "Letting users search through data in your application or website is a great UX feature. Building out this type of functionality isn't as hard as you may think. With some basic JavaScript, we can tackle the filtering and searching of data. Follow along as I add a search feature with vanilla JavaScript that allows the user to search for a specific author in a list of authors!",
+   "price": "",
+   "image": "/brandimg/treehouse/04-javascript-search.webp",
+   "v": true
+  },
+  {
+   "name": "Shorten Text With CSS",
+   "kind": "Workshop",
+   "meta": "Beginner · 2 minutes · Dustin Usey",
+   "desc": "Ever wondered how to shorten text with an ellipsis (...)? It’s quite easy to do and only requires a few lines of CSS. Follow along as I take you through setting this up!",
+   "price": "",
+   "image": "/brandimg/treehouse/05-shorten-text-with-css.webp",
+   "v": true
+  },
+  {
+   "name": "HTML-Only Accordion",
+   "kind": "Workshop",
+   "meta": "Beginner · 3 minutes · Dustin Usey",
+   "desc": "Accordions are all over the web and mobile apps. They are a great way to show and hide content based on user interaction and aren’t very hard to build. However, they usually require a bit of HTML, CSS, and JavaScript. Did you know you can build a simple accordion with only HTML in seconds? Follow along as I explain how to set this up!",
+   "price": "",
+   "image": "/brandimg/treehouse/06-html-only-accordion.webp",
+   "v": true
+  },
+  {
+   "name": "Practice Hooks in React",
+   "kind": "Practice",
+   "meta": "Intermediate · 11 minutes · Reggie Williams",
+   "desc": "Practice React's built-in useContext and useState Hooks to update an app with user authentication.",
+   "price": "",
+   "image": "/brandimg/treehouse/07-practice-hooks-in-react.webp",
+   "v": true
+  },
+  {
+   "name": "Practice Setting Up a Python Project",
+   "kind": "Practice",
+   "meta": "Intermediate · 11 minutes · Megan Amendola",
+   "desc": "Practice setting up a Python project locally and on GitHub.",
+   "price": "",
+   "image": "/brandimg/treehouse/08-practice-setting-up-a-python-project.webp",
+   "v": true
+  },
+  {
+   "name": "Practice Classes in JavaScript",
+   "kind": "Course",
+   "meta": "Intermediate · 19 minutes · Ashley Boucher",
+   "desc": "Practice building and working with classes in JavaScript.",
+   "price": "",
+   "image": "/brandimg/treehouse/09-practice-classes-in-javascript.webp",
+   "v": true
+  }
+ ],
+ "itemLabels": {
+  "list": "Courses and workshops",
+  "one": "Course",
+  "cta": "View course"
+ },
+ "groups": [
+  "Course",
+  "Practice",
+  "Workshop"
+ ],
+ "billing": {
+  "annual": "Billed annually",
+  "monthly": "Billed monthly",
+  "note": "Save 17% with annual billing"
+ },
+ "plans": [
+  {
+   "name": "Courses",
+   "price": "$20.83",
+   "per": "per month, billed annually",
+   "monthly": "$25",
+   "monthlyPer": "per month",
+   "blurb": "Give coding or design a try.",
+   "feats": [
+    "7-day free trial",
+    "Cancel anytime",
+    "No setup fees"
+   ],
+   "cta": "Start a free trial",
+   "v": true
+  },
+  {
+   "name": "Courses Plus",
+   "price": "$40.83",
+   "per": "per month, billed annually",
+   "monthly": "$49",
+   "monthlyPer": "per month",
+   "blurb": "Level up your learning.",
+   "feats": [
+    "7-day free trial",
+    "Cancel anytime",
+    "No setup fees"
+   ],
+   "cta": "Start a free trial",
+   "v": true
+  },
+  {
+   "name": "Techdegree",
+   "price": "$199",
+   "per": "per month",
+   "monthly": "$199",
+   "monthlyPer": "per month",
+   "blurb": "Earn your certification. Finish in 3-9 months.",
+   "feats": [
+    "7-day free trial",
+    "Cancel anytime",
+    "No setup fees"
+   ],
+   "cta": "Start a free trial",
+   "v": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is there a free trial?",
+   "a": "Yes, all Treehouse plans include a free 7-day trial. You can cancel at any point during those 7 days without being charged."
+  },
+  {
+   "q": "What's the difference between Courses and Techdegree?",
+   "a": "Courses is a self-directed library of videos, quizzes, and guided tracks. Techdegree is a structured bootcamp-style program with real-world projects, graded code reviews from staff, and a certificate when you finish."
+  },
+  {
+   "q": "Can I switch or cancel my plan?",
+   "a": "Yes. You can upgrade, downgrade, or cancel your plan at any time from your account settings. There are no long-term contracts and no cancellation fees."
+  },
+  {
+   "q": "Does Treehouse offer student or military discounts?",
+   "a": "Yes. Treehouse offers a dedicated program for active-duty service members, veterans, and military families through Treehouse for Military, plus financial aid and student-friendly options."
+  }
+ ],
+ "about": {
+  "title": "An online technology education platform",
+  "body": "Treehouse was founded in 2011. It offers more than 700 self-paced, video-based courses in web development, programming, data analysis, design, and AI, plus two project-based bootcamp programs in Front End Web Development and Full Stack JavaScript."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "courses, workshops, practice, stills",
+    "url": "https://teamtreehouse.com/library"
+   },
+   {
+    "what": "plans, prices, FAQ, about",
+    "url": "https://teamtreehouse.com/plans"
+   }
+  ],
+  "missing": [
+   "Tracks and Techdegree item pages: illustrations only",
+   "Introduction to HTML and CSS and CSS Layout: the course pages show flat illustration stills only"
+  ]
+ }
+}

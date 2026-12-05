@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import pptr from 'puppeteer-core';
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const b = await pptr.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 900 });
+const url = fs.readFileSync('/tmp/pv5.txt','utf8').trim();
+const r = await p.goto(url, { waitUntil: 'networkidle2' });
+await sleep(1200);
+const info = await p.evaluate(() => ({ title: document.title, h: document.body.scrollHeight, linear: document.body.innerText.match(/linear/gi)?.length ?? 0, halden: document.body.innerText.match(/halden/gi)?.length ?? 0 }));
+console.log(r.status(), JSON.stringify(info));
+await p.screenshot({ path: '/downloads/agent-built-page.png', fullPage: true });
+await b.close();

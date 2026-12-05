@@ -1,0 +1,10 @@
+{
+  "id": "learn",
+  "label": "Learn & services",
+  "domains": {
+    "education": "Education",
+    "saas": "SaaS",
+    "gym": "Gym",
+    "marketing": "Marketing"
+  }
+}

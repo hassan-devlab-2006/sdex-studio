@@ -1,0 +1,11 @@
+import fs from 'fs';
+const env=Object.fromEntries(fs.readFileSync('/tmp/.envp','utf8').split('\n').filter(l=>l.includes('=')).map(l=>{const i=l.indexOf('=');return [l.slice(0,i),l.slice(i+1).replace(/^"|"$/g,'')]}));
+process.env.BLOB_READ_WRITE_TOKEN=env.BLOB_READ_WRITE_TOKEN;
+const {get}=await import('@vercel/blob');
+const g=await get('projects/p_XOb3UHwoRqza.json',{access:'private',useCache:false});
+const p=JSON.parse(await new Response(g.stream).text());
+fs.writeFileSync('/tmp/forgeui.json',JSON.stringify(p));
+const types={},props={};
+(function w(n,d=0){types[n.type]=(types[n.type]||0)+1;for(const k of Object.keys(n.props||{}))props[k]=(props[k]||0)+1;(n.children||[]).forEach(c=>w(c,d+1))})(p.ast);
+console.log(types);console.log(props);
+console.log(p.ast.name, p.ast.children.map(c=>c.type+':'+c.name+':'+JSON.stringify(c.props).slice(0,60)));

@@ -1,0 +1,631 @@
+{
+  "id": "first_watch",
+  "domain": "restaurants",
+  "name": "First Watch",
+  "country": "US",
+  "site": "https://www.firstwatch.com/",
+  "blurb": "First Watch: daytime breakfast, brunch and lunch made with fresh ingredients.",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names and photos come from the official menu page firstwatch.com/menu, loaded 1 Dec 2026. The page publishes no prices, so none are shown. Descriptions appear only where the site's own menu data matches the item name. Small menu sections were merged into combined departments (real section names) to keep department sizes at 4+ with even rows. Gate image pass: all 73 photos replaced with the site's own 900-960px originals; kids French Toast uses the real kids-menu photo; kids Steel-Cut Oatmeal (duplicate of the regular oatmeal photo) and kids Half Waffle dropped to keep a distinct photo per item and a valid department count.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#423e3d",
+    "mute": "#6f6a67",
+    "line": "#e9e7e1",
+    "card": "#ffffff",
+    "accent": "#4a7d82",
+    "accentFg": "#ffffff",
+    "navBg": "#534e4c",
+    "navInk": "#ffffff",
+    "heroBg": "#ffffff",
+    "heroInk": "#3a3735",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Open Sans, Helvetica, system-ui, sans-serif",
+    "headFont": "Trade Gothic Condensed, Oswald, sans-serif",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "First Watch",
+    "image": "/brandlogos/first_watch.svg"
+  },
+  "hero": {
+    "headline": "The Daytime Cafe: Breakfast, Brunch and Lunch",
+    "sub": "Serving elevated classics and seasonal specialties, made to order using fresh ingredients.",
+    "cta": "View menu",
+    "cta2": "Order online",
+    "image": "/brandimg/first_watch/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "Seasonal Menu",
+      "items": [
+        {
+          "name": "Truffle Bacon & Brie Hash",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/01-truffle-bacon-brie-hash.webp",
+          "v": false
+        },
+        {
+          "name": "Double Crunch Breakfast Tacos",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/02-double-crunch-breakfast-tacos.webp",
+          "v": false
+        },
+        {
+          "name": "Cinnamon Chip Pancake Breakfast",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/03-cinnamon-chip-pancake-breakfast.webp",
+          "v": false
+        },
+        {
+          "name": "Prickly Paradise",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/04-prickly-paradise.webp",
+          "v": false
+        },
+        {
+          "name": "Caramel Apple Cinnamon Roll",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/05-caramel-apple-cinnamon-roll.webp",
+          "v": false
+        },
+        {
+          "name": "Million Dollar Bacon",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/06-million-dollar-bacon.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "The Classics & Hits",
+      "items": [
+        {
+          "name": "The Traditional Breakfast",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/07-the-traditional-breakfast.webp",
+          "v": false
+        },
+        {
+          "name": "Tri-Fecta",
+          "price": "",
+          "desc": "Two fresh cage-free eggs any style with either a light and airy Belgian waffle or a multigrain pancake. Plus your choice of bacon, savory chicken sausage patty, turkey or pork sausage link.",
+          "image": "/brandimg/first_watch/08-tri-fecta.webp",
+          "v": false
+        },
+        {
+          "name": "Biscuits & Turkey Sausage Gravy with Eggs",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/09-biscuits-turkey-sausage-gravy-with-eggs.webp",
+          "v": false
+        },
+        {
+          "name": "Chickichanga ®",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/10-chickichanga.webp",
+          "v": false
+        },
+        {
+          "name": "Elevated Egg Sandwich",
+          "price": "",
+          "desc": "Fresh, over-easy cage-free egg with bacon, Gruyere cheese, fresh smashed avocado, mayo and lemon dressed arugula on a brioche bun. Served with fresh, seasoned potatoes.",
+          "image": "/brandimg/first_watch/11-elevated-egg-sandwich.webp",
+          "v": false
+        },
+        {
+          "name": "Farm Stand Breakfast Tacos",
+          "price": "",
+          "desc": "Three wheat-corn tortillas with scrambled eggs, Cajun chicken, chorizo, Cheddar and Monterey Jack cheeses. Topped with fresh avocado and housemade pico de gallo. Served with seasoned black beans.",
+          "image": "/brandimg/first_watch/12-farm-stand-breakfast-tacos.webp",
+          "v": false
+        },
+        {
+          "name": "Barbacoa Breakfast Tacos",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/13-barbacoa-breakfast-tacos.webp",
+          "v": false
+        },
+        {
+          "name": "Holey Donuts",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/40-holey-donuts.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "The Sweet Side",
+      "items": [
+        {
+          "name": "Multigrain Pancake",
+          "price": "",
+          "desc": "We've gotta warn you: these beauties are beyond big - they're humongous! Choose your stackage accordingly from: Plain, Blueberry, Chocolate Chip, Banana Granola Crunch, Carrot Cake.",
+          "image": "/brandimg/first_watch/14-multigrain-pancake.webp",
+          "v": false
+        },
+        {
+          "name": "Lemon Ricotta Pancakes",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/15-lemon-ricotta-pancakes.webp",
+          "v": false
+        },
+        {
+          "name": "Belgian Waffle",
+          "price": "",
+          "desc": "Our light and airy waffle with a side of warm, berry compote.",
+          "image": "/brandimg/first_watch/16-belgian-waffle.webp",
+          "v": false
+        },
+        {
+          "name": "French Toast",
+          "price": "",
+          "desc": "Custard-dipped, thick-cut brioche bread topped with whipped butter and powdered cinnamon sugar.",
+          "image": "/brandimg/first_watch/17-french-toast.webp",
+          "v": false
+        },
+        {
+          "name": "Floridian French Toast",
+          "price": "",
+          "desc": "Thick-cut brioche bread with wheat germ and powdered cinnamon sugar, covered with fresh banana, kiwi and seasonal berries.",
+          "image": "/brandimg/first_watch/18-floridian-french-toast.webp",
+          "v": false
+        },
+        {
+          "name": "Strawberry Tres Leches French Toast",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/19-strawberry-tres-leches-french-toast.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "The Healthier Side, Hashes & Bowls",
+      "items": [
+        {
+          "name": "Avocado Toast",
+          "price": "",
+          "desc": "Our thick-cut whole grain toast topped with fresh smashed avocado, EVOO, lemon and Maldon sea salt. Served with two basted eggs.",
+          "image": "/brandimg/first_watch/20-avocado-toast.webp",
+          "v": false
+        },
+        {
+          "name": "Healthy Turkey",
+          "price": "",
+          "desc": "Egg white omelet with turkey, house-roasted onions, tomatoes, spinach and Feta. Served with whole grain artisan toast and all-natural preserves.",
+          "image": "/brandimg/first_watch/21-healthy-turkey.webp",
+          "v": false
+        },
+        {
+          "name": "A.M. Superfoods Bowl",
+          "price": "",
+          "desc": "Coconut milk chia seed pudding, fresh bananas and berries, mixed berry compote, housemade granola with almonds and our whole grain artisan toast with almond butter and Maldon sea salt.",
+          "image": "/brandimg/first_watch/22-a-m-superfoods-bowl.webp",
+          "v": false
+        },
+        {
+          "name": "Sunrise Granola Bowl",
+          "price": "",
+          "desc": "Non-fat vanilla Greek yogurt layered with fresh, seasonal fruit, nuts and our housemade granola.",
+          "image": "/brandimg/first_watch/23-sunrise-granola-bowl.webp",
+          "v": false
+        },
+        {
+          "name": "Steel-Cut Oatmeal",
+          "price": "",
+          "desc": "Made to order with berries, fresh sliced banana, pecans, low-fat milk, brown sugar and a fresh baked muffin of the day.",
+          "image": "/brandimg/first_watch/24-steel-cut-oatmeal.webp",
+          "v": false
+        },
+        {
+          "name": "Tri-Athlete ®",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/25-tri-athlete.webp",
+          "v": false
+        },
+        {
+          "name": "Power Wrap",
+          "price": "",
+          "desc": "Egg whites, turkey, spinach, house-roasted Crimini mushrooms and Mozzarella in a sun-dried tomato-basil tortilla. Served with fresh fruit and a side of housemade pico de gallo.",
+          "image": "/brandimg/first_watch/26-power-wrap.webp",
+          "v": false
+        },
+        {
+          "name": "Farmhouse Hash",
+          "price": "",
+          "desc": "Two cage-free eggs any style atop fresh, seasoned potatoes, bacon, avocado, house-roasted onions and tomatoes, Cheddar and Monterey Jack. Served with whole grain artisan toast.",
+          "image": "/brandimg/first_watch/27-farmhouse-hash.webp",
+          "v": false
+        },
+        {
+          "name": "Market Hash",
+          "price": "",
+          "desc": "Two cage-free eggs any style atop fresh, seasoned potatoes, house-roasted Crimini mushrooms, zucchini, shallots, red peppers, baby spinach, melted Mozzarella and herbed Goat cheese. Served with whole grain artisan toast.",
+          "image": "/brandimg/first_watch/28-market-hash.webp",
+          "v": false
+        },
+        {
+          "name": "Power Breakfast Bowl",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/29-power-breakfast-bowl.webp",
+          "v": false
+        },
+        {
+          "name": "Pesto Chicken Power Bowl",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/30-pesto-chicken-power-bowl.webp",
+          "v": false
+        },
+        {
+          "name": "Barbacoa Chilaquiles Breakfast Bowl",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/31-barbacoa-chilaquiles-breakfast-bowl.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Omelets, Frittatas & Benedicts",
+      "items": [
+        {
+          "name": "Bacado ® Omelet",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/32-bacado-omelet.webp",
+          "v": false
+        },
+        {
+          "name": "Chile Chorizo Omelet",
+          "price": "",
+          "desc": "Chorizo, avocado, green chilies, house-roasted onions, Cheddar and Monterey Jack, Topped with all-natural sour cream and served with a side of housemade pico de gallo.",
+          "image": "/brandimg/first_watch/33-chile-chorizo-omelet.webp",
+          "v": false
+        },
+        {
+          "name": "The Works Omelet",
+          "price": "",
+          "desc": "Ham, bacon, sausage, house-roasted Crimini mushrooms, onions and tomatoes with Cheddar and Monterey Jack. Topped with all-natural sour cream.",
+          "image": "/brandimg/first_watch/34-the-works-omelet.webp",
+          "v": false
+        },
+        {
+          "name": "Frittata Rustica",
+          "price": "",
+          "desc": "A classic Italian-style omelet with kale, house-roasted Crimini mushrooms, onions and tomatoes topped with Mozzarella and Parmesan cheese. Served with ciabatta toast and lemon-dressed organic mixed greens.",
+          "image": "/brandimg/first_watch/35-frittata-rustica.webp",
+          "v": false
+        },
+        {
+          "name": "Smoked Salmon and Roasted Vegetable Frittata",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/36-smoked-salmon-and-roasted-vegetable-frit.webp",
+          "v": false
+        },
+        {
+          "name": "Classic Benedict",
+          "price": "",
+          "desc": "Two poached cage-free eggs atop toasted ciabatta piled high with smoked ham and vine-ripened tomato and covered with hollandaise. Served with lemon-dressed organic mixed greens.",
+          "image": "/brandimg/first_watch/37-classic-benedict.webp",
+          "v": false
+        },
+        {
+          "name": "BLT Benedict",
+          "price": "",
+          "desc": "Two poached cage-free eggs atop toasted ciabatta piled high with bacon, vine-ripened tomato, avocado and lemon-dressed arugula and covered with hollandaise. Served with lemon-dressed organic mixed greens.",
+          "image": "/brandimg/first_watch/38-blt-benedict.webp",
+          "v": false
+        },
+        {
+          "name": "Smoked Salmon Benedict",
+          "price": "",
+          "desc": "Two poached cage-free eggs atop toasted ciabatta piled high with Wild Alaska Smoked Sockeye Salmon, red onion and vine-ripened tomato and covered with hollandaise. Served with lemon-dressed organic mixed greens.",
+          "image": "/brandimg/first_watch/39-smoked-salmon-benedict.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Sandwiches, Salads & Kid’s Menu",
+      "items": [
+        {
+          "name": "Monterey Club",
+          "price": "",
+          "desc": "Turkey, bacon, avocado, organic mixed greens, tomato, Monterey Jack and mayo on sourdough.",
+          "image": "/brandimg/first_watch/41-monterey-club.webp",
+          "v": false
+        },
+        {
+          "name": "BLTE",
+          "price": "",
+          "desc": "The classic BLT plus an over-hard cage-free egg, Monterey Jack and mayo on artisan whole grain.",
+          "image": "/brandimg/first_watch/42-blte.webp",
+          "v": false
+        },
+        {
+          "name": "Baja Turkey Burger",
+          "price": "",
+          "desc": "A lean white-meat turkey patty with avocado, organic mixed greens, housemade pico de gallo, mayo and Horseradish Havarti on a brioche bun.",
+          "image": "/brandimg/first_watch/43-baja-turkey-burger.webp",
+          "v": false
+        },
+        {
+          "name": "Roast Beef & Havarti",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/44-roast-beef-havarti.webp",
+          "v": false
+        },
+        {
+          "name": "Ham and Gruyere Melt",
+          "price": "",
+          "desc": "Smoked ham, tomato and melty Gruyere cheese with Dijonnaise on grilled artisan brioche.",
+          "image": "/brandimg/first_watch/45-ham-and-gruyere-melt.webp",
+          "v": false
+        },
+        {
+          "name": "Veggie Burger",
+          "price": "",
+          "desc": "A seasoned all-natural patty of brown rice, Peppadew peppers, onions, carrots and mushrooms. Served on a brioche bun with fresh smashed avocado, organic mixed greens, tomato, red onion and a side of Dijonnaise.",
+          "image": "/brandimg/first_watch/46-veggie-burger.webp",
+          "v": false
+        },
+        {
+          "name": "Market Veggie",
+          "price": "",
+          "desc": "House-roasted Crimini mushrooms, zucchini and spinach with basil pesto, mayo and Mozzarella cheese on grilled artisan whole grain.",
+          "image": "/brandimg/first_watch/47-market-veggie.webp",
+          "v": false
+        },
+        {
+          "name": "Sweet Honey Pecan Salad",
+          "price": "",
+          "desc": "Organic mixed greens, romaine, all-natural chicken breast, bacon, toasted pecans, avocado, tomatoes and carrots with Cheddar and Monterey Jack. Drizzled with warm honey Dijon dressing.",
+          "image": "/brandimg/first_watch/48-sweet-honey-pecan-salad.webp",
+          "v": false
+        },
+        {
+          "name": "Kale & Berry Salad",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/49-kale-berry-salad.webp",
+          "v": false
+        },
+        {
+          "name": "Cobb Salad",
+          "price": "",
+          "desc": "Organic mixed greens, bacon, turkey breast, egg, tomatoes, avocado and Bleu cheese crumbles with ranch dressing.",
+          "image": "/brandimg/first_watch/50-cobb-salad.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Avocado Chop Salad",
+          "price": "",
+          "desc": "Chopped romaine and arugula, all-natural chicken breast, avocado, tomatoes, corn, black beans, Feta cheese and crispy tortilla chips with a citrus chipotle dressing.",
+          "image": "/brandimg/first_watch/51-chicken-avocado-chop-salad.webp",
+          "v": false
+        },
+        {
+          "name": "Bacon & Egg",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/52-bacon-egg.webp",
+          "v": false
+        },
+        {
+          "name": "Chocolate Chip Pancake",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/53-chocolate-chip-pancake.webp",
+          "v": false
+        },
+        {
+          "name": "French Toast",
+          "price": "",
+          "desc": "Custard-dipped, thick-cut brioche bread topped with whipped butter and powdered cinnamon sugar.",
+          "image": "/brandimg/first_watch/55-french-toast.webp",
+          "v": false
+        },
+        {
+          "name": "Grilled Cheese",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/56-grilled-cheese.webp",
+          "v": false
+        },
+        {
+          "name": "Granola Bowl",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/58-granola-bowl.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Juices, Iced Coffee & Sparklers",
+      "items": [
+        {
+          "name": "Morning Meditation",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/59-morning-meditation.webp",
+          "v": false
+        },
+        {
+          "name": "Kale Tonic",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/60-kale-tonic.webp",
+          "v": false
+        },
+        {
+          "name": "Purple Haze",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/61-purple-haze.webp",
+          "v": false
+        },
+        {
+          "name": "Iced Coffee",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/62-iced-coffee.webp",
+          "v": false
+        },
+        {
+          "name": "Mint Mocha Iced Coffee",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/63-mint-mocha-iced-coffee.webp",
+          "v": false
+        },
+        {
+          "name": "Honey Caramel Crunch Iced Coffee",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/64-honey-caramel-crunch-iced-coffee.webp",
+          "v": false
+        },
+        {
+          "name": "Blood Orange Citrus Sparkler",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/65-blood-orange-citrus-sparkler.webp",
+          "v": false
+        },
+        {
+          "name": "Passion Fruit Mint Sparkler",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/66-passion-fruit-mint-sparkler.webp",
+          "v": false
+        },
+        {
+          "name": "Berry Lime Sparkler",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/67-berry-lime-sparkler.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Boozy Sips",
+      "items": [
+        {
+          "name": "Mimosa",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/68-mimosa.webp",
+          "v": false
+        },
+        {
+          "name": "Spiked Lavender Lemonade",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/69-spiked-lavender-lemonade.webp",
+          "v": false
+        },
+        {
+          "name": "Pomegranate Sunrise",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/70-pomegranate-sunrise.webp",
+          "v": false
+        },
+        {
+          "name": "Cinnamon Toast Cereal Milk",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/71-cinnamon-toast-cereal-milk.webp",
+          "v": false
+        },
+        {
+          "name": "Pitcher of Blackberry Bramble Sangria",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/72-pitcher-of-blackberry-bramble-sangria.webp",
+          "v": false
+        },
+        {
+          "name": "Million Dollar Bloody Mary",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/first_watch/73-million-dollar-bloody-mary.webp",
+          "v": false
+        }
+      ]
+    }
+  ],
+  "locations": [],
+  "about": {
+    "title": "Food Ethos: We Follow the Sun",
+    "body": "Just as we greet each morning with the sunrise, we welcome each season into the First Watch menu with ingredients and flavors inspired by the position of the sun. That's why on our menu you'll find vibrant, green California-grown asparagus in April, or the most refreshing Florida watermelon in July, or tender, sweet yellow corn from the midwest in August."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu names and photos",
+        "url": "https://www.firstwatch.com/menu"
+      },
+      {
+        "what": "logo and colours",
+        "url": "https://www.firstwatch.com/"
+      },
+      {
+        "what": "colours and fonts, from the live theme stylesheet: Open Sans body, Trade Gothic Condensed 700 headings/buttons, teal #4a7d82, warm grey #534e4c",
+        "url": "https://firstwatch.com/wp-content/themes/firstwatch/assets/style.min.css"
+      },
+      {
+        "what": "hero headline (live h1) and sub (live meta description)",
+        "url": "https://www.firstwatch.com/"
+      },
+      {
+        "what": "about copy: the site's own Food Ethos page",
+        "url": "https://firstwatch.com/food-ethos/"
+      }
+    ],
+    "missing": [
+      "real heading font (commercial): Trade Gothic Condensed 700; closest open font shipped instead (Oswald)"
+    ]
+  },
+  "nav": [
+    {
+      "label": "VIEW MENU",
+      "go": "/menu"
+    },
+    {
+      "label": "ORDER ONLINE",
+      "go": "https://order.firstwatch.com"
+    },
+    {
+      "label": "GET IN LINE",
+      "go": "/locations"
+    },
+    {
+      "label": "CAREERS",
+      "go": "https://careers.firstwatch.com/"
+    }
+  ]
+}

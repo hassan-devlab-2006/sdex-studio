@@ -1,0 +1,278 @@
+{
+ "id": "jbhifi",
+ "domain": "electronics",
+ "name": "JB Hi-Fi",
+ "country": "Australia",
+ "site": "https://www.jbhifi.com.au/",
+ "blurb": "Australia's largest home entertainment retailer",
+ "currency": "AUD",
+ "verified": "yes",
+ "note": "Names, prices, was-prices and photos from jbhifi.com.au Shopify suggest API (search/suggest.json, queries: oled, sony bravia tv, tcl tv, hisense tv, gaming laptop, noise cancelling headphones; bracketed scrape artifacts stripped from titles) on 2026-12-01 with ForgeBot UA; logo is the site's own wordmark from its Shopify CDN; company facts from en.wikipedia.org.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#221f1f",
+  "mute": "#6e6e6e",
+  "line": "#e5e5e5",
+  "card": "#ffffff",
+  "accent": "#221f1f",
+  "accentFg": "#fff200",
+  "navBg": "#fff200",
+  "navInk": "#221f1f",
+  "heroBg": "#221f1f",
+  "heroInk": "#fff200",
+  "deal": "#d80027",
+  "stock": "#1e7e34",
+  "radius": "4px",
+  "font": "sans",
+  "caps": true,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "JB Hi-Fi",
+  "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/logo.png"
+ },
+ "hero": {
+  "headline": "Australia's largest home entertainment retailer",
+  "sub": "TVs, laptops, headphones and more at always cheap prices, since 1974.",
+  "cta": "Shop TVs",
+  "cta2": "About JB Hi-Fi"
+ },
+ "departments": [
+  {
+   "title": "TVs",
+   "icon": "video",
+   "products": [
+    {
+     "name": "LG 83\" OLED EVO AI G6 4K Smart TV",
+     "brand": "LG",
+     "price": "$6,844",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/892005-Product-0-I-639082656602565060.jpg?v=1790121847",
+     "url": "https://www.jbhifi.com.au/products/lg-83-oled-evo-ai-g6-4k-smart-tv-2026",
+     "v": true
+    },
+    {
+     "name": "Samsung 77\" S85H OLED 4K Smart AI TV",
+     "brand": "SAMSUNG",
+     "price": "$4,495",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/902826-Product-0-I-639117153003089060.jpg?v=1776118567",
+     "url": "https://www.jbhifi.com.au/products/samsung-77-s85h-oled-4k-smart-ai-tv-2026",
+     "v": true
+    },
+    {
+     "name": "Sony 85\" BRAVIA 7 II True RGB Mini-LED AI 4K Google TV",
+     "brand": "SONY",
+     "price": "$4,263",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/897179-Product-0-I-639257304604759715.jpg?v=1790133728",
+     "url": "https://www.jbhifi.com.au/products/sony-85-bravia-7-ii-true-rgb-mini-led-ai-4k-google-tv-2026",
+     "v": true
+    },
+    {
+     "name": "TCL 85\" C7L SQD-Mini LED 4K UHD Google TV with Gemini",
+     "brand": "TCL",
+     "price": "$2,457",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/896058-Product-0-I-639186507003524288.jpg?v=1783053966",
+     "url": "https://www.jbhifi.com.au/products/tcl-85-c7l-sqd-mini-led-4k-uhd-google-tv-with-gemini-2026",
+     "v": true
+    },
+    {
+     "name": "Hisense 75\" U6SAU Mini-LED Hi-QLED 4K Smart AI TV",
+     "brand": "HISENSE",
+     "price": "$1,386",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/896070-Product-0-I-639268397405138345.jpg?v=1791243008",
+     "url": "https://www.jbhifi.com.au/products/hisense-75-u6sau-mini-led-hi-qled-4k-smart-ai-tv-2026",
+     "v": true
+    },
+    {
+     "name": "TCL 55\" P8LS 4K UHD QD Mini-LED Google TV",
+     "brand": "TCL",
+     "price": "$777",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/918397-Product-0-I-639279709803700838.jpg?v=1792374247",
+     "url": "https://www.jbhifi.com.au/products/tcl-55-p8ls-4k-uhd-qd-mini-led-google-tv-2026",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Laptops",
+   "icon": "keyboard",
+   "products": [
+    {
+     "name": "ASUS TUF F16 16\" WUXGA 144Hz Gaming Laptop (Intel Core 5 - 210H)",
+     "brand": "ASUS",
+     "price": "$1,349",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/914042-Product-0-I-639285705605745661.jpg?v=1792973826",
+     "url": "https://www.jbhifi.com.au/products/asus-tuf-f16-16-wuxga-144hz-gaming-laptop-intel-core-5-210hgeforce-rtx-4050",
+     "v": true
+    },
+    {
+     "name": "Lenovo Legion Pro 7 16\" WQXGA 240Hz OLED Gaming Laptop (Intel Core Ultra 9-290HX)",
+     "brand": "LENOVO",
+     "price": "$3,989",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/899167-Product-0-I-639165790206670014.jpg?v=1780982285",
+     "url": "https://www.jbhifi.com.au/products/lenovo-legion-pro-7-16-wqxga-240hz-oled-gaming-laptop-intel-core-ultra-9-290hxgeforce-rtx-5070-ti",
+     "v": true
+    },
+    {
+     "name": "Lenovo Legion 7 Pro 16\" WQXGA 240Hz Gaming Laptop (Intel Core Ultra 9 - 290HX)",
+     "brand": "LENOVO",
+     "price": "$6,499",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/899165-Product-0-I-639197622620244378.jpg?v=1784165526",
+     "url": "https://www.jbhifi.com.au/products/lenovo-legion-7-pro-16-wqxga-240hz-gaming-laptop-intel-core-ultra-9-290hxgeforce-rtx-5090",
+     "v": true
+    },
+    {
+     "name": "MSI Crosshair 16 HX 16\" WQXGA 240Hz Gaming Laptop (Intel Core i9-14900HX)",
+     "brand": "MSI",
+     "price": "$2,997",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/896579-Product-0-I-639124174803841923.jpg?v=1793744533",
+     "url": "https://www.jbhifi.com.au/products/msi-crosshair-16-hx-16-wqxga-240hz-gaming-laptop-intel-core-i9-14900hxnvidia-geforce-rtx-5070",
+     "v": true
+    },
+    {
+     "name": "Lenovo LOQ Essential 15.3\" WUXGA 165Hz Gaming Laptop (Intel Core Ultra X7 - 358H)",
+     "brand": "LENOVO",
+     "price": "$1,388",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/913322-Product-0-I-639277069803868149.jpg?v=1792110246",
+     "url": "https://www.jbhifi.com.au/products/lenovo-loq-essential-15-3-wuxga-165hz-gaming-laptop-intel-core-ultra-x7-358hintel-arc-b390",
+     "v": true
+    },
+    {
+     "name": "Lenovo Legion 5 15.1\" WQXGA OLED 165Hz Gaming Laptop (Intel Core i9-14900HX)",
+     "brand": "LENOVO",
+     "price": "$2,996",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/913331-Product-0-I-639279708006806575.jpg?v=1792374065",
+     "url": "https://www.jbhifi.com.au/products/lenovo-legion-5-15-1-wqxga-oled-165hz-gaming-laptop-intel-core-i9-14900hxgeforce-rtx-5070",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Headphones",
+   "icon": "headphones",
+   "products": [
+    {
+     "name": "Bose QuietComfort Ultra Noise Cancelling Headphones Gen 2 (Black)",
+     "brand": "BOSE",
+     "price": "$499",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/833201-Product-0-I-638923857606696428.jpg?v=1756789026",
+     "url": "https://www.jbhifi.com.au/products/bose-quietcomfort-ultra-noise-cancelling-headphones-gen-2-black",
+     "v": true
+    },
+    {
+     "name": "Sony WH-1000XM6 Premium Noise Cancelling Over-Ear Headphones (Black)",
+     "brand": "SONY",
+     "price": "$498",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/812874-Product-0-I-638827703403543800.jpg?v=1773103926",
+     "url": "https://www.jbhifi.com.au/products/sony-wh-1000xm6-premium-noise-cancelling-over-ear-headphones-black",
+     "v": true
+    },
+    {
+     "name": "Apple AirPods Pro 3",
+     "brand": "APPLE",
+     "price": "$280",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/841227-Product-0-I-638930604606650237_8e9e1bfc-39e6-4e6c-80ba-b5fb5a862442.jpg?v=1759894145",
+     "url": "https://www.jbhifi.com.au/products/apple-airpods-pro-3",
+     "v": true
+    },
+    {
+     "name": "Sennheiser Momentum Wireless 4 (Denim) Over-Ear ANC Headphones",
+     "brand": "SENNHEISER",
+     "price": "$249",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/products/659954-Product-0-I-638301709946056169.jpg?v=1694574255",
+     "url": "https://www.jbhifi.com.au/products/sennheiser-momentum-wireless-4-denim-over-ear-anc-headphones",
+     "v": true
+    },
+    {
+     "name": "Sennheiser HDB 630 Closed Back ANC Over-Ear Headphones",
+     "brand": "SENNHEISER",
+     "price": "$699",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/842134-Product-0-I-638953009205466689.jpg?v=1759704185",
+     "url": "https://www.jbhifi.com.au/products/sennheiser-hdb-630-closed-back-anc-over-ear-headphones",
+     "v": true
+    },
+    {
+     "name": "JBL Live 670 Wireless True Adaptive Noise Cancelling On-Ear Headphones (White)",
+     "brand": "JBL",
+     "price": "$119",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://cdn.shopify.com/s/files/1/0024/9803/5810/products/676933-Product-0-I-638454431408727704.jpg?v=1709846413",
+     "url": "https://www.jbhifi.com.au/products/jbl-live-670-wireless-true-adaptive-noise-cancelling-on-ear-headphones-white",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "checkout": {
+  "cities": [
+   "Sydney",
+   "Melbourne",
+   "Brisbane",
+   "Perth"
+  ]
+ },
+ "stores": [
+  {
+   "name": "JB Hi-Fi head office",
+   "address": "Southbank, Victoria, Australia",
+   "detail": "Founded 1974 by John Barbuto in Keilor East, Victoria; 330 stores across Australia and New Zealand"
+  }
+ ],
+ "about": {
+  "title": "About JB Hi-Fi",
+  "body": "JB Hi-Fi is an Australian consumer electronics retailer founded in 1974 by John Barbuto in Keilor East, Victoria. Listed on the Australian Securities Exchange, it runs about 330 stores across Australia and New Zealand selling TVs, computers, audio, phones, games and movies."
+ },
+ "sources": [
+  {
+   "what": "Products, prices and photos",
+   "url": "https://www.jbhifi.com.au/search/suggest.json?q=oled&resources[type]=product"
+  },
+  {
+   "what": "Products, prices and photos",
+   "url": "https://www.jbhifi.com.au/search/suggest.json?q=gaming%20laptop&resources[type]=product"
+  },
+  {
+   "what": "Products, prices and photos",
+   "url": "https://www.jbhifi.com.au/search/suggest.json?q=noise%20cancelling%20headphones&resources[type]=product"
+  },
+  {
+   "what": "Company facts",
+   "url": "https://en.wikipedia.org/wiki/JB_Hi-Fi"
+  }
+ ],
+ "missing": []
+}

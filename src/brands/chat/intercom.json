@@ -1,0 +1,171 @@
+{
+  "domain": "chat",
+  "mode": "workspace",
+  "plans": [],
+  "communities": [],
+  "faq": [],
+  "download": [],
+  "id": "intercom",
+  "name": "Intercom",
+  "country": "United States",
+  "site": "https://www.intercom.com",
+  "blurb": "Intercom is the only helpdesk with a natively integrated AI Agent, Fin, meaning every customer conversation improves the next one.",
+  "verified": "yes",
+  "note": "All copy and images seen on intercom.com on 2026-12-01.",
+  "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#050505",
+    "mute": "#5B646D",
+    "line": "#E5E8EB",
+    "card": "#F5F6F7",
+    "accent": "#050505",
+    "accentFg": "#FFFFFF",
+    "navBg": "#FFFFFF",
+    "navInk": "#050505",
+    "heroBg": "#FFFFFF",
+    "heroInk": "#050505",
+    "ctaBg": "#050505",
+    "ctaFg": "#FFFFFF",
+    "radius": "14px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center"
+  },
+  "logo": {
+    "text": "Intercom",
+    "image": "/brandlogos/intercom.svg",
+    "wide": true,
+    "ratio": 6.08
+  },
+  "hero": {
+    "headline": "A complete system for AI and human customer service",
+    "sub": "Intercom is the only helpdesk with a natively integrated AI Agent, Fin, meaning every customer conversation improves the next one, enabling perfect experiences that were never possible before.",
+    "cta": "Start free trial",
+    "ctaPage": "app",
+    "cta2": "Contact sales",
+    "cta2Page": "login",
+    "image": "/brandimg/intercom/fin.webp",
+    "imageH": 400,
+    "imageFit": "cover"
+  },
+  "home": {
+    "order": [
+      "features"
+    ],
+    "layout": "rows",
+    "featuresTitle": "Intercom is a fully-featured AI-powered helpdesk"
+  },
+  "nav": [
+    {
+      "label": "Inbox",
+      "page": "app"
+    }
+  ],
+  "app": {
+    "product": "Intercom",
+    "space": "Your inbox",
+    "prefix": "",
+    "composerPlain": true,
+    "membersLabel": "Teammates",
+    "composer": "Ask your question...",
+    "groups": [
+      {
+        "label": "Conversations",
+        "channels": [
+          {
+            "name": "ravi-shankar",
+            "topic": "",
+            "messages": [
+              {
+                "author": "Fin",
+                "role": "",
+                "text": "Hi there! I'm Fin, how can I help?",
+                "time": ""
+              },
+              {
+                "author": "Ravi Shankar",
+                "role": "",
+                "text": "Hi, since yesterday's update, every time anyone on my team opens the desktop app we're logged out and have to sign in again. It's happening to all 12 of us.",
+                "time": ""
+              },
+              {
+                "author": "Fin",
+                "role": "",
+                "text": "Sorry about that. Can you try logging out fully, then reinstalling the desktop app on one laptop, and let me know if it still happens?",
+                "time": ""
+              },
+              {
+                "author": "Ravi Shankar",
+                "role": "",
+                "text": "Tried it on two laptops. Same thing, logged out again on the next launch.",
+                "time": ""
+              },
+              {
+                "author": "Ravi Shankar",
+                "role": "",
+                "text": "This is blocking our morning shift. Can I talk to a person please?",
+                "time": ""
+              },
+              {
+                "author": "Fin",
+                "role": "",
+                "text": "Of course, I'll get someone from the team for you.",
+                "time": ""
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": []
+  },
+  "features": [
+    {
+      "title": "Maximize efficiency with Copilot 2 in the Inbox",
+      "body": "Copilot proactively works before your team asks, connects to the tools they already use, and takes care of the admin - all without leaving the inbox.",
+      "v": true,
+      "image": "/brandimg/intercom/inbox.webp"
+    },
+    {
+      "title": "Ticketing, built for collaboration",
+      "body": "One ticketing system for customer issues, back-office collaboration, and tracker tickets that resolve widespread problems, keeping everyone aligned and customers informed.",
+      "v": true,
+      "image": "/brandimg/intercom/ticket.webp"
+    },
+    {
+      "title": "Support for customers, before they need it",
+      "body": "Onboard, educate, and notify your customers with in-context, automated messages that cut support volume and keep customers happy.",
+      "v": true,
+      "image": "/brandimg/intercom/translate.webp"
+    },
+    {
+      "title": "Train and test Fin to handle complex queries",
+      "body": "Start with the knowledge you already have, then train Fin on your processes and policies.",
+      "v": true,
+      "image": "/brandimg/intercom/refund.webp"
+    },
+    {
+      "title": "Analyze performance with AI-powered insights",
+      "body": "Monitor performance, spot trends, and optimize with AI-powered Suggestions, then use those Insights to retrain Fin and continuously improve your customer experience.",
+      "v": true,
+      "image": "/brandimg/intercom/insights.webp"
+    }
+  ],
+  "about": {
+    "title": "Two products, one seamless experience",
+    "body": "Intercom and Fin are built together, sharing the same record, knowledge, and inbox."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Homepage copy and product screenshots",
+        "url": "https://www.intercom.com/"
+      },
+      {
+        "what": "Wordmark (inline SVG in the site header)",
+        "url": "https://www.intercom.com/"
+      }
+    ],
+    "missing": []
+  }
+}

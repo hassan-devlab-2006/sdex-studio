@@ -1,0 +1,239 @@
+{
+ "id": "sentry",
+ "domain": "devtools",
+ "name": "Sentry",
+ "country": "US",
+ "site": "https://sentry.io/",
+ "blurb": "Code breaks, fix it faster.",
+ "kind": "host",
+ "verified": "partial",
+ "note": "Home, product pages and pricing page of sentry.io. Plans and prices from /pricing. Card images are the hero images of each product page. Error Monitoring, Tracing and Logs are left out because their pages only have video thumbnails.",
+ "theme": {
+  "bg": "#1f1633",
+  "ink": "#ffffff",
+  "mute": "#c9c5d1",
+  "line": "#362d59",
+  "card": "#1f1633",
+  "accent": "#6a5fc1",
+  "accentFg": "#ffffff",
+  "navBg": "#1f1633",
+  "navInk": "#ffffff",
+  "heroBg": "#1f1633",
+  "heroInk": "#ffffff",
+  "radius": "6px",
+  "font": "system",
+  "fontNote": "body Rubik (OFL, shipped with its own licence); headings Dammit Sans (not shipped, licence not confirmed)",
+  "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "headFont": "Dammit Sans, Rubik, sans-serif",
+  "headWeight": "700",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "Sentry",
+  "image": "/brandlogos/sentry.svg",
+  "wide": true,
+  "ratio": 4.5
+ },
+ "hero": {
+  "headline": "Code breaks, fix it faster",
+  "sub": "Application monitoring software considered \"not bad\" by millions of developers.",
+  "cta": "Get Started",
+  "ctaPage": "signup"
+ },
+ "nav": [
+  {
+   "label": "Platform",
+   "page": "products",
+   "go": "products"
+  },
+  {
+   "label": "Docs",
+   "page": "docs",
+   "go": "docs"
+  },
+  {
+   "label": "Pricing",
+   "page": "pricing",
+   "go": "pricing"
+  }
+ ],
+ "auth": {
+  "login": "Sign In",
+  "signup": "Get Started"
+ },
+ "categories": [
+  {
+   "title": "Platform",
+   "items": [
+    {
+     "name": "Session Replay",
+     "price": "",
+     "desc": "Watch video-like replays of real user sessions tied to stack traces, errors, and network calls. Spot rage clicks, UI jank, and broken flows across web and mobile",
+     "v": true,
+     "image": "/brandimg/sentry/01-session-replay.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Profiling",
+     "price": "",
+     "desc": "See code-level insights from your backend & mobile app performance, including what's causing a slowdown with Profiling. Try Sentry for free or request a demo.",
+     "v": true,
+     "image": "/brandimg/sentry/02-profiling.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Cron Monitoring",
+     "price": "",
+     "desc": "Monitor cron jobs and scheduled tasks. Get alerted when a job fails, runs late, or never starts, then jump straight to the error and stack in Sentry.",
+     "v": true,
+     "image": "/brandimg/sentry/03-cron-monitoring.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Uptime Monitoring",
+     "price": "",
+     "desc": "Know when your site goes down before your users do. Sentry monitors your URLs every minute and links outages to traces so you can fix them fast.",
+     "v": true,
+     "image": "/brandimg/sentry/04-uptime-monitoring.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Seer",
+     "price": "",
+     "desc": "Seer is the AI debugger that uses Sentry context to find root causes, investigate production issues, and generate fixes.",
+     "v": true,
+     "image": "/brandimg/sentry/05-seer.webp",
+     "cta": "Learn more"
+    }
+   ]
+  }
+ ],
+ "features": [],
+ "plans": [
+  {
+   "name": "Developer",
+   "price": "Free",
+   "per": "",
+   "blurb": "For solo devs working on small projects",
+   "feats": [
+    "One user",
+    "Error Monitoring and Tracing",
+    "Alerts and notifications via email",
+    "10 custom dashboards",
+    "MCP access"
+   ],
+   "cta": "Start Trial",
+   "v": true
+  },
+  {
+   "name": "Team",
+   "price": "$26",
+   "per": "per month",
+   "blurb": "Everything to monitor your application as it scales",
+   "feats": [
+    "Developer features +",
+    "Unlimited users",
+    "API & third-party integrations",
+    "20 custom dashboards",
+    "Seer: AI debugging agent (subscription required)"
+   ],
+   "cta": "Start Trial",
+   "hot": true,
+   "v": true
+  },
+  {
+   "name": "Business",
+   "price": "$80",
+   "per": "per month",
+   "blurb": "For teams that need more powerful debugging",
+   "feats": [
+    "Team features +",
+    "Unlimited custom dashboards",
+    "Advanced quota management",
+    "SAML + SCIM support"
+   ],
+   "cta": "Start Trial",
+   "v": true
+  },
+  {
+   "name": "Enterprise",
+   "price": "Custom",
+   "per": "",
+   "blurb": "For organizations with advanced needs",
+   "feats": [
+    "Business features +",
+    "Technical account manager",
+    "Dedicated customer support"
+   ],
+   "cta": "Contact Sales",
+   "v": true
+  }
+ ],
+ "about": {
+  "title": "About Sentry",
+  "body": "Application monitoring software considered \"not bad\" by millions of developers."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://sentry.io/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://sentry.io/pricing/"
+   },
+   {
+    "what": "product",
+    "url": "https://sentry.io/product/profiling/"
+   },
+   {
+    "what": "accent #6a5fc1 = computed background of the primary button on sentry.io (rgb(106,95,193)); page background #1f1633 = computed body background rgb(31,22,51); card and plan borders use #362d59, the computed text colour rgb(54,45,89) of the light button; text white. Read with Chrome on sentry.io",
+    "url": "https://sentry.io/"
+   },
+   {
+    "what": "colours (page background #1f1633, ink #ffffff, accent #6a5fc1, nav #1f1633) and font read from the site's CSS",
+    "url": "https://sentry.io/"
+   },
+   {
+    "what": "mute colour #c9c5d1 is a blend of white over the page background #1f1633, not a computed value",
+    "url": "https://sentry.io/"
+   }
+  ],
+  "missing": [
+   "font: body Rubik (OFL, shipped with its own licence); headings Dammit Sans (not shipped, licence not confirmed)",
+   "font: Dammit Sans (headings, licence not confirmed)",
+   "nav label not built, no screen: Solutions",
+   "nav label not built, no screen: Resources"
+  ]
+ },
+ "home": {
+  "productsTitle": "Platform",
+  "plansTitle": "Pricing plans for dev teams of all sizes",
+  "closingTitle": "Get started in minutes",
+  "closingCta": "Get Started",
+  "order": [
+   "products",
+   "plans"
+  ]
+ },
+ "docs": {
+  "title": "Docs",
+  "searchLabel": "Search docs",
+  "sections": [
+   {
+    "title": "Get started",
+    "pages": [
+     {
+      "title": "Get started with Sentry",
+      "body": [
+       "Self-hosted and cloud-based application performance monitoring & error tracking that helps software teams see clearer, solve quicker, and learn continuously.",
+       "Everything you need to catch errors, trace performance, and fix broken agents."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,3732 @@
+{
+  "id": "officeworks",
+  "domain": "electronics",
+  "name": "Officeworks",
+  "country": "Australia",
+  "site": "https://www.officeworks.com.au/",
+  "blurb": "Technology, office supplies and furniture",
+  "currency": "AUD",
+  "verified": "yes",
+  "note": "Names, AUD prices, was-prices, descriptions, specifications and photos from officeworks.com.au technology category and product pages fetched on 2026-12-01 (category listings read through the cloud browser, product pages with the ForgeBot user agent); logo is the site's own wordmark; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#1a1a1a",
+    "mute": "#666b75",
+    "line": "#e3e5ea",
+    "card": "#ffffff",
+    "accent": "#001080",
+    "accentFg": "#ffffff",
+    "navBg": "#001080",
+    "navInk": "#ffffff",
+    "heroBg": "#0a1a9c",
+    "heroInk": "#ffffff",
+    "deal": "#da192e",
+    "stock": "#1e7e34",
+    "radius": "6px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "officeworks",
+    "fontFallback": "Figtree, Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "text": "Officeworks",
+    "image": "/brandlogos/officeworks.svg"
+  },
+  "hero": {
+    "headline": "Technology for work, study and home",
+    "sub": "Laptops, monitors, tablets, headphones and more, with free metro delivery on orders over $65.",
+    "cta": "Shop laptops",
+    "cta2": "About Officeworks"
+  },
+  "departments": [
+    {
+      "title": "Laptops",
+      "products": [
+        {
+          "name": "MacBook Air 13\" M5 16/512GB",
+          "brand": "Apple",
+          "price": "$1,797.00",
+          "desc": "MacBook Air with the M5 chip brings blazing-fast speed and powerful AI capabilities into an incredibly portable design. With Apple Intelligence¹, up to 18 hours of battery life2 and fast SSD storage starting with 512GB, you can work, create and play anywhere life takes you.",
+          "v": true,
+          "image": "/brandimg/officeworks/lapt00.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/macbook-air-13-m5-10-core-cpu-8-core-gpu-16-512gb-silver-mbam5ts5sr",
+          "specs": [
+            [
+              "Brand",
+              "Apple"
+            ],
+            [
+              "Model Number",
+              "MDH74X/A"
+            ],
+            [
+              "Colour",
+              "Silver"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "13 in"
+            ],
+            [
+              "Display Resolution",
+              "2560 x 1664"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "18 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "1.230 kg"
+            ],
+            [
+              "Refresh Rate",
+              "60 Hz"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 6.0"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/lapt00_1.webp"
+          ]
+        },
+        {
+          "name": "HP 15.6\" N150 4/128GB Laptop",
+          "brand": "HP",
+          "price": "$647.00",
+          "desc": "This HP Laptop is design to make your daily computing simple. It comes feature-packed and reliably built for productivity with everything you need for your daily workload.",
+          "v": true,
+          "image": "/brandimg/officeworks/lapt01.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/hp-15-6-n150-4-128gb-laptop-hpd90s3pa",
+          "specs": [
+            [
+              "Brand",
+              "HP"
+            ],
+            [
+              "Model Number",
+              "D90S3PA-OW"
+            ],
+            [
+              "Colour",
+              "Silver"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "15.6 in"
+            ],
+            [
+              "Display Resolution",
+              "1920 x 1080"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "7 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "1.46 kg"
+            ],
+            [
+              "Refresh Rate",
+              "60 Hz"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.4"
+            ],
+            [
+              "Feature",
+              "Quad-Core 0.1 GHz Intel Intel N-Series primary processor"
+            ],
+            [
+              "Feature",
+              "4 GB RAM"
+            ],
+            [
+              "Feature",
+              "128 GB UFS storage"
+            ],
+            [
+              "Feature",
+              "15.6 in SVA display with a 1080p FHD resolution"
+            ],
+            [
+              "Feature",
+              "720p HD integrated webcam"
+            ],
+            [
+              "Feature",
+              "Silver colourway"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/lapt01_1.webp",
+            "/brandimg/officeworks/lapt01_2.webp"
+          ]
+        },
+        {
+          "name": "Lenovo 14\" IdeaPad Slim 3 Ultra 5 16/512GB CoPilot+ PC",
+          "brand": "Lenovo",
+          "price": "$997.00",
+          "desc": "The IdeaPad Slim 3 is built for simplicity, but delivers serious performance. Powered by Intel® Core™ processor and equipped with Copilot+ PC features, it has a vivid display up to 1920x1200 OLED, 400nits, 100% DCI-P3, and TÜV Low Blue Light certified. Featuring up to 46 TOPS, 16GB RAM and 512GB storage for all the power you need.",
+          "v": true,
+          "image": "/brandimg/officeworks/lapt02.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/lenovo-14-ideapad-slim-3-ultra-5-16-512gb-copilot-pc-le83uq000g",
+          "specs": [
+            [
+              "Brand",
+              "Lenovo"
+            ],
+            [
+              "Model Number",
+              "83UQ000GAU"
+            ],
+            [
+              "Colour",
+              "Blue"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "14 in"
+            ],
+            [
+              "Display Resolution",
+              "1920 x 1200"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "21.9 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "1.43 kg"
+            ],
+            [
+              "Refresh Rate",
+              "60 Hz"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.3"
+            ],
+            [
+              "Feature",
+              "Hexa-Core 4.4 GHz Intel Core Ultra 5 primary processor"
+            ],
+            [
+              "Feature",
+              "16 GB RAM"
+            ],
+            [
+              "Feature",
+              "512 GB SSD storage"
+            ],
+            [
+              "Feature",
+              "14\" IPS display with a 1920 x 1200 resolution"
+            ],
+            [
+              "Feature",
+              "1080p FHD integrated webcam"
+            ],
+            [
+              "Feature",
+              "Cosmic Blue colourway"
+            ]
+          ],
+          "oldPrice": "$1,497.00",
+          "discount": "-33%"
+        },
+        {
+          "name": "Acer 14\" Aspire Lite N150 8/128GB Laptop",
+          "brand": "Acer",
+          "price": "$427.00",
+          "desc": "The Acer Aspire Lite 14\" is a lightweight and affordable laptop designed to deliver reliable performance for everyday computing, study and entertainment. Powered by an Intel N150 quad-core processor, 8GB of LPDDR5 memory and fast SSD storage, it provides responsive performance for web browsing, productivity tasks and media consumption. Its 14-inch WUXGA IPS display offers sharp visuals with wide viewing angles,.",
+          "v": true,
+          "image": "/brandimg/officeworks/lapt04.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/acer-14-aspire-lite-n150-8-128gb-laptop-acd5zsa001",
+          "specs": [
+            [
+              "Brand",
+              "Acer"
+            ],
+            [
+              "Model Number",
+              "AL14-32P-C2ZC"
+            ],
+            [
+              "Colour",
+              "Silver"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "14 in"
+            ],
+            [
+              "Display Resolution",
+              "1920 x 1200"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "8 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "1.17 kg"
+            ],
+            [
+              "Refresh Rate",
+              "60 Hz"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.2"
+            ],
+            [
+              "Feature",
+              "Intel N150 processor"
+            ],
+            [
+              "Feature",
+              "8 GB of RAM"
+            ],
+            [
+              "Feature",
+              "128 GB SSD storage"
+            ],
+            [
+              "Feature",
+              "14\" IPS WUXGA display with a resolution of 1920 x 1200"
+            ],
+            [
+              "Feature",
+              "1080p FHD webcam"
+            ],
+            [
+              "Feature",
+              "Silver colourway"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/lapt04_1.webp",
+            "/brandimg/officeworks/lapt04_2.webp"
+          ]
+        },
+        {
+          "name": "MacBook Neo 13\" A18 Pro 8/512GB",
+          "brand": "Apple",
+          "price": "$1,177.00",
+          "desc": "Ready for whatever your day brings, MacBook Neo flies through everyday tasks and apps. Choose from four stunning colours in a durable aluminium design. With a brilliant 13-inch Liquid Retina display¹, the A18 Pro chip built for AI and Apple Intelligence² and up to 16 hours of battery life³, it’s an amazing Mac at a surprising price.",
+          "v": true,
+          "image": "/brandimg/officeworks/lapt06.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/macbook-neo-13-a18-pro-6-core-cpu-5-core-gpu-8-512gb-blush-mbn8pt85bh",
+          "specs": [
+            [
+              "Brand",
+              "Apple"
+            ],
+            [
+              "Model Number",
+              "MHFJ4X/A"
+            ],
+            [
+              "Colour",
+              "Blush"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "13 in"
+            ],
+            [
+              "Display Resolution",
+              "2408 x 1506"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "16 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "1.230 kg"
+            ],
+            [
+              "Refresh Rate",
+              "60 Hz"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 6.0"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/lapt06_1.webp"
+          ]
+        },
+        {
+          "name": "Lenovo 14\" IdeaPad Slim 3 Ryzen 5 16/512GB Laptop",
+          "brand": "Lenovo",
+          "price": "$747.00",
+          "desc": "This Lenovo IdeaPad Slim 3 is a lightweight and rugged laptop built for working, studying and streaming on the go. It features a 14\" FHD display, AMD Ryzen 5 7520U processor and Smart Power for adaptive performance. Plus, with 16GB RAM, 512GB SSD storage and up to 11.1 hours of battery life, it’s ready for all-day productivity.",
+          "v": true,
+          "image": "/brandimg/officeworks/lapt07.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/lenovo-14-ideapad-slim-3-ryzen-5-16-512gb-laptop-lenid09jau",
+          "specs": [
+            [
+              "Brand",
+              "Lenovo"
+            ],
+            [
+              "Model Number",
+              "82XN009JAU"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "14 in"
+            ],
+            [
+              "Display Resolution",
+              "1920 x 1080"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "11.1 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "1.37 kg"
+            ],
+            [
+              "Refresh Rate",
+              "60 Hz"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.2"
+            ],
+            [
+              "Feature",
+              "It includes an AMD Ryzen 5 7520U processor with up to 4.3GHz max clock speed"
+            ],
+            [
+              "Feature",
+              "16GB RAM"
+            ],
+            [
+              "Feature",
+              "512GB SSD"
+            ],
+            [
+              "Feature",
+              "The integrated webcam will allow you to make video calls"
+            ],
+            [
+              "Feature",
+              "The laptop can run for up to 11.1 hours"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/lapt07_1.webp",
+            "/brandimg/officeworks/lapt07_2.webp"
+          ]
+        },
+        {
+          "name": "Asus 14\" CM14 MTK540 4/64GB Chromebook",
+          "brand": "ASUS",
+          "price": "$297.00",
+          "desc": "This Asus Chromebook is always ready for work or play, wherever you are. It’s speedy and secure, suitable for all your daily tasks, and perfect for entertainment. The lightweight build and user-friendly design means you can take it anywhere.",
+          "v": true,
+          "image": "/brandimg/officeworks/lapt11.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/asus-14-cm14-mtk540-4-64gb-chromebook-as4as60064",
+          "specs": [
+            [
+              "Brand",
+              "ASUS"
+            ],
+            [
+              "Model Number",
+              "CM1405CM4A-S60064"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "14 in"
+            ],
+            [
+              "Display Resolution",
+              "1920 x 1080"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "20 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "1.37 kg"
+            ],
+            [
+              "Refresh Rate",
+              "60 Hz"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.4"
+            ],
+            [
+              "Feature",
+              "Octa-Core MediaTek Kompanio 540 processor"
+            ],
+            [
+              "Feature",
+              "4GB RAM"
+            ],
+            [
+              "Feature",
+              "64GB eMMC storage"
+            ],
+            [
+              "Feature",
+              "14\" IPS display with a 1920 x 1080 resolution"
+            ],
+            [
+              "Feature",
+              "720p HD integrated webcam"
+            ],
+            [
+              "Feature",
+              "Pure Grey colourway"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/lapt11_1.webp",
+            "/brandimg/officeworks/lapt11_2.webp"
+          ]
+        },
+        {
+          "name": "GIGABYTE EAGLE 16\" RTX 4050 Gaming Laptop",
+          "brand": "Gigabyte",
+          "price": "$1,297.00",
+          "desc": "The GIGABYTE EAGLE Gaming Laptop is designed to deliver reliable gaming performance and everyday productivity in a powerful 16-inch platform. Equipped with an AMD Ryzen™ 5 7533HS processor, NVIDIA GeForce RTX4050 graphics and 16GB of DDR5 memory, it provides the speed and responsiveness needed for modern gaming, multitasking and content creation. The large 16\" WUXGA IPS display with a fast 165Hz refresh rate.",
+          "v": true,
+          "image": "/brandimg/officeworks/lapt12.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/gigabyte-eagle-16-r5-16-512gb-geforce-rtx-4050-gaming-laptop-ggbauf93sh",
+          "specs": [
+            [
+              "Brand",
+              "Gigabyte"
+            ],
+            [
+              "Model Number",
+              "EAGLE 9MJ"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "16 in"
+            ],
+            [
+              "Display Resolution",
+              "1920 x 1200"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "8 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "2 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "2.2 kg"
+            ],
+            [
+              "Refresh Rate",
+              "165 Hz"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.2"
+            ],
+            [
+              "Feature",
+              "AMD Ryzen 5 processor"
+            ],
+            [
+              "Feature",
+              "16\" 165Hz WUXGA display with a resolution of 1920 x 1200 and 45% NTSC"
+            ],
+            [
+              "Feature",
+              "16 GB of RAM"
+            ],
+            [
+              "Feature",
+              "NVIDIA GeForce RTX 4050 Laptop GPU"
+            ],
+            [
+              "Feature",
+              "720p HD webcam"
+            ],
+            [
+              "Feature",
+              "Measures 358.3W x 262.5D x 19.59-23.99H mm"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/lapt12_1.webp",
+            "/brandimg/officeworks/lapt12_2.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Monitors",
+      "products": [
+        {
+          "name": "Lenovo 27\" FHD 165Hz IPS Monitor L27-4r",
+          "brand": "Lenovo",
+          "price": "$124.00",
+          "desc": "Upgrade your workspace or entertainment setup with the Lenovo 27\" Monitor. Featuring a large Full HD IPS display, smooth 165Hz refresh rate and AMD FreeSync™ technology, this monitor delivers an immersive viewing experience for work, gaming and entertainment. Finished in a sleek Cloud Grey design with an ultra-thin profile and built-in speakers, it's an ideal addition to any modern desk setup.",
+          "v": true,
+          "image": "/brandimg/officeworks/moni00.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/lenovo-27-fhd-165hz-ips-monitor-l27-4r-lel274r",
+          "specs": [
+            [
+              "Brand",
+              "Lenovo"
+            ],
+            [
+              "Model Number",
+              "L27-4R"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "27 in"
+            ],
+            [
+              "Display Resolution",
+              "1920 x 1080"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "3 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "3.9 kg"
+            ],
+            [
+              "Refresh Rate",
+              "165 Hz"
+            ],
+            [
+              "Feature",
+              "165 Hz refresh rate"
+            ],
+            [
+              "Feature",
+              "100 x 100 VESA mounting"
+            ],
+            [
+              "Feature",
+              "27\" FHD display with a resolution of 1920 x 1080"
+            ],
+            [
+              "Feature",
+              "Connect to this monitor via HDMI 2.1 or VGA"
+            ],
+            [
+              "Feature",
+              "5.5 Energy Star Rating"
+            ],
+            [
+              "Feature",
+              "-5 to 22 degrees tilt adjustability"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/moni00_1.webp",
+            "/brandimg/officeworks/moni00_2.webp"
+          ]
+        },
+        {
+          "name": "LG 34\" UWQHD 144Hz USB-C Monitor",
+          "brand": "LG",
+          "price": "$454.00",
+          "desc": "Experience immersive gaming and enhanced productivity with the LG 34\" UltraWide QHD Curved Gaming Monitor. Featuring a spacious 21:9 UltraWide display, sharp UWQHD resolution and a fast 144Hz refresh rate, this monitor is designed to deliver smooth gameplay and efficient multitasking. The curved VA panel, USB-C connectivity with 65W Power Delivery and rich colour reproduction make it an excellent choice for gaming,.",
+          "v": true,
+          "image": "/brandimg/officeworks/moni04.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/lg-34-uwqhd-144hz-usb-c-monitor-lg34u640bb",
+          "specs": [
+            [
+              "Brand",
+              "LG"
+            ],
+            [
+              "Model Number",
+              "34U640B-B.AAU"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "34 in"
+            ],
+            [
+              "Display Resolution",
+              "3440 x 1440"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "3 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "7.7 kg"
+            ],
+            [
+              "Refresh Rate",
+              "144 Hz"
+            ],
+            [
+              "Feature",
+              "144 Hz refresh rate"
+            ],
+            [
+              "Feature",
+              "100 x 100 VESA mounting"
+            ],
+            [
+              "Feature",
+              "34\" UWQHD display with a resolution of 3440 x 1440"
+            ],
+            [
+              "Feature",
+              "Connect to this monitor HDMI, DisplayPort, and USB-C"
+            ],
+            [
+              "Feature",
+              "Energy Star Rating of 5"
+            ],
+            [
+              "Feature",
+              "-5~15º tilt adjustment"
+            ]
+          ],
+          "oldPrice": "$649.00",
+          "discount": "-30%",
+          "images": [
+            "/brandimg/officeworks/moni04_1.webp",
+            "/brandimg/officeworks/moni04_2.webp"
+          ]
+        },
+        {
+          "name": "Lenovo 27\" QHD 100Hz 1ms Monitor L27Q-4A",
+          "brand": "Lenovo",
+          "price": "$248.00",
+          "desc": "Complete your workspace with the addition of this Lenovo Monitor. It has an QHD resolution for visual clarity, as well as a 100 Hz refresh rate so that your media is stutter-free. With tilt adjustment, it's easy to find the optimal viewing angle to suit your setup.",
+          "v": true,
+          "image": "/brandimg/officeworks/moni07.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/lenovo-27-qhd-100hz-1ms-monitor-l27q-4a-lel27q4a",
+          "specs": [
+            [
+              "Brand",
+              "Lenovo"
+            ],
+            [
+              "Model Number",
+              "67BFGAC6AU"
+            ],
+            [
+              "Colour",
+              "Silver"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "27 in"
+            ],
+            [
+              "Display Resolution",
+              "2560 x 1440"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "3 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "5.65 kg"
+            ],
+            [
+              "Refresh Rate",
+              "100 Hz"
+            ],
+            [
+              "Feature",
+              "Enjoy stutter-free visuals thanks to a 100 Hz refresh rate"
+            ],
+            [
+              "Feature",
+              "This monitor has 100 x 100 VESA mounting capabilities"
+            ],
+            [
+              "Feature",
+              "This monitor has a 27\" display with a QHD resolution of 2560 x 1440"
+            ],
+            [
+              "Feature",
+              "Connect to this monitor via HDMI or DisplayPort"
+            ],
+            [
+              "Feature",
+              "This monitor is suited for media, spreadsheets, and everyday computing"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/moni07_1.webp",
+            "/brandimg/officeworks/moni07_2.webp"
+          ]
+        },
+        {
+          "name": "Acer Nitro 27\" FHD 260Hz 1MS Gaming Monitor",
+          "brand": "Acer",
+          "price": "$279.00",
+          "desc": "Enjoy smooth, responsive gameplay with the Acer Nitro Gaming Monitor. Featuring a fast 260Hz refresh rate, IPS panel technology and an ultra-responsive 1ms response time, it delivers sharp visuals and fluid motion for competitive gaming and immersive entertainment. Its sleek design, wide viewing angles and vibrant colour reproduction make it an excellent choice for gaming, streaming and everyday use.",
+          "v": true,
+          "image": "/brandimg/officeworks/moni08.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/acer-nitro-27-fhd-260hz-1ms-gaming-monitor-acvg270w5",
+          "specs": [
+            [
+              "Brand",
+              "Acer"
+            ],
+            [
+              "Model Number",
+              "VG270 W5"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "27 in"
+            ],
+            [
+              "Display Resolution",
+              "1920 x 1080"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "3 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "3.8 kg"
+            ],
+            [
+              "Refresh Rate",
+              "260 Hz"
+            ],
+            [
+              "Feature",
+              "260 Hz refresh rate"
+            ],
+            [
+              "Feature",
+              "100 x 100 VESA mounting"
+            ],
+            [
+              "Feature",
+              "27\" display with an FHD resolution of 1920 x 1080"
+            ],
+            [
+              "Feature",
+              "Connect to this monitor via HDMI 2.1 and DisplayPort 1.4"
+            ],
+            [
+              "Feature",
+              "It has an Energy Star Rating of 3.5"
+            ],
+            [
+              "Feature",
+              "-5°~20° tilt adjustability"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/moni08_1.webp",
+            "/brandimg/officeworks/moni08_2.webp"
+          ]
+        },
+        {
+          "name": "Philips 27 4K UHD 60 Hz IPS Monitor 27E1N1800A",
+          "brand": "Philips",
+          "price": "$219.00",
+          "desc": "Experience exceptional clarity and detail with the Philips 27\" 4K UHD Monitor. Designed for productivity, creative work and entertainment, this monitor features an ultra-sharp 4K UHD resolution, IPS panel technology and HDR-ready visuals for vibrant colours and wide viewing angles. Its sleek design and versatile connectivity make it an excellent choice for home offices, creative professionals and everyday computing.",
+          "v": true,
+          "image": "/brandimg/officeworks/moni10.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/philips-27-4k-uhd-60-hz-ips-monitor-27e1n1800a-ph27e1n180",
+          "specs": [
+            [
+              "Brand",
+              "Philips"
+            ],
+            [
+              "Model Number",
+              "27E1N1800A"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "27 in"
+            ],
+            [
+              "Display Resolution",
+              "3840 x 2160"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "3 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "4.35 kg"
+            ],
+            [
+              "Refresh Rate",
+              "60 Hz"
+            ],
+            [
+              "Feature",
+              "60 Hz refresh rate"
+            ],
+            [
+              "Feature",
+              "100 x 100 VESA mounting"
+            ],
+            [
+              "Feature",
+              "27\" IPS display with a 4K UHD resolution of 3840 x 2160"
+            ],
+            [
+              "Feature",
+              "Connect to this monitor via HDMI 2.0"
+            ],
+            [
+              "Feature",
+              "Energy Star Rating of 5"
+            ],
+            [
+              "Feature",
+              "-5 ~ 20˚ tilt adjustability"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/moni10_1.webp",
+            "/brandimg/officeworks/moni10_2.webp"
+          ]
+        },
+        {
+          "name": "Lenovo Legion 27\" QHD 240Hz OLED Gaming Monitor 27Q10",
+          "brand": "Lenovo",
+          "price": "$447.00",
+          "desc": "The Lenovo Legion Pro delivers stunning clarity and smooth performance with its 27 inch PureSight OLED display and QHD resolution. Designed for gamers who value speed and immersion, it features a 280 Hz refresh rate, a 0.03 ms response time and impressive HDR capabilities. With exceptional colour accuracy and modern connectivity, it provides a premium visual experience for competitive and cinematic gaming alike.",
+          "v": true,
+          "image": "/brandimg/officeworks/moni13.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/lenovo-legion-27-qhd-240hz-oled-gaming-monitor-27q10-lel27q10",
+          "specs": [
+            [
+              "Brand",
+              "Lenovo"
+            ],
+            [
+              "Model Number",
+              "L27Q-10"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "27 in"
+            ],
+            [
+              "Display Resolution",
+              "2560 x 1440"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "3 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "6.0 kg"
+            ],
+            [
+              "Refresh Rate",
+              "240 Hz"
+            ],
+            [
+              "Feature",
+              "240 Hz refresh rate"
+            ],
+            [
+              "Feature",
+              "100 x 100 VESA mounting"
+            ],
+            [
+              "Feature",
+              "This monitor is height adjustable"
+            ],
+            [
+              "Feature",
+              "27\" OLED PureSight display with a resolution of 2560 x 1440"
+            ],
+            [
+              "Feature",
+              "Connect to this monitor via HDMI 2.1 or DisplayPort 1.4"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/moni13_1.webp",
+            "/brandimg/officeworks/moni13_2.webp"
+          ]
+        },
+        {
+          "name": "Lenovo 31.5\" QHD 180Hz Gaming Monitor LOQ 32Q-10",
+          "brand": "Lenovo",
+          "price": "$347.00",
+          "desc": "Gain a competitive edge with the Lenovo 31.5\" QHD Gaming Monitor, engineered to deliver sharp visuals, vibrant colours and ultra-smooth gameplay. Featuring a 27\" QHD IPS display, a fast 180Hz refresh rate and an impressive 0.5ms MPRT response time, it keeps up with fast-paced action while providing outstanding image clarity. Combined with AMD FreeSync and VESA Adaptive-Sync support, it delivers a fluid gaming.",
+          "v": true,
+          "image": "/brandimg/officeworks/moni17.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/lenovo-31-5-qhd-180hz-gaming-monitor-loq-32q-10-leloq32q",
+          "specs": [
+            [
+              "Brand",
+              "Lenovo"
+            ],
+            [
+              "Model Number",
+              "L32Q-10"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "32 in"
+            ],
+            [
+              "Display Resolution",
+              "2560 x 1440"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "3 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "7.4 kg"
+            ],
+            [
+              "Refresh Rate",
+              "180 Hz"
+            ],
+            [
+              "Feature",
+              "180 Hz refresh rate and 0.5 ms response time"
+            ],
+            [
+              "Feature",
+              "100 x 100 VESA mounting"
+            ],
+            [
+              "Feature",
+              "31.5\" QHD display with a resolution of 2560 x 1440"
+            ],
+            [
+              "Feature",
+              "Connections via HDMI 2.1 and DisplayPort 1.4"
+            ],
+            [
+              "Feature",
+              "Ideal for your gaming setup"
+            ],
+            [
+              "Feature",
+              "-5 to 22 degrees tilt adjustability"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/moni17_1.webp",
+            "/brandimg/officeworks/moni17_2.webp"
+          ]
+        },
+        {
+          "name": "Lenovo 34\" WQHD 120Hz Curved Monitor",
+          "brand": "Lenovo",
+          "price": "$297.00",
+          "desc": "Expand your workspace and immerse yourself in stunning ultrawide visuals with the Lenovo 34\" Curved Monitor. Designed for productivity, creativity and entertainment, this monitor features a 34\" UWQHD (3440 x 1440) curved display, delivering exceptional clarity and a wider field of view for multitasking. With a smooth 120Hz refresh rate, 1ms response time and AMD FreeSync™ Premium support, it also provides fluid.",
+          "v": true,
+          "image": "/brandimg/officeworks/moni19.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/lenovo-34-wqhd-120hz-curved-monitor-lel34w30",
+          "specs": [
+            [
+              "Brand",
+              "Lenovo"
+            ],
+            [
+              "Model Number",
+              "L34W-30 34"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "34 in"
+            ],
+            [
+              "Display Resolution",
+              "3440 x 1440"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "3 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "7.6 kg"
+            ],
+            [
+              "Refresh Rate",
+              "120 Hz"
+            ],
+            [
+              "Feature",
+              "120 Hz refresh rate"
+            ],
+            [
+              "Feature",
+              "100 x 100 VESA mounting"
+            ],
+            [
+              "Feature",
+              "34\" UWQHD display with a resolution of 3440 x 1440"
+            ],
+            [
+              "Feature",
+              "Connect to this monitor via HDMI 2.1 or DisplayPort 1.4"
+            ],
+            [
+              "Feature",
+              "-5 to 22 degrees of tilt adjustability"
+            ],
+            [
+              "Feature",
+              "A 3 year warranty is included"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/moni19_1.webp",
+            "/brandimg/officeworks/moni19_2.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tablets and e-readers",
+      "products": [
+        {
+          "name": "iPad Air (M4) 11\" WiFi 128GB Space Grey",
+          "brand": "Apple",
+          "price": "$988.00",
+          "desc": "The 11-inch iPad Air. Built for Apple Intelligence.¹ iPad Air, now supercharged by the Apple M4 chip. Powerfully capable and affordable. It features a stunning Liquid Retina display, a 12MP Center Stage front camera for great video calls, iPadOS, and blazing-fast Wi-Fi 7.² And it works with Apple Pencil Pro, Magic Keyboard for iPad Air and more, so you can multitask, study, work, play and create with ease.",
+          "v": true,
+          "image": "/brandimg/officeworks/tabl00.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/ipad-air-m4-11-wifi-128gb-space-grey-ipam411wgy",
+          "specs": [
+            [
+              "Brand",
+              "Apple"
+            ],
+            [
+              "Model Number",
+              "MH304X/A"
+            ],
+            [
+              "Colour",
+              "Space Grey"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "11 in"
+            ],
+            [
+              "Display Resolution",
+              "2360 x 1640"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "10 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.464 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 6.0"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/tabl00_1.webp",
+            "/brandimg/officeworks/tabl00_2.webp"
+          ]
+        },
+        {
+          "name": "Kindle 2026 32GB Seaglass Green Aluminium",
+          "brand": "Kindle",
+          "price": "$297.00",
+          "desc": "Thinner, lighter, and faster, with a modern design that lets the story take centre stage. Books open 30% faster vs. the previous Kindle, and the glare-free, paper-like display keeps text sharp at any brightness. Add weeks of battery life, and it's a reading experience your phone can't match.",
+          "v": true,
+          "image": "/brandimg/officeworks/tabl01.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/kindle-2026-32gb-seaglass-green-aluminium-amfzdbds69",
+          "specs": [
+            [
+              "Brand",
+              "Kindle"
+            ],
+            [
+              "Colour",
+              "Green"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "6 in"
+            ],
+            [
+              "Display Resolution",
+              "1072 x 1448 (300 ppi)"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.175 kg"
+            ]
+          ]
+        },
+        {
+          "name": "Lenovo Tab 10.1\" WiFi Tablet 4/64GB Luna Grey",
+          "brand": "Lenovo",
+          "price": "$227.00",
+          "desc": "The Lenovo 10.1\" Tablet is designed for everyday entertainment, streaming and productivity with a sleek and comfortable all‑metal build. Featuring a vibrant Full HD display and Dolby Atmos‑tuned speakers, it delivers an immersive viewing experience for movies, shows and browsing. Powered by a MediaTek Helio G85 processor with modern Android support, it ensures smooth performance for multitasking on the go.",
+          "v": true,
+          "image": "/brandimg/officeworks/tabl02.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/lenovo-tab-10-1-wifi-tablet-4-64gb-luna-grey-lenh0011au",
+          "specs": [
+            [
+              "Brand",
+              "Lenovo"
+            ],
+            [
+              "Model Number",
+              "ZAEH0206AU"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "10.1 in"
+            ],
+            [
+              "Display Resolution",
+              "1920 x 1200"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "10.5 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.425 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.3"
+            ],
+            [
+              "Feature",
+              "4 GB of RAM"
+            ],
+            [
+              "Feature",
+              "64 GB storage"
+            ],
+            [
+              "Feature",
+              "5 MP camera for video calls and basic photo capturing"
+            ],
+            [
+              "Feature",
+              "10.1\" IPS display with a resolution of 1920 x 1200"
+            ],
+            [
+              "Feature",
+              "It comes in a luna grey colourway"
+            ],
+            [
+              "Feature",
+              "A 12 month warranty is included"
+            ]
+          ],
+          "oldPrice": "$248.00",
+          "discount": "-8%",
+          "images": [
+            "/brandimg/officeworks/tabl02_1.webp",
+            "/brandimg/officeworks/tabl02_2.webp"
+          ]
+        },
+        {
+          "name": "iPad mini (A20 Pro) WiFi 128GB Midnight",
+          "brand": "Apple",
+          "price": "$1,097.00",
+          "desc": "iPad mini. Thin, light and ultraportable. Powered by iPadOS and featuring a stunning 8.5-inch OLED display¹ and the A20 Pro chip — a total powerhouse. And it works with Apple Pencil Pro and Apple Pencil (USB-C) so you can write, draw and take amazing notes. And the latest Apple Intelligence and Siri AI.²",
+          "v": true,
+          "image": "/brandimg/officeworks/tabl06.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/ipad-mini-a20-pro-wifi-128gb-midnight-ipm20ps1wm",
+          "specs": [
+            [
+              "Brand",
+              "Apple"
+            ],
+            [
+              "Model Number",
+              "MJ6F4X/A"
+            ],
+            [
+              "Colour",
+              "Midnight"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "8.5 in"
+            ],
+            [
+              "Display Resolution",
+              "2316 x 1512"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "10 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.255 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 6.0"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/tabl06_1.webp"
+          ]
+        },
+        {
+          "name": "Lenovo Idea Tab Pro 12.7\" 8GB/256GB Tablet + Pen",
+          "brand": "Lenovo",
+          "price": "$898.00",
+          "desc": "Enhance your academic journey with the Idea Tab Pro, powered by the MediaTek Dimensity processor and the AI capabilities of Google Gemini. Enjoy studies and recreation on a stunning 12.7″ 3K display, while quad JBL speakers deliver immersive sound. With all-day battery life and quick charging, stay connected from class to downtime.",
+          "v": true,
+          "image": "/brandimg/officeworks/tabl08.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/lenovo-idea-tab-pro-12-7-8gb-256gb-tablet-pen-len40173au",
+          "specs": [
+            [
+              "Brand",
+              "Lenovo"
+            ],
+            [
+              "Model Number",
+              "TAB PRO"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "12.7 in"
+            ],
+            [
+              "Display Resolution",
+              "2944 x 1840"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "11 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.615 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.3"
+            ],
+            [
+              "Feature",
+              "8 GB of RAM"
+            ],
+            [
+              "Feature",
+              "256 GB of in-built storage"
+            ],
+            [
+              "Feature",
+              "13 MP rear camera and an 8 MP front-facing camera"
+            ],
+            [
+              "Feature",
+              "Luna Grey colourway"
+            ],
+            [
+              "Feature",
+              "12 month warranty"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/tabl08_1.webp",
+            "/brandimg/officeworks/tabl08_2.webp"
+          ]
+        },
+        {
+          "name": "Lenovo Tab One 8.7\" 4/64GB Green",
+          "brand": "Lenovo",
+          "price": "$229.00",
+          "desc": "The Lenovo Tab One is a compact and portable Android tablet designed for entertainment, browsing and everyday productivity on the go. Featuring an 8.7\" IPS display with up to 480 nits brightness, it delivers vivid colours and clear visuals whether you're streaming videos, reading or browsing the web. Dual speakers enhanced with Dolby Atmos provide immersive audio, creating an engaging entertainment experience.",
+          "v": true,
+          "image": "/brandimg/officeworks/tabl10.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/lenovo-tab-one-8-7-4-64gb-green-len00274au",
+          "specs": [
+            [
+              "Brand",
+              "Lenovo"
+            ],
+            [
+              "Model Number",
+              "ZAF00274AU"
+            ],
+            [
+              "Colour",
+              "Seafoam Green"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "8.7 in"
+            ],
+            [
+              "Display Resolution",
+              "1340x800"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "16.5 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              ".320 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.3"
+            ],
+            [
+              "Feature",
+              "4 GB of RAM"
+            ],
+            [
+              "Feature",
+              "64GB of storage, expandable up to 1000 GB via microSD"
+            ],
+            [
+              "Feature",
+              "It has an 8 megapixel camera and a 2 MP front facing camera"
+            ],
+            [
+              "Feature",
+              "8.7\" IPS display with a resolution of 1340x800"
+            ],
+            [
+              "Feature",
+              "A 12 month warranty is included"
+            ],
+            [
+              "Feature",
+              "Battery life up to 16.5 hours"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/tabl10_1.webp",
+            "/brandimg/officeworks/tabl10_2.webp"
+          ]
+        },
+        {
+          "name": "iPad (A16) 11\" WiFi 128GB Silver",
+          "brand": "Apple",
+          "price": "$747.00",
+          "desc": "The 11-inch iPad is now more capable than ever with the superfast A16 chip, Liquid Retina display¹, advanced cameras, fast Wi-Fi 6, USB-C connector and four gorgeous colours. iPad delivers a powerful way to create, stay connected and get things done — all for a surprisingly affordable price.",
+          "v": true,
+          "image": "/brandimg/officeworks/tabl18.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/ipad-a16-11-wifi-128gb-silver-ipda16w12s",
+          "specs": [
+            [
+              "Brand",
+              "Apple"
+            ],
+            [
+              "Model Number",
+              "MD3Y4X/A"
+            ],
+            [
+              "Colour",
+              "Silver"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "11 in"
+            ],
+            [
+              "Display Resolution",
+              "2360 x 1640"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "10 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.477 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.3"
+            ]
+          ]
+        },
+        {
+          "name": "iPad (A16) 11\" WiFi 128GB Blue",
+          "brand": "Apple",
+          "price": "$747.00",
+          "desc": "The 11-inch iPad is now more capable than ever with the superfast A16 chip, Liquid Retina display¹, advanced cameras, fast Wi-Fi 6, USB-C connector and four gorgeous colours. iPad delivers a powerful way to create, stay connected and get things done — all for a surprisingly affordable price.",
+          "v": true,
+          "image": "/brandimg/officeworks/tabl19.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/ipad-a16-11-wifi-128gb-blue-ipda16w12b",
+          "specs": [
+            [
+              "Brand",
+              "Apple"
+            ],
+            [
+              "Model Number",
+              "MD4A4X/A"
+            ],
+            [
+              "Colour",
+              "Blue"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "11 in"
+            ],
+            [
+              "Display Resolution",
+              "2360 x 1640"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "10 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.477 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.3"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Headphones",
+      "products": [
+        {
+          "name": "JBL Tune 530BT Wireless Headphones Black",
+          "brand": "JBL",
+          "price": "$49.00",
+          "desc": "The JBL Tune 530BT Wireless Headphones deliver powerful sound and long lasting comfort in a lightweight on ear design. Featuring JBL Pure Bass sound and advanced call clarity, they are well suited to everyday listening, work and travel. With extended battery life and modern wireless features, they provide reliable performance for all day use.",
+          "v": true,
+          "image": "/brandimg/officeworks/head01.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/jbl-tune-530bt-wireless-headphones-black-jblt530bbk",
+          "specs": [
+            [
+              "Brand",
+              "JBL"
+            ],
+            [
+              "Model Number",
+              "JBLT530BTBLK"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.343 kg"
+            ],
+            [
+              "Feature",
+              "Ideal for your music, podcasts, and everyday media"
+            ],
+            [
+              "Feature",
+              "Lightweight and foldable on ear design"
+            ],
+            [
+              "Feature",
+              "JBL Pure Bass sound delivers deep and impactful audio performance"
+            ],
+            [
+              "Feature",
+              "Connects wirelessly via Bluetooth"
+            ],
+            [
+              "Feature",
+              "Customisable sound settings available through the JBL Headphones app"
+            ],
+            [
+              "Feature",
+              "Two beamforming microphones support clear voice calls"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/head01_1.webp",
+            "/brandimg/officeworks/head01_2.webp"
+          ]
+        },
+        {
+          "name": "AirPods Max 2 Midnight",
+          "brand": "Apple",
+          "price": "$788.00",
+          "desc": "AirPods Max 2. With up to 1.5x more Active Noise Cancellation than the previous generation and improved high-fidelity audio — it’s the ultimate over-ear listening experience.¹",
+          "v": true,
+          "image": "/brandimg/officeworks/head02.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/airpods-max-2-midnight-apmhwk4zaa",
+          "specs": [
+            [
+              "Brand",
+              "Apple"
+            ],
+            [
+              "Model Number",
+              "MHWK4ZA/A"
+            ],
+            [
+              "Colour",
+              "Midnight"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "1.1150 kg"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/head02_1.webp",
+            "/brandimg/officeworks/head02_2.webp"
+          ]
+        },
+        {
+          "name": "Sony WH-1000XM6 Wireless Noise Cancelling Headphones Black",
+          "brand": "Sony",
+          "price": "$499.00",
+          "desc": "Whether you're at your desk or out and about, these Sony Wireless Headphones are the perfect companion for all of your media. They are powered by an adaptive HD noise-cancelling processor¹ so you can truly immerse in your music and podcasts, with soft-fit earpads providing all-day comfort. Plus, AI-beamforming mics ensure that you can be heard clearly on all of your calls.",
+          "v": true,
+          "image": "/brandimg/officeworks/head03.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/sony-wh-1000xm6-wireless-noise-cancelling-headphones-black-wh1000xm6b",
+          "specs": [
+            [
+              "Brand",
+              "Sony"
+            ],
+            [
+              "Model Number",
+              "WH1000XM6B"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.69 kg"
+            ],
+            [
+              "Feature",
+              "These headphones use Bluetooth technology to connect to your devices"
+            ],
+            [
+              "Feature",
+              "DSEE Extreme with Edge-AI for advanced music upscaling"
+            ]
+          ],
+          "oldPrice": "$697.00",
+          "discount": "-28%",
+          "images": [
+            "/brandimg/officeworks/head03_1.webp",
+            "/brandimg/officeworks/head03_2.webp"
+          ]
+        },
+        {
+          "name": "Samsung Galaxy Buds4 Pro Black",
+          "brand": "Samsung",
+          "price": "$259.00",
+          "desc": "Experience a new way of listening with ultra high-fidelity sound on the new Galaxy Buds4 Pro. Redesigned 2-way speakers, next-generation ANC, and Adaptive EQ 2.0 bring every sound to life, delivering breath-taking depth, clarity, and control. Enjoy the most comfortable and secure fit yet, redesigned for all-day listening. With consistent stability and soft, ergonomic design, they stay perfectly in place through long.",
+          "v": true,
+          "image": "/brandimg/officeworks/head04.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/samsung-galaxy-buds4-pro-black-samgbud4pb",
+          "specs": [
+            [
+              "Brand",
+              "Samsung"
+            ],
+            [
+              "Model Number",
+              "SM-R640NZKAXSA"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.129 kg"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/head04_1.webp",
+            "/brandimg/officeworks/head04_2.webp"
+          ]
+        },
+        {
+          "name": "JBL Wave Buds True Wireless Earbuds Black",
+          "brand": "JBL",
+          "price": "$45.00",
+          "desc": "Transform the way you listen to music with these JBL Wave Buds. Featuring high-quality audio from secure and reliable earbuds with 8 mm drivers, experience your playlists and podcasts with JBL Deep Bass Sound. These earbuds have an ergonomic design that fits snugly in your ear, blocking external noises and enhancing the bass performance, plus, they are IP54 certified with an IPX2 charging case making them water and.",
+          "v": true,
+          "image": "/brandimg/officeworks/head06.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/jbl-wave-buds-true-wireless-earbuds-black-jblwbudsbk",
+          "specs": [
+            [
+              "Brand",
+              "JBL"
+            ],
+            [
+              "Model Number",
+              "JBLWBUDSBLK"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.116 kg"
+            ],
+            [
+              "Feature",
+              "They are great for enjoying music and podcasts while you're out and about"
+            ],
+            [
+              "Feature",
+              "They have a snug, in-ear design"
+            ],
+            [
+              "Feature",
+              "Enjoy up to 32 hours of playback with the included wireless charging case"
+            ],
+            [
+              "Feature",
+              "These earbuds use Bluetooth 5.3 technology for wireless enjoyment on the go"
+            ],
+            [
+              "Feature",
+              "Black colourway"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/head06_1.webp",
+            "/brandimg/officeworks/head06_2.webp"
+          ]
+        },
+        {
+          "name": "Sony WHCH520 Wireless Headphones Beige",
+          "brand": "Sony",
+          "price": "$68.00",
+          "desc": "These Sony WHCH520 Wireless Headphones are a lightweight and come with up to 50 hours of battery life, making them great for casual listening and calls. Switch between devices easily with multipoint connectivity and take clear, hands-free calls with the built-in microphone. They travel well thanks to the earcups that swivel flat for convenient storage and the DSEE music-upscaling for better sounding audio in busier.",
+          "v": true,
+          "image": "/brandimg/officeworks/head07.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/sony-whch520-wireless-headphones-beige-diwhch520c",
+          "specs": [
+            [
+              "Brand",
+              "Sony"
+            ],
+            [
+              "Model Number",
+              "WHCH520C"
+            ],
+            [
+              "Colour",
+              "Beige"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.31 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.2"
+            ],
+            [
+              "Feature",
+              "These headphones have on-ear cups that make for comfortable, long-term use"
+            ],
+            [
+              "Feature",
+              "They have a built-in microphone for making handsfree calls"
+            ]
+          ]
+        },
+        {
+          "name": "Sony WH-CH730 Wireless Headphones Black",
+          "brand": "Sony",
+          "price": "$149.00",
+          "desc": "Enjoy immersive audio and fewer distractions with the Sony WH-CH730 Wireless Noise Cancelling Headphones. Combining Digital Noise Cancelling technology with a lightweight over-ear design, these headphones are built for comfortable all-day listening. With long battery life, Bluetooth connectivity and flexible wired or wireless listening options, they're ideal for music, travel, work and entertainment.",
+          "v": true,
+          "image": "/brandimg/officeworks/head08.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/sony-wh-ch730-wireless-headphones-black-swhch730bk",
+          "specs": [
+            [
+              "Brand",
+              "Sony"
+            ],
+            [
+              "Model Number",
+              "WHCH730NB"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              ".4 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 6.0"
+            ],
+            [
+              "Feature",
+              "Lightweight over-ear design provides comfort for extended listening sessions"
+            ],
+            [
+              "Feature",
+              "Built-in microphone supports hands-free calling and online meetings"
+            ],
+            [
+              "Feature",
+              "Ear-cup controls provide quick access to audio, calls and playback functions"
+            ],
+            [
+              "Feature",
+              "USB-C charging provides fast and convenient power replenishment"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/head08_1.webp",
+            "/brandimg/officeworks/head08_2.webp"
+          ]
+        },
+        {
+          "name": "Beats Solo 4 Wireless On-Ear Headphones Matt Black",
+          "brand": "Beats",
+          "price": "$164.00",
+          "desc": "Experience unparalleled clarity and range with the Beats Solo 4 Wireless On-Ear Headphones, featuring custom-built 40mm transducers and upgraded drivers for a premium listening experience. Immerse yourself in personalised spatial audio with dynamic head tracking, and enjoy all-day comfort with the ergonomic, ultra-light design and UltraPlush ear cushions. With up to 50 hours of battery life and Fast Fuel charging,.",
+          "v": true,
+          "image": "/brandimg/officeworks/head15.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/beats-solo-4-wireless-on-ear-headphones-matt-black-beasolo4bk",
+          "specs": [
+            [
+              "Brand",
+              "Beats"
+            ],
+            [
+              "Model Number",
+              "0042VR"
+            ],
+            [
+              "Colour",
+              "Matte Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.540 kg"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/head15_1.webp",
+            "/brandimg/officeworks/head15_2.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cameras",
+      "products": [
+        {
+          "name": "GoPro HERO13 Black Camera",
+          "brand": "Gopro",
+          "price": "$597.00",
+          "desc": "This Go Pro Hero 13 Action Camera will help you take your video projects to the next level. In addition to best-in-class 5.3K60 video and legendary durability, it's compatible with the HB-Series Lenses which expand your capture capabilities for the most immersive POV shots, the ability to focus closer than ever, motion blur using neutral density filters and anamorphic footage. Plus, a more powerful Enduro battery.",
+          "v": true,
+          "image": "/brandimg/officeworks/came05.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/gopro-hero13-black-camera-gphero13bk",
+          "specs": [
+            [
+              "Brand",
+              "Gopro"
+            ],
+            [
+              "Model Number",
+              "CHDHX-131-RW"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.160 kg"
+            ],
+            [
+              "Feature",
+              "The more powerful Enduro battery extends recording time"
+            ],
+            [
+              "Feature",
+              "The updated mounting system gives you more mounting options than ever before"
+            ],
+            [
+              "Feature",
+              "It's got a 27MP camera that can record in 5.3K60 quality"
+            ],
+            [
+              "Feature",
+              "A 12 month warranty is included"
+            ],
+            [
+              "Feature",
+              "HyperSmooth 6.0 video stabilisation keeps your videos looking crisp"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/came05_1.webp",
+            "/brandimg/officeworks/came05_2.webp"
+          ]
+        },
+        {
+          "name": "FujiFilm INSTAX mini Evo Hybrid Instant Camera Black",
+          "brand": "Fujifilm",
+          "price": "$248.00",
+          "desc": "Spark imagination with the Instax Mini Evo Instant Camera. With 10 lens effects, 10 film effects and over 100 ways to express your yourself, have fun experimenting with vividness, go retro, add softness to the focus or lose the colour - the perfect shot at your fingertips. When you're ready to print, simply pull the lever to the right for an analog-style photo experience.",
+          "v": true,
+          "image": "/brandimg/officeworks/came06.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/fujifilm-instax-mini-evo-hybrid-instant-camera-black-fu85373",
+          "specs": [
+            [
+              "Brand",
+              "Fujifilm"
+            ],
+            [
+              "Model Number",
+              "85373"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.543 kg"
+            ],
+            [
+              "Feature",
+              "Black colourway"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/came06_1.webp",
+            "/brandimg/officeworks/came06_2.webp"
+          ]
+        },
+        {
+          "name": "DJI Osmo Action 4 Standard Camera Combo",
+          "brand": "DJI",
+          "price": "$329.00",
+          "desc": "This DJI Osmo Action 4 Combo is designed to capture your adventures with impressive clarity and detail. It supports high-resolution video modes including 4K UHD, 2.7K HD and 1080p HD, and features digital zoom options up to 4× for photos and 2× for video. Plus, it’s built for durability with underwater use down to 60 meters when used with suitable protective accessories.",
+          "v": true,
+          "image": "/brandimg/officeworks/came07.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/dji-osmo-action-4-standard-camera-combo-djiosmo4c",
+          "specs": [
+            [
+              "Brand",
+              "DJI"
+            ],
+            [
+              "Model Number",
+              "AC203"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.3 kg"
+            ],
+            [
+              "Feature",
+              "Includes SDXC UHS-I and UHS-II memory card support up to 512 GB"
+            ]
+          ],
+          "oldPrice": "$359.00",
+          "discount": "-8%",
+          "images": [
+            "/brandimg/officeworks/came07_1.webp",
+            "/brandimg/officeworks/came07_2.webp"
+          ]
+        },
+        {
+          "name": "Canon EOS 1500D DSLR Camera Black",
+          "brand": "Canon",
+          "price": "$698.00",
+          "desc": "The Canon 1500D DSLR Camera is a great entry point into the world of photography, as you can begin using it in a high quality manner straight away. It has a variety of automatic shooting modes so you can explore different styles and the clarity of the 24.1 MP sensor. You can connect it with the Canon Camera Connect app using the camera's NFC capabilities, allowing you to take group photos remotely.",
+          "v": true,
+          "image": "/brandimg/officeworks/came11.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/canon-eos-1500d-dslr-camera-black-ca1500dkb",
+          "specs": [
+            [
+              "Brand",
+              "Canon"
+            ],
+            [
+              "Model Number",
+              "1500DKB"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "3.0 in"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "5 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.675 kg"
+            ],
+            [
+              "Optical Zoom",
+              "3x"
+            ],
+            [
+              "Feature",
+              "It has a 3x optical zoom for detailed close ups"
+            ],
+            [
+              "Feature",
+              "It has a 3\" display that allows you to see what you're shooting"
+            ],
+            [
+              "Feature",
+              "It includes a 5 year warranty"
+            ]
+          ],
+          "oldPrice": "$849.00",
+          "discount": "-18%",
+          "images": [
+            "/brandimg/officeworks/came11_1.webp",
+            "/brandimg/officeworks/came11_2.webp"
+          ]
+        },
+        {
+          "name": "FujiFilm INSTAX mini 13 Instant Camera Pink",
+          "brand": "Fujifilm",
+          "price": "$104.00",
+          "desc": "The instax mini 13 instant camera is designed to capture spontaneous moments with ease, combining a cheerful design with intuitive creative features. Built in selfie support, automatic exposure and reliable flash control help deliver well lit photos in both bright and low light settings. With its playful styling and simple operation, it is ideal for everyday memories and shared moments with friends.",
+          "v": true,
+          "image": "/brandimg/officeworks/came13.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/fujifilm-instax-mini-13-instant-camera-pink-fumini13pk",
+          "specs": [
+            [
+              "Brand",
+              "Fujifilm"
+            ],
+            [
+              "Colour",
+              "Candy Pink"
+            ],
+            [
+              "Feature",
+              "Close up mode allows clear shots at short distances"
+            ],
+            [
+              "Feature",
+              "Self timer function helps capture natural togetherness moments"
+            ],
+            [
+              "Feature",
+              "Automatic exposure and flash control adjusts for bright and low light scenes"
+            ],
+            [
+              "Feature",
+              "Built in selfie mirror supports easy self portraits and group photos"
+            ],
+            [
+              "Feature",
+              "Instant photo printing creates credit card sized instax mini prints"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/came13_1.webp",
+            "/brandimg/officeworks/came13_2.webp"
+          ]
+        },
+        {
+          "name": "FujiFilm INSTAX mini 13 Instant Camera Blue",
+          "brand": "Fujifilm",
+          "price": "$104.00",
+          "desc": "The instax mini 13 instant camera is designed to capture spontaneous moments with ease, combining a cheerful design with intuitive creative features. Built in selfie support, automatic exposure and reliable flash control help deliver well lit photos in both bright and low light settings. With its playful styling and simple operation, it is ideal for everyday memories and shared moments with friends.",
+          "v": true,
+          "image": "/brandimg/officeworks/came14.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/fujifilm-instax-mini-13-instant-camera-blue-fumini13bl",
+          "specs": [
+            [
+              "Brand",
+              "Fujifilm"
+            ],
+            [
+              "Colour",
+              "Frost Blue"
+            ],
+            [
+              "Feature",
+              "Close up mode allows clear shots at short distances"
+            ],
+            [
+              "Feature",
+              "Self timer function helps capture natural togetherness moments"
+            ],
+            [
+              "Feature",
+              "Automatic exposure and flash control adjusts for bright and low light scenes"
+            ],
+            [
+              "Feature",
+              "Built in selfie mirror supports easy self portraits and group photos"
+            ],
+            [
+              "Feature",
+              "Instant photo printing creates credit card sized instax mini prints"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/came14_1.webp",
+            "/brandimg/officeworks/came14_2.webp"
+          ]
+        },
+        {
+          "name": "Kodak Charmera Keychain Camera Blind Box",
+          "brand": "Kodak",
+          "price": "$54.00",
+          "desc": "The Kodak Charmera is a tiny digital camera supporting both photography and videography. It's small enough to fit on a keychain while bringing back the joy of day to day snapshots. There are seven styles of Charmera to collect, all based on vintage Kodak designs.",
+          "v": true,
+          "image": "/brandimg/officeworks/came17.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/kodak-charmera-keychain-camera-blind-box-kodcharm",
+          "specs": [
+            [
+              "Brand",
+              "Kodak"
+            ],
+            [
+              "Model Number",
+              "RK0601"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "Limited Lifetime"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.08 kg"
+            ],
+            [
+              "Feature",
+              "It supports photo and video shooting and playback"
+            ],
+            [
+              "Feature",
+              "The photo mode comes with 4 frames and 7 filters"
+            ],
+            [
+              "Feature",
+              "It has a 1.6megapixel resolution"
+            ],
+            [
+              "Feature",
+              "This is a blind box that contains one of seven possible designs at random"
+            ],
+            [
+              "Feature",
+              "These ultra-compact, thumb-sized cameras are super collectible and fun"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/came17_1.webp",
+            "/brandimg/officeworks/came17_2.webp"
+          ]
+        },
+        {
+          "name": "Fujifilm Instax Mini Film 20 Pack",
+          "brand": "Fujifilm",
+          "price": "$25.00",
+          "desc": "This 20 pack of Fujifilm Instax Mini Film is designed to keep your Instax Mini camera going. The film ensures your photos are sharp and clear with vivid colours and natural skin tones.",
+          "v": true,
+          "image": "/brandimg/officeworks/came10.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/fujifilm-instax-mini-film-20-pack-fufilm20pk",
+          "specs": [
+            [
+              "Brand",
+              "Fujifilm"
+            ],
+            [
+              "Model Number",
+              "84524"
+            ],
+            [
+              "Colour",
+              "White"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.3 kg"
+            ],
+            [
+              "Feature",
+              "The film is suitable for use in your Fujifilm Instax Mini camera"
+            ],
+            [
+              "Feature",
+              "The paper is white with a gloss finish"
+            ],
+            [
+              "Feature",
+              "This 20 pack will take 20 individual photos"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Printers",
+      "products": [
+        {
+          "name": "Canon PIXMA TS3465WH Multifunction Printer",
+          "brand": "Canon",
+          "price": "$57.00",
+          "desc": "The Canon Pixma Home is a great option for those looking print, scan and copy documents in a simple, effective manner. It allows you to print from your smartphone and has an illuminated status bar for checking progress from a distance. Plus, its storable paper cassette gives the printer a clean, minimalistic aesthetic.",
+          "v": true,
+          "image": "/brandimg/officeworks/prin00.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/canon-pixma-ts3465wh-multifunction-printer-cats3465wh",
+          "specs": [
+            [
+              "Brand",
+              "Canon"
+            ],
+            [
+              "Model Number",
+              "TS3465WH"
+            ],
+            [
+              "Colour",
+              "White"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "1.5 in"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "2 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "4 kg"
+            ],
+            [
+              "Feature",
+              "This MFC Printer has a clean white design"
+            ],
+            [
+              "Feature",
+              "It has print, copy, scan and fax functions for your convenience"
+            ],
+            [
+              "Feature",
+              "This printer paper tray has a capacity of 60 sheets"
+            ],
+            [
+              "Feature",
+              "Your documents will look clear thanks to the 4800 x 1200 resolution"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/prin00_1.webp",
+            "/brandimg/officeworks/prin00_2.webp"
+          ]
+        },
+        {
+          "name": "Xerox C303a Colour Laser All-in-One Printer",
+          "brand": "Xerox",
+          "price": "$749.00",
+          "desc": "The Xerox C303a Wireless Colour Multifunction Laser Printer is a powerful 4-in-1 business printer designed for growing teams and demanding office environments. Combining print, copy, scan and fax functionality in a compact footprint, it delivers professional-quality colour output, fast print speeds and advanced workflow features. With single-pass duplex scanning, mobile connectivity and high-yield toner options, the.",
+          "v": true,
+          "image": "/brandimg/officeworks/prin01.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/xerox-c303a-colour-laser-all-in-one-printer-xeroxc303a",
+          "specs": [
+            [
+              "Brand",
+              "Xerox"
+            ],
+            [
+              "Model Number",
+              "Xerox C303a"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "2.8 in"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "19.8 kg"
+            ],
+            [
+              "Feature",
+              "It has printer, copier, scan, and fax functions"
+            ],
+            [
+              "Feature",
+              "It has print speeds of 30 ppm"
+            ],
+            [
+              "Feature",
+              "This is a colour laser multifunction printer"
+            ],
+            [
+              "Feature",
+              "Scan resolution of 600 x 600"
+            ],
+            [
+              "Feature",
+              "A 12 month warranty is included"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/prin01_2.webp"
+          ]
+        },
+        {
+          "name": "Brother MFC-L2880DW Mono Laser Multifunction Printer",
+          "brand": "Brother",
+          "price": "$274.00",
+          "desc": "The Brother MFC-L2880DW Compact Mono Laser Printer has a print speed of 34 pages per minute so you can efficiently print A4 sized documents in monochrome. It allows for automatic duplexing so you can save on paper. This is a multi-function printer, offering print, copy, scan and fax functionality.",
+          "v": true,
+          "image": "/brandimg/officeworks/prin05.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/brother-mfc-l2880dw-mono-laser-multifunction-printer-brl2880dw",
+          "specs": [
+            [
+              "Brand",
+              "Brother"
+            ],
+            [
+              "Model Number",
+              "MFC-L2880DW"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "3.5 in"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "11.8 kg"
+            ],
+            [
+              "Feature",
+              "This is a mono laser printer"
+            ],
+            [
+              "Feature",
+              "A 12 month warranty is included for your customer satisfaction"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/prin05_1.webp",
+            "/brandimg/officeworks/prin05_2.webp"
+          ]
+        },
+        {
+          "name": "Brother HL-L2460DW Mono Laser Printer",
+          "brand": "Brother",
+          "price": "$209.00",
+          "desc": "The Brother Compact Wireless Mono Laser Printer HL-L2460DW has a print speed of 34 pages per minute so you can efficiently print A4 sized documents, making it perfect for home or office use. It supports both wired and wireless connectivity options, allowing you to print from your smart devices plus it allows for automatic duplexing so you can save on paper.",
+          "v": true,
+          "image": "/brandimg/officeworks/prin08.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/brother-hl-l2460dw-mono-laser-printer-brl2460dw",
+          "specs": [
+            [
+              "Brand",
+              "Brother"
+            ],
+            [
+              "Model Number",
+              "HL-L2460DW"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "7.1 kg"
+            ],
+            [
+              "Feature",
+              "This is a single-function machine, offering print functionality"
+            ],
+            [
+              "Feature",
+              "Print your documents at a speed of 34 pages per minute (ppm)"
+            ],
+            [
+              "Feature",
+              "This is a monochrome laser printer"
+            ],
+            [
+              "Feature",
+              "Your documents will be clear thanks to the 1200 x 1200 dpi print resolution"
+            ],
+            [
+              "Feature",
+              "A 12 month warranty is included for your customer satisfaction"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/prin08_1.webp",
+            "/brandimg/officeworks/prin08_2.webp"
+          ]
+        },
+        {
+          "name": "Epson EcoTank ET-2911 Multifunction Printer",
+          "brand": "Epson",
+          "price": "$298.00",
+          "desc": "The Epson EcoTank ET‑2911 is a versatile cartridge‑free multifunction printer designed for high‑volume, low‑cost printing at home or in the office. Featuring an integrated high‑capacity ink tank system and wireless connectivity, it delivers reliable printing, copying and scanning with minimal maintenance. With user‑friendly controls and strong page yields, it provides an efficient and convenient everyday printing.",
+          "v": true,
+          "image": "/brandimg/officeworks/prin09.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/epson-ecotank-et-2911-multifunction-printer-epet2911",
+          "specs": [
+            [
+              "Brand",
+              "Epson"
+            ],
+            [
+              "Model Number",
+              "ET-2911"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "6.3 kg"
+            ],
+            [
+              "Feature",
+              "Alongside printing, it provides copier and scanner functions"
+            ],
+            [
+              "Feature",
+              "It prints at 11 ppm in black and white, or 6 ppm in colour"
+            ],
+            [
+              "Feature",
+              "This is a colour ink-jet multifunction printer"
+            ],
+            [
+              "Feature",
+              "Use Epson 522 ink bottles to refill this printer"
+            ],
+            [
+              "Feature",
+              "It has a scan resolution of 1200 x 2400"
+            ]
+          ],
+          "oldPrice": "$329.00",
+          "discount": "-9%",
+          "images": [
+            "/brandimg/officeworks/prin09_1.webp",
+            "/brandimg/officeworks/prin09_2.webp"
+          ]
+        },
+        {
+          "name": "Canon PIXMA TR7860 Multifunction Printer",
+          "brand": "Canon",
+          "price": "$179.00",
+          "desc": "This Canon Pixma TR7860 Home Office Multifunction Printer is a versatile wireless 3-in-1 printer designed for home office use, featuring fast printing speeds, a 2.7\" colour touch LCD display and a 35-sheet auto document feeder. It offers simple and intuitive operation with a customizable Switch UI system, and maintenance is made easy with a user-replaceable cartridge. The printer also supports various paper sizes.",
+          "v": true,
+          "image": "/brandimg/officeworks/prin11.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/canon-pixma-tr7860-multifunction-printer-catr7860",
+          "specs": [
+            [
+              "Brand",
+              "Canon"
+            ],
+            [
+              "Model Number",
+              "TR7860"
+            ],
+            [
+              "Colour",
+              "White"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "2 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "7.3 kg"
+            ],
+            [
+              "Feature",
+              "It can copy, print and scan"
+            ],
+            [
+              "Feature",
+              "This is a 3-in-1 multifunction printer"
+            ],
+            [
+              "Feature",
+              "It prints at a resolution of 600x1200 dpi"
+            ],
+            [
+              "Feature",
+              "A 2 year warranty is included"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/prin11_1.webp",
+            "/brandimg/officeworks/prin11_2.webp"
+          ]
+        },
+        {
+          "name": "Brother MFC-J6960DW A3 Multifunction Printer",
+          "brand": "Brother",
+          "price": "$529.00",
+          "desc": "The Brother MFC‑J6960DW is a high‑performance A3 multifunction printer designed for busy home offices and small businesses, offering fast colour print, scan, copy and fax capability. With up to one year of ink included in the box and automatic A3 duplex functionality across all functions, it delivers exceptional efficiency for high‑volume workflows. Dual paper trays, a 100 sheet manual feed and an 8.8 cm touchscreen.",
+          "v": true,
+          "image": "/brandimg/officeworks/prin16.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/brother-mfc-j6960dw-a3-multifunction-printer-brj6960dw",
+          "specs": [
+            [
+              "Brand",
+              "Brother"
+            ],
+            [
+              "Model Number",
+              "MFC-J6960DW"
+            ],
+            [
+              "Colour",
+              "White"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "3.5 in"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "21.9 kg"
+            ],
+            [
+              "Feature",
+              "It has copier, fax, printer, and scanner functions"
+            ],
+            [
+              "Feature",
+              "It has a max printing speed of 31 ppm"
+            ],
+            [
+              "Feature",
+              "This is a colour inkjet printer"
+            ],
+            [
+              "Feature",
+              "Compatible with Brother LC536BK, LC536XLBK, and LC536XXL refills"
+            ],
+            [
+              "Feature",
+              "Scan resolution up to 1200 x 2400 dpi (flatbed)"
+            ],
+            [
+              "Feature",
+              "A 12 month warranty is included"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/prin16_1.webp",
+            "/brandimg/officeworks/prin16_2.webp"
+          ]
+        },
+        {
+          "name": "Brother MFC-L3760CDW Colour Laser Multifunction Printer",
+          "brand": "Brother",
+          "price": "$499.00",
+          "desc": "The Brother MFC-L3760CDW Compact Colour Laser Printer has a print speed of 26 pages per minute so you can efficiently print A4 sized documents in colour and monochrome. It supports various wireless connectivity options so you can print from your smart devices plus it allows for automatic duplexing so you can save on paper. This is a multi-function printer, offering print, copy, scan and fax functionality.",
+          "v": true,
+          "image": "/brandimg/officeworks/prin18.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/brother-mfc-l3760cdw-colour-laser-multifunction-printer-brl3760cdw",
+          "specs": [
+            [
+              "Brand",
+              "Brother"
+            ],
+            [
+              "Model Number",
+              "MFC-L3760CDW"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "3.5 in"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "20.2 kg"
+            ],
+            [
+              "Feature",
+              "This is a colour laser printer"
+            ],
+            [
+              "Feature",
+              "Your documents will be clear thanks to the 600 x 2400 dpi print resolution"
+            ],
+            [
+              "Feature",
+              "It has a 1200 x 1200 dpi scan resolution"
+            ],
+            [
+              "Feature",
+              "A 12 month warranty is included for your customer satisfaction"
+            ]
+          ],
+          "oldPrice": "$549.00",
+          "discount": "-9%",
+          "images": [
+            "/brandimg/officeworks/prin18_1.webp",
+            "/brandimg/officeworks/prin18_2.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Speakers",
+      "products": [
+        {
+          "name": "JBL Go 5 Mini Bluetooth Speaker White",
+          "brand": "JBL",
+          "price": "$59.00",
+          "desc": "Take your music anywhere with the JBL Go 5 Portable Bluetooth Speaker. Delivering surprisingly big sound from a compact, pocket-friendly design, this speaker is built for everyday adventures. Featuring ambient edge lighting, up to 10 hours of battery life, durable protection against water, dust and drops, plus Auracast connectivity, it's the perfect companion for music on the move.",
+          "v": true,
+          "image": "/brandimg/officeworks/audi01.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/jbl-go-5-mini-bluetooth-speaker-white-jblgo5we",
+          "specs": [
+            [
+              "Brand",
+              "JBL"
+            ],
+            [
+              "Model Number",
+              "JBLGO5WHT"
+            ],
+            [
+              "Colour",
+              "White"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.23 kg"
+            ],
+            [
+              "Feature",
+              "Compact design delivers powerful JBL sound in the palm of your hand"
+            ],
+            [
+              "Feature",
+              "Connections via Bluetooth and 3.5 mm AUX"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/audi01_1.webp",
+            "/brandimg/officeworks/audi01_2.webp"
+          ]
+        },
+        {
+          "name": "Ultimate Ears Wonderboom 4 Pink",
+          "brand": "Ultimate Ears",
+          "price": "$125.00",
+          "desc": "This Ultimate Ears Wonderboom 4 is an ultra-portable wireless speaker built to join you on your adventures. It's seriously waterproof and features surprisingly large 360° sound, deep bass, and a 14 hours of battery life. The IP67 rating means it's waterproof, dustproof and it even floats, so you can take it to the pool, the beach or even into the shower. Pair it with other Ultimate Ears speakers for even more fun.",
+          "v": true,
+          "image": "/brandimg/officeworks/audi04.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/ultimate-ears-wonderboom-4-pink-uewboom4pk",
+          "specs": [
+            [
+              "Brand",
+              "Ultimate Ears"
+            ],
+            [
+              "Model Number",
+              "984-001884"
+            ],
+            [
+              "Colour",
+              "Pink"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "2 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.42 kg"
+            ],
+            [
+              "Feature",
+              "It has a portable design, made to join you on adventures"
+            ],
+            [
+              "Feature",
+              "It comes with a USB-C charge cable"
+            ],
+            [
+              "Feature",
+              "It has a 14 hour battery life"
+            ],
+            [
+              "Feature",
+              "This speaker connects to your device via Bluetooth"
+            ],
+            [
+              "Feature",
+              "It comes in a pink colourway"
+            ],
+            [
+              "Feature",
+              "It has an IP67 waterproof and dustproof rating"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/audi04_1.webp",
+            "/brandimg/officeworks/audi04_2.webp"
+          ]
+        },
+        {
+          "name": "JBL Cinema SB510 3.1 Soundbar with Built-in Subwoofer",
+          "brand": "JBL",
+          "price": "$169.00",
+          "desc": "Complete your home entertainment setup with the JBL Cinema Soundbar. It has a dedicated centre channel driver that provides exceptional clarity in your TV and film audio, as well as a built-in subwoofer so you can enjoy rich bass in all of your audio.",
+          "v": true,
+          "image": "/brandimg/officeworks/audi06.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/jbl-cinema-sb510-3-1-soundbar-with-built-in-subwoofer-jblsbsubin",
+          "specs": [
+            [
+              "Brand",
+              "JBL"
+            ],
+            [
+              "Model Number",
+              "JBLSB510BLKAS"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "2 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "3.5 kg"
+            ],
+            [
+              "Feature",
+              "It's an ideal addition to your home entertainment setup"
+            ],
+            [
+              "Feature",
+              "This is a 3.1 channel soundbar"
+            ],
+            [
+              "Feature",
+              "It's integrated with Dolby Audio, providing powerful performance"
+            ],
+            [
+              "Feature",
+              "It comes in a black colourway"
+            ],
+            [
+              "Feature",
+              "A 2 year warranty is included"
+            ]
+          ]
+        },
+        {
+          "name": "JBL Grip Portable Speaker Pink",
+          "brand": "JBL",
+          "price": "$99.00",
+          "desc": "This JBL Grip Portable Speaker features bold JBL Pro Sound that you can take anywhere. Get up to 14 hours of playtime with ambient light and Auracast in a waterproof, dustproof and dropproof package. Get more control over your sound with the JBL Portable app.",
+          "v": true,
+          "image": "/brandimg/officeworks/audi08.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/jbl-grip-portable-speaker-pink-jblgrippk",
+          "specs": [
+            [
+              "Brand",
+              "JBL"
+            ],
+            [
+              "Model Number",
+              "JBLGRIPPIK"
+            ],
+            [
+              "Colour",
+              "Pink"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.54 kg"
+            ],
+            [
+              "Feature",
+              "This portable speaker is great for sounds on the go"
+            ],
+            [
+              "Feature",
+              "It's waterproof, dustproof and dropproof"
+            ],
+            [
+              "Feature",
+              "It comes in a pink colourway"
+            ],
+            [
+              "Feature",
+              "It features up to 14 hours of playtime"
+            ],
+            [
+              "Feature",
+              "It's compatible with the JBL Portable app"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/audi08_1.webp",
+            "/brandimg/officeworks/audi08_2.webp"
+          ]
+        },
+        {
+          "name": "Apple HomePod 2nd Generation Midnight",
+          "brand": "Apple",
+          "price": "$477.00",
+          "desc": "The all-new HomePod delivers ground-breaking, premium sound, from clear, detailed highs to deep, rich bass. Advanced computational audio pushes acoustics further. Spatial Audio provides even more immersive sound.¹ Works seamlessly with all your Apple devices.² Connect and control your smart home, privately and securely.³",
+          "v": true,
+          "image": "/brandimg/officeworks/audi09.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/apple-homepod-2nd-generation-midnight-aphompd2bk",
+          "specs": [
+            [
+              "Brand",
+              "Apple"
+            ],
+            [
+              "Model Number",
+              "MQJ73AX/A"
+            ],
+            [
+              "Colour",
+              "Midnight"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "2.88 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.0"
+            ],
+            [
+              "Feature",
+              "Powerful high-excursion woofer delivers deep, rich bass"
+            ],
+            [
+              "Feature",
+              "Five beamforming tweeters for clear, detailed highs"
+            ],
+            [
+              "Feature",
+              "Advanced computational audio delivers room-filling sound"
+            ],
+            [
+              "Feature",
+              "Premium, immersive, high-fidelity audio"
+            ],
+            [
+              "Feature",
+              "Home hub to connect and control smart home accessories.³"
+            ],
+            [
+              "Feature",
+              "Designed from the ground up to be private and secure"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/audi09_1.webp"
+          ]
+        },
+        {
+          "name": "JBL Flip Essential 3 Speaker Portable Black",
+          "brand": "JBL",
+          "price": "$119.00",
+          "desc": "Enjoy powerful sound wherever you go with the JBL Flip Essential 3 Portable Bluetooth Speaker. Compact, durable and designed for everyday adventures, it delivers louder, more powerful JBL sound in a portable form factor. With up to 12 hours of playtime, IP67-rated waterproof and dustproof protection, and Auracast multi-speaker connectivity, it's built for listening at home, outdoors and on the move.",
+          "v": true,
+          "image": "/brandimg/officeworks/audi11.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/jbl-flip-essential-3-speaker-portable-black-jblfes3bk",
+          "specs": [
+            [
+              "Brand",
+              "JBL"
+            ],
+            [
+              "Model Number",
+              "JBLFLIPES3SE"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.52 kg"
+            ],
+            [
+              "Feature",
+              "Ideal for all your favourite music and media"
+            ],
+            [
+              "Feature",
+              "Bold JBL sound delivers powerful audio for music, podcasts and entertainment"
+            ],
+            [
+              "Feature",
+              "It features Auracast for syncing multiple compatible speakers"
+            ],
+            [
+              "Feature",
+              "Connections via Bluetooth and 3.5 mm AUX"
+            ],
+            [
+              "Feature",
+              "Up to 12 hours of battery life keeps the music playing throughout the day"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/audi11_1.webp",
+            "/brandimg/officeworks/audi11_2.webp"
+          ]
+        },
+        {
+          "name": "JBL Clip 5 Mini Bluetooth Speaker Black",
+          "brand": "JBL",
+          "price": "$77.00",
+          "desc": "Take your music anywhere with this JBL Clip 5 Mini Bluetooth Speaker. It delivers surprisingly big JBL Pro Sound and punchy bass. Plus, it's ultra-portable and waterproof so it can go with you wherever your adventures take you.",
+          "v": true,
+          "image": "/brandimg/officeworks/audi16.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/jbl-clip-5-mini-bluetooth-speaker-black-jblclip5bk",
+          "specs": [
+            [
+              "Brand",
+              "JBL"
+            ],
+            [
+              "Model Number",
+              "JBLCLIP5BLK"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.285 kg"
+            ],
+            [
+              "Feature",
+              "Its small size is great for taking with you on the go"
+            ],
+            [
+              "Feature",
+              "You can connect to this speaker wirelessly via Bluetooth"
+            ],
+            [
+              "Feature",
+              "It has a stylish black design"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/audi16_1.webp",
+            "/brandimg/officeworks/audi16_2.webp"
+          ]
+        },
+        {
+          "name": "JBL PartyBox Encore Essential 2 Portable Speaker",
+          "brand": "JBL",
+          "price": "$299.00",
+          "desc": "This JBL PartyBox Encore Essential 2 delivers powerful JBL Pro Sound with a dynamic lightshow to match the mood. It features up to 15 hours of playtime, mic and guitar inputs, and Auracast for easy multi-speaker pairing. Plus, the splash-proof design and PartyBox app control make it perfect for any party setup.",
+          "v": true,
+          "image": "/brandimg/officeworks/audi18.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/jbl-partybox-encore-essential-2-portable-speaker-jbleness2",
+          "specs": [
+            [
+              "Brand",
+              "JBL"
+            ],
+            [
+              "Model Number",
+              "JBLPBENCOREESS2AS"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "8.25 kg"
+            ],
+            [
+              "Feature",
+              "This speaker delivers rich, immersive sound with JBL Pro Sound technology"
+            ],
+            [
+              "Feature",
+              "It features Auracast for syncing multiple compatible speakers"
+            ],
+            [
+              "Feature",
+              "You can connect via 3.5mm AUX"
+            ],
+            [
+              "Feature",
+              "The compact design includes a carry handle for easy transport"
+            ],
+            [
+              "Feature",
+              "It’s IPX4 splash-proof, making it ideal for outdoor use"
+            ],
+            [
+              "Feature",
+              "You can control sound and lights easily with the PartyBox app"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/audi18_1.webp",
+            "/brandimg/officeworks/audi18_2.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phones",
+      "products": [
+        {
+          "name": "Samsung Galaxy S25 256GB Navy",
+          "brand": "Samsung",
+          "price": "$1,385.00",
+          "desc": "Introducing the new Galaxy S25, the epic next wave of smartphone technology. Tackle your day with ease with the help of even smarter Galaxy AI¹. Ask your device to do a few things at once, the same way you would naturally ask a person. Shoot and share your best memories with a powerful 50MP camera, powered by an advanced AI engine, with upgraded Nightography and Portrait Modes², for stunningly clear and natural.",
+          "v": true,
+          "image": "/brandimg/officeworks/mobi00.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/samsung-galaxy-s25-256gb-navy-sas25256nv",
+          "specs": [
+            [
+              "Brand",
+              "Samsung"
+            ],
+            [
+              "Model Number",
+              "SM-S931BDBEATS"
+            ],
+            [
+              "Colour",
+              "Navy"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "6.2 in"
+            ],
+            [
+              "Display Resolution",
+              "2340 x 1080"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "2 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.164 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.4"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/mobi00_1.webp",
+            "/brandimg/officeworks/mobi00_2.webp"
+          ]
+        },
+        {
+          "name": "iPhone 17 256GB Lavender",
+          "brand": "Apple",
+          "price": "$1,497.00",
+          "desc": "iPhone 17. More delightful. More durable. 6.3-inch ProMotion display,¹ Ceramic Shield 2, all 48MP rear cameras, Centre Stage front camera, A19 chip and more.",
+          "v": true,
+          "image": "/brandimg/officeworks/mobi01.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/iphone-17-256gb-lavender-ip1725lv",
+          "specs": [
+            [
+              "Brand",
+              "Apple"
+            ],
+            [
+              "Model Number",
+              "MG6M4X/A"
+            ],
+            [
+              "Colour",
+              "Lavender"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "6.3 in"
+            ],
+            [
+              "Display Resolution",
+              "2622 x 1206"
+            ],
+            [
+              "Run Time (Up To) Hours",
+              "30 hours"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "12 month"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.177 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 6.0"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/mobi01_1.webp",
+            "/brandimg/officeworks/mobi01_2.webp"
+          ]
+        },
+        {
+          "name": "Samsung Galaxy S26 Ultra 256GB Black",
+          "brand": "Samsung",
+          "price": "$1,689.00",
+          "desc": "Seize the day, effortlessly, with intelligently intuitive Galaxy AI designed to elevate your everyday moments.¹ From intelligent photo editing,² to instant summaries and smarter search,³ the Galaxy 26 Ultra helps you do more, faster. It learns how you work, adapts to your needs, and becomes your ultimate AI assistant - built for the way you live. An upgraded Neural Processing Unit that supercharges processing speeds.",
+          "v": true,
+          "image": "/brandimg/officeworks/mobi03.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/samsung-galaxy-s26-ultra-256gb-black-s26u256bk",
+          "specs": [
+            [
+              "Brand",
+              "Samsung"
+            ],
+            [
+              "Model Number",
+              "SM-S948BZKAATS"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "6.9 in"
+            ],
+            [
+              "Display Resolution",
+              "3120 x 1440"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "2 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.210 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 6.0"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/mobi03_1.webp",
+            "/brandimg/officeworks/mobi03_2.webp"
+          ]
+        },
+        {
+          "name": "Samsung Galaxy A17 4G 128GB Black",
+          "brand": "Samsung",
+          "price": "$297.00",
+          "desc": "Introducing the new Galaxy A17. Now you can fully enjoy a tough ¹,², immersive 6.7” display screen³ wherever your day takes you. Gemini Live⁴ provides a new and easier way of getting things done with Circle to Search⁵. The slimmer⁶ and distinctive design provides you with a stylish aesthetic. Take epic selfies and create memories with a 50MP main camera and 13MP selfie camera. The rear camera comes equipped with.",
+          "v": true,
+          "image": "/brandimg/officeworks/mobi04.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/samsung-galaxy-a17-4g-128gb-black-sama174gbk",
+          "specs": [
+            [
+              "Brand",
+              "Samsung"
+            ],
+            [
+              "Model Number",
+              "SM-A175FZKAATS"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "6.7 in"
+            ],
+            [
+              "Display Resolution",
+              "2340 x 1080"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "2 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.19 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.3"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/mobi04_1.webp",
+            "/brandimg/officeworks/mobi04_2.webp"
+          ]
+        },
+        {
+          "name": "Motorola g06 64GB Tapestry",
+          "brand": "Motorola",
+          "price": "$127.00",
+          "desc": "The Moto G06 4G 64GB in is a stylish smartphone designed for everyday use. With a sleek design and reliable performance, it offers great value for users who want essential features like an intuitive Android experience, 64GB of storage, and a high-resolution display.",
+          "v": true,
+          "image": "/brandimg/officeworks/mobi09.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/motorola-g06-64gb-tapestry-motog06gy",
+          "specs": [
+            [
+              "Brand",
+              "Motorola"
+            ],
+            [
+              "Model Number",
+              "PB9B0002AU"
+            ],
+            [
+              "Colour",
+              "Grey"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "6.88 in"
+            ],
+            [
+              "Display Resolution",
+              "1600X900"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "2 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.194 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 6.0"
+            ],
+            [
+              "Feature",
+              "4 GB of RAM"
+            ],
+            [
+              "Feature",
+              "64 GB of storage, expandable to 1000GB via microSD"
+            ],
+            [
+              "Feature",
+              "6.88\" display with a resolution of 1600 x 900"
+            ],
+            [
+              "Feature",
+              "Blue colourway"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/mobi09_1.webp",
+            "/brandimg/officeworks/mobi09_2.webp"
+          ]
+        },
+        {
+          "name": "Motorola G35 5G Unlocked Smartphone 128GB Black",
+          "brand": "Motorola",
+          "price": "$247.00",
+          "desc": "The Motorola Moto G35 5G delivers smooth performance and vibrant visuals in a sleek, water-repellent design. It features a 6.7 inch Full HD+ display, 50MP Quad Pixel camera system, and a long-lasting 5000mAh battery. With 5G connectivity and Android 14, it’s built for fast streaming, multitasking, and everyday convenience.",
+          "v": true,
+          "image": "/brandimg/officeworks/mobi10.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/motorola-g35-5g-unlocked-smartphone-128gb-black-motg355gbk",
+          "specs": [
+            [
+              "Brand",
+              "Motorola"
+            ],
+            [
+              "Model Number",
+              "PB3J0044AU"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "6.7 in"
+            ],
+            [
+              "Display Resolution",
+              "2400x1080"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "2 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.188 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.0"
+            ],
+            [
+              "Feature",
+              "You can enjoy smooth multitasking with 4GB RAM and RAM Boost technology"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/mobi10_1.webp",
+            "/brandimg/officeworks/mobi10_2.webp"
+          ]
+        },
+        {
+          "name": "Google Pixel 10A 128GB Obsidian",
+          "brand": "Google",
+          "price": "$697.00",
+          "desc": "Meet Google Pixel 10a. Brilliant photography, helpful AI¹ and a durable design. It’s got all the essentials, plus features you’ll love.",
+          "v": true,
+          "image": "/brandimg/officeworks/mobi13.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/google-pixel-10a-128gb-obsidian-pix10a128o",
+          "specs": [
+            [
+              "Brand",
+              "Google"
+            ],
+            [
+              "Model Number",
+              "GA09561-AU"
+            ],
+            [
+              "Colour",
+              "Black"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "6.3 in"
+            ],
+            [
+              "Display Resolution",
+              "1080 x 2424"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "2 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.184 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 6.0"
+            ]
+          ],
+          "images": [
+            "/brandimg/officeworks/mobi13_1.webp",
+            "/brandimg/officeworks/mobi13_2.webp"
+          ]
+        },
+        {
+          "name": "OPPO A6 5G 256GB Sapphire Black",
+          "brand": "OPPO",
+          "price": "$367.00",
+          "desc": "The OPPO A6 5G delivers long lasting performance with its large 6550 mAh battery and fast 45 W SUPERVOOC charging designed to keep you powered throughout the day. Its 6.75 inch 120 Hz ultra bright display provides smooth viewing, while the Dimensity 6300 chipset supports reliable everyday multitasking. With a 50 MP main camera and IP69 water resistance, it offers durability and strong value for users seeking.",
+          "v": true,
+          "image": "/brandimg/officeworks/mobi15.webp",
+          "url": "https://www.officeworks.com.au/shop/officeworks/p/oppo-a6-5g-256gb-sapphire-black-opa65gsbk",
+          "specs": [
+            [
+              "Brand",
+              "OPPO"
+            ],
+            [
+              "Model Number",
+              "CPH2831AU BLUE"
+            ],
+            [
+              "Colour",
+              "Sapphire Black"
+            ],
+            [
+              "Display Size (Diagonal)",
+              "6.75 in"
+            ],
+            [
+              "Display Resolution",
+              "1570 x 720"
+            ],
+            [
+              "Manufacturer's Warranty",
+              "2 year"
+            ],
+            [
+              "Product Weight (kg)",
+              "0.406 kg"
+            ],
+            [
+              "Bluetooth Compatibility",
+              "Bluetooth 5.4"
+            ],
+            [
+              "Feature",
+              "6 GB of RAM"
+            ],
+            [
+              "Feature",
+              "256 GB built-in storage"
+            ],
+            [
+              "Feature",
+              "6.75\" HD plus LCD display with a 120Hz refresh rate"
+            ],
+            [
+              "Feature",
+              "USB-C interface with a 6550 mAH battery, and 45W SUPERVOOC fast charging"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Melbourne",
+      "Sydney",
+      "Brisbane",
+      "Perth"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Officeworks",
+      "address": "Chadstone, Melbourne, Australia",
+      "detail": "176 stores across Australia"
+    }
+  ],
+  "about": {
+    "title": "About Officeworks",
+    "body": "Officeworks is a chain of Australian office supplies stores operated under parent company Wesfarmers. It was established in 1994 by Coles Myer, and the first store opened in Richmond, Melbourne on 16 June 1994. Its head office is in Chadstone, Melbourne."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, AUD prices, descriptions and photos",
+        "url": "https://www.officeworks.com.au/shop/officeworks/c/technology/laptops"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Officeworks"
+      }
+    ],
+    "missing": [
+      "Font: officeworks is the site's proprietary typeface, so no files are shipped; Figtree is the closest open match, next in the font stack."
+    ]
+  },
+  "labels": {
+    "search": "Find products, brands, categories and more"
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "id": "nordstrom",
+  "domain": "fashion",
+  "name": "Nordstrom",
+  "country": "United States",
+  "site": "https://www.nordstrom.com/",
+  "blurb": "American luxury department store chain",
+  "currency": "USD",
+  "verified": "yes",
+  "note": "Names, prices and photos from nordstrom.com category grids (women's casual dresses, men's sneakers) on 2026-12-01 via cloud browser session (site bot-walls direct fetches); computed styles show a monochrome #191A1B palette; logo from Wikimedia Commons; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#191a1b",
+    "mute": "#6b6c6e",
+    "line": "#d9d9d9",
+    "card": "#ffffff",
+    "accent": "#191a1b",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#191a1b",
+    "heroBg": "#191a1b",
+    "heroInk": "#ffffff",
+    "deal": "#191a1b",
+    "stock": "#1e7e34",
+    "radius": "2px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Brandon Text",
+    "fontFallback": "Figtree, Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "text": "Nordstrom",
+    "image": "/brandlogos/nordstrom.svg"
+  },
+  "hero": {
+    "headline": "American luxury department store chain",
+    "sub": "Fashion, shoes, beauty and home, in stores and online since 1901.",
+    "cta": "Shop new arrivals",
+    "cta2": "About Nordstrom"
+  },
+  "departments": [
+    {
+      "title": "Dresses",
+      "products": [
+        {
+          "name": "Halogen® Dolman Sleeve Maxi Dress",
+          "price": "$49.50",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/dolman-sleeve-midi-dress/7803206",
+          "image": "/brandimg/nordstrom/dre01-halogen-dolman-sleeve-maxi-dress.webp"
+        },
+        {
+          "name": "Petal & Pup Lincoln Tie Waist Long Sleeve Maxi Dress",
+          "price": "$81.75",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/lincoln-tie-waist-long-sleeve-maxi-dress/8053782",
+          "image": "/brandimg/nordstrom/dre02-petal-pup-lincoln-tie-waist-long-s.webp"
+        },
+        {
+          "name": "Baltic Børn Joanie Smocked Dress",
+          "price": "$69",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/joanie-smocked-dress/8898374",
+          "image": "/brandimg/nordstrom/dre03-baltic-b-rn-joanie-smocked-dress.webp"
+        },
+        {
+          "name": "Petal & Pup Roman Long Sleeve Maxi Dress",
+          "price": "$81.75",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/roman-long-sleeve-maxi-dress/8043420",
+          "image": "/brandimg/nordstrom/dre04-petal-pup-roman-long-sleeve-maxi-d.webp"
+        },
+        {
+          "name": "Halogen® Tie Front A-Line Dress",
+          "price": "$59.50",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/tie-front-a-line-dress/8721683",
+          "image": "/brandimg/nordstrom/dre05-halogen-tie-front-a-line-dress.webp"
+        },
+        {
+          "name": "Lauren Ralph Lauren Belted Cotton Blend Shirtdress",
+          "price": "$115.50",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/lauren-ralph-lauren-belted-cotton-blend-shirtdress/8964681",
+          "image": "/brandimg/nordstrom/dre06-lauren-ralph-lauren-belted-cotton.webp"
+        },
+        {
+          "name": "Pact Cotton Jersey V-neck Twist Dress Made With Organic Cotton",
+          "price": "$49",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/pact-cotton-jersey-v-neck-twist-dress-made-with-organic-cotton/9140187",
+          "image": "/brandimg/nordstrom/dre07-pact-cotton-jersey-v-neck-twist-dr.webp"
+        },
+        {
+          "name": "Adelyn Rae Olivia Shirtdress",
+          "price": "$138",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/adelyn-rae-olivia-shirtdress/8708502",
+          "image": "/brandimg/nordstrom/dre08-adelyn-rae-olivia-shirtdress.webp"
+        },
+        {
+          "name": "EDIKTED Off the Shoulder Long Sleeve Sweater Dress",
+          "price": "$56.40",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/off-the-shoulder-long-sleeve-sweater-dress/8750614",
+          "image": "/brandimg/nordstrom/dre09-edikted-off-the-shoulder-long-slee.webp"
+        }
+      ],
+      "icon": "tag"
+    },
+    {
+      "title": "Sneakers",
+      "products": [
+        {
+          "name": "Veja Campo Sneaker",
+          "price": "$132",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/veja-campo-sneaker-men/7619058",
+          "image": "/brandimg/nordstrom/sne01-veja-campo-sneaker.webp"
+        },
+        {
+          "name": "On Cloudtilt Athletic Sneaker",
+          "price": "$170",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/cloudtilt-athletic-sneaker-men/7672552",
+          "image": "/brandimg/nordstrom/sne02-on-cloudtilt-athletic-sneaker.webp"
+        },
+        {
+          "name": "On Cloud 6 Sneaker",
+          "price": "$160",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/cloud-6-sneaker-men/7897718",
+          "image": "/brandimg/nordstrom/sne03-on-cloud-6-sneaker.webp"
+        },
+        {
+          "name": "On Cloudnova 2 Training Sneaker",
+          "price": "$113.90",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/cloudnova-2-training-sneaker-men/7672890",
+          "image": "/brandimg/nordstrom/sne04-on-cloudnova-2-training-sneaker.webp"
+        },
+        {
+          "name": "Next",
+          "price": "$199.99",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/oliver-cabell-low-1-sneaker-men/7708233",
+          "image": "/brandimg/nordstrom/sne05-next.webp"
+        },
+        {
+          "name": "On Cloudsurfer Max Running Sneaker",
+          "price": "$108",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/cloudsurfer-max-running-sneaker-men/8684114",
+          "image": "/brandimg/nordstrom/sne06-on-cloudsurfer-max-running-sneaker.webp"
+        },
+        {
+          "name": "Veja Panenka Sneaker",
+          "price": "$127",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/veja-panenka-dragon-leather-sneaker-men/7982102",
+          "image": "/brandimg/nordstrom/sne07-veja-panenka-sneaker.webp"
+        },
+        {
+          "name": "AllSaints Regan Low Top Sneaker",
+          "price": "$149.25",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/allsaints-regan-low-top-sneaker/8748428",
+          "image": "/brandimg/nordstrom/sne08-allsaints-regan-low-top-sneaker.webp"
+        },
+        {
+          "name": "Nike Pegasus 42 Running Shoe",
+          "price": "$87",
+          "desc": "",
+          "v": true,
+          "url": "https://www.nordstrom.com/s/pegasus-42-running-shoe-men/8620173",
+          "image": "/brandimg/nordstrom/sne09-nike-pegasus-42-running-shoe.webp"
+        }
+      ],
+      "icon": "package"
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "New York",
+      "Los Angeles",
+      "Chicago",
+      "Seattle"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Nordstrom flagship",
+      "address": "Seattle, Washington, United States",
+      "detail": "Founded in Seattle in 1901"
+    }
+  ],
+  "about": {
+    "title": "About Nordstrom",
+    "body": "Nordstrom, Inc. is an American luxury department store chain headquartered in Seattle, Washington. Founded in 1901 as a shoe store, it grew into a national retailer selling clothing, footwear, accessories, beauty and home goods, operating Nordstrom and Nordstrom Rack stores across the United States and Canada."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, prices and photos: dresses",
+        "url": "https://www.nordstrom.com/browse/women/clothing/dresses/casual-dresses"
+      },
+      {
+        "what": "Products, prices and photos: sneakers",
+        "url": "https://www.nordstrom.com/browse/men/shoes/sneakers-athletic"
+      },
+      {
+        "what": "Logo",
+        "url": "https://commons.wikimedia.org/wiki/File:Nordstrom_Logo_2019.svg"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Nordstrom"
+      }
+    ],
+    "missing": [
+      "Font: Brandon Text is the site's proprietary typeface, so no files are shipped; Figtree is the closest open match, next in the font stack."
+    ]
+  },
+  "labels": {
+    "search": "Search for products or brands"
+  }
+}

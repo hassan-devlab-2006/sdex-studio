@@ -1,0 +1,200 @@
+{
+ "domain": "chat",
+ "mode": "workspace",
+ "plans": [],
+ "communities": [],
+ "faq": [],
+ "download": [
+  {
+   "platform": "Android",
+   "note": ""
+  },
+  {
+   "platform": "iPhone / iPad",
+   "note": ""
+  },
+  {
+   "platform": "PC / Linux",
+   "note": ""
+  },
+  {
+   "platform": "macOS",
+   "note": ""
+  },
+  {
+   "platform": "Web-browser",
+   "note": ""
+  }
+ ],
+ "id": "telegram",
+ "name": "Telegram",
+ "country": "United Arab Emirates",
+ "site": "https://telegram.org",
+ "blurb": "Telegram is a cloud-based mobile and desktop messaging app with a focus on security and speed.",
+ "verified": "yes",
+ "note": "All copy, images and the news headlines seen on telegram.org on 2026-12-01.",
+ "theme": {
+  "bg": "#FFFFFF",
+  "ink": "#000000",
+  "mute": "#707579",
+  "line": "#E8E8E8",
+  "card": "#FCFCFC",
+  "accent": "#0088CC",
+  "accentFg": "#FFFFFF",
+  "navBg": "#FFFFFF",
+  "navInk": "#000000",
+  "heroBg": "#FFFFFF",
+  "heroInk": "#000000",
+  "ctaBg": "#0088CC",
+  "ctaFg": "#FFFFFF",
+  "radius": "12px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "Telegram",
+  "image": "/brandlogos/telegram.png"
+ },
+ "hero": {
+  "headline": "Telegram Messenger",
+  "sub": "Telegram is a cloud-based mobile and desktop messaging app with a focus on security and speed.",
+  "cta": "Telegram for Android",
+  "cta2": "Browse more Telegram apps",
+  "ctaPage": "download",
+  "cta2Page": "download"
+ },
+ "home": {
+  "order": [
+   "features"
+  ],
+  "layout": "cards",
+  "featuresTitle": "Why Telegram?",
+  "downloadBtn": "Telegram for"
+ },
+ "nav": [
+  {
+   "label": "Apps",
+   "page": "download"
+  },
+  {
+   "label": "About",
+   "page": "safety"
+  }
+ ],
+ "app": {
+  "product": "Telegram",
+  "space": "Telegram",
+  "prefix": "",
+  "composerPlain": true,
+  "membersLabel": "Members",
+  "composer": "Write a message...",
+  "groups": [
+   {
+    "label": "Chats",
+    "channels": [
+     {
+      "name": "telegram-news",
+      "topic": "Recent News",
+      "messages": [
+       {
+        "author": "Telegram",
+        "role": "",
+        "text": "Smartwatch Apps, Rich Text for Bots, AI Guardians for Groups, and Much More",
+        "time": "Jun 11"
+       },
+       {
+        "author": "Telegram",
+        "role": "",
+        "text": "Rich Text Editor, Communities, Ephemeral Messages in Groups, 350 Million GIFs",
+        "time": "Jul 14"
+       },
+       {
+        "author": "Telegram",
+        "role": "",
+        "text": "Welcome Messages, Buttons in Messages and Signed Gifts",
+        "time": "Aug 25"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "members": []
+ },
+ "features": [
+  {
+   "title": "Simple",
+   "body": "Telegram is so simple you already know how to use it.",
+   "v": true,
+   "image": "/brandimg/telegram/simple.webp"
+  },
+  {
+   "title": "Private",
+   "body": "Telegram messages are heavily encrypted and can self-destruct.",
+   "v": true,
+   "image": "/brandimg/telegram/private.webp"
+  },
+  {
+   "title": "Synced",
+   "body": "Telegram lets you access your chats from multiple devices.",
+   "v": true,
+   "image": "/brandimg/telegram/synced.webp"
+  },
+  {
+   "title": "Fast",
+   "body": "Telegram delivers messages faster than any other application.",
+   "v": true,
+   "image": "/brandimg/telegram/fast.webp"
+  },
+  {
+   "title": "Powerful",
+   "body": "Telegram has no limits on the size of your media and chats.",
+   "v": true,
+   "image": "/brandimg/telegram/powerful.webp"
+  },
+  {
+   "title": "Open",
+   "body": "Telegram has an open API and source code free for everyone.",
+   "v": true,
+   "image": "/brandimg/telegram/open.webp"
+  },
+  {
+   "title": "Secure",
+   "body": "Telegram keeps your messages safe from hacker attacks.",
+   "v": true,
+   "image": "/brandimg/telegram/secure.webp"
+  },
+  {
+   "title": "Social",
+   "body": "Telegram groups can hold up to 200,000 members.",
+   "v": true,
+   "image": "/brandimg/telegram/social.webp"
+  },
+  {
+   "title": "Expressive",
+   "body": "Telegram lets you completely customize your messenger.",
+   "v": true,
+   "image": "/brandimg/telegram/expressive.webp"
+  }
+ ],
+ "about": {
+  "title": "Telegram",
+  "body": "Telegram is a cloud-based mobile and desktop messaging app with a focus on security and speed."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Homepage copy, feature art, news",
+    "url": "https://telegram.org/"
+   },
+   {
+    "what": "Logo",
+    "url": "https://telegram.org/img/t_logo_2x.png"
+   }
+  ],
+  "missing": [
+   "No product screenshots on the homepage"
+  ]
+ }
+}

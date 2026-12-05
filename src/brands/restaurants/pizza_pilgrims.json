@@ -1,0 +1,332 @@
+{
+  "id": "pizza_pilgrims",
+  "domain": "restaurants",
+  "name": "Pizza Pilgrims",
+  "country": "GB",
+  "site": "https://www.pizzapilgrims.co.uk/",
+  "blurb": "Pizza Pilgrims: slow-proved Neapolitan pizza, sides and desserts at pizzerias across the UK",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names, descriptions and photos from the official menu page pizzapilgrims.co.uk/menu (DatoCMS assets). No prices are published on the site or in the November 2026 menu PDF, except the Gelato scoop pricing on the menu page (one scoop £3, two £5, three £7), which is included; all other items are unpriced. Departments use the menu's own sections; 'Crust Dippers' and 'Kids Menu' were dropped (source photos under 720px long side) and two Aperitivo snacks (XL olives, Fonzies) plus three small-source items (Marinara Extra, Mushroom & Truffle pizza, Hot Honey dipper) were dropped for the same reason; Aperitivo keeps the four spritz/beer serves with 720px+ source photos.",
+  "theme": {
+    "bg": "#fff4d8",
+    "ink": "#003019",
+    "mute": "#3c3c3b",
+    "line": "#e6eeea",
+    "card": "#ffffff",
+    "accent": "#00572e",
+    "accentFg": "#ffffff",
+    "navBg": "#00572e",
+    "navInk": "#ffffff",
+    "heroBg": "#fff4d8",
+    "heroInk": "#003019",
+    "radius": "12px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "ChelseaRR, Nunito, sans-serif",
+    "headFont": "ChelseaRR, 'Archivo Black', sans-serif",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "Pizza Pilgrims",
+    "image": "/brandlogos/pizza_pilgrims.svg"
+  },
+  "hero": {
+    "headline": "Our Pizza",
+    "sub": "Pizza Pilgrims serve slow proved Neapolitan pizza in our pizzerias, and at events across the UK. All our dough is made fresh, daily, sourcing the best ingredients Italy has to offer to bring you the best possible pizza base going.",
+    "cta": "Make a booking",
+    "cta2": "See the menu",
+    "image": "/brandimg/pizza_pilgrims/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "Pizza",
+      "items": [
+        {
+          "name": "Margherita",
+          "price": "",
+          "desc": "San Marzano tomato DOP, Fior di Latte mozzarella, basil & extra virgin olive oil.",
+          "image": "/brandimg/pizza_pilgrims/000.webp",
+          "v": false
+        },
+        {
+          "name": "Bufala Margherita",
+          "price": "",
+          "desc": "Our margherita but taken up a notch with fresh Mozzarella di Bufala DOP.",
+          "image": "/brandimg/pizza_pilgrims/001.webp",
+          "v": false
+        },
+        {
+          "name": "Vegan Margherita",
+          "price": "",
+          "desc": "The Neapolitan classic, with vegan burrata, tomato, basil and olive oil.",
+          "image": "/brandimg/pizza_pilgrims/002.webp",
+          "v": false
+        },
+        {
+          "name": "Aubergine Parmigiana",
+          "price": "",
+          "desc": "Baked aubergine parmigiana, Fior di Latte mozzarella & basil.",
+          "image": "/brandimg/pizza_pilgrims/003.webp",
+          "v": false
+        },
+        {
+          "name": "Nduja",
+          "price": "",
+          "desc": "Nduja Di Spilinga DOP, San Marzano tomato DOP, Fior di Latte mozzarella & basil.",
+          "image": "/brandimg/pizza_pilgrims/004.webp",
+          "v": false
+        },
+        {
+          "name": "Amalfi Coast",
+          "price": "",
+          "desc": "Cetaran anchovies DOP from Amalfi, Piennolo del Vesuvio DOP tomatoes, Fior di Latte mozzarella, olives, capers, garlic herb oil & basil.",
+          "image": "/brandimg/pizza_pilgrims/005.webp",
+          "v": false
+        },
+        {
+          "name": "Double Pepperoni & Hot Honey",
+          "price": "",
+          "desc": "Two types of pepperoni from our friends at PROPERONI, San Marzano tomato DOP, FDL mozzarella, basil & house-made hot honey.",
+          "image": "/brandimg/pizza_pilgrims/006.webp",
+          "v": false
+        },
+        {
+          "name": "Carbonara Pizza",
+          "price": "",
+          "desc": "The pizza version of the pasta classic. Crispy guanciale bacon, Pecorino Romano DOP, Fior di Latte, mozzarella, black pepper, al dente spaghetti & egg yolk.",
+          "image": "/brandimg/pizza_pilgrims/007.webp",
+          "v": false
+        },
+        {
+          "name": "You’ve Got Maiale",
+          "price": "",
+          "desc": "Nduja, Italian sausage, pepperoni, San Marzano tomato DOP, FDL mozzarella, red onion & balsamic glaze.",
+          "image": "/brandimg/pizza_pilgrims/008.webp",
+          "v": false
+        },
+        {
+          "name": "The 8-Cheese",
+          "price": "",
+          "desc": "Twice as good as a 4-cheese. 1. Ricotta 2. Buffalo mozzarella 3. FDL mozzarella 4. Gorgonzola DOP 5. Ricotta Salata 6. Provola 7. Pecorino Romano DOP 8. Burrata. Finished with smoked chilli jam.",
+          "image": "/brandimg/pizza_pilgrims/009.webp",
+          "v": false
+        },
+        {
+          "name": "Salsiccia e Friarielli",
+          "price": "",
+          "desc": "Italian roasted sausage, wild broccoletti sautéed with garlic & chilli, smoked mozzarella & basil.",
+          "image": "/brandimg/pizza_pilgrims/010.webp",
+          "v": false
+        },
+        {
+          "name": "Principessa DOP",
+          "price": "",
+          "desc": "18 month Prosciutto di Parma DOP, Piennolo del Vesuvio DOP tomatoes, 24 month Parmigiano Reggiano DOP, Mozzarella di Bufala DOP, rocket leaves & extra virgin olive oil.",
+          "image": "/brandimg/pizza_pilgrims/011.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Sides & Salads",
+      "items": [
+        {
+          "name": "Cacio e pepe balls",
+          "price": "",
+          "desc": "Crispy spaghetti balls made with Pecorino cheese & black pepper.",
+          "image": "/brandimg/pizza_pilgrims/012.webp",
+          "v": false
+        },
+        {
+          "name": "Smoked mozzarella bites",
+          "price": "",
+          "desc": "Rolled in a light breadcrumb & fried to cheese pull perfection. Served with smoked chilli jam.",
+          "image": "/brandimg/pizza_pilgrims/013.webp",
+          "v": false
+        },
+        {
+          "name": "Artichokes fritti",
+          "price": "",
+          "desc": "Fried in a panko crust with garlic & herb dip.",
+          "image": "/brandimg/pizza_pilgrims/014.webp",
+          "v": false
+        },
+        {
+          "name": "Garlic flatbread sharer",
+          "price": "",
+          "desc": "With our house-made garlic herb oil & Fior di Latte mozzarella.",
+          "image": "/brandimg/pizza_pilgrims/015.webp",
+          "v": false
+        },
+        {
+          "name": "Rocket Salad",
+          "price": "",
+          "desc": "Fresh rocket leaves with Parmesan shavings, olive oil & lemon.",
+          "image": "/brandimg/pizza_pilgrims/016.webp",
+          "v": false
+        },
+        {
+          "name": "Italian Bean Salad",
+          "price": "",
+          "desc": "Cannellini beans, red onions, Piennolo del Vesuvio tomatoes, herb oil, red wine vinegar and basil.",
+          "image": "/brandimg/pizza_pilgrims/017.webp",
+          "v": false
+        },
+        {
+          "name": "Napoli side salad",
+          "price": "",
+          "desc": "A classic Greek salad but with Ricotta Salata & Piennolo del Vesuvio tomatoes & mix peppers.",
+          "image": "/brandimg/pizza_pilgrims/018.webp",
+          "v": false
+        },
+        {
+          "name": "Cavolo nero Caesar side salad",
+          "price": "",
+          "desc": "Cavolo nero leaves, Caesar dressing, fried breadcrumbs & Parmesan shavings.",
+          "image": "/brandimg/pizza_pilgrims/019.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Aperitivo",
+      "items": [
+        {
+          "name": "Aperol or Campari Spritz",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pizza_pilgrims/020.webp",
+          "v": false
+        },
+        {
+          "name": "Pilgrims Spritz",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pizza_pilgrims/021.webp",
+          "v": false
+        },
+        {
+          "name": "Birra Moretti Pint",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pizza_pilgrims/022.webp",
+          "v": false
+        },
+        {
+          "name": "Classic Negroni",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pizza_pilgrims/023.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "After Pizza",
+      "items": [
+        {
+          "name": "Tiramisu alla Nutella",
+          "price": "",
+          "desc": "Our house tiramisu, loaded with Nutella, a shot of Neapolitan espresso & served back in the jar.",
+          "image": "/brandimg/pizza_pilgrims/024.webp",
+          "v": false
+        },
+        {
+          "name": "Sicilian lemon sorbet",
+          "price": "",
+          "desc": "Light & fresh, served in its own skin.",
+          "image": "/brandimg/pizza_pilgrims/025.webp",
+          "v": false
+        },
+        {
+          "name": "Nutella Pizza Ring",
+          "price": "",
+          "desc": "A ring of pizza dough stuffed full of Nutella & ricotta, baked in our oven. Served with vanilla ice cream & even more Nutella.",
+          "image": "/brandimg/pizza_pilgrims/026.webp",
+          "v": false
+        },
+        {
+          "name": "Pistachio Affogato",
+          "price": "",
+          "desc": "Our dream twist on the classic gelato & coffee combo",
+          "image": "/brandimg/pizza_pilgrims/027.webp",
+          "v": false
+        },
+        {
+          "name": "Gelato",
+          "price": "£3",
+          "desc": "Vanilla, chocolate, pistachio, strawberry. One scoop for £3, two scoops for £5, three scoops for £7.",
+          "image": "/brandimg/pizza_pilgrims/028.webp",
+          "v": true
+        },
+        {
+          "name": "Ambassador's Espresso Martini",
+          "price": "",
+          "desc": "Shaken with Frangelico liqueur and served with chocolate and hazelnut rime, and Ferrero Rocher.",
+          "image": "/brandimg/pizza_pilgrims/029.webp",
+          "v": false
+        }
+      ]
+    }
+  ],
+  "locations": [],
+  "about": {
+    "title": "Our story",
+    "body": "In 2012, founders Thom & James decided to quit their jobs and fly to the toe-end of Italy, pick up a three-wheel Piaggio Ape van and drive the 4,500km back to London, learning all they could about the true art of pizza making."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu names, descriptions, per-item photos",
+        "url": "https://www.pizzapilgrims.co.uk/menu/"
+      },
+      {
+        "what": "menu PDF cross-check (no prices published)",
+        "url": "https://www.datocms-assets.com/94903/1794818382-pizza_pilgrims_menu_nov_26.pdf"
+      },
+      {
+        "what": "hero copy and about copy",
+        "url": "https://www.pizzapilgrims.co.uk/"
+      },
+      {
+        "what": "logo SVG (white wordmark)",
+        "url": "https://www.datocms-assets.com/94903/1676969229-logo.svg"
+      },
+      {
+        "what": "hero photo (brand pizza spread)",
+        "url": "https://www.datocms-assets.com/94903/1786549479-pp-pizza-spread-with-menu-3.jpg"
+      }
+    ],
+    "missing": [
+      "ChelseaRR Bold/Light and 'Pizza Pilgrims' webfonts (self-hosted at /fonts/, site-licensed commercial faces; not redistributable). Archivo Black (OFL) shipped in brandfonts as the display fallback and Nunito (OFL) as the body fallback; ChelseaRR named first in both stacks."
+    ]
+  },
+  "nav": [
+    {
+      "label": "Menu",
+      "go": "https://www.pizzapilgrims.co.uk/menu/"
+    },
+    {
+      "label": "Make a booking",
+      "go": "https://www.pizzapilgrims.co.uk/bookings/"
+    },
+    {
+      "label": "Pizzerias",
+      "go": "https://www.pizzapilgrims.co.uk/pizzerias/"
+    },
+    {
+      "label": "Our Story",
+      "go": "https://www.pizzapilgrims.co.uk/our-story/"
+    },
+    {
+      "label": "What's On",
+      "go": "https://www.pizzapilgrims.co.uk/events/"
+    },
+    {
+      "label": "Catering",
+      "go": "https://www.pizzapilgrims.co.uk/catering/"
+    }
+  ]
+}

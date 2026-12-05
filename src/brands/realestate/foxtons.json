@@ -1,0 +1,547 @@
+{
+ "id": "foxtons",
+ "family": "booking",
+ "kind": "property",
+ "name": "Foxtons",
+ "country": "United Kingdom",
+ "site": "https://www.foxtons.co.uk/",
+ "blurb": "London's estate agent: properties for sale and to rent, valuations and mortgages from over 60 offices.",
+ "verified": "yes",
+ "note": "Listings from foxtons.co.uk property pages (propertyDetail data and ld+json); copy from the Foxtons homepage and Why buy with Foxtons page.",
+ "theme": {
+  "bg": "#f5faf9",
+  "ink": "#1f2a28",
+  "mute": "#5d6b68",
+  "line": "#cce3e0",
+  "card": "#ffffff",
+  "accent": "#017163",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1f2a28",
+  "heroBg": "#e6f6f6",
+  "heroInk": "#1f2a28",
+  "radius": "4px",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Open Sans, system-ui, sans-serif"
+ },
+ "logo": {
+  "text": "Foxtons",
+  "image": "/brandlogos/foxtons.svg"
+ },
+ "nav": [
+  {
+   "label": "Property search",
+   "go": "results"
+  },
+  {
+   "label": "Moving home",
+   "go": "places"
+  },
+  {
+   "label": "Landlords",
+   "go": "offers"
+  },
+  {
+   "label": "Sell",
+   "go": "about"
+  },
+  {
+   "label": "Contact",
+   "go": "help"
+  },
+  {
+   "label": "My Foxtons",
+   "go": "account"
+  }
+ ],
+ "promo": "Your First Home scheme, register your interest today",
+ "hero": {
+  "eyebrow": "Foxtons",
+  "headline": "London's Estate Agent",
+  "sub": "Get it done with London's number 1",
+  "cta": "Find a property",
+  "cta2": "Get a valuation",
+  "image": "/brandimg/foxtons/hero.webp"
+ },
+ "homeSections": [
+  "listings",
+  "search",
+  "offers",
+  "story"
+ ],
+ "labels": {
+  "noun": "property",
+  "placeCta": "View property",
+  "continueCta": "Continue to enquiry",
+  "placesLabel": "Locations we cover",
+  "nightsLabel": "Property search",
+  "guestsLabel": "Find a property",
+  "stayTitle": "Your enquiry",
+  "hotelLabel": "Property",
+  "unitLabel": "Property type",
+  "unitHint": "Choose a property type on the property page",
+  "stayLabel": "Find a property",
+  "arriveLabel": "Viewing time",
+  "arriveTitle": "Viewing time",
+  "guestTitle": "Register with Foxtons",
+  "addonsLabel": "Services in your basket",
+  "addonsTotal": "Total"
+ },
+ "search": {
+  "title": "Find a property that's right for you",
+  "fields": [
+   {
+    "label": "Locations we cover",
+    "placeholder": "London",
+    "bind": "place"
+   },
+   {
+    "label": "Property search",
+    "placeholder": "Properties for sale",
+    "bind": "checkin"
+   }
+  ],
+  "places": [
+   "Chelsea",
+   "Knightsbridge",
+   "Belsize Park",
+   "Marylebone",
+   "Wandsworth",
+   "Kingston"
+  ],
+  "nights": [
+   "Buy",
+   "Rent"
+  ],
+  "guests": [
+   "Properties for sale",
+   "Houses for sale",
+   "Flats & apartments for sale"
+  ],
+  "cta": "Find a property"
+ },
+ "filters": [
+  {
+   "label": "Freehold",
+   "flag": "freehold"
+  }
+ ],
+ "listings": {
+  "title": "Properties for sale",
+  "sub": "Find the right property for sale. 356 new properties registered every week.",
+  "items": [
+   {
+    "id": "chpk2865340",
+    "name": "Coombe Ridings",
+    "area": "Coombe, KT2",
+    "address": "Coombe Ridings, KT2",
+    "phone": "020 7973 2020",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£6,000,000",
+    "per": "Asking price",
+    "tags": [
+     "House",
+     "4 bedrooms",
+     "2 bathrooms",
+     "Freehold"
+    ],
+    "lacks": [],
+    "about": "Alpina is a well-presented four-bedroom detached residence occupying one of the largest plots within the exclusive gated Coombe Ridings estate.",
+    "policy": "Freehold. Property reference CHPK2865340.",
+    "images": [
+     "/brandimg/foxtons/chpk2865340-1.webp",
+     "/brandimg/foxtons/chpk2865340-2.webp",
+     "/brandimg/foxtons/chpk2865340-3.webp"
+    ],
+    "image": "/brandimg/foxtons/chpk2865340-1.webp",
+    "v": true
+   },
+   {
+    "id": "chpk0966623",
+    "name": "Haverstock Hill",
+    "area": "Belsize Park, NW3",
+    "address": "Haverstock Hill, NW3",
+    "phone": "020 7973 2020",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£5,800,000",
+    "per": "Asking price",
+    "tags": [
+     "Semi-detached house",
+     "7 bedrooms",
+     "6 bathrooms",
+     "Freehold"
+    ],
+    "lacks": [],
+    "about": "Located in the heart of Belsize Park, this outstanding seven bedroom family home is arranged over 5 floors and benefits from ample entertaining spaces, contemporary open plan kitchen and a private garden.",
+    "policy": "Freehold. Property reference CHPK0966623.",
+    "images": [
+     "/brandimg/foxtons/chpk0966623-1.webp",
+     "/brandimg/foxtons/chpk0966623-2.webp",
+     "/brandimg/foxtons/chpk0966623-3.webp"
+    ],
+    "image": "/brandimg/foxtons/chpk0966623-1.webp",
+    "v": true
+   },
+   {
+    "id": "chpk2625572",
+    "name": "Sutherland Grove",
+    "area": "Putney, SW18",
+    "address": "Sutherland Grove, SW18",
+    "phone": "020 7973 2020",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£6,000,000",
+    "per": "Offers in region of",
+    "tags": [
+     "Detached house",
+     "5 bedrooms",
+     "5 bathrooms",
+     "Freehold"
+    ],
+    "lacks": [],
+    "about": "Stunning fully refurbished 5-bedroom detached house set over 4 floors, with a swimming pool, landscaped garden and large driveway, offering stylish and spacious family living in a quiet location of Putney.",
+    "policy": "Freehold. Property reference CHPK2625572.",
+    "images": [
+     "/brandimg/foxtons/chpk2625572-1.webp",
+     "/brandimg/foxtons/chpk2625572-2.webp",
+     "/brandimg/foxtons/chpk2625572-3.webp"
+    ],
+    "image": "/brandimg/foxtons/chpk2625572-1.webp",
+    "v": true
+   },
+   {
+    "id": "chpk1163018",
+    "name": "Eaton Square",
+    "area": "Belgravia, SW1W",
+    "address": "Eaton Square, SW1W",
+    "phone": "020 7973 2020",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£6,950,000",
+    "per": "Asking price",
+    "tags": [
+     "Flat",
+     "4 bedrooms",
+     "3 bathrooms",
+     "Leasehold"
+    ],
+    "lacks": [
+     "freehold"
+    ],
+    "about": "This expansive four bedroom luxury apartment boasts two sunny receptions with views over a prestigious garden square and is set on the second floor of a portered period conversion within the exclusive Eaton Square.",
+    "policy": "Leasehold. Property reference CHPK1163018.",
+    "images": [
+     "/brandimg/foxtons/chpk1163018-1.webp",
+     "/brandimg/foxtons/chpk1163018-2.webp",
+     "/brandimg/foxtons/chpk1163018-3.webp"
+    ],
+    "image": "/brandimg/foxtons/chpk1163018-1.webp",
+    "v": true
+   },
+   {
+    "id": "chpk0117881",
+    "name": "Walton Place",
+    "area": "Knightsbridge, SW3",
+    "address": "Walton Place, SW3",
+    "phone": "020 7973 2020",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£9,950,000",
+    "per": "Offers in excess of",
+    "tags": [
+     "End of terrace house",
+     "4 bedrooms",
+     "3 bathrooms",
+     "Freehold"
+    ],
+    "lacks": [],
+    "about": "This imposing four bedroom house is enviably located in the heart of Knightsbridge and offers elegant interiors arranged over five spacious floors with two private roof terraces overlooking Harrods department store.",
+    "policy": "Freehold. Property reference CHPK0117881.",
+    "images": [
+     "/brandimg/foxtons/chpk0117881-1.webp",
+     "/brandimg/foxtons/chpk0117881-2.webp",
+     "/brandimg/foxtons/chpk0117881-3.webp"
+    ],
+    "image": "/brandimg/foxtons/chpk0117881-1.webp",
+    "v": true
+   },
+   {
+    "id": "chpk6210326",
+    "name": "Connaught Place",
+    "area": "Connaught Village, W2",
+    "address": "Connaught Place, W2",
+    "phone": "020 7973 2020",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£12,500,000",
+    "per": "Asking price",
+    "tags": [
+     "Maisonette",
+     "4 bedrooms",
+     "4 bathrooms",
+     "Share of freehold"
+    ],
+    "lacks": [
+     "freehold"
+    ],
+    "about": "Prestigious 4 bedroom, 4 bathroom duplex apartment in Connaught Place, which benefits from opulent hand crafted interiors, high ceilings, private garden, and prime location moments from Hyde Park and luxury amenities.",
+    "policy": "Share of freehold. Property reference CHPK6210326.",
+    "images": [
+     "/brandimg/foxtons/chpk6210326-1.webp",
+     "/brandimg/foxtons/chpk6210326-2.webp",
+     "/brandimg/foxtons/chpk6210326-3.webp"
+    ],
+    "image": "/brandimg/foxtons/chpk6210326-1.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "Find a property",
+  "sub": "Whether you're renting on a budget, or looking for your dream home.",
+  "items": [
+   {
+    "id": "houses",
+    "name": "Houses for sale",
+    "desc": "Find the right property for sale across London and the Home Counties.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Houses for sale"
+    ],
+    "image": "/brandimg/foxtons/unit_houses.webp",
+    "v": true
+   },
+   {
+    "id": "flats",
+    "name": "Flats & apartments for sale",
+    "desc": "Whether you are looking for your dream home, searching for a property does not get easier than this.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Flats & apartments for sale"
+    ],
+    "image": "/brandimg/foxtons/unit_flats.webp",
+    "v": true
+   },
+   {
+    "id": "newhomes",
+    "name": "New Homes",
+    "desc": "New Homes availability and why buy a new build, from the Foxtons New Homes team.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "New Homes availability"
+    ],
+    "image": "/brandimg/foxtons/unit_new.webp",
+    "v": true
+   }
+  ]
+ },
+ "extras": {
+  "title": "Foxtons services",
+  "sub": "Help for buyers.",
+  "items": [
+   {
+    "name": "Mortgages",
+    "price": "",
+    "desc": "How much can I borrow, with Alexander Hall mortgages.",
+    "v": true
+   },
+   {
+    "name": "Conveyancing",
+    "price": "",
+    "desc": "Conveyancing for buyers and sellers.",
+    "v": true
+   },
+   {
+    "name": "Stamp Duty calculator",
+    "price": "",
+    "desc": "Work out Stamp Duty on your purchase.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Register with Foxtons",
+  "sub": "Your details for a viewing or enquiry.",
+  "arrivals": [
+   "09:00",
+   "11:00",
+   "13:00",
+   "15:00",
+   "17:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Thank you",
+  "sub": "A Foxtons negotiator will be in touch to arrange your viewing."
+ },
+ "offers": {
+  "title": "When you need experts",
+  "items": [
+   {
+    "title": "Find the right property for sale",
+    "body": "356 new properties registered every week.",
+    "cta": "Buy a property",
+    "go": "results"
+   },
+   {
+    "title": "What's your home worth?",
+    "body": "More sales agreed in London than any other agent.",
+    "cta": "Sell your property",
+    "go": "about"
+   },
+   {
+    "title": "Find the right property to rent",
+    "body": "332 new listings each week.",
+    "cta": "Rent a property",
+    "go": "places"
+   },
+   {
+    "title": "Let your property hassle free",
+    "body": "96% of the asking price consistently achieved.",
+    "cta": "Let your property",
+    "go": "about"
+   }
+  ]
+ },
+ "places": {
+  "title": "Locations we cover",
+  "items": [
+   {
+    "id": "chpk2865340",
+    "name": "Coombe",
+    "address": "Coombe Ridings, KT2",
+    "meta": "KT2"
+   },
+   {
+    "id": "chpk0966623",
+    "name": "Belsize Park",
+    "address": "Haverstock Hill, NW3",
+    "meta": "NW3"
+   },
+   {
+    "id": "chpk2625572",
+    "name": "Putney",
+    "address": "Sutherland Grove, SW18",
+    "meta": "SW18"
+   },
+   {
+    "id": "chpk1163018",
+    "name": "Belgravia",
+    "address": "Eaton Square, SW1W",
+    "meta": "SW1W"
+   },
+   {
+    "id": "chpk0117881",
+    "name": "Knightsbridge",
+    "address": "Walton Place, SW3",
+    "meta": "SW3"
+   },
+   {
+    "id": "chpk6210326",
+    "name": "Connaught Village",
+    "address": "Connaught Place, W2",
+    "meta": "W2"
+   }
+  ]
+ },
+ "help": {
+  "title": "Why buy with Foxtons",
+  "items": [
+   {
+    "q": "Get ahead of other buyers",
+    "a": "The property market is competitive. We give you an advantage. View homes before they are listed on Rightmove or Zoopla. Latest properties direct to your inbox as they're listed. Get called first about new homes."
+   },
+   {
+    "q": "Thousands of properties",
+    "a": "With around 800 new properties registered with us every week you can rest assured that, whatever your needs, we have just what you're looking for."
+   },
+   {
+    "q": "You're in safe hands",
+    "a": "We are a member of the key governing bodies, abiding by the strictest codes of practice. We also believe in fee transparency, helping you make informed decisions with no last minute surprises."
+   },
+   {
+    "q": "London's property expert",
+    "a": "As London's leading estate agent we are able to offer you local knowledge and expert advice whatever your requirements. We have a network of over 60 offices across London and the Home Counties."
+   }
+  ]
+ },
+ "about": {
+  "title": "Foxtons",
+  "body": "London's leading estate agent, with a network of over 60 offices across London and the Home Counties. Chosen for our service, famous for our results.",
+  "points": [
+   "Properties for sale, short and long lets in London",
+   "More sales agreed in London than any other agent",
+   "Review and sign documents and send or accept offers with one click in My Foxtons"
+  ],
+  "image": "/brandimg/foxtons/westminster.webp"
+ },
+ "account": {
+  "title": "My Foxtons",
+  "sub": "Track updates in real time."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "properties, photos, copy",
+    "url": "https://www.foxtons.co.uk/properties-for-sale/london"
+   },
+   {
+    "what": "copy",
+    "url": "https://www.foxtons.co.uk/"
+   },
+   {
+    "what": "copy",
+    "url": "https://www.foxtons.co.uk/buy/buy_whyuse"
+   },
+   {
+    "what": "font and colour: Computed styles on the home page: body and headings Open Sans, buttons #017163 on white text, pale teal #e6f6f6.",
+    "url": "https://www.foxtons.co.uk/"
+   },
+   {
+    "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/foxtons: Open Sans 400/600/700",
+    "url": "https://fontsource.org/"
+   },
+   {
+    "what": "logo: Foxtons full wordmark, inline SVG from the site header (viewBox 909.82 x 283.45)",
+    "url": "https://www.foxtons.co.uk/"
+   }
+  ],
+  "missing": []
+ }
+}

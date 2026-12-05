@@ -1,0 +1,701 @@
+{
+  "id": "tgi_fridays",
+  "domain": "restaurants",
+  "name": "TGI Fridays",
+  "country": "SA",
+  "site": "https://tgifridaysme.com",
+  "blurb": "TGI Fridays Middle East: appetizers, wings, steaks and ribs, burgers and desserts, priced in SAR.",
+  "mode": "order",
+  "verified": "partial",
+  "note": "All data from the brand's Middle East portal tgifridaysme.com and its KSA menu menus.tgifridaysme.com/ksa, loaded 1 Dec 2026. Prices are the site's KSA prices in SAR, VAT-inclusive per the site. The US slogan 'In here, it's always Friday' does not appear on this site, so the hero uses the site's real 'Find Your Fridays' heading.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#1f2937",
+    "mute": "#4b5563",
+    "line": "#e5e7eb",
+    "card": "#ffffff",
+    "accent": "#dc022f",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#121111",
+    "heroBg": "#dc022f",
+    "heroInk": "#ffffff",
+    "radius": "6px",
+    "font": "sans",
+    "caps": true,
+    "variant": "center",
+    "fontFamily": "'Barlow Condensed', 'Arial Narrow', Arial, sans-serif",
+    "headFont": "'Barlow Condensed', 'Arial Narrow', Arial, sans-serif",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "TGI Fridays",
+    "image": "/brandlogos/tgi_fridays.png"
+  },
+  "hero": {
+    "headline": "Find Your Fridays",
+    "sub": "Saudi Arabia",
+    "cta": "Menu",
+    "cta2": "Store Locator",
+    "image": "/brandimg/tgi_fridays/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "Appetizers",
+      "items": [
+        {
+          "name": "Cheeseburger Sliders",
+          "price": "SAR 49",
+          "desc": "Beef mini patties covered with American cheese, warm caramelized onions and sliced pickle.",
+          "image": "/brandimg/tgi_fridays/001.webp",
+          "v": true
+        },
+        {
+          "name": "Cheese Nachos",
+          "price": "SAR 39",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/002.webp",
+          "v": true
+        },
+        {
+          "name": "Fried Mozzarella",
+          "price": "SAR 41",
+          "desc": "Crisp coating with creamy melted cheese center. Served with marinara sauce.",
+          "image": "/brandimg/tgi_fridays/003.webp",
+          "v": true
+        },
+        {
+          "name": "Mac & Cheese Bites",
+          "price": "SAR 47",
+          "desc": "Crispy bites of creamy macaroni and cheese. Served with marinara or cheese sauce.",
+          "image": "/brandimg/tgi_fridays/004.webp",
+          "v": true
+        },
+        {
+          "name": "Crispy Buffalo Shrimp",
+          "price": "SAR 59",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/007.webp",
+          "v": true
+        },
+        {
+          "name": "Chicken Quesadillas",
+          "price": "SAR 47",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/009.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Wings",
+      "items": [
+        {
+          "name": "Boneless",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/012.webp",
+          "v": false
+        },
+        {
+          "name": "Traditional",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/013.webp",
+          "v": false
+        },
+        {
+          "name": "Wings Roulette Platter",
+          "price": "SAR 82",
+          "desc": "Mix and match 3 of your favorite boneless or traditional wing flavors.",
+          "image": "/brandimg/tgi_fridays/014.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Salads & Soups",
+      "items": [
+        {
+          "name": "Chipotle Yucatan Chicken Salad",
+          "price": "SAR 62",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/015.webp",
+          "v": true
+        },
+        {
+          "name": "Chicken Caesar Salad",
+          "price": "SAR 59",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/016.webp",
+          "v": true
+        },
+        {
+          "name": "Bbq Chicken Salad",
+          "price": "SAR 49",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/017.webp",
+          "v": true
+        },
+        {
+          "name": "Soup Of The Day",
+          "price": "SAR 29",
+          "desc": "Discover the perfect soup to pair with your visit today! Ask our staff for more details.",
+          "image": "/brandimg/tgi_fridays/020.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Steaks & Ribs",
+      "items": [
+        {
+          "name": "Texas Spiced Short Ribs",
+          "price": "SAR 172",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/021.webp",
+          "v": true
+        },
+        {
+          "name": "Double Mushroom Ribeye",
+          "price": "SAR 145",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/022.webp",
+          "v": true
+        },
+        {
+          "name": "Bbq Steak & Short Rib Duet",
+          "price": "SAR 191",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/023.webp",
+          "v": true
+        },
+        {
+          "name": "Steak And Twisters",
+          "price": "SAR 107",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/024.webp",
+          "v": true
+        },
+        {
+          "name": "Smothered Steak",
+          "price": "SAR 145",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/025.webp",
+          "v": true
+        },
+        {
+          "name": "Sizzling Cajun Steak",
+          "price": "SAR 102",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/026.webp",
+          "v": true
+        },
+        {
+          "name": "Tenderloin & Shrimp Duet",
+          "price": "SAR 159",
+          "desc": "8 Oz steak, Maison Butter, grilled prawn skewers, served with two sides.",
+          "image": "/brandimg/tgi_fridays/027.webp",
+          "v": true
+        },
+        {
+          "name": "Steak & Jalapeño Shrimp Duet",
+          "price": "SAR 149",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/028.webp",
+          "v": true
+        },
+        {
+          "name": "3 Bone Beef Short Ribs",
+          "price": "SAR 172",
+          "desc": "Signature sauce served with your choice of two sides.",
+          "image": "/brandimg/tgi_fridays/029.webp",
+          "v": true
+        },
+        {
+          "name": "New York Strip Steak",
+          "price": "SAR 134",
+          "desc": "Signature sauce served with your choice of two sides.",
+          "image": "/brandimg/tgi_fridays/030.webp",
+          "v": true
+        },
+        {
+          "name": "Classic Ribeye Steak",
+          "price": "SAR 139",
+          "desc": "Signature sauce served with your choice of two sides.",
+          "image": "/brandimg/tgi_fridays/031.webp",
+          "v": true
+        },
+        {
+          "name": "Beef Back Ribs & Steak",
+          "price": "SAR 169",
+          "desc": "Our fall-off-the-bone Ribs basted with Fridays™ Signature Glaze. Served with two sides.",
+          "image": "/brandimg/tgi_fridays/032.webp",
+          "v": true
+        },
+        {
+          "name": "Fridays™ Signature Glaze Short Ribs & Chicken",
+          "price": "SAR 179",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/033.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Sides",
+      "items": [
+        {
+          "name": "Mashed Potatoes",
+          "price": "SAR 16",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/034.webp",
+          "v": true
+        },
+        {
+          "name": "Seasoned Fries",
+          "price": "SAR 16",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/035.webp",
+          "v": true
+        },
+        {
+          "name": "Sautéed Vegetable",
+          "price": "SAR 16",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/036.webp",
+          "v": true
+        },
+        {
+          "name": "Spanish/Jasmine Rice",
+          "price": "SAR 16",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/037.webp",
+          "v": true
+        },
+        {
+          "name": "Corn On Cob",
+          "price": "SAR 16",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/038.webp",
+          "v": true
+        },
+        {
+          "name": "Garlic-Butter Broccoli",
+          "price": "SAR 16",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/039.webp",
+          "v": true
+        },
+        {
+          "name": "Coleslaw",
+          "price": "SAR 16",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/040.webp",
+          "v": true
+        },
+        {
+          "name": "Cajun Onion\r\nRings",
+          "price": "SAR 23",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/042.webp",
+          "v": true
+        },
+        {
+          "name": "Loaded Mash\r\nPotato",
+          "price": "SAR 23",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/043.webp",
+          "v": true
+        },
+        {
+          "name": "Loaded Fries",
+          "price": "SAR 23",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/044.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Chicken",
+      "items": [
+        {
+          "name": "Country Fried Chicken",
+          "price": "SAR 72",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/045.webp",
+          "v": true
+        },
+        {
+          "name": "Chicken Fingers",
+          "price": "SAR 62",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/046.webp",
+          "v": true
+        },
+        {
+          "name": "Sizzling Chicken",
+          "price": "SAR 75",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/047.webp",
+          "v": true
+        },
+        {
+          "name": "Mushroom Chicken Mushroom",
+          "price": "SAR 79",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/048.webp",
+          "v": true
+        },
+        {
+          "name": "Wicked Chicken",
+          "price": "SAR 75",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/049.webp",
+          "v": true
+        },
+        {
+          "name": "Signature Glazed Chicken",
+          "price": "SAR 79",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/050.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Seafood",
+      "items": [
+        {
+          "name": "Sizzling Shrimp",
+          "price": "SAR 89",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/052.webp",
+          "v": true
+        },
+        {
+          "name": "Fridays\r\nShrimp",
+          "price": "SAR 97",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/054.webp",
+          "v": true
+        },
+        {
+          "name": "Grilled Salmon & Sautéed Shrimp",
+          "price": "SAR 124",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/055.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Pastas",
+      "items": [
+        {
+          "name": "Black\r\nChicken Alfredo Pasta",
+          "price": "SAR 79",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/056.webp",
+          "v": true
+        },
+        {
+          "name": "Twisted Chicken & Cheese Pasta",
+          "price": "SAR 77",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/057.webp",
+          "v": true
+        },
+        {
+          "name": "Cajun Shrimp & Chicken Pasta",
+          "price": "SAR 79",
+          "desc": "Fettucine, Cajun spice, red bell pepper, garlic butter, cream and parmesan cheese.",
+          "image": "/brandimg/tgi_fridays/058.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Fridays Fresh Mex",
+      "items": [
+        {
+          "name": "Signature Fajitas",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/062.webp",
+          "v": false
+        },
+        {
+          "name": "Tacos",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/063.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Burgers",
+      "items": [
+        {
+          "name": "Potato Twister Burger",
+          "price": "SAR 59",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/065.webp",
+          "v": true
+        },
+        {
+          "name": "Cowboy Triple Meat Burger",
+          "price": "SAR 74",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/066.webp",
+          "v": true
+        },
+        {
+          "name": "Fridays™  Ultimate Signature Glaze Burger",
+          "price": "SAR 79",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/068.webp",
+          "v": true
+        },
+        {
+          "name": "Fridays™  Cheese Burger",
+          "price": "SAR 61",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/069.webp",
+          "v": true
+        },
+        {
+          "name": "Chicken Finger Blt Burger",
+          "price": "SAR 59",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/070.webp",
+          "v": true
+        },
+        {
+          "name": "Nashville Hot Sauce Chicken Burger",
+          "price": "SAR 59",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/071.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Desserts",
+      "items": [
+        {
+          "name": "Chocolate Malted Turtle",
+          "price": "SAR 43",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/074.webp",
+          "v": true
+        },
+        {
+          "name": "San Sebastian Cheese Cake",
+          "price": "",
+          "desc": "Rich creamy, burnt cheesecake topped up with a flavor of your choice.",
+          "image": "/brandimg/tgi_fridays/075.webp",
+          "v": false
+        },
+        {
+          "name": "Double Chocolate Cake",
+          "price": "SAR 43",
+          "desc": "Topped with extra chocolate and fruits\r\nfresh fruits and cream.",
+          "image": "/brandimg/tgi_fridays/076.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Beverages",
+      "items": [
+        {
+          "name": "Tropical Raspberry Tea",
+          "price": "SAR 29",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/078.webp",
+          "v": true
+        },
+        {
+          "name": "Cabo Rita Shaker",
+          "price": "SAR 31",
+          "desc": "A shaker of fresh lemon and lime juices with agave nectar and blue Curaçao.",
+          "image": "/brandimg/tgi_fridays/081.webp",
+          "v": true
+        },
+        {
+          "name": "Tropical\r\nRunner Smoothie",
+          "price": "SAR 31",
+          "desc": "Banana, pineapple juice and cream of coconut.",
+          "image": "/brandimg/tgi_fridays/085.webp",
+          "v": true
+        },
+        {
+          "name": "Gold Medalist",
+          "price": "SAR 31",
+          "desc": "Strawberry, banana, grenadine, cream of coconut and pineapple juice.",
+          "image": "/brandimg/tgi_fridays/086.webp",
+          "v": true
+        },
+        {
+          "name": "Double Berry Mojito Shaker",
+          "price": "SAR 31",
+          "desc": "Fresh raspberries, cranberry and lime juices. Shaken, not stirred.",
+          "image": "/brandimg/tgi_fridays/087.webp",
+          "v": true
+        },
+        {
+          "name": "Caribbean Cooler",
+          "price": "SAR 29",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/088.webp",
+          "v": true
+        },
+        {
+          "name": "Basil Peach Cooler",
+          "price": "SAR 29",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/090.webp",
+          "v": true
+        },
+        {
+          "name": "Frozen Margarita",
+          "price": "SAR 29",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/091.webp",
+          "v": true
+        },
+        {
+          "name": "Strawberry\r\nLemonade Slush",
+          "price": "SAR 29",
+          "desc": "Refreshing blend of puréed strawberries and fresh lemon.",
+          "image": "/brandimg/tgi_fridays/092.webp",
+          "v": true
+        },
+        {
+          "name": "Milkshakes",
+          "price": "SAR 29",
+          "desc": "Cookies & Cream, Banana, Strawberry, Vanilla and Chocolate.",
+          "image": "/brandimg/tgi_fridays/093.webp",
+          "v": true
+        },
+        {
+          "name": "Orange Juice",
+          "price": "SAR 26",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/094.webp",
+          "v": true
+        },
+        {
+          "name": "Iced Tea",
+          "price": "SAR 19",
+          "desc": "choice of Lemon, peach",
+          "image": "/brandimg/tgi_fridays/095.webp",
+          "v": true
+        },
+        {
+          "name": "c",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/096.webp",
+          "v": false
+        },
+        {
+          "name": "Sparkling Water",
+          "price": "SAR 17",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/097.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Hot Drinks",
+      "items": [
+        {
+          "name": "American Coffee",
+          "price": "SAR 17",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/098.webp",
+          "v": true
+        },
+        {
+          "name": "Hot Tea",
+          "price": "SAR 14",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/099.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Soft Drinks",
+      "items": [
+        {
+          "name": "7 Up® ∙ Pepsi® ∙ Diet Pepsi® ∙ Mirinda",
+          "price": "SAR 19",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/100.webp",
+          "v": true
+        },
+        {
+          "name": "Cherry Pepsi® ∙ Vanilla Pepsi®",
+          "price": "SAR 24",
+          "desc": "",
+          "image": "/brandimg/tgi_fridays/101.webp",
+          "v": true
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "name": "TGI Fridays Saudi Arabia",
+      "address": "Restaurants across Saudi Arabia",
+      "hours": "See tgifridaysme.com for local hours"
+    }
+  ],
+  "about": {
+    "title": "The Fridays story",
+    "body": "A New York City perfume salesman named Alan Stillman opened the first TGI Fridays at First Ave. & 63rd St. in New York City. First year revenue was $1,000,000."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu names, prices (SAR, VAT-inclusive per the site), photos",
+        "url": "https://menus.tgifridaysme.com/ksa"
+      },
+      {
+        "what": "logo",
+        "url": "https://tgifridaysme.com/wp-content/themes/tgifridays-theme/assets/images/logo-tgifridays.png"
+      },
+      {
+        "what": "colours, from computed styles in the live site stylesheet: brand red #dc022f (banner buttons, nav hover/active), secondary #ed191d (form and rewards buttons)",
+        "url": "https://tgifridaysme.com/wp-content/themes/tgifridays-theme/assets/css/main.css"
+      },
+      {
+        "what": "fonts: Barlow Condensed, served from the site's own font directory",
+        "url": "https://tgifridaysme.com/wp-content/bcf-fonts/"
+      },
+      {
+        "what": "nav labels with their live URLs: Menu /menu/, Rewards /rewards-app/, Promotions /everyday-value/, Events /events/, Store Locator /store-locator/, Our story /about-us/, Contact Us /contact-us/, Reservations /book-table-uae/",
+        "url": "https://tgifridaysme.com/"
+      },
+      {
+        "what": "hero image and hero heading (Find Your Fridays tile)",
+        "url": "https://tgifridaysme.com/"
+      },
+      {
+        "what": "about story text",
+        "url": "https://tgifridaysme.com/about-us/"
+      },
+      {
+        "what": "site face is Barlow Condensed (OFL) for headings and body, per tgifridaysme.com theme CSS; Barlow-Condensed-400/700 shipped",
+        "url": "https://tgifridaysme.com/"
+      }
+    ],
+    "missing": []
+  }
+}

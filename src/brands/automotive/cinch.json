@@ -1,0 +1,211 @@
+{
+  "id": "cinch",
+  "domain": "automotive",
+  "name": "cinch",
+  "country": "United Kingdom",
+  "site": "https://www.cinch.co.uk/",
+  "blurb": "British online used-car retailer",
+  "currency": "GBP",
+  "verified": "yes",
+  "note": "All 12 listings with real names, GBP prices, specs and photos captured from cinch.co.uk body-type search pages (__NEXT_DATA__ vehicleListings, server-rendered, declared ForgeBot UA) on 2026-12-01; photos are cinch's own studio shots from eu.cdn.autosonshow.tv with the site's uniform corner watermark; logo is cinch's own inline header SVG with its brand purple fill; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#f6f5f8",
+    "ink": "#311b77",
+    "mute": "#6b6480",
+    "line": "#e5e2ee",
+    "card": "#ffffff",
+    "accent": "#8c32be",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#311b77",
+    "heroBg": "#311b77",
+    "heroInk": "#ffffff",
+    "deal": "#8c32be",
+    "stock": "#1e7e34",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Buenos Aires",
+    "fontFallback": "Figtree, Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "text": "cinch",
+    "image": "/brandlogos/cinch.svg"
+  },
+  "hero": {
+    "headline": "Cars without the faff",
+    "sub": "Quality checked used cars delivered to your door, with a 14-day money back guarantee.",
+    "cta": "Shop now",
+    "cta2": "About cinch"
+  },
+  "promo": "Free home delivery",
+  "departments": [
+    {
+      "title": "Hatchbacks",
+      "products": [
+        {
+          "name": "Peugeot 208 1.2 PureTech 82 Active 5dr",
+          "price": "£4,400",
+          "desc": "2019 · 84,670 Miles · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cinch/hatch1.webp",
+          "url": "https://www.cinch.co.uk/used-cars/peugeot/208/details/33d8f428-fe1d-449a-995a-87437da8bb25"
+        },
+        {
+          "name": "Suzuki Celerio 1.0 SZ4 5dr",
+          "price": "£4,900",
+          "desc": "2018 · 54,532 Miles · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cinch/hatch2.webp",
+          "url": "https://www.cinch.co.uk/used-cars/suzuki/celerio/details/2f6b84f6-d1ad-4a2b-85ae-8262b027103e"
+        },
+        {
+          "name": "Hyundai i10 1.0 SE 5dr",
+          "price": "£4,900",
+          "desc": "2017 · 84,000 Miles · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cinch/hatch3.webp",
+          "url": "https://www.cinch.co.uk/used-cars/hyundai/i10/details/b59f3b72-cb51-40e9-be76-700618cc1ead"
+        },
+        {
+          "name": "Vauxhall Corsa 1.4 SRi Vx-line 5dr",
+          "price": "£4,900",
+          "desc": "2017 · 80,831 Miles · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cinch/hatch4.webp",
+          "url": "https://www.cinch.co.uk/used-cars/vauxhall/corsa/details/7e0dcc4b-e6b6-404e-af55-1b7ec5d9902f"
+        }
+      ],
+      "icon": "car"
+    },
+    {
+      "title": "SUVs",
+      "products": [
+        {
+          "name": "Vauxhall Mokka X 1.4T ecoTEC Elite Nav 5dr",
+          "price": "£5,600",
+          "desc": "2019 · 82,063 Miles · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cinch/suvs1.webp",
+          "url": "https://www.cinch.co.uk/used-cars/vauxhall/mokka-x/details/9b999358-0fec-4b83-9b44-94ca31dd23e4"
+        },
+        {
+          "name": "Citroen C3 Aircross 1.2 PureTech Flair 5dr",
+          "price": "£5,900",
+          "desc": "2019 · 76,611 Miles · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cinch/suvs2.webp",
+          "url": "https://www.cinch.co.uk/used-cars/citroen/c3-aircross/details/284ab9ac-65e6-4c5b-a221-b2b288198a6b"
+        },
+        {
+          "name": "Renault Captur 1.5 dCi 90 Dynamique Nav 5dr",
+          "price": "£5,900",
+          "desc": "2018 · 79,055 Miles · Diesel · Manual",
+          "v": true,
+          "image": "/brandimg/cinch/suvs3.webp",
+          "url": "https://www.cinch.co.uk/used-cars/renault/captur/details/5b457dab-3448-4f9e-a5e9-540dfb656225"
+        },
+        {
+          "name": "Vauxhall Crossland X 1.2T [130] Elite Nav 5dr [Start Stop]",
+          "price": "£6,200",
+          "desc": "2018 · 64,894 Miles · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cinch/suvs4.webp",
+          "url": "https://www.cinch.co.uk/used-cars/vauxhall/crossland-x/details/3237e285-e54c-4eb5-8298-0c088b1461b7"
+        }
+      ],
+      "icon": "box"
+    },
+    {
+      "title": "Estates",
+      "products": [
+        {
+          "name": "Vauxhall Astra 1.6 CDTi 16V 136 Elite Nav 5dr",
+          "price": "£5,700",
+          "desc": "2017 · 84,258 Miles · Diesel · Manual",
+          "v": true,
+          "image": "/brandimg/cinch/estat1.webp",
+          "url": "https://www.cinch.co.uk/used-cars/vauxhall/astra/details/30793b19-7063-46d7-bda3-7263929d3c22"
+        },
+        {
+          "name": "Ford Focus 1.5 EcoBlue 120 Zetec 5dr",
+          "price": "£6,900",
+          "desc": "2019 · 86,061 Miles · Diesel · Manual",
+          "v": true,
+          "image": "/brandimg/cinch/estat2.webp",
+          "url": "https://www.cinch.co.uk/used-cars/ford/focus/details/35492246-55fa-4662-81a2-34883ab79b82"
+        },
+        {
+          "name": "Peugeot 308 1.2 PureTech 110 Active 5dr",
+          "price": "£7,000",
+          "desc": "2018 · 48,257 Miles · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cinch/estat3.webp",
+          "url": "https://www.cinch.co.uk/used-cars/peugeot/308/details/f23387c6-76be-4c3d-a4a1-8c684dde0616"
+        },
+        {
+          "name": "Vauxhall Insignia 1.5T SRi Vx-line Nav 5dr",
+          "price": "£7,100",
+          "desc": "2018 · 88,144 Miles · Petrol · Manual",
+          "v": true,
+          "image": "/brandimg/cinch/estat4.webp",
+          "url": "https://www.cinch.co.uk/used-cars/vauxhall/insignia/details/6197f924-528b-48af-9930-20e7a4523222"
+        }
+      ],
+      "icon": "package"
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "London",
+      "Manchester",
+      "Birmingham",
+      "Leeds"
+    ]
+  },
+  "stores": [
+    {
+      "name": "cinch (Constellation Automotive Group)",
+      "address": "Farnham, Surrey, United Kingdom",
+      "detail": "Launched 2020; part of Constellation Automotive Group"
+    }
+  ],
+  "about": {
+    "title": "About cinch",
+    "body": "cinch is a British online used-car retailer launched in 2020 and part of Constellation Automotive Group, the company behind BCA and WeBuyAnyCar. It sells inspected used cars online with home delivery across the UK."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Listings, GBP prices, specs and photos: hatchbacks",
+        "url": "https://www.cinch.co.uk/used-cars"
+      },
+      {
+        "what": "Listings, GBP prices, specs and photos: SUVs",
+        "url": "https://www.cinch.co.uk/used-cars/suv-body-type"
+      },
+      {
+        "what": "Listings, GBP prices, specs and photos: estates",
+        "url": "https://www.cinch.co.uk/used-cars/estate-body-type"
+      },
+      {
+        "what": "Logo (own inline header SVG)",
+        "url": "https://www.cinch.co.uk/"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Cinch_(company)"
+      }
+    ],
+    "missing": [
+      "Font: Buenos Aires is the site's proprietary typeface, so no files are shipped; Figtree is the closest open match, next in the font stack."
+    ]
+  },
+  "nav": [
+    {
+      "label": "Used cars",
+      "go": "shop"
+    }
+  ]
+}

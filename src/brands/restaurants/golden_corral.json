@@ -1,0 +1,656 @@
+{
+ "id": "golden_corral",
+ "domain": "restaurants",
+ "name": "Golden Corral",
+ "country": "US",
+ "site": "https://goldencorral.com/",
+ "blurb": "Golden Corral: American buffet chain - endless buffet plus plated meals.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://fastfoodmenuprices.com/golden-corral-menu-prices/ (2020-02-05), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#c8102e",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#fbedee",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "GOLDEN CORRAL"
+ },
+ "hero": {
+  "headline": "American buffet chain - endless buffet plus plated meals",
+  "sub": "Prices from a 2026 menu capture; they vary by location.",
+  "cta": "Order now",
+  "cta2": "Find a location"
+ },
+ "categories": [
+  {
+   "title": "How Golden Corral Compares",
+   "items": [
+    {
+     "name": "Chuck A Rama",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Luby's",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shoney's Buffet",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Golden Corral",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Grilled Chicken Tenders & Golden Delicious Shrimp",
+   "items": [
+    {
+     "name": "Grilled Chicken Tenders 3 Grilled Chicken Tenders with a choice of sauce, 2 sides, yeast roll, honey butter, and cookies.Available after 4 PM.",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Golden Delicious Shrimp 8 Golden Delicious Shrimp with a choice of sauce, 2 sides, yeast roll, honey butter, and cookies.Available after 4 PM.",
+     "price": "$12.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Tenders & Golden Delicious Shrimp A classic combination of 2 Grilled Chicken Tenders, 4 Golden Delicious Shrimp with a choice of sauce, 2 sides, yeast roll, honey butter, and cookies.Available after 4 PM.",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Chicken Meal Crispy fried, southern style, and irresistible, choice of 2 sides, yeast roll, honey butter, and cookies.Available after 4 PM.",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Chicken A La Carte Crispy fried, southern style and irresistible. Sold by the piece.",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hand-Breaded Chicken Tenders 3 hand-breaded Chicken Tenders with 2 sides, yeast roll, honey butter, cookies & dipping sauce.Available after 4 PM.",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Individual Meals",
+   "items": [
+    {
+     "name": "Fried Chicken Crispy fried, southern style, and irresistible.",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Meatloaf Grandma's recipe made daily with a delectable mix of ground beef and pork.",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pot Roast Slow-cooked overnight for awesome tenderness. Served on a bed of potatoes, carrots, onions, celery, and gravy.",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bourbon Street Chicken This Golden Corral favorite is marinated for 12 hours in a sweet & savory sauce and served on a bed of whole rice.",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Fish Flaky and fried to golden perfection. Includes a small side of fries and hush puppies.",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Combo Meals Options",
+   "items": [
+    {
+     "name": "Pot Roast Slow-cooked overnight for awesome tenderness. Served on a bed of potatoes, carrots, onions, celery, and gravy.",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bourbon Street Chicken This Golden Corral favorite is marinated for 12 hours in a sweet & savory sauce and served on a bed of whole rice.",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kids Meals",
+   "items": [
+    {
+     "name": "Chicken Tenders 2 crispy tenders, fries, and choice of dipping sauce",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Cheese Grilled Cheese with fries.",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Chicken Crispy fried, southern style and irresistible. Sold by the piece.",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Family Meals",
+   "items": [
+    {
+     "name": "Bourbon Street Chicken Marinated for 12 hours in a sweet & savory sauce and served on a bed of rice.",
+     "price": "$24.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Chicken Crispy fried, southern style and irresistible.",
+     "price": "$38.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Fish Flaky and fried to golden perfection. Includes a small side of fries and hush puppies.",
+     "price": "$35.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Meatloaf Grandma's recipe made daily with a delectable mix of ground beef and pork.",
+     "price": "$35.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pot Roast Slow cooked overnight for awesome tenderness. Served on a bed of potatoes, carrots, onions, celery and gravy.",
+     "price": "$46.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Famous Fried Chicken",
+   "items": [
+    {
+     "name": "8 Piece Whole Bird Box 2 breasts, 2 drumsticks, 2 thighs, and 2 wings served with 4 fluffy biscuits or yeast rolls.",
+     "price": "$18.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "20 Piece Crowd Pleaser 4 breasts, 6 drumsticks, 6 thighs, and 4 wings served with 10 fluffy biscuits or yeast rolls.",
+     "price": "$38.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "12 Piece Family Box 3 breasts, 3 drumsticks, 3 thighs, and 3 wings served with 6 fluffy biscuits or yeast rolls.",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "6 Piece Fun Box 1 breast, 2 drumsticks, 2 thighs, 1 wing",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Pizza",
+   "items": [
+    {
+     "name": "Cheese Pizza Hot and delicious cheese pizza made with our special tomato sauce and a generous topping of classic Italian mozzarella cheese.",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pepperoni Pizza Our classic cheese pizza topped with a generous helping of pepperoni.",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Signature Salads",
+   "items": [
+    {
+     "name": "Cobb Salad A classic with blue cheese crumbles, ham, cherry tomatoes, cucumbers, and hard boiled egg. Served with your choice of dressing.",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garden Salad Romaine, iceberg, and tender spring mix topped with cherry tomatoes, cucumbers, and croutons. Served with your choice of dressing.",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Caesar Salad Romaine lettuce, parmesan, croutons and tender chicken strips.",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sides",
+   "items": [
+    {
+     "name": "Mashed Potatoes & Gravy Creamy Mashed Potatoes with a side of brown gravy.",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Macaroni & Cheese",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Red Bliss Potatoes",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baked Potato Baked Potato topped with sour cream, cheese and margarine.",
+     "price": "$2.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baked Beans",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seafood Salad",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buttered Corn",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Green Beans",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasoned Pinto Beans",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steamed Broccoli",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steamed Carrots",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "White Rice",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Banana Pudding",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bread Pudding",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Brownie Bites Freshly made Chocolate Brownies. Choice of single serving, half pan, or whole pan.",
+     "price": "$1.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carrot Cake Our famous Carrot Cake topped with cream cheese icing. Available whole, half, or by the slice.",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Cake Available whole, half, or by the slice.",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blueberry Pie No sugar added. Available whole, half, or by the slice.",
+     "price": "$1.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mini Cookies One dozen Chocolate Chip Cookies.",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pecan Pie (Whole Pie)",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pumpkin Pie (Whole Pie)",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carrot Cake (slice)",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Brownie Bites (2 each)",
+     "price": "$1.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Minute Maid® Lemonade",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Fountain Beverages",
+   "items": [
+    {
+     "name": "Fountain Beverage Large 32 oz. To Go Cup",
+     "price": "$3.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Freshly Brewed Sweet Tea (Half Gallon/ Gallon) Freshly brewed Sweet Tea. Choice of Half Gallon or Gallon.",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Freshly Brewed Unsweetened Tea (Half Gallon/ Gallon) Freshly brewed Unsweetened Tea. Choice of Half Gallon or Gallon.",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Minute Maid® Lemonade (Half Gallon/ Gallon) Minute Maid Lemonade",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Catering",
+   "items": [
+    {
+     "name": "Pot Roast (2 roasts) Our pot roast is slow-cooked overnight for awesome tenderness. Served on a bed of potatoes, carrots, onions, celery, and gravy. Serves 10 people.",
+     "price": "$46.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mashed Potatoes Serves 15 people.",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carved Ham Sliced slow-cooked hickory-smoked cured ham. Priced by the pound.",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bourbon Street Chicken This Golden Corral favorite is marinated for 12 hours in a sweet & savory sauce and served on a bed of whole rice. Serves 10 people.",
+     "price": "$38.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Meatloaf Grandma's recipe made daily with a delectable mix of ground beef and pork. Serves 6 people.",
+     "price": "$21.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baked Beans Serves 15 people",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Black-Eyed Peas Serves 15 people.",
+     "price": "$17.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buttered Corn Serves 15 people.",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coleslaw Serves 15 people.",
+     "price": "$10.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Green Beans Serves 15 people.",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Macaroni & Cheese Serves 15 people.",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Gravy Choice of beef-based brown gravy or fresh poultry seasoned gravy. Served in a 24 oz. bowl.",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Red Bliss Potatoes Serves 15 people.",
+     "price": "$17.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seafood Salad Serves 15 people.",
+     "price": "$34.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasoned Pinto Beans Serves 15 people.",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steamed Broccoli Serves 15 people.",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steamed Carrots Serves 15 people.",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sweet Potato Casserole Serves 15 people.",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Potato Salad Creamy with bite-size potatoes and just the right spice combination.",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steamed Cabbage",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "White Rice",
+     "price": "$24.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Locations",
+   "address": "See the brand site for restaurants and local prices",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Golden Corral is a US restaurant chain. Prices below come from a 2026 menu-price capture (July 2026) and can vary by location."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (July 2026)",
+    "url": "https://fastfoodmenuprices.com/golden-corral-menu-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://goldencorral.com/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/golden-corral-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/golden-corral-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/golden-corral-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/golden-corral-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/golden-corral-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/golden-corral-menu-prices/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (neutral palette used)",
+   "official price list",
+   "buffet price (varies by day and location)"
+  ]
+ }
+}

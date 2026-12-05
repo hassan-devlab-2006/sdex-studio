@@ -1,0 +1,986 @@
+{
+  "id": "nehnutelnosti",
+  "family": "mobility",
+  "domain": "homes",
+  "mode": "classified",
+  "name": "Nehnutelnosti.sk",
+  "country": "Slovensko",
+  "site": "https://www.nehnutelnosti.sk/",
+  "blurb": "Najlepšia ponuka realít a nehnuteľností, domy, byty, pozemky a iné reality. Reality na predaj, prenájom, kúpa nehnuteľností.",
+  "verified": "partial",
+  "note": "Listings read from public result pages; robots rules respected (no /api, order or map paths). Only listings with a published price and a photo of 720 px or more are shown, titles as posted. Logo is the site's own SVG. Colours and the Work Sans font read from the live site.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#222222",
+    "mute": "#5f6368",
+    "line": "#e5e5e8",
+    "card": "#f5f5f7",
+    "accent": "#e40046",
+    "accentFg": "#ffffff",
+    "linkInk": "#e40046",
+    "navBg": "#ffffff",
+    "navInk": "#2d2926",
+    "heroBg": "#f5f5f7",
+    "heroInk": "#222222",
+    "radius": "8px",
+    "font": "Work Sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "Work Sans, Arial, sans-serif",
+    "fontFiles": [
+      {
+        "family": "Work Sans",
+        "weight": "400",
+        "file": "/brandfonts/nehnutelnosti/Work-Sans-var.woff2"
+      },
+      {
+        "family": "Work Sans",
+        "weight": "600",
+        "file": "/brandfonts/nehnutelnosti/Work-Sans-var.woff2"
+      },
+      {
+        "family": "Work Sans",
+        "weight": "700",
+        "file": "/brandfonts/nehnutelnosti/Work-Sans-var.woff2"
+      }
+    ]
+  },
+  "logo": {
+    "text": "Nehnuteľnosti.sk",
+    "image": "/brandlogos/nehnutelnosti.svg"
+  },
+  "nav": [
+    {
+      "label": "Realitné kancelárie",
+      "go": "about"
+    }
+  ],
+  "hero": {
+    "headline": "Vybrať správne je kľúčové",
+    "sub": "Najlepšia ponuka realít a nehnuteľností, domy, byty, pozemky a iné reality. Reality na predaj, prenájom, kúpa nehnuteľností.",
+    "cta": "Hľadať",
+    "cta2": "Kontakt"
+  },
+  "search": {
+    "title": "Kde",
+    "cta": "Hľadať",
+    "chipsLabel": "Typ"
+  },
+  "filters": [],
+  "departments": [
+    {
+      "title": "Byty na predaj",
+      "sub": "Slovensko",
+      "items": [
+        {
+          "name": "2-izbový apartmán s balkónom a výhľadom na jazero | Tilia Resort Orava",
+          "sub": "Apartmán",
+          "price": "299 000 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Apartmán"
+            },
+            {
+              "label": "Plocha",
+              "value": "41,37 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/01-00.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/01-00.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Nadštandardne zariadený 3- izbový byt so saunou po kompletnej rekonštrukcii v Šali",
+          "sub": "3 izbový byt",
+          "price": "165 000 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "3 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "73,03 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/02-02.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/02-02.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "MEDENÁ – 3i BYT po REKONŠTRUKCII s LOGGIOU a BALKÓNOM v TEHLOVOM DOME blízko PEŠEJ ZÓNY",
+          "sub": "3 izbový byt",
+          "price": "405 900 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "3 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "71,84 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/03-08.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/03-08.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Novozrekonštruovaný 3-izbový byt pri OC Saratov a električke",
+          "sub": "3 izbový byt",
+          "price": "269 900 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "3 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "70 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/04-09.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/04-09.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "NOVINKA * Príjemný 2i byt po rekonštrukcií s loggiou a klimatizáciou na Svätoplukovej ul.",
+          "sub": "2 izbový byt",
+          "price": "179 990 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "2 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "53,21 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/05-10.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/05-10.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Na predaj 3-izb. byt s lodžiou po kompl. rekonštrukcii, zariadený",
+          "sub": "3 izbový byt",
+          "price": "289 900 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "3 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "73,99 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/06-11.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/06-11.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "MODERNÝ 3i BYT ( 87 M2 ), 2 X LOGGIA, VÝHĽAD, 2 X KLÍMA, Osuského ulica, Petržalka",
+          "sub": "3 izbový byt",
+          "price": "259 900 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "3 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "86,95 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/07-12.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/07-12.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "3-izbový mezonetový apartmán - Donovaly",
+          "sub": "Apartmán",
+          "price": "249 900 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Apartmán"
+            },
+            {
+              "label": "Plocha",
+              "value": "103 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/08-14.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/08-14.webp"
+          ],
+          "tags": [],
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Domy na predaj",
+      "sub": "Slovensko",
+      "items": [
+        {
+          "name": "NOVOSTAVBA 3-IZB. DOM S POZEMKOM 473 m² A 2× PARKOVANÍM V CENE – SEREĎ -SKOLAUDOVANÉ!",
+          "sub": "Rodinný dom",
+          "price": "198 000 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Rodinný dom"
+            },
+            {
+              "label": "Plocha",
+              "value": "77 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/101-00.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/101-00.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "5i novostavba v slepej uličke pri Malodunajskej cyklotrase",
+          "sub": "Rodinný dom",
+          "price": "449 000 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Rodinný dom"
+            },
+            {
+              "label": "Plocha",
+              "value": "110,62 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/102-01.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/102-01.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Dizajnový 5-izbový rodinný dom vo výnimočnom prostredí",
+          "sub": "Rodinný dom",
+          "price": "649 500 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Rodinný dom"
+            },
+            {
+              "label": "Plocha",
+              "value": "226,27 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/103-02.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/103-02.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Reality & Bývanie I Bungalov Beňovského - dizajnový dom s pekným pozemkom",
+          "sub": "Rodinný dom",
+          "price": "389 000 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Rodinný dom"
+            },
+            {
+              "label": "Plocha",
+              "value": "110 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/104-06.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/104-06.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Novostavba, 4-izbový dom v novej lokalite, Suchá nad Parnou",
+          "sub": "Rodinný dom",
+          "price": "319 000 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Rodinný dom"
+            },
+            {
+              "label": "Plocha",
+              "value": "131 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/105-10.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/105-10.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Na predaj rodinný dom – veľkolepá rezidencia Nitra, Zobor",
+          "sub": "Rodinný dom",
+          "price": "1 500 000 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Rodinný dom"
+            },
+            {
+              "label": "Plocha",
+              "value": "784 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/106-15.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/106-15.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Moderná dizajnová vila pri jazere a golfovom rezorte",
+          "sub": "Rodinný dom",
+          "price": "519 000 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Rodinný dom"
+            },
+            {
+              "label": "Plocha",
+              "value": "135 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/107-16.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/107-16.webp"
+          ],
+          "tags": [],
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Byty na prenájom",
+      "sub": "Slovensko",
+      "items": [
+        {
+          "name": "NEO | PRENÁJOM | kompletne zariadený 2 - izbový byt s balkónom - CUKROVAR, TRNAVA",
+          "sub": "2 izbový byt",
+          "price": "780 €",
+          "per": "/ mesiac",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "2 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "40,5 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/201-00.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/201-00.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Nový moderný 2-izbový byt v novostavbe",
+          "sub": "2 izbový byt",
+          "price": "600 €",
+          "per": "/ mesiac",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "2 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "57 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/202-01.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/202-01.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Klimatizovaný, zariadený a kompletne vybavený byt, lodžia, sklad",
+          "sub": "1 izbový byt",
+          "price": "590 €",
+          "per": "/ mesiac",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "1 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "27 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/203-03.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/203-03.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "3-izb. byt v novostavbe | Klíma | Parking | Kobka",
+          "sub": "3 izbový byt",
+          "price": "950 €",
+          "per": "/ mesiac",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "3 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "80,19 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/204-07.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/204-07.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Na prenájom: Zariadený 1,5-izbový byt s bezbariérovým prístupom",
+          "sub": "1 izbový byt",
+          "price": "620 €",
+          "per": "/ mesiac",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "1 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "35,25 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/205-08.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/205-08.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Priestranný slnečný štvorizbový byt v projekte Platan",
+          "sub": "4 izbový byt",
+          "price": "1 260 €",
+          "per": "/ mesiac",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "4 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "99,3 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/206-09.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/206-09.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Šarmantný 1 iz. byt v rodinnom dome na Kremnickej ulici v Petržalke.",
+          "sub": "1 izbový byt",
+          "price": "450 €",
+          "per": "/ mesiac",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "1 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "17 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/207-15.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/207-15.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "EXKLUZÍVNY PRENÁJOM | Priestranný 3 + 1 - izbový byt, 80 m² | Dohnányho ulica, Bratislava",
+          "sub": "4 izbový byt",
+          "price": "1 300 €",
+          "per": "/ mesiac",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "4 izbový byt"
+            },
+            {
+              "label": "Plocha",
+              "value": "80 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/208-16.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/208-16.webp"
+          ],
+          "tags": [],
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Pozemky na predaj",
+      "sub": "Slovensko",
+      "items": [
+        {
+          "name": "Exkluzívny stavebný pozemok v slepej ulici - iba 15 min. od Bratislavy (Chorvatsky Grob)",
+          "sub": "Pozemok pre rodinné domy",
+          "price": "285 390 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Pozemok pre rodinné domy"
+            },
+            {
+              "label": "Plocha",
+              "value": "1057 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/301-03.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/301-03.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Stavebný pozemok 501 m² – Michal na Ostrove – Kolónia",
+          "sub": "Pozemok pre rodinné domy",
+          "price": "90 000 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Pozemok pre rodinné domy"
+            },
+            {
+              "label": "Plocha",
+              "value": "501 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/302-04.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/302-04.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Na predaj veľkorysý stavebný pozemok (1104 m²) – Lužianky",
+          "sub": "Pozemok pre rodinné domy",
+          "price": "119 500 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Pozemok pre rodinné domy"
+            },
+            {
+              "label": "Plocha",
+              "value": "1104 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/303-05.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/303-05.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "NA PREDAJ - Perspektívne stavebné pozemky na výstavbu rodinných domov Petrovany",
+          "sub": "Pozemok pre rodinné domy",
+          "price": "39 900 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Pozemok pre rodinné domy"
+            },
+            {
+              "label": "Plocha",
+              "value": "1000 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/304-08.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/304-08.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Stavebný pozemok s rozlohou 656 m² v obci Borinka.",
+          "sub": "Pozemok pre rodinné domy",
+          "price": "158 900 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Pozemok pre rodinné domy"
+            },
+            {
+              "label": "Plocha",
+              "value": "656 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/305-10.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/305-10.webp"
+          ],
+          "tags": [],
+          "v": true
+        },
+        {
+          "name": "Lukratívny investičný pozemok s vypracovaným projektom polyfunkčného objektu",
+          "sub": "Komerčná zóna",
+          "price": "1 000 000 €",
+          "per": "",
+          "desc": "",
+          "specs": [
+            {
+              "label": "Typ",
+              "value": "Komerčná zóna"
+            },
+            {
+              "label": "Plocha",
+              "value": "2935 m²"
+            }
+          ],
+          "image": "/brandimg/nehnutelnosti/306-11.webp",
+          "images": [
+            "/brandimg/nehnutelnosti/306-11.webp"
+          ],
+          "tags": [],
+          "v": true
+        }
+      ]
+    }
+  ],
+  "services": {
+    "title": "",
+    "items": []
+  },
+  "places": {
+    "title": "",
+    "items": []
+  },
+  "faq": {
+    "title": "Pomoc",
+    "items": []
+  },
+  "enquiry": {
+    "title": "Kontakt",
+    "sub": "Napíšte inzerentovi.",
+    "cta": "Odoslať",
+    "fields": [
+      {
+        "label": "Meno",
+        "placeholder": "Meno",
+        "bind": "enq-name"
+      },
+      {
+        "label": "E-mail",
+        "placeholder": "E-mail",
+        "bind": "enq-email"
+      },
+      {
+        "label": "Správa",
+        "placeholder": "Správa",
+        "bind": "enq-msg"
+      }
+    ],
+    "note": ""
+  },
+  "done": {
+    "title": "Správa odoslaná",
+    "sub": "Inzerent sa vám ozve."
+  },
+  "about": {
+    "title": "Nehnutelnosti.sk",
+    "body": "Najlepšia ponuka realít a nehnuteľností, domy, byty, pozemky a iné reality. Reality na predaj, prenájom, kúpa nehnuteľností.",
+    "points": []
+  },
+  "labels": {
+    "noun": "inzerát",
+    "saveCta": "Obľúbené",
+    "savedCta": "V obľúbených",
+    "enquireCta": "Kontakt",
+    "savedTitle": "Obľúbené",
+    "emptySaved": "Nemáte žiadne obľúbené inzeráty.",
+    "photoFit": "contain",
+    "browseTitle": "Ponuka",
+    "specsTitle": "Parametre",
+    "descTitle": "Popis",
+    "ui": {
+      "view": "Zobraziť",
+      "seeAll": "Zobraziť všetko",
+      "aboutMore": "O nás",
+      "signIn": "Prihlásiť sa",
+      "signInOff": "Prihlásenie je vypnuté.",
+      "backHome": "Domov",
+      "home": "Domov",
+      "reviewSaved": "Obľúbené",
+      "filter": "Filter",
+      "clear": "Zrušiť",
+      "moreIn": "Ďalšie: ",
+      "keepBrowsing": "Pokračovať v prehliadaní",
+      "email": "E-mail",
+      "password": "Heslo",
+      "total": "Spolu"
+    }
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "homepage, hero h1, meta description, logo SVG, computed styles, Work Sans font",
+        "url": "https://www.nehnutelnosti.sk/"
+      },
+      {
+        "what": "Byty na predaj result page",
+        "url": "https://www.nehnutelnosti.sk/vysledky/byty/predaj/"
+      },
+      {
+        "what": "Domy na predaj result page",
+        "url": "https://www.nehnutelnosti.sk/vysledky/domy/predaj/"
+      },
+      {
+        "what": "Byty na prenájom result page",
+        "url": "https://www.nehnutelnosti.sk/vysledky/byty/prenajom/"
+      },
+      {
+        "what": "Pozemky na predaj result page",
+        "url": "https://www.nehnutelnosti.sk/vysledky/pozemky/predaj/"
+      },
+      {
+        "what": "listing: 2-izbový apartmán s balkónom a výhľadom na jazero | Tilia Resort Orava",
+        "url": "https://www.nehnutelnosti.sk/detail/JuvsKk_ZRIS/apartman-pri-jazere-tilia-resort-orava-zariadeny-s-najmom-do-2030"
+      },
+      {
+        "what": "listing: Nadštandardne zariadený 3- izbový byt so saunou po kompletnej rekonštrukcii v Šali",
+        "url": "https://www.nehnutelnosti.sk/detail/Ju8w5rLOCBP/nadstandardne-zariadeny-3-izbovy-byt-so-saunou-po-kompletnej-rekonstrukcii-v-sali"
+      },
+      {
+        "what": "listing: MEDENÁ – 3i BYT po REKONŠTRUKCII s LOGGIOU a BALKÓNOM v TEHLOVOM DOME blízko PEŠEJ ZÓNY",
+        "url": "https://www.nehnutelnosti.sk/detail/JuGzqAPkkZ_/medena-3i-byt-po-rekonstrukcii-s-loggiou-a-balkonom-v-tehlovom-dome-blizko-pesej-zony"
+      },
+      {
+        "what": "listing: Novozrekonštruovaný 3-izbový byt pri OC Saratov a električke",
+        "url": "https://www.nehnutelnosti.sk/detail/JuQNNHrRFC_/novozrekonstruovany-3-izbovy-byt-pri-oc-saratov-a-elektricke"
+      },
+      {
+        "what": "listing: NOVINKA * Príjemný 2i byt po rekonštrukcií s loggiou a klimatizáciou na Svätoplukovej ul.",
+        "url": "https://www.nehnutelnosti.sk/detail/JuPMN2-vE6Z/novinka-prijemny-2i-byt-po-rekonstrukcii-s-lodziou-a-klimatizaciou-na-svatoplukovej-ul"
+      },
+      {
+        "what": "listing: Na predaj 3-izb. byt s lodžiou po kompl. rekonštrukcii, zariadený",
+        "url": "https://www.nehnutelnosti.sk/detail/Ju9Oo3QWQfC/nadstandardny-kompletne-zrekonstruovany-3-izb-byt-s-velkou-lodziou"
+      },
+      {
+        "what": "listing: MODERNÝ 3i BYT ( 87 M2 ), 2 X LOGGIA, VÝHĽAD, 2 X KLÍMA, Osuského ulica, Petržalka",
+        "url": "https://www.nehnutelnosti.sk/detail/JulsBWy840-/moderny-3i-byt-87-m2-2-x-loggia-vyhlad-klima-osuskeho-ulica-petrzalka"
+      },
+      {
+        "what": "listing: 3-izbový mezonetový apartmán - Donovaly",
+        "url": "https://www.nehnutelnosti.sk/detail/Ju5hwoI2DpX/3-izbovy-mezonetovy-apartman-donovaly"
+      },
+      {
+        "what": "listing: NOVOSTAVBA 3-IZB. DOM S POZEMKOM 473 m² A 2× PARKOVANÍM V CENE – SEREĎ -SKOLAUDOVANÉ!",
+        "url": "https://www.nehnutelnosti.sk/detail/JuT0gUgi7-y/novostavba-3izb-rd-s-krasnym-pozemkom"
+      },
+      {
+        "what": "listing: 5i novostavba v slepej uličke pri Malodunajskej cyklotrase",
+        "url": "https://www.nehnutelnosti.sk/detail/JuVJc7HZkkV/novostavba-pri-malodunajskej-cyklotrase-v-slepej-a-pokojnej-ulicke"
+      },
+      {
+        "what": "listing: Dizajnový 5-izbový rodinný dom vo výnimočnom prostredí",
+        "url": "https://www.nehnutelnosti.sk/detail/Ju0hcnKkm01/dizajnovy-5-izbovy-rodinny-dom-vo-vynimocnom-prostredi"
+      },
+      {
+        "what": "listing: Reality & Bývanie I Bungalov Beňovského - dizajnový dom s pekným pozemkom",
+        "url": "https://www.nehnutelnosti.sk/detail/JusKdYhjqgL/reality-and-byvanie-i-bungalov-benovskeho-dizajnovy-dom-s-peknym-pozemkom"
+      },
+      {
+        "what": "listing: Novostavba, 4-izbový dom v novej lokalite, Suchá nad Parnou",
+        "url": "https://www.nehnutelnosti.sk/detail/Jua3Tjs5CIi/novostavba-4-izboveho-domu-v-novej-lokalite-sucha-nad-parnou"
+      },
+      {
+        "what": "listing: Na predaj rodinný dom – veľkolepá rezidencia Nitra, Zobor",
+        "url": "https://www.nehnutelnosti.sk/detail/JuBFtdA6kFy/na-predaj-rodinny-dom-velkolepa-rezidencia-nitra-zobor"
+      },
+      {
+        "what": "listing: Moderná dizajnová vila pri jazere a golfovom rezorte",
+        "url": "https://www.nehnutelnosti.sk/detail/Ju9ic-vCwJq/moderna-dizajnova-vila-pri-jazere-a-golfovom-rezorte"
+      },
+      {
+        "what": "listing: NEO | PRENÁJOM | kompletne zariadený 2 - izbový byt s balkónom - CUKROVAR, TRNAVA",
+        "url": "https://www.nehnutelnosti.sk/detail/Ju3AwIE6ORI/neo-prenajom-kompletne-zariadeny-2-izbovy-byt-s-balkonom-cukrovar-trnava"
+      },
+      {
+        "what": "listing: Nový moderný 2-izbový byt v novostavbe",
+        "url": "https://www.nehnutelnosti.sk/detail/Juzdt_r_VE8/novy-moderny-2-izbovy-byt-v-novostavbe"
+      },
+      {
+        "what": "listing: Klimatizovaný, zariadený a kompletne vybavený byt, lodžia, sklad",
+        "url": "https://www.nehnutelnosti.sk/detail/JugBS-EXXVJ/klimatizovany-kompletne-vybaveny-byt-s-parkovanim"
+      },
+      {
+        "what": "listing: 3-izb. byt v novostavbe | Klíma | Parking | Kobka",
+        "url": "https://www.nehnutelnosti.sk/detail/JukuefuMfgB/novostavba-3-izb-byt-klima-parking-kobka"
+      },
+      {
+        "what": "listing: Na prenájom: Zariadený 1,5-izbový byt s bezbariérovým prístupom",
+        "url": "https://www.nehnutelnosti.sk/detail/JuRUn2Xgd2h/na-prenajom-zariadeny-15-izbovy-byt-s-bezbarierovym-pristupom"
+      },
+      {
+        "what": "listing: Priestranný slnečný štvorizbový byt v projekte Platan",
+        "url": "https://www.nehnutelnosti.sk/detail/JuDLyO5haNi/priestranny-slnecny-stvorizbovy-byt"
+      },
+      {
+        "what": "listing: Šarmantný 1 iz. byt v rodinnom dome na Kremnickej ulici v Petržalke.",
+        "url": "https://www.nehnutelnosti.sk/detail/Juwf5AIJfxJ/rezervovany-sarmantny-1-iz-byt-v-rodinnom-dome"
+      },
+      {
+        "what": "listing: EXKLUZÍVNY PRENÁJOM | Priestranný 3 + 1 - izbový byt, 80 m² | Dohnányho ulica, Bratislava",
+        "url": "https://www.nehnutelnosti.sk/detail/JuNHj_u5heq/exkluzivny-prenajom-priestranny-3-1-izbovy-byt-80-m2-dohnanyho-ulica-bratislava"
+      },
+      {
+        "what": "listing: Exkluzívny stavebný pozemok v slepej ulici - iba 15 min. od Bratislavy (Chorvatsky Grob)",
+        "url": "https://www.nehnutelnosti.sk/detail/JuWdIpeQuJb/exkluzivny-stavebny-pozemok-v-slepej-ulici-iba-15-min-od-bratislavy-chorvatsky-grob"
+      },
+      {
+        "what": "listing: Stavebný pozemok 501 m² – Michal na Ostrove – Kolónia",
+        "url": "https://www.nehnutelnosti.sk/detail/JuUjy0_O-u1/exkluzivna-ponuka-stavebne-pozemky-michal-na-ostrove-kolonia"
+      },
+      {
+        "what": "listing: Na predaj veľkorysý stavebný pozemok (1104 m²) – Lužianky",
+        "url": "https://www.nehnutelnosti.sk/detail/JuwFYYmFqOG/na-predaj-velkorysy-stavebny-pozemok-1104-m2-luzianky"
+      },
+      {
+        "what": "listing: NA PREDAJ - Perspektívne stavebné pozemky na výstavbu rodinných domov Petrovany",
+        "url": "https://www.nehnutelnosti.sk/detail/Juf21078PY0/investicny-pozemok-na-predaj"
+      },
+      {
+        "what": "listing: Stavebný pozemok s rozlohou 656 m² v obci Borinka.",
+        "url": "https://www.nehnutelnosti.sk/detail/JuiXliH8lX5/stavebny-pozemok-s-rozlohou-656-m2-v-obci-borinka"
+      },
+      {
+        "what": "listing: Lukratívny investičný pozemok s vypracovaným projektom polyfunkčného objektu",
+        "url": "https://www.nehnutelnosti.sk/detail/JuEM3sEFksa/lukrativny-investicny-pozemok-s-vypracovanym-projektom-polyfunkcneho-objektu"
+      }
+    ],
+    "missing": [
+      "font Work Sans: OFL, shipped as the full variable file (the site serves it as two split subsets; repacked from the Google Fonts release to woff2, glyphs unchanged)",
+      "hero photo: none used",
+      "listing descriptions: left out (they carry phone numbers)",
+      "location: not in the list data, left out",
+      "header labels Magazín, Užitočné info, Pridať inzerát, Prihlásiť sa: no matching screen, hidden (Realitné kancelárie opens the about screen)",
+      "UI words not found on the public pages read (card button, contact form, filter, clear, total, password): plain Slovak used",
+      "hero sub text: the site's meta description, the live hero shows only the h1",
+      "price note: the Tilia Resort Orava listing shows 243 089,43 € bez DPH and 299 000 € s DPH on its page; the VAT-inclusive 299 000 € is shown. Item Pozemok (1 000 000 €) is stated incl. DPH on its page. All 29 pages checked for a second VAT price, no other pair."
+    ]
+  }
+}

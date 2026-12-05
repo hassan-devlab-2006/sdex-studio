@@ -1,0 +1,534 @@
+{
+ "id": "hostelworld",
+ "family": "booking",
+ "kind": "stay",
+ "name": "Hostelworld",
+ "country": "United Kingdom",
+ "site": "https://www.hostelworld.com/",
+ "blurb": "Hostels worldwide: online bookings, ratings and reviews for the best hostels across Europe and beyond.",
+ "verified": "yes",
+ "note": "Property data from hostelworld.com PWA property pages (names, addresses, house rules, facilities, descriptions) and homepage; images from a.hwstatic.com propertyimages. Ratings/prices are client-side only, so price fields are empty.",
+ "theme": {
+  "bg": "#faf7f5",
+  "ink": "#1d1d1b",
+  "mute": "#75716c",
+  "line": "#e8e0da",
+  "card": "#ffffff",
+  "accent": "#f25621",
+  "accentFg": "#ffffff",
+  "navBg": "#1d1d1b",
+  "navInk": "#ffffff",
+  "heroBg": "#ffe9de",
+  "heroInk": "#1d1d1b",
+  "radius": "14px",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Inter, system-ui, sans-serif",
+  "headFont": "Poppins, system-ui, sans-serif",
+  "headWeight": 700
+ },
+ "logo": {
+  "text": "Hostelworld",
+  "image": "/brandlogos/hostelworld.png"
+ },
+ "nav": [
+  {
+   "label": "Hostels",
+   "go": "results"
+  },
+  {
+   "label": "Deals",
+   "go": "offers"
+  },
+  {
+   "label": "Destinations",
+   "go": "places"
+  },
+  {
+   "label": "Sign in",
+   "go": "account"
+  },
+  {
+   "label": "Help",
+   "go": "help"
+  }
+ ],
+ "promo": "Free Cancellation & Flexible Booking available",
+ "hero": {
+  "eyebrow": "Hostelworld",
+  "headline": "Meet your people.",
+  "sub": "Book your bed. Join the chat. Make plans. Hostels worldwide, with online bookings, ratings and reviews.",
+  "cta": "Let's go!",
+  "cta2": "Discover deals",
+  "image": "/brandimg/hostelworld/hero.webp"
+ },
+ "homeSections": [
+  "search",
+  "listings",
+  "story",
+  "offers"
+ ],
+ "labels": {
+  "noun": "hostel",
+  "placeCta": "View hostel",
+  "continueCta": "Continue to booking"
+ },
+ "search": {
+  "title": "Where do you want to go?",
+  "fields": [
+   {
+    "label": "Destination",
+    "placeholder": "London, Paris, Berlin…",
+    "bind": "place"
+   },
+   {
+    "label": "Check-in",
+    "placeholder": "Add date",
+    "bind": "checkin"
+   },
+   {
+    "label": "Nights",
+    "placeholder": "2",
+    "bind": "nights"
+   },
+   {
+    "label": "Guests",
+    "placeholder": "1 guest",
+    "bind": "guests"
+   }
+  ],
+  "places": [
+   "London",
+   "Paris",
+   "Berlin",
+   "Amsterdam",
+   "Barcelona",
+   "Rome"
+  ],
+  "nights": [
+   "1 night",
+   "2 nights",
+   "3 nights",
+   "4 nights"
+  ],
+  "guests": [
+   "1 guest",
+   "2 guests",
+   "3 guests",
+   "4 guests"
+  ],
+  "cta": "Let's go!"
+ },
+ "filters": [
+  {
+   "label": "Free WiFi",
+   "flag": "wifi"
+  },
+  {
+   "label": "Free Breakfast",
+   "flag": "breakfast"
+  },
+  {
+   "label": "Free City Tour",
+   "flag": "tours"
+  }
+ ],
+ "listings": {
+  "title": "Hostels across Europe",
+  "sub": "Six hostels in five cities, bookable on Hostelworld.",
+  "items": [
+   {
+    "id": "astor_victoria",
+    "name": "Astor Victoria",
+    "area": "London",
+    "address": "73 Belgrave Road, Victoria, London, England",
+    "phone": "",
+    "checkIn": "15:00",
+    "checkOut": "10:00",
+    "rating": "",
+    "reviews": "",
+    "price": "",
+    "per": "per night",
+    "tags": [
+     "Free WiFi",
+     "24 Hour Reception",
+     "Luggage Storage"
+    ],
+    "lacks": [
+     "breakfast",
+     "tours"
+    ],
+    "about": "With Victoria Station and Buckingham Palace a few minutes walk away, it is hard to beat to this location! Amazing 24-hour transport links to attractions, parties, airports, coaches (to the rest of the UK/Europe), and almost anywhere! Astor Victoria is the dream place for a base in London.",
+    "policy": "Check-in 15:00 - 23:00, check-out until 10:00. No children; Cards accepted; No curfew.",
+    "images": [
+     "/brandimg/hostelworld/astor_victoria-1.webp",
+     "/brandimg/hostelworld/astor_victoria-2.webp",
+     "/brandimg/hostelworld/astor_victoria-3.webp"
+    ],
+    "image": "/brandimg/hostelworld/astor_victoria-1.webp",
+    "v": true
+   },
+   {
+    "id": "meininger_paris_porte_de",
+    "name": "MEININGER Paris Porte de Vincennes",
+    "area": "Paris",
+    "address": "37 Boulevard Carnot, Paris, Paris, France",
+    "phone": "",
+    "checkIn": "15:00",
+    "checkOut": "11:00",
+    "rating": "",
+    "reviews": "",
+    "price": "",
+    "per": "per night",
+    "tags": [
+     "Free WiFi",
+     "24 Hour Reception",
+     "Luggage Storage"
+    ],
+    "lacks": [
+     "breakfast",
+     "tours"
+    ],
+    "about": "Welcome to MEININGER Hotel Paris Porte de Vincennes – your perfect base to explore the City of Light. Located in the dynamic 12th arrondissement, our hotel offers quick access to iconic Parisian sights like the Louvre, Eiffel Tower, and Notre-Dame, as well as the nearby, charming Bois de Vincennes.",
+    "policy": "Check-in 15:00 - 23:00, check-out until 11:00. Taxes Not Included; No children; No curfew.",
+    "images": [
+     "/brandimg/hostelworld/meininger_paris_porte_de-1.webp",
+     "/brandimg/hostelworld/meininger_paris_porte_de-2.webp",
+     "/brandimg/hostelworld/meininger_paris_porte_de-3.webp"
+    ],
+    "image": "/brandimg/hostelworld/meininger_paris_porte_de-1.webp",
+    "v": true
+   },
+   {
+    "id": "meininger_berlin_east_si",
+    "name": "MEININGER Berlin East Side Gallery",
+    "area": "Berlin",
+    "address": "Am Postbahnhof 4, Berlin, Germany",
+    "phone": "",
+    "checkIn": "15:00",
+    "checkOut": "11:00",
+    "rating": "",
+    "reviews": "",
+    "price": "",
+    "per": "per night",
+    "tags": [
+     "Free WiFi",
+     "24 Hour Reception",
+     "Luggage Storage"
+    ],
+    "lacks": [
+     "breakfast",
+     "tours"
+    ],
+    "about": "Welcome to MEININGER Hotel Berlin East Side Gallery, where urban energy meets vibrant history. Situated directly across from the iconic East Side Gallery, our hotel offers a perfect base to explore Berlin’s rich cultural scene.",
+    "policy": "Check-in 15:00 - 23:00, check-out until 11:00. No children; No curfew; No pets.",
+    "images": [
+     "/brandimg/hostelworld/meininger_berlin_east_si-1.webp",
+     "/brandimg/hostelworld/meininger_berlin_east_si-2.webp",
+     "/brandimg/hostelworld/meininger_berlin_east_si-3.webp"
+    ],
+    "image": "/brandimg/hostelworld/meininger_berlin_east_si-1.webp",
+    "v": true
+   },
+   {
+    "id": "generator_amsterdam",
+    "name": "Generator Amsterdam",
+    "area": "Amsterdam",
+    "address": "Mauritskade 57, Amsterdam, Netherlands",
+    "phone": "",
+    "checkIn": "15:00",
+    "checkOut": "10:00",
+    "rating": "",
+    "reviews": "",
+    "price": "",
+    "per": "per night",
+    "tags": [
+     "Free WiFi",
+     "24 Hour Reception",
+     "Luggage Storage"
+    ],
+    "lacks": [
+     "breakfast",
+     "tours"
+    ],
+    "about": "Generator Amsterdam is a design hotel-hostel located in the heart of the city, overlooking Oosterpark. Guests can choose from shared dorms to private rooms, offering something for everyone.",
+    "policy": "Check-in 15:00 - 23:00, check-out until 10:00. Taxes Not Included; No children; Cards accepted.",
+    "images": [
+     "/brandimg/hostelworld/generator_amsterdam-1.webp",
+     "/brandimg/hostelworld/generator_amsterdam-2.webp",
+     "/brandimg/hostelworld/generator_amsterdam-3.webp"
+    ],
+    "image": "/brandimg/hostelworld/generator_amsterdam-1.webp",
+    "v": true
+   },
+   {
+    "id": "ostello_bello_roma_colos",
+    "name": "Ostello Bello Roma Colosseo",
+    "area": "Rome",
+    "address": "Via Poliziano 75, Rome, Italy",
+    "phone": "",
+    "checkIn": "14:00",
+    "checkOut": "11:00",
+    "rating": "",
+    "reviews": "",
+    "price": "",
+    "per": "per night",
+    "tags": [
+     "Free WiFi",
+     "Free City Tour"
+    ],
+    "lacks": [
+     "breakfast"
+    ],
+    "about": "Located in the heart of Rome, Ostello Bello Roma is the ideal place for a lively, fun and unforgettable stay.",
+    "policy": "Check-in 14:00 - 24:00, check-out until 11:00. Taxes Not Included; No children; No curfew.",
+    "images": [
+     "/brandimg/hostelworld/ostello_bello_roma_colos-1.webp",
+     "/brandimg/hostelworld/ostello_bello_roma_colos-2.webp",
+     "/brandimg/hostelworld/ostello_bello_roma_colos-3.webp"
+    ],
+    "image": "/brandimg/hostelworld/ostello_bello_roma_colos-1.webp",
+    "v": true
+   },
+   {
+    "id": "st_christopher_s_london_",
+    "name": "St Christopher's London Bridge - The Village",
+    "area": "London",
+    "address": "165 Borough High Street, London, England",
+    "phone": "",
+    "checkIn": "15:00",
+    "checkOut": "11:00",
+    "rating": "",
+    "reviews": "",
+    "price": "",
+    "per": "per night",
+    "tags": [
+     "Free WiFi",
+     "24 Hour Reception",
+     "Luggage Storage"
+    ],
+    "lacks": [
+     "breakfast",
+     "tours"
+    ],
+    "about": "Your London adventure starts here. St Christopher's London Bridge – The Village sits right in the thick of one of London's most electric neighbourhoods. Borough Market's incredible food scene, The Shard's iconic views, and the Thames with all its history are l",
+    "policy": "Check-in 15:00, check-out 11:00. No children No curfew No pets.",
+    "images": [
+     "/brandimg/hostelworld/st_christopher_s_london_-1.webp",
+     "/brandimg/hostelworld/st_christopher_s_london_-2.webp",
+     "/brandimg/hostelworld/st_christopher_s_london_-3.webp"
+    ],
+    "image": "/brandimg/hostelworld/st_christopher_s_london_-1.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "Ways to stay",
+  "sub": "From shared dorms to private rooms.",
+  "items": [
+   {
+    "id": "private_rooms",
+    "name": "Private rooms",
+    "desc": "Choose from private rooms or shared dormitories, all featuring en-suite bathrooms, flat-screen TVs, and free WiFi.",
+    "price": "",
+    "per": "per night",
+    "feats": [
+     "En-suite bathroom",
+     "Flat-screen TV",
+     "Free WiFi"
+    ],
+    "image": "/brandimg/hostelworld/private_rooms.webp",
+    "v": true
+   },
+   {
+    "id": "shared_dorms",
+    "name": "Shared dorms",
+    "desc": "Guests can choose from shared dorms to private rooms, offering something for everyone.",
+    "price": "",
+    "per": "per night",
+    "feats": [
+     "Free WiFi",
+     "24-hour reception",
+     "Luggage storage"
+    ],
+    "image": "/brandimg/hostelworld/shared_dorms.webp",
+    "v": true
+   }
+  ]
+ },
+ "extras": {
+  "title": "Included at these hostels",
+  "sub": "What your stay includes.",
+  "items": [
+   {
+    "name": "Free WiFi",
+    "price": "",
+    "desc": "Free WiFi and free internet access listed at every property in this collection.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Complete your booking",
+  "sub": "Guest details for your stay.",
+  "arrivals": [
+   "14:00",
+   "15:00",
+   "16:00",
+   "18:00",
+   "21:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   }
+  ],
+  "note": "Your booking 100% confirmed. Any problems and we will give you $50."
+ },
+ "done": {
+  "title": "Booking confirmed",
+  "sub": "Your bed is booked. A confirmation is on its way to your email."
+ },
+ "offers": {
+  "title": "Deals",
+  "items": [
+   {
+    "title": "Black Friday deals",
+    "body": "Discover unmissable deals on the world's best hostels.",
+    "cta": "See deals",
+    "go": "results"
+   },
+   {
+    "title": "Booking guarantee",
+    "body": "It's very unlikely that something will go wrong with your booking. If your booking details cannot be found at check-in, we'll credit your account with your full deposit and an additional $50 towards future bookings.",
+    "cta": "Book a hostel",
+    "go": "results"
+   },
+   {
+    "title": "Save even more in the app",
+    "body": "Discover exclusive deals in the Hostelworld app, and join the chat with your hostel before you arrive.",
+    "cta": "See hostels",
+    "go": "results"
+   }
+  ]
+ },
+ "places": {
+  "title": "Destinations",
+  "items": [
+   {
+    "id": "astor_victoria",
+    "name": "London",
+    "address": "73 Belgrave Road, Victoria, London, England",
+    "meta": "1.8km from city centre"
+   },
+   {
+    "id": "meininger_paris_porte_de",
+    "name": "Paris",
+    "address": "37 Boulevard Carnot, Paris, Paris, France",
+    "meta": "6.4km from city centre"
+   },
+   {
+    "id": "meininger_berlin_east_si",
+    "name": "Berlin",
+    "address": "Am Postbahnhof 4, Berlin, Germany",
+    "meta": "2.4km from city centre"
+   },
+   {
+    "id": "generator_amsterdam",
+    "name": "Amsterdam",
+    "address": "Mauritskade 57, Amsterdam, Netherlands",
+    "meta": "2.2km from city centre"
+   },
+   {
+    "id": "ostello_bello_roma_colos",
+    "name": "Rome",
+    "address": "Via Poliziano 75, Rome, Italy",
+    "meta": "1.7km from city centre"
+   },
+   {
+    "id": "st_christopher_s_london_",
+    "name": "London",
+    "address": "165 Borough High Street, London, England",
+    "meta": "1.8km from city centre"
+   }
+  ]
+ },
+ "help": {
+  "title": "Help",
+  "items": [
+   {
+    "q": "What happens if my booking cannot be found at check-in?",
+    "a": "It's very unlikely that something will go wrong with your booking. In fact we're so confident, that if your booking details cannot be found at check-in, we'll credit your account with your full deposit and an additional $50 towards future bookings."
+   },
+   {
+    "q": "Can I cancel my booking?",
+    "a": "Free Cancellation & Flexible Booking available on Hostelworld bookings."
+   },
+   {
+    "q": "Are there exclusive deals in the app?",
+    "a": "Save even more in the app. Discover exclusive deals."
+   }
+  ]
+ },
+ "about": {
+  "title": "Hostelworld",
+  "body": "Hostelworld is the home of hostels worldwide: online bookings, ratings and reviews, with thousands of hostels, hotels and B&Bs listed across Europe, Asia, the Americas and beyond.",
+  "points": [
+   "Meet your people: book your bed, join the chat, make plans",
+   "Free Cancellation & Flexible Booking available",
+   "Booking guarantee with a $50 credit if your booking cannot be found at check-in"
+  ]
+ },
+ "account": {
+  "title": "Sign in",
+  "sub": "Sign in to see your bookings, chats and exclusive app deals."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "property data",
+    "url": "https://www.hostelworld.com/pwa/wds/hosteldetails.php/astor-victoria/london/524/"
+   },
+   {
+    "what": "property data",
+    "url": "https://www.hostelworld.com/hostels/europe/france/paris/"
+   },
+   {
+    "what": "homepage copy and deals",
+    "url": "https://www.hostelworld.com/"
+   },
+   {
+    "what": "booking guarantee",
+    "url": "https://www.hostelworld.com/guarantee/"
+   },
+   {
+    "what": "images",
+    "url": "https://a.hwstatic.com/image/upload/v1/propertyimages/"
+   },
+   {
+    "what": "font and colour: Computed styles on the home page: body Inter, headings Poppins (both open Google fonts), buttons #f25621 on white text.",
+    "url": "https://www.hostelworld.com/"
+   },
+   {
+    "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/hostelworld: Inter 400/600/700 and Poppins 600/700",
+    "url": "https://fontsource.org/"
+   }
+  ],
+  "missing": [
+   "ratings and prices are client-side only: price and rating fields left empty"
+  ]
+ }
+}

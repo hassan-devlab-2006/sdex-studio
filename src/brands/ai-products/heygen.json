@@ -1,0 +1,215 @@
+{
+  "id": "heygen",
+  "domain": "ai-products",
+  "name": "HeyGen",
+  "country": "US",
+  "site": "https://www.heygen.com/",
+  "blurb": "AI videos starring you, made in minutes",
+  "mode": "assistant",
+  "verified": "yes",
+  "note": "All copy is verbatim from heygen.com (home, /pricing).",
+  "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#171717",
+    "mute": "#5F6B6C",
+    "line": "#E6E8E8",
+    "card": "#F8F8F8",
+    "accent": "#00C3FF",
+    "accentFg": "#033337",
+    "navBg": "#FFFFFF",
+    "navInk": "#171717",
+    "heroBg": "#F8F8F8",
+    "heroInk": "#171717",
+    "ctaBg": "#00C3FF",
+    "ctaFg": "#033337",
+    "radius": "12px",
+    "font": "'TT Norms Pro', Inter, Arial, Helvetica, sans-serif",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "'TT Norms Pro', Inter, Arial, Helvetica, sans-serif",
+    "headFont": "'ABC Solar Display', 'TT Norms Pro', Inter, Arial, sans-serif",
+    "headWeight": "800"
+  },
+  "logo": {
+    "text": "HeyGen",
+    "image": "/brandlogos/heygen.png",
+    "wide": true,
+    "ratio": 1.43
+  },
+  "hero": {
+    "headline": "AI videos starring you, made in minutes",
+    "sub": "Be your best self, every time.",
+    "cta": "Get started for free",
+    "ctaPage": "app",
+    "cta2": "Sign in",
+    "cta2Page": "login",
+    "image": "/brandimg/heygen/hero.webp",
+    "imageH": 420,
+    "imageFit": "cover"
+  },
+  "home": {
+    "layout": "cards",
+    "featuresTitle": "The most lifelike avatars in AI video",
+    "plansTitle": "Flexible pricing plans for every creator and team"
+  },
+  "nav": [
+    {
+      "label": "Pricing",
+      "page": "plans",
+      "go": "plans"
+    }
+  ],
+  "app": {
+    "product": "HeyGen",
+    "space": "HeyGen",
+    "membersLabel": "Members",
+    "prefix": "",
+    "composerPlain": true,
+    "composer": "Be your best self, every time.",
+    "groups": [
+      {
+        "label": "Chats",
+        "channels": [
+          {
+            "name": "presentation-script",
+            "label": "Presentation script",
+            "topic": "AI Studio",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "time": "",
+                "text": "But here’s the truth: most companies are getting it completely wrong."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": [],
+    "prompts": [
+      "Social Content",
+      "Online Courses",
+      "Legal",
+      "Finance",
+      "Real Estate"
+    ]
+  },
+  "features": [
+    {
+      "title": "Character consistency",
+      "body": "Avatar 6 maintains a single, coherent identity across every video you create.",
+      "v": true,
+      "image": "/brandimg/heygen/consistency.webp"
+    },
+    {
+      "title": "Accurate lip-sync",
+      "body": "Phoneme-level accuracy across every supported language. What you hear and what you see are in perfect agreement at any speed, in 175+ languages and dialects.",
+      "v": true,
+      "image": "/brandimg/heygen/lip-sync.webp"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "price": "Free",
+      "per": "",
+      "blurb": "For trying it out",
+      "feats": [
+        "Explore AI video creation",
+        "3 videos a month, watermarked",
+        "Videos up to 1 minute each",
+        "Access to Avatar 6 and Video Agent",
+        "One Custom Video Avatar, plus 500+ ready-made presenters",
+        "30+ languages"
+      ],
+      "cta": "Get started",
+      "v": true
+    },
+    {
+      "name": "Creator",
+      "price": "$29",
+      "per": "/ mo",
+      "blurb": "For publishing video",
+      "feats": [
+        "Access to advanced AI video generation",
+        "Avatar 6 Turbo, our newest expressive AI Avatar engine",
+        "Avatar Lipsync, our proven AI Avatar engine",
+        "Video Agent, with expanded access",
+        "HeyGen Voice, with up to 10 hours of text to speech",
+        "HeyGen Video 1: text, image, and reference to video",
+        "600 credits",
+        "Export your videos in 1080p",
+        "Remove HeyGen branding",
+        "Custom Video Avatar with your own voice and likeness",
+        "175+ languages and dialects",
+        "Credits roll over one month"
+      ],
+      "cta": "Get started",
+      "v": true
+    },
+    {
+      "name": "Pro",
+      "price": "$49",
+      "per": "/ mo",
+      "blurb": "For high volume, best quality creations",
+      "feats": [
+        "1,000 credits",
+        "Avatar 6 Pro: Our most lifelike avatar yet",
+        "1 Professional Voice Clone",
+        "Access to Seedance 2.5",
+        "Cinematic Avatars",
+        "4K video export",
+        "Avatar 6 Turbo, and first access to our newest models",
+        "Video Agent, with maximum access",
+        "VEO 3.1 and Nano Banana for video and image generation",
+        "HeyGen Voice, with 16+ hours of text to speech",
+        "Videos up to 30 minutes each",
+        "Faster video processing",
+        "Highest usage limits and memory",
+        "Edit and proofread translation scripts"
+      ],
+      "cta": "Get started",
+      "v": true,
+      "hot": true
+    }
+  ],
+  "faq": [],
+  "communities": [],
+  "download": [],
+  "about": {
+    "title": "Rated #1 most realistic on G2",
+    "body": "1,000+ reviews. Trusted by 85% of the Fortune 100."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Home: hero card, feature copy and three Avatar 6 images (sanity CDN)",
+        "url": "https://www.heygen.com/"
+      },
+      {
+        "what": "Pricing: Free / Creator / Pro monthly prices and lists (verbatim)",
+        "url": "https://www.heygen.com/pricing"
+      },
+      {
+        "what": "Official HeyGen logo PNG (/images/heygen-logo.png), unmodified",
+        "url": "https://www.heygen.com/images/heygen-logo.png"
+      },
+      {
+        "what": "Fonts: Inter Variable (OFL) as closest open match; real fonts TT Norms Pro (body) and ABC Solar Display (headings) are proprietary",
+        "url": "https://mistral.ai/fonts/inter/Inter-VariableFont.woff2"
+      },
+      {
+        "what": "Fidelity: bg #FFFFFF, text #171717, accent #00C3FF with #033337 text, card radius 32px, button radius 12px (computed styles on /pricing)",
+        "url": "https://www.heygen.com/pricing"
+      }
+    ],
+    "missing": [
+      "Fonts TT Norms Pro and ABC Solar Display, proprietary: no files shipped, Inter as the open fallback",
+      "Nav labels Platform, Use cases, Developers, Resources, Enterprise, MCP, Research: no matching screen, hidden",
+      "Business plans (Team, Enterprise) have no price on the site, omitted",
+      "No FAQ and no app store links on the pages used, so those sections are empty",
+      "Voice-synced emotion feature card: the site's only image for it is 542x356, under the 720px rule, so the card is removed"
+    ]
+  }
+}

@@ -1,0 +1,279 @@
+{
+ "id": "mubi",
+ "domain": "media",
+ "kind": "video",
+ "mode": "subscribe",
+ "name": "MUBI",
+ "country": "United Kingdom",
+ "site": "https://mubi.com",
+ "blurb": "Watch great cinema like nowhere else",
+ "verified": "2026-12-01",
+ "note": "Plans, trial and offer copy verified in the plan data embedded on mubi.com/en/us (2026-12-01): 1 month $14.99, 12 months $119.88 ($9.99/month, save 33%), 1 month + MUBI GO $19.99, student $9.99, all with a 7-day free trial (30 days for students). Film titles, directors, years, durations, genres and synopses verified on mubi.com/en/us/films pages. Stills from images.mubicdn.net, logo SVG from mubi.com.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#000000",
+  "mute": "#323232",
+  "line": "#c8c8c8",
+  "card": "#f5f5f3",
+  "accent": "#001489",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#000000",
+  "heroBg": "#000000",
+  "heroInk": "#ffffff",
+  "radius": 4,
+  "font": "sans",
+  "caps": false,
+  "variant": "dark",
+  "fontFamily": "Riforma, Inter, system-ui, sans-serif",
+  "headFont": "Riforma, Inter, system-ui, sans-serif",
+  "headWeight": "400"
+ },
+ "logo": {
+  "text": "MUBI",
+  "image": "/brandlogos/mubi.svg"
+ },
+ "hero": {
+  "headline": "Watch great cinema like nowhere else",
+  "sub": "Everywhere's best cinema. Curated by film lovers. By hand.",
+  "cta": "Start 7 days free",
+  "cta2": "Now Showing"
+ },
+ "promo": "First 7 days free",
+ "rails": [
+  {
+   "title": "Now Showing",
+   "refs": [
+    "anatomy-of-a-fall",
+    "decision-to-leave",
+    "drive-my-car",
+    "la-chimera",
+    "past-lives",
+    "the-zone-of-interest"
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "id": "anatomy-of-a-fall",
+   "name": "Anatomy of a Fall",
+   "artist": "Justine Triet",
+   "year": "2023",
+   "meta": "2023 / 152 min / Crime/Drama/Thriller",
+   "kind": "film",
+   "desc": "When her husband Samuel is mysteriously found dead in the snow below their secluded chalet, Sandra becomes the main suspect when the police begin to question whether he fell or was pushed. The trial soon becomes a psychological journey into the depths of Sandra and Samuel\u2019s complicated marriage.",
+   "image": "/brandimg/mubi/anatomy-of-a-fall.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "decision-to-leave",
+   "name": "Decision to Leave",
+   "artist": "Park Chan-wook",
+   "year": "2022",
+   "meta": "2022 / 139 min / Crime/Drama/Mystery",
+   "kind": "film",
+   "desc": "From a mountain peak in South Korea, a man plummets to his death. Did he jump, or was he pushed? When detective Hae-joon arrives on the scene, he begins to suspect the dead man\u2019s wife Seo-rae. But as he digs deeper into the investigation, he finds himself trapped in a web of deception and desire.",
+   "image": "/brandimg/mubi/decision-to-leave.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "drive-my-car",
+   "name": "Drive My Car",
+   "artist": "Ryusuke Hamaguchi",
+   "year": "2021",
+   "meta": "2021 / 179 min / Drama/Romance/Mystery",
+   "kind": "film",
+   "desc": "Two years after his wife\u2019s death, Yusuke Kafuku receives an offer to direct a play at a theater festival in Hiroshima. There, he meets Misaki, a reserved young woman assigned to be his chauffeur. As they spend time together, Kafuku starts to confront the mystery of his wife that quietly haunts him.",
+   "image": "/brandimg/mubi/drive-my-car.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "la-chimera",
+   "name": "La Chimera",
+   "artist": "Alice Rohrwacher",
+   "year": "2023",
+   "meta": "2023 / 132 min / Adventure/Fantasy/Comedy",
+   "kind": "film",
+   "desc": "In 1980s rural Italy, English archaeologist Arthur aids a ragtag group of local graverobbers to find ancient tombs filled with valuable artefacts. But Arthur, who mourns the loss of his love, Beniamina, uses the digs to search for the door to the afterlife, where he imagines reuniting with her.",
+   "image": "/brandimg/mubi/la-chimera.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "past-lives",
+   "name": "Past Lives",
+   "artist": "Celine Song",
+   "year": "2023",
+   "meta": "2023 / 106 min / Romance/Drama",
+   "kind": "film",
+   "desc": "Nora and Hae Sung are classmates at a school in Seoul. But their friendship ends when Nora\u2019s family moves to Canada. Twelve years later, Nora notices that Hae Sung\u2019s been searching for her on social media. They reconnect, but another dozen years pass before they meet during his visit to New York.",
+   "image": "/brandimg/mubi/past-lives.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "the-zone-of-interest",
+   "name": "The Zone of Interest",
+   "artist": "Jonathan Glazer",
+   "year": "2023",
+   "meta": "2023 / 105 min / Drama/History/War",
+   "kind": "film",
+   "desc": "The commandant of Auschwitz, Rudolf H\u00f6ss, and his wife, Hedwig, strive to build a perfect life for their family in a house and garden next to the camp. When a promotion threatens to undo everything the family has built, Hedwig refuses to leave their dream home.",
+   "image": "/brandimg/mubi/the-zone-of-interest.webp",
+   "tracks": [],
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "id": "month",
+   "name": "1 Month",
+   "price": "14.99",
+   "per": "/month",
+   "blurb": "Start 7 days free, then $14.99/month. Cancel anytime.",
+   "feats": [
+    "First 7 days free",
+    "Stream any film on MUBI, anytime",
+    "Curated by film lovers. By hand.",
+    "Cancel anytime"
+   ],
+   "cta": "Start 7 days free",
+   "v": true
+  },
+  {
+   "id": "year",
+   "name": "12 Months",
+   "price": "119.88",
+   "per": "/year",
+   "blurb": "Start 7 days free, then $119.88/year ($9.99/month).",
+   "feats": [
+    "First 7 days free",
+    "Save 33% versus monthly",
+    "Stream any film on MUBI, anytime",
+    "Cancel anytime"
+   ],
+   "cta": "Start 7 days free",
+   "hot": true,
+   "v": true
+  },
+  {
+   "id": "month-go",
+   "name": "1 Month + MUBI GO",
+   "price": "19.99",
+   "per": "/month",
+   "blurb": "Start 7 days free, then $19.99/month.",
+   "feats": [
+    "Get a movie ticket every week",
+    "Stream any film on MUBI, anytime",
+    "First 7 days free",
+    "Cancel anytime"
+   ],
+   "cta": "Start 7 days free",
+   "v": true
+  },
+  {
+   "id": "student",
+   "name": "Student",
+   "price": "9.99",
+   "per": "/month",
+   "blurb": "Students get 30 days free, then $9.99/month.",
+   "feats": [
+    "30 days free for students",
+    "Stream any film on MUBI, anytime",
+    "Cancel anytime"
+   ],
+   "cta": "Start 30 days free",
+   "v": true
+  }
+ ],
+ "features": [
+  {
+   "title": "Everywhere's best cinema",
+   "body": "Curated by film lovers. By hand."
+  },
+  {
+   "title": "Great directors",
+   "body": "From the greatest ever directors, to the greatest new directors."
+  },
+  {
+   "title": "Voices & visionaries",
+   "body": "From voices & visionaries all over the globe."
+  },
+  {
+   "title": "MUBI GO",
+   "body": "Get a movie ticket every week. Stream any film on MUBI, anytime."
+  }
+ ],
+ "about": {
+  "title": "About MUBI",
+  "body": "Watch great cinema like nowhere else. Everywhere's best cinema. Curated by film lovers. By hand. From the greatest ever directors, to the greatest new directors. From voices & visionaries all over the globe."
+ },
+ "assets": {
+  "sources": [
+   {
+    "label": "Plans, trial copy and homepage text",
+    "url": "https://mubi.com/en/us"
+   },
+   {
+    "label": "Logo SVG (inline, mubi.com)",
+    "url": "https://mubi.com/en/us",
+    "local": "/brandlogos/mubi.svg"
+   },
+   {
+    "label": "Film page: Anatomy of a Fall",
+    "url": "https://mubi.com/en/us/films/anatomy-of-a-fall",
+    "local": "/brandimg/mubi/anatomy-of-a-fall.webp"
+   },
+   {
+    "label": "Film page: Decision to Leave",
+    "url": "https://mubi.com/en/us/films/decision-to-leave",
+    "local": "/brandimg/mubi/decision-to-leave.webp"
+   },
+   {
+    "label": "Film page: Drive My Car",
+    "url": "https://mubi.com/en/us/films/drive-my-car",
+    "local": "/brandimg/mubi/drive-my-car.webp"
+   },
+   {
+    "label": "Film page: La Chimera",
+    "url": "https://mubi.com/en/us/films/la-chimera",
+    "local": "/brandimg/mubi/la-chimera.webp"
+   },
+   {
+    "label": "Film page: Past Lives",
+    "url": "https://mubi.com/en/us/films/past-lives",
+    "local": "/brandimg/mubi/past-lives.webp"
+   },
+   {
+    "label": "Film page: The Zone of Interest",
+    "url": "https://mubi.com/en/us/films/the-zone-of-interest",
+    "local": "/brandimg/mubi/the-zone-of-interest.webp"
+   },
+   {
+    "label": "Fonts: Riforma (commercial) is the site UI font per mubi.com CSS; fallback Inter (OFL, unmodified) shipped",
+    "url": "https://assets.mubicdn.net/fe/2026.12.01.1601-8e75755/_next/static/css/b22d4095a025f19b.css",
+    "local": "/brandfonts/mubi/Inter-var.woff2"
+   },
+   {
+    "label": "Nav labels Now Showing / Film Database from mubi.com header",
+    "url": "https://mubi.com/en/us"
+   }
+  ],
+  "missing": [
+   "Riforma (commercial) - real UI face; no file shipped, named first in the stack with open OFL Inter as fallback. Tiempos Headline/Tiempos Text (commercial, Klim) used for editorial - not shipped"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Now Showing",
+   "go": "home"
+  },
+  {
+   "label": "Film Database",
+   "go": "browse"
+  }
+ ]
+}

@@ -1,0 +1,2056 @@
+{
+ "id": "bob_evans",
+ "domain": "restaurants",
+ "name": "Bob Evans",
+ "country": "US",
+ "site": "https://www.bobevans.com/",
+ "blurb": "Bob Evans: American family restaurant known for farm-style breakfast and dinner.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the realmenuprices.com Bob Evans page (November 2026 capture), loaded 1 Dec 2026; prices stay in the data and vary by location.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#2b2b2b",
+  "mute": "#5f5f5f",
+  "line": "#e6e2dc",
+  "card": "#ffffff",
+  "accent": "#a32035",
+  "accentFg": "#ffffff",
+  "navBg": "#2b2b2b",
+  "navInk": "#ffffff",
+  "heroBg": "#f5f1e8",
+  "heroInk": "#2b2b2b",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "BOB EVANS"
+ },
+ "hero": {
+  "headline": "American family restaurant known for farm-style breakfast and dinner",
+  "sub": "Full menu with prices.",
+  "cta": "Order now",
+  "cta2": "See the menu"
+ },
+ "categories": [
+  {
+   "title": "Menu",
+   "items": [
+    {
+     "name": "Country-Fried Steak & Farm-Fresh Eggs",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Homestead Breakfast",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farmer's Choice Breakfast",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sunshine Skillet",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Rise & Shine",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Big Egg Breakfast",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bob Evans Sausage Gravy Breakfast",
+     "price": "$6.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bob Evans Sausage Gravy & Biscuits",
+     "price": "$3.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Breakfast",
+     "price": "$6.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Griddle Combo",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Mini Sampler",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sunrise",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Country Biscuit Breakfast",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak & Farm-Fresh Eggs",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pot Roast Hash",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Stuffed 3 Egg Omelets",
+   "items": [
+    {
+     "name": "Border Scramble Omelet",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farmer's Market Omelet",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garden Harvest Omelet",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Western Omelet",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Hot Off The Griddle",
+   "items": [
+    {
+     "name": "Crepes",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Belgian Waffle Breakfast",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Golden Cornmeal Mush Breakfast",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New Recipe! Belgian Waffle",
+     "price": "$5.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Toast",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hotcakes (Buttermilk)",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hotcakes (Multigrain)",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hotcakes (Blueberry)",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hotcakes (BACK! Cinnamon)",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Blueberry Hotcakes",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cinnamon Supreme Hotcakes",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fruit-N-Nut Multigrain Hotcakes",
+     "price": "$7.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Chocolate Hotcakes",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "A La Carte",
+   "items": [
+    {
+     "name": "Two Slices Of Freshly Baked Banana Nut Bread",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Two Slices Of Freshly Baked Pumpkin Bread",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Two Slices Of Freshly Baked Cherry Bread",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Two Slices Of Freshly Baked Chocolate Bread",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Oatmeal (Cup)",
+     "price": "$2.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Oatmeal (Bowl)",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grits (Cup)",
+     "price": "$2.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grits (Bowl)",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mini Fruit & Yogurt Parfait (Blueberry Banana)",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Three Sausage Links",
+     "price": "$3.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Three Slices Bacon",
+     "price": "$3.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Two Sausage Patties",
+     "price": "$3.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Two Turkey Sausage Links",
+     "price": "$3.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ham",
+     "price": "$3.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bob Evans Sausage Gravy (Cup)",
+     "price": "$2.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bob Evans Sausage Gravy (Bowl)",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cup Of Country Gravy",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Two Hotcakes (Buttermilk)",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "A Slice Of French Toast",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh-From-The-Oven Buttermilk Biscuits",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "English Muffin",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "White Toast & Smuckers Jelly",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wheat Toast & Smuckers Jelly",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sourdough Toast & Smuckers Jelly",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Low-Fat Strawberry Yogurt",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hash Browns",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasonal Fresh Fruit Dish",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Golden-Brown Home Fries",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Soups & Starters",
+   "items": [
+    {
+     "name": "Half-Sandwich Combo",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pick-Two Combo",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "County Fair Cheese Bites",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Breaded Garlic Mushrooms",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farmhouse Garden Salad",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Broccoli Cheddar Soup (Cup)",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Broccoli Cheddar Soup (Bowl)",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bob Evans Original Recipe Chili (Cup)",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bob Evans Original Recipe Chili (Bowl)",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken-N-Noodles (Cup)",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken-N-Noodles (Bowl)",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheddar Baked Potato Soup (Cup)",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheddar Baked Potato Soup (Bowl)",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hearty Beef Vegetable Soup (Cup)",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hearty Beef Vegetable Soup (Bowl)",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farm Festival Bean Soup (Cup)",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farm Festival Bean Soup (Bowl)",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Broccoli Cheddar (Family-Size)",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bob Evans Original Recipe Chili (Family-Size)",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken-N-Noodles (Family-Size)",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hearty Beef Vegetable Soup (Family-Size)",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheddar Baked Potato Soup (Family-Size)",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farm Festival Bean (Family-Size)",
+     "price": "$5.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Specialty Sandwiches",
+   "items": [
+    {
+     "name": "Pot Roast Philly Knife & Fork Sandwich",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Roasted Turkey Knife & Fork Sandwich",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Country-Fried Steak Knife & Fork Sandwich",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Fried Chicken Knife & Fork Sandwich",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Roasted Turkey Bacon Melt Platter",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farmer's Club Combo",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hickory-Smoked Ham & Swiss Combo",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Roasted Turkey, Bacon & Cheddar Combo",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pot Roast Sandwich Platter",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Farm Favorite Grilled Chicken (Combo)",
+     "price": "$8.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Farm Favorite Grilled Chicken (Platter)",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Farm Favorite Fried Chicken (Combo)",
+     "price": "$8.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Farm Favorite Fried Chicken (Platter)",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farm Grill Grilled Chicken Club (Combo)",
+     "price": "$8.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farm Grill Grilled Chicken Club (Platter)",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farm Grill Fried Chicken Club (Combo)",
+     "price": "$8.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farm Grill Fried Chicken Club (Platter)",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Smokehouse Grilled Chicken (Combo)",
+     "price": "$8.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Smokehouse Grilled Chicken (Platter)",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Smokehouse Fried Chicken (Combo)",
+     "price": "$8.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Smokehouse Fried Chicken (Platter)",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Big Farm Burgers",
+   "items": [
+    {
+     "name": "The Farm Favorite Burger (Combo)",
+     "price": "$9.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Farm Favorite Burger (Platter)",
+     "price": "$10.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Smokehouse Burger (Combo)",
+     "price": "$9.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Smokehouse Burger (Platter)",
+     "price": "$10.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Three Cheese Burger (Combo)",
+     "price": "$8.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Three Cheese Burger (Platter)",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Farm Bacon Cheeseburger (Combo)",
+     "price": "$8.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Farm Bacon Cheeseburger (Platter)",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Farm Hamburger (Combo)",
+     "price": "$7.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Farm Hamburger (Platter)",
+     "price": "$8.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Farm-Fresh Salads",
+   "items": [
+    {
+     "name": "Heritage Chef Salad (Savor-size)",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Heritage Chef Salad (Full-size)",
+     "price": "$8.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "BBQ Chicken Salad (Savor-size)",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "BBQ Chicken Salad (Full-size)",
+     "price": "$8.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cobb Salad (Savor-size)",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cobb Salad (Full-size)",
+     "price": "$8.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cranberry Pecan Chicken Salad (Savor-size)",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cranberry Pecan Chicken Salad (Full-size)",
+     "price": "$8.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Apple Cranberry Spinach Salad (Savor-size)",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Apple Cranberry Spinach Salad (Full-size)",
+     "price": "$8.69",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "$9.99 3 Course Dinner",
+   "items": [
+    {
+     "name": "Topped Blackened Whitefish",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blackened USDA Choice Sirloin",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Roasted Turkey Knife & Fork Sandwich",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Fried Chicken Knife & Fork Sandwich",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pot Roast Philly Knife & Fork Sandwich",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Country-Fried Steak Knife & Fork Sandwich",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hickory-Smoked Ham",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Roasted Pot Roast",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Penne Pasta",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bob Evans Spaghetti With Meat Sauce",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Country Fried Steak",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Potato-Crusted Flounder",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Roasted Turkey And Dressing",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sirloin Steak With Portabella Mushrooms",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Black Angus Chopped Steak With Roasted Portabella Mushrooms",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Two Boneless Chicken Breasts (Fried)",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Two Boneless Chicken Breasts (Grilled)",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Slow-Roasted Dinners",
+   "items": [
+    {
+     "name": "Slow-Roasted Turkey Breast",
+     "price": "$10.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Roasted Pot Roast",
+     "price": "$10.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Roasted Chicken Pot Pie",
+     "price": "$8.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken-N-Noodles",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken-N-Noodles Deep-Dish Dinner",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Bob Evans Classics",
+   "items": [
+    {
+     "name": "Hickory-Smoked Ham",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Penne Pasta (Savor-size)",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Penne Pasta (Full-size)",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Country-Fried Steak",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Meat Loaf & Gravy (One Piece)",
+     "price": "$7.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Meat Loaf & Gravy (Two Piece)",
+     "price": "$9.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spaghetti With Meat Sauce (Savor-size)",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spaghetti With Meat Sauce (Full-size)",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken (One Piece)",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken (Two Piece)",
+     "price": "$10.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Chicken (One Piece)",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Chicken (Two Piece)",
+     "price": "$10.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Tenders (Fried)",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Tenders (Grilled)",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Seafood",
+   "items": [
+    {
+     "name": "Potato-Crusted Flounder",
+     "price": "$10.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Salmon Fillet",
+     "price": "$10.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "55 & Over",
+   "items": [
+    {
+     "name": "Slow-Roasted Chicken Pot Pie",
+     "price": "$6.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Country Fried Steak",
+     "price": "$7.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Roasted Turkey Breast",
+     "price": "$7.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Boneless Chicken Breast (Fried)",
+     "price": "$7.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Boneless Chicken Breast (Grilled)",
+     "price": "$7.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Meat Loaf & Gravy",
+     "price": "$7.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "A La Carte",
+   "items": [
+    {
+     "name": "Freshly Baked Rolls",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buttermilk Biscuits",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Two Slices Of Freshly Baked Chocolate Bread",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Two Slices Of Freshly Baked Cherry Bread",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Applesauce",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Green Beans With Ham",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bob Evans Signature Coleslaw",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buttered Sweet Corn",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Glazed Baby Carrots",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bread & Celery Dressing",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mashed Potatoes With Gravy",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy French Fries",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Steamed Broccoli",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Golden-Brown Home Fries",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Fruit Dish",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baked Russet Potato",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Special Recipe Macaroni & Cheese",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Onion Petals",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Loaded Baked Potato",
+     "price": "$3.48",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baked Sweet Potato",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Breakfast",
+   "items": [
+    {
+     "name": "Veggie Omelet",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fit Breakfast",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Turkey Sausage Breakfast",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Lunch & Dinner",
+   "items": [
+    {
+     "name": "Potato-Crusted Flounder",
+     "price": "$10.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Apple Cranberry Spinach Salad (Savor-size)",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Apple Cranberry Spinach Salad (Full-size)",
+     "price": "$8.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Breast",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Breast",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Salmon Fillet",
+     "price": "$10.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Fruit Plate",
+     "price": "$7.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Gluten Free (Breakfast)",
+   "items": [
+    {
+     "name": "The Rise & Shine",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sunrise",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Big Egg Breakfast",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Mini Sampler",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak & Farm-Fresh Eggs",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pot Roast Hash",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Turkey Sausage Breakfast",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Border Scramble Omelet",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farmer's Market Omelet",
+     "price": "$8.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farm Favorite Omelet",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garden Harvest Omelet",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Western Omelet",
+     "price": "$8.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Lunch & Dinner",
+   "items": [
+    {
+     "name": "The Farm Favorite Burger (Combo)",
+     "price": "$9.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Farm Favorite Burger (Platter)",
+     "price": "$10.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Three Cheese Burger (Combo)",
+     "price": "$8.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Three Cheese Burger (Platter)",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Farm Bacon Cheeseburger (Combo)",
+     "price": "$8.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Farm Bacon Cheeseburger (Platter)",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Farm Hamburger (Combo)",
+     "price": "$7.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Big Farm Hamburger (Platter)",
+     "price": "$8.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Farm Favorite Grilled Chicken Sandwich (Combo)",
+     "price": "$8.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Farm Favorite Grilled Chicken Sandwich (Platter)",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Farm Grill Chicken Club Sandwich (Combo)",
+     "price": "$8.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Farm Grill Chicken Club Sandwich (Platter)",
+     "price": "$9.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Farm Grill Chicken Sandwich (Combo)",
+     "price": "$7.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Farm Grill Chicken Sandwich (Platter)",
+     "price": "$8.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Heritage Chef Salad (Savor-size)",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Heritage Chef Salad (Full-size)",
+     "price": "$8.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cobb Salad (Savor-size)",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cobb Salad (Full-size)",
+     "price": "$8.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cranberry Pecan Chicken Salad (Savor-size)",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cranberry Pecan Chicken Salad (Full-size)",
+     "price": "$8.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Apple Cranberry Spinach Salad (Savor-size)",
+     "price": "$7.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Apple Cranberry Spinach Salad (Full-size)",
+     "price": "$8.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slow-Roasted Turkey Breast",
+     "price": "$10.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Salmon Fillet",
+     "price": "$10.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Breast",
+     "price": "$10.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Strips",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kids' Items",
+   "items": [
+    {
+     "name": "Sunny Scrambles",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lil' Farmers Breakfast",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fruit Dippers",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Strips",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Turkey Lurkey",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Vanilla Ice Cream (1 Dip)",
+     "price": "$0.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Vanilla Ice Cream (2 Dips)",
+     "price": "$1.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Farmhouse Sides",
+   "items": [
+    {
+     "name": "Applesauce",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shredded Hash Browns",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Golden-Brown Home Fries",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buttered Sweet Corn",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Glazed Baby Carrots",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baked Russet Potato",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Steamed Broccoli",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasonal Fresh Fruit Dish",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farmhouse Garden Salad",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bowl Of Hearty Beef Vegetable Soup",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cup Of Hearty Beef Vegetable Soup",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Bakery",
+   "items": [
+    {
+     "name": "Freshly Baked Chocolate Bread (Two Slices)",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Freshly Baked Chocolate Bread (Loaf)",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Freshly Baked Banana Nut Bread (Two Slices)",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Freshly Baked Banana Nut Bread (Loaf)",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Freshly Baked Loaf Of Cherry Bread (Two Slices)",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Freshly Baked Loaf Of Cherry Bread (Loaf)",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buttermilk Biscuits (Half-Dozen)",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buttermilk Biscuits (Full-Dozen)",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Freshly Baked Rolls (Half-Dozen)",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Freshly Baked Rolls (Full-Dozen)",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh-Glazed Donuts (One)",
+     "price": "$0.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh-Glazed Donuts (Half-Dozen)",
+     "price": "$4.45",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Chocolate Chip Cookies (One)",
+     "price": "$0.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Chocolate Chip Cookies (Four)",
+     "price": "$2.97",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Chocolate Chip Cookies (One Dozen)",
+     "price": "$8.91",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Chip M&M Cookies (One)",
+     "price": "$0.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Chip M&M Cookies (Four)",
+     "price": "$2.97",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Chip M&M Cookies (One Dozen)",
+     "price": "$8.91",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cinnamon Blossom (Four)",
+     "price": "$2.97",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cinnamon Blossom (One Dozen)",
+     "price": "$8.91",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Double Crust Apple Pie (A la mode)",
+     "price": "$3.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Crust Apple Pie (Whole)",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Crust Cherry Pie (A la mode)",
+     "price": "$3.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Crust Cherry Pie (Whole)",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sundae (Caramel or Chocolate)",
+     "price": "$1.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Bread Pudding (Plain)",
+     "price": "$1.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coconut Cream Pie (Slice)",
+     "price": "$2.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coconut Cream Pie (Whole)",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Silk Pie (Slice)",
+     "price": "$2.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Silk Pie (Whole)",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Peanut Butter Brownies (Four)",
+     "price": "$5.97",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Peanut Butter Brownies (One Dozen)",
+     "price": "$17.91",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Peanut Butter Brownie Bites",
+     "price": "$4.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Peanut Butter Brownie Sundae",
+     "price": "$3.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Chunk Cookies (One)",
+     "price": "$0.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Chunk Cookies (One Dozen)",
+     "price": "$8.91",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Beverages",
+   "items": [
+    {
+     "name": "Fruit Smoothie (Strawberry or Strawberry Banana or Strawberry Blueberry)",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Hot Beverages",
+   "items": [
+    {
+     "name": "Bold Roast Coffee",
+     "price": "$2.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bold Roast Mocha",
+     "price": "$2.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Signature Coffee (Regular or Decaffeinated)",
+     "price": "$2.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Tea (English Breakfast or Green or Decaffeinated Earl Grey or Decaffeinated Peppermint or Pomegranated)",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cappuccino (Regular or Caramel or French Vanilla)",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caramel Mocha",
+     "price": "$2.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot Chocolate",
+     "price": "$1.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Ice-Cold Beverages",
+   "items": [
+    {
+     "name": "Bold Roast Iced Coffee",
+     "price": "$2.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Freshly Brewed Iced Tea (Unsweet or Sweet)",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemonades (Regular)",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "26 Oz. Fountain Coca-Cola Classic",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "26 Oz. Fountain Diet Coke",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "26 Oz. Fountain Sprite",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Barq's Root Beer",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coca-Cola Cherry",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hi-C Fruit Punch",
+     "price": "$1.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Juice & Milk",
+   "items": [
+    {
+     "name": "Juice (Florida's Natural Orange Juice or Apple)",
+     "price": "$2.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Milk (2% White or 1% Chocolate)",
+     "price": "$2.69",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Bob Evans",
+   "address": "See the brand site for restaurants",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Bob Evans is a restaurant chain serving the menu listed below."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (November 2026)",
+    "url": "https://realmenuprices.com/bob-evans-menu-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.bobevans.com/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (site palette used)"
+  ]
+ }
+}

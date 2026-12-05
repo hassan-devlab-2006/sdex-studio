@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core';
+const sl=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+const p = await b.newPage(); await p.setViewport({ width: 1280, height: 700 });
+await p.goto('https://sdex-studio.vercel.app', { waitUntil: 'domcontentloaded', timeout: 45000 }); await sl(2500);
+await p.evaluate(() => { const t=[...document.querySelectorAll('button')].find(e=>/start building/i.test(e.textContent||'')); if(t) t.click(); }); await sl(1000);
+await p.evaluate(() => { const t=[...document.querySelectorAll('button,[role=button]')].find(e=>/^templates/i.test((e.textContent||'').trim())); if(t) t.click(); }); await sl(1800);
+await p.evaluate(() => { const c=[...document.querySelectorAll('[role=button]')].find(e=>/Start from this/.test(e.textContent||'')); if(c) c.click(); }); await sl(2500);
+await p.evaluate(()=>{const t=[...document.querySelectorAll('button')].find(e=>/^library$/i.test((e.textContent||'').trim())&&e.getBoundingClientRect().left<90&&e.getBoundingClientRect().height>0);t&&t.click()}); await sl(1500);
+await p.evaluate(()=>{const t=[...document.querySelectorAll('button')].find(e=>(e.textContent||'').trim()==='Templates'&&e.getBoundingClientRect().top>45);t&&t.click()}); await sl(1500);
+const chips=await p.evaluate(()=>[...document.querySelectorAll('button')].map(e=>(e.textContent||'').trim()).filter(t=>/ · \d+$/.test(t)));
+console.log(chips.join(' | '));
+await p.screenshot({path:'/downloads/q-library.png',fullPage:false}); await b.close();

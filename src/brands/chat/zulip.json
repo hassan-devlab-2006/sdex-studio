@@ -1,0 +1,176 @@
+{
+ "domain": "chat",
+ "mode": "workspace",
+ "plans": [],
+ "communities": [],
+ "faq": [
+  {
+   "q": "Work better together",
+   "a": "The first-class threads in Zulip are absolutely critical to how we work. So many people on Hacker News talk about using Zulip, I'm so glad we joined them! David Lanstein, co-founder and CEO of Atolio"
+  },
+  {
+   "q": "Empower leaders",
+   "a": "Using Zulip significantly increases the size of the team for which a manager can meaningfully know what's going on. Gaute Lund, co-founder of iDrift AS"
+  },
+  {
+   "q": "Make decisions faster",
+   "a": "Some decisions that were blocked for months on GitHub were resolved within 24 hours on Zulip. Josh Triplett, Rust Language team co-lead"
+  }
+ ],
+ "download": [],
+ "id": "zulip",
+ "name": "Zulip",
+ "country": "United States",
+ "site": "https://zulip.com",
+ "blurb": "Organized chat for distributed teams",
+ "verified": "yes",
+ "note": "All copy and images seen on zulip.com on 2026-12-01.",
+ "theme": {
+  "bg": "#FFFFFF",
+  "ink": "#272845",
+  "mute": "#5E6078",
+  "line": "#E3E4EE",
+  "card": "#F6F7FB",
+  "accent": "#2E689E",
+  "accentFg": "#FFFFFF",
+  "navBg": "#FFFFFF",
+  "navInk": "#272845",
+  "heroBg": "#FFFFFF",
+  "heroInk": "#272845",
+  "ctaBg": "#2E689E",
+  "ctaFg": "#FFFFFF",
+  "radius": "6px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "Zulip",
+  "image": "/brandlogos/zulip.png"
+ },
+ "hero": {
+  "headline": "Organized chat for distributed teams",
+  "sub": "Zulip empowers remote and flexible work.",
+  "cta": "See how we use Zulip",
+  "cta2": "Create an organization",
+  "ctaPage": "app",
+  "cta2Page": "login",
+  "image": "/brandimg/zulip/screen.webp",
+  "imageH": 440,
+  "imageFit": "contain"
+ },
+ "home": {
+  "order": [
+   "features"
+  ],
+  "layout": "rows",
+  "featuresTitle": "Designed for async conversations."
+ },
+ "nav": [
+  {
+   "label": "Why Zulip",
+   "page": "safety"
+  }
+ ],
+ "app": {
+  "product": "Zulip",
+  "space": "Zulip",
+  "prefix": "#",
+  "composerPlain": true,
+  "membersLabel": "Members",
+  "composer": "Message",
+  "groups": [
+   {
+    "label": "Channels",
+    "channels": [
+     {
+      "name": "general",
+      "topic": "moving to Zulip",
+      "messages": [
+       {
+        "author": "Ariella Drake",
+        "role": "",
+        "text": "Out of curiosity, what's special about Zulip?",
+        "time": "11:07 AM"
+       },
+       {
+        "author": "Maxy Stert",
+        "role": "",
+        "text": "The engineering team tested Zulip for a week, and it worked great, especially for async conversations.",
+        "time": "11:21 AM"
+       },
+       {
+        "author": "Maxy Stert",
+        "role": "",
+        "text": "Way nicer than email or issue comments for talking things over.",
+        "time": "11:22 AM"
+       },
+       {
+        "author": "Kevin Lin",
+        "role": "",
+        "text": "Yeah, I felt looped in on what I need to know, and not distracted by the rest. Awesome for my focus time.",
+        "time": "11:40 AM"
+       },
+       {
+        "author": "Bo Williams",
+        "role": "",
+        "text": "I was out for a couple of days, and it was so easy to catch up, and continue conversations from where they left off.",
+        "time": "11:42 AM"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "members": []
+ },
+ "features": [
+  {
+   "title": "Get an overview of conversations with unread messages in your inbox.",
+   "body": "",
+   "v": true,
+   "image": "/brandimg/zulip/tab1.webp"
+  },
+  {
+   "title": "Focus on one conversation at a time, no matter how many others are happening.",
+   "body": "",
+   "v": true,
+   "image": "/brandimg/zulip/tab2.webp"
+  },
+  {
+   "title": "Reply to each conversation in context.",
+   "body": "",
+   "v": true,
+   "image": "/brandimg/zulip/tab3.webp"
+  },
+  {
+   "title": "Conversations continue seamlessly over time.",
+   "body": "",
+   "v": true,
+   "image": "/brandimg/zulip/tab4.webp"
+  },
+  {
+   "title": "Start a new conversation by giving it a brief topic.",
+   "body": "",
+   "v": true,
+   "image": "/brandimg/zulip/tab5.webp"
+  }
+ ],
+ "about": {
+  "title": "Zulip empowers remote and flexible work.",
+  "body": "Check out these case studies to see the impact."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Homepage copy, screenshots, quotes",
+    "url": "https://zulip.com/"
+   },
+   {
+    "what": "Logo",
+    "url": "https://static.zulipchat.com/static/images/logo/zulip-icon-128x128.png"
+   }
+  ],
+  "missing": []
+ }
+}

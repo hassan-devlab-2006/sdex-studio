@@ -1,0 +1,14 @@
+const B='https://sdex-studio.vercel.app';
+const c=await (await fetch(B+'/api/v1/projects',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'x'})})).json();
+const h={'content-type':'application/json',authorization:'Bearer '+c.key};
+const op=async o=>(await fetch(B+`/api/v1/projects/${c.id}/ops`,{method:'POST',headers:h,body:JSON.stringify(o)})).json();
+const tl=await op({op:'list_templates',category:'restaurants'});const list=Array.isArray(tl)?tl:tl.templates;console.log(list.length,Object.keys(list[0]),list.slice(0,3).map(t=>t.name));
+const t=list.find(t=>/barbeque/i.test(t.name));await op({op:'use_template',templateId:t.id});
+const g=await (await fetch(B+`/api/v1/projects/${c.id}?outline=1`,{headers:h})).json();console.log(Object.keys(g));
+console.log(list.map(t=>t.name).join(', '));const show=(n,d)=>{if(d>4)return;console.log(' '.repeat(d*2)+n.type+' | '+n.name+' | '+(n.text||'')+' ('+n.children.length+')');n.children.slice(0,12).forEach(x=>show(x,d+1))};
+show(g.outline||g.ast,0);
+const full=await (await fetch(B+`/api/v1/projects/${c.id}`,{headers:h})).json();
+const strip=n=>({type:n.type,name:n.name,props:n.props,children:n.children.length});
+const nav=full.ast.children[1];console.log(JSON.stringify(strip(nav)),JSON.stringify(strip(nav.children[1].children[0])),JSON.stringify(strip(nav.children[2].children[0])));
+const cont=full.ast.children[2];console.log(JSON.stringify(strip(cont)),cont.children.map(s=>JSON.stringify(strip(s))).slice(0,2).join('\n'));
+console.log(JSON.stringify(full.ast.props), JSON.stringify(full.ast.children[3].props));

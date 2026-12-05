@@ -1,0 +1,168 @@
+{
+ "id": "golds",
+ "kind": "gym",
+ "name": "Gold's Gym",
+ "country": "United States",
+ "site": "https://www.goldsgym.com",
+ "blurb": "Premier strength training & bodybuilding gym offering group classes, free weights, and expert trainers.",
+ "verified": "partial",
+ "note": "Copy and photos from goldsgym.com home page and /free-pass. No prices anywhere on the site (membership is per club), so none are shown. No FAQ page exists (/faq and /faqs are 404), so no FAQ band.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#231f20",
+  "mute": "#5f5f5f",
+  "line": "#e7e4e4",
+  "card": "#ffffff",
+  "accent": "#ffd600",
+  "accentFg": "#0a0203",
+  "accentText": "#0a0203",
+  "navBg": "#0a0203",
+  "navInk": "#ffffff",
+  "heroBg": "#0a0203",
+  "heroInk": "#ffffff",
+  "radius": "8px",
+  "font": "sans",
+  "caps": true,
+  "variant": "center",
+  "fontFamily": "Acumin Pro, Hanken Grotesk, system-ui, sans-serif",
+  "headFont": "Acumin Pro ExtraCondensed, Barlow Condensed, system-ui, sans-serif",
+  "headWeight": "800"
+ },
+ "logo": {
+  "text": "Gold's Gym",
+  "image": "/brandlogos/golds.svg"
+ },
+ "hero": {
+  "headline": "Stronger Starts Here",
+  "sub": "Get your free trial to the original home of serious training, Gold's Gym.",
+  "cta": "Join Now",
+  "cta2": "Free pass",
+  "ctaGo": "signup",
+  "cta2Go": "signup"
+ },
+ "stats": [
+  {
+   "label": "Avg. Gross Revenue Per Gym",
+   "value": "$1.9M+"
+  },
+  {
+   "label": "Locations worldwide",
+   "value": "500+"
+  },
+  {
+   "label": "Countries",
+   "value": "30+"
+  }
+ ],
+ "featuresTitle": "60 Years of Serious Training",
+ "features": [
+  {
+   "title": "1938",
+   "body": "Joe was a self made man that made gym equipment himself",
+   "icon": "box"
+  },
+  {
+   "title": "1945",
+   "body": "After World War II, Joe returns to California to pursue his two passions, weight training and body building.",
+   "icon": "check"
+  },
+  {
+   "title": "1965",
+   "body": "Joe opens the first Gold's Gym at Venice Beach. A legend is born.",
+   "icon": "globe"
+  },
+  {
+   "title": "Arnold Schwarzenegger",
+   "body": "\"When I came here, I had no money, Joe let me train in his studio anyway for free.\"",
+   "icon": "users"
+  }
+ ],
+ "items": [
+  {
+   "name": "Personal training",
+   "kind": "Training at Gold's Gym",
+   "meta": "Customized workout plans · Expert guidance",
+   "desc": "Achieve your fitness goals with Gold's Gym personal training. Our personal trainers design customized workout plans and offer expert guidance to help you reach peak performance and track progress.",
+   "price": "",
+   "image": "/brandimg/golds/01-personal-training.webp",
+   "v": true
+  },
+  {
+   "name": "Group classes",
+   "kind": "Training at Gold's Gym",
+   "meta": "From cycling to HIIT · Expert instructors",
+   "desc": "Push your limits and have fun with our energizing group fitness classes. From cycling to HIIT, our expert instructors will keep you motivated every step of the way.",
+   "price": "",
+   "image": "/brandimg/golds/02-group-classes.webp",
+   "v": true
+  },
+  {
+   "name": "EQUIPMENT for every goal",
+   "kind": "Training at Gold's Gym",
+   "meta": "Cutting-edge machines · Free weights",
+   "desc": "Gold's Gym is equipped with cutting-edge machines and free weights designed to help every athlete reach their potential, no matter the goal.",
+   "price": "",
+   "image": "/brandimg/golds/03-equipment.webp",
+   "v": true
+  }
+ ],
+ "itemLabels": {
+  "list": "training at gold's gym",
+  "one": "Training",
+  "cta": "Learn more"
+ },
+ "groups": [
+  "Training at Gold's Gym"
+ ],
+ "plans": [],
+ "faq": [],
+ "about": {
+  "title": "Gold's Gym History",
+  "body": "For six decades, Gold's Gym has been at the forefront of fitness, pioneering life-changing transformations and unparalleled achievements. From its humble beginnings in Venice Beach, California, it has grown into a global fitness icon, spanning six continents and inspiring millions."
+ },
+ "nav": [
+  {
+   "label": "Free pass",
+   "go": "signup"
+  }
+ ],
+ "assets": {
+  "sources": [
+   {
+    "what": "nav labels, hero headline and Join Now button, 60 Years timeline (1938/1945/1965 tiles and Arnold quote), history paragraph, training at gold's gym blocks, franchise stats, store and news sections",
+    "url": "https://www.goldsgym.com/"
+   },
+   {
+    "what": "hero sub line and Free pass action",
+    "url": "https://www.goldsgym.com/free-pass/"
+   },
+   {
+    "what": "photos: personal training (3400x2268), group classes (2269x2400), equipment (3400x2268), downscaled on the long side only",
+    "url": "https://res.cloudinary.com/ggus-dev/image/private/s--dUgaXKS6--/c_auto,g_auto,w_3400,h_2268/v1/25fcf1e9/pt-still_training-at-golds-gym.webp"
+   },
+   {
+    "what": "logo file served in the site header (yellow wordmark, 399x35)",
+    "url": "https://www.goldsgym.com/wp-content/themes/golds-gym-theme/assets/images/gg-logo-yellow.svg"
+   },
+   {
+    "what": "computed styles: header/nav #0a0203, Join Now button #ffd600 with dark text, body text #231f20, headings Acumin Pro ExtraCondensed 900 uppercase",
+    "url": "https://www.goldsgym.com/"
+   },
+   {
+    "what": "blurb is the site's own meta description",
+    "url": "https://www.goldsgym.com/"
+   }
+  ],
+  "missing": [
+   "Fonts: Acumin Pro and Acumin Pro ExtraCondensed (proprietary, Adobe) not shipped; Hanken Grotesk (body) and Barlow Condensed 800 (headings) shipped as the open OFL matches",
+   "Nav labels News, Shop, Own a Gold's Gym and Find a club have no screen here so they are hidden; hero Find a Club button (club locator) not mirrored",
+   "1942 timeline tile shows no text on the site, so it is dropped",
+   "No prices or membership plans anywhere on the site (set per club), so none are shown and there is no cart",
+   "Site has no FAQ page (/faq and /faqs are 404), so no FAQ band",
+   "Stats are from the site's own-a-franchise band on the home page",
+   "Item taglines are short excerpts of the site's own block copy (the blocks have no taglines of their own)",
+   "Store, news, franchise and community sections of the home page are not mirrored (no screens for them)",
+   "About screen is not in the nav because the site's own nav has no about link (same handling as Crunch)"
+  ]
+ }
+}

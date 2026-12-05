@@ -1,0 +1,246 @@
+{
+ "id": "asda",
+ "domain": "supermarket",
+ "name": "ASDA",
+ "country": "United Kingdom",
+ "site": "https://www.asda.com/groceries",
+ "blurb": "British supermarket chain",
+ "currency": "GBP",
+ "verified": "yes",
+ "note": "Names, prices and product photos from asda.com/groceries category and product pages on 2026-12-01 (cloud browser for client-rendered grids, declared ForgeBot UA and browser PDP reads for og:image); logo is ASDA's own CDN asset; company facts from en.wikipedia.org.",
+ "theme": {
+  "bg": "#f6f6f6",
+  "ink": "#3d3d3d",
+  "mute": "#767676",
+  "line": "#d2d2d2",
+  "card": "#ffffff",
+  "accent": "#68a51c",
+  "accentFg": "#ffffff",
+  "navBg": "#3d3d3d",
+  "navInk": "#ffffff",
+  "heroBg": "#064f1d",
+  "heroInk": "#ffffff",
+  "deal": "#d43030",
+  "stock": "#538316",
+  "radius": "6px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "ASDA",
+  "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/ASDA%20Logo?fmt=png"
+ },
+ "hero": {
+  "headline": "British supermarket chain",
+  "sub": "Groceries, George clothing and more, from over 1,100 locations across the UK.",
+  "cta": "Shop groceries",
+  "cta2": "About ASDA"
+ },
+ "departments": [
+  {
+   "title": "Bakery",
+   "icon": "package",
+   "products": [
+    {
+     "name": "Exceptional by ASDA Double Chocolate Mini Panettone 100g",
+     "price": "£4.50",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5063717281235?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/exceptional-cakes/exceptional-by-asda-double-chocolate-mini-panettone-100g/9399008"
+    },
+    {
+     "name": "Exceptional by ASDA 6 Luxury Mince Pies",
+     "price": "£1.42",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5063089609866?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/exceptional-desserts-cream-cakes/exceptional-by-asda-6-luxury-mince-pies/9131570",
+     "was": "£2.84"
+    },
+    {
+     "name": "The BAKERY at ASDA Joyous 6 Mince Pies",
+     "price": "£1.19",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5051413270196?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/mince-pies/the-bakery-at-asda-joyous-6-mince-pies/2649505"
+    },
+    {
+     "name": "ASDA Festive 6 Iced Mince Pies",
+     "price": "£1.90",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5051413270189?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/mince-pies/asda-festive-6-iced-mince-pies/2649503"
+    },
+    {
+     "name": "Exceptional by ASDA 4 Irish Cream Liqueur Mince Pies",
+     "price": "£1.47",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5063717302022?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/exceptional-desserts-cream-cakes/exceptional-by-asda-4-irish-cream-liqueur-mince-pies/9394361",
+     "was": "£2.95"
+    },
+    {
+     "name": "ASDA 12 Magical Fairy Cakes",
+     "price": "£2.48",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5063089317211?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/fairy-cakes-cupcakes/asda-12-magical-fairy-cakes/9024759"
+    },
+    {
+     "name": "Exceptional by ASDA Chocolate & Caramel Panettone 750g",
+     "price": "£8.75",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5063717281228?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/exceptional-cakes/exceptional-by-asda-chocolate-caramel-panettone-750g/9401348"
+    },
+    {
+     "name": "ASDA Festive Chocolate Yule Log 240g",
+     "price": "£2.86",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5063717040696?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/yule-logs/asda-festive-chocolate-yule-log-240g/9295393"
+    },
+    {
+     "name": "The Bakery at ASDA High Protein White Medium Sliced 400g",
+     "price": "£1.15",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5063089993712?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/white-bread/the-bakery-at-asda-high-protein-white-medium-sliced-400g/9421682"
+    }
+   ]
+  },
+  {
+   "title": "Drinks",
+   "icon": "droplet",
+   "products": [
+    {
+     "name": "Radnor Fizz Apple Kids Juice Drink 4x330ml",
+     "price": "£1.50",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5026109008865?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/regular-flavoured-fizzy-drinks/radnor-fizz-apple-kids-juice-drink-4x330ml/7401524",
+     "was": "£1.97"
+    },
+    {
+     "name": "Radnor Fizz Tropical Kids Juice Drink 4x330ml",
+     "price": "£1.50",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5026109008643?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/sugar-free-diet-flavoured-fizzy-drinks/radnor-fizz-tropical-kids-juice-drink-4x330ml/7401526",
+     "was": "£1.97"
+    },
+    {
+     "name": "Tango Zero'd Thirst Trap Peach, Pineapple and Orange Sugar Free Bottle 2L",
+     "price": "£1.50",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5010102351271?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/sugar-free-diet-flavoured-fizzy-drinks/tango-zero-d-thirst-trap-peach-pineapple-and-orange-sugar-free-bottle-2l/9337819",
+     "was": "£1.97"
+    },
+    {
+     "name": "7UP 7UP Refreshing Lemon & Lime Taste Cans 8 x 330ml",
+     "price": "£3.00",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/4062139017850?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/regular-lemonade/7up-7up-refreshing-lemon-lime-taste-cans-8-x-330ml/9184420",
+     "was": "£3.70"
+    },
+    {
+     "name": "7UP Zero Sugar Free Lemon & Lime Cans 8 x 330ml",
+     "price": "£3.00",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/4060800310125?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/sugar-free-diet-flavoured-fizzy-drinks/7up-zero-sugar-free-lemon-lime-cans-8-x-330ml/7694369",
+     "was": "£3.70"
+    },
+    {
+     "name": "Schweppes Pink Soda 1L Bottle",
+     "price": "£1.00",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5449000133717?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/mixers/schweppes-pink-soda-1l-bottle/7247163",
+     "was": "£1.87"
+    },
+    {
+     "name": "Pepsi Max No Caffeine No Sugar Cola Cans 24 x 330ml",
+     "price": "£8.30",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/4060800309167?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/sugar-free-diet-cola/pepsi-max-no-caffeine-no-sugar-cola-cans-24-x-330ml/7594656",
+     "was": "£12.50"
+    },
+    {
+     "name": "Pepsi Max Cherry No Sugar Cola Cans 24 x 330ml",
+     "price": "£8.00",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/4060800303356?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/sugar-free-diet-cola/pepsi-max-cherry-no-sugar-cola-cans-24-x-330ml/6936568",
+     "was": "£12.50"
+    },
+    {
+     "name": "Dr Pepper Zero Cherry Crush 24 x 330ml Cans",
+     "price": "£15",
+     "specs": [],
+     "desc": "",
+     "image_url": "https://asdagroceries.scene7.com/is/image/asdagroceries/5449000336637?$PDPImageProd$&dpr=on,1",
+     "url": "https://www.asda.com/groceries/product/dr-pepper/dr-pepper-zero-cherry-crush-24-x-330ml-cans/9232311"
+    }
+   ]
+  }
+ ],
+ "checkout": {
+  "cities": [
+   "London",
+   "Manchester",
+   "Leeds",
+   "Birmingham"
+  ]
+ },
+ "stores": [
+  {
+   "name": "Asda House",
+   "address": "Leeds, West Yorkshire, England",
+   "detail": "Headquarters"
+  }
+ ],
+ "about": {
+  "title": "About ASDA",
+  "body": "Asda Stores Limited is a British supermarket chain headquartered in Leeds, West Yorkshire. Founded in 1949 as Associated Dairies, it took the Asda name in 1965 and today runs more than 1,100 locations across the United Kingdom, selling groceries, general merchandise and financial services."
+ },
+ "sources": [
+  {
+   "what": "Products, prices and photos: bakery",
+   "url": "https://www.asda.com/groceries/bakery"
+  },
+  {
+   "what": "Products, prices and photos: drinks",
+   "url": "https://www.asda.com/groceries/drinks"
+  },
+  {
+   "what": "Logo",
+   "url": "https://www.asda.com/"
+  },
+  {
+   "what": "Company facts",
+   "url": "https://en.wikipedia.org/wiki/Asda"
+  }
+ ],
+ "missing": []
+}

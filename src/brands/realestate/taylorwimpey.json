@@ -1,0 +1,548 @@
+{
+ "id": "taylorwimpey",
+ "family": "booking",
+ "kind": "property",
+ "name": "Taylor Wimpey",
+ "country": "United Kingdom",
+ "site": "https://www.taylorwimpey.co.uk/",
+ "blurb": "Find new homes near you. Which new home is perfect for you?",
+ "verified": "yes",
+ "note": "Developments and photos from taylorwimpey.co.uk; copy and images from the Taylor Wimpey homepage.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#2a1238",
+  "mute": "#6b5a74",
+  "line": "#e6dce8",
+  "card": "#f8f4f9",
+  "accent": "#c61a41",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#3b1953",
+  "heroBg": "#3b1953",
+  "heroInk": "#ffffff",
+  "radius": "4px",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Noto Sans, system-ui, sans-serif",
+  "headFont": "Lora, system-ui, serif",
+  "headWeight": 700
+ },
+ "logo": {
+  "text": "Taylor Wimpey",
+  "image": "/brandlogos/taylorwimpey.svg"
+ },
+ "nav": [
+  {
+   "label": "New homes",
+   "go": "results"
+  },
+  {
+   "label": "Ways to buy",
+   "go": "offers"
+  },
+  {
+   "label": "Why choose us",
+   "go": "about"
+  },
+  {
+   "label": "Support",
+   "go": "help"
+  },
+  {
+   "label": "Log in",
+   "go": "account"
+  }
+ ],
+ "promo": "Award winning homes: 5 stars for customer satisfaction from the Home Builders Federation",
+ "hero": {
+  "eyebrow": "New homes",
+  "headline": "Which new home is perfect for you?",
+  "sub": "Find new homes near you.",
+  "cta": "Find new homes",
+  "cta2": "Ways to buy",
+  "image": "/brandimg/taylorwimpey/hero.webp"
+ },
+ "homeSections": [
+  "listings",
+  "offers",
+  "story",
+  "search"
+ ],
+ "labels": {
+  "noun": "property",
+  "placeCta": "View development",
+  "continueCta": "Book an appointment",
+  "placesLabel": "Location",
+  "nightsLabel": "Bedrooms",
+  "guestsLabel": "Price range",
+  "stayTitle": "Book an appointment",
+  "hotelLabel": "Development",
+  "unitLabel": "Home",
+  "unitHint": "Choose on the development page",
+  "stayLabel": "Bedrooms",
+  "arriveLabel": "Appointment time",
+  "arriveTitle": "Appointment time",
+  "guestTitle": "Your details",
+  "addonsLabel": "Your enquiry",
+  "addonsTotal": "Total"
+ },
+ "search": {
+  "title": "Find new homes near you",
+  "fields": [
+   {
+    "label": "Location",
+    "placeholder": "Town or postcode",
+    "bind": "place"
+   }
+  ],
+  "places": [
+   "Bolton",
+   "Tyldesley",
+   "Llandaff",
+   "Miskin"
+  ],
+  "nights": [
+   "Any"
+  ],
+  "guests": [
+   "Any"
+  ],
+  "cta": "Search"
+ },
+ "filters": [
+  {
+   "label": "Wales",
+   "flag": "wales"
+  }
+ ],
+ "listings": {
+  "title": "New homes",
+  "sub": "Which new home is perfect for you?",
+  "items": [
+   {
+    "id": "lever_valley",
+    "name": "Lever Valley",
+    "area": "Bolton, Greater Manchester",
+    "address": "Stopes Road, Little Lever, Bolton, Greater Manchester, BL3 1NR",
+    "phone": "01204806912",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£322,995",
+    "per": "Prices from",
+    "tags": [
+     "New homes",
+     "Family homes",
+     "Save energy",
+     "Up to £439,995"
+    ],
+    "lacks": [
+     "wales"
+    ],
+    "about": "Bringing semi-detached, mews and detached style homes, across 2 and 2.5 storeys With plans for a play area at the entrance for residents to enjoy",
+    "policy": "Designed with energy efficiency in mind Modern interiors with the option to upgrade when you reserve",
+    "images": [
+     "/brandimg/taylorwimpey/lever-valley-1.webp",
+     "/brandimg/taylorwimpey/lever-valley-2.webp",
+     "/brandimg/taylorwimpey/lever-valley-3.webp"
+    ],
+    "image": "/brandimg/taylorwimpey/lever-valley-1.webp",
+    "v": true
+   },
+   {
+    "id": "bridgewater_place",
+    "name": "Bridgewater Place",
+    "area": "Tyldesley, Greater Manchester",
+    "address": "Bridgewater Road, Mosley Common, Tyldesley, Greater Manchester, M28 1AD",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£379,995",
+    "per": "Prices from",
+    "tags": [
+     "New homes",
+     "Bus route",
+     "Family homes",
+     "Up to £628,995"
+    ],
+    "lacks": [
+     "wales"
+    ],
+    "about": "A brand new development, bringing a range of 3, 4 & 5 bedroom homes Ideal for families with and energy efficient features",
+    "policy": "Each home features solar panels and triple glazing 2.5 storey homes with a spacious top floor bedroom",
+    "images": [
+     "/brandimg/taylorwimpey/bridgewater-place-1.webp",
+     "/brandimg/taylorwimpey/bridgewater-place-2.webp",
+     "/brandimg/taylorwimpey/bridgewater-place-3.webp"
+    ],
+    "image": "/brandimg/taylorwimpey/bridgewater-place-1.webp",
+    "v": true
+   },
+   {
+    "id": "parc_llandaf",
+    "name": "Parc Llandaf",
+    "area": "Llandaff, Cardiff",
+    "address": "Llantrisant Road, Llandaff, Cardiff, CF5 2FH",
+    "phone": "02920 002721",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£240,000",
+    "per": "Prices from",
+    "tags": [
+     "New homes",
+     "Family homes",
+     "High spec",
+     "Up to £759,000"
+    ],
+    "lacks": [],
+    "about": "Family homes / High spec / Near schools / Well located / Walk to town / Modern look",
+    "policy": "Llantrisant Road, Llandaff, Cardiff, CF5 2FH.",
+    "images": [
+     "/brandimg/taylorwimpey/parc-llandaf-1.webp",
+     "/brandimg/taylorwimpey/parc-llandaf-2.webp",
+     "/brandimg/taylorwimpey/parc-llandaf-3.webp"
+    ],
+    "image": "/brandimg/taylorwimpey/parc-llandaf-1.webp",
+    "v": true
+   },
+   {
+    "id": "melin_newydd",
+    "name": "Melin Newydd",
+    "area": "Miskin, Rhondda Cynon Taff",
+    "address": "Land Off Cefn Yr Hendy, Miskin, Rhondda Cynon Taff, CF72 8SW",
+    "phone": "01443 508589",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£490,000",
+    "per": "Prices from",
+    "tags": [
+     "New homes",
+     "Well located",
+     "Family homes",
+     "Up to £695,000"
+    ],
+    "lacks": [],
+    "about": "Well located / Family homes / Save energy / Near schools / Solar panels / Play area",
+    "policy": "Land Off Cefn Yr Hendy, Miskin, Rhondda Cynon Taff, CF72 8SW.",
+    "images": [
+     "/brandimg/taylorwimpey/melin-newydd-1.webp",
+     "/brandimg/taylorwimpey/melin-newydd-2.webp",
+     "/brandimg/taylorwimpey/melin-newydd-3.webp"
+    ],
+    "image": "/brandimg/taylorwimpey/melin-newydd-1.webp",
+    "v": true
+   },
+   {
+    "id": "west_craigs",
+    "name": "West Craigs",
+    "area": "Maybury, Edinburgh",
+    "address": "Craigs Road, Maybury, Edinburgh, EH12 8FE",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£369,995",
+    "per": "Prices from",
+    "tags": [
+     "New homes",
+     "Award winner",
+     "5 star homes",
+     "Up to £589,995"
+    ],
+    "lacks": [
+     "wales"
+    ],
+    "about": "Award winner / 5 star homes / Premium spec / Near schools / Offers / Selling fast",
+    "policy": "Craigs Road, Maybury, Edinburgh, EH12 8FE.",
+    "images": [
+     "/brandimg/taylorwimpey/west-craigs-1.webp",
+     "/brandimg/taylorwimpey/west-craigs-2.webp",
+     "/brandimg/taylorwimpey/west-craigs-3.webp"
+    ],
+    "image": "/brandimg/taylorwimpey/west-craigs-1.webp",
+    "v": true
+   },
+   {
+    "id": "pentland_gardens",
+    "name": "Pentland Gardens",
+    "area": "Bilston, Midlothian",
+    "address": "30 Corby Craig Terrace, Bilston, Midlothian, EH25 9TH",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£399,995",
+    "per": "Prices from",
+    "tags": [
+     "New homes",
+     "5 star homes",
+     "Green space",
+     "Up to £494,995"
+    ],
+    "lacks": [
+     "wales"
+    ],
+    "about": "5 star homes / Green space / Semi rural / Modern look / Save energy / Well located",
+    "policy": "30 Corby Craig Terrace, Bilston, Midlothian, EH25 9TH.",
+    "images": [
+     "/brandimg/taylorwimpey/pentland-gardens-1.webp",
+     "/brandimg/taylorwimpey/pentland-gardens-2.webp",
+     "/brandimg/taylorwimpey/pentland-gardens-3.webp"
+    ],
+    "image": "/brandimg/taylorwimpey/pentland-gardens-1.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "Why Taylor Wimpey",
+  "sub": "We're proud to have been awarded 5 stars for customer satisfaction by the Home Builders Federation.",
+  "items": [
+   {
+    "id": "personalise",
+    "name": "Personalise your home",
+    "desc": "When you buy a Taylor Wimpey home you can personalise your home online. Choose your kitchen, bathroom and other options from the comfort of your sofa.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "image": "/brandimg/taylorwimpey/unit_personalise.webp",
+    "v": true
+   },
+   {
+    "id": "touchpoint",
+    "name": "Home buying journey online",
+    "desc": "Touchpoint provides a personalised online home buying experience to keep you informed throughout the build process and after you have moved in.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "image": "/brandimg/taylorwimpey/unit_touchpoint.webp",
+    "v": true
+   },
+   {
+    "id": "ethos",
+    "name": "Our design ethos",
+    "desc": "We spend a lot of time asking our customers how they want to live. While tastes differ, we are guided by the things they agree on.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "image": "/brandimg/taylorwimpey/unit_ethos.webp",
+    "v": true
+   },
+   {
+    "id": "buynew",
+    "name": "Why buy new?",
+    "desc": "There's plenty of reasons why buying a new home makes sense. Find out more here.",
+    "price": "",
+    "per": "",
+    "feats": [],
+    "image": "/brandimg/taylorwimpey/unit_buynew.webp",
+    "v": true
+   }
+  ]
+ },
+ "extras": {
+  "title": "Home buying journey online",
+  "sub": "With Touchpoint.",
+  "items": [
+   {
+    "name": "Touchpoint",
+    "price": "",
+    "desc": "Touchpoint provides a personalised online home buying experience to keep you informed throughout the build process and after you have moved in.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Book an appointment",
+  "sub": "Your details.",
+  "arrivals": [
+   "09:00",
+   "11:00",
+   "13:00",
+   "15:00",
+   "17:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Appointment requested",
+  "sub": "Taylor Wimpey will confirm by email."
+ },
+ "offers": {
+  "title": "Help with buying your new home",
+  "items": [
+   {
+    "title": "Your First Home",
+    "body": "The Government's new Your First Home scheme is designed to help more first-time buyers purchase a new-build home with a smaller upfront deposit.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Deposit Top-Up",
+    "body": "Put down a 10% deposit, and we'll top it up by 5%, making it easier to buy the home you've always wanted.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Easymover",
+    "body": "Secure the home you love before your old one's sold.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Help to Buy",
+    "body": "Find out how Help to Buy can make it easier for you to afford your dream home.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Part Exchange",
+    "body": "With part exchange, you can avoid the hassle of selling your current property and move into your dream home with ease.",
+    "cta": "Find out more",
+    "go": "results"
+   },
+   {
+    "title": "Shared Ownership",
+    "body": "We're working with Sage Homes to offer a shared ownership scheme on selected homes across the UK.",
+    "cta": "Find out more",
+    "go": "results"
+   }
+  ]
+ },
+ "places": {
+  "title": "Find new homes near you",
+  "items": [
+   {
+    "id": "lever_valley",
+    "name": "Lever Valley",
+    "address": "Stopes Road, Little Lever, Bolton, Greater Manchester, BL3 1NR",
+    "meta": "Bolton, Greater Manchester"
+   },
+   {
+    "id": "bridgewater_place",
+    "name": "Bridgewater Place",
+    "address": "Bridgewater Road, Mosley Common, Tyldesley, Greater Manchester, M28 1AD",
+    "meta": "Tyldesley, Greater Manchester"
+   },
+   {
+    "id": "parc_llandaf",
+    "name": "Parc Llandaf",
+    "address": "Llantrisant Road, Llandaff, Cardiff, CF5 2FH",
+    "meta": "Llandaff, Cardiff"
+   },
+   {
+    "id": "melin_newydd",
+    "name": "Melin Newydd",
+    "address": "Land Off Cefn Yr Hendy, Miskin, Rhondda Cynon Taff, CF72 8SW",
+    "meta": "Miskin, Rhondda Cynon Taff"
+   },
+   {
+    "id": "west_craigs",
+    "name": "West Craigs",
+    "address": "Craigs Road, Maybury, Edinburgh, EH12 8FE",
+    "meta": "Maybury, Edinburgh"
+   },
+   {
+    "id": "pentland_gardens",
+    "name": "Pentland Gardens",
+    "address": "30 Corby Craig Terrace, Bilston, Midlothian, EH25 9TH",
+    "meta": "Bilston, Midlothian"
+   }
+  ]
+ },
+ "help": {
+  "title": "Support",
+  "items": [
+   {
+    "q": "How is customer satisfaction rated?",
+    "a": "Taylor Wimpey holds 5 stars for customer satisfaction from the Home Builders Federation."
+   },
+   {
+    "q": "What is Touchpoint?",
+    "a": "Touchpoint provides a personalised online home buying experience to keep you informed throughout the build process and after you have moved in."
+   }
+  ]
+ },
+ "about": {
+  "title": "Why Taylor Wimpey",
+  "body": "We're proud to have been awarded 5 stars for customer satisfaction by the Home Builders Federation.",
+  "points": [
+   "Personalise your home",
+   "Home buying journey online",
+   "Our design ethos",
+   "Why buy new?"
+  ],
+  "image": "/brandimg/taylorwimpey/about.webp"
+ },
+ "account": {
+  "title": "Log in",
+  "sub": "Find new homes near you."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "homepage copy and images",
+    "url": "https://www.taylorwimpey.co.uk/"
+   },
+   {
+    "what": "font and colour: Computed styles on the home page: headings Lora, body Noto Sans, buttons #c61a41 on white text; logo purple #3b1953 and red #c61a41. Both fonts are open Google fonts.",
+    "url": "https://www.taylorwimpey.co.uk/"
+   },
+   {
+    "what": "development page: Lever Valley",
+    "url": "https://www.taylorwimpey.co.uk/new-homes/bolton/lever-valley"
+   },
+   {
+    "what": "development page: Bridgewater Place",
+    "url": "https://www.taylorwimpey.co.uk/new-homes/tyldesley/bridgewater-place"
+   },
+   {
+    "what": "development page: Parc Llandaf",
+    "url": "https://www.taylorwimpey.co.uk/new-homes/llandaff/parc-llandaf"
+   },
+   {
+    "what": "development page: Melin Newydd",
+    "url": "https://www.taylorwimpey.co.uk/new-homes/miskin/melin-newydd"
+   },
+   {
+    "what": "development page: West Craigs",
+    "url": "https://www.taylorwimpey.co.uk/new-homes/maybury/west-craigs"
+   },
+   {
+    "what": "development page: Pentland Gardens",
+    "url": "https://www.taylorwimpey.co.uk/new-homes/bilston/pentland-gardens"
+   },
+   {
+    "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/taylorwimpey: Noto Sans 400/600/700 and Lora 400/700",
+    "url": "https://fontsource.org/"
+   }
+  ],
+  "missing": []
+ }
+}

@@ -1,0 +1,563 @@
+{
+ "id": "digitalocean",
+ "domain": "hosting",
+ "name": "DigitalOcean",
+ "country": "United States",
+ "site": "https://www.digitalocean.com/",
+ "blurb": "Cloud infrastructure for developers: Droplets, App Platform, Kubernetes and block storage.",
+ "verified": "partial",
+ "note": "Prices in USD as listed 2026-12-01. Droplet table: Basic, Regular CPU option. Kubernetes and App Platform entries are the 'starting at' prices.",
+ "theme": {
+  "bg": "#000000",
+  "ink": "#f4f5f5",
+  "mute": "#e5eceb",
+  "line": "#1f403e",
+  "card": "#081f1e",
+  "accent": "#6fe0ed",
+  "accentFg": "#000000",
+  "navBg": "#000000",
+  "navInk": "#f4f5f5",
+  "heroBg": "#000f0f",
+  "heroInk": "#f4f5f5",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Inter",
+  "headFont": "Plus Jakarta Sans",
+  "headWeight": "800"
+ },
+ "logo": {
+  "text": "DigitalOcean",
+  "image": "/brandlogos/digitalocean.png"
+ },
+ "nav": [
+  {
+   "label": "Droplets",
+   "go": "dept-0"
+  },
+  {
+   "label": "App Platform",
+   "go": "dept-1"
+  },
+  {
+   "label": "Kubernetes",
+   "go": "dept-2"
+  },
+  {
+   "label": "Storage",
+   "go": "dept-3"
+  },
+  {
+   "label": "Get Support",
+   "go": "support"
+  },
+  {
+   "label": "About",
+   "go": "about"
+  }
+ ],
+ "hero": {
+  "headline": "Simple, predictable pricing for virtual machines",
+  "sub": "Manage your budget with our monthly caps or usage-based pricing options.",
+  "cta": "Get started",
+  "ctaGo": "dept-0",
+  "cta2": "App Platform",
+  "cta2Go": "dept-1",
+  "image": "/brandimg/digitalocean/hero.webp",
+  "imageW": 1200,
+  "imageH": 600
+ },
+ "departments": [
+  {
+   "title": "Basic Droplets",
+   "items": [
+    {
+     "name": "512 MiB / 1 vCPU",
+     "price": "$4.00",
+     "desc": "Basic Droplet",
+     "v": true,
+     "per": "per month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "512 MiB"
+      },
+      {
+       "k": "vCPU",
+       "v": "1 vCPU"
+      },
+      {
+       "k": "Transfer",
+       "v": "500 GiB"
+      },
+      {
+       "k": "SSD",
+       "v": "10 GiB"
+      },
+      {
+       "k": "Price per hour",
+       "v": "$0.00595"
+      }
+     ],
+     "features": [
+      "512 MiB memory",
+      "1 vCPU",
+      "500 GiB transfer",
+      "10 GiB SSD"
+     ]
+    },
+    {
+     "name": "1 GiB / 1 vCPU",
+     "price": "$6.00",
+     "desc": "Basic Droplet",
+     "v": true,
+     "per": "per month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "1 GiB"
+      },
+      {
+       "k": "vCPU",
+       "v": "1 vCPU"
+      },
+      {
+       "k": "Transfer",
+       "v": "1,000 GiB"
+      },
+      {
+       "k": "SSD",
+       "v": "25 GiB"
+      },
+      {
+       "k": "Price per hour",
+       "v": "$0.00893"
+      }
+     ],
+     "features": [
+      "1 GiB memory",
+      "1 vCPU",
+      "1,000 GiB transfer",
+      "25 GiB SSD"
+     ]
+    },
+    {
+     "name": "2 GiB / 1 vCPU",
+     "price": "$12.00",
+     "desc": "Basic Droplet",
+     "v": true,
+     "per": "per month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "2 GiB"
+      },
+      {
+       "k": "vCPU",
+       "v": "1 vCPU"
+      },
+      {
+       "k": "Transfer",
+       "v": "2,000 GiB"
+      },
+      {
+       "k": "SSD",
+       "v": "50 GiB"
+      },
+      {
+       "k": "Price per hour",
+       "v": "$0.01786"
+      }
+     ],
+     "features": [
+      "2 GiB memory",
+      "1 vCPU",
+      "2,000 GiB transfer",
+      "50 GiB SSD"
+     ]
+    },
+    {
+     "name": "2 GiB / 2 vCPUs",
+     "price": "$18.00",
+     "desc": "Basic Droplet",
+     "v": true,
+     "per": "per month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "2 GiB"
+      },
+      {
+       "k": "vCPU",
+       "v": "2 vCPUs"
+      },
+      {
+       "k": "Transfer",
+       "v": "3,000 GiB"
+      },
+      {
+       "k": "SSD",
+       "v": "60 GiB"
+      },
+      {
+       "k": "Price per hour",
+       "v": "$0.02679"
+      }
+     ],
+     "features": [
+      "2 GiB memory",
+      "2 vCPUs",
+      "3,000 GiB transfer",
+      "60 GiB SSD"
+     ]
+    },
+    {
+     "name": "4 GiB / 2 vCPUs",
+     "price": "$24.00",
+     "desc": "Basic Droplet",
+     "v": true,
+     "per": "per month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "4 GiB"
+      },
+      {
+       "k": "vCPU",
+       "v": "2 vCPUs"
+      },
+      {
+       "k": "Transfer",
+       "v": "4,000 GiB"
+      },
+      {
+       "k": "SSD",
+       "v": "80 GiB"
+      },
+      {
+       "k": "Price per hour",
+       "v": "$0.03571"
+      }
+     ],
+     "features": [
+      "4 GiB memory",
+      "2 vCPUs",
+      "4,000 GiB transfer",
+      "80 GiB SSD"
+     ]
+    },
+    {
+     "name": "8 GiB / 4 vCPUs",
+     "price": "$48.00",
+     "desc": "Basic Droplet",
+     "v": true,
+     "per": "per month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "8 GiB"
+      },
+      {
+       "k": "vCPU",
+       "v": "4 vCPUs"
+      },
+      {
+       "k": "Transfer",
+       "v": "5,000 GiB"
+      },
+      {
+       "k": "SSD",
+       "v": "160 GiB"
+      },
+      {
+       "k": "Price per hour",
+       "v": "$0.07143"
+      }
+     ],
+     "features": [
+      "8 GiB memory",
+      "4 vCPUs",
+      "5,000 GiB transfer",
+      "160 GiB SSD"
+     ]
+    },
+    {
+     "name": "16 GiB / 8 vCPUs",
+     "price": "$96.00",
+     "desc": "Basic Droplet",
+     "v": true,
+     "per": "per month",
+     "specs": [
+      {
+       "k": "Memory",
+       "v": "16 GiB"
+      },
+      {
+       "k": "vCPU",
+       "v": "8 vCPUs"
+      },
+      {
+       "k": "Transfer",
+       "v": "6,000 GiB"
+      },
+      {
+       "k": "SSD",
+       "v": "320 GiB"
+      },
+      {
+       "k": "Price per hour",
+       "v": "$0.14286"
+      }
+     ],
+     "features": [
+      "16 GiB memory",
+      "8 vCPUs",
+      "6,000 GiB transfer",
+      "320 GiB SSD"
+     ]
+    }
+   ],
+   "blurb": "Basic Droplets have the most efficient CPU usage at a lower cost for workloads that underuse dedicated threads. They’re ideal for bursty applications that can handle variable levels of CPU."
+  },
+  {
+   "title": "App Platform",
+   "items": [
+    {
+     "name": "Free Tier",
+     "price": "$0",
+     "desc": "Starting at",
+     "v": true,
+     "per": "/month",
+     "features": [
+      "3 apps with static sites",
+      "1GiB data transfer allowance per app with static sites",
+      "Deployment from GitHub and Gitlab",
+      "Automatic HTTPS",
+      "Bring your custom domain",
+      "Global CDN",
+      "DDoS mitigation",
+      "Unlimited team members"
+     ],
+     "cta": "Get started"
+    },
+    {
+     "name": "Paid Tier",
+     "price": "$5",
+     "desc": "Starting at. Includes all Free Tier features plus:",
+     "v": true,
+     "per": "/month",
+     "features": [
+      "Deployment from Container Registries",
+      "Shared and Dedicated CPU",
+      "Horizontal and Vertical Scaling",
+      "CPU-based Autoscaling",
+      "Automatic OS patching",
+      "Hourly application metrics"
+     ],
+     "cta": "Get started"
+    },
+    {
+     "name": "Dedicated Egress IPs",
+     "price": "$25.00",
+     "desc": "Quantity: 1",
+     "v": true,
+     "per": "/mo per app"
+    },
+    {
+     "name": "Development Database",
+     "price": "$7.00",
+     "desc": "Quantity: 1 (512 MiB)",
+     "v": true,
+     "per": "/mo"
+    }
+   ],
+   "blurb": "Build, deploy, and scale apps quickly using a simple, fully managed solution. We'll handle the infrastructure, app runtimes, and dependencies, so you can focus on your code."
+  },
+  {
+   "title": "Kubernetes",
+   "items": [
+    {
+     "name": "Basic",
+     "price": "$12",
+     "desc": "Starting at",
+     "v": true,
+     "per": "/month/node",
+     "features": [
+      "Variable workloads",
+      "Free inbound data transfer",
+      "Free outbound data transfer starting at 2,000 GiB/month with a $0.01/GiB overage charge"
+     ]
+    },
+    {
+     "name": "CPU-optimized",
+     "price": "$42",
+     "desc": "Starting at",
+     "v": true,
+     "per": "/month/node",
+     "features": [
+      "Dedicated CPU",
+      "Includes everything in Basic node",
+      "2 GiB RAM per CPU",
+      "Lower cost per dedicated vCPU"
+     ]
+    },
+    {
+     "name": "General purpose",
+     "price": "$63",
+     "desc": "Starting at",
+     "v": true,
+     "per": "/month/node",
+     "features": [
+      "Dedicated CPU",
+      "Includes everything in Basic node",
+      "4 GiB RAM per CPU",
+      "Optimal for a wide range of workloads"
+     ]
+    },
+    {
+     "name": "Memory-optimized",
+     "price": "$84",
+     "desc": "Starting at",
+     "v": true,
+     "per": "/month/node",
+     "features": [
+      "Dedicated CPU",
+      "Includes everything in Basic node",
+      "8 GiB RAM per CPU",
+      "Great for resource intensive and high performing applications"
+     ]
+    },
+    {
+     "name": "Storage-optimized",
+     "price": "$163",
+     "desc": "Starting at",
+     "v": true,
+     "per": "/month/node",
+     "features": [
+      "Dedicated CPU",
+      "Guaranteed NVMe",
+      "225 GiB Storage per CPU (1.5x SSD)",
+      "Low latency",
+      "High number of IOPS"
+     ]
+    }
+   ],
+   "blurb": "Manage your budget with our monthly cap or usage-based pricing options."
+  },
+  {
+   "title": "Volumes Block Storage",
+   "items": [
+    {
+     "name": "100 GiB",
+     "price": "$10.00",
+     "desc": "Storage",
+     "v": true,
+     "per": "/month"
+    },
+    {
+     "name": "500 GiB",
+     "price": "$50.00",
+     "desc": "Storage",
+     "v": true,
+     "per": "/month"
+    },
+    {
+     "name": "1,000 GiB",
+     "price": "$100.00",
+     "desc": "Storage",
+     "v": true,
+     "per": "/month"
+    },
+    {
+     "name": "Volumes Snapshot",
+     "price": "$0.06",
+     "desc": "Storage",
+     "v": true,
+     "per": "/GiB per month"
+    }
+   ],
+   "blurb": "Always know what you'll pay with monthly caps and flat pricing across all data centers."
+  }
+ ],
+ "about": {
+  "title": "About DigitalOcean",
+  "body": "Helping millions of developers easily build, test, manage, and scale applications of any size - faster than ever before."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Droplet pricing",
+    "url": "https://www.digitalocean.com/pricing/droplets"
+   },
+   {
+    "what": "App Platform pricing",
+    "url": "https://www.digitalocean.com/pricing/app-platform"
+   },
+   {
+    "what": "Kubernetes pricing",
+    "url": "https://www.digitalocean.com/pricing/kubernetes"
+   },
+   {
+    "what": "Volumes pricing",
+    "url": "https://www.digitalocean.com/pricing/volumes"
+   },
+   {
+    "what": "Hero image (social card of the pricing pages, og:image)",
+    "url": "https://www.digitalocean.com/_do-www-marketing/637b0331/_next/static/media/social-share-default.e8530e9e.jpeg"
+   },
+   {
+    "what": "Nav labels and description",
+    "url": "https://www.digitalocean.com/pricing/droplets"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01 (site is a dark theme): page bg #000000, section bg #000f0f, card bg #081f1e, border #1f403e, text #f4f5f5, secondary text #e5eceb, primary button bg #6fe0ed with text #000000, secondary teal #104b55; body Inter 400-500, h1 Plus Jakarta Sans 800, h2 Inter 700",
+    "url": "https://www.digitalocean.com/pricing/droplets"
+   },
+   {
+    "what": "Font files served openly by the site (Inter variable 100-900 woff2, Plus Jakarta Sans)",
+    "url": "https://www.digitalocean.com/pricing/droplets"
+   },
+   {
+    "what": "Font files copied unmodified to public/brandfonts/digitalocean/ (Inter variable latin, Plus Jakarta Sans variable latin, woff2)",
+    "url": "https://www.digitalocean.com/_do-www-marketing/637b0331/_next/static/media/"
+   },
+   {
+    "what": "Logo: DigitalOcean's own served horizontal white logo file, unedited (white as on the dark header)",
+    "url": "https://assets.digitalocean.com/logos/DO_Logo_horizontal_white.png"
+   },
+   {
+    "what": "Hero headline and sub read verbatim from the live h1 and the paragraph under it on the Droplet pricing page (2026-12-01)",
+    "url": "https://www.digitalocean.com/pricing/droplets"
+   }
+  ],
+  "missing": [
+   "plan photos (site has none)",
+   "font files are copied to public/brandfonts/digitalocean/ and named (Inter body, Plus Jakarta Sans h1) but not bundled: the library has no font-loading hook, so a machine without them shows the system sans fallback",
+   "accent #6fe0ed is the site's computed button colour; the logo asset colour #0080ff is a separate brand blue"
+  ]
+ },
+ "sections": [
+  {
+   "title": "App Platform",
+   "body": "Build, deploy, and scale apps quickly using a simple, fully managed solution."
+  },
+  {
+   "title": "Droplets",
+   "body": "Deploy Droplets (cloud VMs) in seconds. Run any workload, from mission critical CPU, memory, and storage intensive apps to low traffic sites."
+  }
+ ],
+ "support": {
+  "title": "Get Support",
+  "faq": [
+   {
+    "q": "What forms of payment do you accept?",
+    "a": "We accept Visa, Mastercard, American Express, Discover, PayPal, Google Pay, and Apple Pay. Apple pay requires a Safari browser. For additional payment options, including wire transfer, purchase orders, and ACH, please contact us."
+   },
+   {
+    "q": "Am I charged when I enter my credit card?",
+    "a": "No. Your card is only charged at the end of the billing cycle or upon exceeding a usage threshold."
+   }
+  ]
+ }
+}

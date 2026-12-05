@@ -1,0 +1,381 @@
+{
+  "id": "kelseys",
+  "domain": "restaurants",
+  "name": "Kelseys Original Roadhouse",
+  "country": "CA",
+  "site": "https://www.kelseys.ca/",
+  "blurb": "Kelseys Original Roadhouse: Canada's original roadhouse since 1978 - wings, burgers, steaks and roadhouse classics",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names, brand-written descriptions and photos from the official menu kelseys.ca/en/menu/food.html (CDN originals at 1024x768). The menu page shows calories but no prices, so all items are unpriced. Departments use the menu's own section names. Dropped: the seasonal 'HELLO Holidays!' section; 'Crispy Buffalo Paneer Sandwich' and 'Crispy Paneer Bites' (their CDN photos 403 at every size - broken at source); 'Loaded 1/2 Pan Nachos', '15 Wing Dinner', '10 oz Sirloin' and 'Quesadilla Dinner' (near-duplicates/count). Hero is the menu CDN's wings photo 2600017 (not used by any included item).",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#231f20",
+    "mute": "#6b6b6b",
+    "line": "#eeeae6",
+    "card": "#ffffff",
+    "accent": "#005b94",
+    "accentFg": "#ffffff",
+    "navBg": "#000000",
+    "navInk": "#ffffff",
+    "heroBg": "#f4f4f4",
+    "heroInk": "#231f20",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "Roboto, 'Helvetica Neue', Arial, sans-serif",
+    "headFont": "berniergn, Oswald, Roboto, sans-serif",
+    "headWeight": "600"
+  },
+  "logo": {
+    "text": "Kelseys Original Roadhouse",
+    "image": "/brandlogos/kelseys.png"
+  },
+  "hero": {
+    "headline": "Canada's Original Roadhouse Restaurant",
+    "sub": "Inspired by the uninhibited spirit of road tripping and the classic Roadhouse, the rules are different at Kelseys.",
+    "cta": "See the menu",
+    "cta2": "Find a location",
+    "image": "/brandimg/kelseys/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "Appies",
+      "items": [
+        {
+          "name": "Cajun Fried Shrimp",
+          "price": "",
+          "desc": "Hand-battered shrimp, peppers, jalapeños, and onions fried to perfection. Served with our Cajun Dipper sauce.",
+          "image": "/brandimg/kelseys/000.webp",
+          "v": false
+        },
+        {
+          "name": "Four Cheese Spinach Dip",
+          "price": "",
+          "desc": "Our legendary creamy spinach dip made in-house with a four-cheese blend, spinach, red peppers and onions. Served warm with fried or baked pita.",
+          "image": "/brandimg/kelseys/001.webp",
+          "v": false
+        },
+        {
+          "name": "Loaded Full Pan Nachos",
+          "price": "",
+          "desc": "Chili-seasoned tortilla chips covered in our three-cheese blend, tomatoes, black beans, onions, jalapeños, and shredded lettuce. Served with salsa, sour-cream, and our house-made queso cheese sauce.",
+          "image": "/brandimg/kelseys/002.webp",
+          "v": false
+        },
+        {
+          "name": "Lemon Pepper Calamari",
+          "price": "",
+          "desc": "Crisp fried calamari, red peppers, onions, jalapeños tossed in lemon pepper seasoning and served with Cajun Dipper sauce.",
+          "image": "/brandimg/kelseys/003.webp",
+          "v": false
+        },
+        {
+          "name": "Quesadilla",
+          "price": "",
+          "desc": "A baked chili-seasoned flour tortilla packed with our melted three-cheese blend, tomatoes, and jalapeños. Served with salsa and sour cream for dipping.",
+          "image": "/brandimg/kelseys/004.webp",
+          "v": false
+        },
+        {
+          "name": "Thai BBQ Lettuce Wraps",
+          "price": "",
+          "desc": "Choice of crispy beef, fried shrimp, or chicken bites in Thai BBQ sauce with bok choy, veggies, and crispy noodles. Served with lettuce wraps and Cajun Dipper sauce.",
+          "image": "/brandimg/kelseys/005.webp",
+          "v": false
+        },
+        {
+          "name": "Feta Bruschetta Flatbread",
+          "price": "",
+          "desc": "Toasted flatbread topped with basil pesto, house-made tomato bruschetta, red onions, and crumbled feta. Finished with green onions and drizzled with a balsamic glaze.",
+          "image": "/brandimg/kelseys/006.webp",
+          "v": false
+        },
+        {
+          "name": "BBQ Chicken & Bacon Flatbread",
+          "price": "",
+          "desc": "Toasted flatbread, topped with Buffalo BBQ sauce, double smoked bacon, mozzarella and cheddar cheese, grilled seasoned chicken, and red onions. Drizzled with our Cajun dipper sauce and green onions.",
+          "image": "/brandimg/kelseys/007.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Chicken Your Way",
+      "items": [
+        {
+          "name": "10 Wing Dinner",
+          "price": "",
+          "desc": "Our Roadhouse wings have been awesome since 1978. Your choice of original wings breaded or non-breaded. Served with your choice of side and blue cheese or ranch dipping sauce, carrots and celery.",
+          "image": "/brandimg/kelseys/008.webp",
+          "v": false
+        },
+        {
+          "name": "15 Wing Dinner",
+          "price": "",
+          "desc": "Our Roadhouse wings have been awesome since 1978. Your choice of original wings breaded or non-breaded. Served with your choice of side and blue cheese or ranch dipping sauce, carrots and celery.",
+          "image": "/brandimg/kelseys/009.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Bites Dinner",
+          "price": "",
+          "desc": "Freshly hand-breaded marinated chicken thighs made to order and dressed the way you like them with your choice of side.",
+          "image": "/brandimg/kelseys/010.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Fingers Dinner",
+          "price": "",
+          "desc": "These bad boys come just as they are...naked. Served with your choice of sauce for dipping, or toss them in your choice of sauce. Served with your choice of side",
+          "image": "/brandimg/kelseys/011.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Burly Burgers",
+      "items": [
+        {
+          "name": "Canadian Whisky Bacon BBQ Burger",
+          "price": "",
+          "desc": "Double-smoked bacon, American cheese, crispy onion strings, shredded lettuce, tomato, Canadian whisky BBQ sauce, and mayo.",
+          "image": "/brandimg/kelseys/012.webp",
+          "v": false
+        },
+        {
+          "name": "Ultimate Bacon & Cheese Burger",
+          "price": "",
+          "desc": "Double-stacked patties, topped with double-smoked bacon, peameal bacon, American cheese, tomato, shredded lettuce, red onions, and mayo.",
+          "image": "/brandimg/kelseys/013.webp",
+          "v": false
+        },
+        {
+          "name": "The Mushroom Melter",
+          "price": "",
+          "desc": "Double-stacked patties with roasted mushrooms, Swiss and American cheese, double-smoked bacon, crispy onion strings, lettuce, tomato and Cajun dipper.",
+          "image": "/brandimg/kelseys/014.webp",
+          "v": false
+        },
+        {
+          "name": "Big Dill Burger",
+          "price": "",
+          "desc": "Loads of pickles, Swiss cheese, coleslaw, crispy onion strings, shredded lettuce, tomato, and house-made Dill-icious sauce.",
+          "image": "/brandimg/kelseys/015.webp",
+          "v": false
+        },
+        {
+          "name": "1978 Burger",
+          "price": "",
+          "desc": "Layered with shredded lettuce, tomato, red onions, pickles, and mayo.",
+          "image": "/brandimg/kelseys/016.webp",
+          "v": false
+        },
+        {
+          "name": "Highway Harvest Burger",
+          "price": "",
+          "desc": "Double-stacked plant-based patties layered with shredded lettuce, tomato, red onions, pickles and mayo.",
+          "image": "/brandimg/kelseys/017.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Hearty Handhelds",
+      "items": [
+        {
+          "name": "Steak, Bacon & Swiss",
+          "price": "",
+          "desc": "Grilled hand-carved top sirloin, bacon, Swiss, pesto aioli, tomato, spinach, and onion strings on a toasted Ciabatta bun.",
+          "image": "/brandimg/kelseys/018.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Caesar Wrap",
+          "price": "",
+          "desc": "Hand-breaded and seasoned chicken tenders tossed in Buffalo sauce, Caesar dressing, lettuce, and Parmesan cheese wrapped in a flour tortilla.",
+          "image": "/brandimg/kelseys/019.webp",
+          "v": false
+        },
+        {
+          "name": "BBQ Chicken Club",
+          "price": "",
+          "desc": "Grilled seasoned chicken breast, apple butter BBQ sauce, cheese, double-smoked bacon, lettuce, tomato, mayo and crispy onion strings on Texas toast. Served with your choice of side.",
+          "image": "/brandimg/kelseys/020.webp",
+          "v": false
+        },
+        {
+          "name": "Buffalo Chicken Sandwich",
+          "price": "",
+          "desc": "One piece of hand-breaded buttermilk marinated and seasoned chicken breast tossed in Buffalo sauce, and served with shredded lettuce, tomato and peppercorn ranch sauce on an ACE Bakery® Bun.",
+          "image": "/brandimg/kelseys/021.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Roadhouse Classics",
+      "items": [
+        {
+          "name": "Chicken Fried Chicken",
+          "price": "",
+          "desc": "One piece of hand-breaded buttermilk marinated and seasoned chicken breast smothered in our creamy Roadhouse chicken gravy. Served with your choice of side and seasonal veggies.",
+          "image": "/brandimg/kelseys/022.webp",
+          "v": false
+        },
+        {
+          "name": "Salt and Vinny Fish",
+          "price": "",
+          "desc": "Wild fish filet hand-battered with Salt & Vinegar chips and fried to perfection. Served with fries, coleslaw, malt vinegar, and tartar sauce.",
+          "image": "/brandimg/kelseys/023.webp",
+          "v": false
+        },
+        {
+          "name": "Balsamic Chicken",
+          "price": "",
+          "desc": "Two grilled seasoned chicken breasts topped with our house-made balsamic cream sauce. Served with your choice of side and seasonal veggies.",
+          "image": "/brandimg/kelseys/024.webp",
+          "v": false
+        },
+        {
+          "name": "Mediterranean Salmon",
+          "price": "",
+          "desc": "Grilled garlic and herb marinated Salmon served on a rice pilaf, with sauteed mushrooms peppers, onions, spinach, and topped with fresh bruschetta and pesto aioli.",
+          "image": "/brandimg/kelseys/025.webp",
+          "v": false
+        },
+        {
+          "name": "Roadhouse Pork Schnitzel",
+          "price": "",
+          "desc": "Hand-breaded buttery Roadhouse pork schnitzel fried golden brown and topped with a creamy mushroom gravy. Served with your choice of side and seasonal veggies.",
+          "image": "/brandimg/kelseys/026.webp",
+          "v": false
+        },
+        {
+          "name": "2 Piece Salt & Vinny Fish",
+          "price": "",
+          "desc": "Two wild fish filet hand-battered with Salt & Vinegar chips and fried to perfection. Served with fries, coleslaw, malt vinegar, and tartar sauce.",
+          "image": "/brandimg/kelseys/027.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Steaks",
+      "items": [
+        {
+          "name": "5 oz Bacon Wrapped Sirloin",
+          "price": "",
+          "desc": "House cut 5 oz top Sirloin wrapped with double smoked bacon and grilled to order.",
+          "image": "/brandimg/kelseys/028.webp",
+          "v": false
+        },
+        {
+          "name": "8 oz Sirloin",
+          "price": "",
+          "desc": "Fresh 8oz. sirloin grilled to your liking. Served with your choice of side and freshly steamed veggies. Note: We cannot guarantee steak doneness for take-out",
+          "image": "/brandimg/kelseys/029.webp",
+          "v": false
+        },
+        {
+          "name": "8 oz Sirloin w/ Balsamic Mushroom",
+          "price": "",
+          "desc": "Fresh AAA 8oz. sirloin steak grilled to your liking and smothered in our made-in-house roasted mushroom balsamic cream sauce. Served with your choice of side and seasonal veggies. Note: We cannot guarantee steak doneness for take-out",
+          "image": "/brandimg/kelseys/030.webp",
+          "v": false
+        },
+        {
+          "name": "8 oz Sirloin w/ Creamy Cajun Shrimp",
+          "price": "",
+          "desc": "Fresh AAA 8oz. sirloin steak grilled to your liking and topped with pan-seared shrimp in a rich chili garlic cream sauce. Served with your choice of side and seasonal veggies. Note we cannot guarantee steak doneness for takeout orders.",
+          "image": "/brandimg/kelseys/031.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Detour to Desserts",
+      "items": [
+        {
+          "name": "White Chocolate Cheesecake",
+          "price": "",
+          "desc": "A dark chocolate cookie crumble crust filled with thick white chocolate cheesecake, with your choice of chocolate or caramel sauce.",
+          "image": "/brandimg/kelseys/032.webp",
+          "v": false
+        },
+        {
+          "name": "Funnel Cake Fries",
+          "price": "",
+          "desc": "Golden fried strips of funnel cake tossed in cinnamon sugar, topped with French vanilla ice cream and choice of chocolate or caramel sauce.",
+          "image": "/brandimg/kelseys/033.webp",
+          "v": false
+        },
+        {
+          "name": "Messy Cookie Sandwich",
+          "price": "",
+          "desc": "French vanilla ice cream sandwiched between two giant freshly baked warm chocolate chip cookies. Topped with chocolate and caramel sauce.",
+          "image": "/brandimg/kelseys/034.webp",
+          "v": false
+        },
+        {
+          "name": "Chocolate Lava Cake",
+          "price": "",
+          "desc": "Served warm, this rich chocolate cake is filled with a decadent melted chocolate centre that gets better with every bite. Served with vanilla ice cream and your choice of chocolate or caramel sauce.",
+          "image": "/brandimg/kelseys/035.webp",
+          "v": false
+        }
+      ]
+    }
+  ],
+  "locations": [],
+  "about": {
+    "title": "About Kelseys",
+    "body": "Inspired by the uninhibited spirit of road tripping and the classic Roadhouse, the rules are different at Kelseys.  It is where you go to eat what you want to eat, drink what you want to drink, and be who you want to be."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu item names, descriptions, per-item photos (1024x768 CDN originals)",
+        "url": "https://www.kelseys.ca/en/menu/food.html"
+      },
+      {
+        "what": "hero photo (wings, menu CDN 2600017, not an included item)",
+        "url": "https://cdn.kelseys.ca/static_images/kelseys2x/1024x768/2600017.jpg"
+      },
+      {
+        "what": "hero headline (homepage h1) + hero sub/about (verbatim homepage brand copy)",
+        "url": "https://www.kelseys.ca/"
+      },
+      {
+        "what": "logo (site header file)",
+        "url": "https://www.kelseys.ca/content/cara/kelseys.thumb.319.319.png"
+      }
+    ],
+    "missing": [
+      "berniergn display webfont (site-served TTF, licence not verifiable as open; not shipped). Oswald (OFL) shipped in brandfonts as the display fallback and Roboto (Apache 2.0) as the body face, matching the site's own CSS stack; berniergn named first in headFont."
+    ]
+  },
+  "nav": [
+    {
+      "label": "Menu",
+      "go": "https://www.kelseys.ca/en/menu.html"
+    },
+    {
+      "label": "Food",
+      "go": "https://www.kelseys.ca/en/menu/food.html"
+    },
+    {
+      "label": "Bar",
+      "go": "https://www.kelseys.ca/en/menu/bar.html"
+    },
+    {
+      "label": "Happy Hour",
+      "go": "https://www.kelseys.ca/en/menu/happy-hour.html"
+    },
+    {
+      "label": "Locations",
+      "go": "https://www.kelseys.ca/en/locations.html"
+    }
+  ]
+}

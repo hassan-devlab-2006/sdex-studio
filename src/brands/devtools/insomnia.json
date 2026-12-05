@@ -1,0 +1,280 @@
+{
+ "id": "insomnia",
+ "domain": "devtools",
+ "name": "Insomnia",
+ "country": "US",
+ "site": "https://insomnia.rest/",
+ "blurb": "AI-ready APIs Built Smarter. Tested Faster. Governed Better.",
+ "kind": "editor",
+ "verified": "partial",
+ "note": "Home, feature pages and pricing page of insomnia.rest. Plans and prices from /pricing. Card images are the hero graphics of each feature page.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#35363a",
+  "mute": "#666c70",
+  "line": "#e5e7eb",
+  "card": "#f7f5ff",
+  "accent": "#4000bf",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#374151",
+  "heroBg": "#ffffff",
+  "heroInk": "#35363a",
+  "radius": "6px",
+  "font": "system",
+  "fontNote": "Roboto (OFL, shipped with its own licence)",
+  "fontFamily": "Roboto, system-ui, sans-serif",
+  "headFont": "Roboto, system-ui, sans-serif",
+  "headWeight": "700",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "Insomnia",
+  "image": "/brandlogos/insomnia.svg",
+  "wide": true,
+  "ratio": 4
+ },
+ "hero": {
+  "headline": "AI-ready APIs Built Smarter. Tested Faster. Governed Better.",
+  "sub": "An AI-native API collaboration platform with native Kong Konnect integration. Every endpoint stays current, so you ship faster. Test, debug, and design with MCP support, AI-powered capabilities, and seamless local, Git, or cloud workflows.",
+  "cta": "Get Started for Free",
+  "ctaPage": "pricing"
+ },
+ "nav": [
+  {
+   "label": "Features",
+   "page": "products",
+   "go": "products"
+  },
+  {
+   "label": "Pricing",
+   "page": "pricing",
+   "go": "pricing"
+  },
+  {
+   "label": "Docs",
+   "page": "docs",
+   "go": "docs"
+  }
+ ],
+ "auth": {
+  "login": "Login",
+  "signup": "Get Started for Free",
+  "signupPage": "pricing"
+ },
+ "categories": [
+  {
+   "title": "Features",
+   "items": [
+    {
+     "name": "Confidently Design APIs",
+     "price": "",
+     "desc": "Use Insomnia to create APIs with a spec-first approach. Leverage OpenAPI, live API previews, and more.",
+     "v": true,
+     "image": "/brandimg/insomnia/01-confidently-design-apis.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Native API mocking",
+     "price": "",
+     "desc": "Create visual API mocks to unblock developers. Ship faster while reducing any unnecessary team coordination.",
+     "v": true,
+     "image": "/brandimg/insomnia/02-native-api-mocking.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Automated API testing at Scale",
+     "price": "",
+     "desc": "Create comprehensive API tests for every collection with pre-request and after-response scripting.",
+     "v": true,
+     "image": "/brandimg/insomnia/03-automated-api-testing-at-scale.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "AI-Native Testing",
+     "price": "",
+     "desc": "Bring your own LLM, run local models for full data residency, or choose hosted providers. You decide where your data lives and which AI powers your workflow.",
+     "v": true,
+     "image": "/brandimg/insomnia/04-ai-native-testing.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "API Debugging",
+     "price": "",
+     "desc": "Insomnia natively supports HTTP, REST, gRPC, GraphQL, Websockets, SOAP, and SSE.",
+     "v": true,
+     "image": "/brandimg/insomnia/05-api-debugging.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Collaboration",
+     "price": "",
+     "desc": "Share Insomnia projects, collections, and all other API resources with your trusted team members.",
+     "v": true,
+     "image": "/brandimg/insomnia/06-collaboration.webp",
+     "cta": "Learn more"
+    }
+   ]
+  },
+  {
+   "title": "Platform",
+   "items": [
+    {
+     "name": "Enterprise",
+     "price": "",
+     "desc": "Secure user login with any 3rd party IDP that is compatible with OIDC and SAML. Use SCIM to automate user provisioning.",
+     "v": true,
+     "image": "/brandimg/insomnia/07-enterprise.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Insomnia CLI",
+     "price": "",
+     "desc": "Leverage GitOps to build CI/CD automation for all public and private APIs.",
+     "v": true,
+     "image": "/brandimg/insomnia/08-insomnia-cli.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Store data locally, via Git, or in the cloud",
+     "price": "",
+     "desc": "Store API data entirely on your local computer. Cloud storage is not required.",
+     "v": true,
+     "image": "/brandimg/insomnia/10-store-data-locally-via-git-or-in-the-clo.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "MCP Client",
+     "price": "",
+     "desc": "Connect to HTTP and STDIO MCP servers to visualize and validate responses.",
+     "v": true,
+     "image": "/brandimg/insomnia/11-mcp-client.webp",
+     "cta": "Learn more"
+    }
+   ]
+  }
+ ],
+ "features": [],
+ "plans": [
+  {
+   "name": "Essentials",
+   "price": "$0",
+   "per": "Per user / month",
+   "blurb": "Everything your team needs to get started",
+   "feats": [
+    "Unlimited Git Sync projects for up to 3 users",
+    "Unlimited Cloud/Local projects for all users",
+    "Access to Inso CLI for CI/CD automation",
+    "Unlimited collection runs",
+    "Unlimited environments",
+    "1,000 mock server requests per month",
+    "End-to-end encryption (E2EE)",
+    "Define custom linting rules"
+   ],
+   "cta": "Get Started",
+   "v": true
+  },
+  {
+   "name": "Pro",
+   "price": "$12",
+   "per": "Per user / month",
+   "blurb": "More control for scaling teams",
+   "feats": [
+    "Everything in Essentials, plus...",
+    "Unlimited users",
+    "All users have access to Git Sync projects",
+    "Unlimited organizations",
+    "Role-based access control (RBAC)",
+    "10,000 mock server requests per month"
+   ],
+   "cta": "Buy Now",
+   "hot": true,
+   "v": true
+  },
+  {
+   "name": "Enterprise",
+   "price": "$45",
+   "per": "Per user / month",
+   "blurb": "Work at scale across many teams",
+   "feats": [
+    "Everything in Pro, plus...",
+    "Natively integrated with Kong Konnect",
+    "SSO (SAML/OIDC) and SCIM"
+   ],
+   "cta": "Contact Sales",
+   "v": true
+  }
+ ],
+ "about": {
+  "title": "About Insomnia",
+  "body": "Leading Open Source API Development Platform for HTTP, REST, GraphQL, gRPC, SOAP, and WebSockets"
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://insomnia.rest/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://insomnia.rest/pricing"
+   },
+   {
+    "what": "features",
+    "url": "https://insomnia.rest/features/api-design"
+   },
+   {
+    "what": "accent #4000bf = computed background of the 'Get Started for Free' header button and colour of the Login link on insomnia.rest (rgb(64,0,191)); heading colour rgb(53,54,58) and nav link colour rgb(55,65,81) read with Chrome",
+    "url": "https://insomnia.rest/"
+   },
+   {
+    "what": "colours (page background #ffffff, ink #35363a, accent #4000bf, nav #ffffff) and font read from the site's CSS",
+    "url": "https://insomnia.rest/"
+   }
+  ],
+  "missing": [
+   "font: Roboto (OFL, shipped with its own licence)",
+   "product screenshots",
+   "nav label not built, no screen: Plugins",
+   "auth labels on the live header not built as screens"
+  ]
+ },
+ "home": {
+  "productsTitle": "Collaborative AI-native API and MCP Testing, Debugging, and Mocking",
+  "plansTitle": "Pricing",
+  "closingTitle": "Why Kong Insomnia?",
+  "closingCta": "Get Started for Free",
+  "order": [
+   "products",
+   "plans"
+  ]
+ },
+ "docs": {
+  "title": "Insomnia Docs",
+  "searchLabel": "Search docs",
+  "sections": [
+   {
+    "title": "Get started",
+    "pages": [
+     {
+      "title": "Design and preview new APIs with OpenAPI",
+      "body": [
+       "Leading Open Source API Development Platform for HTTP, REST, GraphQL, gRPC, SOAP, and WebSockets",
+       "Design and preview new APIs with OpenAPI Leverage OpenAPI with a spec-driven, design-first approach to accelerate development and build beautiful APIs.",
+       "Use Insomnia to create APIs with a spec-first approach. Leverage OpenAPI, live API previews, and more."
+      ]
+     },
+     {
+      "title": "Build automated CI/CD API testing pipelines",
+      "body": [
+       "Leading Open Source API Development Platform for HTTP, REST, GraphQL, gRPC, SOAP, and WebSockets",
+       "Build automated CI/CD API testing pipelines Ensure consistent API quality in your workflows with linting and testing CI/CD automation, powered by Inso, the Insomnia CLI.",
+       "Leverage GitOps to build CI/CD automation for all public and private APIs."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

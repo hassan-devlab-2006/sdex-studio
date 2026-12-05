@@ -1,0 +1,788 @@
+{
+ "id": "outback_steakhouse",
+ "domain": "restaurants",
+ "name": "Outback Steakhouse",
+ "country": "US",
+ "site": "https://www.outback.com/",
+ "blurb": "Outback Steakhouse: Australian-themed American steakhouse - steaks, ribs and the Bloomin' Onion.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://menusprices.us/outback-steakhouse-menu/ (2026-11-21), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#891a1c",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#f7ece2",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "OUTBACK",
+  "image": "/brandlogos/outback_steakhouse.png"
+ },
+ "hero": {
+  "headline": "Steak, ribs and the Bloomin' Onion",
+  "sub": "Hand-cut steaks and bold Australian-themed favorites.",
+  "cta": "Order now",
+  "cta2": "Find an Outback"
+ },
+ "categories": [
+  {
+   "title": "Aussie 3-Course & Daily Deals",
+   "items": [
+    {
+     "name": "Aussie 3-Course",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tuesday Tails",
+     "price": "$24.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Walkabout Wednesday",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "$5 Bevvies Thursday",
+     "price": "$5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "$8 Signature Cocktails",
+     "price": "$8",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Appetizers",
+   "items": [
+    {
+     "name": "Bloomin’ Onion",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Aussie Cheese Fries",
+     "price": "$12.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kookaburra Wings, 10 ct (Mild / Medium / Hot)",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sydney ‘Shrooms",
+     "price": "$9.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Gold Coast Coconut Shrimp, 6 pc",
+     "price": "$13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seared Pepper Ahi",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Shrimp on the Barbie, appetizer",
+     "price": "$15.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bloomin’ Shrimp (limited time)",
+     "price": "$15.39",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Hand-Cut Steaks",
+   "items": [
+    {
+     "name": "Outback Center-Cut Sirloin",
+     "price": "$17.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Outback Center-Cut Sirloin",
+     "price": "$22.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Victoria’s Filet Mignon",
+     "price": "$28.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Victoria’s Filet Mignon",
+     "price": "$39.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York Strip",
+     "price": "$30.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ribeye",
+     "price": "$30.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bone-In Ribeye",
+     "price": "$34.09",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Prime Rib, Porterhouse & More",
+   "items": [
+    {
+     "name": "Melbourne Porterhouse",
+     "price": "$38.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Filet Sheila",
+     "price": "$31.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Prime Rib",
+     "price": "$30.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Steak Combos",
+   "items": [
+    {
+     "name": "Sirloin & Alice Springs Chicken",
+     "price": "$27.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sirloin & Ribs",
+     "price": "$30.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sirloin & Grilled Shrimp on the Barbie",
+     "price": "$24.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sirloin & Coconut Shrimp",
+     "price": "$24.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "6 oz Victoria’s Filet & Lobster",
+     "price": "$38.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sirloin & Bloomin’ Chicken",
+     "price": "$27.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sirloin & Grilled Chicken",
+     "price": "$25.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "13 oz Ribeye & Choice of Shrimp",
+     "price": "$35.19",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Chicken, Ribs & More",
+   "items": [
+    {
+     "name": "Alice Springs Chicken",
+     "price": "$21.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Outback Ribs, full rack",
+     "price": "$24.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Outback Ribs, half rack",
+     "price": "$22.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bloomin’ Fried Chicken",
+     "price": "$21.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kingsland Pasta",
+     "price": "$25.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Queensland Chicken & Shrimp Pasta",
+     "price": "$16.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken on the Barbie",
+     "price": "$16.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Tender Platter",
+     "price": "$17.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spicy Jammin’ Meatloaf (limited time)",
+     "price": "$18.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caramel Mustard Glazed Pork Chops, 2",
+     "price": "$24.19",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Seafood",
+   "items": [
+    {
+     "name": "Toowoomba Salmon",
+     "price": "$27.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Perfectly Grilled Salmon",
+     "price": "$25.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Shrimp on the Barbie, entrée",
+     "price": "$23.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steamed Lobster Tails, 2",
+     "price": "$34.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Snow Crab, 1 lb (limited time)",
+     "price": "$25.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Filet & Snow Crab (limited time)",
+     "price": "$32.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Burgers & Sandwiches",
+   "items": [
+    {
+     "name": "The Outbacker Burger",
+     "price": "$14.28",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Bloomin’ Burger",
+     "price": "$15.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sweet Chook O’ Mine Sandwich (regional)",
+     "price": "$16.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Salads",
+   "items": [
+    {
+     "name": "Aussie Cobb Salad",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Brisbane Caesar Salad",
+     "price": "$13.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steakhouse Salad",
+     "price": "$19.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Salad",
+     "price": "$16.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wedge & Sirloin Salad",
+     "price": "$20.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Soups & Side Salads",
+   "items": [
+    {
+     "name": "Baked Potato Soup, cup / bowl",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Onion Soup",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tasmanian Chili, cup / crock",
+     "price": "$6.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "House Side Salad",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caesar Side Salad",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blue Cheese Wedge Side Salad (limited time)",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blue Cheese Pecan Chopped Side Salad",
+     "price": "$6.59",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Freshly Made Sides",
+   "items": [
+    {
+     "name": "Aussie Fries",
+     "price": "$4.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dressed Baked Potato",
+     "price": "$4.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Homestyle Mashed Potatoes",
+     "price": "$4.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Loaded Mashed Potatoes",
+     "price": "$6.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasoned Rice",
+     "price": "$4.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sweet Potato",
+     "price": "$4.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steakhouse Mac & Cheese",
+     "price": "$6.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Asparagus",
+     "price": "$6.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Broccoli & Cheese",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sautéed Mushrooms",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Onions",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Over-the-Top Brussels Sprouts",
+     "price": "$7.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Steamed Seasonal Veggies",
+     "price": "$4.39",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Lunch Specials",
+   "items": [
+    {
+     "name": "Center-Cut Sirloin, 6 oz",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Alice Springs Chicken, 5 oz",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "6 Grilled Shrimp on the Barbie",
+     "price": "$12.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "6 Coconut Shrimp",
+     "price": "$12.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bloomin’ Fried Chicken, lunch size",
+     "price": "$13.19",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Joey Kids Meals",
+   "items": [
+    {
+     "name": "Mac ‘A’ Roo ‘N Cheese",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Boomerang Cheeseburger",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Fingers",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken on the Barbie, 5 oz",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Cheese-A-Roo",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Joey Sirloin, 5 oz",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Chocolate Thunder from Down Under",
+     "price": "$10.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York-Style Cheesecake",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Triple-Layer Carrot Cake",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tim Tam Sundae (limited time)",
+     "price": "$11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tim Tam Brownie Cake (limited time)",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Drinks & Cocktails",
+   "items": [
+    {
+     "name": "Coca-Cola products",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Brewed Iced Tea",
+     "price": "$1.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Minute Maid Lemonade",
+     "price": "$2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Strawberry Lemonade",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Aussie Palmer",
+     "price": "$4.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dr Pepper",
+     "price": "$4.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wallaby Darned",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Bundle Meals & Takeout",
+   "items": [
+    {
+     "name": "Sirloin Bundle",
+     "price": "$74.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Bundle",
+     "price": "$59.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Salmon Bundle",
+     "price": "$79.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ribs Bundle",
+     "price": "$79.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "US locations",
+   "address": "Steakhouses across the US",
+   "hours": "See outback.com for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Outback Steakhouse is an Australian-themed American casual-dining chain known for hand-cut steaks and the Bloomin' Onion."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and Nov 2026 price ranges",
+    "url": "https://menusprices.us/outback-steakhouse-menu/"
+   },
+   {
+    "what": "logo (Wikimedia Commons)",
+    "url": "https://commons.wikimedia.org/wiki/File:OutbackLogo.png"
+   },
+   {
+    "what": "accent colour (site CSS)",
+    "url": "https://www.outback.com/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://menusprices.us/outback-steakhouse-menu/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://menusprices.us/outback-steakhouse-menu/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://menusprices.us/outback-steakhouse-menu/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://menusprices.us/outback-steakhouse-menu/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://menusprices.us/outback-steakhouse-menu/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://menusprices.us/outback-steakhouse-menu/"
+   }
+  ],
+  "missing": [
+   "product photos",
+   "full location list",
+   "hero photo"
+  ]
+ }
+}

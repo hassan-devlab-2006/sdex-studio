@@ -1,0 +1,149 @@
+{
+ "domain": "chat",
+ "mode": "workspace",
+ "plans": [],
+ "communities": [],
+ "faq": [],
+ "download": [],
+ "id": "mattermost",
+ "name": "Mattermost",
+ "country": "United States",
+ "site": "https://mattermost.com",
+ "blurb": "Mattermost is the sovereign collaboration and human-machine teaming platform for national security, cybersecurity and engineering teams, running on infrastructure you control: self-hosted, private cloud or air-gapped.",
+ "verified": "yes",
+ "note": "Copy, screenshots and logo seen on mattermost.com on 2026-12-01.",
+ "theme": {
+  "bg": "#0D0E1A",
+  "ink": "#F2F3F5",
+  "mute": "#9096A4",
+  "line": "#1E2640",
+  "card": "#151E32",
+  "accent": "#FFBC1F",
+  "accentFg": "#0D0E1A",
+  "navBg": "#0D0E1A",
+  "navInk": "#F2F3F5",
+  "heroBg": "#0D0E1A",
+  "heroInk": "#F2F3F5",
+  "ctaBg": "#F2F3F5",
+  "ctaFg": "#0D0E1A",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "Mattermost",
+  "image": "/brandlogos/mattermost.svg",
+  "wide": true,
+  "ratio": 6.07
+ },
+ "hero": {
+  "headline": "Sovereign agentic solutions for national security and critical infrastructure",
+  "sub": "Mattermost is the collaboration and human-machine teaming platform for mission operations, incident response and DevSecOps, on infrastructure you control: self-hosted, private cloud or air-gapped. You own the data, the model and the keys.",
+  "cta": "Launch a live trial",
+  "cta2": "Explore the platform",
+  "ctaPage": "app",
+  "cta2Page": "safety"
+ },
+ "home": {
+  "order": [
+   "features"
+  ],
+  "layout": "cards"
+ },
+ "nav": [
+  {
+   "label": "Platform",
+   "page": "safety"
+  }
+ ],
+ "app": {
+  "product": "Mattermost",
+  "space": "Cyber Defense HQ",
+  "prefix": "",
+  "composerPlain": false,
+  "membersLabel": "Members",
+  "composer": "Message",
+  "groups": [
+   {
+    "label": "Channels",
+    "channels": [
+     {
+      "name": "security-alerts",
+      "topic": "Restricted, Cyber Defense, Need to know",
+      "messages": [
+       {
+        "author": "Alert",
+        "role": "",
+        "text": "Alert: Potential lateral movement on the OT network",
+        "time": ""
+       },
+       {
+        "author": "Alert",
+        "role": "",
+        "text": "Multiple failed logins, then a successful authentication from 10.10.1.25 to 10.10.3.40 over SMB",
+        "time": ""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "members": []
+ },
+ "features": [
+  {
+   "title": "Secure messaging",
+   "body": "Channels keep every order and decision on the record, and priority messages show who has acknowledged.",
+   "v": true,
+   "image": "/brandimg/mattermost/secure-messaging.webp"
+  },
+  {
+   "title": "Workflows",
+   "body": "Fewer errors, quicker response. Playbooks in the channel accelerate workflows with real-time feedback.",
+   "v": true,
+   "image": "/brandimg/mattermost/workflow-automation.webp"
+  },
+  {
+   "title": "Agents on models you host",
+   "body": "Agents inside the systems operators already run, with no data leaving and every action under human authority.",
+   "v": true,
+   "image": "/brandimg/mattermost/human-machine-teaming.webp"
+  },
+  {
+   "title": "Audio & screenshare",
+   "body": "Faster decisions: brief by voice and screen share where the work is, with transcripts kept on the record.",
+   "v": true,
+   "image": "/brandimg/mattermost/audio-screenshare.webp"
+  },
+  {
+   "title": "Federation & interoperability",
+   "body": "Allies share one trusted picture across national boundaries, each partner seeing only what it is authorized to receive.",
+   "v": true,
+   "image": "/brandimg/mattermost/federation.webp"
+  },
+  {
+   "title": "Classified info control",
+   "body": "Work across classification levels without spills, with access set by clearance and every action on the record.",
+   "v": true,
+   "image": "/brandimg/mattermost/classified-controls.webp"
+  }
+ ],
+ "about": {
+  "title": "Platform",
+  "body": "Discover the tools, integrations, and deployment options purpose-built for your organization."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Homepage copy and product screenshots",
+    "url": "https://mattermost.com/"
+   },
+   {
+    "what": "Logo lockup (inline SVG)",
+    "url": "https://mattermost.com/"
+   }
+  ],
+  "missing": []
+ }
+}

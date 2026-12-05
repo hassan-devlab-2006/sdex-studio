@@ -1,0 +1,477 @@
+{
+  "id": "montanas",
+  "domain": "restaurants",
+  "name": "Montana's BBQ & Bar",
+  "country": "CA",
+  "site": "https://www.montanas.ca/",
+  "blurb": "Montana's BBQ & Bar: in-house smoked ribs and brisket, fire-grilled steaks and BBQ comfort food across Canada",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names, brand-written descriptions and photos from the official menu montanas.ca/en/menu/food.html (CDN originals at 1024x768). The menu shows calories but no prices, so all items are unpriced. Departments use the menu's own sections (steaks and BBQ burgers combined under 'Steaks & BBQ Burgers'). Dropped for near-duplication or section validity: Cheese Nachos, Spicy Southern Chicken Sandwich, the 10/12oz surf-and-turf size variants, steak toppers, lunch-only and kids sections, and the extra salad/fajita/fish variants in BBQ Classics. Hero is the menu CDN's Steak Fajita photo (1070011), not an included item; the 12oz surf-and-turf photo was rejected as hero because its bytes equal the 7oz item photo.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#212121",
+    "mute": "#6b6b6b",
+    "line": "#f0ebe4",
+    "card": "#ffffff",
+    "accent": "#910c0c",
+    "accentFg": "#ffffff",
+    "navBg": "#000000",
+    "navInk": "#ffffff",
+    "heroBg": "#f7f3ee",
+    "heroInk": "#212121",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Roboto, 'Helvetica Neue', Arial, sans-serif",
+    "headFont": "Oswald, Roboto, sans-serif",
+    "headWeight": "600"
+  },
+  "logo": {
+    "text": "Montana's BBQ & Bar",
+    "image": "/brandlogos/montanas.png"
+  },
+  "hero": {
+    "headline": "Canada’s Home for BBQ",
+    "sub": "Montana's BBQ & BAR is a Canadian comfort food restaurant and sports bar that is famous for barbecue classics like in-house smoked pork ribs and beef brisket, tender steaks and juicy burgers which are paired perfectly with catching the game.",
+    "cta": "See the menu",
+    "cta2": "Find a location",
+    "image": "/brandimg/montanas/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "BBQ Starters",
+      "items": [
+        {
+          "name": "Double Dusted Chicken Wings 8 pieces",
+          "price": "",
+          "desc": "Dusted twice and cooked to a crispy finish. Try 'em sauced up just how you like 'em. Served with your choice of dipping sauce and carrot sticks.",
+          "image": "/brandimg/montanas/000.webp",
+          "v": false
+        },
+        {
+          "name": "Oven-Baked Antojitos",
+          "price": "",
+          "desc": "Montana's signature starter. Cheese, jalapeño, onion and red pepper, rolled in a tortilla and baked 'til it all melts together. Served with pesto sour cream.",
+          "image": "/brandimg/montanas/001.webp",
+          "v": false
+        },
+        {
+          "name": "KAPOW! Shrimp",
+          "price": "",
+          "desc": "Breaded jalapeño popcorn shrimp, deep-fried and then tossed in our signature KAPOW! sauce - a combo of creamy garlic, tangy thai chili, fresh cilantro and lime juice.",
+          "image": "/brandimg/montanas/002.webp",
+          "v": false
+        },
+        {
+          "name": "Smoked Brisket Potato Skins",
+          "price": "",
+          "desc": "Crispy potato skins smothered in melted cheddar, in-house smoked beef brisket, Texas Bold BBQ sauce and green onion. Oven-baked until golden brown and served with sour cream.",
+          "image": "/brandimg/montanas/003.webp",
+          "v": false
+        },
+        {
+          "name": "Delicious Deep Fried Pickles",
+          "price": "",
+          "desc": "Served with a Kickin' Ranch Dip.",
+          "image": "/brandimg/montanas/004.webp",
+          "v": false
+        },
+        {
+          "name": "Starter Caesar",
+          "price": "",
+          "desc": "Crispy romaine lettuce leaves tossing in garlicky Caesar dressing, topped with Parmesan cheese, croutons and bacon bits.",
+          "image": "/brandimg/montanas/005.webp",
+          "v": false
+        },
+        {
+          "name": "Starter House",
+          "price": "",
+          "desc": "House mixed lettuce topped with carrots, tomatoes, cucumbers and croutons with your choice of dressing on the side.",
+          "image": "/brandimg/montanas/006.webp",
+          "v": false
+        },
+        {
+          "name": "Pot Roast Soup",
+          "price": "",
+          "desc": "Slow-simmered pot roast with a medley of vegetables in a hearty beef broth.",
+          "image": "/brandimg/montanas/007.webp",
+          "v": false
+        },
+        {
+          "name": "Four-Cheese Spinach Dip",
+          "price": "",
+          "desc": "Four different types of cheese, spinach and spices and oven-baked to order. Served with lots of crispy pita and nacho chips.",
+          "image": "/brandimg/montanas/008.webp",
+          "v": false
+        },
+        {
+          "name": "Beef Nachos",
+          "price": "",
+          "desc": "Nachos topped with beef, fresh diced tomatoes, green onions, jalapeños and melted cheese. Served with sour cream and salsa.",
+          "image": "/brandimg/montanas/009.webp",
+          "v": false
+        },
+        {
+          "name": "Pulled Pork Nachos",
+          "price": "",
+          "desc": "Nachos topped with pulled pork, fresh diced tomatoes, green onions, jalapeños and melted cheese. Served with sour cream and salsa.",
+          "image": "/brandimg/montanas/010.webp",
+          "v": false
+        },
+        {
+          "name": "Cajun Chicken Nachos",
+          "price": "",
+          "desc": "Our Cajun grilled chicken breast topped with fresh diced tomatoes, green onions, jalapeños, and melted cheese. Served with sour cream and salsa.",
+          "image": "/brandimg/montanas/011.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "In-house Smoked BBQ Ribs",
+      "items": [
+        {
+          "name": "Pork Back Ribs - Taster Plate",
+          "price": "",
+          "desc": "Freshly prepared and smoked in-house daily, Montana's is your home for authentic BBQ ribs. Coated in Montana's signature rib rub, slow smoked over hickory chips and then fire grilled to order. Hungry yet? Served with freshly baked cornbread, choice of side and your choice of in-house baked beans or coleslaw.",
+          "image": "/brandimg/montanas/012.webp",
+          "v": false
+        },
+        {
+          "name": "Pork Back Ribs - Half Rack",
+          "price": "",
+          "desc": "Freshly prepared and smoked in-house daily, Montana's is your home for authentic BBQ ribs. Coated in Montana's signature rib rub, slow smoked over hickory chips and then fire grilled to order. Hungry yet? Served with freshly baked cornbread, choice of side and your choice of in-house baked beans or coleslaw.",
+          "image": "/brandimg/montanas/013.webp",
+          "v": false
+        },
+        {
+          "name": "Pork Back Ribs - Full Rack",
+          "price": "",
+          "desc": "Freshly prepared and smoked in-house daily, Montana's is your home for authentic BBQ ribs. Coated in Montana's signature rib rub, slow smoked over hickory chips and then fire grilled to order. Hungry yet? Served with freshly baked cornbread, choice of side and your choice of in-house baked beans or coleslaw.",
+          "image": "/brandimg/montanas/014.webp",
+          "v": false
+        },
+        {
+          "name": "Honkin' Beef Rib",
+          "price": "",
+          "desc": "A big, beefy rib slow-smoked to mouthwatering perfection. Grilled with your choice of BBQ sauce. Served with seasoned fries and choice of in-house baked beans or coleslaw. Comes with freshly baked cornbread.",
+          "image": "/brandimg/montanas/015.webp",
+          "v": false
+        },
+        {
+          "name": "Rib & Wing Combo",
+          "price": "",
+          "desc": "Pork back ribs served with 4 double-dusted wings. Served with choice of in-house baked beans or coleslaw, our freshly baked cornbread and seasoned fries.",
+          "image": "/brandimg/montanas/016.webp",
+          "v": false
+        },
+        {
+          "name": "The Pitmaster's Combo",
+          "price": "",
+          "desc": "This triple crown includes 4 smoked-in-house pork back ribs, slow-cooked tender beef brisket and 4 double-dusted chicken wings tossed in mild sauce. Served with choice of in-house baked beans or coleslaw, our freshly baked cornbread and seasoned fries.",
+          "image": "/brandimg/montanas/017.webp",
+          "v": false
+        },
+        {
+          "name": "The Ultimate Smoke",
+          "price": "",
+          "desc": "4 smoked-in-house pork back ribs, slow-cooked tender beef brisket, and melt-in-your-mouth pulled pork! Served with choice of in-house baked beans or coleslaw, our freshly baked cornbread and seasoned fries.",
+          "image": "/brandimg/montanas/018.webp",
+          "v": false
+        },
+        {
+          "name": "The Whiteout",
+          "price": "",
+          "desc": "Trio of crispy favourites, including tender seasoned chicken marinated in buttermilk and hand-tossed in oursignature breading, fried-to-perfection seasoned chicken strips, and our signature KAPOW! popcorn shrimp.Served with choice of in-house baked beans or coleslaw, our freshly baked cornbread, a side of country gravy,and seasoned fries.",
+          "image": "/brandimg/montanas/019.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Surf & Turf",
+      "items": [
+        {
+          "name": "Lobster Four-Cheese Spinach Dip",
+          "price": "",
+          "desc": "Our famous four cheese spinach dip blended with 2oz of tender Canadian lobster meat to bring even more flavour! Served with lots of crispy pita and nacho chips.",
+          "image": "/brandimg/montanas/020.webp",
+          "v": false
+        },
+        {
+          "name": "Lobster Bisque",
+          "price": "",
+          "desc": "Tender Canadian lobster meat blended in a rich, creamy bisque.",
+          "image": "/brandimg/montanas/021.webp",
+          "v": false
+        },
+        {
+          "name": "Lobster Antojitos",
+          "price": "",
+          "desc": "Montana's® signature starter with a touch of surf- cheese, jalapeño, onion, and red pepper blended with 2oz of tender Canadian lobster meat, rolled in a tortilla, and baked 'til it all melts together. Served with sour cream.",
+          "image": "/brandimg/montanas/022.webp",
+          "v": false
+        },
+        {
+          "name": "7oz Steak and Lobster Tail",
+          "price": "",
+          "desc": "Tender, juicy 7oz top sirloin, aged for 50 days, seasoned to perfection, and fire-grilled to order. Elevated to a whole new level of deliciousness with a Canadian lobster tail, cooked with garlic butter and smoked paprika. Served with two onion rings, your choice of in-house baked beans or coleslaw, and your choice of seasoned fries, house salad, or baked potato. *Cannot guarantee steak doneness f",
+          "image": "/brandimg/montanas/023.webp",
+          "v": false
+        },
+        {
+          "name": "Rib & Tail",
+          "price": "",
+          "desc": "In-house slow-smoked pork back ribs; sauced the way you like 'em. Elevated with a Canadian lobster tail, marinated in garlic spread and paprika. Served with your choice of in-house baked beans or coleslaw, our freshly baked cornbread and seasoned fries.",
+          "image": "/brandimg/montanas/024.webp",
+          "v": false
+        },
+        {
+          "name": "Lobster Mac N' Cheese",
+          "price": "",
+          "desc": "Spiral pasta in a cheesy white wine lobster cream sauce, 2oz tender lobster meat, baked in a skillet until golden brown. Served with our freshly baked cornbread.",
+          "image": "/brandimg/montanas/025.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Steaks & BBQ Burgers",
+      "items": [
+        {
+          "name": "7 oz Sirloin",
+          "price": "",
+          "desc": "Tender, juicy top sirloin - aged for 50 days, seasoned to perfection and fire-grilled to order. Served with two onion rings, your choice of in-house baked beans or coleslaw and seasoned fries. *Cannot guarantee steak doneness for take-out.",
+          "image": "/brandimg/montanas/026.webp",
+          "v": false
+        },
+        {
+          "name": "10 oz Sirloin",
+          "price": "",
+          "desc": "Tender, juicy top sirloin - aged for 50 days, seasoned to perfection and fire-grilled to order. Served with two onion rings, your choice of in-house baked beans or coleslaw and seasoned fries. *Cannot guarantee steak doneness for take-out.",
+          "image": "/brandimg/montanas/027.webp",
+          "v": false
+        },
+        {
+          "name": "12oz Striploin",
+          "price": "",
+          "desc": "This centre cut Striploin is for the real steak lovers out there. Seasoned in house for 8 hours and then grilled to order. Served with two onion rings, your choice of in-house baked beans or coleslaw and seasoned fries. *Cannot guarantee steak doneness for take-out.",
+          "image": "/brandimg/montanas/028.webp",
+          "v": false
+        },
+        {
+          "name": "Chipotle Firecracker Burger",
+          "price": "",
+          "desc": "Our juicy Angus burger sauced with Chipotle Honey BBQ sauce, topped with bacon, crispy Cajun onions, real cheddar cheese, crispy jalapeños, served on a toasted ACE Bakery® bun.",
+          "image": "/brandimg/montanas/029.webp",
+          "v": false
+        },
+        {
+          "name": "Canadian Burger EH!",
+          "price": "",
+          "desc": "Our juicy Angus burger sauced with apple butter BBQ sauce and topped with peameal bacon, tomato, real cheddar cheese, and mayo all on a toasted ACE Bakery bun. Served with seasoned fries.",
+          "image": "/brandimg/montanas/030.webp",
+          "v": false
+        },
+        {
+          "name": "Veggie Burger",
+          "price": "",
+          "desc": "Our veggie burger sauced with Apple Butter BBQ sauce and topped with sautéed peppers, onions and mushrooms, goat cheese, tomato and mayo all on a toasted ACE Bakery Bun . Served with seasoned fries.",
+          "image": "/brandimg/montanas/031.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Sandwiches",
+      "items": [
+        {
+          "name": "The Retro Rewind Clubhouse",
+          "price": "",
+          "desc": "Our take on a classic. Cajun-grilled seasoned chicken breast layered with crispy bacon, peameal bacon, realcheddar cheese, fresh green-leaf lettuce, and sliced tomatoes, all stacked on thick-cut Texas Toast and finishedwith creamy mayo-style dressing. Served with your choice of seasoned fries or house salad.",
+          "image": "/brandimg/montanas/032.webp",
+          "v": false
+        },
+        {
+          "name": "BBQ Brisket Sandwich",
+          "price": "",
+          "desc": "Low & slow in-house smoked BBQ beef brisket smothered with our signature Texas Bold BBQ sauce, real cheddar cheese and crispy Cajun onions served on a toasted ACE Bakery® bun",
+          "image": "/brandimg/montanas/033.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Tacos",
+          "price": "",
+          "desc": "Two soft shell tacos packed with tender grilled seasoned chicken, cheddar cheese, crisp lettuce, red onions, diced tomatoes, crispy tortilla strips, fresh cilantro and lime juice. Finished off with a drizzle of our KAPOW! sauce.",
+          "image": "/brandimg/montanas/034.webp",
+          "v": false
+        },
+        {
+          "name": "Smokehouse Wrap",
+          "price": "",
+          "desc": "Tender grilled seasoned chicken breast, crispy bacon, seasoned rice, diced tomatoes, green onion and cheddar cheese, drizzled with our garlic BBQ sauce, wrapped in a tortilla and oven baked.",
+          "image": "/brandimg/montanas/035.webp",
+          "v": false
+        },
+        {
+          "name": "Smoked Pulled Pork Sandwich",
+          "price": "",
+          "desc": "In-house slow smoked pork, cooked until it falls apart and then tossed in Apple Butter BBQ sauce. Served on an ACE Bakery® bun and topped with creamy coleslaw.",
+          "image": "/brandimg/montanas/036.webp",
+          "v": false
+        },
+        {
+          "name": "Southern-Fried Chicken Sandwich",
+          "price": "",
+          "desc": "In-house breaded, buttermilk fried seasoned chicken breast topped with chipotle ranch, creamy coleslaw, dill pickles and served on a toasted ACE Bakery® bun.",
+          "image": "/brandimg/montanas/037.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Montana's BBQ Classics",
+      "items": [
+        {
+          "name": "BBQ Chicken Fajitas",
+          "price": "",
+          "desc": "Sizzling hot strips of grilled seasoned chicken breast served with peppers, onions, cheddar cheese, diced tomatoes, lettuce, sour cream, salsa and flour tortillas.",
+          "image": "/brandimg/montanas/038.webp",
+          "v": false
+        },
+        {
+          "name": "Buttermilk Fried Chicken",
+          "price": "",
+          "desc": "Tender seasoned chicken marinated in buttermilk and hand-tossed in our signature breading. Served over garlic mashed potatoes, a side of fresh veggies, freshly baked cornbread and topped with country-style gravy.",
+          "image": "/brandimg/montanas/039.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Tenders",
+          "price": "",
+          "desc": "Crispy seasoned white-meat chicken strips, lightly breaded and served with seasoned fries and plum sauce. Served with carrot sticks.",
+          "image": "/brandimg/montanas/040.webp",
+          "v": false
+        },
+        {
+          "name": "Creamy Mac 'n Cheese",
+          "price": "",
+          "desc": "Spiral pasta smothered in a cheesy white wine cream sauce, baked in a skillet until golden brown and crispy. Served with freshly baked cornbread. Add Crispy Bacon | Add Buffalo Chicken",
+          "image": "/brandimg/montanas/041.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Burrito Bowl",
+          "price": "",
+          "desc": "Fire-grilled, seasoned chicken breast on top of a bed of rice, roasted corn, beans, onions, cheese, red peppers, guacamole, house-made Pico de Gallo and garnished with a creamy cilantro sauce and crunchy corn tortillas.",
+          "image": "/brandimg/montanas/042.webp",
+          "v": false
+        },
+        {
+          "name": "One Piece Beer-Battered Fish & Chips",
+          "price": "",
+          "desc": "One piece of flaky white fish, beer-battered and cooked to a golden crisp. Served with tartar sauce, coleslaw and seasoned fries.",
+          "image": "/brandimg/montanas/043.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Caesar Salad",
+          "price": "",
+          "desc": "Crispy romaine leaves tossed in a garlic Caesar dressing and topped with a grilled seasoned chicken breast, Parmesan cheese, croutons and bacon bits.",
+          "image": "/brandimg/montanas/044.webp",
+          "v": false
+        },
+        {
+          "name": "Apple Pecan Harvest Salad",
+          "price": "",
+          "desc": "Goat cheese, red pepper strips, spicy pecans, apple slices and dried cranberries on a bed of mixed field greens served with balsamic vinaigrette.",
+          "image": "/brandimg/montanas/045.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Desserts",
+      "items": [
+        {
+          "name": "Triple Layer Chocolate Cake",
+          "price": "",
+          "desc": "Three layers of old-fashioned chocolate cake served with a drizzle of warm English toffee and fudge sauce.",
+          "image": "/brandimg/montanas/046.webp",
+          "v": false
+        },
+        {
+          "name": "Shake N Share Donuts",
+          "price": "",
+          "desc": "Eight warm mini donuts made fresh to order and tossed in powdered sugar. Served with English toffee sauce.",
+          "image": "/brandimg/montanas/047.webp",
+          "v": false
+        },
+        {
+          "name": "Skillet Cookie",
+          "price": "",
+          "desc": "Two Decadent chocolate chip cookies baked better than Nana's (yeah , we said it!) and served warm in a skillet with vanilla ice cream and caramel sauce. Yummy!",
+          "image": "/brandimg/montanas/048.webp",
+          "v": false
+        },
+        {
+          "name": "Cheesecake",
+          "price": "",
+          "desc": "Creamy NY-style cheesecake with a graham cracker crust served with crumbled chocolate chip cookies and drizzled with chocolate fudge and English toffee sauce.",
+          "image": "/brandimg/montanas/049.webp",
+          "v": false
+        }
+      ]
+    }
+  ],
+  "locations": [],
+  "about": {
+    "title": "About Montana's",
+    "body": "Montana's BBQ & BAR is a Canadian comfort food restaurant and sports bar that is famous for barbecue classics like in-house smoked pork ribs and beef brisket, tender steaks and juicy burgers which are paired perfectly with catching the game.  Montana's is home to fun-to-eat smoked and barbecued comfort food."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu item names, descriptions, per-item photos (1024x768 CDN originals)",
+        "url": "https://www.montanas.ca/en/menu/food.html"
+      },
+      {
+        "what": "hero photo (Steak Fajita, menu CDN 1070011, not an included item)",
+        "url": "https://cdn.montanas.ca/static_images/montanas2x/1024x768/1070011.jpg"
+      },
+      {
+        "what": "brand description (hero sub, about)",
+        "url": "https://www.montanas.ca/"
+      },
+      {
+        "what": "logo (site header file)",
+        "url": "https://www.montanas.ca/content/cara/montanas.thumb.319.319.png"
+      },
+      {
+        "what": "hero headline (homepage h1) + hero sub/about (verbatim homepage intro sentence)",
+        "url": "https://www.montanas.ca/en.html"
+      }
+    ],
+    "missing": []
+  },
+  "nav": [
+    {
+      "label": "Menu",
+      "go": "https://www.montanas.ca/en/menu.html"
+    },
+    {
+      "label": "Food",
+      "go": "https://www.montanas.ca/en/menu/food.html"
+    },
+    {
+      "label": "Bar",
+      "go": "https://www.montanas.ca/en/menu/bar.html"
+    },
+    {
+      "label": "Locations",
+      "go": "https://www.montanas.ca/en/locations.html"
+    }
+  ]
+}

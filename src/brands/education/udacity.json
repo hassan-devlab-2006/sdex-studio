@@ -1,0 +1,351 @@
+{
+  "id": "udacity",
+  "kind": "education",
+  "name": "Udacity",
+  "country": "United States",
+  "site": "https://www.udacity.com",
+  "blurb": "Nanodegree programs and courses in AI, data, cloud and programming, built around real projects and mentor feedback.",
+  "verified": "partial",
+  "note": "Programs, levels, durations, summaries and cover images captured from udacity.com/catalog. udacity.com/pricing lists no price figures, so none are shown. Plans are not published on the site and are left out.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#0b0b0b",
+    "mute": "#5c5c66",
+    "line": "#e4e4ea",
+    "card": "#ffffff",
+    "accent": "#2015ff",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#0b0b0b",
+    "heroBg": "#f3f2ff",
+    "heroInk": "#0b0b0b",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split"
+  },
+  "logo": {
+    "text": "Udacity",
+    "image": "/brandlogos/udacity.svg"
+  },
+  "hero": {
+    "headline": "Learn AI by building it.",
+    "sub": "Real projects from week one. Mentors from top tech companies. A portfolio that shows you can do the work.",
+    "cta": "Explore programs",
+    "cta2": "Why Udacity",
+    "image": "/brandimg/udacity/hero.webp"
+  },
+  "stats": [
+    {
+      "label": "Learners",
+      "value": "25M+",
+      "sub": "Mastering AI, data and programming"
+    },
+    {
+      "label": "Catalog",
+      "value": "500+",
+      "sub": "Courses with one subscription"
+    },
+    {
+      "label": "Nanodegree programs",
+      "value": "19",
+      "sub": "Listed in the catalog"
+    }
+  ],
+  "features": [
+    {
+      "title": "Unlimited access to the catalog",
+      "body": "Explore 500+ courses in AI, Data, Cloud, Programming, and more.",
+      "icon": "layers"
+    },
+    {
+      "title": "Cancel anytime",
+      "body": "Learn on your schedule with no long-term commitment. Pause or stop your studies whenever you need.",
+      "icon": "check"
+    },
+    {
+      "title": "Hands-on projects, expert feedback",
+      "body": "Build real-world skills through projects reviewed by industry professionals.",
+      "icon": "code"
+    },
+    {
+      "title": "Certificates that prove your progress",
+      "body": "Earn a graduation certificate for every Nanodegree program you complete.",
+      "icon": "chart"
+    }
+  ],
+  "items": [
+    {
+      "name": "Data Analyst",
+      "kind": "Nanodegree program",
+      "meta": "Intermediate · 2 months · 43 hours",
+      "desc": "Clean up messy data, uncover patterns and insights, and communicate your findings. You'll start with an introduction to data analysis tools, including Jupyter Notebook, NumPy, pandas, and Matplotlib.",
+      "price": "",
+      "image": "/brandimg/udacity/01-data-analyst.webp",
+      "v": true
+    },
+    {
+      "name": "Introduction to Programming",
+      "kind": "Nanodegree program",
+      "meta": "Beginner · 5 months · 109 hours",
+      "desc": "Welcome to the world of programming! Learn the skills that all programmers use, whether they build apps, web pages, or analyze data.",
+      "price": "",
+      "image": "/brandimg/udacity/02-introduction-to-programming.webp",
+      "v": true
+    },
+    {
+      "name": "AI Programming with Python",
+      "kind": "Nanodegree program",
+      "meta": "Beginner · 2 months · 52 hours",
+      "desc": "Develop a strong foundation in Python programming for AI, utilizing tools like NumPy, pandas, and Matplotlib for data analysis and visualization.",
+      "price": "",
+      "image": "/brandimg/udacity/03-ai-programming-with-python.webp",
+      "v": true
+    },
+    {
+      "name": "Deep Learning",
+      "kind": "Nanodegree program",
+      "meta": "Intermediate · 2 months · 50 hours",
+      "desc": "Build foundational skills in deep learning by designing and training neural networks to solve complex real-world problems.",
+      "price": "",
+      "image": "/brandimg/udacity/04-deep-learning.webp",
+      "v": true
+    },
+    {
+      "name": "Digital Marketing",
+      "kind": "Nanodegree program",
+      "meta": "Beginner · 3 months · 73 hours",
+      "desc": "Build job-ready digital marketing skills by learning from industry experts. Run live campaigns, analyze results, and apply proven techniques to engage audiences and strengthen brand performance in this comprehensive Nanodegree.",
+      "price": "",
+      "image": "/brandimg/udacity/05-digital-marketing.webp",
+      "v": true
+    },
+    {
+      "name": "Agentic AI",
+      "kind": "Nanodegree program",
+      "meta": "Intermediate · 2 months · 53 hours",
+      "desc": "Go beyond single chatbots to engineer sophisticated, coordinated teams of AI agents.",
+      "price": "",
+      "image": "/brandimg/udacity/06-agentic-ai.webp",
+      "v": true
+    },
+    {
+      "name": "Data Engineering with AWS",
+      "kind": "Nanodegree program",
+      "meta": "Intermediate · 3 months · 66 hours",
+      "desc": "Learn to design, build, and automate data systems on AWS. Start by modeling data across relational, document, and graph databases—PostgreSQL, MongoDB, and Neo4j—understanding the tradeoffs of each paradigm.",
+      "price": "",
+      "image": "/brandimg/udacity/07-data-engineering-with-aws.webp",
+      "v": true
+    },
+    {
+      "name": "Business Analytics with Tableau",
+      "kind": "Nanodegree program",
+      "meta": "Beginner · 2 months · 40 hours",
+      "desc": "Dive into business analytics with this Nanodegree. Master Excel, SQL, and Tableau to analyze data, create interactive dashboards, and deliver insights that drive informed, impactful business decisions.",
+      "price": "",
+      "image": "/brandimg/udacity/08-business-analytics-with-tableau.webp",
+      "v": true
+    },
+    {
+      "name": "Programming for Data Science with Python",
+      "kind": "Nanodegree program",
+      "meta": "Beginner · 3 months · 63 hours",
+      "desc": "Learn programming skills needed to uncover patterns and insights in large datasets by querying relational databases, analyzing data with Python, and using industry-standard data science libraries.",
+      "price": "",
+      "image": "/brandimg/udacity/09-programming-for-data-science-with-python.webp",
+      "v": true
+    },
+    {
+      "name": "Product Manager",
+      "kind": "Nanodegree program",
+      "meta": "Beginner · 2 months · 50 hours",
+      "desc": "Build job-ready skills for a successful PM career with this comprehensive Nanodegree program. Learn the fundamentals of product management from strategy planning to launch with expert guidance and hands-on projects.",
+      "price": "",
+      "image": "/brandimg/udacity/10-product-manager.webp",
+      "v": true
+    },
+    {
+      "name": "Generative AI",
+      "kind": "Nanodegree program",
+      "meta": "Intermediate · 3 months · 56 hours",
+      "desc": "Ready to build production-grade AI? This program equips developers to deploy reliable generative AI solutions.",
+      "price": "",
+      "image": "/brandimg/udacity/11-generative-ai.webp",
+      "v": true
+    },
+    {
+      "name": "Data Scientist",
+      "kind": "Nanodegree program",
+      "meta": "Advanced · 3 months · 61 hours",
+      "desc": "This advanced Nanodegree prepares you to tackle data science at scale. Work with AI best practices, build production-ready projects, and gain the confidence to lead data-driven solutions.",
+      "price": "",
+      "image": "/brandimg/udacity/12-data-scientist.webp",
+      "v": true
+    },
+    {
+      "name": "iOS Development with SwiftUI and SwiftData",
+      "kind": "Nanodegree program",
+      "meta": "Intermediate · 3 months · 76 hours",
+      "desc": "Become skilled in developing high-quality iOS apps. This comprehensive Nanodegree program teaches Swift proficiency, UI design, data management, data integration, and project planning so you can take apps from idea to reality.",
+      "price": "",
+      "image": "/brandimg/udacity/13-ios-development-with-swiftui-and-swiftda.webp",
+      "v": true
+    },
+    {
+      "name": "React",
+      "kind": "Nanodegree program",
+      "meta": "Intermediate · 3 months · 61 hours",
+      "desc": "React is completely transforming the front-end development landscape. Master this powerful UI library and gain career-ready skills by moving from foundational components to professional-grade architecture.",
+      "price": "",
+      "image": "/brandimg/udacity/14-react.webp",
+      "v": true
+    },
+    {
+      "name": "C++",
+      "kind": "Nanodegree program",
+      "meta": "Intermediate · 2 months · 42 hours",
+      "desc": "Learn C++, a high-performance programming language used in the world's most exciting engineering jobs -- from self-driving cars and robotics to web browsers, media platforms, servers, and video games.",
+      "price": "",
+      "image": "/brandimg/udacity/15-c.webp",
+      "v": true
+    },
+    {
+      "name": "Backend Developer with Python",
+      "kind": "Nanodegree program",
+      "meta": "Intermediate · 2 months · 49 hours",
+      "desc": "Build real-world web applications from scratch. This Nanodegree teaches full stack development using Flask, SQL, and Docker with a focus on APIs, security, and deployment skills.",
+      "price": "",
+      "image": "/brandimg/udacity/16-backend-developer-with-python.webp",
+      "v": true
+    },
+    {
+      "name": "Data Structures and Algorithms",
+      "kind": "Nanodegree program",
+      "meta": "Intermediate · 2 months · 47 hours",
+      "desc": "Sharpen your problem-solving skills in this Nanodegree program. Practice over 100 algorithm and data structure challenges, learn Python-based techniques, and prepare for interviews with mentor guidance and real coding scenarios.",
+      "price": "",
+      "image": "/brandimg/udacity/17-data-structures-and-algorithms.webp",
+      "v": true
+    },
+    {
+      "name": "AI Product Manager",
+      "kind": "Nanodegree program",
+      "meta": "Intermediate · 4 weeks · 18 hours",
+      "desc": "This Nanodegree program equips you to manage AI products from concept to launch. Learn AI integration, design custom datasets, and develop strategies for Generative AI.",
+      "price": "",
+      "image": "/brandimg/udacity/18-ai-product-manager.webp",
+      "v": true
+    },
+    {
+      "name": "Front End Web Developer",
+      "kind": "Nanodegree program",
+      "meta": "Intermediate · 2 months · 39 hours",
+      "desc": "Launch your career in front-end development with this Nanodegree. Build professional web pages, optimize performance, and create interactive experiences using JavaScript, CSS, and modern web tools.",
+      "price": "",
+      "image": "/brandimg/udacity/19-front-end-web-developer.webp",
+      "v": true
+    },
+    {
+      "name": "Generative AI Fluency",
+      "kind": "Course",
+      "meta": "Fluency · 1 week · 7 hours",
+      "desc": "This course provides a comprehensive high-level overview of Generative AI, beginning with foundational concepts and terminology and then delving into specific applications such as Large Language Models (LLMs) for text generation and diffusion-based models image creation.",
+      "price": "",
+      "image": "/brandimg/udacity/20-generative-ai-fluency.webp",
+      "v": true
+    },
+    {
+      "name": "Agentic AI Fluency",
+      "kind": "Course",
+      "meta": "Fluency · 1 week · 6 hours",
+      "desc": "Go beyond basic chatbots and understand the next wave of automation. Learn what AI Agents are and how they work.",
+      "price": "",
+      "image": "/brandimg/udacity/21-agentic-ai-fluency.webp",
+      "v": true
+    },
+    {
+      "name": "How to Use ChatGPT",
+      "kind": "Course",
+      "meta": "Fluency · 3 hours · 3 hours",
+      "desc": "Harness the impressive capabilities of OpenAI's popular large language model (LLM). This course explains the technology behind how ChatGPT works while teaching how to write strategic prompts that yield high-quality outputs.",
+      "price": "",
+      "image": "/brandimg/udacity/22-how-to-use-chatgpt.webp",
+      "v": true
+    },
+    {
+      "name": "Agentic AI for Business Leaders",
+      "kind": "Course",
+      "meta": "Intermediate · 1 week · 7 hours",
+      "desc": "This course is for current and aspiring business leaders, executives, and IT managers who want a strong grasp of agentic AI—enough to confidently talk tech without writing code themselves.",
+      "price": "",
+      "image": "/brandimg/udacity/23-agentic-ai-for-business-leaders.webp",
+      "v": true
+    }
+  ],
+  "itemLabels": {
+    "list": "Programs and courses",
+    "one": "Program",
+    "cta": "View program"
+  },
+  "groups": [
+    "Nanodegree program",
+    "Course"
+  ],
+  "plans": [],
+  "faq": [
+    {
+      "q": "Can I cancel anytime?",
+      "a": "Yes. Learn on your schedule with no long-term commitment. Pause or stop your studies whenever you need."
+    },
+    {
+      "q": "What do I get when I finish a Nanodegree program?",
+      "a": "A graduation certificate for every Nanodegree program you complete."
+    },
+    {
+      "q": "Who reviews the projects?",
+      "a": "Projects are reviewed by industry professionals, so you get expert feedback."
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "The course gave me confidence about the future, especially as AI becomes an important part of our work and day-to-day living.",
+      "who": "Rey Rosales",
+      "role": "Agentic AI Graduate"
+    },
+    {
+      "quote": "I recently became a mother and Udacity's course was essential for me to get the confidence to get back into the job market",
+      "who": "Jordan Shephard",
+      "role": "AI Product Manager graduate, Product Manager"
+    },
+    {
+      "quote": "I dedicated myself to deepening my expertise through Udacity and ultimately emerged as a recognized authority in the field.",
+      "who": "Allan Diego Bravos",
+      "role": "Agentic AI Graduate, Head of Data & AI"
+    }
+  ],
+  "about": {
+    "title": "Learn AI by building it",
+    "body": "Join 25M+ learners mastering AI, Data, Programming, and more. Learn on your schedule and move your career forward. Build the skills top companies hire for, and put them to work."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "programs, levels, durations, summaries, cover images",
+        "url": "https://www.udacity.com/catalog"
+      },
+      {
+        "what": "hero copy, benefits, learner quotes, learner count",
+        "url": "https://www.udacity.com/pricing"
+      },
+      {
+        "what": "logo",
+        "url": "https://simpleicons.org/?q=udacity"
+      }
+    ],
+    "missing": [
+      "Prices: not published on udacity.com",
+      "Plans: not published on udacity.com"
+    ]
+  }
+}

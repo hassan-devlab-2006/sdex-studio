@@ -1,0 +1,38 @@
+{
+  "/brandimg/codecademy/hero.webp": [
+    1732,
+    1136
+  ],
+  "/brandimg/udacity/hero.webp": [
+    1456,
+    815
+  ],
+  "/brandimg/masterdev/hero.webp": [
+    2000,
+    1125
+  ],
+  "/brandimg/basecamp/hero.webp": [
+    1440,
+    1018
+  ],
+  "/brandimg/trello/hero.png": [
+    1440,
+    735
+  ],
+  "/brandimg/puregym/hero.webp": [
+    2560,
+    1400
+  ],
+  "/brandimg/vercel/hero.png": [
+    2400,
+    1350
+  ],
+  "/brandimg/pentagram/hero.webp": [
+    1500,
+    1000
+  ],
+  "/brandimg/orangetheory/hero.webp": [
+    1424,
+    950
+  ]
+}

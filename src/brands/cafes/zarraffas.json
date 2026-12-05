@@ -1,0 +1,886 @@
+{
+ "id": "zarraffas",
+ "domain": "cafes",
+ "name": "Zarraffa's Coffee",
+ "country": "AU",
+ "site": "https://zarraffas.com/",
+ "blurb": "Zarraffa's Coffee: cafe menu with 112 items.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names and descriptions where the page shows them, taken from official Zarraffa's Coffee products page (names and photos; no prices shown), captured 2026-12-01. 0 of 117 items have a price (blank means the page showed none). Photos are the official product images. Theme colours read from the brand's own site and logo; hero and about copy from its own pages.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#493e37",
+  "mute": "#8a7f77",
+  "line": "#dfdfdf",
+  "card": "#f7f7f7",
+  "accent": "#c6a14a",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#493e37",
+  "heroBg": "#a8c5b7",
+  "heroInk": "#493e37",
+  "radius": "0px",
+  "font": "sans",
+  "caps": true,
+  "variant": "split",
+  "fontFamily": "\"omnes-cyrillic\", \"Nunito\", sans-serif",
+  "headFont": "\"omnes-cyrillic\", \"Nunito\", sans-serif",
+  "headWeight": "300"
+ },
+ "logo": {
+  "text": "Zarraffa's Coffee",
+  "image": "/brandlogos/zarraffas.png"
+ },
+ "hero": {
+  "headline": "Feel like a delicious Caffe Latte, Flat White or Cappuccino?",
+  "sub": "Perhaps a White Chocolate Mocha, or a blended Cold Fusion? Pick up your favourite coffee and a bite to eat from Zarraffa’s Coffee today.",
+  "cta": "Order now",
+  "cta2": "Our story"
+ },
+ "categories": [
+  {
+   "title": "Our MENU",
+   "items": [
+    {
+     "name": "Iced Americano",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/01-iced-americano.webp"
+    },
+    {
+     "name": "Iced Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/02-iced-latte.webp"
+    },
+    {
+     "name": "Iced Mocha",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/03-iced-mocha.webp"
+    },
+    {
+     "name": "Iced Chai",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/05-iced-chai.webp"
+    },
+    {
+     "name": "Coffee Fusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/06-coffee-fusion.webp"
+    },
+    {
+     "name": "Mocha Fusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/07-mocha-fusion.webp"
+    },
+    {
+     "name": "Caramelised Fusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/08-caramelised-fusion.webp"
+    },
+    {
+     "name": "White Chocolate Fusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/09-white-chocolate-fusion.webp"
+    },
+    {
+     "name": "Caramelised White Chocolate Mocha Fusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/10-caramelised-white-chocolate-mocha-fusion.webp"
+    },
+    {
+     "name": "Chai Fusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/12-chai-fusion.webp"
+    },
+    {
+     "name": "Creme White Chocolate Fusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/13-creme-white-chocolate-fusion.webp"
+    },
+    {
+     "name": "Creme Strawberry Fusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/14-creme-strawberry-fusion.webp"
+    },
+    {
+     "name": "Creme Chocolate Fusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/15-creme-chocolate-fusion.webp"
+    },
+    {
+     "name": "Creme Caramel Fusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/16-creme-caramel-fusion.webp"
+    },
+    {
+     "name": "Creme Caramelised White Chocolate Fusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/17-creme-caramelised-white-chocolate-fusion.webp"
+    },
+    {
+     "name": "Creme Choc Mint Fusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/18-creme-choc-mint-fusion.webp"
+    },
+    {
+     "name": "Iced Chocolate Float",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/19-iced-chocolate-float.webp"
+    },
+    {
+     "name": "Latte Float",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/20-latte-float.webp"
+    },
+    {
+     "name": "Mocha Float",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/21-mocha-float.webp"
+    },
+    {
+     "name": "White Chocolate Mocha Float",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/22-white-chocolate-mocha-float.webp"
+    },
+    {
+     "name": "Iced Flavoured Milk",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/23-iced-flavoured-milk.webp"
+    },
+    {
+     "name": "Breakfast Smoothie (with Rolled Oats & Chia Seeds)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/24-breakfast-smoothie-with-rolled-oats-chia.webp"
+    },
+    {
+     "name": "Banana Smoothie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/25-banana-smoothie.webp"
+    },
+    {
+     "name": "Mixed Berry Smoothie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/26-mixed-berry-smoothie.webp"
+    },
+    {
+     "name": "Mango Smoothie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/27-mango-smoothie.webp"
+    },
+    {
+     "name": "Hibiscus & Cranberry Iced Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/28-hibiscus-cranberry-iced-tea.webp"
+    },
+    {
+     "name": "Lemon Iced Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/29-lemon-iced-tea.webp"
+    },
+    {
+     "name": "Peach Iced Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/30-peach-iced-tea.webp"
+    },
+    {
+     "name": "Lychee & Mint Iced Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/31-lychee-mint-iced-tea.webp"
+    },
+    {
+     "name": "Mango Iced Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/32-mango-iced-tea.webp"
+    },
+    {
+     "name": "Americano",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/33-americano.webp"
+    },
+    {
+     "name": "Flat White",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/34-flat-white.webp"
+    },
+    {
+     "name": "Caffe Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/35-caffe-latte.webp"
+    },
+    {
+     "name": "Cappuccino",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/36-cappuccino.webp"
+    },
+    {
+     "name": "Caffe Mocha",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/37-caffe-mocha.webp"
+    },
+    {
+     "name": "Caramelised Mocha",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/38-caramelised-mocha.webp"
+    },
+    {
+     "name": "Caramelised Cappuccino",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/39-caramelised-cappuccino.webp"
+    },
+    {
+     "name": "Caramelised White Chocolate Mocha",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/40-caramelised-white-chocolate-mocha.webp"
+    },
+    {
+     "name": "White Chocolate Mocha",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/41-white-chocolate-mocha.webp"
+    },
+    {
+     "name": "Caffe Breve",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/42-caffe-breve.webp"
+    },
+    {
+     "name": "Hot Chocolate",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/43-hot-chocolate.webp"
+    },
+    {
+     "name": "White Hot Chocolate",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/44-white-hot-chocolate.webp"
+    },
+    {
+     "name": "Caramelised White Hot Chocolate",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/45-caramelised-white-hot-chocolate.webp"
+    },
+    {
+     "name": "Chai Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/46-chai-latte.webp"
+    },
+    {
+     "name": "Espresso",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/48-espresso.webp"
+    },
+    {
+     "name": "Espresso Macchiato",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/49-espresso-macchiato.webp"
+    },
+    {
+     "name": "Piccolo",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/50-piccolo.webp"
+    },
+    {
+     "name": "Espresso Con Panna",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/51-espresso-con-panna.webp"
+    },
+    {
+     "name": "Babyccino",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/52-babyccino.webp"
+    },
+    {
+     "name": "Espresso Affogato",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/53-espresso-affogato.webp"
+    },
+    {
+     "name": "English Breakfast Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/54-english-breakfast-tea.webp"
+    },
+    {
+     "name": "Earl Grey Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/55-earl-grey-tea.webp"
+    },
+    {
+     "name": "Chamomile Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/56-chamomile-tea.webp"
+    },
+    {
+     "name": "Chai Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/57-chai-tea.webp"
+    },
+    {
+     "name": "Peppermint Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/58-peppermint-tea.webp"
+    },
+    {
+     "name": "Green Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/59-green-tea.webp"
+    },
+    {
+     "name": "Ham & Cheese Zed Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/60-ham-cheese-zed-bread.webp"
+    },
+    {
+     "name": "ZBR (Zarraffa's Brekkie Roll)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/61-zbr-zarraffa-s-brekkie-roll.webp"
+    },
+    {
+     "name": "Benny Bagel",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/62-benny-bagel.webp"
+    },
+    {
+     "name": "Cream Cheese Bagel",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/63-cream-cheese-bagel.webp"
+    },
+    {
+     "name": "Open Club",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/64-open-club.webp"
+    },
+    {
+     "name": "Chicken Pesto Ciabatta",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/65-chicken-pesto-ciabatta.webp"
+    },
+    {
+     "name": "Smashed Avo",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/66-smashed-avo.webp"
+    },
+    {
+     "name": "Garden Veggie Zed Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/67-garden-veggie-zed-bread.webp"
+    },
+    {
+     "name": "Ham & Cheese Le Crunch",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/68-ham-cheese-le-crunch.webp"
+    },
+    {
+     "name": "Mighty Cheese Ciabatta",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/69-mighty-cheese-ciabatta.webp"
+    },
+    {
+     "name": "Pizza Melt",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/70-pizza-melt.webp"
+    },
+    {
+     "name": "Ham & Cheese Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/71-ham-cheese-croissant.webp"
+    },
+    {
+     "name": "Chicken Cheese Avo Ciabatta",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/72-chicken-cheese-avo-ciabatta.webp"
+    },
+    {
+     "name": "Gourmet Beef Roll",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/73-gourmet-beef-roll.webp"
+    },
+    {
+     "name": "Gourmet Spinach & Fetta Roll",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/74-gourmet-spinach-fetta-roll.webp"
+    },
+    {
+     "name": "Ciabatta Toast",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/75-ciabatta-toast.webp"
+    },
+    {
+     "name": "Fresh Baked Almond Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/76-fresh-baked-almond-croissant.webp"
+    },
+    {
+     "name": "Fresh Baked Chocolate Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/77-fresh-baked-chocolate-croissant.webp"
+    },
+    {
+     "name": "Fresh Baked Apple Cinnamon Twist",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/78-fresh-baked-apple-cinnamon-twist.webp"
+    },
+    {
+     "name": "Fresh Baked Portuguese Tart",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/79-fresh-baked-portuguese-tart.webp"
+    },
+    {
+     "name": "Raisin Toast",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/80-raisin-toast.webp"
+    },
+    {
+     "name": "Banana & Walnut Loaf",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/81-banana-walnut-loaf.webp"
+    },
+    {
+     "name": "Coconut Loaf",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/82-coconut-loaf.webp"
+    },
+    {
+     "name": "Orange & Almond Loaf",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/83-orange-almond-loaf.webp"
+    },
+    {
+     "name": "Butterscotch & White Chocolate Muffin",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/84-butterscotch-white-chocolate-muffin.webp"
+    },
+    {
+     "name": "Raspberry & White Chocolate Muffin",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/85-raspberry-white-chocolate-muffin.webp"
+    },
+    {
+     "name": "Custard Tart",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/86-custard-tart.webp"
+    },
+    {
+     "name": "Citrus Tart",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/87-citrus-tart.webp"
+    },
+    {
+     "name": "Caramel Slice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/88-caramel-slice.webp"
+    },
+    {
+     "name": "Double Chocolate Brownie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/89-double-chocolate-brownie.webp"
+    },
+    {
+     "name": "Fresh Baked Spotty Cookie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/90-fresh-baked-spotty-cookie.webp"
+    },
+    {
+     "name": "Fresh Baked White Chocolate Macadamia Cookie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/91-fresh-baked-white-chocolate-macadamia-co.webp"
+    },
+    {
+     "name": "Fresh Baked Triple Chocolate Chip Cookie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/92-fresh-baked-triple-chocolate-chip-cookie.webp"
+    },
+    {
+     "name": "Dotty Cookie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/93-dotty-cookie.webp"
+    },
+    {
+     "name": "Triple Choc Fudge Cookie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/94-triple-choc-fudge-cookie.webp"
+    },
+    {
+     "name": "White Choc & Macadamia Cookie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/95-white-choc-macadamia-cookie.webp"
+    },
+    {
+     "name": "KeepCups",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/98-keepcups.webp"
+    },
+    {
+     "name": "Stainless Steel Straws",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/99-stainless-steel-straws.webp"
+    },
+    {
+     "name": "Delter Press",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/100-delter-press.webp"
+    },
+    {
+     "name": "Caramel Syrup 300ml",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/101-caramel-syrup-300ml.webp"
+    },
+    {
+     "name": "Chai Syrup 300ml",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/102-chai-syrup-300ml.webp"
+    },
+    {
+     "name": "Madagascar Vanilla Syrup 300ml",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/103-madagascar-vanilla-syrup-300ml.webp"
+    },
+    {
+     "name": "Sugar Free Caramel Syrup 300ml",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/104-sugar-free-caramel-syrup-300ml.webp"
+    },
+    {
+     "name": "Chocolate Sauce",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/105-chocolate-sauce.webp"
+    },
+    {
+     "name": "Gift Cards",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/106-gift-cards.webp"
+    },
+    {
+     "name": "Black Branded Cap",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/107-black-branded-cap.webp"
+    },
+    {
+     "name": "Brazilian Corrego do Ouro",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/108-brazilian-corrego-do-ouro.webp"
+    },
+    {
+     "name": "Ugandan Mount Elgon",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/109-ugandan-mount-elgon.webp"
+    },
+    {
+     "name": "Honduran Las Flores",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/110-honduran-las-flores.webp"
+    },
+    {
+     "name": "Java Gold",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/111-java-gold.webp"
+    },
+    {
+     "name": "Rainforest",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/112-rainforest.webp"
+    },
+    {
+     "name": "Midnight Cafe",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/113-midnight-cafe.webp"
+    },
+    {
+     "name": "African Masai",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/114-african-masai.webp"
+    },
+    {
+     "name": "Water Process Decaf",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/115-water-process-decaf.webp"
+    },
+    {
+     "name": "Okapi Capsules African Masai",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/116-okapi-capsules-african-masai.webp"
+    },
+    {
+     "name": "Okapi Capsules Decaf",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/zarraffas/117-okapi-capsules-decaf.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "Zarraffa's Coffee",
+  "body": "Zarraffa's Coffee is a specialty coffee company founded on the Gold Coast, Australia. Now serving in over 70 locations across QLD, WA and NSW."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "official Zarraffa's Coffee products page (names and photos; no prices shown)",
+    "url": "https://zarraffas.com/products"
+   },
+   {
+    "what": "official website",
+    "url": "https://zarraffas.com/"
+   },
+   {
+    "what": "official logo from the brand's own website header",
+    "url": "https://zarraffas.com/"
+   }
+  ],
+  "missing": [
+   "item prices",
+   "font omnes-cyrillic (Adobe Fonts, proprietary): no file shipped, stand-in Nunito",
+   "heading font Hello Beautiful Marker: no file shipped, stand-in Nunito",
+   "nav entries with no screen, hidden: SINGLE ORIGIN, NEWS, Z CARD, FRANCHISING",
+   "locations list (locations is empty by convention)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "SINGLE ORIGIN",
+   "go": "single-origin"
+  },
+  {
+   "label": "MENU",
+   "go": "menu"
+  },
+  {
+   "label": "NEWS",
+   "go": "news"
+  },
+  {
+   "label": "Z CARD",
+   "go": "z-card"
+  },
+  {
+   "label": "FRANCHISING",
+   "go": "franchising"
+  },
+  {
+   "label": "OUR STORY",
+   "go": "about"
+  }
+ ]
+}

@@ -1,0 +1,759 @@
+{
+ "id": "deezer",
+ "domain": "media",
+ "kind": "music",
+ "mode": "subscribe",
+ "name": "Deezer",
+ "country": "France",
+ "site": "https://www.deezer.com",
+ "blurb": "Where music comes to life",
+ "verified": "2026-12-01",
+ "note": "Plans, prices and feature copy verified on deezer.com/us/offers and deezer.com/us (2026-12-01). Album titles, tracklists, durations, labels and copyright lines verified on deezer.com/us/album pages (server-rendered data). Covers from cdn-images.dzcdn.net, logo from cdn-files.dzcdn.net. api.deezer.com disallows bots, so no API data was used.",
+ "theme": {
+  "bg": "#14041e",
+  "ink": "#fffff3",
+  "mute": "#a2a2ad",
+  "line": "#130d1c",
+  "card": "#1c0829",
+  "accent": "#a238ff",
+  "accentFg": "#fffff3",
+  "navBg": "#130d1c",
+  "navInk": "#fffff3",
+  "heroBg": "#a238ff",
+  "heroInk": "#fffff3",
+  "radius": 12,
+  "font": "sans",
+  "caps": false,
+  "variant": "dark",
+  "fontFamily": "Inter, system-ui, sans-serif",
+  "headFont": "Deezer Brand, Inter, system-ui, sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "Deezer",
+  "image": "/brandlogos/deezer.svg"
+ },
+ "hero": {
+  "headline": "Live the music with Deezer",
+  "sub": "Create a free account to get Deezer benefits and start listening!",
+  "cta": "Sign up for free",
+  "cta2": "Discover all our plans"
+ },
+ "promo": "Get 1 month of Premium free",
+ "rails": [
+  {
+   "title": "New releases",
+   "refs": [
+    "future-nostalgia",
+    "dawn-fm",
+    "damn"
+   ]
+  },
+  {
+   "title": "Charts",
+   "refs": [
+    "rumours",
+    "debi-tirar-mas-fotos",
+    "happier-than-ever"
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "id": "future-nostalgia",
+   "name": "Future Nostalgia",
+   "artist": "Dua Lipa",
+   "year": "2020",
+   "meta": "13 songs, 43 min",
+   "kind": "album",
+   "desc": "",
+   "image": "/brandimg/deezer/future-nostalgia.webp",
+   "tracks": [
+    {
+     "name": "Future Nostalgia",
+     "dur": "3:04",
+     "v": true
+    },
+    {
+     "name": "Don't Start Now",
+     "dur": "3:03",
+     "v": true
+    },
+    {
+     "name": "Cool",
+     "dur": "3:29",
+     "v": true
+    },
+    {
+     "name": "Physical",
+     "dur": "3:13",
+     "v": true
+    },
+    {
+     "name": "Levitating",
+     "dur": "3:23",
+     "v": true
+    },
+    {
+     "name": "Pretty Please",
+     "dur": "3:14",
+     "v": true
+    },
+    {
+     "name": "Hallucinate",
+     "dur": "3:28",
+     "v": true
+    },
+    {
+     "name": "Love Again",
+     "dur": "4:18",
+     "v": true
+    },
+    {
+     "name": "Break My Heart",
+     "dur": "3:41",
+     "v": true
+    },
+    {
+     "name": "Good In Bed",
+     "dur": "3:38",
+     "v": true
+    },
+    {
+     "name": "Boys Will Be Boys",
+     "dur": "2:46",
+     "v": true
+    },
+    {
+     "name": "Levitating (feat. DaBaby)",
+     "dur": "3:23",
+     "v": true
+    },
+    {
+     "name": "Fever",
+     "dur": "2:36",
+     "v": true
+    }
+   ],
+   "line": "\u00a9 2020 Dua Lipa Limited under exclusive license to Warner Records UK, a division of Warner Music UK Limited",
+   "v": true
+  },
+  {
+   "id": "dawn-fm",
+   "name": "Dawn FM",
+   "artist": "The Weeknd",
+   "year": "2022",
+   "meta": "16 songs, 51 min",
+   "kind": "album",
+   "desc": "",
+   "image": "/brandimg/deezer/dawn-fm.webp",
+   "tracks": [
+    {
+     "name": "Dawn FM",
+     "dur": "1:36",
+     "v": true
+    },
+    {
+     "name": "Gasoline",
+     "dur": "3:32",
+     "v": true
+    },
+    {
+     "name": "How Do I Make You Love Me?",
+     "dur": "3:34",
+     "v": true
+    },
+    {
+     "name": "Take My Breath",
+     "dur": "5:39",
+     "v": true
+    },
+    {
+     "name": "Sacrifice",
+     "dur": "3:08",
+     "v": true
+    },
+    {
+     "name": "A Tale By Quincy",
+     "dur": "1:36",
+     "v": true
+    },
+    {
+     "name": "Out of Time",
+     "dur": "3:34",
+     "v": true
+    },
+    {
+     "name": "Here We Go\u2026 Again",
+     "dur": "3:29",
+     "v": true
+    },
+    {
+     "name": "Best Friends",
+     "dur": "2:43",
+     "v": true
+    },
+    {
+     "name": "Is There Someone Else?",
+     "dur": "3:19",
+     "v": true
+    },
+    {
+     "name": "Starry Eyes",
+     "dur": "2:28",
+     "v": true
+    },
+    {
+     "name": "Every Angel is Terrifying",
+     "dur": "2:47",
+     "v": true
+    },
+    {
+     "name": "Don\u2019t Break My Heart",
+     "dur": "3:25",
+     "v": true
+    },
+    {
+     "name": "I Heard You\u2019re Married",
+     "dur": "4:23",
+     "v": true
+    },
+    {
+     "name": "Less Than Zero",
+     "dur": "3:31",
+     "v": true
+    },
+    {
+     "name": "Phantom Regret by Jim",
+     "dur": "2:59",
+     "v": true
+    }
+   ],
+   "line": "\u00a9 2022 The Weeknd XO, Inc., marketed by Republic Records, a division of UMG Recordings, Inc.",
+   "v": true
+  },
+  {
+   "id": "damn",
+   "name": "DAMN.",
+   "artist": "Kendrick Lamar",
+   "year": "2017",
+   "meta": "14 songs, 54 min",
+   "kind": "album",
+   "desc": "",
+   "image": "/brandimg/deezer/damn.webp",
+   "tracks": [
+    {
+     "name": "BLOOD.",
+     "dur": "1:58",
+     "v": true
+    },
+    {
+     "name": "DNA.",
+     "dur": "3:05",
+     "v": true
+    },
+    {
+     "name": "YAH.",
+     "dur": "2:40",
+     "v": true
+    },
+    {
+     "name": "ELEMENT.",
+     "dur": "3:28",
+     "v": true
+    },
+    {
+     "name": "FEEL.",
+     "dur": "3:34",
+     "v": true
+    },
+    {
+     "name": "LOYALTY.",
+     "dur": "3:47",
+     "v": true
+    },
+    {
+     "name": "PRIDE.",
+     "dur": "4:35",
+     "v": true
+    },
+    {
+     "name": "HUMBLE.",
+     "dur": "2:57",
+     "v": true
+    },
+    {
+     "name": "LUST.",
+     "dur": "5:07",
+     "v": true
+    },
+    {
+     "name": "LOVE.",
+     "dur": "3:33",
+     "v": true
+    },
+    {
+     "name": "XXX.",
+     "dur": "4:14",
+     "v": true
+    },
+    {
+     "name": "FEAR.",
+     "dur": "7:40",
+     "v": true
+    },
+    {
+     "name": "GOD.",
+     "dur": "4:08",
+     "v": true
+    },
+    {
+     "name": "DUCKWORTH.",
+     "dur": "4:08",
+     "v": true
+    }
+   ],
+   "line": "\u00a9 2017 Aftermath/Interscope (Top Dawg Entertainment)",
+   "v": true
+  },
+  {
+   "id": "rumours",
+   "name": "Rumours",
+   "artist": "Fleetwood Mac",
+   "year": "1977",
+   "meta": "11 songs, 39 min",
+   "kind": "album",
+   "desc": "",
+   "image": "/brandimg/deezer/rumours.webp",
+   "tracks": [
+    {
+     "name": "Second Hand News",
+     "dur": "2:56",
+     "v": true
+    },
+    {
+     "name": "Dreams",
+     "dur": "4:17",
+     "v": true
+    },
+    {
+     "name": "Never Going Back Again",
+     "dur": "2:14",
+     "v": true
+    },
+    {
+     "name": "Don't Stop",
+     "dur": "3:13",
+     "v": true
+    },
+    {
+     "name": "Go Your Own Way",
+     "dur": "3:43",
+     "v": true
+    },
+    {
+     "name": "Songbird",
+     "dur": "3:20",
+     "v": true
+    },
+    {
+     "name": "The Chain",
+     "dur": "4:28",
+     "v": true
+    },
+    {
+     "name": "You Make Loving Fun",
+     "dur": "3:33",
+     "v": true
+    },
+    {
+     "name": "I Don't Want to Know",
+     "dur": "3:16",
+     "v": true
+    },
+    {
+     "name": "Oh Daddy",
+     "dur": "3:56",
+     "v": true
+    },
+    {
+     "name": "Gold Dust Woman",
+     "dur": "4:55",
+     "v": true
+    }
+   ],
+   "line": "\u00a9 2004 Warner Records Inc.",
+   "v": true
+  },
+  {
+   "id": "debi-tirar-mas-fotos",
+   "name": "DeB\u00cd TiRAR M\u00e1S FOToS",
+   "artist": "Bad Bunny",
+   "year": "2025",
+   "meta": "17 songs, 62 min",
+   "kind": "album",
+   "desc": "",
+   "image": "/brandimg/deezer/debi-tirar-mas-fotos.webp",
+   "tracks": [
+    {
+     "name": "NUEVAYoL",
+     "dur": "3:03",
+     "v": true
+    },
+    {
+     "name": "VOY A LLeVARTE PA PR",
+     "dur": "2:36",
+     "v": true
+    },
+    {
+     "name": "BAILE INoLVIDABLE",
+     "dur": "6:07",
+     "v": true
+    },
+    {
+     "name": "PERFuMITO NUEVO",
+     "dur": "3:20",
+     "v": true
+    },
+    {
+     "name": "WELTiTA",
+     "dur": "3:07",
+     "v": true
+    },
+    {
+     "name": "VeLD\u00c1",
+     "dur": "3:55",
+     "v": true
+    },
+    {
+     "name": "EL CL\u00faB",
+     "dur": "3:42",
+     "v": true
+    },
+    {
+     "name": "KETU TeCR\u00c9",
+     "dur": "4:10",
+     "v": true
+    },
+    {
+     "name": "BOKeTE",
+     "dur": "3:35",
+     "v": true
+    },
+    {
+     "name": "KLOuFRENS",
+     "dur": "3:19",
+     "v": true
+    },
+    {
+     "name": "TURiSTA",
+     "dur": "3:10",
+     "v": true
+    },
+    {
+     "name": "CAF\u00e9 CON RON",
+     "dur": "3:48",
+     "v": true
+    },
+    {
+     "name": "PIToRRO DE COCO",
+     "dur": "3:26",
+     "v": true
+    },
+    {
+     "name": "LO QUE LE PAS\u00d3 A HAWAii",
+     "dur": "3:49",
+     "v": true
+    },
+    {
+     "name": "EoO",
+     "dur": "3:24",
+     "v": true
+    },
+    {
+     "name": "DtMF",
+     "dur": "3:57",
+     "v": true
+    },
+    {
+     "name": "LA MuDANZA",
+     "dur": "3:33",
+     "v": true
+    }
+   ],
+   "line": "(C) 2024 Rimas Entertainment LLC.",
+   "v": true
+  },
+  {
+   "id": "happier-than-ever",
+   "name": "Happier Than Ever",
+   "artist": "Billie Eilish",
+   "year": "2021",
+   "meta": "16 songs, 56 min",
+   "kind": "album",
+   "desc": "",
+   "image": "/brandimg/deezer/happier-than-ever.webp",
+   "tracks": [
+    {
+     "name": "Getting Older",
+     "dur": "4:04",
+     "v": true
+    },
+    {
+     "name": "I Didn't Change My Number",
+     "dur": "2:38",
+     "v": true
+    },
+    {
+     "name": "Billie Bossa Nova",
+     "dur": "3:16",
+     "v": true
+    },
+    {
+     "name": "my future",
+     "dur": "3:28",
+     "v": true
+    },
+    {
+     "name": "Oxytocin",
+     "dur": "3:30",
+     "v": true
+    },
+    {
+     "name": "GOLDWING",
+     "dur": "2:31",
+     "v": true
+    },
+    {
+     "name": "Lost Cause",
+     "dur": "3:32",
+     "v": true
+    },
+    {
+     "name": "Halley's Comet",
+     "dur": "3:54",
+     "v": true
+    },
+    {
+     "name": "Not My Responsibility",
+     "dur": "3:47",
+     "v": true
+    },
+    {
+     "name": "OverHeated",
+     "dur": "3:34",
+     "v": true
+    },
+    {
+     "name": "Everybody Dies",
+     "dur": "3:26",
+     "v": true
+    },
+    {
+     "name": "Your Power",
+     "dur": "4:05",
+     "v": true
+    },
+    {
+     "name": "NDA",
+     "dur": "3:15",
+     "v": true
+    },
+    {
+     "name": "Therefore I Am",
+     "dur": "2:54",
+     "v": true
+    },
+    {
+     "name": "Happier Than Ever",
+     "dur": "4:58",
+     "v": true
+    },
+    {
+     "name": "Male Fantasy",
+     "dur": "3:14",
+     "v": true
+    }
+   ],
+   "line": "\u00a9 2021 Darkroom/Interscope Records",
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "id": "premium",
+   "name": "Premium",
+   "price": "11.99",
+   "per": "/month",
+   "blurb": "1 month free, then $11.99/month.",
+   "feats": [
+    "1 account",
+    "Ad-free music",
+    "Offline listening",
+    "Pick and play any track",
+    "High Fidelity sound",
+    "Over 120 million tracks"
+   ],
+   "cta": "Try for free",
+   "hot": true,
+   "v": true
+  },
+  {
+   "id": "student",
+   "name": "Student",
+   "price": "5.99",
+   "per": "/month",
+   "blurb": "Student discount. 1 month free, then $5.99/month.",
+   "feats": [
+    "1 account",
+    "Student discount",
+    "Ad-free music",
+    "Offline listening",
+    "Pick and play any track"
+   ],
+   "cta": "Try for free",
+   "v": true
+  },
+  {
+   "id": "duo",
+   "name": "Duo",
+   "price": "15.99",
+   "per": "/month",
+   "blurb": "1 month free, then $15.99/month.",
+   "feats": [
+    "2 accounts",
+    "Ad-free music",
+    "Offline listening",
+    "High Fidelity sound"
+   ],
+   "cta": "Try for free",
+   "v": true
+  },
+  {
+   "id": "family",
+   "name": "Family",
+   "price": "19.99",
+   "per": "/month",
+   "blurb": "1 month free, then $19.99/month.",
+   "feats": [
+    "6 accounts",
+    "Ad-free music",
+    "Offline listening",
+    "High Fidelity sound"
+   ],
+   "cta": "Try for free",
+   "v": true
+  }
+ ],
+ "features": [
+  {
+   "title": "SongCatcher",
+   "body": "Identify songs playing around you"
+  },
+  {
+   "title": "Music Quiz",
+   "body": "Have fun with our music quizzes"
+  },
+  {
+   "title": "Lyrics",
+   "body": "Sing your heart out with the lyrics"
+  },
+  {
+   "title": "Mixes & playlists",
+   "body": "Mixes and playlists just for you"
+  },
+  {
+   "title": "Transfer your music",
+   "body": "Transfer your entire music library to Deezer in just a few clicks"
+  },
+  {
+   "title": "HiFi sound",
+   "body": "High Fidelity sound quality on compatible devices"
+  }
+ ],
+ "about": {
+  "title": "The heart of music that beats all over the world",
+  "body": "Our app is available in 180+ countries and is translated into 26 languages by 10 million music lovers. When switching to Deezer, you won't lose any of your playlists and favorites, we promise!"
+ },
+ "assets": {
+  "sources": [
+   {
+    "label": "Plans, prices and feature copy",
+    "url": "https://www.deezer.com/us/offers"
+   },
+   {
+    "label": "Homepage copy and logo",
+    "url": "https://www.deezer.com/us/"
+   },
+   {
+    "label": "Logo SVG",
+    "url": "https://cdn-files.dzcdn.net/cache/images/common/logos/logo-horizontal-white-text.c409af08ede4db772948.svg",
+    "local": "/brandlogos/deezer.svg"
+   },
+   {
+    "label": "Album page: Future Nostalgia",
+    "url": "https://www.deezer.com/us/album/182811182",
+    "local": "/brandimg/deezer/future-nostalgia.webp"
+   },
+   {
+    "label": "Album page: Dawn FM",
+    "url": "https://www.deezer.com/us/album/285758422",
+    "local": "/brandimg/deezer/dawn-fm.webp"
+   },
+   {
+    "label": "Album page: DAMN.",
+    "url": "https://www.deezer.com/us/album/39941941",
+    "local": "/brandimg/deezer/damn.webp"
+   },
+   {
+    "label": "Album page: Rumours",
+    "url": "https://www.deezer.com/us/album/6237061",
+    "local": "/brandimg/deezer/rumours.webp"
+   },
+   {
+    "label": "Album page: DeB\u00cd TiRAR M\u00e1S FOToS",
+    "url": "https://www.deezer.com/us/album/693008911",
+    "local": "/brandimg/deezer/debi-tirar-mas-fotos.webp"
+   },
+   {
+    "label": "Album page: Happier Than Ever",
+    "url": "https://www.deezer.com/us/album/248216622",
+    "local": "/brandimg/deezer/happier-than-ever.webp"
+   },
+   {
+    "label": "Fonts: body Inter (their real --font-default), headings Deezer Brand (proprietary) per app CSS vars --font-default/--font-deezer",
+    "url": "https://cdn-files.dzcdn.net/cache/css/sass_c/app-backstage-plain-html.5ac718cca03d3c24cde4.css"
+   },
+   {
+    "label": "Font: Inter v20 variable woff2 (OFL, unmodified) + OFL licence",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcviYwY.woff2",
+    "local": "/brandfonts/deezer/Inter-var.woff2"
+   },
+   {
+    "label": "Nav labels Music/Plans from deezer.com unlogged nav",
+    "url": "https://www.deezer.com/en/"
+   }
+  ],
+  "missing": [
+   "Deezer Brand / Deezer Product / Deezer Headline VF (proprietary, self-hosted on dzcdn.net) - real brand faces; no files shipped, Inter (their real body font, OFL) is the shipped font"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Music",
+   "go": "home"
+  },
+  {
+   "label": "Search",
+   "go": "search"
+  },
+  {
+   "label": "Plans",
+   "go": "plans"
+  },
+  {
+   "label": "Account",
+   "go": "account"
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "id": "orangetheory",
+ "kind": "gym",
+ "name": "Orangetheory Fitness",
+ "country": "United States",
+ "site": "https://www.orangetheory.com",
+ "blurb": "One-hour group workouts that blend strength, endurance and power training, with heart rate tracking on screens in every studio.",
+ "verified": "partial",
+ "note": "Workouts, class options and their photos from orangetheory.com/en-us/workout. Hero photo, membership tiers and benefits from /en-us/memberships. Prices are set by each studio and are not published on the site. FAQ from /en-us/faq.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#0a0a0a",
+  "mute": "#5f5f5f",
+  "line": "#e4e4e4",
+  "card": "#ffffff",
+  "accent": "#f25c19",
+  "accentFg": "#ffffff",
+  "navBg": "#f4eddf",
+  "navInk": "#0a0a0a",
+  "heroBg": "#f4eddf",
+  "heroInk": "#0a0a0a",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Hanken Grotesk, system-ui, sans-serif",
+  "headFont": "Hanken Grotesk, system-ui, sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "Orangetheory Fitness",
+  "image": "/brandlogos/orangetheory.svg"
+ },
+ "hero": {
+  "headline": "Experience a total body, strength and cardio program.",
+  "sub": "Orangetheory is a dynamic blend of strength and cardio training scientifically designed to give you the most efficient and energizing 1-hour total body workout.",
+  "cta": "View workouts",
+  "cta2": "Memberships",
+  "image": "/brandimg/orangetheory/hero.webp"
+ },
+ "stats": [
+  {
+   "label": "Studios nationwide",
+   "value": "1,300",
+   "sub": "Open 364 days a year"
+  },
+  {
+   "label": "Workout length",
+   "value": "1 hour",
+   "sub": "Total body"
+  },
+  {
+   "label": "Contract",
+   "value": "Month-to-month",
+   "sub": "30-day cancellation"
+  }
+ ],
+ "features": [
+  {
+   "title": "Month-to-month contract",
+   "body": "30-day cancellation, with freeze privileges of up to 60 days, twice a year.",
+   "icon": "check"
+  },
+  {
+   "title": "Access to 1,300 studios",
+   "body": "Nationwide privileges, with flexible class times and open 7 days per week.",
+   "icon": "globe"
+  },
+  {
+   "title": "Mobile app",
+   "body": "Book classes and track performance, including your OTconnect heart rate zones.",
+   "icon": "chart"
+  }
+ ],
+ "items": [
+  {
+   "name": "Orange 60",
+   "kind": "Class",
+   "meta": "60 minutes · Our signature class",
+   "desc": "Designed to adapt to each member's heart rate zones, this workout aims for 12-20 minutes in the \"Orange Zone\" (anaerobic) to help improve metabolism and burn calories post-workout",
+   "price": "",
+   "image": "/brandimg/orangetheory/01-orange-60.webp",
+   "v": true
+  },
+  {
+   "name": "Strength",
+   "kind": "Training block",
+   "meta": "For lean muscle and metabolic conditioning",
+   "desc": "Build lean muscle, improve joint health, and boost metabolism with our functional strength exercises. Using equipment like dumbbells and TRX straps, OTF workouts are perfect for all fitness levels.",
+   "price": "",
+   "image": "/brandimg/orangetheory/02-strength.webp",
+   "v": true
+  },
+  {
+   "name": "Endurance",
+   "kind": "Training block",
+   "meta": "To burn calories and build stamina",
+   "desc": "Boost your energy and improve heart health with Orangetheory's endurance blocks. These workouts deliver results by featuring variable-intensity intervals on treadmills, rowers, and the floor.",
+   "price": "",
+   "image": "/brandimg/orangetheory/03-endurance.webp",
+   "v": true
+  },
+  {
+   "name": "Power",
+   "kind": "Training block",
+   "meta": "For speed, agility, and performance",
+   "desc": "Combine strength and speed with our power blocks. From rowing sprints to treadmill All Outs, these explosive exercises improve agility, performance, and reaction time.",
+   "price": "",
+   "image": "/brandimg/orangetheory/04-power.webp",
+   "v": true
+  }
+ ],
+ "itemLabels": {
+  "list": "Workouts",
+  "one": "Workout",
+  "cta": "View workout"
+ },
+ "groups": [
+  "Class",
+  "Training block"
+ ],
+ "plans": [
+  {
+   "name": "Premier",
+   "price": "",
+   "per": "",
+   "blurb": "Unlimited Classes",
+   "feats": [
+    "Recommended for usage of 3x/week or more",
+    "30-Day Risk Free Guarantee"
+   ],
+   "cta": "Find Your Studio",
+   "v": true
+  },
+  {
+   "name": "Elite",
+   "price": "",
+   "per": "",
+   "blurb": "8 Classes Monthly",
+   "feats": [
+    "Average usage of 2x/week",
+    "Discounted Add-On Classes"
+   ],
+   "cta": "Find Your Studio",
+   "v": true
+  },
+  {
+   "name": "Basic",
+   "price": "",
+   "per": "",
+   "blurb": "4 Classes Monthly",
+   "feats": [
+    "Average usage of 1x/week",
+    "Discounted Add-On Classes"
+   ],
+   "cta": "Find Your Studio",
+   "v": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is Orangetheory?",
+   "a": "Orangetheory is a 1 hour, full body workout, focused on training endurance, strength and/or power. We use Heart Rate Based Interval Training , which burns more calories post workout than a traditional exercise. When wearing our Heart Rate monitors, your real time results are displayed on large screens throughout the studio. Intensity is based on your individual Heart Rate zones, making the workout effective for all fitness levels. To top it off, our fitness coaches to lead the workout to prevent you from over or under training."
+  },
+  {
+   "q": "I haven't worked out in a long time? Can I still do the workout?",
+   "a": "Of course. Orangetheory is geared toward ALL levels of fitness and everyone is free and encouraged to go at their own pace. We recommend trying a free introductory workout, then discussing any thoughts or questions you may have regarding your fitness goals, with your coach."
+  },
+  {
+   "q": "What equipment do you use at Orangetheory?",
+   "a": "Our workout room has a variety of equipment including treadmills (bikes and striders as alternatives), WaterRowers, and floor equipment including dumbbells, benches, TRX suspension trainers, medicine balls, and BOSU trainers."
+  },
+  {
+   "q": "What is OTBeat®?",
+   "a": "OTBeat® is our exclusive heart rate monitoring technology. Members have the unique experience of seeing real-time data during their workout, enabling them to push themselves to new limits. After class, they can then monitor their improvements through emailed results and by using the Orangetheory Fitness app."
+  },
+  {
+   "q": "How early should I arrive for my first Orangetheory class?",
+   "a": "We ask that you arrive 15 minutes before your first class so our team can welcome you, get you checked in, and introduce you to your coach. During this time, we'll learn a little about your fitness goals, help you get set up with our heart-rate monitoring system, and give you a quick preview of what to expect during your workout. After booking, keep an eye on your email for a client intake form to complete before you arrive. Have questions before your first class? Your local studio is happy to help. We can't wait to see you!"
+  },
+  {
+   "q": "What do I need for class?",
+   "a": "A water bottle and a towel."
+  }
+ ],
+ "about": {
+  "title": "Backed by science, tracked by technology.",
+  "body": "Orangetheory is a dynamic blend of strength and cardio training scientifically designed to give you the most efficient and energizing 1-hour total body workout. All elements of the class work together to supercharge your metabolism so you're burning calories and body fat while also building lean muscle."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "workouts, classes, item photos",
+    "url": "https://www.orangetheory.com/en-us/workout"
+   },
+   {
+    "what": "hero photo, membership tiers and benefits",
+    "url": "https://www.orangetheory.com/en-us/memberships"
+   },
+   {
+    "what": "FAQ",
+    "url": "https://www.orangetheory.com/en-us/faq"
+   },
+   {
+    "what": "computed styles: header bg #f4eddf, nav text #0a0a0a, Free Class button bg #ff8633 pill, font PPRightGrotesk 500/700",
+    "url": "https://www.orangetheory.com/en-us/"
+   },
+   {
+    "what": "header logo file served by the site",
+    "url": "https://cdn.prod.website-files.com/6629184900a2ef9802de6081/676d59040cc94d29226689cf_nb-logo.svg"
+   }
+  ],
+  "missing": [
+   "Prices: set by each studio, not published on the site",
+   "Font: site uses PPRightGrotesk (commercial), not shipped; Hanken Grotesk (OFL) shipped as the closest open match",
+   "Nav labels Own A Studio and Shop have no screen and Locations has no data here, so they are hidden",
+   "Header Free Class button not mirrored (the template button reads from the hero)",
+   "Accent is the site's logo orange #f25c19; the Free Class button bg #ff8633 is too light for link text (contrast 2.4) in the template"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Locations",
+   "go": "clubs"
+  },
+  {
+   "label": "Memberships",
+   "go": "pricing"
+  },
+  {
+   "label": "Own A Studio",
+   "go": "franchise"
+  },
+  {
+   "label": "Shop",
+   "go": "shop"
+  }
+ ]
+}

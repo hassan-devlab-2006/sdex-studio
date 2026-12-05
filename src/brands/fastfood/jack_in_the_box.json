@@ -1,0 +1,1084 @@
+{
+ "id": "jack_in_the_box",
+ "domain": "fastfood",
+ "name": "Jack in the Box",
+ "country": "US",
+ "site": "https://www.jackinthebox.com/",
+ "blurb": "Jack in the Box: fast food brand page with menu and locations links to the official site.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names, descriptions and photos were read from the official menu page of the brand site (https://www.jackinthebox.com/) in Dec 2026. The page shows no prices without a selected location, so price is blank.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1d1d1d",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#f7f4f2",
+  "accent": "#e61e32",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1d1d1d",
+  "heroBg": "#e61e32",
+  "heroInk": "#ffffff",
+  "radius": "10px",
+  "font": "sans",
+  "caps": true,
+  "variant": "split",
+  "fontFamily": "DM Sans, system-ui, sans-serif",
+  "headFont": "ClanPro, Bebas Neue, system-ui, sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "JACK IN THE BOX",
+  "image": "/brandlogos/jack_in_the_box.svg"
+ },
+ "hero": {
+  "headline": "Spicy. Sweet. So Munch More.",
+  "sub": "",
+  "cta": "See menu",
+  "cta2": "Find a location"
+ },
+ "categories": [
+  {
+   "title": "Menu",
+   "items": [
+    {
+     "name": "High Mountain Arabica Coffee",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/01-high-mountain-arabica-coffee.webp"
+    },
+    {
+     "name": "Jumbo Jack®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/02-jumbo-jack.webp"
+    },
+    {
+     "name": "Jack Sugar Cookies 12 for $12",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/03-jack-sugar-cookies-12-for-12.webp"
+    },
+    {
+     "name": "Triple Krusty Burger of Terror",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/04-triple-krusty-burger-of-terror.webp"
+    },
+    {
+     "name": "Berry Purple Daze The Summer Edition Red Bull® Infusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/05-berry-purple-daze-the-summer-edition-red.webp"
+    },
+    {
+     "name": "Double Chicken Sandwich of Terror",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/06-double-chicken-sandwich-of-terror.webp"
+    },
+    {
+     "name": "Hi-C® Fruit Punch",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/07-hi-c-fruit-punch.webp"
+    },
+    {
+     "name": "Double Jack®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/08-double-jack.webp"
+    },
+    {
+     "name": "12 Taco Party Pack",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/09-12-taco-party-pack.webp"
+    },
+    {
+     "name": "Buttery Smashed Jack™",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/10-buttery-smashed-jack.webp"
+    },
+    {
+     "name": "Sausage Breakfast Jack®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/11-sausage-breakfast-jack.webp"
+    },
+    {
+     "name": "Jumbo Breakfast Platter w/ Classic French Toast Sticks & Bacon",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/12-jumbo-breakfast-platter-w-classic-french.webp"
+    },
+    {
+     "name": "Jumbo Breakfast Platter w/ Classic French Toast Sticks Bacon & Sausage",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/13-jumbo-breakfast-platter-w-classic-french.webp"
+    },
+    {
+     "name": "Vanilla Shake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/14-vanilla-shake.webp"
+    },
+    {
+     "name": "Ultimate Cheeseburger™",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/15-ultimate-cheeseburger.webp"
+    },
+    {
+     "name": "Barq's® Root Beer",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/16-barq-s-root-beer.webp"
+    },
+    {
+     "name": "6PC Mozzarella Sticks",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/17-6pc-mozzarella-sticks.webp"
+    },
+    {
+     "name": "Philly-Style Triple Bonus Jack®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/18-philly-style-triple-bonus-jack.webp"
+    },
+    {
+     "name": "Bacon Ultimate Cheeseburger™",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/19-bacon-ultimate-cheeseburger.webp"
+    },
+    {
+     "name": "Jr. Jumbo Jack® Cheeseburger",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/20-jr-jumbo-jack-cheeseburger.webp"
+    },
+    {
+     "name": "Southwest Salad w/ Crispy Chicken",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/21-southwest-salad-w-crispy-chicken.webp"
+    },
+    {
+     "name": "Coca-Cola® Cherry",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/22-coca-cola-cherry.webp"
+    },
+    {
+     "name": "French Fries",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/23-french-fries.webp"
+    },
+    {
+     "name": "Bacon Breakfast Jack®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/24-bacon-breakfast-jack.webp"
+    },
+    {
+     "name": "Diet Dr Pepper®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/25-diet-dr-pepper.webp"
+    },
+    {
+     "name": "Cluck Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/26-cluck-sandwich.webp"
+    },
+    {
+     "name": "8PC Chicken Nuggets",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/27-8pc-chicken-nuggets.webp"
+    },
+    {
+     "name": "Side Salad",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/28-side-salad.webp"
+    },
+    {
+     "name": "Classic Grilled Jack Wrap",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/29-classic-grilled-jack-wrap.webp"
+    },
+    {
+     "name": "Jack's Spicy Chicken®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/30-jack-s-spicy-chicken.webp"
+    },
+    {
+     "name": "Bonus Jack® Combo",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/31-bonus-jack-combo.webp"
+    },
+    {
+     "name": "Red Bull® Peach Edition",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/32-red-bull-peach-edition.webp"
+    },
+    {
+     "name": "Classic Smashed Jack™",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/33-classic-smashed-jack.webp"
+    },
+    {
+     "name": "Seasoned Curly Fries",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/34-seasoned-curly-fries.webp"
+    },
+    {
+     "name": "Caramel Sweet Cream Iced Coffee",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/35-caramel-sweet-cream-iced-coffee.webp"
+    },
+    {
+     "name": "Double Krusty Burger of Terror",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/36-double-krusty-burger-of-terror.webp"
+    },
+    {
+     "name": "Sausage Breakfast Sourdough",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/37-sausage-breakfast-sourdough.webp"
+    },
+    {
+     "name": "Garden Salad w/ Crispy Chicken",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/38-garden-salad-w-crispy-chicken.webp"
+    },
+    {
+     "name": "Jumbo Jack® Cheeseburger",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/39-jumbo-jack-cheeseburger.webp"
+    },
+    {
+     "name": "Hamburger",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/40-hamburger.webp"
+    },
+    {
+     "name": "Vanilla Shake w/ Boba",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/41-vanilla-shake-w-boba.webp"
+    },
+    {
+     "name": "Jumbo Breakfast Platter w/ Classic French Toast Sticks Sausage",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/42-jumbo-breakfast-platter-w-classic-french.webp"
+    },
+    {
+     "name": "Jack’s Sugar Cookie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/43-jack-s-sugar-cookie.webp"
+    },
+    {
+     "name": "Ultimate Breakfast Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/44-ultimate-breakfast-croissant.webp"
+    },
+    {
+     "name": "Jr. Bacon Cheeseburger",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/45-jr-bacon-cheeseburger.webp"
+    },
+    {
+     "name": "Milk Tea w/ Boba",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/46-milk-tea-w-boba.webp"
+    },
+    {
+     "name": "Dr Pepper®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/47-dr-pepper.webp"
+    },
+    {
+     "name": "Philly Cheesesteak",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/48-philly-cheesesteak.webp"
+    },
+    {
+     "name": "Bacon Double Smashed Jack™",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/49-bacon-double-smashed-jack.webp"
+    },
+    {
+     "name": "Supreme Sourdough Breakfast Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/50-supreme-sourdough-breakfast-sandwich.webp"
+    },
+    {
+     "name": "Jack Wraps Combo",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/51-jack-wraps-combo.webp"
+    },
+    {
+     "name": "Jr. Jumbo Jack®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/52-jr-jumbo-jack.webp"
+    },
+    {
+     "name": "Spicy Grilled Jack Wrap",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/53-spicy-grilled-jack-wrap.webp"
+    },
+    {
+     "name": "Strawberry Red Daze Red Bull Infusion w/ Red Bull® Energy Drink",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/54-strawberry-red-daze-red-bull-infusion-w-.webp"
+    },
+    {
+     "name": "Grande Sausage Burrito",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/55-grande-sausage-burrito.webp"
+    },
+    {
+     "name": "2PC Crispy Chicken Strips Combo",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/56-2pc-crispy-chicken-strips-combo.webp"
+    },
+    {
+     "name": "Red Bull® Energy Drink",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/57-red-bull-energy-drink.webp"
+    },
+    {
+     "name": "2 Tacos",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/58-2-tacos.webp"
+    },
+    {
+     "name": "Minute Maid® Lemonade",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/59-minute-maid-lemonade.webp"
+    },
+    {
+     "name": "Sausage Breakfast Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/60-sausage-breakfast-croissant.webp"
+    },
+    {
+     "name": "Ultimate Breakfast Sourdough",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/61-ultimate-breakfast-sourdough.webp"
+    },
+    {
+     "name": "Krusty Burger of Terror",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/62-krusty-burger-of-terror.webp"
+    },
+    {
+     "name": "Sauced & Loaded Tiny Tacos",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/63-sauced-loaded-tiny-tacos.webp"
+    },
+    {
+     "name": "Bacon Breakfast Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/64-bacon-breakfast-croissant.webp"
+    },
+    {
+     "name": "Jumbo Egg Rolls (3)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/65-jumbo-egg-rolls-3.webp"
+    },
+    {
+     "name": "Breakfast Jack®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/66-breakfast-jack.webp"
+    },
+    {
+     "name": "Mini Churros",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/67-mini-churros.webp"
+    },
+    {
+     "name": "Classic Crispy Jack Wrap",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/68-classic-crispy-jack-wrap.webp"
+    },
+    {
+     "name": "Triple Bonus Jack® Combo",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/69-triple-bonus-jack-combo.webp"
+    },
+    {
+     "name": "Simply Orange®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/70-simply-orange.webp"
+    },
+    {
+     "name": "5PC Crispy Chicken Strips",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/71-5pc-crispy-chicken-strips.webp"
+    },
+    {
+     "name": "Supreme Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/72-supreme-croissant.webp"
+    },
+    {
+     "name": "Sourdough Grilled Cheese",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/73-sourdough-grilled-cheese.webp"
+    },
+    {
+     "name": "Minute Maid® Apple Juice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/74-minute-maid-apple-juice.webp"
+    },
+    {
+     "name": "Vanilla Sweet Cream Iced Coffee",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/75-vanilla-sweet-cream-iced-coffee.webp"
+    },
+    {
+     "name": "Philly-Style Double Bonus Jack®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/76-philly-style-double-bonus-jack.webp"
+    },
+    {
+     "name": "Jack Sugar Cookies 5 for $5",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/77-jack-sugar-cookies-5-for-5.webp"
+    },
+    {
+     "name": "Sourdough Jack®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/78-sourdough-jack.webp"
+    },
+    {
+     "name": "Loaded Breakfast Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/79-loaded-breakfast-sandwich.webp"
+    },
+    {
+     "name": "Grilled Chicken Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/80-grilled-chicken-sandwich.webp"
+    },
+    {
+     "name": "Popcorn Chicken Big Box",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/81-popcorn-chicken-big-box.webp"
+    },
+    {
+     "name": "Ultimate Breakfast Jack®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/82-ultimate-breakfast-jack.webp"
+    },
+    {
+     "name": "Spicy Crispy Jack Wrap",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/83-spicy-crispy-jack-wrap.webp"
+    },
+    {
+     "name": "Halfsie Fries",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/84-halfsie-fries.webp"
+    },
+    {
+     "name": "Gold Peak® Iced Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/85-gold-peak-iced-tea.webp"
+    },
+    {
+     "name": "Dr. Pepper® Strawberries & Cream Shake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/86-dr-pepper-strawberries-cream-shake.webp"
+    },
+    {
+     "name": "Berry Purple Daze Red Bull Infusion w/ Red Bull® Energy Drink",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/87-berry-purple-daze-red-bull-infusion-w-re.webp"
+    },
+    {
+     "name": "Stuffed Jalapeños (3)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/88-stuffed-jalape-os-3.webp"
+    },
+    {
+     "name": "Iced Coffee w/ Boba",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/89-iced-coffee-w-boba.webp"
+    },
+    {
+     "name": "Mocha Sweet Cream Iced Coffee",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/90-mocha-sweet-cream-iced-coffee.webp"
+    },
+    {
+     "name": "Bacon Breakfast Sourdough",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/91-bacon-breakfast-sourdough.webp"
+    },
+    {
+     "name": "Homestyle Ranch Chicken Club",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/92-homestyle-ranch-chicken-club.webp"
+    },
+    {
+     "name": "Popcorn Chicken Small Box",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/93-popcorn-chicken-small-box.webp"
+    },
+    {
+     "name": "Spicy Ultimate Breakfast Burrito",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/94-spicy-ultimate-breakfast-burrito.webp"
+    },
+    {
+     "name": "Southwest Salad w/ Grilled Chicken",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/95-southwest-salad-w-grilled-chicken.webp"
+    },
+    {
+     "name": "Grilled Chicken Teriyaki Protein Bowl",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/96-grilled-chicken-teriyaki-protein-bowl.webp"
+    },
+    {
+     "name": "4PC Chicken Nuggets",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/97-4pc-chicken-nuggets.webp"
+    },
+    {
+     "name": "Strawberry Red Daze Red Bull® Infusion w/ Red Bull® Peach Edition",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/98-strawberry-red-daze-red-bull-infusion-w-.webp"
+    },
+    {
+     "name": "Jumbo Egg Roll (1)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/99-jumbo-egg-roll-1.webp"
+    },
+    {
+     "name": "Onion Rings",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/100-onion-rings.webp"
+    },
+    {
+     "name": "Sprite®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/101-sprite.webp"
+    },
+    {
+     "name": "Philly-Style Bonus Jack®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/102-philly-style-bonus-jack.webp"
+    },
+    {
+     "name": "3PC Crispy Chicken Strips",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/103-3pc-crispy-chicken-strips.webp"
+    },
+    {
+     "name": "Dasani® Bottled Water",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/104-dasani-bottled-water.webp"
+    },
+    {
+     "name": "Chocolate Shake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/105-chocolate-shake.webp"
+    },
+    {
+     "name": "Classic Tiny Tacos",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/106-classic-tiny-tacos.webp"
+    },
+    {
+     "name": "Jr. Cheeseburger",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/107-jr-cheeseburger.webp"
+    },
+    {
+     "name": "Stuffed Jalapeños (7)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/108-stuffed-jalape-os-7.webp"
+    },
+    {
+     "name": "6 Taco Party Pack",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/109-6-taco-party-pack.webp"
+    },
+    {
+     "name": "4PC Mozzarella Sticks",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/110-4pc-mozzarella-sticks.webp"
+    },
+    {
+     "name": "Cheesy Ranch Sauced & Loaded Curly Fries",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/111-cheesy-ranch-sauced-loaded-curly-fries.webp"
+    },
+    {
+     "name": "Bacon & Swiss Buttery Smashed Jack™",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/112-bacon-swiss-buttery-smashed-jack.webp"
+    },
+    {
+     "name": "Meat Lovers Breakfast Burrito",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/113-meat-lovers-breakfast-burrito.webp"
+    },
+    {
+     "name": "Strawberry Shake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/114-strawberry-shake.webp"
+    },
+    {
+     "name": "Oreo® Shake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/115-oreo-shake.webp"
+    },
+    {
+     "name": "Strawberry Red Daze The Summer Edition Red Bull® Infusion",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/116-strawberry-red-daze-the-summer-edition-r.webp"
+    },
+    {
+     "name": "Jr. Chicken Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/117-jr-chicken-sandwich.webp"
+    },
+    {
+     "name": "Coca-Cola® Zero Sugar",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/118-coca-cola-zero-sugar.webp"
+    },
+    {
+     "name": "Red Bull® Summer Edition Sudachi Lime",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/119-red-bull-summer-edition-sudachi-lime.webp"
+    },
+    {
+     "name": "Hash Brown",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/120-hash-brown.webp"
+    },
+    {
+     "name": "6PC Sweet Reaper Mozzarella Sticks",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/121-6pc-sweet-reaper-mozzarella-sticks.webp"
+    },
+    {
+     "name": "Fanta®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/122-fanta.webp"
+    },
+    {
+     "name": "Diet Coke®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/123-diet-coke.webp"
+    },
+    {
+     "name": "Ultimate Breakfast Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/124-ultimate-breakfast-sandwich.webp"
+    },
+    {
+     "name": "Extreme Sausage® Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/125-extreme-sausage-sandwich.webp"
+    },
+    {
+     "name": "Berry Purple Daze Red Bull® Infusion w/ Red Bull® Peach Edition",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/126-berry-purple-daze-red-bull-infusion-w-re.webp"
+    },
+    {
+     "name": "Classic Ultimate Breakfast Burrito",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/127-classic-ultimate-breakfast-burrito.webp"
+    },
+    {
+     "name": "4PC Sweet Reaper Mozzarella Sticks",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/128-4pc-sweet-reaper-mozzarella-sticks.webp"
+    },
+    {
+     "name": "Milk",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/129-milk.webp"
+    },
+    {
+     "name": "Chocolate Overload™ Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/130-chocolate-overload-cake.webp"
+    },
+    {
+     "name": "Cheesecake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/131-cheesecake.webp"
+    },
+    {
+     "name": "Garden Salad w/ Grilled Chicken",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/132-garden-salad-w-grilled-chicken.webp"
+    },
+    {
+     "name": "6PC Classic French Toast Sticks",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/133-6pc-classic-french-toast-sticks.webp"
+    },
+    {
+     "name": "Coca-Cola®",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/134-coca-cola.webp"
+    },
+    {
+     "name": "3PC Classic French Toast Sticks",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/jack_in_the_box/135-3pc-classic-french-toast-sticks.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "About Jack in the Box",
+  "body": "Jack in the Box is a fast food brand from US. For menu, prices and restaurant details use the official site at www.jackinthebox.com."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu item names, descriptions and photos (official site, Dec 2026)",
+    "url": "https://www.jackinthebox.com/menu"
+   },
+   {
+    "what": "logo and colours (official site)",
+    "url": "https://www.jackinthebox.com/"
+   },
+   {
+    "what": "colours, fonts and nav labels read from the live site computed styles and header links, Dec 2026",
+    "url": "https://www.jackinthebox.com/"
+   },
+   {
+    "what": "DM Sans (OFL) latin woff2 shipped in public/brandfonts/jack_in_the_box/ with its OFL text, from Google Fonts",
+    "url": "https://fonts.google.com/"
+   },
+   {
+    "what": "hero copy, live page heading (Dec 2026)",
+    "url": "https://www.jackinthebox.com/"
+   },
+   {
+    "what": "accent #e61e32: computed button background-color on the live home/menu page; hero band #e61e32; individual stylesheet files not captured, values read with getComputedStyle",
+    "url": "https://www.jackinthebox.com/"
+   },
+   {
+    "what": "landing section order, headings and copy from the live home page, Dec 2026 (read in order)",
+    "url": "https://www.jackinthebox.com/"
+   }
+  ],
+  "missing": [
+   "prices (the site shows none without a selected location)",
+   "font: ClanPro (headings) is proprietary, no file shipped, Bebas Neue named next as the closest open font",
+   "hidden nav entries (no screen built): Get the App",
+   "location list (not published without a selected location)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Menu",
+   "go": "menu"
+  },
+  {
+   "label": "Locations",
+   "go": "locations"
+  },
+  {
+   "label": "Get the App",
+   "go": "app"
+  }
+ ],
+ "sections": [
+  {
+   "kind": "hero",
+   "variant": "center"
+  },
+  {
+   "kind": "band",
+   "variant": "dark",
+   "title": "Jump Into Dipping Action",
+   "cta": "Order Pickup",
+   "cta2": "menu"
+  },
+  {
+   "kind": "band",
+   "variant": "tint",
+   "title": "Get a little carried away with Popcorn Chicken",
+   "body": "Popcorn Chicken is back for a limited time with crispy, bite-sized pieces made for serious dipping.",
+   "cta": "Order Now",
+   "cta2": "menu"
+  },
+  {
+   "kind": "app",
+   "title": "Order in the App",
+   "body": "Order in the app to earn rewards. Spend a dollar, get 10 points. Then redeem those points on over 20 delicious items."
+  },
+  {
+   "kind": "band",
+   "variant": "light",
+   "title": "One bite and you’ll remember exactly why you missed Mozzarella Sticks",
+   "body": "Jack brought back his classic Mozzarella Sticks for a limited time. Get them in a 4pc or 6pc.",
+   "cta": "Order Now",
+   "cta2": "menu"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "booking",
+  "label": "Travel & property",
+  "domains": {
+    "travel": "Travel",
+    "realestate": "Property"
+  }
+}

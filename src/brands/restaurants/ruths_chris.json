@@ -1,0 +1,459 @@
+{
+ "id": "ruths_chris",
+ "domain": "restaurants",
+ "name": "Ruth's Chris Steak House",
+ "country": "US",
+ "site": "https://www.ruthschris.com/",
+ "blurb": "Ruth's Chris Steak House: fine-dining steakhouse - USDA Prime steaks served sizzling in butter.",
+ "mode": "reserve",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the realmenuprices.com Ruth's Chris page (November 2026 capture), loaded 1 Dec 2026; prices stay in the data and vary by location.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#202122",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#f2f2f0",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "serif",
+  "caps": false,
+  "variant": "dark"
+ },
+ "logo": {
+  "text": "RUTH'S CHRIS",
+  "image": "/brandlogos/ruths_chris.svg"
+ },
+ "hero": {
+  "headline": "Sizzling steaks, served in butter",
+  "sub": "USDA Prime steaks on 500-degree plates.",
+  "cta": "Reserve a table",
+  "cta2": "Find a steakhouse"
+ },
+ "categories": [
+  {
+   "title": "Menu",
+   "items": [
+    {
+     "name": "Seared Ahi-Tuna",
+     "price": "$18",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Barbecued Shrimp (Appetizer)",
+     "price": "$19.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mushrooms Stuffed with Crabmeat",
+     "price": "$17",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lobster Voodoo",
+     "price": "$20.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chilled Seafood Tower (Small)",
+     "price": "$59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chilled Seafood Tower (Large)",
+     "price": "$118",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sizzling Blue Crab Cakes (Appetizer)",
+     "price": "$21.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crab Stack",
+     "price": "$19.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Calamari",
+     "price": "$18",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Veal Osso Buco Ravioli",
+     "price": "$16",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shrimp Cocktail",
+     "price": "$19.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carpaccio",
+     "price": "$16",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Salads & Soups",
+   "items": [
+    {
+     "name": "Caesar Salad",
+     "price": "$10.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lettuce Wedge",
+     "price": "$10.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Mozzarella & Kumato Tomato Salad",
+     "price": "$12.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ruth's Chop Salad",
+     "price": "$13",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Steak House Salad",
+     "price": "$9.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Harvest Salad",
+     "price": "$10.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lobster Bisque",
+     "price": "$11.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Soup of the Day",
+     "price": "$10.5",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Signature Steaks & Chops",
+   "items": [
+    {
+     "name": "New York Strip",
+     "price": "$43",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "T-Bone",
+     "price": "$54",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lamb Chops",
+     "price": "$42",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ribeye",
+     "price": "$48",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Berkshire Pork Chop",
+     "price": "$39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Filet",
+     "price": "$47",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Petite Filet",
+     "price": "$41",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cowboy Ribeye",
+     "price": "$54",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Petite Filet & Shrimp",
+     "price": "$51",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Porterhouse for Two",
+     "price": "$92",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Specialty Cuts",
+   "items": [
+    {
+     "name": "Bone-In Filet",
+     "price": "$59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bone-In New York Strip",
+     "price": "$52.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tomahawk Ribeye",
+     "price": "$119",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Entree Complements",
+   "items": [
+    {
+     "name": "Shrimp",
+     "price": "$19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Oscar Style",
+     "price": "$18",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ruth's Dipping Trio",
+     "price": "$9",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bleu Cheese Crust",
+     "price": "$5",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Seafood & Specialties",
+   "items": [
+    {
+     "name": "Stuffed Chicken Breast",
+     "price": "$28.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sizzling Blue Crab Cakes",
+     "price": "$31",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chilean Sea Bass",
+     "price": "$39.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Barbecued Shrimp",
+     "price": "$29.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Vegetarian Plate (Market Price)",
+     "price": "$0",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Salmon Fillet",
+     "price": "$29.5",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Potatoes & Signature Sides",
+   "items": [
+    {
+     "name": "Au Gratin",
+     "price": "$12.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Baked",
+     "price": "$9",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mashed",
+     "price": "$9",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Fries",
+     "price": "$9",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Shoestring Fries",
+     "price": "$9",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sweet Potato Casserole",
+     "price": "$9.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hashbrowns",
+     "price": "$12",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lobster Mac & Cheese",
+     "price": "$21",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Vegetables",
+   "items": [
+    {
+     "name": "Creamed Spinach",
+     "price": "$9",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Roasted Brussels Sprouts",
+     "price": "$11.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Asparagus",
+     "price": "$12",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fire-Roasted Corn",
+     "price": "$10",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cremini Mushrooms",
+     "price": "$12.5",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Broccoli",
+     "price": "$9",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "US locations",
+   "address": "Steakhouses across the US and worldwide",
+   "hours": "See ruthschris.com for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Ruth's Chris Steak House is an American fine-dining steakhouse chain founded by Ruth Fertel, known for steaks served sizzling in butter."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu item names (no prices published)",
+    "url": "https://www.menuwithprice.com/menu/ruths-chris-steak-house/"
+   },
+   {
+    "what": "logo (Wikimedia Commons)",
+    "url": "https://commons.wikimedia.org/wiki/File:Ruths_Chris_Logo.svg"
+   },
+   {
+    "what": "menu items and prices (November 2026 capture)",
+    "url": "https://realmenuprices.com/ruths-chris-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (November 2026 capture)",
+    "url": "https://realmenuprices.com/ruths-chris-menu-prices/"
+   }
+  ],
+  "missing": [
+   "prices (not published nationally)",
+   "product photos",
+   "full location list",
+   "hero photo"
+  ]
+ }
+}

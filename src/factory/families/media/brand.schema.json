@@ -1,0 +1,467 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MediaBrand",
+  "type": "object",
+  "required": [
+    "id",
+    "domain",
+    "kind",
+    "mode",
+    "name",
+    "country",
+    "site",
+    "blurb",
+    "verified",
+    "note",
+    "theme",
+    "logo",
+    "hero",
+    "rails",
+    "titles",
+    "plans",
+    "features",
+    "about",
+    "assets"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "money": {
+      "type": "string",
+      "pattern": "^\\d+(\\.\\d{1,2})?$"
+    }
+  },
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "domain": {
+      "const": "media"
+    },
+    "kind": {
+      "enum": [
+        "music",
+        "video"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "subscribe",
+        "store"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "site": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "blurb": {
+      "type": "string"
+    },
+    "verified": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "note": {
+      "type": "string"
+    },
+    "theme": {
+      "type": "object",
+      "required": [
+        "bg",
+        "ink",
+        "mute",
+        "line",
+        "card",
+        "accent",
+        "accentFg",
+        "navBg",
+        "navInk",
+        "heroBg",
+        "heroInk",
+        "radius",
+        "font",
+        "caps",
+        "variant"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bg": {
+          "$ref": "#/definitions/hex"
+        },
+        "ink": {
+          "$ref": "#/definitions/hex"
+        },
+        "mute": {
+          "$ref": "#/definitions/hex"
+        },
+        "line": {
+          "$ref": "#/definitions/hex"
+        },
+        "card": {
+          "$ref": "#/definitions/hex"
+        },
+        "accent": {
+          "$ref": "#/definitions/hex"
+        },
+        "accentFg": {
+          "$ref": "#/definitions/hex"
+        },
+        "navBg": {
+          "$ref": "#/definitions/hex"
+        },
+        "navInk": {
+          "$ref": "#/definitions/hex"
+        },
+        "heroBg": {
+          "$ref": "#/definitions/hex"
+        },
+        "heroInk": {
+          "$ref": "#/definitions/hex"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "font": {
+          "enum": [
+            "sans",
+            "serif"
+          ]
+        },
+        "caps": {
+          "type": "boolean"
+        },
+        "variant": {
+          "enum": [
+            "split",
+            "center",
+            "dark"
+          ]
+        },
+        "fontFamily": {
+          "type": "string",
+          "description": "Body font stack: real family name first, then close open match, then system fallbacks"
+        },
+        "headFont": {
+          "type": "string",
+          "description": "Heading font stack (defaults to fontFamily)"
+        },
+        "headWeight": {
+          "type": "string",
+          "description": "Heading font weight (defaults to 800)"
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "required": [
+        "headline",
+        "sub",
+        "cta",
+        "cta2"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "headline": {
+          "type": "string"
+        },
+        "sub": {
+          "type": "string"
+        },
+        "cta": {
+          "type": "string"
+        },
+        "focus": {
+          "type": "string"
+        },
+        "cta2": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        }
+      }
+    },
+    "promo": {
+      "type": "string"
+    },
+    "rails": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "refs"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "titles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "artist",
+          "year",
+          "meta",
+          "kind",
+          "desc",
+          "tracks",
+          "v"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "year": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "album",
+              "playlist",
+              "film",
+              "series"
+            ]
+          },
+          "desc": {
+            "type": "string"
+          },
+          "price": {
+            "$ref": "#/definitions/money"
+          },
+          "image": {
+            "type": "string"
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "dur",
+                "v"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "dur": {
+                  "type": "string"
+                },
+                "v": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "line": {
+            "type": "string"
+          },
+          "v": {
+            "type": "boolean"
+          },
+          "typeLabel": {
+            "type": "string"
+          },
+          "poster": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "price",
+          "per",
+          "blurb",
+          "feats",
+          "cta",
+          "v"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "$ref": "#/definitions/money"
+          },
+          "per": {
+            "type": "string"
+          },
+          "blurb": {
+            "type": "string"
+          },
+          "feats": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cta": {
+            "type": "string"
+          },
+          "hot": {
+            "type": "boolean"
+          },
+          "v": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "body"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "about": {
+      "type": "object",
+      "required": [
+        "title",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": [
+        "sources",
+        "missing"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "local": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "nav": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "go"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "go": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "The brand's real nav labels; entries without a matching screen are hidden, not faked"
+    }
+  }
+}

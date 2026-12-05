@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core';
+const URL=process.argv[2]; const SHOT=process.argv[3];
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:1440,height:1000});
+const c=await p.createCDPSession(); await c.send('Network.enable'); await c.send('Network.setCacheDisabled',{cacheDisabled:true});
+const m=new Map(); let enc=0,encJs=0,rawJs=0;
+c.on('Network.responseReceived',e=>m.set(e.requestId,{url:e.response.url,type:e.type}));
+c.on('Network.loadingFinished',e=>{const r=m.get(e.requestId);if(!r)return;enc+=e.encodedDataLength;if(r.type==='Script'){encJs+=e.encodedDataLength}});
+const t0=Date.now(); await p.goto(URL,{waitUntil:'networkidle0',timeout:60000}); const idle=Date.now()-t0;
+const nav=await p.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return {ttfb:Math.round(n.responseStart),dcl:Math.round(n.domContentLoadedEventEnd),load:Math.round(n.loadEventEnd)}});
+console.log(JSON.stringify({idleMs:idle,...nav,jsBrotliKB:Math.round(encJs/1024),totalKB:Math.round(enc/1024)}));
+if(SHOT) await p.screenshot({path:SHOT});
+await b.close();

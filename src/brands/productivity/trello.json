@@ -1,0 +1,412 @@
+{
+ "id": "trello",
+ "family": "saas",
+ "domain": "productivity",
+ "kind": "projects",
+ "name": "Trello",
+ "country": "United States",
+ "site": "https://trello.com",
+ "blurb": "Escape the clutter and chaos. Unleash your productivity with Trello.",
+ "verified": "yes",
+ "note": "Text, plans and templates from trello.com, trello.com/pricing and trello.com/templates (rendered pages). robots.txt allows these paths. Prices are the per user/month annual prices the page shows. Template covers are the cover images shown on the template category pages, cached at the larger size the site serves.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#091e42",
+  "mute": "#44546f",
+  "line": "#dfe1e6",
+  "card": "#f4f5f7",
+  "accent": "#0065ff",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#172b4d",
+  "heroBg": "#f4f5f7",
+  "heroInk": "#091e42",
+  "radius": "5px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Charlie Text, Inter, system-ui, sans-serif",
+  "headFont": "Charlie Display, Inter, system-ui, sans-serif",
+  "headWeight": "500",
+  "btnRadius": "5px"
+ },
+ "logo": {
+  "text": "Trello",
+  "image": "/brandlogos/trello.svg"
+ },
+ "nav": [
+  {
+   "label": "Pricing",
+   "go": "pricing"
+  }
+ ],
+ "chrome": {
+  "primary": "Get Trello for free",
+  "secondary": "Log in"
+ },
+ "hero": {
+  "headline": "Capture, organize, and tackle your to-dos from anywhere.",
+  "sub": "Escape the clutter and chaos—unleash your productivity with Trello.",
+  "cta": "Sign up - it’s free!"
+ },
+ "library": {
+  "label": "Templates",
+  "singular": "template",
+  "useLabel": "Get Trello for free",
+  "intro": "Trello templates"
+ },
+ "features": [
+  {
+   "title": "Inbox",
+   "body": "When it’s on your mind, it goes in your Inbox. Capture your to-dos from anywhere, anytime.",
+   "image": "/brandimg/trello/feat-inbox-slider.webp",
+   "v": true
+  },
+  {
+   "title": "Boards",
+   "body": "Your to-do list may be long, but it can be manageable! Keep tabs on everything from \"to-dos to tackle\" to \"mission accomplished!”",
+   "image": "/brandimg/trello/feat-board-slider.webp",
+   "v": true
+  },
+  {
+   "title": "Planner",
+   "body": "Drag, drop, get it done. Snap your top tasks into your calendar and make time for what truly matters.",
+   "image": "/brandimg/trello/feat-planner-slider.webp",
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "name": "Free",
+   "price": "$0",
+   "per": "",
+   "blurb": "Capture your to-dos, get organized, and get sh*t done.",
+   "feats": [
+    "Free for up to 10 collaborators per Workspace",
+    "Unlimited cards",
+    "Up to 10 boards per Workspace",
+    "Quickly capture to-dos from email and Slack",
+    "Inbox",
+    "Unlimited Power-Ups per board",
+    "Unlimited storage (10MB/file)",
+    "250 Workspace command runs per month",
+    "Custom backgrounds & stickers",
+    "Unlimited activity log",
+    "Assignee and due dates",
+    "iOS and Android mobile apps",
+    "2-factor authentication"
+   ],
+   "cta": "Get started",
+   "v": true
+  },
+  {
+   "name": "Standard",
+   "price": "$5",
+   "per": "user/month billed annually",
+   "blurb": "Get more stuff done with AI features, unlimited boards, card mirroring, and more automation.",
+   "feats": [
+    "Everything in Free, plus:",
+    "AI",
+    "Unlimited boards",
+    "Quickly capture to-dos from email, and Slack, powered by AI",
+    "Planner",
+    "Advanced checklists",
+    "Card mirroring",
+    "Custom Fields",
+    "List colors",
+    "Collapsible lists",
+    "Unlimited storage (250MB/file)",
+    "1,000 Workspace command runs per month",
+    "Single board guests",
+    "Saved searches"
+   ],
+   "cta": "Sign up now",
+   "v": true
+  },
+  {
+   "name": "Premium",
+   "price": "$10",
+   "per": "user/month billed annually",
+   "blurb": "Add AI to your boards and admin controls to your toolkit. Plus, get more perspective with views.",
+   "feats": [
+    "Everything in Standard, plus:",
+    "AI",
+    "Views: Calendar, Timeline, Table, Dashboard, and Map",
+    "Workspace views: Table and Calendar",
+    "Unlimited Workspace command runs",
+    "Admin and security features",
+    "Workspace-level templates",
+    "Collections",
+    "Observers",
+    "Simple data export"
+   ],
+   "cta": "Try for free",
+   "v": true
+  },
+  {
+   "name": "Enterprise",
+   "price": "$17.50",
+   "per": "user/month billed annually",
+   "blurb": "Add enterprise-grade security and controls. This plan includes Atlassian Guard Standard and 24/7 Enterprise Admin support.",
+   "feats": [
+    "Everything in Premium, plus:",
+    "Unlimited Workspaces",
+    "Organization-wide permissions",
+    "Organization-visible boards",
+    "Public board management",
+    "Multi-board guests",
+    "Attachment permissions",
+    "Power-Up administration",
+    "Free SSO and user provisioning with Atlassian Guard"
+   ],
+   "cta": "Contact sales",
+   "v": true
+  }
+ ],
+ "categories": [
+  {
+   "title": "Business",
+   "items": [
+    {
+     "name": "A Lead Management Pipeline by Crmble",
+     "desc": "Use this board to manage inventory or swag requests with the Crmble Power-Up!",
+     "image": "/brandimg/trello/001-a-lead-management-pipeline-by-crmble.webp",
+     "v": true
+    },
+    {
+     "name": "Lean Canvas",
+     "desc": "Lean Canvas is a 1-page business plan template created by Ash Maurya that helps you deconstruct your idea into its…",
+     "image": "/brandimg/trello/002-lean-canvas.webp",
+     "v": true
+    },
+    {
+     "name": "Nonprofit Project Management",
+     "desc": "Turn big dreams into bigger results. Use this Trello template to build your nonprofit team's ideal workflow, for projects big…",
+     "image": "/brandimg/trello/003-nonprofit-project-management.webp",
+     "v": true
+    },
+    {
+     "name": "Nonprofit Volunteer Onboarding",
+     "desc": "Use this nonprofit staffing and volunteer scheduling template to keep everyone on the same page and share information in…",
+     "image": "/brandimg/trello/004-nonprofit-volunteer-onboarding.webp",
+     "v": true
+    },
+    {
+     "name": "Company Overview",
+     "desc": "Get everybody on the same page with a high-level overview of what's going on across the organization.",
+     "image": "/brandimg/trello/005-company-overview.webp",
+     "v": true
+    },
+    {
+     "name": "Decision Tracking Board",
+     "desc": "Keep your team aligned with a board dedicated to tracking the outcomes of decisions.",
+     "image": "/brandimg/trello/006-decision-tracking-board.webp",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Design",
+   "items": [
+    {
+     "name": "Design Sprint",
+     "desc": "Use this design sprint template to ideate on early concepts and test ideas out with customers.",
+     "image": "/brandimg/trello/101-design-sprint.webp",
+     "v": true
+    },
+    {
+     "name": "Artist Commissions",
+     "desc": "This board is for creative professionals who need a simple but effective workflow for client work.",
+     "image": "/brandimg/trello/102-artist-commissions.webp",
+     "v": true
+    },
+    {
+     "name": "Character Setup",
+     "desc": "A template for writers to setup the characters of your stories in order and make distinguishing characteristics…",
+     "image": "/brandimg/trello/103-character-setup.webp",
+     "v": true
+    },
+    {
+     "name": "Design Project Board Template",
+     "desc": "A template for architectural design teams.",
+     "image": "/brandimg/trello/104-design-project-board-template.webp",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Education",
+   "items": [
+    {
+     "name": "Plan your Studies - Vet Student",
+     "desc": "A template to help vet students conquer clinics and beyond!",
+     "image": "/brandimg/trello/201-plan-your-studies-vet-student.webp",
+     "v": true
+    },
+    {
+     "name": "Certification Prep Board",
+     "desc": "Prepare and manage your workload for Atlassian University courses!",
+     "image": "/brandimg/trello/202-certification-prep-board.webp",
+     "v": true
+    },
+    {
+     "name": "Academic Research Degree Application Tracker",
+     "desc": "Keep track of the many moving parts in the process of applying for a research degree position.",
+     "image": "/brandimg/trello/203-academic-research-degree-application-tra.webp",
+     "v": true
+    },
+    {
+     "name": "Lesson Planning",
+     "desc": "Use this Trello board to plan your lessons out in advance.",
+     "image": "/brandimg/trello/204-lesson-planning.webp",
+     "v": true
+    },
+    {
+     "name": "Syllabus Template",
+     "desc": "Using Trello allows my students to participate in the actual development of the content within the syllabus.",
+     "image": "/brandimg/trello/205-syllabus-template.webp",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Engineering",
+   "items": [
+    {
+     "name": "Scrum Board",
+     "desc": "From \"to do\" to \"done\", Trello's scrum board template helps your software development team use the popular agile…",
+     "image": "/brandimg/trello/301-scrum-board.webp",
+     "v": true
+    },
+    {
+     "name": "Software Development [Web App, iOS App, Android App]",
+     "desc": "Manage tasks and deadlines for software development projects.",
+     "image": "/brandimg/trello/302-software-development-web-app-ios-app-and.webp",
+     "v": true
+    },
+    {
+     "name": "Bug Tracker",
+     "desc": "Streamline your bug reporting and tracking with this easy to use Trello bug tracking template.",
+     "image": "/brandimg/trello/303-bug-tracker.webp",
+     "v": true
+    },
+    {
+     "name": "Game Development",
+     "desc": "This is a template designed to help game developers organise their ideas and progress.",
+     "image": "/brandimg/trello/305-game-development.webp",
+     "v": true
+    },
+    {
+     "name": "New Test Automation Development Project",
+     "desc": "Guide the initial tasks necessary for developing a Software Test Automation project.",
+     "image": "/brandimg/trello/306-new-test-automation-development-project.webp",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Marketing",
+   "items": [
+    {
+     "name": "SEO Content Creation",
+     "desc": "Get your content production down to a science with SEO in mind.",
+     "image": "/brandimg/trello/401-seo-content-creation.webp",
+     "v": true
+    },
+    {
+     "name": "Scalify Marketing Process Template",
+     "desc": "For small marketing teams who want to get things done better and faster!",
+     "image": "/brandimg/trello/402-scalify-marketing-process-template.webp",
+     "v": true
+    },
+    {
+     "name": "Agile Marketing",
+     "desc": "A template for ecommerce marketers.",
+     "image": "/brandimg/trello/403-agile-marketing.webp",
+     "v": true
+    },
+    {
+     "name": "Email Workflow",
+     "desc": "Perfect your email process with the ultimate collaborative workflow.",
+     "image": "/brandimg/trello/404-email-workflow.webp",
+     "v": true
+    },
+    {
+     "name": "Go To Market Strategy Template",
+     "desc": "Seamlessly coordinate cross-team go-to-market brand and product launches with a single Trello board.",
+     "image": "/brandimg/trello/405-go-to-market-strategy-template.webp",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "title": "Email magic",
+   "body": "Easily turn your emails into to-dos! Just forward them to your Trello Inbox, and they’ll be transformed by AI into organized to-dos with all the links you need.",
+   "image": "/brandimg/trello/feat-email-todos.webp"
+  },
+  {
+   "title": "Message app sorcery",
+   "body": "Need to follow up on a message from Slack or Google Chat? Send it directly to your Trello board! Your favorite app interface lets you save messages that appear in your Trello Inbox with AI-generated summaries and links.",
+   "image": "/brandimg/trello/feat-slack-inbox.webp"
+  }
+ ],
+ "faq": [],
+ "about": {
+  "title": "Trello",
+  "body": "Escape the clutter and chaos. Unleash your productivity with Trello."
+ },
+ "signup": {
+  "title": "Get started with Trello today",
+  "cta": "Sign up - it’s free!"
+ },
+ "statement": {
+  "title": "Work smarter",
+  "body": "Customize the way you organize with easy integrations, automation, and mirroring of your to-dos across multiple locations."
+ },
+ "homeTitles": {
+  "features": "Stay organized and efficient with Inbox, Boards, and Planner. Every to-do, idea, or responsibility finds its place.",
+  "resources": "From message to action"
+ },
+ "closing": {
+  "title": "Get started with Trello today"
+ },
+ "sections": [
+  "features",
+  "resources",
+  "statement",
+  "cta"
+ ],
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://trello.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://trello.com/pricing"
+   },
+   {
+    "what": "templates",
+    "url": "https://trello.com/templates"
+   },
+   {
+    "what": "logo",
+    "url": "https://trello.com/ header: inline SVG wordmark, gradient preserved"
+   },
+   {
+    "what": "style",
+    "url": "https://trello.com/ computed styles: text #091e42, button #0065ff, hero section #f4f5f7, Charlie Text and Charlie Display"
+   }
+  ],
+  "missing": [
+   "nav Features, Solutions, Plans, Resources: no matching screen, labels hidden",
+   "font: Charlie Text and Charlie Display are commercial, no file shipped, Inter (OFL) is the open stand-in",
+   "home hero video: not used",
+   "home testimonials and customer stats: not used",
+   "templates not listed: only those whose cover the site serves at 720px or wider are used"
+  ]
+ }
+}

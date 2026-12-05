@@ -1,0 +1,98 @@
+{
+ "id": "block_house",
+ "domain": "restaurants",
+ "name": "BLOCK HOUSE",
+ "country": "DE",
+ "site": "https://www.block-house.de/",
+ "blurb": "BLOCK HOUSE: German steakhouse chain - steaks, baked potatoes and fresh salads.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Dish names from the official Speisekarte page (block-house.de/speisekarte, loaded 1 Dec 2026): Rumpsteak 300 g with baked potato, Blattspinat Brasserie, Block Menue, Terra Noble wine. Prices live in the downloadable Speisekarte PDF, which we did not capture, so prices are blank. Accent #A72422 is the site's theme-color meta. Logo from Wikimedia Commons could not be confirmed (search returned unrelated files), so text-only logo.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#A72422",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#f9eeee",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "serif",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "BLOCK HOUSE"
+ },
+ "hero": {
+  "headline": "Steakhouse-Klassiker",
+  "sub": "Zartes Steak, original Baked Potato und knackfrischer Salat.",
+  "cta": "Order now",
+  "cta2": "Find a restaurant"
+ },
+ "categories": [
+  {
+   "title": "Seen on the official Speisekarte page",
+   "items": [
+    {
+     "name": "Rumpsteak 300 g",
+     "price": "",
+     "desc": "From selected BLOCK HOUSE beef, crisp outside and pink inside, with original baked potato and fresh BLOCK HOUSE bread.",
+     "v": false
+    },
+    {
+     "name": "BLOCK HOUSE Salat",
+     "price": "",
+     "desc": "Crisp salad served before the steak menu.",
+     "v": false
+    },
+    {
+     "name": "Blattspinat Brasserie",
+     "price": "",
+     "desc": "Leaf spinach with onions, the classic side of the Block Menue.",
+     "v": false
+    },
+    {
+     "name": "Lunch Time Karte",
+     "price": "",
+     "desc": "Weekday lunch menu, 12:00-15:00, with classics and daily dishes.",
+     "v": false
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Germany locations",
+   "address": "Steakhouse restaurants across Germany and Europe",
+   "hours": "See block-house.de for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "BLOCK HOUSE is a German steakhouse chain serving steaks with its original baked potato, fresh bread and salad."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "dish names and menu details (official Speisekarte page)",
+    "url": "https://www.block-house.de/speisekarte/"
+   },
+   {
+    "what": "accent colour (site theme-color)",
+    "url": "https://www.block-house.de/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "prices (only in PDF menu)",
+   "product photos",
+   "full location list",
+   "hero photo"
+  ]
+ }
+}

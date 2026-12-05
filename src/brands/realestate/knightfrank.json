@@ -1,0 +1,628 @@
+{
+ "id": "knightfrank",
+ "family": "booking",
+ "kind": "property",
+ "name": "Knight Frank",
+ "country": "United Kingdom",
+ "site": "https://www.knightfrank.co.uk/",
+ "blurb": "Knight Frank Estate Agents. London & UK Property Experts.",
+ "verified": "yes",
+ "note": "Listings from knightfrank.co.uk cottage, penthouse and farmhouse for-sale pages and each property page; homepage copy. Short section labels such as \"Properties for sale in United Kingdom\" and the \"from Knight Frank\" service lines are builder-chosen.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#202320",
+  "mute": "#5f645f",
+  "line": "#e1e3e1",
+  "card": "#ffffff",
+  "accent": "#d0103a",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#202320",
+  "heroBg": "#202320",
+  "heroInk": "#ffffff",
+  "radius": "0px",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Suisse Intl, Figtree, system-ui, sans-serif",
+  "headFont": "Tiempos Headline, Lora, Georgia, serif",
+  "headWeight": 500
+ },
+ "logo": {
+  "text": "Knight Frank",
+  "image": "/brandlogos/knightfrank.svg"
+ },
+ "nav": [
+  {
+   "label": "Find a property",
+   "go": "places"
+  },
+  {
+   "label": "Sell or let",
+   "go": "about"
+  },
+  {
+   "label": "Services",
+   "go": "offers"
+  },
+  {
+   "label": "Insights",
+   "go": "help"
+  },
+  {
+   "label": "Book a valuation",
+   "go": "account"
+  }
+ ],
+ "promo": "Over 150 services tailored to your needs",
+ "hero": {
+  "eyebrow": "Knight Frank",
+  "headline": "Find your next property",
+  "sub": "We specialise in selling and letting a wide range of homes, from modern London apartments to historical country houses, farms, and international pieds-à-terre.",
+  "cta": "Book your free valuation",
+  "cta2": "Dream properties",
+  "image": "/brandimg/knightfrank/hero.webp"
+ },
+ "homeSections": [
+  "search",
+  "listings",
+  "story",
+  "offers"
+ ],
+ "labels": {
+  "noun": "property",
+  "placeCta": "View property",
+  "continueCta": "Make an enquiry",
+  "placesLabel": "Location",
+  "nightsLabel": "Transaction Type",
+  "guestsLabel": "Popular property types",
+  "stayTitle": "Make an enquiry",
+  "hotelLabel": "Property",
+  "unitLabel": "Property services",
+  "unitHint": "Choose a service on the property page",
+  "stayLabel": "Transaction Type",
+  "arriveLabel": "Viewing time",
+  "arriveTitle": "Viewing time",
+  "guestTitle": "Your details",
+  "addonsLabel": "Services in your basket",
+  "addonsTotal": "Total"
+ },
+ "search": {
+  "title": "Find your next property",
+  "fields": [
+   {
+    "label": "Location",
+    "placeholder": "United Kingdom",
+    "bind": "place"
+   },
+   {
+    "label": "Transaction Type",
+    "placeholder": "Buy",
+    "bind": "checkin"
+   }
+  ],
+  "places": [
+   "Bath",
+   "Cambridge",
+   "Cheltenham",
+   "Exeter",
+   "Oxford",
+   "Windsor"
+  ],
+  "nights": [
+   "Buy",
+   "Rent"
+  ],
+  "guests": [
+   "Cottages",
+   "Farm houses",
+   "Penthouses"
+  ],
+  "cta": "Go"
+ },
+ "filters": [
+  {
+   "label": "Houses",
+   "flag": "house"
+  }
+ ],
+ "listings": {
+  "title": "Properties for sale in United Kingdom",
+  "sub": "A selection of homes from Knight Frank.",
+  "items": [
+   {
+    "id": "pbth012334069",
+    "name": "Lower Vobster",
+    "area": "Near Mells and Frome, Somerset, BA3",
+    "address": "Lower Vobster, Near Mells and Frome, Somerset, BA3",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£595,000",
+    "per": "",
+    "tags": [
+     "House",
+     "Guide price",
+     "4 Bedrooms",
+     "1 Bathrooms",
+     "2 Reception Rooms"
+    ],
+    "lacks": [],
+    "about": "Believed to date back to the 1600s, Honeysuckle Cottage is a substantial period home offering c. 1,925 sq ft of well‑balanced accommodation arranged over two floors.",
+    "policy": "The ground floor features an entrance hall leading to a dining room with exposed stonework and flagstone flooring, alongside a sitting/breakfast room with beamed ceilings and an inglenook fireplace.",
+    "images": [
+     "/brandimg/knightfrank/bth012334069-1.webp",
+     "/brandimg/knightfrank/bth012334069-2.webp",
+     "/brandimg/knightfrank/bth012334069-3.webp"
+    ],
+    "image": "/brandimg/knightfrank/bth012334069-1.webp",
+    "v": true
+   },
+   {
+    "id": "pebr012586443",
+    "name": "Cladich",
+    "area": "Dalmally, Argyll and Bute PA33",
+    "address": "Cladich, Dalmally, Argyll and Bute PA33",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£325,000",
+    "per": "",
+    "tags": [
+     "House",
+     "Offers in excess of",
+     "2 Bedrooms",
+     "1 Bathrooms",
+     "1 Reception Rooms"
+    ],
+    "lacks": [],
+    "about": "A refurbished picturesque cottage with four acres of grounds including loch frontage onto Loch Awe.",
+    "policy": "Millside Cottage is understood to date back to 1880 and is a traditional stone-built Victorian cottage. In 1906, the property was in fact the telephone exchange for the area and adopted many guises before becoming a holiday cottage in the 1970s.",
+    "images": [
+     "/brandimg/knightfrank/ebr012586443-1.webp",
+     "/brandimg/knightfrank/ebr012586443-2.webp",
+     "/brandimg/knightfrank/ebr012586443-3.webp"
+    ],
+    "image": "/brandimg/knightfrank/ebr012586443-1.webp",
+    "v": true
+   },
+   {
+    "id": "pbth012595419",
+    "name": "St. Marks Road",
+    "area": "Bath, Somerset, BA2",
+    "address": "St. Marks Road, Bath, Somerset, BA2",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£900,000",
+    "per": "",
+    "tags": [
+     "House",
+     "Offers in excess of",
+     "3 Bedrooms",
+     "2 Bathrooms",
+     "2 Reception Rooms"
+    ],
+    "lacks": [],
+    "about": "This Grade II Listed, award winning home has been loving restored and re-imagined by its current owners and award winning Architects Lord Architecture. The resulting property strikes a balance between the sensitive restoration of the historic cottage and a contrasting contemporary series of interventions to the rear.",
+    "policy": "Throughout the property a muted interior palette allows the owners artwork, sculpture and books to fill the spaces with colour and are complimented by statement pieces of furniture.",
+    "images": [
+     "/brandimg/knightfrank/bth012595419-1.webp",
+     "/brandimg/knightfrank/bth012595419-2.webp",
+     "/brandimg/knightfrank/bth012595419-3.webp"
+    ],
+    "image": "/brandimg/knightfrank/bth012595419-1.webp",
+    "v": true
+   },
+   {
+    "id": "pexe012584150",
+    "name": "Lower Ferry Slip",
+    "area": "Dartmouth, Devon, TQ6",
+    "address": "Lower Ferry Slip, Dartmouth, Devon, TQ6",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£750,000",
+    "per": "",
+    "tags": [
+     "House",
+     "Guide price",
+     "3 Bedrooms",
+     "2 Bathrooms",
+     "2 Reception Rooms"
+    ],
+    "lacks": [],
+    "about": "Hope Cottage offers a unique and rare opportunity to purchase a historic riverside cottage enjoying stunning views of the River Dart and out to sea.",
+    "policy": "The cottage is full of character features and charm yet is bright and airy and offers a different vantage point of life on the river from every room.",
+    "images": [
+     "/brandimg/knightfrank/exe012584150-1.webp",
+     "/brandimg/knightfrank/exe012584150-2.webp",
+     "/brandimg/knightfrank/exe012584150-3.webp"
+    ],
+    "image": "/brandimg/knightfrank/exe012584150-1.webp",
+    "v": true
+   },
+   {
+    "id": "pstr012254988",
+    "name": "Penthouse, Lucy's Mill",
+    "area": "Mill Lane, Stratford-upon-Avon, Warwickshire, CV37",
+    "address": "Penthouse, Lucy's Mill, Mill Lane, Stratford-upon-Avon, Warwickshire, CV37",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£750,000",
+    "per": "",
+    "tags": [
+     "Penthouse",
+     "Guide price",
+     "2 Bedrooms",
+     "2 Bathrooms",
+     "2 Reception Rooms"
+    ],
+    "lacks": [
+     "house"
+    ],
+    "about": "One of Stratford-upon-Avon's most exceptional penthouse apartments, occupying the entire top floor of the left-hand building at Lucy's Mill and benefiting from private lift access directly into the apartment.",
+    "policy": "Recent improvements to the development include the installation of a new lift providing direct access to the penthouse, together with new electric entrance gates, replacement internal communal doors and refurbishment of the balconies.",
+    "images": [
+     "/brandimg/knightfrank/str012254988-1.webp",
+     "/brandimg/knightfrank/str012254988-2.webp",
+     "/brandimg/knightfrank/str012254988-3.webp"
+    ],
+    "image": "/brandimg/knightfrank/str012254988-1.webp",
+    "v": true
+   },
+   {
+    "id": "pbrs012316068",
+    "name": "Colston Avenue",
+    "area": "Bristol, BS1",
+    "address": "Colston Avenue, Bristol, BS1",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "£1,100,000",
+    "per": "",
+    "tags": [
+     "Maisonette",
+     "Guide price",
+     "3 Bedrooms",
+     "3 Bathrooms",
+     "1 Reception Rooms"
+    ],
+    "lacks": [
+     "house"
+    ],
+    "about": "This incredible penthouse enjoys accommodation of circa 2000 ft.² arranged over two floors, capitalising on outstanding views which incorporate the waterfront, Nick Walkers “Vandal” artwork and the Wills Memorial Tower. Lift access opens up to a lobby solely used for this penthouse.",
+    "policy": "A particular feature is the striking sitting/dining room and kitchen which faces south. Fully glazed, these contemporary rooms create a spectacular place to entertain or simply to relax.",
+    "images": [
+     "/brandimg/knightfrank/brs012316068-1.webp",
+     "/brandimg/knightfrank/brs012316068-2.webp",
+     "/brandimg/knightfrank/brs012316068-3.webp"
+    ],
+    "image": "/brandimg/knightfrank/brs012316068-1.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "Knight Frank",
+  "sub": "Valuation, dream properties and The View.",
+  "items": [
+   {
+    "id": "valuation",
+    "name": "How much is your property worth?",
+    "desc": "We will provide a reliable estimate of your property’s value, based on the latest market insights.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Knight Frank"
+    ],
+    "image": "/brandimg/knightfrank/unit_valuation.webp",
+    "v": true
+   },
+   {
+    "id": "dream",
+    "name": "Dream properties",
+    "desc": "We specialise in selling and letting a wide range of homes, from modern London apartments to historical country houses, farms, and international pieds-à-terre.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Knight Frank"
+    ],
+    "image": "/brandimg/knightfrank/unit_dream.webp",
+    "v": true
+   },
+   {
+    "id": "view",
+    "name": "The View from Knight Frank",
+    "desc": "Dream property inspiration, the latest on luxury trends, and insights into the best areas to live in the UK and abroad.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Knight Frank"
+    ],
+    "image": "/brandimg/knightfrank/unit_view.webp",
+    "v": true
+   }
+  ]
+ },
+ "extras": {
+  "title": "Services",
+  "sub": "From Knight Frank.",
+  "items": [
+   {
+    "name": "Mortgages and finance",
+    "price": "",
+    "desc": "Mortgages and finance from Knight Frank.",
+    "v": true
+   },
+   {
+    "name": "Interior design",
+    "price": "",
+    "desc": "Interior design from Knight Frank.",
+    "v": true
+   },
+   {
+    "name": "Valuation services",
+    "price": "",
+    "desc": "Valuation services from Knight Frank.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Make an enquiry",
+  "sub": "Your details for an enquiry.",
+  "arrivals": [
+   "09:00",
+   "11:00",
+   "13:00",
+   "15:00",
+   "17:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Thank you",
+  "sub": "Knight Frank will be in touch about your enquiry."
+ },
+ "offers": {
+  "title": "Services",
+  "items": [
+   {
+    "title": "Buyers",
+    "body": "We’ll help you find your perfect property with unmatched insight and bespoke advice.",
+    "cta": "View properties",
+    "go": "places"
+   },
+   {
+    "title": "Sellers",
+    "body": "Smooth selling with our data-led approach and deep understanding of local and global markets.",
+    "cta": "Sell with us",
+    "go": "about"
+   },
+   {
+    "title": "Homeowners",
+    "body": "Make confident decisions with guidance from our leasehold, compensation and planning experts.",
+    "cta": "Book a valuation",
+    "go": "account"
+   }
+  ]
+ },
+ "places": {
+  "title": "Find a property",
+  "items": [
+   {
+    "id": "pbth012334069",
+    "name": "Lower Vobster",
+    "address": "Lower Vobster, Near Mells and Frome, Somerset, BA3",
+    "meta": "£595,000"
+   },
+   {
+    "id": "pebr012586443",
+    "name": "Cladich",
+    "address": "Cladich, Dalmally, Argyll and Bute PA33",
+    "meta": "£325,000"
+   },
+   {
+    "id": "pbth012595419",
+    "name": "St. Marks Road",
+    "address": "St. Marks Road, Bath, Somerset, BA2",
+    "meta": "£900,000"
+   },
+   {
+    "id": "pexe012584150",
+    "name": "Lower Ferry Slip",
+    "address": "Lower Ferry Slip, Dartmouth, Devon, TQ6",
+    "meta": "£750,000"
+   },
+   {
+    "id": "pstr012254988",
+    "name": "Penthouse, Lucy's Mill",
+    "address": "Penthouse, Lucy's Mill, Mill Lane, Stratford-upon-Avon, Warwickshire, CV37",
+    "meta": "£750,000"
+   },
+   {
+    "id": "pbrs012316068",
+    "name": "Colston Avenue",
+    "address": "Colston Avenue, Bristol, BS1",
+    "meta": "£1,100,000"
+   }
+  ]
+ },
+ "help": {
+  "title": "Insights",
+  "items": [
+   {
+    "q": "The Mortgage Puzzle: Fix, Track, Lock In or Wait?",
+    "a": "Markets expect another rate hike on 17 December, even as the oil price falls. Knight Frank Finance's Simon Gammon explains how lenders are responding, and what borrowers should weigh up next."
+   },
+   {
+    "q": "New forecasts for house prices and rents",
+    "a": "Making sense of the latest trends in property and economics from around the globe"
+   },
+   {
+    "q": "UK Housing Market Forecast: Q4 2026",
+    "a": "We have downgraded our price forecasts as the macroeconomic and political headwinds blow harder. Meanwhile, upward pressure on rents will persist."
+   }
+  ]
+ },
+ "about": {
+  "title": "Sell or let",
+  "body": "As local experts with global reach, we’ll help you find the right buyer or tenant for your property.",
+  "points": [
+   "Sell with us",
+   "Let with us",
+   "Valuation services"
+  ]
+ },
+ "account": {
+  "title": "Book a valuation",
+  "sub": "We will provide a reliable estimate of your property’s value, based on the latest market insights."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "photo bth012334069-1 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/bth012334069/images/077293e4-7643-4819-81a2-86aab59615a5-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo bth012334069-2 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/bth012334069/images/883db4c0-830b-41dd-a577-78150da2018d-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo bth012334069-3 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/bth012334069/images/3bc8302b-716d-4180-9b62-f1a360414fbd-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo ebr012586443-1 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/ebr012586443/images/ef919c30-328d-40d4-8103-fbd2111c15f6-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo ebr012586443-2 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/ebr012586443/images/c31b0451-1379-4b45-8e84-2a69f89a8f83-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo ebr012586443-3 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/ebr012586443/images/2fd76caf-b420-4d52-9b39-82bdbc3b69fe-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo bth012595419-1 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/bth012595419/images/e51a8ebb-dc78-4941-ae32-a4d536774f29-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo bth012595419-2 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/bth012595419/images/8a4a1137-5583-470e-bcde-433354a6a040-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo bth012595419-3 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/bth012595419/images/f00766a7-c6bb-483a-ac10-64850262a851-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo exe012584150-1 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/exe012584150/images/696c1300-96c0-4fc6-8cac-c03917644982-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo exe012584150-2 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/exe012584150/images/beb60a7b-faee-45b5-b668-7d1211607d60-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo exe012584150-3 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/exe012584150/images/15443537-6352-422c-ad9a-0b82d1ab694f-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo str012254988-1 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/str012254988/images/9623cb5e-1f03-40d5-ad30-e0556c637ce3-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo str012254988-2 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/str012254988/images/a0b3f7a4-932a-484b-a015-17a35cbcd6f0-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo str012254988-3 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/str012254988/images/ed3714df-7932-4453-b51e-26d094c909b0-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo brs012316068-1 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/brs012316068/images/3971305f-b496-4a9d-a6bf-d988f6c2148f-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo brs012316068-2 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/brs012316068/images/a4fe90ff-5934-44e7-9409-93de9f2f812a-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo brs012316068-3 (site CDN resize w=1600; originals are 3000px)",
+    "url": "https://content.knightfrank.com/property/brs012316068/images/06b25dbc-7cb1-41c7-b404-807bfcfddec0-0.jpg?cio=true&w=1600"
+   },
+   {
+    "what": "photo hero (raw original, 1280px)",
+    "url": "https://www.knightfrank.co.uk/global-assets/images/image-library/video-preview/uk-home-hero-preview.jpg"
+   },
+   {
+    "what": "photo unit_valuation (site CDN resize width=1600)",
+    "url": "https://www.knightfrank.co.uk/site-assets/image-library/219/interior-of-the-mansion-in-a-classic-style_1388338201_21_9.webp?width=1600&rmode=crop&quality=80"
+   },
+   {
+    "what": "photo unit_dream (site CDN resize width=1600)",
+    "url": "https://www.knightfrank.co.uk/site-assets/image-library/11/atlantis-lounge-view_1_1.webp?width=1600&rmode=crop&quality=80"
+   },
+   {
+    "what": "photo unit_view (site CDN resize width=1600)",
+    "url": "https://www.knightfrank.co.uk/content-assets/3756179bd8734f50b404de3c60435526/the-view-marley-heights_4_3.webp?width=1600&rmode=crop&quality=80"
+   },
+   {
+    "what": "listing pages and property copy",
+    "url": "https://www.knightfrank.co.uk/properties/residential/for-sale/united-kingdom/cottage/all-beds"
+   },
+   {
+    "what": "homepage copy, nav labels, services and insights text",
+    "url": "https://www.knightfrank.co.uk/"
+   },
+   {
+    "what": "logo: the site's own original SVG file",
+    "url": "https://www.knightfrank.co.uk/global-assets/knightfranklogo.svg"
+   },
+   {
+    "what": "font and colour: Computed styles on the home page: body Suisse Intl, headings Tiempos Headline (both proprietary), ink #202320, red #d0103a on buttons.",
+    "url": "https://www.knightfrank.co.uk/"
+   },
+   {
+    "what": "stand-in font files, unmodified woff2 with OFL licence text in public/brandfonts/knightfrank: Figtree 400/500/700 and Lora 500/700",
+    "url": "https://fontsource.org/"
+   }
+  ],
+  "missing": [
+   "Suisse Intl (proprietary body face): no files shipped, Figtree is next in the stack",
+   "Tiempos Headline (proprietary heading face): no files shipped, Lora is next in the stack",
+   "Live nav labels with no screen in this template, left out: Residential, Commercial, People & offices (Services and Insights are kept)"
+  ]
+ }
+}

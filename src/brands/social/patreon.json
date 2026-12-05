@@ -1,0 +1,340 @@
+{
+  "id": "patreon",
+  "family": "social",
+  "layout": "photo",
+  "name": "Patreon",
+  "country": "United States",
+  "site": "https://www.patreon.com",
+  "blurb": "Build a community, share exclusive work, and turn your passion into a thriving business with Patreon.",
+  "verified": "partial",
+  "note": "Page copy, navigation words and tagline from patreon.com. Creator pages, post titles, cover and post images, avatars, like and comment counts and membership prices from public creator pages (patreon.com/c/<name>). Logo from simple-icons. Colours: Patreon coral with near-black ink.",
+  "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#0F0C13",
+    "mute": "#625C69",
+    "line": "#E8E4E0",
+    "card": "#F7F5F2",
+    "accent": "#FF424D",
+    "accentFg": "#0F0C13",
+    "navBg": "#FFFFFF",
+    "navInk": "#0F0C13",
+    "heroBg": "#0F0C13",
+    "heroInk": "#FFFFFF",
+    "radius": "10px",
+    "font": "sans",
+    "variant": "light"
+  },
+  "logo": {
+    "text": "Patreon",
+    "image": "/brandlogos/patreon.svg"
+  },
+  "avatars": [
+    {
+      "name": "Nerdforge",
+      "image": "/brandimg/patreon/avatar-nerdforge.webp"
+    },
+    {
+      "name": "MinuteEarth",
+      "image": "/brandimg/patreon/avatar-minuteearth.webp"
+    },
+    {
+      "name": "Vsauce2",
+      "image": "/brandimg/patreon/avatar-vsauce2.webp"
+    },
+    {
+      "name": "Smarter Every Day",
+      "image": "/brandimg/patreon/avatar-smartereveryday.webp"
+    },
+    {
+      "name": "Veritasium",
+      "image": "/brandimg/patreon/avatar-veritasium.webp"
+    },
+    {
+      "name": "Sixty Symbols",
+      "image": "/brandimg/patreon/avatar-sixtysymbols.webp"
+    },
+    {
+      "name": "ElectroBOOM",
+      "image": "/brandimg/patreon/avatar-electroboom.webp"
+    },
+    {
+      "name": "Stuff Made Here",
+      "image": "/brandimg/patreon/avatar-stuffmadehere.webp"
+    }
+  ],
+  "photos": [],
+  "hero": {
+    "headline": "Where Creator Communities Thrive",
+    "sub": "Build a community, share exclusive work, and turn your passion into a thriving business with Patreon.",
+    "cta": "Get Started",
+    "cta2": "Log in"
+  },
+  "labels": {
+    "home": "Home",
+    "explore": "Find a Creator",
+    "notifications": "Notifications",
+    "messages": "Messages",
+    "profile": "Profile",
+    "settings": "Settings",
+    "bookmarks": "Saved",
+    "feeds": "Posts",
+    "lists": "Lists",
+    "network": "Network",
+    "jobs": "Jobs",
+    "post": "Post",
+    "postPage": "Post",
+    "signUp": "Get Started",
+    "composer": "Share an update",
+    "reply": "Comments",
+    "like": "Likes",
+    "repost": "",
+    "share": "Share",
+    "save": "Save",
+    "follow": "Join",
+    "following": "Joined",
+    "followers": "members",
+    "editProfile": "Join",
+    "search": "Find a Creator",
+    "trending": "Membership",
+    "discoverFeeds": "Creators",
+    "homeTabs": [
+      "Posts",
+      "Creators"
+    ],
+    "profileTabs": [
+      "Posts"
+    ],
+    "signIn": "Log in",
+    "join": "Get Started",
+    "joined": "Joined",
+    "community": "Creators"
+  },
+  "nav": [
+    "home",
+    "explore",
+    "profile"
+  ],
+  "posts": [
+    {
+      "author": "Smarter Every Day",
+      "handle": "patreon.com/smartereveryday",
+      "time": "Nov 23",
+      "text": "New Weather Balloons Are MINDBLOWING - Smarter Every Day 318",
+      "likes": "56",
+      "replies": "15",
+      "reposts": "",
+      "image": "/brandimg/patreon/post-smartereveryday.webp"
+    },
+    {
+      "author": "MinuteEarth",
+      "handle": "patreon.com/minuteearth",
+      "time": "Nov 27",
+      "text": "Why Green Mammals Don't Exist",
+      "likes": "17",
+      "replies": "2",
+      "reposts": "",
+      "image": "/brandimg/patreon/post-minuteearth.webp"
+    },
+    {
+      "author": "Nerdforge",
+      "handle": "patreon.com/nerdforge",
+      "time": "Nov 12",
+      "text": "NEW VIDEO: I Built the Ultimate Aircraft Studio (pt 2)",
+      "likes": "100",
+      "replies": "20",
+      "reposts": "",
+      "image": "/brandimg/patreon/post-nerdforge.webp"
+    },
+    {
+      "author": "Vsauce2",
+      "handle": "patreon.com/vsauce2",
+      "time": "Nov 24",
+      "text": "The Future Is Getting Weird - Mind Blow #161",
+      "likes": "4",
+      "replies": "0",
+      "reposts": "",
+      "image": "/brandimg/patreon/post-vsauce2.webp"
+    },
+    {
+      "author": "ElectroBOOM",
+      "handle": "patreon.com/electroboom",
+      "time": "Nov 22",
+      "text": "Investigating the Lightening",
+      "likes": "22",
+      "replies": "3",
+      "reposts": "",
+      "image": "/brandimg/patreon/post-electroboom.webp"
+    },
+    {
+      "author": "Sixty Symbols",
+      "handle": "patreon.com/sixtysymbols",
+      "time": "Nov 26",
+      "text": "NEW VIDEO on Dark Matter with Ed Copeland",
+      "likes": "5",
+      "replies": "0",
+      "reposts": "",
+      "image": "/brandimg/patreon/post-sixtysymbols.webp"
+    },
+    {
+      "author": "Stuff Made Here",
+      "handle": "patreon.com/stuffmadehere",
+      "time": "Nov 12",
+      "text": "AMA Livestream 11/18 at 4:30PM Eastern",
+      "likes": "1",
+      "replies": "0",
+      "reposts": "",
+      "image": "/brandimg/patreon/post-stuffmadehere.webp"
+    }
+  ],
+  "thread": {
+    "title": "New Weather Balloons Are MINDBLOWING - Smarter Every Day 318",
+    "community": "",
+    "author": "Smarter Every Day",
+    "handle": "patreon.com/smartereveryday",
+    "time": "Nov 23",
+    "body": "New Weather Balloons Are MINDBLOWING - Smarter Every Day 318",
+    "votes": "56",
+    "comments": []
+  },
+  "profile": {
+    "name": "Smarter Every Day",
+    "handle": "patreon.com/smartereveryday",
+    "bio": "Hey it's me, Destin. I try to make intelligent, respectful content about how I like to explore the world using science.",
+    "location": "Creating Science Videos",
+    "joined": "",
+    "followers": "",
+    "following": "",
+    "postCount": "",
+    "banner": "/brandimg/patreon/cover-smartereveryday.webp",
+    "posts": [
+      {
+        "author": "Smarter Every Day",
+        "handle": "patreon.com/smartereveryday",
+        "time": "Nov 23",
+        "text": "New Weather Balloons Are MINDBLOWING - Smarter Every Day 318",
+        "likes": "56",
+        "replies": "15",
+        "reposts": "",
+        "image": "/brandimg/patreon/post-smartereveryday.webp"
+      }
+    ]
+  },
+  "notifications": [],
+  "chats": [],
+  "conversation": [],
+  "trends": [
+    {
+      "title": "Cat Flipper",
+      "meta": "$3 per month"
+    },
+    {
+      "title": "Thinker and Doer",
+      "meta": "$5 per month"
+    },
+    {
+      "title": "Gentleman/Lady Scholar",
+      "meta": "$10 per month"
+    },
+    {
+      "title": "Prince Rupert's Drop",
+      "meta": "$20 per month"
+    },
+    {
+      "title": "Backwards Bicycle Rider",
+      "meta": "$50 per month"
+    },
+    {
+      "title": "Researcher Assistant",
+      "meta": "$100 per month"
+    }
+  ],
+  "feeds": [],
+  "lists": [],
+  "suggestions": [
+    {
+      "name": "MinuteEarth",
+      "handle": "patreon.com/minuteearth",
+      "desc": ""
+    },
+    {
+      "name": "Nerdforge",
+      "handle": "patreon.com/nerdforge",
+      "desc": ""
+    },
+    {
+      "name": "Vsauce2",
+      "handle": "patreon.com/vsauce2",
+      "desc": ""
+    },
+    {
+      "name": "ElectroBOOM",
+      "handle": "patreon.com/electroboom",
+      "desc": ""
+    },
+    {
+      "name": "Sixty Symbols",
+      "handle": "patreon.com/sixtysymbols",
+      "desc": ""
+    },
+    {
+      "name": "Stuff Made Here",
+      "handle": "patreon.com/stuffmadehere",
+      "desc": ""
+    },
+    {
+      "name": "Veritasium",
+      "handle": "patreon.com/veritasium",
+      "desc": ""
+    }
+  ],
+  "communities": [],
+  "jobs": [],
+  "about": {
+    "title": "Where Creator Communities Thrive",
+    "body": "Build a community, share exclusive work, and turn your passion into a thriving business with Patreon."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Tagline, blurb and navigation words (Creators, Features, Find a Creator, Log in, Get Started)",
+        "url": "https://www.patreon.com/"
+      },
+      {
+        "what": "Creator pages: names, post titles, counts, covers, avatars, post images, membership tiers",
+        "url": "https://www.patreon.com/c/smartereveryday"
+      },
+      {
+        "what": "Logo mark",
+        "url": "https://github.com/simple-icons/simple-icons/blob/develop/icons/patreon.svg"
+      },
+      {
+        "what": "Creator page",
+        "url": "https://www.patreon.com/c/minuteearth"
+      },
+      {
+        "what": "Creator page",
+        "url": "https://www.patreon.com/c/nerdforge"
+      },
+      {
+        "what": "Creator page",
+        "url": "https://www.patreon.com/c/Vsauce2"
+      },
+      {
+        "what": "Creator page",
+        "url": "https://www.patreon.com/c/ElectroBOOM"
+      },
+      {
+        "what": "Creator page",
+        "url": "https://www.patreon.com/c/sixtysymbols"
+      },
+      {
+        "what": "Creator page",
+        "url": "https://www.patreon.com/c/StuffMadeHere"
+      }
+    ],
+    "missing": [
+      "Member counts are not shown on the pages read, so none are used.",
+      "No public comment text read, so comments are left out."
+    ]
+  }
+}

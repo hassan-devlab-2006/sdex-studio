@@ -1,0 +1,10 @@
+import {launch,sleep} from './lib2.mjs';
+const {b,p}=await launch(390,844);
+await p.goto('http://localhost:3100/',{waitUntil:'networkidle2'});await sleep(1200);
+const wide=()=>p.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+4&&e.getBoundingClientRect().width>0).slice(0,8).map(e=>e.tagName+'.'+(e.className?.toString?.().slice(0,60))+' r='+(e.getBoundingClientRect().right|0)));
+console.log('sw',await p.evaluate(()=>document.documentElement.scrollWidth),await wide());
+await p.screenshot({path:'/downloads/qa-m2-welcome.png'});
+await p.evaluate(()=>[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Start building').click());await sleep(800);
+console.log('sw2',await p.evaluate(()=>document.documentElement.scrollWidth),await wide());
+await p.screenshot({path:'/downloads/qa-m2-home.png'});
+await b.close();

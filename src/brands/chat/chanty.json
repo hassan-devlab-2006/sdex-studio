@@ -1,0 +1,273 @@
+{
+ "domain": "chat",
+ "mode": "workspace",
+ "plans": [],
+ "communities": [],
+ "faq": [
+  {
+   "q": "Own your data",
+   "a": "Your data belongs to you. End of story. All the messages you send are safely transferred and stored."
+  },
+  {
+   "q": "Zero moderation",
+   "a": "No Big Brother is watching you means that no one has a direct access to the database to find out about your messaging in Chanty."
+  },
+  {
+   "q": "Encrypted transactions",
+   "a": "Chanty forces HTTPS using TLS (SSL). Web connections to all Chanty services are via TLS 1.2 and above. We support forward secrecy and AES-128-GCM, and prohibit insecure connections using TLS 1.1 and below or SSL 3."
+  },
+  {
+   "q": "Data center security",
+   "a": "All servers we use at Chanty are hosted in secure, SAS 70 audited data centers. The servers are firewalled to permit the minimum traffic necessary to run the service."
+  },
+  {
+   "q": "Architecture reliability",
+   "a": "The database is replicated synchronously to help us quickly recover from a database failure."
+  },
+  {
+   "q": "Guaranteed uptime",
+   "a": "Chanty uses Amazon Web Services (EC2, S3, and Amazon Elasticsearch Service) to manage user data. Chanty guarantees that architecture uptime meets 99.9% EC2 SLA requirements."
+  }
+ ],
+ "download": [],
+ "id": "chanty",
+ "name": "Chanty",
+ "country": "United States",
+ "site": "https://www.chanty.com",
+ "blurb": "One workspace for your employees and AI agents. Multiplayer AI in a simple and secure way.",
+ "verified": "yes",
+ "note": "All copy and images seen on chanty.com on 2026-12-01. Chat lines from Chanty's own product screenshots.",
+ "theme": {
+  "bg": "#FFFFFF",
+  "ink": "#12203A",
+  "mute": "#667085",
+  "line": "#E7EAF0",
+  "card": "#F4F7FE",
+  "accent": "#3079ED",
+  "accentFg": "#FFFFFF",
+  "navBg": "#FFFFFF",
+  "navInk": "#12203A",
+  "heroBg": "#EAF1FE",
+  "heroInk": "#12203A",
+  "ctaBg": "#3079ED",
+  "ctaFg": "#FFFFFF",
+  "radius": "14px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "Chanty",
+  "image": "/brandlogos/chanty.svg"
+ },
+ "hero": {
+  "headline": "One workspace for your employees and AI agents.",
+  "sub": "Multiplayer AI in a simple and secure way. Keep your teams aligned, operations organized, and business data protected.",
+  "cta": "Start Free",
+  "ctaPage": "login",
+  "cta2": "Get started",
+  "cta2Page": "app",
+  "image": "/brandimg/chanty/hero.webp",
+  "imageH": 430,
+  "imageFit": "contain"
+ },
+ "home": {
+  "order": [
+   "features"
+  ],
+  "layout": "rows",
+  "featuresTitle": "Chanty Product Features"
+ },
+ "nav": [
+  {
+   "label": "Chats",
+   "page": "app"
+  },
+  {
+   "label": "Security",
+   "page": "safety"
+  }
+ ],
+ "app": {
+  "product": "Chanty",
+  "space": "Acme",
+  "prefix": "#",
+  "composerPlain": true,
+  "membersLabel": "Members",
+  "composer": "Type a message",
+  "groups": [
+   {
+    "label": "Channels",
+    "channels": [
+     {
+      "name": "general",
+      "topic": "",
+      "messages": [
+       {
+        "author": "Harry James",
+        "role": "",
+        "text": "Hi Team.",
+        "time": "13 Nov · 13:01"
+       },
+       {
+        "author": "Harry James",
+        "role": "",
+        "text": "Audio/Video Calls for our team will be available soon.",
+        "time": ""
+       },
+       {
+        "author": "Claude Butler",
+        "role": "",
+        "text": "@here",
+        "time": "16 Nov · 17:45"
+       },
+       {
+        "author": "Claude Butler",
+        "role": "",
+        "text": "0.15.0 ready for EU on web",
+        "time": ""
+       },
+       {
+        "author": "Claude Butler",
+        "role": "",
+        "text": "Changelogs:",
+        "time": ""
+       },
+       {
+        "author": "Claude Butler",
+        "role": "",
+        "text": "- Implement new video/audio calls",
+        "time": ""
+       },
+       {
+        "author": "Claude Butler",
+        "role": "",
+        "text": "- Update whole app theming logic. Pls take a look for some colors issues.",
+        "time": ""
+       },
+       {
+        "author": "Claude Butler",
+        "role": "",
+        "text": "Thank you!",
+        "time": ""
+       },
+       {
+        "author": "Gordon Medina",
+        "role": "",
+        "text": "Gordon Medina invited Dora Long to join the conversation",
+        "time": "17 Nov · 13:05"
+       }
+      ]
+     },
+     {
+      "name": "workflow",
+      "topic": "",
+      "messages": [
+       {
+        "author": "Harry",
+        "role": "",
+        "text": "Today is the release day! We're rolling out Acme 1.8",
+        "time": "17:16"
+       },
+       {
+        "author": "Melissa",
+        "role": "",
+        "text": "✔ Acme apps are ready!",
+        "time": "17:17"
+       },
+       {
+        "author": "Neil",
+        "role": "",
+        "text": "✔ Product newsletter check!",
+        "time": "17:18"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "members": [
+   {
+    "name": "Olivia",
+    "role": "CEO",
+    "state": "online"
+   },
+   {
+    "name": "Patrick",
+    "role": "Dev",
+    "state": "online"
+   },
+   {
+    "name": "Hogan",
+    "role": "Manager",
+    "state": "online"
+   },
+   {
+    "name": "Matthew",
+    "role": "Designer",
+    "state": "online"
+   },
+   {
+    "name": "Gary",
+    "role": "Sales",
+    "state": "online"
+   },
+   {
+    "name": "Yunjia",
+    "role": "Marketing",
+    "state": "online"
+   }
+  ]
+ },
+ "features": [
+  {
+   "title": "Multiplayer AI Work Chat",
+   "body": "Chanty is the workspace where people and agents talk, assign and finish work side by side. Your conversations are the context no other system has. Now your agents have it too.",
+   "v": true,
+   "image": "/brandimg/chanty/organized.webp"
+  },
+  {
+   "title": "Start a thread for context-based discussions",
+   "body": "Take your team communication to a next level. Adopt workflows to set clear goals and achieve amazing results. Choose the structure and assign a decision maker to make sure your internal communication is 100% productive.",
+   "v": true,
+   "image": "/brandimg/chanty/threads.webp"
+  },
+  {
+   "title": "Create and manage tasks to stay productive",
+   "body": "Create new tasks from scratch or turn any message into a task to enjoy a smarter collaboration with your deadline-driven team. Assign and filter tasks by status, dates and people.",
+   "v": true,
+   "image": "/brandimg/chanty/tasks.webp"
+  },
+  {
+   "title": "Take control over your team space",
+   "body": "Keep only relevant people and conversations on your team space. Suspend the members who are no longer on your project, archive the conversations with no activity.",
+   "v": true,
+   "image": "/brandimg/chanty/teamspace.webp"
+  }
+ ],
+ "about": {
+  "title": "Security at Chanty",
+  "body": "We are on your side when it comes to security. Chanty forces security protocols to safeguard sent and received data. Invite-only access to the team space guarantees the high level of privacy, zero spam and distractions."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Homepage copy and workspace product screenshot",
+    "url": "https://www.chanty.com/"
+   },
+   {
+    "what": "Features page copy and product screenshots (threads, tasks, team space)",
+    "url": "https://www.chanty.com/features/"
+   },
+   {
+    "what": "Blue logo mark SVG",
+    "url": "https://cdn.chanty.com/landing/202611181637/images/logo-mark-blue.svg"
+   },
+   {
+    "what": "Security page copy (safety page sections)",
+    "url": "https://www.chanty.com/security/"
+   }
+  ],
+  "missing": []
+ }
+}

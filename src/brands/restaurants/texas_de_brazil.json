@@ -1,0 +1,442 @@
+{
+ "id": "texas_de_brazil",
+ "domain": "restaurants",
+ "name": "Texas de Brazil",
+ "country": "US",
+ "site": "https://www.texasdebrazil.com/",
+ "blurb": "Texas de Brazil: Brazilian churrascaria - fire-roasted meats carved at the table and a salad area.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the fastfoodmenuprices.com Texas de Brazil page (July 2026 capture), loaded 1 Dec 2026; prices stay in the data and vary by location.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1b1b1b",
+  "mute": "#5d5d5d",
+  "line": "#e6e3df",
+  "card": "#ffffff",
+  "accent": "#8c1d18",
+  "accentFg": "#ffffff",
+  "navBg": "#1b1b1b",
+  "navInk": "#ffffff",
+  "heroBg": "#8c1d18",
+  "heroInk": "#ffffff",
+  "radius": "6px",
+  "font": "serif",
+  "caps": true,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "TEXAS DE BRAZIL"
+ },
+ "hero": {
+  "headline": "Brazilian churrascaria - fire-roasted meats carved at the table and a salad area",
+  "sub": "Full menu with prices.",
+  "cta": "Order now",
+  "cta2": "See the menu"
+ },
+ "categories": [
+  {
+   "title": "How Texas de Brazil Compares",
+   "items": [
+    {
+     "name": "Tucanos",
+     "price": "$7.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Texas de Brazil",
+     "price": "$8.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sagebrush Steakhouse",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Colton's",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fogo de Chao",
+     "price": "$15.70",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Firebirds Wood Fired Grill",
+     "price": "$17.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Morton's Steakhouse",
+     "price": "$18.70",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Stoney River",
+     "price": "$22.89",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Build Your Own",
+   "items": [
+    {
+     "name": "Churrasco Plate Your choice of two flame-grilled meats with two chef-crafted sides, Brazilian cheese bread, and house chimichurri. Perfect for one.",
+     "price": "$20.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Churrasco Feast Choose two flame-grilled meats with two chef-crafted sides, rice & beans, Brazilian cheese bread, and house chimichurri. Serves four.",
+     "price": "$83.69",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sausage, Chicken, Lamb & Pork",
+   "items": [
+    {
+     "name": "Brazilian Sausage A pork and beef mixture, mildly spicy and full of flavor",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Breast Wrapped in Bacon Tender chicken breast wrapped in bacon",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Parmesan Chicken Drumettes Drumettes marinated overnight with herbs and spices and dusted with Parmesan cheese",
+     "price": "$8.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Leg of Lamb Grass fed, marinated overnight in lemon juice and fresh herbs",
+     "price": "$15.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lamb Chops Marinated with lemon and pepper seasoned salt",
+     "price": "$33.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Barbecued Pork Ribs Slow roasted pork ribs served with BBQ sauce",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Parmesan Pork Loin Pork loin marinated and dusted with Parmesan cheese",
+     "price": "$8.89",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Hot Items",
+   "items": [
+    {
+     "name": "Sautéed Mushrooms White button mushrooms sautéed in red wine",
+     "price": "$11.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Garlic Mashed Potatoes Creamy mashed potatoes made with garlic butter",
+     "price": "$8.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Potatoes Au Gratin Sliced potatoes baked with Parmesan cheese, garlic, and butter",
+     "price": "$8.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Jasmine Rice White jasmine rice",
+     "price": "$6.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Feijoada Black Beans Black beans cooked with beef and garlic",
+     "price": "$5.59",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Cold Items",
+   "items": [
+    {
+     "name": "House Salad Romaine lettuce, cucumber, red onion, shredded carrots, cherry tomatoes, crispy bacon, croutons, Kalamata olives and your choice of dressing",
+     "price": "$13.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caesar Salad Romaine lettuce, cherry tomatoes, shaved Grana Padano cheese, croutons and caesar dressing.",
+     "price": "$11.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cucumber Salad Crisp cucumbers, red onion, lemon juice, and seasoned salt",
+     "price": "$7.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Potato Salad Yukon potatoes, mayonnaise, hearts of palm, and cornichon juice",
+     "price": "$7.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Couscous Salad Large couscous pearls, scallions, and dried cranberries seasoned with lemon pepper",
+     "price": "$7.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tabbouleh Bulgur, parsley, onions, tomatoes, mint, lemon juice, and olive oil",
+     "price": "$8.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cabbage Salad Cabbage, shredded carrots, fresh mint, cilantro, lemon juice",
+     "price": "$5.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hearts of Palm Authentic Brazilian vegetable harvested from the inner core of palm trees",
+     "price": "$11.09",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sides",
+   "items": [
+    {
+     "name": "Brazilian Cheese Bread House-baked Brazilian cheese breads",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Fries French fries with a side of ketchup",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lobster Bisque Rich and creamy lobster bisque soup",
+     "price": "$11.09",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Bananas Fried bananas covered in cinnamon and sugar",
+     "price": "$3.89",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sauces, Toppings & Dressings",
+   "items": [
+    {
+     "name": "Chimichurri A South American sauce that pairs well with grilled meats – diced parsley, cilantro, garlic, oregano, parsley, red crushed pepper, and vinegar and oil",
+     "price": "$2.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "House Spicy Sauce Made in-house from roasted jalapeños, garlic, onion, and cilantro – a smooth green sauce with a bold, spicy kick.",
+     "price": "$2.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Farofa Brazilian side dish made with toasted cassava flour and seasonings; traditionally eaten with feijoada",
+     "price": "$2.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Brazilian Vinaigrette Green and yellow peppers, tomatoes, red onion, oil and vinegar",
+     "price": "$2.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caesar Dressing Traditional caesar dressing",
+     "price": "$2.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ranch Dressing Traditional ranch dressing",
+     "price": "$2.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blue Cheese Dressing Buttermilk, mayonnaise, and blue cheese",
+     "price": "$2.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Balsamic Vinaigrette Made in-house with Italian balsamic vinegar",
+     "price": "$2.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Carrot Cake Three layers of moist carrot cake with a rich cream cheese icing",
+     "price": "$14.39",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Mousse Cake Layers of delectable chocolate cake",
+     "price": "$13.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Brazilian Cheesecake Creamy cheesecake and a layer of rich fudge atop a graham cracker crust",
+     "price": "$13.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Key Lime Pie A refreshing tart custard atop a graham cracker crust with lime juice laced whipped cream",
+     "price": "$12.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bananas Foster Pie Fresh banana pie made of lady finger cake and a layer of fudge atop a graham cracker crust",
+     "price": "$12.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coconut Chess Pie A southern style pie topped with fresh toasted coconut flakes",
+     "price": "$12.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pecan Pie A southern style pie made with glazed pecans atop a rich layer of custard",
+     "price": "$12.19",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Beverages",
+   "items": [
+    {
+     "name": "Guaraná Antarctica Guaraná Antarctica is a Brazilian soft drink with a unique flavor, made from a fruit from the Amazon Rainforest, 12 fl oz Can",
+     "price": "$5.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Coca-Cola Coca-Cola, Original Taste, 12 fl oz Can",
+     "price": "$2.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sprite Sprite, Lemon Lime Soda, 12 fl oz Can",
+     "price": "$2.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Diet Coke Diet Coke, 12 fl oz Can",
+     "price": "$2.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Saratoga Still Water Still natural spring water, 28 fl oz",
+     "price": "$8.89",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Saratoga Sparkling Water Sparkling natural spring water, 28 fl oz",
+     "price": "$8.89",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Texas de Brazil",
+   "address": "See the brand site for restaurants",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Texas de Brazil is a restaurant chain serving the menu listed below."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (July 2026)",
+    "url": "https://fastfoodmenuprices.com/texas-de-brazil-menu-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.texasdebrazil.com/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (site palette used)"
+  ]
+ }
+}

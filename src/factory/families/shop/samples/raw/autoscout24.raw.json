@@ -1,0 +1,508 @@
+{
+  "id": "autoscout24",
+  "domain": "automotive",
+  "name": "AutoScout24",
+  "country": "Germany",
+  "site": "https://www.autoscout24.com/",
+  "blurb": "Europe's largest online car marketplace",
+  "currency": "EUR",
+  "verified": "yes",
+  "note": "All 18 listings with names, prices, specs and photos captured from autoscout24.com listing pages (BMW, Audi, Volkswagen) on 2026-12-01 with the declared ForgeBot UA; logo from AutoScout24's own assets; company facts from de.wikipedia.org.",
+  "theme": {
+    "bg": "#f4f4f4",
+    "ink": "#1e2832",
+    "mute": "#4c4c4c",
+    "line": "#dcdcdc",
+    "card": "#ffffff",
+    "accent": "#0028d8",
+    "accentFg": "#ffffff",
+    "navBg": "#1e2832",
+    "navInk": "#ffffff",
+    "heroBg": "#1e2832",
+    "heroInk": "#ffffff",
+    "deal": "#c60000",
+    "stock": "#028484",
+    "radius": "4px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split"
+  },
+  "logo": {
+    "text": "AutoScout24",
+    "image_url": "https://www.autoscout24.com/assets/as24-header-footer/as24-horizontal-inverse.19d65360.svg"
+  },
+  "hero": {
+    "headline": "Europe's largest online car marketplace",
+    "sub": "Used and new cars, motorcycles and commercial vehicles in 18 countries.",
+    "cta": "Search cars",
+    "cta2": "About AutoScout24"
+  },
+  "departments": [
+    {
+      "title": "BMW",
+      "icon": "car",
+      "products": [
+        {
+          "name": "BMW 116 1 Limousine 5-trg. 116 d Advantage Diesel",
+          "price": "€7,900",
+          "desc": "DriveMe Car Sales DE-84405 Dorfen",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/4c934008-7aeb-4367-b5e0-efe7dd90ccf9_b53f715a-3b4c-4e28-843a-ddd9c7ce2558.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "160,000 km"
+            },
+            {
+              "label": "First registration",
+              "value": "08/2017"
+            },
+            {
+              "label": "Fuel",
+              "value": "Diesel"
+            },
+            {
+              "label": "Power",
+              "value": "85 kW (116 hp)"
+            }
+          ]
+        },
+        {
+          "name": "BMW 118 d Limousine *SCHECKHEFT/SHZ/PDC*",
+          "price": "€2,299",
+          "desc": "Automobile A7 DE-30916 Isernhagen",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/6ce1d52f-5bc4-4784-aab2-fa2d04a0041b_bb98fad8-468d-40fd-9554-02aff8aedbc9.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "266,692 km"
+            },
+            {
+              "label": "First registration",
+              "value": "09/2009"
+            },
+            {
+              "label": "Fuel",
+              "value": "Diesel"
+            },
+            {
+              "label": "Power",
+              "value": "105 kW (143 hp)"
+            }
+          ]
+        },
+        {
+          "name": "BMW 318 d *Sportline*LED*Navi*Sitzh*TÜV*",
+          "price": "€8,999",
+          "desc": "MYAUTOCENTER OHG DE-85276 Pfaffenhofen an der Ilm",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/dd6e8d36-d718-4120-aaf9-f39b14823004_fc08bd5b-4b02-41b4-9a8a-6b57fb944070.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "170,889 km"
+            },
+            {
+              "label": "First registration",
+              "value": "07/2016"
+            },
+            {
+              "label": "Fuel",
+              "value": "Diesel"
+            },
+            {
+              "label": "Power",
+              "value": "110 kW (150 hp)"
+            }
+          ]
+        },
+        {
+          "name": "BMW 320 i Touring / PDC, Klima, Temp -HÄNDLERANGEBOT-",
+          "price": "€1,670",
+          "desc": "Co. KG DE-97076 Würzburg",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/8e533485-0218-425c-9c01-0ff3810fbca1_d963a237-3c37-4866-9290-ac9fd804a1f8.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "189,800 km"
+            },
+            {
+              "label": "First registration",
+              "value": "11/2007"
+            },
+            {
+              "label": "Power",
+              "value": "125 kW (170 hp)"
+            }
+          ]
+        },
+        {
+          "name": "BMW X2 sDrive 20 i Advantage BusiPaket RFK PDC AHK",
+          "price": "€16,950",
+          "desc": "VHG Rittersbacher GmbH DE-67663 Kaiserslautern",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/f3689a8f-4c8f-43c8-abbe-b375ecf6f338_ca29d119-51d9-4289-a91c-aba7f3ef4730.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "108,924 km"
+            },
+            {
+              "label": "First registration",
+              "value": "07/2020"
+            },
+            {
+              "label": "Power",
+              "value": "141 kW (192 hp)"
+            }
+          ]
+        },
+        {
+          "name": "BMW 320 d Luxury Line GLASDACH+M-FAHRWERK+HIFI+XENON",
+          "price": "€10,880",
+          "desc": "Autohaus Winterfell DE-12351 Berlin",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/2262c882-0b7c-400b-a1ae-2aa7a759426c_344d5c16-c6ad-433f-bd73-08db7bc58e32.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "193,753 km"
+            },
+            {
+              "label": "First registration",
+              "value": "06/2013"
+            },
+            {
+              "label": "Fuel",
+              "value": "Diesel"
+            },
+            {
+              "label": "Power",
+              "value": "135 kW (184 hp)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Audi",
+      "icon": "car",
+      "products": [
+        {
+          "name": "Audi A5 Coupe 2.0 TFSI*AUTOMATIK*LEDER*Sportsitze*",
+          "price": "€3,790",
+          "desc": "Autoforum Tübingen GmbH DE-72072 Tübingen",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/ef8c73c2-394d-4fb5-945f-ae4382d7597f_88e7831a-5bb0-4a98-8513-79221b0f6933.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "213,900 km"
+            },
+            {
+              "label": "First registration",
+              "value": "11/2009"
+            },
+            {
+              "label": "Power",
+              "value": "132 kW (179 hp)"
+            }
+          ]
+        },
+        {
+          "name": "Audi A3 #A3 #Cabriolet 1,2 #TFSI #Attraction #Leder #Sitzheizung #PDC #AKUSTIKVERDECK #Komfortausstattung",
+          "price": "€4,690",
+          "desc": "Co. KG DE-50739 Köln",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/6795d9ff-b6ed-499b-9e7b-9685cac8ac2a_07b4ee85-73e0-4deb-b305-ed64910c134d.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "208,040 km"
+            },
+            {
+              "label": "First registration",
+              "value": "05/2011"
+            },
+            {
+              "label": "Power",
+              "value": "77 kW (105 hp)"
+            }
+          ]
+        },
+        {
+          "name": "Audi A6 3.2 FSI quattro*Bose*ACC*4xSHZ*Xenon*Keyless*",
+          "price": "€1,950",
+          "desc": "Autohaus Maletzki GmbH DE-12357 Berlin",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/d755c4dd-3e47-4122-8993-8a68c4f9315d_3b5c8957-947c-42dc-844a-a9f9a571e9d8.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "274,632 km"
+            },
+            {
+              "label": "First registration",
+              "value": "04/2008"
+            },
+            {
+              "label": "Power",
+              "value": "188 kW (256 hp)"
+            }
+          ]
+        },
+        {
+          "name": "Audi A4 Lim. 1.8, Klimaautomatik",
+          "price": "€890",
+          "desc": "Fottner Markus Automobile DE-85386 Eching",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/3a2e9797-3e57-48d7-b7e9-c9ba4cf79ac6_0bde1661-4763-48b7-868c-a0e3b908ce5d.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "240,854 km"
+            },
+            {
+              "label": "First registration",
+              "value": "10/1997"
+            },
+            {
+              "label": "Power",
+              "value": "92 kW (125 hp)"
+            }
+          ]
+        },
+        {
+          "name": "Audi A6 2.0 TDI S-Line ultra, HU/AU 02.2028 Memory",
+          "price": "€10,490",
+          "desc": "ACI GmbH DE-35236 Breidenbach",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/e091cbbb-74a4-4793-9539-f85a55e880cf_82f33c21-8964-46da-83b5-c9cebba9b3d7.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "167,100 km"
+            },
+            {
+              "label": "First registration",
+              "value": "10/2014"
+            },
+            {
+              "label": "Fuel",
+              "value": "Diesel"
+            },
+            {
+              "label": "Power",
+              "value": "140 kW (190 hp)"
+            }
+          ]
+        },
+        {
+          "name": "Audi A6 3.0 TDI quattro*SHZ VO+HI*Memory*MMI*",
+          "price": "€7,995",
+          "desc": "Auto Galerie HERFORD GmbH DE-32052 HERFORD",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/ac1bbdc1-9b0d-4048-af3b-6c70879868fa_e3adf336-046a-44c0-a00a-e729982f32e7.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "316,824 km"
+            },
+            {
+              "label": "First registration",
+              "value": "11/2011"
+            },
+            {
+              "label": "Fuel",
+              "value": "Diesel"
+            },
+            {
+              "label": "Power",
+              "value": "180 kW (245 hp)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Volkswagen",
+      "icon": "car",
+      "products": [
+        {
+          "name": "Volkswagen Passat Variant 2.0 TDI Comfortline AHK NAV KLIMA",
+          "price": "€4,870",
+          "desc": "Dillinger Automarkt DE-89407 Dillingen",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/e3703b5f-6b13-49a6-aeb1-30f561cb56af_9b4b8600-b7e3-40e3-8f4d-a8185be09adc.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "202,100 km"
+            },
+            {
+              "label": "First registration",
+              "value": "11/2012"
+            },
+            {
+              "label": "Fuel",
+              "value": "Diesel"
+            },
+            {
+              "label": "Power",
+              "value": "103 kW (140 hp)"
+            }
+          ]
+        },
+        {
+          "name": "Volkswagen Golf VI Cabriolet Edition*2.HAND*STEUERKETTE NEU",
+          "price": "€5,990",
+          "desc": "MK Automobile DE-40721 Hilden",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/b0ea8d68-c58c-4fb7-8e20-6c1389017180_cdad2178-5dd0-4406-a84e-804023206c6b.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "141,000 km"
+            },
+            {
+              "label": "First registration",
+              "value": "01/2013"
+            },
+            {
+              "label": "Power",
+              "value": "90 kW (122 hp)"
+            }
+          ]
+        },
+        {
+          "name": "Volkswagen Polo 1.2 Comfort-2.Hand-67TKM-5Türer-Klima-ZV",
+          "price": "€3,490",
+          "desc": "CARAMÓN DE-42719 Solingen",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/4a806a33-4c32-41d2-9965-cd61df95b01b_77603696-d41e-4c9c-8960-a21d8b9caf61.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "67,083 km"
+            },
+            {
+              "label": "First registration",
+              "value": "07/2004"
+            },
+            {
+              "label": "Power",
+              "value": "47 kW (64 hp)"
+            }
+          ]
+        },
+        {
+          "name": "Volkswagen up! KLIMA SHZ PDC 8fach Tempomat 5-Gang",
+          "price": "€2,660",
+          "desc": "Dillinger Automarkt DE-89407 Dillingen",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/13eb9840-1afa-421c-bfa0-8fe4a49d8656_1157364b-2450-4eb1-9f21-490d33a9eaa0.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "143,130 km"
+            },
+            {
+              "label": "First registration",
+              "value": "04/2012"
+            },
+            {
+              "label": "Power",
+              "value": "44 kW (60 hp)"
+            }
+          ]
+        },
+        {
+          "name": "Volkswagen Golf Style 10/23 ZR+WP Neu| TÜV+Service Neu|Alufelgen",
+          "price": "€4,490",
+          "desc": "A.K.H. Autopark DE-28816 Stuhr",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/166583d8-f73a-40f0-9709-8790dbc56eaa_e46a052b-f5d1-4eda-8269-8e68a4533331.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "141,000 km"
+            },
+            {
+              "label": "First registration",
+              "value": "11/2008"
+            },
+            {
+              "label": "Power",
+              "value": "59 kW (80 hp)"
+            }
+          ]
+        },
+        {
+          "name": "Volkswagen Golf Sportsvan Golf Sportsvan 1.5 TSI ACT Join",
+          "price": "€6,390",
+          "desc": "Auto-Schwettling GmbH DE-07768 Kahla",
+          "image_url": "https://prod.pictures.autoscout24.net/listing-images/7bed4238-b2b1-41ba-930a-8689f5bccdf1_e2cff289-43bd-4d14-a7de-ae9c56dfc55d.jpg/640x480.webp",
+          "url": "",
+          "specs": [
+            {
+              "label": "Mileage",
+              "value": "249,400 km"
+            },
+            {
+              "label": "First registration",
+              "value": "05/2018"
+            },
+            {
+              "label": "Power",
+              "value": "96 kW (131 hp)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Munich",
+      "Berlin",
+      "Hamburg",
+      "Cologne"
+    ]
+  },
+  "stores": [
+    {
+      "name": "AutoScout24 GmbH",
+      "address": "Grünwald, Germany",
+      "detail": "Founded 1998; around 600 employees across Europe"
+    }
+  ],
+  "about": {
+    "title": "About AutoScout24",
+    "body": "AutoScout24 GmbH is a leading European online marketplace for the purchase and sale of new cars, used cars, motorcycles and commercial vehicles. The portal operates in 18 countries and employs around 600 people across Europe. The company belonged to the Scout24 Group until April 2020, when it was sold to Hellman & Friedman."
+  },
+  "sources": [
+    {
+      "what": "Listings, prices and photos: BMW",
+      "url": "https://www.autoscout24.com/lst/bmw?sort=standard&desc=0&ustate=N%2CU&atype=C&cy=D"
+    },
+    {
+      "what": "Listings, prices and photos: Audi",
+      "url": "https://www.autoscout24.com/lst/audi?sort=standard&desc=0&ustate=N%2CU&atype=C&cy=D"
+    },
+    {
+      "what": "Listings, prices and photos: Volkswagen",
+      "url": "https://www.autoscout24.com/lst/volkswagen?sort=standard&desc=0&ustate=N%2CU&atype=C&cy=D"
+    },
+    {
+      "what": "Logo",
+      "url": "https://www.autoscout24.com/assets/as24-header-footer/as24-horizontal-inverse.19d65360.svg"
+    },
+    {
+      "what": "Company facts",
+      "url": "https://de.wikipedia.org/wiki/AutoScout24"
+    }
+  ],
+  "missing": []
+}

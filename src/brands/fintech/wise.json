@@ -1,0 +1,441 @@
+{
+ "id": "wise",
+ "family": "fintech",
+ "kind": "wallet",
+ "name": "Wise",
+ "country": "GB",
+ "site": "https://wise.com/",
+ "blurb": "Wise",
+ "verified": "partial",
+ "note": "Fees, card price and product facts were read on wise.com/gb/pricing/, wise.com/gb/card/, wise.com/gb/ and wise.com/about/ (1 December 2026). Brand colours from wise.design/foundations/colour (Bright Green #9FE870, Forest Green #163300). Balances, transactions, payees and bills in the app screens are the built-in account's own figures, not a real customer's account.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#163300",
+  "mute": "#5a6157",
+  "line": "#e3e6e1",
+  "card": "#ffffff",
+  "accent": "#9fe870",
+  "accentFg": "#163300",
+  "navBg": "#ffffff",
+  "navInk": "#163300",
+  "heroBg": "#f6f8f3",
+  "heroInk": "#163300",
+  "appBg": "#ffffff",
+  "appCard": "#f4f7f0",
+  "appInk": "#163300",
+  "appMute": "#5a6157",
+  "appLine": "#e3e6e1",
+  "cardArt": [
+   "#9fe870",
+   "#9fe870"
+  ],
+  "radius": "16px",
+  "font": "grotesk",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "Wise",
+  "image": "/brandlogos/wise.svg"
+ },
+ "hero": {
+  "image": "/brandimg/wise/hero.webp",
+  "headline": "The current account for home and abroad",
+  "cta": {
+   "label": "Open an account",
+   "go": "products"
+  },
+  "cta2": {
+   "label": "Personal pricing",
+   "go": "pricing"
+  },
+  "shape": "imageLeft"
+ },
+ "products": [
+  {
+   "name": "Wise Account",
+   "blurb": "All the essentials for everyday life, everywhere life takes you.",
+   "price": "Free",
+   "features": [
+    "The mid-market exchange rate"
+   ],
+   "icon": "wallet",
+   "v": true
+  },
+  {
+   "name": "Wise card",
+   "blurb": "The debit card that works abroad just like it does at home.",
+   "price": "7 GBP",
+   "features": [],
+   "icon": "credit-card",
+   "v": true
+  },
+  {
+   "name": "Wise Business",
+   "blurb": "Wise is building the fairest way to move, manage and grow your money — everywhere.",
+   "price": "",
+   "features": [],
+   "icon": "briefcase",
+   "v": false
+  },
+  {
+   "name": "Wise Assets",
+   "blurb": "Send and spend your money as it grows when you opt into Wise Assets.",
+   "price": "",
+   "features": [
+    "Capital at risk",
+    "Offered by Wise Assets UK"
+   ],
+   "icon": "trending-up",
+   "v": false
+  }
+ ],
+ "cards": [
+  {
+   "name": "Wise debit card",
+   "network": "VISA",
+   "blurb": "Get the debit card that works abroad just like it does at home, and save up to 75% on fees compared to your banks overseas.",
+   "fee": "7 GBP one-off",
+   "features": [
+    "Set your own spending controls in the app"
+   ],
+   "image": "/brandimg/wise/card.webp",
+   "v": true
+  }
+ ],
+ "fees": [
+  {
+   "title": "Opening an account",
+   "items": [
+    {
+     "label": "Register for a Wise account",
+     "value": "Free",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sending and converting",
+   "items": [
+    {
+     "label": "Converting money",
+     "value": "From 0.24%",
+     "note": "Fee varies by currency",
+     "v": true
+    },
+    {
+     "label": "Getting the Wise debit card",
+     "value": "7 GBP",
+     "note": "No subscription fees",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Spending with your card",
+   "items": [
+    {
+     "label": "Pay with the Wise card",
+     "value": "Free",
+     "v": true
+    },
+    {
+     "label": "Withdrawing up to 250 GBP per month",
+     "value": "Free",
+     "v": true
+    },
+    {
+     "label": "ATM withdrawals over 250 GBP per month",
+     "value": "2.69% of the amount over 250 GBP",
+     "v": true
+    },
+    {
+     "label": "Topping up external e-wallets",
+     "value": "2%",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Receiving money",
+   "items": [
+    {
+     "label": "Account details in 22 currencies",
+     "value": "Free",
+     "v": true
+    },
+    {
+     "label": "Receiving domestic payments",
+     "value": "Free",
+     "v": true
+    },
+    {
+     "label": "Receiving USD wire and Swift payments",
+     "value": "6.11 USD",
+     "v": true
+    },
+    {
+     "label": "Receiving GBP Swift payments",
+     "value": "2.16 GBP",
+     "v": true
+    },
+    {
+     "label": "Receiving EUR Swift payments",
+     "value": "2.39 EUR",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "security": {
+  "title": "Safe at every step",
+  "body": "18.9 million customers, businesses and banks use Wise every day. They move $16 billion every month.",
+  "points": [
+   {
+    "title": "Every payment is protected",
+    "body": "Get our strict anti-fraud tech. Set your own spending controls.",
+    "icon": "shield"
+   },
+   {
+    "title": "Spend online with true confidence",
+    "body": "Pay in 40+ currencies, use digital cards for extra security and get instant notifications on check out.",
+    "icon": "lock"
+   },
+   {
+    "title": "Built to protect every payment",
+    "body": "And with 24/7 customer support, you always get the help you need.",
+    "icon": "headset"
+   }
+  ]
+ },
+ "faq": [],
+ "stats": [
+  {
+   "label": "customers, businesses and banks",
+   "value": "18.9 million"
+  },
+  {
+   "label": "moved every month",
+   "value": "$16 billion"
+  },
+  {
+   "label": "currencies for account details",
+   "value": "22"
+  },
+  {
+   "label": "licences worldwide",
+   "value": "65"
+  }
+ ],
+ "about": {
+  "title": "",
+  "body": "",
+  "mission": "We believe in money without borders. That's why we're building the best way to move and manage the world's money. Min fees. Max ease. Full speed."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "fees, card price, account price",
+    "url": "https://wise.com/gb/pricing/"
+   },
+   {
+    "what": "card features and controls",
+    "url": "https://wise.com/gb/card/"
+   },
+   {
+    "what": "company story and founders",
+    "url": "https://wise.com/about/"
+   },
+   {
+    "what": "customer numbers, currencies, support",
+    "url": "https://wise.com/gb/"
+   },
+   {
+    "what": "brand colours Bright Green #9FE870 and Forest Green #163300",
+    "url": "https://wise.design/foundations/colour"
+   },
+   {
+    "what": "logo",
+    "url": "https://wise.com/public-resources/assets/logos/wise-personal/logo.svg"
+   },
+   {
+    "what": "card photo",
+    "url": "https://wise.com/edp-assets/1stcard-784x1046.webp"
+   }
+  ],
+  "missing": [
+   "app screenshots"
+  ]
+ },
+ "lang": "en-GB",
+ "nav": [
+  {
+   "label": "Send money",
+   "go": "products"
+  },
+  {
+   "label": "Get a debit card",
+   "go": "cards"
+  },
+  {
+   "label": "Personal pricing",
+   "go": "pricing"
+  },
+  {
+   "label": "Security",
+   "go": "security"
+  },
+  {
+   "label": "Company and team",
+   "go": "company"
+  }
+ ],
+ "navCta": {
+  "label": "Open an account",
+  "go": "products"
+ },
+ "footer": [
+  {
+   "title": "Wise Products",
+   "links": [
+    {
+     "label": "Wise account",
+     "go": "products"
+    },
+    {
+     "label": "International debit card",
+     "go": "cards"
+    },
+    {
+     "label": "Receive money",
+     "go": "products"
+    },
+    {
+     "label": "Assets",
+     "go": "products"
+    }
+   ]
+  },
+  {
+   "title": "Resources",
+   "links": [
+    {
+     "label": "Currency converter"
+    },
+    {
+     "label": "Help centre"
+    },
+    {
+     "label": "Security",
+     "go": "security"
+    }
+   ]
+  },
+  {
+   "title": "Company",
+   "links": [
+    {
+     "label": "Company and team",
+     "go": "company"
+    },
+    {
+     "label": "Our mission",
+     "go": "company"
+    },
+    {
+     "label": "Press"
+    },
+    {
+     "label": "Careers"
+    },
+    {
+     "label": "Investor relations"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "kind": "stats",
+   "title": "We move billions for millions worldwide, every year",
+   "source": "wise.com/gb/",
+   "style": "inline"
+  },
+  {
+   "kind": "products",
+   "title": "The account that moves with you",
+   "source": "wise.com/gb/",
+   "link": {
+    "label": "Personal pricing",
+    "go": "pricing"
+   },
+   "count": 3,
+   "sub": "All the essentials for everyday life, everywhere life takes you.",
+   "style": "list"
+  },
+  {
+   "kind": "cards",
+   "title": "One card, 40+ Currencies",
+   "source": "wise.com/gb/card/",
+   "link": {
+    "label": "Get a debit card",
+    "go": "cards"
+   }
+  },
+  {
+   "kind": "security",
+   "title": "Safe at every step",
+   "source": "wise.com/gb/",
+   "link": {
+    "label": "Security",
+    "go": "security"
+   },
+   "style": "split"
+  },
+  {
+   "kind": "text",
+   "title": "A better way to move money across borders",
+   "source": "wise.com/about/",
+   "link": {
+    "label": "Our mission",
+    "go": "company"
+   },
+   "sub": "We believe in money without borders. That's why we're building the best way to move and manage the world's money. Min fees. Max ease. Full speed."
+  },
+  {
+   "kind": "cta",
+   "title": "Do more with Wise in the UK",
+   "source": "wise.com/gb/card/",
+   "link": {
+    "label": "Open an account",
+    "go": "products"
+   }
+  }
+ ],
+ "pages": {
+  "products": {
+   "title": "The account that moves with you",
+   "sub": ""
+  },
+  "pricing": {
+   "title": "Wise is built to save you money",
+   "sub": "Fees at a glance"
+  },
+  "cards": {
+   "title": "Save every time you spend abroad",
+   "sub": ""
+  },
+  "security": {
+   "title": "Safe at every step",
+   "sub": ""
+  },
+  "company": {
+   "title": "The Wise story",
+   "sub": ""
+  },
+  "help": {
+   "title": "",
+   "sub": ""
+  }
+ }
+}

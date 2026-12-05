@@ -1,0 +1,290 @@
+{
+  "id": "tim_ho_wan",
+  "domain": "restaurants",
+  "name": "Tim Ho Wan",
+  "country": "US",
+  "site": "https://timhowan.com/",
+  "blurb": "Tim Ho Wan: Hong Kong dim sum from the Michelin-starred Sham Shui Po original, now in the US",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names and photos from the official US menu page timhowan.com/our-menu (Webflow CDN originals, all 720px+ at source except where noted). No prices or item descriptions are published on the site, so items are unpriced and undescribed. Departments use the menu's own tab names. 'Baked BBQ Pork Buns' and 'Teochew Dumplings' dropped: the bun photo publishes at 500px max and one more steamed item was dropped to keep the department at a valid 10. 'Royal Empress Chicken (Half)' dropped to make Roast & Wok 4. Logo is the site file thw-logo-2026.png unmodified, composited on a white pill (site logo is dark-on-transparent, invisible on the green nav).",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#1a1a1a",
+    "mute": "#6b6b6b",
+    "line": "#f0eae2",
+    "card": "#ffffff",
+    "accent": "#006646",
+    "accentFg": "#ffffff",
+    "navBg": "#006646",
+    "navInk": "#ffffff",
+    "heroBg": "#f4f4f4",
+    "heroInk": "#1a1a1a",
+    "radius": "10px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "Jost, sans-serif",
+    "headFont": "Jost, sans-serif",
+    "headWeight": "600"
+  },
+  "logo": {
+    "text": "Tim Ho Wan",
+    "image": "/brandlogos/tim_ho_wan.png"
+  },
+  "hero": {
+    "headline": "Tim Ho Wan",
+    "sub": "Leaving behind a prestigious job at the Four Seasons in 2009, our founder Chef Mak Kwai Pui and fellow Chef Leung Fai Keung, opened a tiny 20-seater in Hong Kong's Sham Shui Po with a simple dream: to make high-quality dim sum accessible to all.",
+    "cta": "View the menu",
+    "cta2": "Find a store",
+    "image": "/brandimg/tim_ho_wan/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "Steamed Dim Sum",
+      "items": [
+        {
+          "name": "Sun-dried Tangerine Peel Beef Balls with Beancurd Skin",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/000.webp",
+          "v": false
+        },
+        {
+          "name": "Steamed Sponge Cake",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/001.webp",
+          "v": false
+        },
+        {
+          "name": "Steamed Chicken Feet in Black Bean Sauce",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/002.webp",
+          "v": false
+        },
+        {
+          "name": "Spinach & Enoki Mushroom Dumplings",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/003.webp",
+          "v": false
+        },
+        {
+          "name": "Shrimp Dumplings (Har Gow)",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/004.webp",
+          "v": false
+        },
+        {
+          "name": "Pork Ribs in Black Bean Sauce",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/005.webp",
+          "v": false
+        },
+        {
+          "name": "Pork & Shrimp Dumplings (Siu Mai)",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/006.webp",
+          "v": false
+        },
+        {
+          "name": "Golden Lava Salted Egg Buns (Steamed)",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/007.webp",
+          "v": false
+        },
+        {
+          "name": "Glutinous Rice wrapped in Lotus Leaf",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/008.webp",
+          "v": false
+        },
+        {
+          "name": "Beancurd Skin with Pork & Shrimp",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/009.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Rice Rolls",
+      "items": [
+        {
+          "name": "Shrimp Rice Rolls",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/010.webp",
+          "v": false
+        },
+        {
+          "name": "Pork Liver Rice Rolls",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/011.webp",
+          "v": false
+        },
+        {
+          "name": "Mushroom & Vegetable Rice Rolls",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/012.webp",
+          "v": false
+        },
+        {
+          "name": "Deep-fried Dough Stick Rice Rolls",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/013.webp",
+          "v": false
+        },
+        {
+          "name": "Crispy Shrimp Red Rice Rolls with Roselle Sauce",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/014.webp",
+          "v": false
+        },
+        {
+          "name": "Barbecue Pork Rice Roll",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/015.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Soup & Sides",
+      "items": [
+        {
+          "name": "Pork & Shrimp Dumplings in Hot & Spicy Sauce",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/016.webp",
+          "v": false
+        },
+        {
+          "name": "Poached Fresh Lettuce",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/017.webp",
+          "v": false
+        },
+        {
+          "name": "Pig Lung Boil Soup with Fresh & Dried Cabbage",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/018.webp",
+          "v": false
+        },
+        {
+          "name": "Double-boiled Black Chicken Soup with Black Garlic",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/019.webp",
+          "v": false
+        },
+        {
+          "name": "Braised Phoenix Claw in Abalone Sauce",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/020.webp",
+          "v": false
+        },
+        {
+          "name": "Beef Roll with Golden Mushroom",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/021.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Roast & Wok",
+      "items": [
+        {
+          "name": "Sweet & Sour Pork with Peach & Ginger",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/022.webp",
+          "v": false
+        },
+        {
+          "name": "Soy Sauce Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/023.webp",
+          "v": false
+        },
+        {
+          "name": "Signature Tim Ho Wan Mixed Stir-fry",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/024.webp",
+          "v": false
+        },
+        {
+          "name": "Signature Roasted Barbecue Pork",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/tim_ho_wan/025.webp",
+          "v": false
+        }
+      ]
+    }
+  ],
+  "locations": [],
+  "about": {
+    "title": "Founding story",
+    "body": "At the heart of Tim Ho Wan is a powerful origin story: humble, bold, and unmistakably Hong Kong. Leaving behind a prestigious job at the Four Seasons in 2009, our founder Chef Mak Kwai Pui and fellow Chef Leung Fai Keung, opened a tiny 20-seater in Hong Kong's Sham Shui Po with a simple dream: to make high-quality dim sum accessible to all. Through craft, care and conviction, they did what few thought possible - a hole-in-the-wall serving affordable dim sum earned a Michelin star."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu item names, category tabs, per-item photos",
+        "url": "https://timhowan.com/our-menu"
+      },
+      {
+        "what": "founding story copy (about + hero sub)",
+        "url": "https://timhowan.com/"
+      },
+      {
+        "what": "logo (thw-logo-2026.png)",
+        "url": "https://cdn.prod.website-files.com/68afff38752a0c887d2ab567/6aa22005d7f8d3adfc4021aa_thw-logo-2026.png"
+      },
+      {
+        "what": "hero photo (menu page carousel, siu mai close-up; cropped right ~65% to exclude baked caption)",
+        "url": "https://cdn.prod.website-files.com/68afff38752a0c887d2ab567/68faed3cd888ca6789b61a52_Website_Carousel5_update.jpg"
+      },
+      {
+        "what": "logo composition: the site's own thw-logo-2026.png is dark-on-transparent and unreadable on the dark nav; it is presented unmodified on a white rounded pill baked into the PNG (no recolour of the logo itself)",
+        "url": "https://cdn.prod.website-files.com/68afff38752a0c887d2ab567/6aa22005d7f8d3adfc4021aa_thw-logo-2026.png"
+      }
+    ],
+    "missing": []
+  },
+  "nav": [
+    {
+      "label": "Menu",
+      "go": "https://timhowan.com/our-menu"
+    },
+    {
+      "label": "Stores",
+      "go": "https://timhowan.com/stores/usa"
+    },
+    {
+      "label": "Press",
+      "go": "https://timhowan.com/thw-press"
+    }
+  ]
+}

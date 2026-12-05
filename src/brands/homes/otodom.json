@@ -1,0 +1,1325 @@
+{
+ "id": "otodom",
+ "family": "mobility",
+ "domain": "homes",
+ "mode": "classified",
+ "name": "Otodom",
+ "country": "Polska",
+ "site": "https://www.otodom.pl/",
+ "blurb": "Najpopularniejszy serwis nieruchomościowy. Sprzedaż i wynajem w kategoriach mieszkania, domy, działki, lokale użytkowe. Oferty od deweloperów, biur nieruchomości oraz bezpośrednie. Znajdź wymarzoną nieruchomość razem z nami.",
+ "verified": "partial",
+ "note": "Listings read from public result pages; robots rules respected (no /api, map or ad-slot paths). Only ads with a published price and a photo of 720 px or more are shown, titles as posted. Logo is the site's own black SVG. Colours and the Sora font read from the live site.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#071121",
+  "mute": "#5b6573",
+  "line": "#dfe3e8",
+  "card": "#f5f6f7",
+  "accent": "#1c2635",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#071121",
+  "heroBg": "#f5f6f7",
+  "heroInk": "#071121",
+  "radius": "4px",
+  "font": "Sora",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Sora, system-ui, sans-serif",
+  "fontFiles": [
+   {
+    "family": "Sora",
+    "weight": "400",
+    "file": "/brandfonts/otodom/Sora-400.woff2"
+   },
+   {
+    "family": "Sora",
+    "weight": "600",
+    "file": "/brandfonts/otodom/Sora-semibold.woff2"
+   },
+   {
+    "family": "Sora",
+    "weight": "700",
+    "file": "/brandfonts/otodom/Sora-bold.woff2"
+   }
+  ]
+ },
+ "logo": {
+  "text": "otodom",
+  "image": "/brandlogos/otodom.svg"
+ },
+ "nav": [
+  {
+   "label": "Kupuję",
+   "go": "browse",
+   "cat": 0
+  },
+  {
+   "label": "Wynajmuję",
+   "go": "browse",
+   "cat": 2
+  }
+ ],
+ "hero": {
+  "headline": "Adresujemy marzenia",
+  "sub": "Znajdź dom, który Ci odpowiada",
+  "cta": "Szukaj",
+  "cta2": "Skontaktuj się"
+ },
+ "search": {
+  "title": "Najnowsze ogłoszenia",
+  "cta": "Szukaj",
+  "chipsLabel": "Rodzaj"
+ },
+ "filters": [],
+ "departments": [
+  {
+   "title": "Mieszkania na sprzedaż",
+   "sub": "Cała Polska",
+   "items": [
+    {
+     "name": "Jaworzno Centrum, 3 niezależne pokoje, 1 piętro, balkon",
+     "sub": "Jaworzno",
+     "price": "398 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "63,87 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "3"
+      },
+      {
+       "label": "Piętro",
+       "value": "1"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "6 231 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Edwarda Bulgi, Jaworzno"
+      }
+     ],
+     "image": "/brandimg/otodom/01-jaworzno-centrum-3-nieza.webp",
+     "images": [
+      "/brandimg/otodom/01-jaworzno-centrum-3-nieza.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Mieszkanie dwutsronne | 3 pokoje | Sielec",
+     "sub": "Sosnowiec",
+     "price": "327 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "60,01 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "3"
+      },
+      {
+       "label": "Piętro",
+       "value": "5"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "5 449 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Harcerska, Sosnowiec"
+      }
+     ],
+     "image": "/brandimg/otodom/02-mieszkanie-dwutsronne-3-.webp",
+     "images": [
+      "/brandimg/otodom/02-mieszkanie-dwutsronne-3-.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "4-pokojowe mieszkanie 93 m² z tarasem i garażem, wysoki standard.",
+     "sub": "Tychy",
+     "price": "1 050 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "93,44 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "4"
+      },
+      {
+       "label": "Piętro",
+       "value": "2"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "11 237 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Tychy"
+      }
+     ],
+     "image": "/brandimg/otodom/03-4-pokojowe-mieszkanie-93.webp",
+     "images": [
+      "/brandimg/otodom/03-4-pokojowe-mieszkanie-93.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "2-pokojowe mieszkanie 40m2 + balkon Bezpośrednio",
+     "sub": "Kraków",
+     "price": "741 573 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "40,71 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "2"
+      },
+      {
+       "label": "Piętro",
+       "value": "1"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "18 216 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Wybickiego, Kraków"
+      }
+     ],
+     "image": "/brandimg/otodom/04-2-pokojowe-mieszkanie-40.webp",
+     "images": [
+      "/brandimg/otodom/04-2-pokojowe-mieszkanie-40.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Sielec, Legionów, 1-pokojowe, 32 m2, od zaraz.",
+     "sub": "Sosnowiec",
+     "price": "210 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "32 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "1"
+      },
+      {
+       "label": "Piętro",
+       "value": "8"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "6 562 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Legionów, Sosnowiec"
+      }
+     ],
+     "image": "/brandimg/otodom/05-sielec-legion-w-1-pokojo.webp",
+     "images": [
+      "/brandimg/otodom/05-sielec-legion-w-1-pokojo.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Mieszkanie 3 pokoje 50m2 Gdynia Redłowo Boh.Starówki Warszawskiej 18",
+     "sub": "Gdynia",
+     "price": "809 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "50 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "3"
+      },
+      {
+       "label": "Piętro",
+       "value": "1"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "16 180 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Bohaterów Starówki Warszawskiej, Gdynia"
+      }
+     ],
+     "image": "/brandimg/otodom/06-mieszkanie-3-pokoje-50m2.webp",
+     "images": [
+      "/brandimg/otodom/06-mieszkanie-3-pokoje-50m2.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "WYJĄTKOWE MIESZKANIE 44,91 m2 - do zamieszkania  | CZTERY PORY ROKU",
+     "sub": "Bielsko-Biała",
+     "price": "599 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "44,91 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "2"
+      },
+      {
+       "label": "Piętro",
+       "value": "2"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "13 338 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Janisława Grondysa, Bielsko-Biała"
+      }
+     ],
+     "image": "/brandimg/otodom/07-wyj-tkowe-mieszkanie-44-.webp",
+     "images": [
+      "/brandimg/otodom/07-wyj-tkowe-mieszkanie-44-.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "3-pokojowe Mieszkanie po generalnym remoncie",
+     "sub": "Sosnowiec",
+     "price": "459 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "62,83 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "3"
+      },
+      {
+       "label": "Piętro",
+       "value": "parter"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "7 305 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Sosnowiec"
+      }
+     ],
+     "image": "/brandimg/otodom/08-3-pokojowe-mieszkanie-po.webp",
+     "images": [
+      "/brandimg/otodom/08-3-pokojowe-mieszkanie-po.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Domy na sprzedaż",
+   "sub": "Cała Polska",
+   "items": [
+    {
+     "name": "Nowa inwestycja- Ponikowo- Lubań",
+     "sub": "Ponikowo",
+     "price": "699 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "130,54 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "4"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "5 355 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Ponikowo"
+      }
+     ],
+     "image": "/brandimg/otodom/12-nowa-inwestycja-ponikowo.webp",
+     "images": [
+      "/brandimg/otodom/12-nowa-inwestycja-ponikowo.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Całoroczny dom na Polesiu z dużą działką i blisko jezior",
+     "sub": "Łomnica",
+     "price": "589 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "75 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "4"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "7 853 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Łomnica"
+      }
+     ],
+     "image": "/brandimg/otodom/13-ca-oroczny-dom-na-polesi.webp",
+     "images": [
+      "/brandimg/otodom/13-ca-oroczny-dom-na-polesi.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "DOM NA SPRZEDAŻ | ŁAGIEWNIKI | 77,64m2 | DZIAŁKA 20a",
+     "sub": "Łagiewniki",
+     "price": "280 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "77,64 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "2"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "3 606 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Łagiewniki"
+      }
+     ],
+     "image": "/brandimg/otodom/14-dom-na-sprzeda-agiewniki.webp",
+     "images": [
+      "/brandimg/otodom/14-dom-na-sprzeda-agiewniki.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Przestronny zadbany świetnie zlokalizowany wolnostojący dom w Kiekrzu!",
+     "sub": "Kiekrz",
+     "price": "1 800 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "175 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "4"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "10 286 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Ptasia, Kiekrz"
+      }
+     ],
+     "image": "/brandimg/otodom/15-przestronny-zadbany-wiet.webp",
+     "images": [
+      "/brandimg/otodom/15-przestronny-zadbany-wiet.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Na sprzedaż dom z przeszło hektarowym terenem w ładnej okolicy!",
+     "sub": "Kostrzyn",
+     "price": "777 777 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "130 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "5"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "5 983 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Kostrzyn"
+      }
+     ],
+     "image": "/brandimg/otodom/16-na-sprzeda-dom-z-przesz-.webp",
+     "images": [
+      "/brandimg/otodom/16-na-sprzeda-dom-z-przesz-.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Dom szeregowy 135 m² z garażem i poddaszem - chwilowa rezerwacja",
+     "sub": "Poznań",
+     "price": "1 845 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "135 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "5"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "13 667 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Czarnucha, Poznań"
+      }
+     ],
+     "image": "/brandimg/otodom/17-dom-szeregowy-135-m-z-ga.webp",
+     "images": [
+      "/brandimg/otodom/17-dom-szeregowy-135-m-z-ga.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Dom rodzi",
+     "sub": "Sadłowice",
+     "price": "1 200 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "190 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "9"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "6 316 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "sadlowice 12, Sadłowice"
+      }
+     ],
+     "image": "/brandimg/otodom/18-dom-rodzi.webp",
+     "images": [
+      "/brandimg/otodom/18-dom-rodzi.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Okazja dla rodziny",
+     "sub": "Katowice",
+     "price": "1 088 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "150 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "6"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "7 253 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Poleska, Katowice"
+      }
+     ],
+     "image": "/brandimg/otodom/19-okazja-dla-rodziny.webp",
+     "images": [
+      "/brandimg/otodom/19-okazja-dla-rodziny.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Mieszkania do wynajęcia",
+   "sub": "Cała Polska",
+   "items": [
+    {
+     "name": "2 pok (35m2) + Ogródek + Miejsce Parkingowe - ul. Kolejowa / Dąbrówka",
+     "sub": "Dąbrówka",
+     "price": "2 090 zł",
+     "per": "/ mies.",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "35 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "2"
+      },
+      {
+       "label": "Piętro",
+       "value": "parter"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Kolejowa, Dąbrówka"
+      }
+     ],
+     "image": "/brandimg/otodom/23-2-pok-35m2-ogr-dek-miejs.webp",
+     "images": [
+      "/brandimg/otodom/23-2-pok-35m2-ogr-dek-miejs.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Wynajmę wygodne mieszkanie w dobrej lokalizacji",
+     "sub": "Kraków",
+     "price": "3 500 zł",
+     "per": "/ mies.",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "69 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "3"
+      },
+      {
+       "label": "Piętro",
+       "value": "2"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Tadeusza Szafrana, Kraków"
+      }
+     ],
+     "image": "/brandimg/otodom/24-wynajm-wygodne-mieszkani.webp",
+     "images": [
+      "/brandimg/otodom/24-wynajm-wygodne-mieszkani.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "mieszkanie 2 pokoje Gdansk Wrzeszcz GARNIZON",
+     "sub": "Gdańsk",
+     "price": "3 400 zł",
+     "per": "/ mies.",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "42 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "2"
+      },
+      {
+       "label": "Piętro",
+       "value": "7"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Mirona Białoszewskiego, Gdańsk"
+      }
+     ],
+     "image": "/brandimg/otodom/25-mieszkanie-2-pokoje-gdan.webp",
+     "images": [
+      "/brandimg/otodom/25-mieszkanie-2-pokoje-gdan.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Premium 78 m² z garderobą, tarasem | Praga-Północ",
+     "sub": "Warszawa",
+     "price": "7 600 zł",
+     "per": "/ mies.",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "78 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "4"
+      },
+      {
+       "label": "Piętro",
+       "value": "5"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Jagiellońska, Warszawa"
+      }
+     ],
+     "image": "/brandimg/otodom/26-premium-78-m-z-garderob-.webp",
+     "images": [
+      "/brandimg/otodom/26-premium-78-m-z-garderob-.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Astoria Residence ekskluzywna kawalerka Plac Grunwaldzki pełne wyposażenie WiFi oraz TV",
+     "sub": "Wrocław",
+     "price": "2 300 zł",
+     "per": "/ mies.",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "30 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "1"
+      },
+      {
+       "label": "Piętro",
+       "value": "4"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Wrocław"
+      }
+     ],
+     "image": "/brandimg/otodom/27-astoria-residence-eksklu.webp",
+     "images": [
+      "/brandimg/otodom/27-astoria-residence-eksklu.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Natolin | 47 m² | 2 pokoje | Cegła | Ciche | 5 min do metra",
+     "sub": "Warszawa",
+     "price": "3 490 zł",
+     "per": "/ mies.",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "47 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "2"
+      },
+      {
+       "label": "Piętro",
+       "value": "parter"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Warszawa"
+      }
+     ],
+     "image": "/brandimg/otodom/28-natolin-47-m-2-pokoje-ce.webp",
+     "images": [
+      "/brandimg/otodom/28-natolin-47-m-2-pokoje-ce.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Nowe 2 pokoje Targowa Śródmieście Forum nowe centrum Łódź Fabryczna",
+     "sub": "Łódź",
+     "price": "3 000 zł",
+     "per": "/ mies.",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "38 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "2"
+      },
+      {
+       "label": "Piętro",
+       "value": "6"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Targowa 2, Łódź"
+      }
+     ],
+     "image": "/brandimg/otodom/29-nowe-2-pokoje-targowa-r-.webp",
+     "images": [
+      "/brandimg/otodom/29-nowe-2-pokoje-targowa-r-.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "2 pokoje 55 m², balkon, garaż - Stare Podgórze, ul. Piwna",
+     "sub": "Kraków",
+     "price": "4 400 zł",
+     "per": "/ mies.",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "55,31 m²"
+      },
+      {
+       "label": "Liczba pokoi",
+       "value": "2"
+      },
+      {
+       "label": "Piętro",
+       "value": "2"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Piwna, Kraków"
+      }
+     ],
+     "image": "/brandimg/otodom/30-2-pokoje-55-m-balkon-gar.webp",
+     "images": [
+      "/brandimg/otodom/30-2-pokoje-55-m-balkon-gar.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Działki na sprzedaż",
+   "sub": "Cała Polska",
+   "items": [
+    {
+     "name": "Działka budowlana 2 076 m² – Łódź, Romanowska 55 – pozwolenie na budow",
+     "sub": "Łódź",
+     "price": "679 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "2076 m²"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "327 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Romanowska, Łódź"
+      }
+     ],
+     "image": "/brandimg/otodom/34-dzia-ka-budowlana-2-076-.webp",
+     "images": [
+      "/brandimg/otodom/34-dzia-ka-budowlana-2-076-.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Pięknie Zagospodarowany ROD (300m2) z Domkiem (26m2/5m wys.) !!!",
+     "sub": "Poznań",
+     "price": "71 900 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "300 m²"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "240 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Poznań"
+      }
+     ],
+     "image": "/brandimg/otodom/35-pi-knie-zagospodarowany-.webp",
+     "images": [
+      "/brandimg/otodom/35-pi-knie-zagospodarowany-.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "WYJĄTKOWA DZIAŁKA NA SPRZEDAŻ – 2387 m² – WILKOWYJA, GMINA JAROCIN",
+     "sub": "Wilkowyja",
+     "price": "549 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "2387 m²"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "230 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Jarząbinowa, Wilkowyja"
+      }
+     ],
+     "image": "/brandimg/otodom/36-wyj-tkowa-dzia-ka-na-spr.webp",
+     "images": [
+      "/brandimg/otodom/36-wyj-tkowa-dzia-ka-na-spr.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Jarosławiec Nowe Działki nad morzem od 300 do 5000m2",
+     "sub": "Jarosławiec",
+     "price": "51 250 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "300 m²"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "171 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Jarosławiec"
+      }
+     ],
+     "image": "/brandimg/otodom/37-jaros-awiec-nowe-dzia-ki.webp",
+     "images": [
+      "/brandimg/otodom/37-jaros-awiec-nowe-dzia-ki.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Działka budowlana w nadmorskim Jarosławcu",
+     "sub": "Jarosławiec",
+     "price": "121 500 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "300 m²"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "405 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Polna, Jarosławiec"
+      }
+     ],
+     "image": "/brandimg/otodom/38-dzia-ka-budowlana-w-nadm.webp",
+     "images": [
+      "/brandimg/otodom/38-dzia-ka-budowlana-w-nadm.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Działka budowlana 2002 m² - 8 km od Starego Rynku w Poznaniu",
+     "sub": "Koziegłowy",
+     "price": "700 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "2002 m²"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "350 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Podgórna, Koziegłowy"
+      }
+     ],
+     "image": "/brandimg/otodom/39-dzia-ka-budowlana-2002-m.webp",
+     "images": [
+      "/brandimg/otodom/39-dzia-ka-budowlana-2002-m.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "SPRZEDAM ZIEMIĘ ROLNĄ – 5,41 HA – TACZANÓW DRUGI",
+     "sub": "Taczanów Drugi",
+     "price": "849 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "54100 m²"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "16 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "Taczanów Drugi"
+      }
+     ],
+     "image": "/brandimg/otodom/40-sprzedam-ziemi-roln-5-41.webp",
+     "images": [
+      "/brandimg/otodom/40-sprzedam-ziemi-roln-5-41.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "WZ bezterminowe | Media w drodze | Narożna | Nowa droga i zabudowa",
+     "sub": "Legnica",
+     "price": "289 000 zł",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Powierzchnia",
+       "value": "981 m²"
+      },
+      {
+       "label": "Cena za m²",
+       "value": "295 zł/m²"
+      },
+      {
+       "label": "Lokalizacja",
+       "value": "ul. Wronia, Legnica"
+      }
+     ],
+     "image": "/brandimg/otodom/41-wz-bezterminowe-media-w-.webp",
+     "images": [
+      "/brandimg/otodom/41-wz-bezterminowe-media-w-.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  }
+ ],
+ "services": {
+  "title": "",
+  "items": []
+ },
+ "places": {
+  "title": "",
+  "items": []
+ },
+ "faq": {
+  "title": "Pomoc",
+  "items": []
+ },
+ "enquiry": {
+  "title": "Skontaktuj się",
+  "sub": "Podaj dane, a sprzedający odpowie.",
+  "cta": "Wyślij wiadomość",
+  "fields": [
+   {
+    "label": "Imię",
+    "placeholder": "Imię",
+    "bind": "enq-name"
+   },
+   {
+    "label": "Adres e-mail",
+    "placeholder": "Adres e-mail",
+    "bind": "enq-email"
+   },
+   {
+    "label": "Wiadomość",
+    "placeholder": "Wiadomość",
+    "bind": "enq-msg"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Wiadomość wysłana",
+  "sub": "Sprzedający odezwie się wkrótce."
+ },
+ "about": {
+  "title": "Otodom",
+  "body": "Najpopularniejszy serwis nieruchomościowy. Sprzedaż i wynajem w kategoriach mieszkania, domy, działki, lokale użytkowe. Oferty od deweloperów, biur nieruchomości oraz bezpośrednie. Znajdź wymarzoną nieruchomość razem z nami.",
+  "points": []
+ },
+ "labels": {
+  "noun": "ogłoszenie",
+  "saveCta": "Zapisz",
+  "savedCta": "Zapisano",
+  "enquireCta": "Skontaktuj się",
+  "savedTitle": "Zapisane ogłoszenia",
+  "emptySaved": "Nie masz jeszcze zapisanych ogłoszeń.",
+  "photoFit": "contain",
+  "browseTitle": "Ogłoszenia",
+  "specsTitle": "Szczegóły",
+  "descTitle": "Opis",
+  "ui": {
+   "view": "Zobacz więcej",
+   "seeAll": "Zobacz Wszystkie",
+   "aboutMore": "Dowiedz się o nas więcej",
+   "signIn": "Moje konto",
+   "signInOff": "Logowanie jest wyłączone.",
+   "backHome": "Strona główna",
+   "home": "Strona główna",
+   "reviewSaved": "Zapisane ogłoszenia",
+   "filter": "Filtr",
+   "clear": "Wyczyść",
+   "moreIn": "Więcej: ",
+   "keepBrowsing": "Przeglądaj dalej",
+   "email": "Adres e-mail",
+   "password": "Hasło",
+   "total": "Razem"
+  }
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "homepage, logo, computed styles, Sora font files",
+    "url": "https://www.otodom.pl/"
+   },
+   {
+    "what": "Mieszkania na sprzedaż result page",
+    "url": "https://www.otodom.pl/pl/wyniki/sprzedaz/mieszkanie/cala-polska"
+   },
+   {
+    "what": "Domy na sprzedaż result page",
+    "url": "https://www.otodom.pl/pl/wyniki/sprzedaz/dom/cala-polska"
+   },
+   {
+    "what": "Mieszkania do wynajęcia result page",
+    "url": "https://www.otodom.pl/pl/wyniki/wynajem/mieszkanie/cala-polska"
+   },
+   {
+    "what": "Działki na sprzedaż result page",
+    "url": "https://www.otodom.pl/pl/wyniki/sprzedaz/dzialka/cala-polska"
+   },
+   {
+    "what": "listing: Jaworzno Centrum, 3 niezależne pokoje, 1 piętro, balkon",
+    "url": "https://www.otodom.pl/pl/oferta/jaworzno-centrum-3-niezalezne-pokoje-1-pietro-balkon-ID4Dlph"
+   },
+   {
+    "what": "listing: Mieszkanie dwutsronne | 3 pokoje | Sielec",
+    "url": "https://www.otodom.pl/pl/oferta/mieszkanie-dwutsronne-3-pokoje-sielec-ID4EeXb"
+   },
+   {
+    "what": "listing: 4-pokojowe mieszkanie 93 m² z tarasem i garażem, wysoki standard.",
+    "url": "https://www.otodom.pl/pl/oferta/4-pokojowe-mieszkanie-93-m-z-tarasem-i-garazem-wysoki-standard-ID4EeX5"
+   },
+   {
+    "what": "listing: 2-pokojowe mieszkanie 40m2 + balkon Bezpośrednio",
+    "url": "https://www.otodom.pl/pl/oferta/2-pokojowe-mieszkanie-40m2-balkon-bezposrednio-ID4BUmC"
+   },
+   {
+    "what": "listing: Sielec, Legionów, 1-pokojowe, 32 m2, od zaraz.",
+    "url": "https://www.otodom.pl/pl/oferta/sielec-legionow-1-pokojowe-32-m2-od-zaraz-ID4EeX4"
+   },
+   {
+    "what": "listing: Mieszkanie 3 pokoje 50m2 Gdynia Redłowo Boh.Starówki Warszawskiej 18",
+    "url": "https://www.otodom.pl/pl/oferta/mieszkanie-3-pokoje-50m2-gdynia-redlowo-boh-starowki-warszawskiej-18-ID4EeVO"
+   },
+   {
+    "what": "listing: WYJĄTKOWE MIESZKANIE 44,91 m2 - do zamieszkania  | CZTERY PORY ROKU",
+    "url": "https://www.otodom.pl/pl/oferta/wyjatkowe-mieszkanie-44-91-m2-do-zamieszkania-cztery-pory-roku-ID4DX41"
+   },
+   {
+    "what": "listing: 3-pokojowe Mieszkanie po generalnym remoncie",
+    "url": "https://www.otodom.pl/pl/oferta/3-pokojowe-mieszkanie-po-generalnym-remoncie-ID4EeVE"
+   },
+   {
+    "what": "listing: Nowa inwestycja- Ponikowo- Lubań",
+    "url": "https://www.otodom.pl/pl/oferta/nowa-inwestycja-ponikowo-luban-ID4EeX3"
+   },
+   {
+    "what": "listing: Całoroczny dom na Polesiu z dużą działką i blisko jezior",
+    "url": "https://www.otodom.pl/pl/oferta/caloroczny-dom-na-polesiu-z-duza-dzialka-i-blisko-jezior-ID4EeVW"
+   },
+   {
+    "what": "listing: DOM NA SPRZEDAŻ | ŁAGIEWNIKI | 77,64m2 | DZIAŁKA 20a",
+    "url": "https://www.otodom.pl/pl/oferta/dom-na-sprzedaz-lagiewniki-77-64m2-dzialka-20a-ID4EeVJ"
+   },
+   {
+    "what": "listing: Przestronny zadbany świetnie zlokalizowany wolnostojący dom w Kiekrzu!",
+    "url": "https://www.otodom.pl/pl/oferta/przestronny-zadbany-swietnie-zlokalizowany-wolnostojacy-dom-w-kiekrzu-ID4AlXK"
+   },
+   {
+    "what": "listing: Na sprzedaż dom z przeszło hektarowym terenem w ładnej okolicy!",
+    "url": "https://www.otodom.pl/pl/oferta/na-sprzedaz-dom-z-przeszlo-hektarowym-terenem-w-ladnej-okolicy-ID4AZFC"
+   },
+   {
+    "what": "listing: Dom szeregowy 135 m² z garażem i poddaszem - chwilowa rezerwacja",
+    "url": "https://www.otodom.pl/pl/oferta/dom-szeregowy-135-m-z-garazem-i-poddaszem-chwilowa-rezerwacja-ID4E4dj"
+   },
+   {
+    "what": "listing: Dom rodzi",
+    "url": "https://www.otodom.pl/pl/oferta/dom-rodzi-ID4BoS3"
+   },
+   {
+    "what": "listing: Okazja dla rodziny",
+    "url": "https://www.otodom.pl/pl/oferta/okazja-dla-rodziny-ID4Ap3f"
+   },
+   {
+    "what": "listing: 2 pok (35m2) + Ogródek + Miejsce Parkingowe - ul. Kolejowa / Dąbrówka",
+    "url": "https://www.otodom.pl/pl/oferta/2-pok-35m2-ogrodek-miejsce-parkingowe-ul-kolejowa-dabrowka-ID4qwoa"
+   },
+   {
+    "what": "listing: Wynajmę wygodne mieszkanie w dobrej lokalizacji",
+    "url": "https://www.otodom.pl/pl/oferta/wynajme-wygodne-mieszkanie-w-dobrej-lokalizacji-ID4EeXc"
+   },
+   {
+    "what": "listing: mieszkanie 2 pokoje Gdansk Wrzeszcz GARNIZON",
+    "url": "https://www.otodom.pl/pl/oferta/mieszkanie-2-pokoje-gdansk-wrzeszcz-garnizon-ID49unu"
+   },
+   {
+    "what": "listing: Premium 78 m² z garderobą, tarasem | Praga-Północ",
+    "url": "https://www.otodom.pl/pl/oferta/premium-78-m-z-garderoba-tarasem-praga-polnoc-ID4DRsR"
+   },
+   {
+    "what": "listing: Astoria Residence ekskluzywna kawalerka Plac Grunwaldzki pełne wyposażenie WiFi oraz TV",
+    "url": "https://www.otodom.pl/pl/oferta/astoria-residence-ekskluzywna-kawalerka-plac-grunwaldzki-pelne-wyposazenie-wifi-oraz-tv-ID4EeX6"
+   },
+   {
+    "what": "listing: Natolin | 47 m² | 2 pokoje | Cegła | Ciche | 5 min do metra",
+    "url": "https://www.otodom.pl/pl/oferta/natolin-47-m-2-pokoje-cegla-ciche-5-min-do-metra-ID4EeX0"
+   },
+   {
+    "what": "listing: Nowe 2 pokoje Targowa Śródmieście Forum nowe centrum Łódź Fabryczna",
+    "url": "https://www.otodom.pl/pl/oferta/nowe-2-pokoje-targowa-srodmiescie-forum-nowe-centrum-lodz-fabryczna-ID4E6cO"
+   },
+   {
+    "what": "listing: 2 pokoje 55 m², balkon, garaż - Stare Podgórze, ul. Piwna",
+    "url": "https://www.otodom.pl/pl/oferta/2-pokoje-55-m-balkon-garaz-stare-podgorze-ul-piwna-ID4EdAI"
+   },
+   {
+    "what": "listing: Działka budowlana 2 076 m² – Łódź, Romanowska 55 – pozwolenie na budow",
+    "url": "https://www.otodom.pl/pl/oferta/dzialka-budowlana-2-076-m-lodz-romanowska-55-pozwolenie-na-budow-ID4EeRb"
+   },
+   {
+    "what": "listing: Pięknie Zagospodarowany ROD (300m2) z Domkiem (26m2/5m wys.) !!!",
+    "url": "https://www.otodom.pl/pl/oferta/pieknie-zagospodarowany-rod-300m2-z-domkiem-26m2-5m-wys-ID4A29z"
+   },
+   {
+    "what": "listing: WYJĄTKOWA DZIAŁKA NA SPRZEDAŻ – 2387 m² – WILKOWYJA, GMINA JAROCIN",
+    "url": "https://www.otodom.pl/pl/oferta/wyjatkowa-dzialka-na-sprzedaz-2387-m-wilkowyja-gmina-jarocin-ID4E8vf"
+   },
+   {
+    "what": "listing: Jarosławiec Nowe Działki nad morzem od 300 do 5000m2",
+    "url": "https://www.otodom.pl/pl/oferta/jaroslawiec-nowe-dzialki-nad-morzem-od-300-do-5000m2-ID4wjr1"
+   },
+   {
+    "what": "listing: Działka budowlana w nadmorskim Jarosławcu",
+    "url": "https://www.otodom.pl/pl/oferta/dzialka-budowlana-w-nadmorskim-jaroslawcu-ID4BVAj"
+   },
+   {
+    "what": "listing: Działka budowlana 2002 m² - 8 km od Starego Rynku w Poznaniu",
+    "url": "https://www.otodom.pl/pl/oferta/dzialka-budowlana-2002-m-8-km-od-starego-rynku-w-poznaniu-ID4DWRl"
+   },
+   {
+    "what": "listing: SPRZEDAM ZIEMIĘ ROLNĄ – 5,41 HA – TACZANÓW DRUGI",
+    "url": "https://www.otodom.pl/pl/oferta/sprzedam-ziemie-rolna-5-41-ha-taczanow-drugi-ID4EeVg"
+   },
+   {
+    "what": "listing: WZ bezterminowe | Media w drodze | Narożna | Nowa droga i zabudowa",
+    "url": "https://www.otodom.pl/pl/oferta/wz-bezterminowe-media-w-drodze-narozna-nowa-droga-i-zabudowa-ID4EeVr"
+   }
+  ],
+  "missing": [
+   "hero photo: the site's hero shows a person, not used",
+   "ad descriptions: left out",
+   "header labels Sprzedaję, Rynek pierwotny, Firmy: no matching screen, hidden",
+   "nav Kupuję and Wynajmuję open the matching listing departments",
+   "UI words not found on the public pages read (sign-in form, saved list, filter, clear, total, back, breadcrumb home): plain Polish used for these generic controls: Adres e-mail, Filtr, Hasło, Logowanie jest wyłączone., Przeglądaj dalej, Razem, Strona główna, Więcej: , Wyczyść, Zapisane ogłoszenia"
+  ]
+ }
+}

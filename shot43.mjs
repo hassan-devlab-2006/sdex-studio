@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+import pptr from 'puppeteer-core';
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const url = fs.readFileSync('/tmp/pv6.txt','utf8').trim();
+const b = await pptr.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 900 });
+await p.goto(url, { waitUntil: 'networkidle2' });
+await sleep(900);
+const opened = await p.evaluate(() => {
+  const d = [...document.querySelectorAll('details')].find((x) => getComputedStyle(x).position === 'fixed');
+  if (!d) return { found: false };
+  d.open = true;
+  const chips = [...d.querySelectorAll('a')].map((a) => a.textContent.trim());
+  return { found: true, chips, summary: d.querySelector('summary')?.textContent?.trim() };
+});
+console.log(JSON.stringify(opened));
+await sleep(400);
+await p.screenshot({ path: '/downloads/pill-after-switcher.png', clip: { x: 1000, y: 640, width: 440, height: 260 } });
+await b.close();

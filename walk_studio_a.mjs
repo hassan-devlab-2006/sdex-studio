@@ -1,0 +1,26 @@
+import fs from 'node:fs';
+import pptr from 'puppeteer-core';
+const sl=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b=await pptr.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:1440,height:900});
+const errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+p.on('console',m=>{ if(m.type()==='error') errs.push('console: '+m.text().slice(0,200)); });
+await p.goto('https://sdex-studio.vercel.app/studio',{waitUntil:'networkidle2'}); await sl(3500);
+const conn=await p.evaluate(()=>localStorage.getItem('sdex.studio.env'));
+await p.screenshot({path:'/downloads/studio-1-empty.png'});
+const btns=await p.$$('button');
+for (const btn of btns){ const t=await p.evaluate(e=>e.textContent.trim(),btn); if(t==='Connect agent'){ await btn.click(); break; } }
+await sl(2500);
+const cmd=await p.evaluate(()=>{ const el=[...document.querySelectorAll('code')].find(c=>c.textContent.includes('agent.mjs')); return el?el.textContent.trim():''; });
+await p.screenshot({path:'/downloads/studio-2-agent.png'});
+await p.type('textarea','Build a one-page site for a coffee roaster in the workspace, serve it, and check that it actually loads.');
+await sl(400);
+await p.screenshot({path:'/downloads/studio-3-typed.png'});
+await p.keyboard.press('Enter');
+await sl(3000);
+await p.screenshot({path:'/downloads/studio-4-waiting.png'});
+fs.writeFileSync('/home/sandbox/forge/studio.env.json', JSON.stringify({conn, cmd, errs}, null, 1));
+console.log('CONN', conn);
+console.log('CMD', cmd);
+console.log('ERRS', JSON.stringify(errs.slice(0,6)));
+await b.close();

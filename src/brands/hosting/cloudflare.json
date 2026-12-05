@@ -1,0 +1,405 @@
+{
+  "id": "cloudflare",
+  "domain": "hosting",
+  "name": "Cloudflare",
+  "country": "United States",
+  "site": "https://www.cloudflare.com/plans/",
+  "blurb": "Network, security, compute and storage platform with plans for websites and usage-based developer products.",
+  "verified": "partial",
+  "note": "Prices in USD as listed on cloudflare.com/plans 2026-12-01. Free allowances are shown in each item's description.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#262626",
+    "mute": "#727272",
+    "line": "#f0f0f0",
+    "card": "#fdfdfc",
+    "accent": "#ff5e1f",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#262626",
+    "heroBg": "#fdfdfc",
+    "heroInk": "#262626",
+    "radius": "12px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "STK Bureau Sans"
+  },
+  "logo": {
+    "text": "Cloudflare",
+    "image": "/brandlogos/cloudflare.svg"
+  },
+  "nav": [
+    {
+      "label": "Network & CDN",
+      "go": "dept-0"
+    },
+    {
+      "label": "Compute",
+      "go": "dept-1"
+    },
+    {
+      "label": "Storage & Data",
+      "go": "dept-2"
+    }
+  ],
+  "hero": {
+    "headline": "Scale predictably",
+    "sub": "Pay only for what you use. Simple, transparent pricing for all Cloudflare products.",
+    "cta": "Get started",
+    "ctaGo": "dept-0"
+  },
+  "departments": [
+    {
+      "title": "Network & CDN",
+      "items": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "desc": "For personal or hobby projects that aren't business-critical.",
+          "v": true,
+          "per": "/month",
+          "cta": "Get started"
+        },
+        {
+          "name": "Pro",
+          "price": "$20",
+          "desc": "For professional websites that aren't business-critical.",
+          "v": true,
+          "per": "/mo billed annually, or $25/mo billed monthly",
+          "cta": "Get started"
+        },
+        {
+          "name": "Business",
+          "price": "$200",
+          "desc": "For small businesses operating online.",
+          "v": true,
+          "per": "/mo billed annually, or $250/mo billed monthly",
+          "cta": "Get started"
+        },
+        {
+          "name": "Contract",
+          "price": "",
+          "desc": "For mission-critical applications that are core to your business. Custom, billed annually.",
+          "v": false,
+          "cta": "See plans"
+        }
+      ],
+      "blurb": "Pay only for what you use. Simple, transparent pricing for all Cloudflare products"
+    },
+    {
+      "title": "Compute",
+      "items": [
+        {
+          "name": "Workers Requests",
+          "price": "$0.30",
+          "desc": "Free: 100k / day",
+          "v": true,
+          "per": "/ million requests",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "100k / day"
+            }
+          ]
+        },
+        {
+          "name": "Workers CPU Time",
+          "price": "$0.02",
+          "desc": "Free: 10 ms / request",
+          "v": true,
+          "per": "/ million CPU ms",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "10 ms / request"
+            }
+          ]
+        },
+        {
+          "name": "Containers Memory",
+          "price": "$0.0000025",
+          "desc": "Free: 25 GiB-hrs included",
+          "v": true,
+          "per": "/ GiB-second",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "25 GiB-hrs included"
+            }
+          ]
+        },
+        {
+          "name": "Containers CPU",
+          "price": "$0.000020",
+          "desc": "Free: 375 vCPU-min included",
+          "v": true,
+          "per": "/ vCPU-second",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "375 vCPU-min included"
+            }
+          ]
+        },
+        {
+          "name": "Containers Disk",
+          "price": "$0.00000007",
+          "desc": "Free: 200 GB-hrs included",
+          "v": true,
+          "per": "/ GB-second",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "200 GB-hrs included"
+            }
+          ]
+        },
+        {
+          "name": "Containers Network Egress (NA/EU)",
+          "price": "$0.025",
+          "desc": "Free: 1 TB included",
+          "v": true,
+          "per": "/ GB",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "1 TB included"
+            }
+          ]
+        },
+        {
+          "name": "Durable Objects Requests",
+          "price": "$0.15",
+          "desc": "Free: 100,000 requests / day",
+          "v": true,
+          "per": "/ million requests",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "100,000 requests / day"
+            }
+          ]
+        },
+        {
+          "name": "Durable Objects Duration",
+          "price": "$12.50",
+          "desc": "Free: 13,000 GB-s / day",
+          "v": true,
+          "per": "/ million GB-s",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "13,000 GB-s / day"
+            }
+          ]
+        },
+        {
+          "name": "Browser Rendering Browser Hours",
+          "price": "$0.09",
+          "desc": "Free: 10 min / day",
+          "v": true,
+          "per": "/ hour",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "10 min / day"
+            }
+          ]
+        },
+        {
+          "name": "Workflows Requests",
+          "price": "$0.30",
+          "desc": "Free: 100k / day",
+          "v": true,
+          "per": "/ million requests",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "100k / day"
+            }
+          ]
+        },
+        {
+          "name": "Queues Standard Operations",
+          "price": "$0.40",
+          "desc": "Free: 10,000 operations/day included",
+          "v": true,
+          "per": "/ million operations",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "10,000 operations/day included"
+            }
+          ]
+        }
+      ],
+      "blurb": "Serverless functions that run everywhere, instantly"
+    },
+    {
+      "title": "Storage & Data",
+      "items": [
+        {
+          "name": "R2 Standard Storage",
+          "price": "$0.015",
+          "desc": "Free: 10 GB-month",
+          "v": true,
+          "per": "/ GB-month",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "10 GB-month"
+            }
+          ]
+        },
+        {
+          "name": "R2 Standard Class A operations",
+          "price": "$4.50",
+          "desc": "Free: 1 million",
+          "v": true,
+          "per": "/ million requests",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "1 million"
+            }
+          ]
+        },
+        {
+          "name": "R2 Standard Class B operations",
+          "price": "$0.36",
+          "desc": "Free: 10 million",
+          "v": true,
+          "per": "/ million requests",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "10 million"
+            }
+          ]
+        },
+        {
+          "name": "R2 Infrequent Access Storage",
+          "price": "$0.01",
+          "desc": "",
+          "v": true,
+          "per": "/ GB-month"
+        },
+        {
+          "name": "Workers KV Stored Data",
+          "price": "$0.50",
+          "desc": "Free: 1 GB",
+          "v": true,
+          "per": "/ GB-month",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "1 GB"
+            }
+          ]
+        },
+        {
+          "name": "Workers KV Read Requests",
+          "price": "$0.50",
+          "desc": "Free: 100,000 / day",
+          "v": true,
+          "per": "/ million requests",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "100,000 / day"
+            }
+          ]
+        },
+        {
+          "name": "Workers KV Write, Delete, List requests",
+          "price": "$5.00",
+          "desc": "Free: 1,000 / day",
+          "v": true,
+          "per": "/ million requests",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "1,000 / day"
+            }
+          ]
+        },
+        {
+          "name": "D1 Storage",
+          "price": "$0.75",
+          "desc": "Free: 5 GB (total)",
+          "v": true,
+          "per": "/ GB-month",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "5 GB (total)"
+            }
+          ]
+        },
+        {
+          "name": "D1 Rows Read",
+          "price": "$0.001",
+          "desc": "Free: 5 million / day",
+          "v": true,
+          "per": "/ million rows",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "5 million / day"
+            }
+          ]
+        },
+        {
+          "name": "D1 Rows Written",
+          "price": "$1.00",
+          "desc": "Free: 100,000 / day",
+          "v": true,
+          "per": "/ million rows",
+          "specs": [
+            {
+              "k": "Free",
+              "v": "100,000 / day"
+            }
+          ]
+        }
+      ],
+      "blurb": "Object storage without egress fees. Lightning-fast key-value storage. Serverless SQL that scales horizontally."
+    }
+  ],
+  "about": {
+    "title": "About Cloudflare",
+    "body": "Pay only for what you use. Simple, transparent pricing for all Cloudflare products."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Plans, Workers, Containers, Durable Objects, R2, KV, D1 and Queues prices and free allowances, copy",
+        "url": "https://www.cloudflare.com/plans/"
+      },
+      {
+        "what": "Logo: the two inline SVGs of the live header (cloud icon viewBox 0 0 341 156 with its #FF5F08 and #FF9910 fills, and the Cloudflare wordmark viewBox 0 0 719 59 with fill rgb(38,38,38)), paths unmodified, placed side by side in one SVG file as the header shows them",
+        "url": "https://www.cloudflare.com/plans/"
+      },
+      {
+        "what": "Computed styles read in headless Chrome 2026-12-01: page bg #ffffff, text #262626, muted #727272, border #f0f0f0, primary button #ff5e1f text #ffffff fully rounded, header labels Products, Solutions, Resources, Pricing, Login, Contact sales, Start building; font STK Bureau Sans",
+        "url": "https://www.cloudflare.com/plans/"
+      }
+    ],
+    "missing": [
+      "no photo: the plans page has no photos",
+      "font STK Bureau Sans (and Kunst Grotesk) is a commercial typeface served by cloudflare.com; it is not copied and the name is declared, the system sans shows instead",
+      "only part of the page is built: Network & CDN plans, and 21 of the usage rates of Compute and Storage & Data; SASE / Zero Trust plans (3 plans, under the 4-item rule), Media, AI, Observability and the feature comparison table are not built",
+      "header menus Products, Solutions, Resources are not built; nav uses the page's own category names"
+    ]
+  },
+  "support": {
+    "title": "Support",
+    "faq": [
+      {
+        "q": "What support do the Zero Trust plans include?",
+        "a": "Community forums + Discord on Free, chat and ticket support on Pay-as-you-go, and phone, chat and ticket support with professional services available as an add-on on Contract."
+      }
+    ]
+  }
+}

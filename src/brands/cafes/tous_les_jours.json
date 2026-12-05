@@ -1,0 +1,562 @@
+{
+ "id": "tous_les_jours",
+ "domain": "cafes",
+ "name": "Tous les Jours",
+ "country": "KR",
+ "site": "https://tljus.com/",
+ "blurb": "Tous les Jours: cafe menu with 65 items.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names and descriptions where the page shows them, taken from official Tous les Jours US menu pages (names and photos; no prices), captured 2026-12-01. 0 of 111 items have a price (blank means the page showed none). Photos are the official product images. Theme colours read from the brand's own site and logo; hero and about copy from its own pages.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#333333",
+  "mute": "#8f8f8f",
+  "line": "#e2e2e2",
+  "card": "#f7f7f7",
+  "accent": "#00683b",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#333333",
+  "heroBg": "#e7eae8",
+  "heroInk": "#1a1a1a",
+  "radius": "8px",
+  "font": "sans",
+  "caps": true,
+  "variant": "center",
+  "fontFamily": "Arial, \"Helvetica Neue\", Helvetica, sans-serif",
+  "headFont": "\"Gillsans Condensed\", Arial, sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "Tous les Jours",
+  "image": "/brandlogos/tous_les_jours.png"
+ },
+ "hero": {
+  "headline": "Tous les Jours",
+  "sub": "TOUS les JOURS, the ultimate Korean bakery experience. Indulge in our exquisite pastries, slices of bread, and signature drinks. Visit us now!",
+  "cta": "Order now",
+  "cta2": "Our story"
+ },
+ "categories": [
+  {
+   "title": "Coffee",
+   "items": [
+    {
+     "name": "16oz Iced Pecan Cookie Cloud Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/01-16oz-iced-pecan-cookie-cloud-latte.webp"
+    },
+    {
+     "name": "12oz Pecan Cookie Cloud Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/02-12oz-pecan-cookie-cloud-latte.webp"
+    },
+    {
+     "name": "16oz Iced Pumpkin Cheesecake Cloud Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/03-16oz-iced-pumpkin-cheesecake-cloud-latte.webp"
+    },
+    {
+     "name": "12oz Pumpkin Cheesecake Cloud Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/04-12oz-pumpkin-cheesecake-cloud-latte.webp"
+    },
+    {
+     "name": "12 oz Oatly Gochujang Caramel Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/05-12-oz-oatly-gochujang-caramel-latte.webp"
+    },
+    {
+     "name": "16oz Oatly Iced Gochujang Caramel Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/06-16oz-oatly-iced-gochujang-caramel-latte.webp"
+    },
+    {
+     "name": "16oz Iced Hazelnut Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/12-16oz-iced-hazelnut-latte.webp"
+    },
+    {
+     "name": "12oz Hazelnut Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/13-12oz-hazelnut-latte.webp"
+    },
+    {
+     "name": "16oz Cold Brew Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/14-16oz-cold-brew-latte.webp"
+    },
+    {
+     "name": "16oz Iced Tiramisu Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/16-16oz-iced-tiramisu-latte.webp"
+    },
+    {
+     "name": "16oz Iced Shakerato",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/17-16oz-iced-shakerato.webp"
+    },
+    {
+     "name": "16oz Iced Honey Lavender Macchiato",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/18-16oz-iced-honey-lavender-macchiato.webp"
+    },
+    {
+     "name": "16oz Iced Caramel Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/19-16oz-iced-caramel-latte.webp"
+    },
+    {
+     "name": "16oz Iced Caramel Aerocano",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/20-16oz-iced-caramel-aerocano.webp"
+    },
+    {
+     "name": "16oz Iced Brewed Coffee",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/21-16oz-iced-brewed-coffee.webp"
+    },
+    {
+     "name": "16oz Iced Aerocano",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/22-16oz-iced-aerocano.webp"
+    },
+    {
+     "name": "12oz Tiramisu Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/23-12oz-tiramisu-latte.webp"
+    },
+    {
+     "name": "12oz Honey Lavender Macchiato",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/24-12oz-honey-lavender-macchiato.webp"
+    },
+    {
+     "name": "12oz Caramel Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/25-12oz-caramel-latte.webp"
+    },
+    {
+     "name": "12oz Brewed Coffee",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/26-12oz-brewed-coffee.webp"
+    },
+    {
+     "name": "8oz Espresso Over Ice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/27-8oz-espresso-over-ice.webp"
+    },
+    {
+     "name": "16oz Cold Brew",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/28-16oz-cold-brew.webp"
+    },
+    {
+     "name": "16oz Iced Lavender Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/29-16oz-iced-lavender-latte.webp"
+    },
+    {
+     "name": "16oz Iced Mocha",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/30-16oz-iced-mocha.webp"
+    },
+    {
+     "name": "16oz Iced Cafe Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/31-16oz-iced-cafe-latte.webp"
+    },
+    {
+     "name": "12oz Cafe Mocha",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/32-12oz-cafe-mocha.webp"
+    },
+    {
+     "name": "12oz Cafe Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/33-12oz-cafe-latte.webp"
+    },
+    {
+     "name": "12oz Cappuccino",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/34-12oz-cappuccino.webp"
+    },
+    {
+     "name": "12oz Caramel Macchiato",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/35-12oz-caramel-macchiato.webp"
+    },
+    {
+     "name": "12oz Lavender Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/36-12oz-lavender-latte.webp"
+    },
+    {
+     "name": "12oz Vanilla Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/37-12oz-vanilla-latte.webp"
+    },
+    {
+     "name": "16oz Iced Caramel Macchiato",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/39-16oz-iced-caramel-macchiato.webp"
+    },
+    {
+     "name": "16oz Cold Brew Tonic",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/40-16oz-cold-brew-tonic.webp"
+    },
+    {
+     "name": "16oz Iced Americano",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/41-16oz-iced-americano.webp"
+    },
+    {
+     "name": "12oz Americano",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/42-12oz-americano.webp"
+    },
+    {
+     "name": "Bread & Butter",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/43-bread-butter.webp"
+    },
+    {
+     "name": "Everyday",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/44-everyday.webp"
+    },
+    {
+     "name": "Lake Awassa",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/45-lake-awassa.webp"
+    },
+    {
+     "name": "Decaf",
+     "price": "",
+     "desc": "*Product availability and actual product design may vary by location. Nutrition information is estimated and calculated based on our standard recipe and serving sizes. Customizations or modifications may impact the nutritional information provided​. Allergen and Nutrition Information.‍",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/46-decaf.webp"
+    }
+   ]
+  },
+  {
+   "title": "Tea",
+   "items": [
+    {
+     "name": "12oz Pumpkin Cheesecake Matcha Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/47-12oz-pumpkin-cheesecake-matcha-latte.webp"
+    },
+    {
+     "name": "16oz Iced Pumpkin Cheesecake Matcha Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/48-16oz-iced-pumpkin-cheesecake-matcha-latt.webp"
+    },
+    {
+     "name": "12oz Pumpkin Cheesecake Hojicha Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/49-12oz-pumpkin-cheesecake-hojicha-latte.webp"
+    },
+    {
+     "name": "16oz Iced Pumpkin Cheesecake Hojicha Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/50-16oz-iced-pumpkin-cheesecake-hojicha-lat.webp"
+    },
+    {
+     "name": "12oz Chai Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/51-12oz-chai-latte.webp"
+    },
+    {
+     "name": "16oz Iced Chai Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/52-16oz-iced-chai-latte.webp"
+    },
+    {
+     "name": "12oz Hojicha Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/53-12oz-hojicha-latte.webp"
+    },
+    {
+     "name": "16oz Iced Hojicha Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/54-16oz-iced-hojicha-latte.webp"
+    },
+    {
+     "name": "16oz Iced Strawberry Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/55-16oz-iced-strawberry-latte.webp"
+    },
+    {
+     "name": "16oz Iced Shaken Tea Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/61-16oz-iced-shaken-tea-latte.webp"
+    },
+    {
+     "name": "16oz Iced Matcha Lavender Lemonade",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/64-16oz-iced-matcha-lavender-lemonade.webp"
+    },
+    {
+     "name": "16oz Iced Earl Grey Tea Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/71-16oz-iced-earl-grey-tea-latte.webp"
+    },
+    {
+     "name": "12oz Earl Grey Tea Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/82-12oz-earl-grey-tea-latte.webp"
+    },
+    {
+     "name": "16oz Iced Strawberry Matcha Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/85-16oz-iced-strawberry-matcha-latte.webp"
+    },
+    {
+     "name": "16oz Iced Matcha Lemonade",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/89-16oz-iced-matcha-lemonade.webp"
+    },
+    {
+     "name": "16oz Iced Lemonade",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/91-16oz-iced-lemonade.webp"
+    },
+    {
+     "name": "16oz Iced Honey Lemon Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/92-16oz-iced-honey-lemon-tea.webp"
+    },
+    {
+     "name": "16oz Iced Honey Lavender Matcha Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/93-16oz-iced-honey-lavender-matcha-latte.webp"
+    }
+   ]
+  },
+  {
+   "title": "Tea (iced)",
+   "items": [
+    {
+     "name": "16oz Iced Chocolate",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/95-16oz-iced-chocolate.webp"
+    },
+    {
+     "name": "12oz Honey Lemon Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/100-12oz-honey-lemon-tea.webp"
+    },
+    {
+     "name": "12oz Earl Grey Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/102-12oz-earl-grey-tea.webp"
+    },
+    {
+     "name": "12oz Hot Chocolate",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/103-12oz-hot-chocolate.webp"
+    },
+    {
+     "name": "12oz Honey Lavender Matcha Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/104-12oz-honey-lavender-matcha-latte.webp"
+    },
+    {
+     "name": "12oz Matcha Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/108-12oz-matcha-latte.webp"
+    },
+    {
+     "name": "16oz Iced Green Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/109-16oz-iced-green-tea.webp"
+    },
+    {
+     "name": "16oz Iced Black Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/tous_les_jours/110-16oz-iced-black-tea.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "About",
+  "body": "TOUS les JOURS, the ultimate Korean bakery experience. Indulge in our exquisite pastries, slices of bread, and signature drinks. Visit us now!"
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "official Tous les Jours US menu pages (names and photos; no prices)",
+    "url": "https://tljus.com/menus/teas-specialties"
+   },
+   {
+    "what": "official website",
+    "url": "https://tljus.com/"
+   }
+  ],
+  "missing": [
+   "item prices",
+   "heading font Gillsans Condensed (proprietary): no file shipped, stand-in Oswald",
+   "nav entries with no screen, hidden: REWARDS, FRANCHISE, PRESS, LOCATIONS",
+   "locations list (locations is empty by convention)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "MENU",
+   "go": "menu"
+  },
+  {
+   "label": "REWARDS",
+   "go": "rewards"
+  },
+  {
+   "label": "FRANCHISE",
+   "go": "franchise"
+  },
+  {
+   "label": "PRESS",
+   "go": "press"
+  },
+  {
+   "label": "LOCATIONS",
+   "go": "locations"
+  },
+  {
+   "label": "ORDER ONLINE",
+   "go": "menu"
+  }
+ ]
+}

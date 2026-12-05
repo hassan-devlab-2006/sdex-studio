@@ -1,0 +1,900 @@
+{
+  "id": "pf_changs",
+  "domain": "restaurants",
+  "name": "P.F. Chang's",
+  "country": "US",
+  "site": "https://www.pfchangs.com/",
+  "blurb": "P.F. Chang's: American-Chinese bistro - lettuce wraps, Mongolian beef and wok-fired entrees.",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names and photos come from the official menu at pfchangs.com/menu, loaded 1 Dec 2026. Prices vary by location; pfchangs.com publishes none, so none are shown.",
+  "theme": {
+    "bg": "#faf6ee",
+    "ink": "#2a2a29",
+    "mute": "#6a645a",
+    "line": "#e7dfcc",
+    "card": "#ffffff",
+    "accent": "#a6262f",
+    "accentFg": "#ffffff",
+    "navBg": "#353735",
+    "navInk": "#ffffff",
+    "heroBg": "#a6262f",
+    "heroInk": "#ffffff",
+    "radius": "10px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "'Avenir Next Condensed', Oswald, Roboto, Arial, sans-serif",
+    "headFont": "'Winsel Variable', Georgia, serif",
+    "headWeight": "400"
+  },
+  "logo": {
+    "text": "P.F. CHANG'S",
+    "image": "/brandlogos/pf_changs.png"
+  },
+  "hero": {
+    "headline": "Handcrafted Food",
+    "sub": "Bold Asian flavors, wok-fired classics, and legendary dishes like Chicken Lettuce Wraps, Mongolian Beef and Chang's Spicy Chicken",
+    "cta": "Order now",
+    "cta2": "See the menu",
+    "image": "/brandimg/pf_changs/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "Main Entrees",
+      "items": [
+        {
+          "name": "Oolong Chilean Sea Bass",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/000.webp",
+          "v": false
+        },
+        {
+          "name": "Black Pepper Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/001.webp",
+          "v": false
+        },
+        {
+          "name": "Beef With Broccoli",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/002.webp",
+          "v": false
+        },
+        {
+          "name": "Pepper Steak",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/003.webp",
+          "v": false
+        },
+        {
+          "name": "Black Pepper Filet",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/004.webp",
+          "v": false
+        },
+        {
+          "name": "Teriyaki Beef",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/005.webp",
+          "v": false
+        },
+        {
+          "name": "Kung Pao Beef",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/006.webp",
+          "v": false
+        },
+        {
+          "name": "Salt & Pepper Prawns",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/007.webp",
+          "v": false
+        },
+        {
+          "name": "Mongolian Beef",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/008.webp",
+          "v": false
+        },
+        {
+          "name": "Sesame Beef",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/009.webp",
+          "v": false
+        },
+        {
+          "name": "Chang's Spicy Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/010.webp",
+          "v": false
+        },
+        {
+          "name": "Kung Pao Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/011.webp",
+          "v": false
+        },
+        {
+          "name": "Crispy Honey Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/012.webp",
+          "v": false
+        },
+        {
+          "name": "Sesame Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/013.webp",
+          "v": false
+        },
+        {
+          "name": "Orange Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/014.webp",
+          "v": false
+        },
+        {
+          "name": "Teriyaki Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/015.webp",
+          "v": false
+        },
+        {
+          "name": "Sweet & Sour Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/016.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken With Broccoli",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/017.webp",
+          "v": false
+        },
+        {
+          "name": "Crispy Honey Shrimp",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/018.webp",
+          "v": false
+        },
+        {
+          "name": "Firecracker Shrimp",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/019.webp",
+          "v": false
+        },
+        {
+          "name": "Miso Glazed Salmon*",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/020.webp",
+          "v": false
+        },
+        {
+          "name": "Buddha's Feast | Stir-Fried",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/021.webp",
+          "v": false
+        },
+        {
+          "name": "Mongolian Tofu",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/022.webp",
+          "v": false
+        },
+        {
+          "name": "Ma Po Tofu",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/023.webp",
+          "v": false
+        },
+        {
+          "name": "Mongolian Trio",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/024.webp",
+          "v": false
+        },
+        {
+          "name": "Teriyaki Trio",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/025.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "House Specials",
+      "items": [
+        {
+          "name": "Chicken with Broccoli",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/026.webp",
+          "v": false
+        },
+        {
+          "name": "Korean Sesame Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/027.webp",
+          "v": false
+        },
+        {
+          "name": "Mongolian Tofu",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/028.webp",
+          "v": false
+        },
+        {
+          "name": "Hong Kong Beef",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/029.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Appetizers",
+      "items": [
+        {
+          "name": "Spicy Tuna Crispy Rice",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/030.webp",
+          "v": false
+        },
+        {
+          "name": "Japanese Wok-Fired Calamari",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/031.webp",
+          "v": false
+        },
+        {
+          "name": "Pork Belly Bao Buns",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/032.webp",
+          "v": false
+        },
+        {
+          "name": "Veggie Spring Rolls",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/033.webp",
+          "v": false
+        },
+        {
+          "name": "Chang's Lettuce Wraps",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/034.webp",
+          "v": false
+        },
+        {
+          "name": "Edamame",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/035.webp",
+          "v": false
+        },
+        {
+          "name": "Crispy Green Beans",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/036.webp",
+          "v": false
+        },
+        {
+          "name": "Dynamite Shrimp",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/037.webp",
+          "v": false
+        },
+        {
+          "name": "Pork Egg Rolls",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/038.webp",
+          "v": false
+        },
+        {
+          "name": "Pork Dumplings",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/039.webp",
+          "v": false
+        },
+        {
+          "name": "Shrimp Dumplings",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/040.webp",
+          "v": false
+        },
+        {
+          "name": "Crab Wontons",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/041.webp",
+          "v": false
+        },
+        {
+          "name": "BBQ Pork Spare Ribs",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/042.webp",
+          "v": false
+        },
+        {
+          "name": "Northern-Style Pork Spare Ribs",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/043.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Soups & Salads",
+      "items": [
+        {
+          "name": "Mandarin Crunch Salad",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/044.webp",
+          "v": false
+        },
+        {
+          "name": "Egg Drop Soup",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/045.webp",
+          "v": false
+        },
+        {
+          "name": "Wonton Soup",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/046.webp",
+          "v": false
+        },
+        {
+          "name": "Hot & Sour Soup",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/047.webp",
+          "v": false
+        },
+        {
+          "name": "Asian Caesar Salad*",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/048.webp",
+          "v": false
+        },
+        {
+          "name": "Thai Peanut Salad",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/049.webp",
+          "v": false
+        },
+        {
+          "name": "House Salad",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/050.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Sushi",
+      "items": [
+        {
+          "name": "Tiger Roll",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/051.webp",
+          "v": false
+        },
+        {
+          "name": "Japanese Philly Roll",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/052.webp",
+          "v": false
+        },
+        {
+          "name": "Spicy Tuna Roll",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/053.webp",
+          "v": false
+        },
+        {
+          "name": "Kung Pao Dragon Roll",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/054.webp",
+          "v": false
+        },
+        {
+          "name": "Shrimp Tempura Roll",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/055.webp",
+          "v": false
+        },
+        {
+          "name": "Dynamite Roll",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/056.webp",
+          "v": false
+        },
+        {
+          "name": "California Roll",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/057.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Noodles & Rice",
+      "items": [
+        {
+          "name": "Lobster & Prawn Fried Rice",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/058.webp",
+          "v": false
+        },
+        {
+          "name": "Longlife Noodles & Prawns",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/059.webp",
+          "v": false
+        },
+        {
+          "name": "Signature Lo Mein",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/060.webp",
+          "v": false
+        },
+        {
+          "name": "Fried Rice",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/061.webp",
+          "v": false
+        },
+        {
+          "name": "Pad Thai",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/062.webp",
+          "v": false
+        },
+        {
+          "name": "Singapore Street Noodles",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/063.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Shareable Sides",
+      "items": [
+        {
+          "name": "Garlic Noodles",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/064.webp",
+          "v": false
+        },
+        {
+          "name": "Kung Pao Brussels Sprouts",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/065.webp",
+          "v": false
+        },
+        {
+          "name": "Chili-Garlic Green Beans",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/066.webp",
+          "v": false
+        },
+        {
+          "name": "Cold Cucumber Salad",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/067.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Chef's Feast",
+      "items": [
+        {
+          "name": "Chef's Feast for 2",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/068.webp",
+          "v": false
+        },
+        {
+          "name": "Chef's Feast for 4",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/069.webp",
+          "v": false
+        },
+        {
+          "name": "Chef's Feast for 6",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/070.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Lunch Specials",
+      "items": [
+        {
+          "name": "Kung Pao Chicken Lunch Special",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/071.webp",
+          "v": false
+        },
+        {
+          "name": "Lunch Soup & Salad",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/072.webp",
+          "v": false
+        },
+        {
+          "name": "Mongolian Beef Lunch Special",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/073.webp",
+          "v": false
+        },
+        {
+          "name": "Beef with Broccoli Lunch Special",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/074.webp",
+          "v": false
+        },
+        {
+          "name": "Teriyaki Beef Lunch Special",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/075.webp",
+          "v": false
+        },
+        {
+          "name": "Chang's Spicy Chicken Lunch Special",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/076.webp",
+          "v": false
+        },
+        {
+          "name": "Crispy Honey Chicken Lunch Special",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/077.webp",
+          "v": false
+        },
+        {
+          "name": "Sesame Chicken Lunch Special",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/078.webp",
+          "v": false
+        },
+        {
+          "name": "Orange Chicken Lunch Special",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/079.webp",
+          "v": false
+        },
+        {
+          "name": "Teriyaki Chicken Lunch Special",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/080.webp",
+          "v": false
+        },
+        {
+          "name": "Firecracker Shrimp Lunch Special",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/081.webp",
+          "v": false
+        },
+        {
+          "name": "Miso Glazed Salmon Lunch Special",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/082.webp",
+          "v": false
+        },
+        {
+          "name": "Mongolian Tofu Lunch Special",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/083.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Dessert",
+      "items": [
+        {
+          "name": "Dessert Flight",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/084.webp",
+          "v": false
+        },
+        {
+          "name": "Butter Cake",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/085.webp",
+          "v": false
+        },
+        {
+          "name": "Chocolate Soufflé",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/086.webp",
+          "v": false
+        },
+        {
+          "name": "New York-Style Cheesecake",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/087.webp",
+          "v": false
+        },
+        {
+          "name": "The Great Wall of Chocolate©",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/088.webp",
+          "v": false
+        },
+        {
+          "name": "Banana Spring Rolls",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/089.webp",
+          "v": false
+        },
+        {
+          "name": "Key Lime Pie",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/090.webp",
+          "v": false
+        },
+        {
+          "name": "Red Velvet Cake",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/091.webp",
+          "v": false
+        },
+        {
+          "name": "Chocolate Peanut Butter Cream Pie",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/092.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Kids",
+      "items": [
+        {
+          "name": "Kids Sweet and Sour Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/093.webp",
+          "v": false
+        },
+        {
+          "name": "Kids Lo Mein",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/094.webp",
+          "v": false
+        },
+        {
+          "name": "Kids Teriyaki Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/095.webp",
+          "v": false
+        },
+        {
+          "name": "Gluten-Free Kids Fried Rice",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/096.webp",
+          "v": false
+        },
+        {
+          "name": "Kids Honey Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/097.webp",
+          "v": false
+        },
+        {
+          "name": "Kids Teriyaki Beef",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/098.webp",
+          "v": false
+        },
+        {
+          "name": "Kids Orange Chicken",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/099.webp",
+          "v": false
+        },
+        {
+          "name": "Baby Buddhas Feast Stir Fried",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/100.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Seasonal Specials",
+      "items": [
+        {
+          "name": "Fire-Roasted Crispy Duck",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/101.webp",
+          "v": false
+        },
+        {
+          "name": "Dashi Risotto with Seared Hokkaido Scallops",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/102.webp",
+          "v": false
+        },
+        {
+          "name": "King Crab Gyoza",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/103.webp",
+          "v": false
+        },
+        {
+          "name": "Honey Sesame Creme Brulee",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/104.webp",
+          "v": false
+        },
+        {
+          "name": "Duck Wings",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/105.webp",
+          "v": false
+        },
+        {
+          "name": "Wagyu Eggroll",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/106.webp",
+          "v": false
+        },
+        {
+          "name": "Duck Fried Rice",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/pf_changs/107.webp",
+          "v": false
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "name": "US locations",
+      "address": "Bistros across the US",
+      "hours": "See pfchangs.com for local hours"
+    }
+  ],
+  "about": {
+    "title": "Our story",
+    "body": "P.F. Chang's is an American-Chinese bistro chain known for its wok-fired dishes and chicken lettuce wraps."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "item names and photos",
+        "url": "https://www.pfchangs.com/menu"
+      },
+      {
+        "what": "official site",
+        "url": "https://www.pfchangs.com/"
+      },
+      {
+        "what": "colours, from computed styles on the live homepage",
+        "url": "https://www.pfchangs.com/"
+      },
+      {
+        "what": "fonts: Avenir Next Condensed (headings), referenced in the live homepage",
+        "url": "https://www.pfchangs.com/"
+      },
+      {
+        "what": "hero sub: the homepage og:description / meta description",
+        "url": "https://www.pfchangs.com/"
+      }
+    ],
+    "missing": [
+      "official prices",
+      "descriptions",
+      "\"Avenir Next Condensed\" body face and \"Winsel Variable\" display face (both commercial, served from pfchangs.com) - not shipped; Oswald (OFL) shipped as the condensed fallback and Georgia as the display fallback; the brand faces are named first in the stacks"
+    ]
+  }
+}

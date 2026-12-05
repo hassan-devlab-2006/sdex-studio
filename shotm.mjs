@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import pptr from 'puppeteer-core';
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+const url=fs.readFileSync('/tmp/m_url.txt','utf8').trim();
+const b=await pptr.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:390,height:844,isMobile:true,deviceScaleFactor:2});
+await p.goto(url,{waitUntil:'networkidle2'}); await sleep(1200);
+console.log(JSON.stringify(await p.evaluate(()=>({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,h:document.body.scrollHeight}))));
+await p.screenshot({path:'/downloads/marlin-mobile.png',fullPage:true});
+await b.close();

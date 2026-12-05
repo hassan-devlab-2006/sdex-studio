@@ -1,0 +1,241 @@
+{
+ "id": "todoist",
+ "family": "saas",
+ "domain": "productivity",
+ "kind": "projects",
+ "name": "Todoist",
+ "country": "United States",
+ "site": "https://www.todoist.com",
+ "blurb": "Todoist is the world's favorite task manager and to-do list app.",
+ "verified": "yes",
+ "note": "Text, plans and template names from todoist.com, todoist.com/pricing, todoist.com/templates (rendered pages). Yearly-billed prices as the pricing page shows them by default. Template cards have no photos on the site.",
+ "theme": {
+  "bg": "#fdfcfb",
+  "ink": "#25221e",
+  "mute": "#6b645d",
+  "line": "#ebe7e2",
+  "card": "#fcfaf8",
+  "accent": "#db4c3f",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#25221e",
+  "heroBg": "#fffaf5",
+  "heroInk": "#25221e",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Graphik, Inter, system-ui, sans-serif",
+  "headFont": "Graphik, Inter, system-ui, sans-serif",
+  "headWeight": "600"
+ },
+ "logo": {
+  "text": "Todoist",
+  "image": "/brandlogos/todoist.svg"
+ },
+ "nav": [
+  {
+   "label": "Pricing",
+   "go": "pricing"
+  }
+ ],
+ "hero": {
+  "headline": "Clarity, finally.",
+  "sub": "Join 50+ million professionals who simplify work and life with the world's #1 to-do list app.",
+  "cta": "Start for free",
+  "cta2": "Learn more about teams",
+  "image": "/brandimg/todoist/hero.webp"
+ },
+ "library": {
+  "label": "Templates",
+  "singular": "template",
+  "useLabel": "Use template",
+  "intro": "No need to create projects or setups from scratch when we have 50+ templates made for you."
+ },
+ "features": [
+  {
+   "title": "Capture tasks at the speed of thought",
+   "body": "We've spent over a decade refining Todoist to be an extension of your mind. Capture and organize tasks instantly using easy-flowing, natural language.",
+   "v": true
+  },
+  {
+   "title": "Stay organized and focused",
+   "body": "Achieve mental clarity by sorting tasks into Today, Upcoming, or using custom filters. See only what you need, when you need it.",
+   "v": true
+  },
+  {
+   "title": "Simplify your planning",
+   "body": "Make the most of your time. Schedule due dates, visualize your week in calendar view, and set recurring tasks with ease.",
+   "v": true
+  },
+  {
+   "title": "A home for your team's tasks",
+   "body": "Give your team a shared space to collaborate and stay on top of it all, alongside but separate from your personal tasks and projects.",
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "name": "Beginner",
+   "price": "$0",
+   "per": "",
+   "blurb": "Start organizing your life for free",
+   "feats": [
+    "5 personal projects",
+    "Quick Add",
+    "Task reminders",
+    "Flexible list & board layouts",
+    "3 filter views",
+    "1 week reporting history"
+   ],
+   "cta": "Get started",
+   "v": true
+  },
+  {
+   "name": "Pro",
+   "price": "$5",
+   "per": "per month, $60 billed yearly",
+   "blurb": "Organize your work and life",
+   "feats": [
+    "300 personal projects",
+    "Calendar layout",
+    "Table layout",
+    "Task duration",
+    "Custom task reminders",
+    "150 filter views",
+    "Full reporting history",
+    "Deadlines"
+   ],
+   "cta": "Create a free account",
+   "v": true
+  },
+  {
+   "name": "Business",
+   "price": "$8",
+   "per": "per user/month, $96 billed yearly",
+   "blurb": "Manage your teamwork, too",
+   "feats": [
+    "Up to 500 team projects",
+    "Granular team activity reports",
+    "Advanced project insights",
+    "Shared templates",
+    "1,000 team members & guests",
+    "Team roles & permissions",
+    "Centralized team billing"
+   ],
+   "cta": "Create a free account",
+   "v": true
+  }
+ ],
+ "categories": [
+  {
+   "title": "Work",
+   "items": [
+    {
+     "name": "Accounting Tasks",
+     "desc": "Create a system to keep your books, receipts, and invoices organized.",
+     "v": true
+    },
+    {
+     "name": "Business Travel Packing",
+     "desc": "Never forget your laptop charger, lucky shoes, or passport again.",
+     "v": true
+    },
+    {
+     "name": "Client Management",
+     "desc": "Organize your work with clients from the smallest to largest details.",
+     "v": true
+    },
+    {
+     "name": "Deep Work",
+     "desc": "Practice prioritizing focus and eliminating distraction with this template.",
+     "v": true
+    },
+    {
+     "name": "Meeting Agenda",
+     "desc": "Waste less time in meetings, ensuring they're efficient and action-oriented.",
+     "v": true
+    },
+    {
+     "name": "Project Tracker",
+     "desc": "A central, organized place to keep track of every step in your project, from organizing your ideas to measuring results.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Personal",
+   "items": [
+    {
+     "name": "Travel Checklist",
+     "desc": "Everything you can think of: what to pack and things to do before, during, and after the trip.",
+     "v": true
+    },
+    {
+     "name": "Grocery List",
+     "desc": "Keep your grocery list wherever you go by adding it all to your Todoist.",
+     "v": true
+    },
+    {
+     "name": "Goal Tracker",
+     "desc": "Build a system that connects your high-level goals to your daily actions.",
+     "v": true
+    },
+    {
+     "name": "Meal Planning",
+     "desc": "Use this template and take the stress out of meal planning and cooking.",
+     "v": true
+    },
+    {
+     "name": "Weekly Review",
+     "desc": "Start reviewing your tasks every week with this GTD-friendly checklist.",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "resources": [],
+ "faq": [],
+ "about": {
+  "title": "A task manager you can trust for life",
+  "body": "We've been building Todoist for years. Rest assured that we'll never sell out to the highest bidder. 30+ million app downloads, 2+ billion tasks completed, 160+ countries worldwide, 1+ million Pro users."
+ },
+ "signup": {
+  "title": "Start for free",
+  "cta": "Start for free"
+ },
+ "sections": [
+  "features",
+  "library",
+  "cta"
+ ],
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://www.todoist.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://www.todoist.com/pricing"
+   },
+   {
+    "what": "templates",
+    "url": "https://www.todoist.com/templates"
+   },
+   {
+    "what": "logo",
+    "url": "inline header SVG of https://www.todoist.com/ (official wordmark)"
+   },
+   {
+    "what": "style",
+    "url": "https://www.todoist.com/ computed styles: text #25221e, page bg oklch(0.9945 0.0017 67.8), button oklch(0.6147 0.1986 30.12) = #db4c3f, 8px radius"
+   }
+  ],
+  "missing": [
+   "template photos (site shows none)",
+   "font: Graphik is commercial: no file shipped, Inter (OFL, public/brandfonts/todoist/inter-latin-var.woff2) is the closest open match.",
+   "nav Individual, Business, Integrations & AI, Resources: the site has these pages but this library has no matching screen, so the labels are hidden"
+  ]
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "id": "montaditos_100",
+ "domain": "restaurants",
+ "name": "100 Montaditos",
+ "country": "ES",
+ "site": "https://www.100montaditos.com/",
+ "blurb": "100 Montaditos: Spanish chain famous for 100 varieties of mini baguette sandwiches.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Categories and item types from the official carta page (spain.100montaditos.com/carta, loaded 1 Dec 2026): montaditos (de la casa, dulce, supermontys), Monty Ruedas, ensaladas, aperitivos, raciones, bebidas. No prices shown on that page. Logo from Wikimedia Commons; green #074929 seen in the site CSS.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#074929",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#e9f2ec",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": true,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "100 MONTADITOS",
+  "image": "/brandlogos/montaditos_100.jpg"
+ },
+ "hero": {
+  "headline": "100 montaditos, donde siempre",
+  "sub": "Mini baguette sandwiches, raciones and Monty Ruedas.",
+  "cta": "Order now",
+  "cta2": "Find a restaurant",
+  "image": "/brandimg/montaditos_100/01-montadito-de-la-casa.webp"
+ },
+ "categories": [
+  {
+   "title": "From the official carta",
+   "items": [
+    {
+     "name": "Montadito de la casa",
+     "price": "",
+     "desc": "The house montadito (pictured on the carta page).",
+     "v": false,
+     "image": "/brandimg/montaditos_100/01-montadito-de-la-casa.webp"
+    },
+    {
+     "name": "Montadito dulce",
+     "price": "",
+     "desc": "Sweet montadito.",
+     "v": false
+    },
+    {
+     "name": "Supermontys",
+     "price": "",
+     "desc": "The larger montadito line.",
+     "v": false
+    },
+    {
+     "name": "Monty Ruedas",
+     "price": "",
+     "desc": "Monty wheel platters.",
+     "v": false,
+     "image": "/brandimg/montaditos_100/04-monty-ruedas.webp"
+    },
+    {
+     "name": "Raciones",
+     "price": "",
+     "desc": "Sharing portions.",
+     "v": false
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Spain locations",
+   "address": "Restaurants across Spain and abroad",
+   "hours": "See 100montaditos.com for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "100 Montaditos is a Spanish restaurant chain built around 100 varieties of montadito mini sandwiches."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu categories and item types (official carta)",
+    "url": "https://spain.100montaditos.com/carta/"
+   },
+   {
+    "what": "logo (Wikimedia Commons)",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo_100_montaditos.jpg"
+   },
+   {
+    "what": "accent colour (site CSS)",
+    "url": "https://www.100montaditos.com/"
+   }
+  ],
+  "missing": [
+   "individual montadito list and prices (not on carta page)",
+   "full location list"
+  ]
+ }
+}

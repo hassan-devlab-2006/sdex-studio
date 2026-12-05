@@ -1,0 +1,377 @@
+{
+ "id": "airtable",
+ "family": "saas",
+ "domain": "productivity",
+ "kind": "projects",
+ "name": "Airtable",
+ "country": "United States",
+ "site": "https://www.airtable.com",
+ "blurb": "Build AI-powered workflows that unify data, maximize collaboration, and set your teams up for long-term success. No code required.",
+ "verified": "yes",
+ "note": "Text, plans and templates from airtable.com, airtable.com/pricing and airtable.com/templates (rendered pages). Prices are the annual-billing prices the page shows by default. robots.txt allows these paths. Colours and font from computed styles of the home page.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#181d26",
+  "mute": "#333840",
+  "line": "#e0e2e6",
+  "card": "#f8fafc",
+  "accent": "#181d26",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#181d26",
+  "heroBg": "#ffffff",
+  "heroInk": "#181d26",
+  "radius": "12px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Archivo, system-ui, sans-serif",
+  "headFont": "Archivo, system-ui, sans-serif",
+  "headWeight": "500"
+ },
+ "logo": {
+  "text": "Airtable",
+  "image": "/brandlogos/airtable.svg"
+ },
+ "nav": [
+  {
+   "label": "Platform",
+   "go": "product"
+  },
+  {
+   "label": "Resources",
+   "go": "resources"
+  },
+  {
+   "label": "Pricing",
+   "go": "pricing"
+  }
+ ],
+ "chrome": {
+  "primary": "Sign up for free"
+ },
+ "hero": {
+  "headline": "All your teams, all their workflows—connected in one workspace",
+  "sub": "Build AI-powered workflows that unify data, maximize collaboration, and set your teams up for long-term success. No code required.",
+  "cta": "Get started for free",
+  "cta2": "Book demo"
+ },
+ "library": {
+  "label": "Templates",
+  "singular": "template",
+  "useLabel": "Use template",
+  "intro": "Ready-to-use apps that are fully customizable."
+ },
+ "features": [
+  {
+   "title": "Production apps at prototype speed",
+   "body": "Streamline your team's critical data through conversational building. Generate apps with Airtable's best-in-class no-code components—no technical expertise required.",
+   "image": "/brandimg/airtable/feat-0.webp",
+   "v": true
+  },
+  {
+   "title": "Don't just ask AI. Deploy it.",
+   "body": "Embed intelligence into every workflow—Airtable agents think dynamically across thousands of records and orchestrate actions across your entire operation.",
+   "v": true,
+   "image": "/brandimg/airtable/feat-1.gif"
+  },
+  {
+   "title": "Say hello to Omni",
+   "body": "Use it to build any enterprise-grade applications with your data. The possibilities are endless.",
+   "v": true
+  },
+  {
+   "title": "The power of AI with the industrial-grade platform your business demands",
+   "body": "Scalable infrastructure, flexible administration, and security and compliance: ISO, HIPAA, SOC 2.",
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "name": "Free",
+   "price": "$0",
+   "per": "",
+   "blurb": "For individuals or very small teams just getting started with Airtable",
+   "feats": [
+    "500 AI credits per editor each month",
+    "Unlimited bases",
+    "1,000 records per base",
+    "Up to 5 editors",
+    "1 GB of attachments per base",
+    "100 automation runs",
+    "Interface Designer"
+   ],
+   "cta": "Try for free",
+   "v": true
+  },
+  {
+   "name": "Team",
+   "price": "$20",
+   "per": "USD per seat/month billed annually",
+   "blurb": "For teams building apps to collaborate on shared workflows",
+   "feats": [
+    "15,000 AI credits per paid user each month",
+    "50,000 records per base",
+    "25,000 automation runs",
+    "20 GB of attachments per base",
+    "Standard sync integrations",
+    "Extensions",
+    "Gantt and timeline view",
+    "Expanded color, formatting, and calendar options"
+   ],
+   "cta": "Try for free",
+   "badge": "Most popular",
+   "v": true
+  },
+  {
+   "name": "Business",
+   "price": "$45",
+   "per": "USD per seat/month billed annually",
+   "blurb": "For teams and departments who need advanced features and basic administration",
+   "feats": [
+    "20,000 AI credits per paid user each month",
+    "125,000 records per base",
+    "100,000 automation runs",
+    "100 GB of attachments per base",
+    "Premium sync integrations",
+    "Verified data",
+    "Two-way sync",
+    "Admin panel",
+    "SAML-based single sign-on",
+    "App Sandbox",
+    "Roadmap view and Exec Summary cards",
+    "AI Admin controls"
+   ],
+   "cta": "Purchase now",
+   "v": true
+  },
+  {
+   "name": "Enterprise Scale",
+   "price": "",
+   "per": "Custom pricing",
+   "blurb": "For organizations looking to build scalable, flexible apps with powerful governance and administration",
+   "feats": [
+    "25,000 AI credits per paid user each month at list price",
+    "500,000 records per base",
+    "500,000 automation runs",
+    "1,000 GB of attachments per base",
+    "Enterprise Scale Integrations",
+    "App Library",
+    "HyperDB",
+    "Enterprise Hub",
+    "Enhanced security and admin controls",
+    "Enterprise API",
+    "Extension and integration management",
+    "Audit logs and DLP",
+    "AI Admin controls"
+   ],
+   "cta": "Contact Sales",
+   "v": true
+  }
+ ],
+ "categories": [
+  {
+   "title": "Project Management templates",
+   "items": [
+    {
+     "name": "Project tracker template",
+     "desc": "Projects move fast—and priorities shift just as quickly.",
+     "v": true,
+     "image": "/brandimg/airtable/01-project-tracker-template.webp"
+    },
+    {
+     "name": "Resource planning template",
+     "desc": "Resource planning in Excel can only take you so far. Airtable’s resource management template uses built-in AI to help you assign the right resources, automate",
+     "v": true,
+     "image": "/brandimg/airtable/02-resource-planning-template.webp"
+    },
+    {
+     "name": "Objectives and key results (OKR) template",
+     "desc": "Use this OKR template to turn high-level goals into measurable, trackable outcomes.",
+     "v": true,
+     "image": "/brandimg/airtable/03-objectives-and-key-results-okr-template.webp"
+    },
+    {
+     "name": "Event planning template",
+     "desc": "Planning an upcoming event? It’s a whirlwind of budgets, speakers, vendors, timelines, and last-minute changes.",
+     "v": true,
+     "image": "/brandimg/airtable/04-event-planning-template.webp"
+    },
+    {
+     "name": "Marketing team resource allocation template",
+     "desc": "Marketing teams often work on several campaigns at once and must manage multiple priorities with limited resources.",
+     "v": true,
+     "image": "/brandimg/airtable/05-marketing-team-resource-allocation-templ.webp"
+    }
+   ]
+  },
+  {
+   "title": "Sales & CRM templates",
+   "items": [
+    {
+     "name": "Sales CRM template",
+     "desc": "Kickstart your sales process with our simple CRM template. Track sales activity, optimize workflows, and close more deals—faster.",
+     "v": true,
+     "image": "/brandimg/airtable/06-sales-crm-template.webp"
+    },
+    {
+     "name": "Competitive analysis template",
+     "desc": "In a market moving at AI speed, stale research can cost you. Airtable’s AI-powered competitive analysis template keeps your intel fresh and actionable.",
+     "v": true,
+     "image": "/brandimg/airtable/07-competitive-analysis-template.webp"
+    },
+    {
+     "name": "Sales meeting template",
+     "desc": "Make every sales meeting count with a clear, structured agenda.",
+     "v": true,
+     "image": "/brandimg/airtable/08-sales-meeting-template.webp"
+    },
+    {
+     "name": "Sales pipeline template",
+     "desc": "When it comes to hitting sales goals, understanding your leads is half the battle.",
+     "v": true,
+     "image": "/brandimg/airtable/09-sales-pipeline-template.webp"
+    },
+    {
+     "name": "Simple sales CRM template",
+     "desc": "This simple sales CRM is a lightweight version of our full CRM template.",
+     "v": true,
+     "image": "/brandimg/airtable/10-simple-sales-crm-template.webp"
+    },
+    {
+     "name": "Business development CRM template",
+     "desc": "Form new strategic partnerships and deepen relationships with existing partners with this adaptable non-traditional CRM.",
+     "v": true,
+     "image": "/brandimg/airtable/11-business-development-crm-template.webp"
+    }
+   ]
+  },
+  {
+   "title": "Finance & Legal templates",
+   "items": [
+    {
+     "name": "Legal case tracking and billing template",
+     "desc": "With this template, you can stay on top of your cases, clients, and billing, no matter what's thrown at you. Try the template",
+     "v": true,
+     "image": "/brandimg/airtable/12-legal-case-tracking-and-billing-template.webp"
+    },
+    {
+     "name": "Compliance tracking template",
+     "desc": "Staying on top of regulatory compliance means managing dozens of moving parts at once, audits, certifications, corrective actions, risk assessments, training",
+     "v": true,
+     "image": "/brandimg/airtable/13-compliance-tracking-template.webp"
+    },
+    {
+     "name": "Legal matter management template",
+     "desc": "Matter management made simple and beautiful. Setup proper client intake and screening. Find documents whenever you need them.",
+     "v": true,
+     "image": "/brandimg/airtable/14-legal-matter-management-template.webp"
+    },
+    {
+     "name": "Expense tracker template",
+     "desc": "Every finance team knows the story: departmental budgets look solid on paper until you dig into the actual spending.",
+     "v": true,
+     "image": "/brandimg/airtable/15-expense-tracker-template.webp"
+    }
+   ]
+  },
+  {
+   "title": "Design & UX templates",
+   "items": [
+    {
+     "name": "UX research plan template",
+     "desc": "User research is critical to helping teams build products, understand their audience, and create solutions that actually solve customers’ needs.",
+     "v": true,
+     "image": "/brandimg/airtable/16-ux-research-plan-template.webp"
+    },
+    {
+     "name": "Social media planner template",
+     "desc": "Managing social media today means juggling dozens of moving parts—multiple platforms, ever-changing algorithms, tight",
+     "v": true,
+     "image": "/brandimg/airtable/17-social-media-planner-template.webp"
+    },
+    {
+     "name": "Product planning template",
+     "desc": "Customer stories? Sprints? Epics? If hearing those words gets you excited for rapid product development, then this is the template for you.",
+     "v": true,
+     "image": "/brandimg/airtable/18-product-planning-template.webp"
+    },
+    {
+     "name": "Bug tracker template",
+     "desc": "Great software needs to work well. But with every new feature, functionality tweak, design update, and push to prod, you run the risk of bugs appearing.",
+     "v": true,
+     "image": "/brandimg/airtable/19-bug-tracker-template.webp"
+    },
+    {
+     "name": "Instructional design management template",
+     "desc": "Built for instructional designers and training project managers, this template helps you manage the employee training development process, collaborate",
+     "v": true,
+     "image": "/brandimg/airtable/20-instructional-design-management-template.webp"
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "title": "Builders & Breakthroughs",
+   "body": "Hear from top product leaders as they share the pivotal insights and decisions behind building great products—hosted by Airtable CEO Howie Liu."
+  },
+  {
+   "title": "The 2026 AI guide for marketers",
+   "body": "Learn how to prep your marketing organization for AI integration and layer Airtable across your most critical marketing workflows."
+  },
+  {
+   "title": "In action: Airtable ProductCentral",
+   "body": "See how Airtable ProductCentral delivers a complete view of product investments at every altitude, infusing AI at each step of the product development process."
+  }
+ ],
+ "faq": [],
+ "about": {
+  "title": "Start building with Airtable",
+  "body": "Teams at over 500,000 forward-thinking organizations use Airtable every day. Join them."
+ },
+ "signup": {
+  "title": "Get started for free",
+  "cta": "Get started for free"
+ },
+ "sections": [
+  "features",
+  "library",
+  "resources",
+  "cta"
+ ],
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://www.airtable.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://www.airtable.com/pricing"
+   },
+   {
+    "what": "templates",
+    "url": "https://www.airtable.com/templates"
+   },
+   {
+    "what": "logo",
+    "url": "https://www.airtable.com/"
+   },
+   {
+    "what": "style",
+    "url": "https://www.airtable.com/ computed styles: ink #181d26, body #333840, buttons #181d26 white text 12px radius, font Archivo (open, Google Fonts)"
+   },
+   {
+    "what": "cover images",
+    "url": "https://www.airtable.com/templates"
+   }
+  ],
+  "missing": [
+   "font: Archivo (OFL) shipped as public/brandfonts/airtable/archivo-latin-var.woff2, the site's own family.",
+   "nav Solutions, Enterprise: no matching screen, labels hidden",
+   "hero image (site hero is text only)",
+   "image on the Omni card and the industrial-grade platform card (site shows none)"
+  ]
+ }
+}

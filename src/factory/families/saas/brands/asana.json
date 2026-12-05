@@ -1,0 +1,343 @@
+{
+ "id": "asana",
+ "family": "saas",
+ "domain": "productivity",
+ "kind": "projects",
+ "name": "Asana",
+ "country": "United States",
+ "site": "https://asana.com",
+ "blurb": "AI that understands your work, keeps projects moving, and gets smarter over time.",
+ "verified": "yes",
+ "note": "Text, plans and templates from asana.com, asana.com/pricing and asana.com/templates (rendered pages). Plan prices are the annual-billing prices the page shows. Template cards without a photo on the site stay text-only. robots.txt allows these paths.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#0d0d0d",
+  "mute": "#646f79",
+  "line": "#e8ecee",
+  "card": "#f9f8f7",
+  "accent": "#0d0d0d",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#646f79",
+  "heroBg": "#fff7f5",
+  "heroInk": "#0d0d0d",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split",
+  "btnRadius": "100px",
+  "fontFamily": "TWK Lausanne, Inter, system-ui, sans-serif",
+  "headFont": "TWK Lausanne, Inter, system-ui, sans-serif",
+  "headWeight": "300"
+ },
+ "logo": {
+  "text": "Asana",
+  "image": "/brandlogos/asana.svg"
+ },
+ "nav": [
+  {
+   "label": "Product",
+   "go": "product"
+  },
+  {
+   "label": "Pricing",
+   "go": "pricing"
+  }
+ ],
+ "hero": {
+  "headline": "Supercharge your teams with AI",
+  "sub": "AI that understands your work, keeps projects moving, and gets smarter over time",
+  "cta": "Get started",
+  "cta2": "View demo"
+ },
+ "library": {
+  "label": "Templates",
+  "singular": "template",
+  "useLabel": "Use template",
+  "intro": "Any team can plan and manage their projects more successfully starting with Asana templates."
+ },
+ "features": [
+  {
+   "title": "Asana Work Graph",
+   "body": "A neural network of everything your company is doing, every person, task, project, goal, and dependency connected, so humans and agents always know who is doing what, by when, and toward which goal.",
+   "image": "/brandimg/asana/feat-0.webp",
+   "v": true
+  },
+  {
+   "title": "Multiplayer",
+   "body": "Every workflow, app, and agent runs in a shared space where humans and agents act on the same plan, see the same context, and get smarter with every interaction.",
+   "image": "/brandimg/asana/feat-1.webp",
+   "v": true
+  },
+  {
+   "title": "Shared memory",
+   "body": "Shared memory means AI Teammates learn from the work itself. Every completed task, every piece of feedback, every preference gets carried forward.",
+   "image": "/brandimg/asana/feat-2.webp",
+   "v": true
+  },
+  {
+   "title": "Enterprise governance",
+   "body": "Every agent has an identity, scoped permissions, an audit trail, and cost constraints, with data access, approved actions, and spend all managed from the same console that governs human users.",
+   "image": "/brandimg/asana/feat-3.webp",
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "name": "Personal",
+   "price": "$0",
+   "per": "Free forever",
+   "blurb": "For one or two people managing personal projects.",
+   "feats": [
+    "2 users",
+    "Unlimited tasks and projects",
+    "List, board, and calendar views",
+    "Unlimited storage, 100MB max per file",
+    "Status updates",
+    "Time tracking with integrations",
+    "100+ free integrations"
+   ],
+   "cta": "Sign up",
+   "v": true
+  },
+  {
+   "name": "Starter",
+   "price": "$10.99",
+   "per": "Per user, per month billed annually",
+   "blurb": "For small teams and professionals that need to track their projects progress and hit deadlines.",
+   "feats": [
+    "AI Teammates and Asana Dash",
+    "AI Studio",
+    "No user seat limits",
+    "Timeline and Gantt views",
+    "Reporting dashboards",
+    "Unlimited automations",
+    "Forms",
+    "Custom templates",
+    "Custom fields",
+    "Unlimited free guests"
+   ],
+   "cta": "Sign up",
+   "v": true
+  },
+  {
+   "name": "Advanced",
+   "price": "$24.99",
+   "per": "Per user, per month billed annually",
+   "blurb": "For growing teams that turn goals into actionable projects, plan team capacity, and keep decisions moving.",
+   "feats": [
+    "AI Meetings",
+    "AI Teammates and Asana Dash",
+    "AI Studio",
+    "Unlimited portfolios",
+    "Goals",
+    "Resource management",
+    "Approvals and proofing",
+    "Tables",
+    "Forms branching & customization",
+    "Time tracking",
+    "Scaled security",
+    "Connect Salesforce, Tableau, PowerBI Support"
+   ],
+   "cta": "Sign up",
+   "v": true
+  },
+  {
+   "name": "Enterprise",
+   "price": "",
+   "per": "Contact sales for pricing",
+   "blurb": "For organizations that scale work across departments with security built in.",
+   "feats": [
+    "AI Meetings",
+    "AI Teammates and Asana Dash",
+    "AI Studio",
+    "SAML authentication",
+    "User provisioning (SCIM)",
+    "Universal resource management",
+    "Capacity planning",
+    "Service accounts",
+    "View-only licenses",
+    "Guest invitation permissions",
+    "Project admin controls"
+   ],
+   "cta": "Contact sales",
+   "v": true
+  }
+ ],
+ "categories": [
+  {
+   "title": "Featured AI workflow templates",
+   "items": [
+    {
+     "name": "Campaign management",
+     "desc": "Keep moving pieces on track, hit deadlines, and launch your best marketing campaign yet with this campaign management template.",
+     "v": true,
+     "image": "/brandimg/asana/01-campaign-management.webp"
+    },
+    {
+     "name": "Creative requests",
+     "desc": "From initial intake to final deliverables, keep your creative production process running smoothly with this creative request template.",
+     "v": true,
+     "image": "/brandimg/asana/02-creative-requests.webp"
+    },
+    {
+     "name": "Product launch",
+     "desc": "Plan and execute a new product launch from kickoff to post-launch. Track documents, creative assets, and other tasks with the product launch template.",
+     "v": true,
+     "image": "/brandimg/asana/03-product-launch.webp"
+    },
+    {
+     "name": "Work requests",
+     "desc": "Centralize, prioritize, and manage team requests so everyone stays aligned, focused, and meets deadlines.",
+     "v": true,
+     "image": "/brandimg/asana/04-work-requests.webp"
+    },
+    {
+     "name": "IT ticketing",
+     "desc": "Bugs, tickets, and requests are a lot to manage, and it's easy to get disorganized. Instead, track everything with our IT request template.",
+     "v": true,
+     "image": "/brandimg/asana/05-it-ticketing.webp"
+    },
+    {
+     "name": "Goal setting",
+     "desc": "Align every team to company objectives, with goals, owners, and progress tracked in one place so strategy never loses contact with daily work.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "More AI workflow templates",
+   "items": [
+    {
+     "name": "Event planning",
+     "desc": "Track all your event information in one place, from your budget and vendor information to upcoming tasks and day-of to-dos.",
+     "v": true,
+     "image": "/brandimg/asana/07-event-planning.webp"
+    },
+    {
+     "name": "Request tracking",
+     "desc": "Use a request-tracking workflow template to organize, prioritize, and manage incoming work across teams.",
+     "v": true,
+     "image": "/brandimg/asana/08-request-tracking.webp"
+    },
+    {
+     "name": "Kanban board",
+     "desc": "Visualize work by stage, assign ownership, and monitor progress across every active initiative so nothing stalls without visibility.",
+     "v": true,
+     "image": "/brandimg/asana/09-kanban-board.webp"
+    },
+    {
+     "name": "IT requests",
+     "desc": "Bugs, tickets, requests, it's a lot to manage. Instead, track everything with our IT request template.",
+     "v": true,
+     "image": "/brandimg/asana/10-it-requests.webp"
+    },
+    {
+     "name": "Customer feedback",
+     "desc": "Collect customer feedback in one place to finally figure out what they love and loathe.",
+     "v": true,
+     "image": "/brandimg/asana/11-customer-feedback.webp"
+    },
+    {
+     "name": "Creative asset feedback and approvals",
+     "desc": "What if you could share designs and manage reviews in one template? You'd get actionable feedback, faster approvals, and better work.",
+     "v": true
+    },
+    {
+     "name": "Web production template",
+     "desc": "Let our template help you coordinate a web production schedule, even if producers and web developers work out of different tools.",
+     "v": true
+    },
+    {
+     "name": "Marketing project plan",
+     "desc": "Our template guides you through project management best practices for marketing teams so you can get from strategy to tactics to results.",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Explore by team",
+   "items": [
+    {
+     "name": "Marketing",
+     "desc": "Manage your next campaign, build a content calendar, and more.",
+     "v": true
+    },
+    {
+     "name": "Operations and PMO",
+     "desc": "Create an operations project plan, track your company goals, and more.",
+     "v": true
+    },
+    {
+     "name": "Design",
+     "desc": "Jump-start your creative production, web design process, and more.",
+     "v": true
+    },
+    {
+     "name": "IT",
+     "desc": "Build a software implementation plan, track bug reports, and more.",
+     "v": true
+    },
+    {
+     "name": "Product and engineering",
+     "desc": "Plan your upcoming sprints, build engineering project plans, and more.",
+     "v": true
+    },
+    {
+     "name": "HR",
+     "desc": "Track candidates in the hiring process, build new-hire checklists, and more.",
+     "v": true
+    },
+    {
+     "name": "Sales and CX",
+     "desc": "Design your sales plan, manage top accounts, and more.",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "resources": [],
+ "faq": [],
+ "about": {
+  "title": "AI that works the way your team works",
+  "body": "Asana Work Graph, Multiplayer, Shared memory and Enterprise governance bring humans and agents together in one shared space. 85% of Fortune 100 companies choose Asana."
+ },
+ "signup": {
+  "title": "Get started",
+  "cta": "Get started"
+ },
+ "sections": [
+  "features",
+  "cta"
+ ],
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://asana.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://asana.com/pricing"
+   },
+   {
+    "what": "templates",
+    "url": "https://asana.com/templates"
+   },
+   {
+    "what": "logo",
+    "url": "https://asana.com/"
+   },
+   {
+    "what": "style",
+    "url": "https://asana.com/ computed styles: text #0d0d0d, body #646f79, buttons #0d0d0d white text 100px radius"
+   }
+  ],
+  "missing": [
+   "hero image (site hero is a sign-up form)",
+   "photos for 5 template cards and 7 team cards",
+   "font: TWK Lausanne is commercial: no file shipped, Inter (OFL, public/brandfonts/asana/inter-latin-var.woff2) is the closest open match.",
+   "nav Solutions, Learning & support: no matching screen, labels hidden"
+  ]
+ }
+}

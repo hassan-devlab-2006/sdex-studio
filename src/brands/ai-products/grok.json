@@ -1,0 +1,283 @@
+{
+  "id": "grok",
+  "domain": "ai-products",
+  "name": "Grok",
+  "country": "US",
+  "site": "https://grok.com/",
+  "blurb": "Grok Chat, search, reason, and create — in one place. Free to try on the web, iOS and Android.",
+  "mode": "assistant",
+  "verified": "yes",
+  "note": "grok.com, grok.com/pricing and grok.com/news answer the bot UA; x.ai answers 403. All copy is verbatim from grok.com pages (pricing, news posts, FAQ docs). Images are the news cover images the site serves from media.x.ai.",
+  "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#141414",
+    "mute": "#737373",
+    "line": "#E5E5E5",
+    "card": "#F5F5F5",
+    "accent": "#141414",
+    "accentFg": "#FFFFFF",
+    "navBg": "#FFFFFF",
+    "navInk": "#141414",
+    "heroBg": "#F2F0EE",
+    "heroInk": "#141414",
+    "ctaBg": "#141414",
+    "ctaFg": "#FFFFFF",
+    "radius": "16px",
+    "font": "universalSans, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "universalSans, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif"
+  },
+  "logo": {
+    "text": "Grok",
+    "image": "/brandlogos/grok.svg"
+  },
+  "hero": {
+    "headline": "What’s on the agenda today?",
+    "sub": "Grok is an AI assistant built by SpaceXSI. Chat, create images, write code, and get real-time answers from the web and X.",
+    "cta": "Get the app",
+    "ctaPage": "download",
+    "cta2": "Try Grok",
+    "cta2Page": "app",
+    "image": "/brandimg/grok/hero-composer.webp",
+    "imageH": 470,
+    "imageFit": "cover"
+  },
+  "home": {
+    "layout": "cards",
+    "featuresTitle": "News",
+    "plansTitle": "Grok Plans and pricing"
+  },
+  "nav": [
+    {
+      "label": "Pricing",
+      "page": "plans",
+      "go": "plans"
+    }
+  ],
+  "app": {
+    "product": "Grok",
+    "space": "Grok",
+    "membersLabel": "Members",
+    "prefix": "",
+    "composerPlain": true,
+    "composer": "What’s on the agenda today?",
+    "groups": [
+      {
+        "label": "Conversations",
+        "channels": [
+          {
+            "name": "actives-europe",
+            "label": "Why did actives dip in Europe?",
+            "topic": "This chat won’t appear in your history and will not be used to train models.",
+            "messages": [
+              {
+                "author": "You",
+                "role": "",
+                "time": "",
+                "text": "Why did actives dip in Europe?"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "members": [],
+    "prompts": [
+      "Why did actives dip in Europe?"
+    ]
+  },
+  "features": [
+    {
+      "title": "Introducing Grok Bot 1.0",
+      "body": "Bots now work with your whole team, take on work without being asked, and get more done, faster.",
+      "v": true,
+      "image": "/brandimg/grok/bot-1-0.webp"
+    },
+    {
+      "title": "Skills in web, iOS, and Android",
+      "body": "Persistent expertise for Grok. Generate documents, decks, and spreadsheets. Automate workflows. Build and share your own skills.",
+      "v": true,
+      "image": "/brandimg/grok/skills.webp"
+    },
+    {
+      "title": "Grok Build on web and mobile",
+      "body": "Describe an app, a game, a website, or a dashboard in Grok, and Grok builds a working version live in your chat — on the web, on iOS, and on Android.",
+      "v": true,
+      "image": "/brandimg/grok/build.webp"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "price": "$0",
+      "per": "/month",
+      "blurb": "Limited AI usage",
+      "feats": [
+        "Limited Chat requests",
+        "Limited Grok Build agent requests",
+        "Post, reply, and follow"
+      ],
+      "cta": "Get started",
+      "v": true
+    },
+    {
+      "name": "Plus",
+      "price": "$8",
+      "per": "/month",
+      "blurb": "Everything in Free, and:",
+      "feats": [
+        "Shared AI usage pool",
+        "Grok Chat",
+        "Grok Build",
+        "Grok API access",
+        "Premium checkmark",
+        "Less timeline ads",
+        "Enhanced creator tools",
+        "Advanced Analytics"
+      ],
+      "cta": "Get Plus",
+      "v": true
+    },
+    {
+      "name": "Premium",
+      "price": "$30",
+      "per": "/month",
+      "blurb": "Everything in Plus, and:",
+      "feats": [
+        "4x more usage compared to Plus",
+        "Grok Bot",
+        "Latest Grok models",
+        "Make stunning AI images & videos",
+        "Code & app hosting",
+        "AI code review",
+        "Cloud agents & automations",
+        "Fewer ads on most surfaces",
+        "Preferred @handle",
+        "Higher reply boost"
+      ],
+      "cta": "Get Premium",
+      "v": true
+    },
+    {
+      "name": "Super",
+      "price": "$100",
+      "per": "/month",
+      "blurb": "Everything in Premium, and:",
+      "feats": [
+        "15x more usage compared to Plus",
+        "Higher usage limits",
+        "Early access to new features",
+        "Faster responses at peak times",
+        "Reduced ads on most surfaces"
+      ],
+      "cta": "Get Super",
+      "v": true,
+      "hot": true
+    },
+    {
+      "name": "Ultra",
+      "price": "$200",
+      "per": "/month",
+      "blurb": "Everything in Super, and:",
+      "feats": [
+        "50x more usage compared to Plus",
+        "Highest usage limits",
+        "Earliest access to new features",
+        "Priority access at peak times",
+        "A team of experts for the hardest questions",
+        "Ad-free scrolling on most surfaces"
+      ],
+      "cta": "Get Ultra",
+      "v": true
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I update my credit card or payment method?",
+      "a": "Manage your billing on the web at grok.com/?_s=billing (logged in). If the Manage Subscription button doesn't open the billing portal, the usual cause is an ad-blocker or another app/extension blocking it — try an incognito window or a different browser. If you still can't reach payment options, contact support to update the card."
+    },
+    {
+      "q": "Are API credits refundable?",
+      "a": "No — Grok API credits are non-refundable."
+    },
+    {
+      "q": "Can I get a refund for my Grok or SuperGrok subscription?",
+      "a": "Refunds depend on where you originally purchased the subscription: Web (grok.com) or Google Play: handled by SpaceXSI. Apple App Store: Apple handles all refunds for purchases made through the App Store. Please request your refund directly through Apple."
+    },
+    {
+      "q": "I subscribed on the web but it doesn't show in the iOS/Android app (or vice versa). Did I pay twice?",
+      "a": "Your subscription is tied to the account you bought it with, so it may not appear if you're signed in with a different login — this is a common mix-up, not necessarily a double charge. Make sure you're signed in with the same account everywhere (e.g. an Apple/X/Google login)."
+    }
+  ],
+  "communities": [],
+  "download": [
+    {
+      "platform": "Web",
+      "note": "Free to try on grok.com"
+    },
+    {
+      "platform": "iOS",
+      "note": "Apple App Store"
+    },
+    {
+      "platform": "Android",
+      "note": "Google Play"
+    }
+  ],
+  "about": {
+    "title": "Grok Chat",
+    "body": "Grok Chat, search, reason, and create — in one place. Free to try on the web, iOS and Android. Grok is on Web, iOS, Android and in X."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Pricing: five plans and feature lists (verbatim)",
+        "url": "https://grok.com/pricing"
+      },
+      {
+        "what": "News: Introducing Grok Bot 1.0, Skills, Grok Build copy and cover images",
+        "url": "https://grok.com/news"
+      },
+      {
+        "what": "Bot 1.0 post copy and cover",
+        "url": "https://grok.com/news/grok-bot-1-0"
+      },
+      {
+        "what": "Skills post copy and cover",
+        "url": "https://grok.com/news/grok-skills"
+      },
+      {
+        "what": "Grok Build post copy and cover",
+        "url": "https://grok.com/news/grok-build-for-everyone"
+      },
+      {
+        "what": "Hero composer image: Data Bot news cover (media.x.ai, as served by grok.com/news)",
+        "url": "https://grok.com/news"
+      },
+      {
+        "what": "Landing composer text, privacy line, meta description",
+        "url": "https://grok.com/"
+      },
+      {
+        "what": "FAQ answers (verbatim)",
+        "url": "https://grok.com/faq"
+      },
+      {
+        "what": "Official favicon.svg, unmodified",
+        "url": "https://grok.com/grok-marketing-site/favicon.svg"
+      },
+      {
+        "what": "Fidelity: ink #141414, card #F5F5F5, line #E5E5E5, muted #737373 from grok.com CSS tokens; page tint #F2F0EE sampled from the site's own cover images; font = universalSans (site-declared) with Inter next; nav Products / Pricing / Resources mirrors the site header",
+        "url": "https://grok.com/pricing"
+      }
+    ],
+    "missing": [
+      "Font: grok.com declares universalSans / universalSansDisplay (proprietary SpaceXSI face). Not shipped; stack names it first and falls back to Inter (SIL OFL).",
+      "The site's landing page shows only an empty composer; the single app conversation is the user prompt shown in Grok's own Bot 1.0 cover image, with no invented reply.",
+      "x.ai returns 403 to automated access, so only grok.com was used.",
+      "Nav labels Products, Resources: no matching screen, hidden (no stand-in)",
+      "Nav items Business, Developer, Contact Sales and Try Grok: no matching screen, hidden"
+    ]
+  }
+}

@@ -1,0 +1,516 @@
+{
+  "id": "friendlys",
+  "domain": "restaurants",
+  "name": "Friendly's",
+  "country": "US",
+  "site": "https://www.friendlysrestaurants.com/",
+  "blurb": "Friendly's: breakfast, burgers, SuperMelts and ice cream sundaes, Fribbles and cones.",
+  "mode": "order",
+  "verified": "yes",
+  "note": "Rebuilt from the brand's official ordering channel order.friendlysrestaurants.com (Lunchbox storefront, store 28024 Peabody MA): 54 real items with the site's own USD prices, descriptions and photos served at 1024x768 from ~1200px masters (verified by sharpness testing; the endpoint upscales beyond ~1200px so nothing larger was requested). friendlysrestaurants.com/menu publishes only 260px thumbnails and no prices, so item data comes from the first-party ordering channel linked from the main nav. Departments are the platform's own categories; seasonal promos (Snow Days, Family Meal Deals), Sides, Beverages, Kids, Cakes & Cartons and Retail excluded; Appetizers & Wings, SuperMelts & Sandwiches and Scoops & Sundaes trimmed to even row counts. Hero is Ultimate Cookies 'N Cream Sundae, an item photo not used in any department. verified=yes: every item has the channel's published price.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#313131",
+    "mute": "#6a6a6a",
+    "line": "#ececec",
+    "card": "#fff8f5",
+    "accent": "#db0f0f",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#25408f",
+    "heroBg": "#25408f",
+    "heroInk": "#ffffff",
+    "radius": "18px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "Nunito, HouschkaRounded-Light, 'Helvetica Rounded', 'Arial Rounded MT Bold', Arial, sans-serif",
+    "headFont": "Nunito, HouschkaRounded-DemiBold, 'Arial Rounded MT Bold', Arial, sans-serif",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "Friendly's",
+    "image": "/brandlogos/friendlys.png"
+  },
+  "hero": {
+    "headline": "Collect the crew! Bring the Fun!",
+    "sub": "",
+    "cta": "Order Online",
+    "image": "/brandimg/friendlys/hero.webp",
+    "cta2": "Burgers"
+  },
+  "categories": [
+    {
+      "title": "Appetizers & Wings",
+      "items": [
+        {
+          "name": "Munchie Mania",
+          "price": "$15.99",
+          "desc": "Pick Three! Golden Fries, Cheeseburger† Sliders (2), Onion Rings, Loaded Waffle Fries, Waffle Fries, Chicken Tenders, Chicken Quesadilla, Crispy Chicken Sliders (2), Fried Ravioli, Fried Pickle Chips, or Mini Mozz Sticks. 720-2160 Calories",
+          "image": "/brandimg/friendlys/001.webp",
+          "v": true
+        },
+        {
+          "name": "Chicken Tender App",
+          "price": "$9.99",
+          "desc": "3 pieces of crispy chicken tenders served with your choice of dipping sauce. 490 Calories",
+          "image": "/brandimg/friendlys/002.webp",
+          "v": true
+        },
+        {
+          "name": "Cheeseburger Sliders App",
+          "price": "$12.99",
+          "desc": "Burger sliders topped with American cheese on a grilled bun. Served with lettuce, pickles, tomatoes and Friendly’s Signature Sauce. 1110 Calories",
+          "image": "/brandimg/friendlys/003.webp",
+          "v": true
+        },
+        {
+          "name": "Chicken Sliders App",
+          "price": "$12.99",
+          "desc": "3 crispy chicken sliders topped with American cheese on a grilled bun. Served with lettuce, pickles, tomatoes and Friendly’s Signature Sauce.",
+          "image": "/brandimg/friendlys/004.webp",
+          "v": true
+        },
+        {
+          "name": "Fried Ravioli",
+          "price": "$8.79",
+          "desc": "Golden brown cheese ravioli topped with Parmesan cheese. Served with a side of marinara sauce. 590 Calories",
+          "image": "/brandimg/friendlys/005.webp",
+          "v": true
+        },
+        {
+          "name": "Chicken Quesadilla",
+          "price": "$12.99",
+          "desc": "Grilled fajita chicken, Monterey Jack and Cheddar cheeses between two warm tortillas. Served with salsa and sour cream. 1030 Calories",
+          "image": "/brandimg/friendlys/006.webp",
+          "v": true
+        },
+        {
+          "name": "Loaded Waffle Fries",
+          "price": "$13.99",
+          "desc": "Crispy waffle fries loaded up with melted Cheddar cheese sauce, bacon and sour cream. 1030 Calories",
+          "image": "/brandimg/friendlys/007.webp",
+          "v": true
+        },
+        {
+          "name": "Mini Mozzarella Sticks",
+          "price": "$11.99",
+          "desc": "Golden mini Mozzarella sticks served with a side of marinara sauce. 790 Calories",
+          "image": "/brandimg/friendlys/008.webp",
+          "v": true
+        },
+        {
+          "name": "Fried Pickle Chips",
+          "price": "$8.59",
+          "desc": "Breaded dill pickles, golden fried and served with Ranch dipping sauce. 600 Calories",
+          "image": "/brandimg/friendlys/009.webp",
+          "v": true
+        },
+        {
+          "name": "Mac & Cheese",
+          "price": "$9.99",
+          "desc": "Extra cheesy corkscrew pasta in cheese sauce topped with crushed croutons. 330 Calories",
+          "image": "/brandimg/friendlys/010.webp",
+          "v": true
+        },
+        {
+          "name": "6 Bone-In Wings",
+          "price": "$10.99",
+          "desc": "Served with 1 Flavor and 2oz Dip (750 Calories)",
+          "image": "/brandimg/friendlys/011.webp",
+          "v": true
+        },
+        {
+          "name": "12 Bone-In Wings",
+          "price": "$17.99",
+          "desc": "Served with 2 Flavors and 2oz Dip (1490 Calories)",
+          "image": "/brandimg/friendlys/012.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Burgers",
+      "items": [
+        {
+          "name": "Snowfall Burger",
+          "price": "$16.99",
+          "desc": "Friendly’s Big Beef® Burger with white American cheese, alfredo sauce, and hardwood smoked bacon on a Parmesan dusted pretzel bun. Served with golden fries.",
+          "image": "/brandimg/friendlys/013.webp",
+          "v": true
+        },
+        {
+          "name": "All American Burger",
+          "price": "$13.69",
+          "desc": "Classic Friendly’s Big Beef® burger† with tomato, lettuce, onion and mayo on a potato bun. 810 Calories Add cheese 50-220 Calories",
+          "image": "/brandimg/friendlys/014.webp",
+          "v": true
+        },
+        {
+          "name": "Honey BBQ Burger",
+          "price": "$15.29",
+          "desc": "Friendly’s Big Beef® burger† with signature Honey Barbeque sauce, melted Cheddar cheese, fried onion strings, hardwood smoked bacon, lettuce, tomato and Ranch dressing on a potato bun. 1230 Calories",
+          "image": "/brandimg/friendlys/015.webp",
+          "v": true
+        },
+        {
+          "name": "Bacon Cheeseburger",
+          "price": "$14.99",
+          "desc": "Friendly’s Big Beef® burger† with melted American cheese, hardwood smoked bacon, lettuce, tomato and mayo on a potato bun. 980 Calories",
+          "image": "/brandimg/friendlys/016.webp",
+          "v": true
+        },
+        {
+          "name": "Friendly's Patty Melt",
+          "price": "$15.99",
+          "desc": "Friendly’s Big Beef® burger† with grilled onions and melted Swiss cheese served on grilled thick marble rye. 1090 Calories",
+          "image": "/brandimg/friendlys/017.webp",
+          "v": true
+        },
+        {
+          "name": "Bacon Mac & Cheese Burger",
+          "price": "$15.29",
+          "desc": "Friendly’s Big Beef® burger† topped with melted American cheese, cheesy mac & cheese and hardwood smoked bacon on a potato bun. 1110 Calories",
+          "image": "/brandimg/friendlys/018.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "SuperMelts & Sandwiches",
+      "items": [
+        {
+          "name": "Fireside Melt",
+          "price": "$15.49",
+          "desc": "White American cheese & Tillamook® sharp yellow cheddar, grilled chicken, hardwood smoked bacon, tomatoes, and garlic aioli on grilled sourdough. Served with golden fries.",
+          "image": "/brandimg/friendlys/019.webp",
+          "v": true
+        },
+        {
+          "name": "Philly Steak & Cheese SuperMelt",
+          "price": "$14.99",
+          "desc": "Thinly sliced grilled sirloin steak topped with sautéed green peppers and onions with melted American cheese on grilled sourdough bread. 1010 Calories",
+          "image": "/brandimg/friendlys/020.webp",
+          "v": true
+        },
+        {
+          "name": "Honey BBQ Chicken SuperMelt",
+          "price": "$14.99",
+          "desc": "Country-breaded chicken tenders covered in Honey Barbeque sauce, melted Cheddar cheese, hardwood smoked bacon and Ranch dressing on grilled sourdough bread. 1460 Calories",
+          "image": "/brandimg/friendlys/021.webp",
+          "v": true
+        },
+        {
+          "name": "Pastrami SuperMelt",
+          "price": "$15.49",
+          "desc": "Tender Pastrami, Swiss cheese and creamy coleslaw covered in Thousand Island dressing. Served on grilled thick marbled rye. 1140 Calories",
+          "image": "/brandimg/friendlys/022.webp",
+          "v": true
+        },
+        {
+          "name": "Crispy Chicken Wrap",
+          "price": "$14.69",
+          "desc": "Grilled or crispy chicken topped with lettuce, tomatoes and Honey Mustard all wrapped up in a flour tortilla. Served with golden fries. 860/960 Calories",
+          "image": "/brandimg/friendlys/023.webp",
+          "v": true
+        },
+        {
+          "name": "Turkey Club SuperMelt",
+          "price": "$14.99",
+          "desc": "Deli sliced turkey breast layered with hardwood smoked bacon, melted American cheese, tomatoes and Thousand Island dressing on grilled sourdough bread. 1060 Calories",
+          "image": "/brandimg/friendlys/024.webp",
+          "v": true
+        },
+        {
+          "name": "Center Court Turkey Club Sandwich",
+          "price": "$14.69",
+          "desc": "Deli sliced turkey breast with American cheese, hardwood smoked bacon, lettuce, tomatoes and mayo on toasted sourdough bread. Served with golden fries. 1460 Calories",
+          "image": "/brandimg/friendlys/025.webp",
+          "v": true
+        },
+        {
+          "name": "Tuna Melt",
+          "price": "$13.49",
+          "desc": "Tuna salad, tomatoes and melted American cheese on grilled sourdough bread. 880 Calories",
+          "image": "/brandimg/friendlys/026.webp",
+          "v": true
+        },
+        {
+          "name": "Buffalo Chicken Wrap",
+          "price": "$14.69",
+          "desc": "Crispy chicken tenders coated in Buffalo sauce and Bleu Cheese dressing in a flour tortilla with lettuce and tomatoes. Served with golden fries. 980 Calories",
+          "image": "/brandimg/friendlys/027.webp",
+          "v": true
+        },
+        {
+          "name": "Friendly's BLT",
+          "price": "$9.99",
+          "desc": "Strips of hardwood smoked bacon, lettuce, tomatoes and mayo on toasted sourdough bread. Served with golden fries. 960 Calories",
+          "image": "/brandimg/friendlys/028.webp",
+          "v": true
+        },
+        {
+          "name": "Classic Crispy Chicken Sandwich",
+          "price": "$13.99",
+          "desc": "Crispy breaded chicken breast with lettuce, pickles and mayo on a potato bun. Served with golden fries. 970 Calories",
+          "image": "/brandimg/friendlys/029.webp",
+          "v": true
+        },
+        {
+          "name": "America's Best Grilled Cheese",
+          "price": "$11.99",
+          "desc": "Cheesy combination of Tillamook® White Cheddar and Sharp Cheddar melted between sourdough bread. Served with a cup of tomato soup. 890 Calories",
+          "image": "/brandimg/friendlys/030.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Entrees",
+      "items": [
+        {
+          "name": "Harvest Stack",
+          "price": "$16.99",
+          "desc": "Enjoy an open-faced delight with warm thinly sliced turkey on sourdough toast, topped with creamy mashed potatoes, savory stuffing, and a rich gravy. Finished with cranberry sauce, this dish captures the flavors of a hearty fall meal.",
+          "image": "/brandimg/friendlys/031.webp",
+          "v": true
+        },
+        {
+          "name": "Stir Fry",
+          "price": "$13.99",
+          "desc": "A blend of snap peas, carrots, red bell peppers, broccoli, water chestnuts and mushrooms tossed in teriyaki sauce served over rice. 540 Calories Add grilled chicken (170 Calories) or beef tips (210 Calories).",
+          "image": "/brandimg/friendlys/032.webp",
+          "v": true
+        },
+        {
+          "name": "Beef Tips & Mash",
+          "price": "$20.99",
+          "desc": "Beef tips sautéed with onions, green peppers, mushrooms, and BBQ Worcestershire sauce. Served with garlic red skin mashed potatoes and broccoli. 480 Calories",
+          "image": "/brandimg/friendlys/033.webp",
+          "v": true
+        },
+        {
+          "name": "Clam Strip Platter",
+          "price": "$16.99",
+          "desc": "Fried clam strips served with tartar sauce, golden fries and creamy coleslaw. 1500 Calories",
+          "image": "/brandimg/friendlys/034.webp",
+          "v": true
+        },
+        {
+          "name": "Country Chicken Tenders",
+          "price": "$16.99",
+          "desc": "Five crispy chicken tenders, served with creamy coleslaw, golden fries and your choice of dipping sauce. 840 Calories Better yet, toss them in Honey Barbeque or Buffalo sauce 1150/1100 Calories",
+          "image": "/brandimg/friendlys/035.webp",
+          "v": true
+        },
+        {
+          "name": "New England Fish 'N' Chips",
+          "price": "$17.69",
+          "desc": "Tavern-battered cod fillets served with golden fries, creamy coleslaw and tartar sauce. 1300 Calories",
+          "image": "/brandimg/friendlys/036.webp",
+          "v": true
+        },
+        {
+          "name": "Turkey Stack",
+          "price": "$15.99",
+          "desc": "Toasty sourdough bread piled high with stuffing, garlic red skin mashed potatoes and grilled turkey breast. Smothered in turkey gravy. 560 Calories",
+          "image": "/brandimg/friendlys/037.webp",
+          "v": true
+        },
+        {
+          "name": "Texas Bacon Ranch Quesadilla",
+          "price": "$15.49",
+          "desc": "Two warm tortillas, filled with grilled chicken, melted Monterey Jack and Cheddar cheeses, chopped bacon and Ranch dressing. Served with sour cream, salsa, and golden fries. 1360 Calories",
+          "image": "/brandimg/friendlys/038.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Fribbles & Friend-z",
+      "items": [
+        {
+          "name": "Peppermint Stick Fribble",
+          "price": "$7.79",
+          "desc": "Limited-time seasonal Fribble with Peppermint Stick ice cream and signature hot fudge.",
+          "image": "/brandimg/friendlys/039.webp",
+          "v": true
+        },
+        {
+          "name": "The Fabulous Fribble",
+          "price": "$5.29",
+          "desc": "Our famous awful good, awful thick milkshakes. Choose an original flavor or create your own with any of our Friendly's® Fab Flavors. (840-1370 Calories)",
+          "image": "/brandimg/friendlys/040.webp",
+          "v": true
+        },
+        {
+          "name": "Fantastic Float",
+          "price": "$6.29",
+          "desc": "Bubbly Barq’s® Root Beer or any soft drink paired with your choice of ice cream. (160-500 Calories)",
+          "image": "/brandimg/friendlys/041.webp",
+          "v": true
+        },
+        {
+          "name": "Friend-z",
+          "price": "$6.49",
+          "desc": "Have some fun with dessert! Try our creamy homemade ice cream loaded with our famous toppings, whipped into a Friend-z®. (690-1350 Calories)",
+          "image": "/brandimg/friendlys/042.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "Scoops & Sundaes",
+      "items": [
+        {
+          "name": "Snowball Fight Sundae",
+          "price": "$9.49",
+          "desc": "Vanilla ice cream and donut holes topped with hot fudge drizzle, mini marshmallows, and whipped cream. Dusted in powdered sugar.",
+          "image": "/brandimg/friendlys/043.webp",
+          "v": true
+        },
+        {
+          "name": "CYO Sundae",
+          "price": "$5.29",
+          "desc": "Want to get Creative? Make your own Sundae Creation with our Create Your Own Sundae! (260-1890 Calories)",
+          "image": "/brandimg/friendlys/044.webp",
+          "v": true
+        },
+        {
+          "name": "Reese's Pieces Sundae",
+          "price": "$8.29",
+          "desc": "Vanilla ice cream, savory peanut butter topping, fluffy marshmallow, hot fudge, chocolate sprinkles and Reese’s Pieces. (Some ingredients may contain nuts) (1270 Calories)",
+          "image": "/brandimg/friendlys/045.webp",
+          "v": true
+        },
+        {
+          "name": "S'mores Sundae",
+          "price": "$8.29",
+          "desc": "Vanilla and Chocolate ice cream with graham cracker, chocolate sauce, and marshmallow topping and a layer of toasted mini marshmallows. (720 Calories)",
+          "image": "/brandimg/friendlys/046.webp",
+          "v": true
+        },
+        {
+          "name": "Jim Dandy",
+          "price": "$10.49",
+          "desc": "Stay classic with Strawberry, Vanilla and Chocolate ice cream covered in marshmallow, strawberry and chocolate topping, freshly split banana, sprinkles and walnuts. (1120 Calories)",
+          "image": "/brandimg/friendlys/047.webp",
+          "v": true
+        },
+        {
+          "name": "Reese's PB Cup Sundae",
+          "price": "$8.29",
+          "desc": "Peanut buttery goodness. Vanilla ice cream, peanut butter topping, fluffy marshmallow (large), hot fudge and sprinkles topped with Reese’s® Peanut Butter Cup. (Some ingredients may contain nuts) (1200 Calories)",
+          "image": "/brandimg/friendlys/048.webp",
+          "v": true
+        },
+        {
+          "name": "Caramel Fudge Brownie Sundae",
+          "price": "$13.49",
+          "desc": "3 scoops of Vanilla ice cream served over brownies with hot fudge, caramel, whipped topping, chocolate sprinkles and a cherry on top. (1910 Calories)",
+          "image": "/brandimg/friendlys/049.webp",
+          "v": true
+        },
+        {
+          "name": "Hunka Chunka PB Fudge® Lava Cake",
+          "price": "$11.49",
+          "desc": "Chocolate cake filled with peanut butter, framed by 3 scoops of Hunka Chunka PB Fudge® ice cream, topped with peanut butter, fudge, and a Reese’s® Peanut Butter Cup. (2490 Calories)",
+          "image": "/brandimg/friendlys/050.webp",
+          "v": true
+        },
+        {
+          "name": "Retro Royal Banana Split",
+          "price": "$10.49",
+          "desc": "The original formula is back by popular demand! Treat yourself to Vanilla, Chocolate, and Strawberry ice cream between a freshly split banana, topped with chocolate, marshmallow and pineapple toppings with walnuts, chocolate sprinkles, whipped topping and a cherry. (1280 Calories)",
+          "image": "/brandimg/friendlys/051.webp",
+          "v": true
+        },
+        {
+          "name": "Strawberry Shortcake Sundae",
+          "price": "$10.49",
+          "desc": "Berry nice, berry nice indeed, Slip into our Strawberry Shortcake Sundae made from the perfect combination of shortcake and vanilla ice cream drizzled with fresh strawberry topping and covered in whipped cream. (740 Calories)",
+          "image": "/brandimg/friendlys/052.webp",
+          "v": true
+        },
+        {
+          "name": "Forbidden Fudge Brownie Sundae",
+          "price": "$8.29",
+          "desc": "Forbidden Chocolate® ice cream with rich brownie chunks, our signature hot fudge, premium Swiss chocolate and a layer of sprinkles. (1000 Calories)",
+          "image": "/brandimg/friendlys/053.webp",
+          "v": true
+        },
+        {
+          "name": "Fluffernutter Sundae",
+          "price": "$8.29",
+          "desc": "Fluffernutter ice cream topped with peanut butter, marshmallow, whipped cream, and cherry.",
+          "image": "/brandimg/friendlys/054.webp",
+          "v": true
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "name": "Friendly's",
+      "address": "See the brand site for restaurants",
+      "hours": "Hours vary by location"
+    }
+  ],
+  "about": {
+    "title": "About Friendly's",
+    "body": "Friendly's has been a favorite family restaurant over 80 years! From ice cream to burgers, bring your family to dine at a local Friendly's today!"
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "item names, USD prices, descriptions, photos (official Lunchbox ordering menu, store 28024)",
+        "url": "https://order.friendlysrestaurants.com/"
+      },
+      {
+        "what": "logo (unmodified), brand colours, HouschkaRounded font stack (site stylesheet)",
+        "url": "https://friendlysrestaurants.com/"
+      },
+      {
+        "what": "hero headline + about copy (homepage)",
+        "url": "https://friendlysrestaurants.com/"
+      },
+      {
+        "what": "homepage hero headline (verbatim H1 from homepage slider)",
+        "url": "https://friendlysrestaurants.com/"
+      }
+    ],
+    "missing": [
+      "HouschkaRounded DemiBold and Light webfonts (commercial, site-licensed; not redistributable). Nunito (OFL) shipped in brandfonts as the open rounded fallback; HouschkaRounded named first in the stacks."
+    ]
+  },
+  "nav": [
+    {
+      "label": "Menu",
+      "go": "https://friendlysrestaurants.com/menu/"
+    },
+    {
+      "label": "Offers",
+      "go": "https://friendlysrestaurants.com/offers"
+    },
+    {
+      "label": "Locate",
+      "go": "https://friendlysrestaurants.com/locate"
+    },
+    {
+      "label": "Gift Cards",
+      "go": "https://friendlysrestaurants.com/gift-cards/"
+    },
+    {
+      "label": "Our Story",
+      "go": "https://friendlysrestaurants.com/about/our-story/"
+    },
+    {
+      "label": "Franchise",
+      "go": "https://friendlysrestaurants.com/franchise/"
+    },
+    {
+      "label": "Order",
+      "go": "https://order.friendlysrestaurants.com/"
+    }
+  ]
+}

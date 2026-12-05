@@ -1,0 +1,275 @@
+{
+ "id": "circleci",
+ "domain": "devtools",
+ "name": "CircleCI",
+ "country": "US",
+ "site": "https://circleci.com/",
+ "blurb": "Deliver production-ready software at AI speed.",
+ "kind": "host",
+ "verified": "partial",
+ "note": "Home, product and pricing pages of circleci.com. Plans and prices from /pricing. Page images are the site's own; items sharing one image are text-only.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1c273a",
+  "mute": "#4e5a6a",
+  "line": "#d7dbe3",
+  "card": "#f4f6f9",
+  "accent": "#2152e5",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1c273a",
+  "heroBg": "#ffffff",
+  "heroInk": "#1c273a",
+  "radius": "6px",
+  "font": "inter",
+  "fontNote": "Inter (OFL, shipped; the site's font-sans is Inter)",
+  "fontFamily": "Inter, system-ui, sans-serif",
+  "headFont": "Inter, system-ui, sans-serif",
+  "headWeight": "700",
+  "caps": false,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "CircleCI",
+  "image": "/brandlogos/circleci.svg",
+  "wide": true,
+  "ratio": 4.6
+ },
+ "hero": {
+  "headline": "Validate everything. Assume nothing.",
+  "sub": "Deliver production-ready software at AI speed. CircleCI helps modern teams validate, test, and ship every change with intelligent automation.",
+  "cta": "Sign up",
+  "cta2": "See pricing",
+  "ctaPage": "signup",
+  "cta2Page": "pricing"
+ },
+ "nav": [
+  {
+   "label": "Product",
+   "page": "products",
+   "go": "products"
+  },
+  {
+   "label": "Pricing",
+   "page": "pricing",
+   "go": "pricing"
+  },
+  {
+   "label": "Docs",
+   "page": "docs",
+   "go": "docs"
+  }
+ ],
+ "auth": {
+  "login": "Log in",
+  "signup": "Sign up"
+ },
+ "categories": [
+  {
+   "title": "Product",
+   "items": [
+    {
+     "name": "Product features",
+     "price": "",
+     "desc": "Discover CircleCI’s product features including Chunk AI agent, flexible execution environments, build optimization, autoscaling, security controls, and analytics insights.",
+     "v": true,
+     "image": "/brandimg/circleci/01-product-features.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "Chunk",
+     "price": "",
+     "desc": "Chunk sidecars validate AI-generated code in the inner loop — a clean Linux microVM on CircleCI — before anything hits CI.",
+     "v": true,
+     "image": "/brandimg/circleci/02-chunk.webp",
+     "cta": "Learn more"
+    },
+    {
+     "name": "CircleCI MCP Server",
+     "price": "",
+     "desc": "Connect your AI assistant to CI/CD data with the CircleCI MCP Server. Debug builds, analyze test results, and optimize pipelines using natural language.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Build optimization",
+     "price": "",
+     "desc": "Optimize your builds with CircleCI’s unmatched speed, intelligent caching, and parallel execution. Ship quality code faster than ever.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Autoscaling",
+     "price": "",
+     "desc": "Scale your development pipeline with CircleCI’s flexible compute options, parallel testing, and enterprise-ready infrastructure. Build faster at any size.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Build images",
+     "price": "",
+     "desc": "Accelerate your builds with high-performance container images, or take full control with fully managed machine images for ultimate flexibility.",
+     "v": true,
+     "cta": "Learn more"
+    },
+    {
+     "name": "Execution environments",
+     "price": "",
+     "desc": "CircleCI lets you customize the execution environment to match the needs of your software, using any Docker image, a Linux VM, a Windows VM, or a macOS VM.",
+     "v": true,
+     "cta": "Learn more"
+    }
+   ]
+  },
+  {
+   "title": "Plans",
+   "items": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "desc": "All our premium features. For free. No credit card required.",
+     "v": true,
+     "specs": [
+      {
+       "label": "Billing",
+       "value": "per month"
+      }
+     ]
+    },
+    {
+     "name": "Performance",
+     "price": "$15",
+     "desc": "Our most flexible plan. Pay only for what you use.",
+     "v": true,
+     "specs": [
+      {
+       "label": "Billing",
+       "value": "starting at, per month"
+      }
+     ]
+    },
+    {
+     "name": "Scale",
+     "price": "Custom",
+     "desc": "Enterprise-level power. Built for unlimited scale. Billed annually.",
+     "v": true
+    },
+    {
+     "name": "Integrations",
+     "price": "",
+     "desc": "CircleCI lets you customize the execution environment to match the needs of your software, using any Docker image, a Linux VM, a Windows VM, or a macOS VM.",
+     "v": true,
+     "cta": "Learn more"
+    }
+   ]
+  }
+ ],
+ "features": [],
+ "plans": [
+  {
+   "name": "Free",
+   "price": "$0",
+   "per": "/month",
+   "blurb": "All our premium features. For free. No credit card required.",
+   "feats": [
+    "Up to 6,000 build minutes",
+    "Up to 5 active users/month",
+    "Docker, Windows, Linux, Arm, macOS, self-hosted runners",
+    "30x concurrency"
+   ],
+   "cta": "Start now",
+   "v": true
+  },
+  {
+   "name": "Performance",
+   "price": "$15",
+   "per": "/month, starting at",
+   "blurb": "Our most flexible plan. Pay only for what you use.",
+   "feats": [
+    "30,000 credits included free",
+    "5 active users included free",
+    "Add additional users for $15/month",
+    "80x concurrency"
+   ],
+   "cta": "Build your plan",
+   "hot": true,
+   "v": true
+  },
+  {
+   "name": "Scale",
+   "price": "Custom",
+   "per": "Billed annually",
+   "blurb": "Enterprise-level power. Built for unlimited scale.",
+   "feats": [
+    "Customizable plans",
+    "Enterprise controls",
+    "Largest resource classes",
+    "All environments, even GPU"
+   ],
+   "cta": "Book a demo",
+   "v": true
+  }
+ ],
+ "about": {
+  "title": "About CircleCI",
+  "body": "CircleCI helps modern teams validate, test, and ship every change with intelligent automation. Join 2mil+ devs."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://circleci.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://circleci.com/pricing/"
+   },
+   {
+    "what": "colours (page background #ffffff, ink #1c273a, accent #2152e5, nav #ffffff) and font read from the site's CSS",
+    "url": "https://circleci.com/"
+   }
+  ],
+  "missing": [
+   "font: Inter (OFL, shipped; the site's font-sans is Inter)"
+  ]
+ },
+ "home": {
+  "productsTitle": "Product",
+  "plansTitle": "Pricing",
+  "closingTitle": "Ship at AI speed, confidently",
+  "closingCta": "Sign up",
+  "order": [
+   "products",
+   "plans"
+  ]
+ },
+ "docs": {
+  "title": "CircleCI Docs",
+  "searchLabel": "Search docs",
+  "sections": [
+   {
+    "title": "Get started",
+    "pages": [
+     {
+      "title": "Quickstart guide",
+      "body": [
+       "Starting from a project with a passing run, break the build on purpose, debug it, and fix it, then explore the CircleCI features available on every plan.",
+       "Follow this guide for a tour of some CircleCI features. We start with a project building on CircleCI, then break the build, use CircleCI’s debugging tools to find the problem, and fix it. The guide ends with a tour of features to explore next. Each step has a web app tab and a CLI tab, so you can follow the one you prefer. If you need to get a project set up first, see Create a Project ."
+      ]
+     },
+     {
+      "title": "Using credits",
+      "body": [
+       "Understand how credits work on CircleCI Free, Performance and Scale plans, how to manage your credit usage, and what limits apply on the Free plan.",
+       "Credits are used on CircleCI’s Free, Performance, and Scale Plans. Each plan offers key CI/CD features, and some plans offer customization options depending on your needs."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "contact": {
+  "title": "Book a demo",
+  "submit": "Book a demo"
+ }
+}

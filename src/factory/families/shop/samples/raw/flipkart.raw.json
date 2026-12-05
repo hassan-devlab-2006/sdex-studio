@@ -1,0 +1,625 @@
+{
+ "id": "flipkart",
+ "domain": "marketplace",
+ "name": "Flipkart",
+ "country": "India",
+ "site": "https://www.flipkart.com/",
+ "blurb": "Online shopping site for electronics, fashion and more",
+ "currency": "INR",
+ "verified": "yes",
+ "note": "All 18 products with names, prices, ratings and photos captured from flipkart.com search pages (smartphones, televisions, laptops) on 2026-12-01 with the declared ForgeBot UA; logo from Flipkart's own static CDN; company facts from en.wikipedia.org.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#212121",
+  "mute": "#878787",
+  "line": "#e0e0e0",
+  "card": "#ffffff",
+  "accent": "#2874f0",
+  "accentFg": "#ffffff",
+  "navBg": "#2568d6",
+  "navInk": "#ffffff",
+  "heroBg": "#2568d6",
+  "heroInk": "#ffffff",
+  "deal": "#26a541",
+  "stock": "#26a541",
+  "radius": "2px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "Flipkart",
+  "image_url": "https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/flipkart-plus_8d85f4.png"
+ },
+ "hero": {
+  "headline": "Buy Products Online at Best Price in India",
+  "sub": "Consumer electronics, fashion, home essentials, groceries and lifestyle products.",
+  "cta": "Shop now",
+  "cta2": "About Flipkart"
+ },
+ "promo": "Best of Electronics",
+ "departments": [
+  {
+   "title": "Smartphones",
+   "icon": "phone",
+   "products": [
+    {
+     "name": "Google Pixel 10 (Obsidian, 256 GB)",
+     "price": "₹74,999",
+     "oldPrice": "₹79,999",
+     "discount": "6% off",
+     "rating": "4.5",
+     "ratingCount": "3,947 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/mobile/n/o/b/-original-imahfjsftzhymazf.jpeg?q=70",
+     "url": "https://www.flipkart.com/google-pixel-10-obsidian-256-gb/p/itm06bd3add90074",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "12 GB RAM | 256 GB ROM"
+      },
+      {
+       "label": "Highlights",
+       "value": "16.0 cm (6.3 inch) Quad HD+ Display"
+      },
+      {
+       "label": "Highlights",
+       "value": "48MP + 13MP + 10.8MP | 10.5MP Front Camera"
+      },
+      {
+       "label": "Highlights",
+       "value": "4970 mAh Battery"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "Google Pixel 10 (Lemongrass, 256 GB)",
+     "price": "₹74,999",
+     "oldPrice": "₹79,999",
+     "discount": "6% off",
+     "rating": "4.5",
+     "ratingCount": "3,947 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/mobile/i/8/y/-original-imahfjsfdmpbbhhb.jpeg?q=70",
+     "url": "https://www.flipkart.com/google-pixel-10-lemongrass-256-gb/p/itmb9d9694811d2e",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "12 GB RAM | 256 GB ROM"
+      },
+      {
+       "label": "Highlights",
+       "value": "16.0 cm (6.3 inch) Quad HD+ Display"
+      },
+      {
+       "label": "Highlights",
+       "value": "48MP + 13MP + 10.8MP | 10.5MP Front Camera"
+      },
+      {
+       "label": "Highlights",
+       "value": "4970 mAh Battery"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "MOTOROLA g06 power (Pantone tapestry, 64 GB)",
+     "price": "₹11,999",
+     "oldPrice": "₹19,999",
+     "discount": "40% off",
+     "rating": "4.1",
+     "ratingCount": "29,725 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/mobile/q/n/a/-resized-original-imahnfuypbu3zse3.jpeg?q=70",
+     "url": "https://www.flipkart.com/motorola-g06-power-pantone-tapestry-64-gb/p/itm29390fa68401d",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "4 GB RAM | 64 GB ROM | Expandable Upto 1 TB"
+      },
+      {
+       "label": "Highlights",
+       "value": "17.48 cm (6.88 inch) HD+ Display"
+      },
+      {
+       "label": "Highlights",
+       "value": "50MP Rear Camera | 8MP Front Camera"
+      },
+      {
+       "label": "Highlights",
+       "value": "7000 mAh Battery"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "vivo T5 Lite 44W 5G (Wave Blue, 128 GB)",
+     "price": "₹20,499",
+     "oldPrice": "₹33,999",
+     "discount": "39% off",
+     "rating": "4.3",
+     "ratingCount": "9,584 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/mobile/i/s/8/-resized-original-imahpdsc5rjnucdy.jpeg?q=70",
+     "url": "https://www.flipkart.com/vivo-t5-lite-44w-5g-wave-blue-128-gb/p/itm5420c578ec2df",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "4 GB RAM | 128 GB ROM"
+      },
+      {
+       "label": "Highlights",
+       "value": "17.12 cm (6.74 inch) HD+ Display"
+      },
+      {
+       "label": "Highlights",
+       "value": "50MP + 0.08MP | 5MP Front Camera"
+      },
+      {
+       "label": "Highlights",
+       "value": "6500 mAh Li-ion Battery"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "Samsung Galaxy S25 5G Snapdragon (Silver Shadow, 128 GB)",
+     "price": "₹62,999",
+     "oldPrice": "₹1,04,999",
+     "discount": "40% off",
+     "rating": "4.6",
+     "ratingCount": "25,223 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/mobile/w/u/u/-original-imahrkzh2m2rfyy4.jpeg?q=70",
+     "url": "https://www.flipkart.com/samsung-galaxy-s25-5g-snapdragon-silver-shadow-128-gb/p/itm957543a944c80",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "12 GB RAM | 128 GB ROM"
+      },
+      {
+       "label": "Highlights",
+       "value": "15.75 cm (6.2 inch) Full HD+ Display"
+      },
+      {
+       "label": "Highlights",
+       "value": "50MP + 10MP + 12MP | 12MP Front Camera"
+      },
+      {
+       "label": "Highlights",
+       "value": "4000 mAh Battery"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "Samsung Galaxy F07 (Green, 64 GB)",
+     "price": "₹11,999",
+     "oldPrice": null,
+     "discount": null,
+     "rating": "4.2",
+     "ratingCount": "12,679 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/mobile/t/r/o/-original-imahjwcmjfzax5rj.jpeg?q=70",
+     "url": "https://www.flipkart.com/samsung-galaxy-f07-green-64-gb/p/itm294cbb65839e6",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "4 GB RAM | 64 GB ROM | Expandable Upto 2 TB"
+      },
+      {
+       "label": "Highlights",
+       "value": "17.02 cm (6.7 inch) Full HD+ Super AMOLED Display"
+      },
+      {
+       "label": "Highlights",
+       "value": "50MP + 2MP | 8MP Front Camera"
+      },
+      {
+       "label": "Highlights",
+       "value": "5000 mAh Battery"
+      }
+     ],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "title": "Televisions",
+   "icon": "video",
+   "products": [
+    {
+     "name": "Samsung Crystal 4K Vision AI 138 cm (55 inch) Ultra HD (4K) LED Smart Tizen TV 2026 Edition with 30W S...",
+     "price": "₹47,900",
+     "oldPrice": "₹53,900",
+     "discount": "11% off",
+     "rating": "4.4",
+     "ratingCount": "89,656 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/television/m/b/q/-original-imahz2f8ndhsb9r4.jpeg?q=70",
+     "url": "https://www.flipkart.com/samsung-crystal-4k-vision-ai-138-cm-55-inch-ultra-hd-4k-led-smart-tizen-tv-2026-30w-speakers-upscaling-hdr-10-football-mode-voice-assistance-remote-control-purcolor-metal-stream-design-knox-security-150-free-channels/p/itmcf3b6e1e1fa19",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "Ultra HD (4K) | LED"
+      },
+      {
+       "label": "Highlights",
+       "value": "Model ID: UA55UE83AHULXL"
+      },
+      {
+       "label": "Highlights",
+       "value": "Launch Year: 2026"
+      },
+      {
+       "label": "Highlights",
+       "value": "Total Sound Output: 30 W"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "MOTOROLA 80 cm (32 inch) QLED HD Ready Smart Google TV",
+     "price": "₹12,299",
+     "oldPrice": "₹26,999",
+     "discount": "54% off",
+     "rating": "4.3",
+     "ratingCount": "18,443 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/television/j/0/s/-original-imahs52bxgeqrt88.jpeg?q=70",
+     "url": "https://www.flipkart.com/motorola-80-cm-32-inch-qled-hd-ready-smart-google-tv/p/itm247d6554b407b",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "HD Ready | QLED"
+      },
+      {
+       "label": "Highlights",
+       "value": "Model ID: 32HDGQMDDAQ"
+      },
+      {
+       "label": "Highlights",
+       "value": "Launch Year: 2025"
+      },
+      {
+       "label": "Highlights",
+       "value": "Total Sound Output: 40 W"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "TCL P6L 138 cm (55 inch) Ultra HD (4K) LED Smart Google TV 2026 Edition with MEMC Dolby Vision-Atmos A...",
+     "price": "₹34,999",
+     "oldPrice": "₹74,990",
+     "discount": "53% off",
+     "rating": "4.4",
+     "ratingCount": "1,134 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/television/x/o/t/-resized-original-imahmkyzzbv3guey.jpeg?q=70",
+     "url": "https://www.flipkart.com/tcl-p6l-138-cm-55-inch-ultra-hd-4k-led-smart-google-tv-2026-memc-dolby-vision-atmos-aipq-processor-game-master-hva-panel-metallic-bezel-less/p/itmce6cdbb288f2d",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "Ultra HD (4K) | LED"
+      },
+      {
+       "label": "Highlights",
+       "value": "Model ID: 55P6L"
+      },
+      {
+       "label": "Highlights",
+       "value": "Launch Year: 2026"
+      },
+      {
+       "label": "Highlights",
+       "value": "Total Sound Output: 28 W"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "XIAOMI A 80 cm (32 inch) HD Ready LED Smart Google TV with 200+ Free Channels | HDR 10 | Dolby Audio |...",
+     "price": "₹14,421",
+     "oldPrice": "₹24,999",
+     "discount": "42% off",
+     "rating": "4.3",
+     "ratingCount": "1,19,995 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/television/a/r/s/-resized-original-imahjph4xqzdsveu.jpeg?q=70",
+     "url": "https://www.flipkart.com/xiaomi-80-cm-32-inch-hd-ready-led-smart-google-tv-200-free-channels-hdr-10-dolby-audio-premium-metal-bezel-less-design-dts-x-virtual-mi/p/itmd725f7f90df3f",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "HD Ready | LED"
+      },
+      {
+       "label": "Highlights",
+       "value": "Model ID: L32MB-AIN"
+      },
+      {
+       "label": "Highlights",
+       "value": "Launch Year: 2025"
+      },
+      {
+       "label": "Highlights",
+       "value": "Total Sound Output: 20 W"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "realme TechLife 100 cm (40 inch) QLED Full HD Smart Coolita TV 2026 Edition",
+     "price": "₹14,499",
+     "oldPrice": "₹35,999",
+     "discount": "59% off",
+     "rating": "4.3",
+     "ratingCount": "1,236 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/television/z/n/j/-original-imahrsw5kaz2fwz3.jpeg?q=70",
+     "url": "https://www.flipkart.com/realme-techlife-100-cm-40-inch-qled-full-hd-smart-coolita-tv-2026/p/itm706f997f79352",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "Full HD | QLED"
+      },
+      {
+       "label": "Highlights",
+       "value": "Model ID: 40FHDCDRWSBB"
+      },
+      {
+       "label": "Highlights",
+       "value": "Launch Year: 2026"
+      },
+      {
+       "label": "Highlights",
+       "value": "Total Sound Output: 24 W"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "Samsung 108 cm (43 inch) Full HD LED Smart Tizen TV with Voice Assistance Remote Control | 100+ Free C...",
+     "price": "₹25,408",
+     "oldPrice": "₹27,500",
+     "discount": "7% off",
+     "rating": "4.3",
+     "ratingCount": "10,944 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/television/k/x/6/-resized-original-imahj8ydnwrzh4hd.jpeg?q=70",
+     "url": "https://www.flipkart.com/samsung-108-cm-43-inch-full-hd-led-smart-tizen-tv-voice-assistance-remote-control-100-free-channels-hdr-10-support-purcolor-knox-security-digital-tuner-object-tracking-sound-lite-adaptive-q-symphony/p/itm6a94c219f7fc7",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "Full HD | LED"
+      },
+      {
+       "label": "Highlights",
+       "value": "Model ID: UA43F5550FUXXL"
+      },
+      {
+       "label": "Highlights",
+       "value": "Launch Year: 2025"
+      },
+      {
+       "label": "Highlights",
+       "value": "Total Sound Output: 20 W"
+      }
+     ],
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "title": "Laptops",
+   "icon": "keyboard",
+   "products": [
+    {
+     "name": "DELL 14S 2K AI PC Full Metal Intel Core 5 320 - (16 GB/512 GB SSD/Windows 11 Home) 14S Thin and Light ...",
+     "price": "₹1,09,990",
+     "oldPrice": "₹1,39,523",
+     "discount": "21% off",
+     "rating": null,
+     "ratingCount": null,
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/computer/s/k/2/-original-imahsr8yrcfqrhfu.jpeg?q=70",
+     "url": "https://www.flipkart.com/dell-14s-2k-ai-pc-full-metal-intel-core-5-320-16-gb-512-gb-ssd-windows-11-home-thin-light-laptop/p/itm2f3ccc0a7df21",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "Intel Core 5 Processor"
+      },
+      {
+       "label": "Highlights",
+       "value": "16 GB LPDDR5X RAM"
+      },
+      {
+       "label": "Highlights",
+       "value": "Windows 11 Home Operating System"
+      },
+      {
+       "label": "Highlights",
+       "value": "512 GB SSD"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "DELL 15 (Previously Inspiron) AI Powered Intel Core Ultra 5 225H - (16 GB/512 GB SSD/Windows 11 Home) ...",
+     "price": "₹88,990",
+     "oldPrice": "₹1,06,989",
+     "discount": "16% off",
+     "rating": "4.1",
+     "ratingCount": "97 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/computer/w/q/m/-original-imahrux9kz4uzvzz.jpeg?q=70",
+     "url": "https://www.flipkart.com/dell-15-previously-inspiron-ai-powered-intel-core-ultra-5-225h-16-gb-512-gb-ssd-windows-11-home-d15260-thin-light-laptop/p/itmf7f1793e72642",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "Intel Core Ultra 5 Processor"
+      },
+      {
+       "label": "Highlights",
+       "value": "16 GB DDR5 RAM"
+      },
+      {
+       "label": "Highlights",
+       "value": "Windows 11 Home Operating System"
+      },
+      {
+       "label": "Highlights",
+       "value": "512 GB SSD"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "Samsung Galaxy Book4 Metal Intel Core i5 13th Gen 1335U - (16 GB/512 GB SSD/Windows 11 Home) NP750XGJ ...",
+     "price": "₹71,990",
+     "oldPrice": "₹82,789",
+     "discount": "13% off",
+     "rating": "4.4",
+     "ratingCount": "22,769 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/minutes_enrichment_original/-enriched-original-COMGZUYDGFJGHZR4_0.jpg?q=70",
+     "url": "https://www.flipkart.com/samsung-galaxy-book4-metal-intel-core-i5-13th-gen-1335u-16-gb-512-gb-ssd-windows-11-home-np750xgj-thin-light-laptop/p/itm1df5212efb9fc",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "Intel Core i5 Processor (13th Gen)"
+      },
+      {
+       "label": "Highlights",
+       "value": "16 GB LPDDR4X RAM"
+      },
+      {
+       "label": "Highlights",
+       "value": "64 bit Windows 11 Operating System"
+      },
+      {
+       "label": "Highlights",
+       "value": "512 GB SSD"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "HP 15 (i5 14th Gen) Intel Core 5 120U - (24 GB/512 GB SSD/Windows 11 Home) 15-fd0262TU Thin and Light ...",
+     "price": "₹83,979",
+     "oldPrice": "₹1,32,489",
+     "discount": "36% off",
+     "rating": "4.1",
+     "ratingCount": "1,293 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/computer/d/d/k/-original-imahs3ne4ucvw8su.jpeg?q=70",
+     "url": "https://www.flipkart.com/hp-15-i5-14th-gen-intel-core-5-120u-24-gb-512-gb-ssd-windows-11-home-15-fd0262tu-thin-light-laptop/p/itm027a3317f4ff9",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "Intel Core 5 Processor"
+      },
+      {
+       "label": "Highlights",
+       "value": "24 GB DDR5 RAM"
+      },
+      {
+       "label": "Highlights",
+       "value": "Windows 11 Home Operating System"
+      },
+      {
+       "label": "Highlights",
+       "value": "512 GB SSD"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "Lenovo 100e Chromebook Gen 4 MediaTek Kompanio 520 - (4 GB/32 GB EMMC Storage/Chrome OS) 100e Chromebo...",
+     "price": "₹16,120",
+     "oldPrice": "₹16,478",
+     "discount": "2% off",
+     "rating": null,
+     "ratingCount": null,
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/computer/c/g/4/-enriched-transparent-original-imahgfdyf6grkw9r.png?q=70",
+     "url": "https://www.flipkart.com/lenovo-100e-chromebook-gen-4-mediatek-kompanio-520-4-gb-32-gb-emmc-storage-chrome-os/p/itm041aea27f1885",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "MediaTek Kompanio 520 Processor"
+      },
+      {
+       "label": "Highlights",
+       "value": "4 GB LPDDR4X RAM"
+      },
+      {
+       "label": "Highlights",
+       "value": "Chrome Operating System"
+      },
+      {
+       "label": "Highlights",
+       "value": "29.46 cm (11.6 Inch) Display"
+      }
+     ],
+     "desc": ""
+    },
+    {
+     "name": "DELL 14 AI PC Intel Core Ultra 5 225U - (16 GB/512 GB SSD/Windows 11 Home) 14 D14260 Thin and Light La...",
+     "price": "₹85,990",
+     "oldPrice": "₹1,14,828",
+     "discount": "25% off",
+     "rating": "4.2",
+     "ratingCount": "254 ratings",
+     "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/computer/s/s/y/-original-imahrux947vdge8k.jpeg?q=70",
+     "url": "https://www.flipkart.com/dell-14-ai-pc-intel-core-ultra-5-225u-16-gb-512-gb-ssd-windows-11-home-d14260-thin-light-laptop/p/itmad9cb4528b496",
+     "specs": [
+      {
+       "label": "Highlights",
+       "value": "Intel Core Ultra 5 Processor"
+      },
+      {
+       "label": "Highlights",
+       "value": "16 GB DDR5 RAM"
+      },
+      {
+       "label": "Highlights",
+       "value": "Windows 11 Home Operating System"
+      },
+      {
+       "label": "Highlights",
+       "value": "512 GB SSD"
+      }
+     ],
+     "desc": ""
+    }
+   ]
+  }
+ ],
+ "checkout": {
+  "cities": [
+   "Bengaluru",
+   "Delhi NCR",
+   "Mumbai",
+   "Kolkata"
+  ]
+ },
+ "stores": [
+  {
+   "name": "Flipkart Internet Private Limited",
+   "address": "Bengaluru, Karnataka, India",
+   "detail": "Founded 2007 by Sachin Bansal and Binny Bansal"
+  }
+ ],
+ "about": {
+  "title": "About Flipkart",
+  "body": "Flipkart Internet Private Limited is an Indian e-commerce company, headquartered in Bengaluru. The company initially focused on online book sales before expanding into other product categories such as consumer electronics, fashion, home essentials, groceries, and lifestyle products. Since 2018, Walmart has held a controlling stake in the company."
+ },
+ "sources": [
+  {
+   "what": "Product list, prices, ratings and photos: smartphones",
+   "url": "https://www.flipkart.com/search?q=smartphones"
+  },
+  {
+   "what": "Product list, prices, ratings and photos: televisions",
+   "url": "https://www.flipkart.com/search?q=television"
+  },
+  {
+   "what": "Product list, prices, ratings and photos: laptops",
+   "url": "https://www.flipkart.com/search?q=laptops"
+  },
+  {
+   "what": "Logo",
+   "url": "https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/flipkart-plus_8d85f4.png"
+  },
+  {
+   "what": "Company facts",
+   "url": "https://en.wikipedia.org/wiki/Flipkart"
+  }
+ ],
+ "missing": []
+}

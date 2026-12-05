@@ -1,0 +1,1348 @@
+{
+ "id": "paris_baguette",
+ "domain": "cafes",
+ "name": "Paris Baguette",
+ "country": "KR",
+ "site": "https://parisbaguette.com/",
+ "blurb": "Paris Baguette: cafe menu with 194 items.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names and descriptions where the page shows them, taken from official Paris Baguette US menu pages (names and photos; no prices), captured 2026-12-01. 0 of 194 items have a price (blank means the page showed none). Photos are the official product images. Theme colours read from the brand's own site and logo; hero and about copy from its own pages.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#333333",
+  "mute": "#8f8f8f",
+  "line": "#e2e2e2",
+  "card": "#f7f7f7",
+  "accent": "#505378",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#333333",
+  "heroBg": "#e2e2e9",
+  "heroInk": "#1a1a1a",
+  "radius": "8px",
+  "font": "serif",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "\"Helvetica Neue\", HelveticaNeue, Helvetica, Arial, sans-serif",
+  "headFont": "\"Helvetica Neue\", HelveticaNeue, Helvetica, Arial, sans-serif",
+  "headWeight": "500"
+ },
+ "logo": {
+  "text": "Paris Baguette",
+  "image": "/brandlogos/paris_baguette.png"
+ },
+ "hero": {
+  "headline": "Paris Baguette",
+  "sub": "Smiles are served daily at Paris Baguette. Enjoy delicious pastries, warm breads, stunning cakes and expertly brewed drinks while feeling right at home.",
+  "cta": "Order now",
+  "cta2": "Our story"
+ },
+ "categories": [
+  {
+   "title": "Seasonal Sweets",
+   "items": [
+    {
+     "name": "Snowman King Cream Donut",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/01-snowman-king-cream-donut.webp"
+    },
+    {
+     "name": "Peppermint Mochi Donut",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/02-peppermint-mochi-donut.webp"
+    },
+    {
+     "name": "Peppermint Mocha Supreme Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/03-peppermint-mocha-supreme-croissant.webp"
+    },
+    {
+     "name": "Peppermint Hot Chocolate Waffle",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/04-peppermint-hot-chocolate-waffle.webp"
+    },
+    {
+     "name": "Creme Brulee Supreme Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/05-creme-brulee-supreme-croissant.webp"
+    },
+    {
+     "name": "Cinnamon Churro Creme Brulee Mini Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/06-cinnamon-churro-creme-brulee-mini-croiss.webp"
+    },
+    {
+     "name": "French Chocolate Eclair",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/07-french-chocolate-eclair.webp"
+    }
+   ]
+  },
+  {
+   "title": "Seasonal Sips",
+   "items": [
+    {
+     "name": "Iced Creme Brulee Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/08-iced-creme-brulee-latte.webp"
+    },
+    {
+     "name": "Creme Brulee Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/09-creme-brulee-latte.webp"
+    },
+    {
+     "name": "Iced Tiramisu Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/10-iced-tiramisu-latte.webp"
+    },
+    {
+     "name": "Tiramisu Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/11-tiramisu-latte.webp"
+    },
+    {
+     "name": "Iced Peppermint Mocha",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/12-iced-peppermint-mocha.webp"
+    },
+    {
+     "name": "Peppermint Mocha",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/13-peppermint-mocha.webp"
+    },
+    {
+     "name": "Peppermint Hot Chocolate",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/14-peppermint-hot-chocolate.webp"
+    },
+    {
+     "name": "Chai Oatmilk Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/15-chai-oatmilk-latte.webp"
+    },
+    {
+     "name": "Iced Chai Oatmilk Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/16-iced-chai-oatmilk-latte.webp"
+    }
+   ]
+  },
+  {
+   "title": "Cakes",
+   "items": [
+    {
+     "name": "Chocolate Mathilde Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/20-chocolate-mathilde-cake.webp"
+    },
+    {
+     "name": "Strawberry Soft Cream Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/21-strawberry-soft-cream-cake.webp"
+    },
+    {
+     "name": "Red Velvet Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/22-red-velvet-cake.webp"
+    },
+    {
+     "name": "Blueberry Chiffon Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/23-blueberry-chiffon-cake.webp"
+    },
+    {
+     "name": "Mini Chocolate Mousse Layer Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/24-mini-chocolate-mousse-layer-cake.webp"
+    },
+    {
+     "name": "Strawberry Matcha Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/25-strawberry-matcha-cake.webp"
+    },
+    {
+     "name": "Celebration Party Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/26-celebration-party-cake.webp"
+    },
+    {
+     "name": "Chocolate Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/27-chocolate-cake.webp"
+    },
+    {
+     "name": "Rainbow Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/28-rainbow-cake.webp"
+    },
+    {
+     "name": "NY Style Cheesecake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/29-ny-style-cheesecake.webp"
+    },
+    {
+     "name": "Chocoholic Chiffon Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/30-chocoholic-chiffon-cake.webp"
+    },
+    {
+     "name": "Blueberry Yogurt Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/31-blueberry-yogurt-cake.webp"
+    },
+    {
+     "name": "Cappuccino Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/32-cappuccino-cake.webp"
+    }
+   ]
+  },
+  {
+   "title": "Cake Slices, Cups & Tarts",
+   "items": [
+    {
+     "name": "Chocolate Mathilde Cake Slice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/35-chocolate-mathilde-cake-slice.webp"
+    },
+    {
+     "name": "Tiramisu Cake Slice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/36-tiramisu-cake-slice.webp"
+    },
+    {
+     "name": "Red Velvet Cake Slice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/37-red-velvet-cake-slice.webp"
+    },
+    {
+     "name": "Ganache Cream Cake Slice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/38-ganache-cream-cake-slice.webp"
+    },
+    {
+     "name": "Berry Tart",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/39-berry-tart.webp"
+    },
+    {
+     "name": "Blueberry Chiffon Cake Slice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/40-blueberry-chiffon-cake-slice.webp"
+    },
+    {
+     "name": "Rainbow Cake Slice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/41-rainbow-cake-slice.webp"
+    },
+    {
+     "name": "Celebration Cake Cup",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/42-celebration-cake-cup.webp"
+    },
+    {
+     "name": "NY Style Cheesecake Slice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/43-ny-style-cheesecake-slice.webp"
+    },
+    {
+     "name": "Chocolate Mousse Brownie Cup",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/44-chocolate-mousse-brownie-cup.webp"
+    },
+    {
+     "name": "Mocha Cake Slice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/45-mocha-cake-slice.webp"
+    },
+    {
+     "name": "Chocoholic Chiffon Cake Slice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/46-chocoholic-chiffon-cake-slice.webp"
+    },
+    {
+     "name": "Soufflé Cheesecake Slice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/47-souffl-cheesecake-slice.webp"
+    },
+    {
+     "name": "Blueberry Yogurt Cake Slice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/48-blueberry-yogurt-cake-slice.webp"
+    }
+   ]
+  },
+  {
+   "title": "Sweets & Pastries",
+   "items": [
+    {
+     "name": "Chocolate Supreme Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/49-chocolate-supreme-croissant.webp"
+    },
+    {
+     "name": "Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/50-croissant.webp"
+    },
+    {
+     "name": "Strawberry Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/51-strawberry-croissant.webp"
+    },
+    {
+     "name": "Raspberry Almond Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/52-raspberry-almond-croissant.webp"
+    },
+    {
+     "name": "Almond Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/53-almond-croissant.webp"
+    },
+    {
+     "name": "Chocolate Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/54-chocolate-croissant.webp"
+    },
+    {
+     "name": "Feuillete au Chocolat",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/55-feuillete-au-chocolat.webp"
+    },
+    {
+     "name": "Very Berry Pastry",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/56-very-berry-pastry.webp"
+    },
+    {
+     "name": "Fruit Pastry",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/57-fruit-pastry.webp"
+    },
+    {
+     "name": "Sourdough Pain au Chocolat",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/58-sourdough-pain-au-chocolat.webp"
+    },
+    {
+     "name": "Pain aux Raisins",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/59-pain-aux-raisins.webp"
+    },
+    {
+     "name": "Chausson aux Pommes (French Apple Turnover)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/60-chausson-aux-pommes-french-apple-turnove.webp"
+    },
+    {
+     "name": "Coffee Danish",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/61-coffee-danish.webp"
+    },
+    {
+     "name": "Cherry Greek Yogurt Danish",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/62-cherry-greek-yogurt-danish.webp"
+    },
+    {
+     "name": "Almond Pastry",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/63-almond-pastry.webp"
+    },
+    {
+     "name": "Sweet Potato Pastry",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/64-sweet-potato-pastry.webp"
+    },
+    {
+     "name": "Pineapple Brulee Pastry",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/65-pineapple-brulee-pastry.webp"
+    },
+    {
+     "name": "Cinnamon Apple Pie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/66-cinnamon-apple-pie.webp"
+    },
+    {
+     "name": "Coffee Bun",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/67-coffee-bun.webp"
+    },
+    {
+     "name": "Cream Cheese Pastry",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/68-cream-cheese-pastry.webp"
+    },
+    {
+     "name": "Mini Strawberry Lemon Cream Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/69-mini-strawberry-lemon-cream-croissant.webp"
+    },
+    {
+     "name": "Pastel De Nata",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/70-pastel-de-nata.webp"
+    },
+    {
+     "name": "Cheese Tart",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/71-cheese-tart.webp"
+    },
+    {
+     "name": "Chocolate Cream Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/72-chocolate-cream-bread.webp"
+    },
+    {
+     "name": "Tiramisu Tart",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/73-tiramisu-tart.webp"
+    },
+    {
+     "name": "Palmier",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/74-palmier.webp"
+    },
+    {
+     "name": "Fruit Bite (Raspberry)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/75-fruit-bite-raspberry.webp"
+    },
+    {
+     "name": "Sticky Milk Buns",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/76-sticky-milk-buns.webp"
+    },
+    {
+     "name": "Whole Red Bean Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/77-whole-red-bean-bread.webp"
+    },
+    {
+     "name": "Butter Cream Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/78-butter-cream-bread.webp"
+    },
+    {
+     "name": "Walnut Cream Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/79-walnut-cream-bread.webp"
+    },
+    {
+     "name": "Peanut Crumb Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/80-peanut-crumb-bread.webp"
+    },
+    {
+     "name": "Choux Cream Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/81-choux-cream-bread.webp"
+    },
+    {
+     "name": "Sweet Potato Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/82-sweet-potato-bread.webp"
+    },
+    {
+     "name": "Mini Croissant 6pc",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/83-mini-croissant-6pc.webp"
+    }
+   ]
+  },
+  {
+   "title": "Donuts",
+   "items": [
+    {
+     "name": "Croissant Donut",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/84-croissant-donut.webp"
+    },
+    {
+     "name": "Coffee Croissant Donut",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/85-coffee-croissant-donut.webp"
+    },
+    {
+     "name": "King Cream Donut",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/86-king-cream-donut.webp"
+    },
+    {
+     "name": "Strawberry Mochi Donut",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/87-strawberry-mochi-donut.webp"
+    },
+    {
+     "name": "Sugar Mochi Donut",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/88-sugar-mochi-donut.webp"
+    },
+    {
+     "name": "Twisted Donut",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/89-twisted-donut.webp"
+    },
+    {
+     "name": "Jumbo Twisted Donut",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/90-jumbo-twisted-donut.webp"
+    },
+    {
+     "name": "Sweet Rice Red Bean Puff",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/91-sweet-rice-red-bean-puff.webp"
+    }
+   ]
+  },
+  {
+   "title": "Savories",
+   "items": [
+    {
+     "name": "Pastry Frank",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/92-pastry-frank.webp"
+    },
+    {
+     "name": "Ham & Cheese Pastry",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/93-ham-cheese-pastry.webp"
+    },
+    {
+     "name": "Hash Brown Bread with Ham & Cheese",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/94-hash-brown-bread-with-ham-cheese.webp"
+    },
+    {
+     "name": "4 Cheese Quiche",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/95-4-cheese-quiche.webp"
+    },
+    {
+     "name": "Salted Butter Twist Roll",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/96-salted-butter-twist-roll.webp"
+    },
+    {
+     "name": "Smoked Sausage Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/97-smoked-sausage-bread.webp"
+    }
+   ]
+  },
+  {
+   "title": "Shareable Breads",
+   "items": [
+    {
+     "name": "Baguette",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/98-baguette.webp"
+    },
+    {
+     "name": "Sourdough Loaf Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/99-sourdough-loaf-bread.webp"
+    },
+    {
+     "name": "Milk Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/100-milk-bread.webp"
+    },
+    {
+     "name": "Soft Cream Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/101-soft-cream-bread.webp"
+    },
+    {
+     "name": "Raisin Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/102-raisin-bread.webp"
+    },
+    {
+     "name": "Multigrain Bread",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/103-multigrain-bread.webp"
+    },
+    {
+     "name": "French Jams",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/104-french-jams.webp"
+    }
+   ]
+  },
+  {
+   "title": "Breakfast Sandwiches",
+   "items": [
+    {
+     "name": "Bacon, Egg & Cheddar Croissant",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/105-bacon-egg-cheddar-croissant.webp"
+    },
+    {
+     "name": "Ham, Egg & Swiss Twist Roll",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/106-ham-egg-swiss-twist-roll.webp"
+    },
+    {
+     "name": "Egg & Cheddar Twist Roll",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/107-egg-cheddar-twist-roll.webp"
+    },
+    {
+     "name": "Sourdough Supreme Breakfast Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/108-sourdough-supreme-breakfast-sandwich.webp"
+    }
+   ]
+  },
+  {
+   "title": "Salads, Sandwiches & Wraps",
+   "items": [
+    {
+     "name": "Sourdough Turkey Melt",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/109-sourdough-turkey-melt.webp"
+    },
+    {
+     "name": "Grilled Cheese",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/110-grilled-cheese.webp"
+    },
+    {
+     "name": "Chicken Caesar Wrap",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/111-chicken-caesar-wrap.webp"
+    },
+    {
+     "name": "Caprese Baguette",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/112-caprese-baguette.webp"
+    },
+    {
+     "name": "Harvest Chicken Salad Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/113-harvest-chicken-salad-sandwich.webp"
+    },
+    {
+     "name": "Turkey Avocado Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/114-turkey-avocado-sandwich.webp"
+    },
+    {
+     "name": "Ham & Cheese Baguette",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/115-ham-cheese-baguette.webp"
+    },
+    {
+     "name": "Egg Salad Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/116-egg-salad-sandwich.webp"
+    },
+    {
+     "name": "Tuna Salad Sandwich",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/117-tuna-salad-sandwich.webp"
+    }
+   ]
+  },
+  {
+   "title": "Iced Beverages",
+   "items": [
+    {
+     "name": "Iced Strawberry Matcha Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/118-iced-strawberry-matcha-latte.webp"
+    },
+    {
+     "name": "Vanilla Sweet Cream Cold Brew",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/119-vanilla-sweet-cream-cold-brew.webp"
+    },
+    {
+     "name": "Iced Americano",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/122-iced-americano.webp"
+    },
+    {
+     "name": "Iced Black Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/124-iced-black-tea.webp"
+    },
+    {
+     "name": "Iced Green Tea",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/125-iced-green-tea.webp"
+    },
+    {
+     "name": "Iced Matcha Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/128-iced-matcha-latte.webp"
+    },
+    {
+     "name": "Iced Cappuccino",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/129-iced-cappuccino.webp"
+    },
+    {
+     "name": "Iced Cafe Mocha",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/132-iced-cafe-mocha.webp"
+    },
+    {
+     "name": "Iced Caramel Macchiato",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/133-iced-caramel-macchiato.webp"
+    }
+   ]
+  },
+  {
+   "title": "Hot Beverages",
+   "items": [
+    {
+     "name": "Brewed Coffee",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/136-brewed-coffee.webp"
+    },
+    {
+     "name": "Cappuccino",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/138-cappuccino.webp"
+    },
+    {
+     "name": "Cafe Mocha",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/140-cafe-mocha.webp"
+    },
+    {
+     "name": "Caramel Macchiato",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/141-caramel-macchiato.webp"
+    },
+    {
+     "name": "Espresso",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/145-espresso.webp"
+    },
+    {
+     "name": "Matcha Latte",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/148-matcha-latte.webp"
+    },
+    {
+     "name": "Hot Chocolate",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/149-hot-chocolate.webp"
+    }
+   ]
+  },
+  {
+   "title": "Bottled & Canned Beverages",
+   "items": [
+    {
+     "name": "PB Spring Water",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/150-pb-spring-water.webp"
+    },
+    {
+     "name": "Simply Orange Juice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/151-simply-orange-juice.webp"
+    },
+    {
+     "name": "Simply Apple Juice",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/152-simply-apple-juice.webp"
+    },
+    {
+     "name": "Simply Lemonade",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/153-simply-lemonade.webp"
+    },
+    {
+     "name": "Horizon Organic Milk",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/154-horizon-organic-milk.webp"
+    },
+    {
+     "name": "Horizon Organic Chocolate Milk",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/155-horizon-organic-chocolate-milk.webp"
+    },
+    {
+     "name": "San Pellegrino Sparkling",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/156-san-pellegrino-sparkling.webp"
+    },
+    {
+     "name": "San Pellegrino Limonata",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/157-san-pellegrino-limonata.webp"
+    },
+    {
+     "name": "Teas’ Tea (Green Tea)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/158-teas-tea-green-tea.webp"
+    },
+    {
+     "name": "Teas’ Tea (Jasmine Green)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/159-teas-tea-jasmine-green.webp"
+    },
+    {
+     "name": "Red Bull (Original)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/160-red-bull-original.webp"
+    },
+    {
+     "name": "Red Bull (Red Watermelon)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/161-red-bull-red-watermelon.webp"
+    },
+    {
+     "name": "Red Bull (Sugar Free)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/162-red-bull-sugar-free.webp"
+    },
+    {
+     "name": "Red Bull (Yellow Tropical)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/163-red-bull-yellow-tropical.webp"
+    },
+    {
+     "name": "Maison Perrier Forever Lime",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/164-maison-perrier-forever-lime.webp"
+    }
+   ]
+  },
+  {
+   "title": "Frozen Beverages",
+   "items": [
+    {
+     "name": "Coffee Frappe",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/165-coffee-frappe.webp"
+    },
+    {
+     "name": "Mocha Frappe",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/166-mocha-frappe.webp"
+    },
+    {
+     "name": "Matcha Frappe",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/167-matcha-frappe.webp"
+    },
+    {
+     "name": "Strawberry Smoothie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/169-strawberry-smoothie.webp"
+    },
+    {
+     "name": "Mango Smoothie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/170-mango-smoothie.webp"
+    }
+   ]
+  },
+  {
+   "title": "Roll Cakes & Packaged Treats",
+   "items": [
+    {
+     "name": "Signature Roll Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/171-signature-roll-cake.webp"
+    },
+    {
+     "name": "Cafe Mocha Roll Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/172-cafe-mocha-roll-cake.webp"
+    },
+    {
+     "name": "Duet Roll Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/173-duet-roll-cake.webp"
+    },
+    {
+     "name": "Strawberry Banana Roll Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/174-strawberry-banana-roll-cake.webp"
+    },
+    {
+     "name": "Green Tea Roll Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/175-green-tea-roll-cake.webp"
+    },
+    {
+     "name": "Honey Castella",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/176-honey-castella.webp"
+    },
+    {
+     "name": "Castella",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/177-castella.webp"
+    },
+    {
+     "name": "Mini Bon Delicieux",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/178-mini-bon-delicieux.webp"
+    },
+    {
+     "name": "Soft Cheese Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/179-soft-cheese-cake.webp"
+    },
+    {
+     "name": "Soft Strawberry Cheese Cake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/180-soft-strawberry-cheese-cake.webp"
+    },
+    {
+     "name": "Heavenly Cheesecake",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/181-heavenly-cheesecake.webp"
+    }
+   ]
+  },
+  {
+   "title": "Grab & Go",
+   "items": [
+    {
+     "name": "Gluten-Free Vegan Double Chocolate Chip Mini Loaf",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/182-gluten-free-vegan-double-chocolate-chip-.webp"
+    },
+    {
+     "name": "Gluten-Free Vegan Coffee Cake Mini Loaf",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/183-gluten-free-vegan-coffee-cake-mini-loaf.webp"
+    },
+    {
+     "name": "Triple Chocolate Chip Cookie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/184-triple-chocolate-chip-cookie.webp"
+    },
+    {
+     "name": "Macadamia Nut Cookie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/185-macadamia-nut-cookie.webp"
+    },
+    {
+     "name": "Decadent Chocolate Brownie",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/186-decadent-chocolate-brownie.webp"
+    },
+    {
+     "name": "Vegan Chocolate Chip Muffin",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/187-vegan-chocolate-chip-muffin.webp"
+    },
+    {
+     "name": "Vegan Blueberry Muffin",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/188-vegan-blueberry-muffin.webp"
+    },
+    {
+     "name": "Ms. Bear",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/189-ms-bear.webp"
+    },
+    {
+     "name": "Cream Puffs (6pc)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/190-cream-puffs-6pc.webp"
+    },
+    {
+     "name": "Macaron Set (6pcs)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/191-macaron-set-6pcs.webp"
+    },
+    {
+     "name": "Macaron Set (12pcs)",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/192-macaron-set-12pcs.webp"
+    },
+    {
+     "name": "Miss Vickie’s Chips",
+     "price": "",
+     "desc": "",
+     "v": false,
+     "image": "/brandimg/paris_baguette/193-miss-vickie-s-chips.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [],
+ "about": {
+  "title": "About",
+  "body": "Smiles are served daily at Paris Baguette. Enjoy delicious pastries, warm breads, stunning cakes and expertly brewed drinks while feeling right at home."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "official Paris Baguette US menu pages (names and photos; no prices)",
+    "url": "https://parisbaguette.com/menu/"
+   },
+   {
+    "what": "official website",
+    "url": "https://parisbaguette.com/"
+   }
+  ],
+  "missing": [
+   "item prices",
+   "live header labels and computed fonts not read: site returns a bot check to headless browsers; nav limited to the menu screen",
+   "locations list (locations is empty by convention)"
+  ]
+ },
+ "nav": [
+  {
+   "label": "MENU",
+   "go": "menu"
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "id": "gandi",
+ "domain": "hosting",
+ "name": "Gandi",
+ "country": "France",
+ "site": "https://www.gandi.net/en/domain",
+ "blurb": "Domain name registrar with free DNS, SSL for the first year and email forwarding.",
+ "verified": "partial",
+ "note": "Prices in EUR, taxes excluded, for France, as listed on gandi.net/en/domain 2026-12-01.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#0c0c30",
+  "mute": "#292952",
+  "line": "#ebebf6",
+  "card": "#ffffff",
+  "accent": "#6640fe",
+  "accentFg": "#ffffff",
+  "navBg": "#fff3ef",
+  "navInk": "#0c0c30",
+  "heroBg": "#fff3ef",
+  "heroInk": "#0d0b30",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Inter",
+  "headFont": "Fraunces",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "Gandi",
+  "image": "/brandlogos/gandi.svg"
+ },
+ "nav": [
+  {
+   "label": "Domain names",
+   "go": "domains"
+  },
+  {
+   "label": "Included for free",
+   "go": "dept-0"
+  },
+  {
+   "label": "Help",
+   "go": "support"
+  }
+ ],
+ "hero": {
+  "headline": "Buy domain names at Gandi",
+  "sub": "Domain names selected for you",
+  "cta": "Register",
+  "ctaGo": "domains"
+ },
+ "departments": [
+  {
+   "title": "Included for free",
+   "items": [
+    {
+     "name": "Domain name included with hosting",
+     "price": "",
+     "desc": "Choose your domain name, from a list of more than 80 available domain extensions, included for free with your hosting!",
+     "v": false
+    },
+    {
+     "name": "Free SSL certificate",
+     "price": "",
+     "desc": "Buy a domain name, get your SSL certificate free. Build trust and improve security with a well-ranked website using SSL/HTTPS, free for the first year when you buy a domain name.",
+     "v": false
+    },
+    {
+     "name": "Full-service, free Anycast DNS",
+     "price": "",
+     "desc": "Your domain's DNS (domain name system) is free, secure, and available with DNSSEC, high quality anycast DNS servers, configuration templates for quick configuration and automatic backups for no additional cost.",
+     "v": false
+    },
+    {
+     "name": "Aliases and redirections included",
+     "price": "",
+     "desc": "Provides aliases and email forwarding for maximum flexibility.",
+     "v": false
+    }
+   ],
+   "blurb": "Your domain name is included for free with your hosting!"
+  }
+ ],
+ "about": {
+  "title": "About Gandi",
+  "body": "The Gandi difference: When you buy domain names, we provide everything you need to hit the ground running, DNS, an SSL certificate, email and web forwarding, for free."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Domain prices (register, renew, transfer), copy",
+    "url": "https://www.gandi.net/en/domain"
+   },
+   {
+    "what": "Logo: the site's own inline header SVG, paths unmodified, fill #060614 added because the site paints it with CSS (computed fill rgb(6,6,20))",
+    "url": "https://www.gandi.net/en/domain"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01: header and hero bg #fff3ef, text #0c0c30, headings #0d0b30, secondary #292952, border #ebebf6, buttons #6640fe text #ffffff radius 32px, links #533be2; h1 Fraunces 700, body Inter 400",
+    "url": "https://www.gandi.net/en/domain"
+   },
+   {
+    "what": "Font files Fraunces 72pt Soft SemiBold and Inter Regular and SemiBold (latin) woff2 served by gandi.net, copied unmodified to public/brandfonts/gandi with OFL texts",
+    "url": "https://www.gandi.net/static/fonts/Fraunces72ptSoft-SemiBold.35ff98584f74.woff2"
+   }
+  ],
+  "missing": [
+   "no photo: the domain page has no photos",
+   "only the 10 domain extensions listed on the page are built; the page shows a Promo label on some register prices, and the price shown is the promo register price",
+   "header links Discounts, Blog, Log in are not built; nav uses Domain names, Included and Help",
+   "Fraunces is declared as headFont; the site serves the SemiBold 72pt Soft cut, weight 700 declared as on the h1",
+   "Developers and Businesses sections of the page were not read in full and are not built"
+  ]
+ },
+ "support": {
+  "title": "Help",
+  "faq": [
+   {
+    "q": "What do I get with a domain name?",
+    "a": "Your domain's DNS is free, secure, and available with DNSSEC. Gandi provides aliases and email forwarding, and an SSL certificate free for the first year when you buy a domain name."
+   }
+  ]
+ },
+ "domains": {
+  "title": "Domain names selected for you",
+  "sub": "Prices for France, Taxes excluded, in € (EUR)",
+  "cta": "Register",
+  "tlds": [
+   {
+    "tld": ".com",
+    "price": "€11.65",
+    "per": "register. Renew €31.98, transfer €11.65"
+   },
+   {
+    "tld": ".net",
+    "price": "€11.99",
+    "per": "register. Renew €40.00, transfer €14.22"
+   },
+   {
+    "tld": ".xyz",
+    "price": "€1.99",
+    "per": "register. Renew €30.00, transfer €13.57"
+   },
+   {
+    "tld": ".fr",
+    "price": "€6.00",
+    "per": "register. Renew €23.98, transfer €6.00"
+   },
+   {
+    "tld": ".eu",
+    "price": "€3.99",
+    "per": "register. Renew €30.00, transfer €13.29"
+   },
+   {
+    "tld": ".online",
+    "price": "€1.99",
+    "per": "register. Renew €100.00, transfer €36.49"
+   },
+   {
+    "tld": ".app",
+    "price": "€8.99",
+    "per": "register. Renew €40.00, transfer €16.86"
+   },
+   {
+    "tld": ".co.uk",
+    "price": "€5.99",
+    "per": "register. Renew €23.98, transfer FREE"
+   },
+   {
+    "tld": ".io",
+    "price": "€28.99",
+    "per": "register. Renew €64.99, transfer €49.00"
+   },
+   {
+    "tld": ".org",
+    "price": "€7.99",
+    "per": "register. Renew €31.98, transfer €15.20"
+   }
+  ]
+ }
+}

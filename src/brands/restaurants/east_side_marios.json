@@ -1,0 +1,677 @@
+{
+  "id": "east_side_marios",
+  "domain": "restaurants",
+  "name": "East Side Mario's",
+  "country": "CA",
+  "site": "https://www.eastsidemarios.com/",
+  "blurb": "East Side Mario's: Canadian Italian-American restaurant with pasta, pizza and family-sized plates.",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names, descriptions and photos come from the official menu data on www.eastsidemarios.com (/en/menu/food.html, loaded 1 Dec 2026). The page publishes no prices (they vary by restaurant), so price fields are empty. Colours from the site CSS. Two near-duplicate items were dropped to keep department rows even (Garden Salad, Strawberry Funnel Cakes for Two). Gate image pass: all 80 photos replaced with the site's own 1024x768 CDN originals. Drops for duplicate site photos: Veal Parm Hero Sandwich (same photo as Chicken Parm), Club Wrap Crispy (variant), Cheese Cappelletti and Build Your Own Pasta from Pasta (kept in Mini Marios with the same photos), Ultimate Canadian Calzone (same photo as Pepperoni Calzone, replaced with the real Double Cheese Fritti Pizza). Hero is now the site's own food-menu page banner (1280x549), distinct from every item photo.",
+  "theme": {
+    "bg": "#fbf8e7",
+    "ink": "#000000",
+    "mute": "#6a5a50",
+    "line": "#eadfce",
+    "card": "#ffffff",
+    "accent": "#ed1f24",
+    "accentFg": "#ffffff",
+    "navBg": "#186e38",
+    "navInk": "#ffffff",
+    "heroBg": "#a50521",
+    "heroInk": "#ffffff",
+    "radius": "18px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Cabin, Roboto, Helvetica Neue, Helvetica, Arial, sans-serif",
+    "headFont": "Cabin, Roboto, Helvetica Neue, Helvetica, Arial, sans-serif",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "EAST SIDE MARIO'S",
+    "image": "/brandlogos/east_side_marios.png"
+  },
+  "hero": {
+    "headline": "The home of All-You-Can-Eat",
+    "sub": "Hey Budda Boom Budda Bing! Enjoy Italian classics with ALL-YOU-CAN-EAT Soup, Salad and Garlic Homeloaf at East Side Mario's. AMORE for the whole famiglia!",
+    "cta": "Order now",
+    "cta2": "See the menu",
+    "image": "/brandimg/east_side_marios/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "Starters",
+      "items": [
+        {
+          "name": "Budda Boomers",
+          "price": "",
+          "desc": "Deep-fried pizza dough tossed in garlic and Parmesan Romano. The perfect vessel for Mario's signature tomato sauce. (Serves 4)",
+          "image": "/brandimg/east_side_marios/01-budda-boomers.webp",
+          "v": false
+        },
+        {
+          "name": "Mozzarella Sticks",
+          "price": "",
+          "desc": "A stack of deep-fried and delicious, batons of cheesy goodness served with your choice of Mario's Signature Tomato or spicy Arrabbiata sauce.",
+          "image": "/brandimg/east_side_marios/02-mozzarella-sticks.webp",
+          "v": false
+        },
+        {
+          "name": "Calamari Fritti",
+          "price": "",
+          "desc": "Strips of lightly seasoned fried calamari served with Mario's Signature Tomato and Pesto Aioli.",
+          "image": "/brandimg/east_side_marios/03-calamari-fritti.webp",
+          "v": false
+        },
+        {
+          "name": "Calamari al Diavolo",
+          "price": "",
+          "desc": "Crisp strips of calamari, drizzled with tomato broth and topped with onion, garlic, red and green peppers and a hot cherry bomb. BOOM!",
+          "image": "/brandimg/east_side_marios/04-calamari-al-diavolo.webp",
+          "v": false
+        },
+        {
+          "name": "Cheesy Spinach Dip",
+          "price": "",
+          "desc": "Oven-baked spinach dip now with even more cheese, topped with house-made tomato basil bruschetta and served with a garlic twist for dipping.",
+          "image": "/brandimg/east_side_marios/05-cheesy-spinach-dip.webp",
+          "v": false
+        },
+        {
+          "name": "Garlic Parmesan Chicken Wings",
+          "price": "",
+          "desc": "Drums and flats, served with celery and creamy Caesar dip.",
+          "image": "/brandimg/east_side_marios/06-garlic-parmesan-chicken-wings.webp",
+          "v": false
+        },
+        {
+          "name": "Bruschetta Flatbread",
+          "price": "",
+          "desc": "We bake our traditional pizza crust with mozzarella cheese until golden brown and top it with delicious bruschetta mix, goat cheese and fresh arugula. Finished with a balsamic drizzle.",
+          "image": "/brandimg/east_side_marios/07-bruschetta-flatbread.webp",
+          "v": false
+        },
+        {
+          "name": "Nonna's Cheesy Garlic Bread",
+          "price": "",
+          "desc": "Our classic pizza dough smothered with a garlicky spread and pizza mozzarella, then sprinkled with Parm Romano cheese. Baked to golden perfection and served with a creamy Caesar dip.",
+          "image": "/brandimg/east_side_marios/08-nonna-s-cheesy-garlic-bread.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Soups & Salads",
+      "items": [
+        {
+          "name": "Caesar Salad",
+          "price": "",
+          "desc": "The unbeatable combo of romaine lettuce, bacon pieces and seasoned croutons tossed with our robust and creamy Caesar dressing.",
+          "image": "/brandimg/east_side_marios/10-caesar-salad.webp",
+          "v": false
+        },
+        {
+          "name": "Italian Wedding Soup",
+          "price": "",
+          "desc": "The perfect marriage of chicken broth, mini meatballs, confetti pasta and spinach.",
+          "image": "/brandimg/east_side_marios/11-italian-wedding-soup.webp",
+          "v": false
+        },
+        {
+          "name": "Roasted Garlic Tomato Soup",
+          "price": "",
+          "desc": "Smooth tomato purée combined with sweet and mellow roasted garlic in a vegetarian broth with hints of basil, fennel and sweet cream.",
+          "image": "/brandimg/east_side_marios/12-roasted-garlic-tomato-soup.webp",
+          "v": false
+        },
+        {
+          "name": "Creamy Potato Bacon Soup",
+          "price": "",
+          "desc": "Creamy Potato Bacon Soup",
+          "image": "/brandimg/east_side_marios/13-creamy-potato-bacon-soup.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Pasta",
+      "items": [
+        {
+          "name": "Creamy Garlic Steak Fettuccine",
+          "price": "",
+          "desc": "Fettuccine tossed in a rich, creamy Parmesan cheese pepper sauce, topped with sliced grilled sirloin steak, roasted mushrooms, and fresh arugula.",
+          "image": "/brandimg/east_side_marios/14-creamy-garlic-steak-fettuccine.webp",
+          "v": false
+        },
+        {
+          "name": "Crispy Chicken Bacon Rose",
+          "price": "",
+          "desc": "Buttery, crisp chicken alongside penne tossed with smokey bacon, caramelized onion, and parmesan Romano in a spicy tomato cream sauce.",
+          "image": "/brandimg/east_side_marios/15-crispy-chicken-bacon-rose.webp",
+          "v": false
+        },
+        {
+          "name": "Shrimp & Salmon Spaghetti",
+          "price": "",
+          "desc": "Salmon and shrimp sauteed with garlic and herb cream sauce, bruschetta, olive oil, and garnished with parsley.",
+          "image": "/brandimg/east_side_marios/16-shrimp-salmon-spaghetti.webp",
+          "v": false
+        },
+        {
+          "name": "Linguine Chicken Tetrazzini",
+          "price": "",
+          "desc": "Seasoned chicken breast, roasted button mushrooms and fresh bruschetta tossed in Alfredo sauce. Now, that's Amore! Includes your choice of Soup/Salad and Garlic Homeloaf.",
+          "image": "/brandimg/east_side_marios/17-linguine-chicken-tetrazzini.webp",
+          "v": false
+        },
+        {
+          "name": "Double-Bacon Carbonara",
+          "price": "",
+          "desc": "Crispy bacon over linguine with Alfredo sauce, green onions and even more bacon. Includes your choice of Soup/Salad and Garlic Homeloaf.",
+          "image": "/brandimg/east_side_marios/18-double-bacon-carbonara.webp",
+          "v": false
+        },
+        {
+          "name": "Linguine Chicken Amatriciana",
+          "price": "",
+          "desc": "We call it 'Amtrak' for short and you can too! Seasoned chicken breast with fresh peppers, garlic, bacon, roasted button mushrooms and cracked black pepper tossed in our Rosé sauce. Includes your choice of Soup/Salad and Garlic Homeloaf.",
+          "image": "/brandimg/east_side_marios/19-linguine-chicken-amatriciana.webp",
+          "v": false
+        },
+        {
+          "name": "Scallop Carbonara",
+          "price": "",
+          "desc": "Three bacon-wrapped scallops atop linguine with Alfredo sauce, bacon, green onions and even more scallops. Includes your choice of Soup/Salad and Garlic Homeloaf.",
+          "image": "/brandimg/east_side_marios/20-scallop-carbonara.webp",
+          "v": false
+        },
+        {
+          "name": "Gigantico Three Cheese Ravioli",
+          "price": "",
+          "desc": "A cheese lover's dream come true! Fresh pasta, double-stuffed with fontina, ricotta and parmesan cheeses. Tossed in a velvety Alfredo sauce with roma tomatoes, sauteed garlic and wilted arugula. Includes your choice of Soup or Salad and Garlic Homeloaf.",
+          "image": "/brandimg/east_side_marios/22-gigantico-three-cheese-ravioli.webp",
+          "v": false
+        },
+        {
+          "name": "Spaghetti Primavera with Goat Cheese",
+          "price": "",
+          "desc": "Italian vegetables and bruschetta sautéed in a pesto primavera sauce topped with goat cheese.",
+          "image": "/brandimg/east_side_marios/23-spaghetti-primavera-with-goat-cheese.webp",
+          "v": false
+        },
+        {
+          "name": "Homemade Meat Lasagna",
+          "price": "",
+          "desc": "Layers and layers of pizza mozzarella and Parmesan Romano cheese, rich meaty bolognese, creamy Alfredo, mini meatballs, fresh pasta and Marios Signature Tomato Sauce.",
+          "image": "/brandimg/east_side_marios/24-homemade-meat-lasagna.webp",
+          "v": false
+        },
+        {
+          "name": "Sausage & Peppers Penne",
+          "price": "",
+          "desc": "Spicy Italian sausage and roasted red and green peppers sautéed with our spicy Arrabbiata sauce. Includes your choice of Soup/Salad and Garlic Homeloaf.",
+          "image": "/brandimg/east_side_marios/25-sausage-peppers-penne.webp",
+          "v": false
+        },
+        {
+          "name": "Shrimp Alfredo",
+          "price": "",
+          "desc": "Sautéed shrimp and fresh bruschetta tossed with fettuccine pasta in a creamy garlic Alfredo sauce. Finished with green onions. Includes your choice of Soup/Salad and Garlic Homeloaf.",
+          "image": "/brandimg/east_side_marios/26-shrimp-alfredo.webp",
+          "v": false
+        },
+        {
+          "name": "Seafood Linguine",
+          "price": "",
+          "desc": "Shrimp, mussels and scallops simmered in a light tomato broth. Includes your choice of Soup/Salad and Garlic Homeloaf.",
+          "image": "/brandimg/east_side_marios/27-seafood-linguine.webp",
+          "v": false
+        },
+        {
+          "name": "Roasted Garlic Fettuccine Alfredo With Chicken",
+          "price": "",
+          "desc": "Creamy Alfredo with roasted garlic, topped with slices of seasoned chicken breast. Includes your choice of Soup/Salad and Garlic Homeloaf.",
+          "image": "/brandimg/east_side_marios/28-roasted-garlic-fettuccine-alfredo-with-c.webp",
+          "v": false
+        },
+        {
+          "name": "Mario's Spaghetti & Meatballs",
+          "price": "",
+          "desc": "Six delizioso meatballs nestled on top of Mario's Signature Tomato sauce.  Includes your choice of Soup/Salad and Garlic Homeloaf.",
+          "image": "/brandimg/east_side_marios/29-mario-s-spaghetti-meatballs.webp",
+          "v": false
+        },
+        {
+          "name": "Fettuccine Alfredo",
+          "price": "",
+          "desc": "Fettuccine pasta tossed in a rich, creamy Alfredo sauce.",
+          "image": "/brandimg/east_side_marios/31-fettuccine-alfredo.webp",
+          "v": false
+        },
+        {
+          "name": "Cheesy Baked Penne with Rosé",
+          "price": "",
+          "desc": "Cheesy baked penne with rosé",
+          "image": "/brandimg/east_side_marios/32-cheesy-baked-penne-with-ros.webp",
+          "v": false
+        },
+        {
+          "name": "Spaghetti Bolognese",
+          "price": "",
+          "desc": "Spaghetti Bolognese",
+          "image": "/brandimg/east_side_marios/33-spaghetti-bolognese.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Pizza",
+      "items": [
+        {
+          "name": "Deluxe Pizza",
+          "price": "",
+          "desc": "Pepperoni, sliced mushrooms, red onions, green and red peppers.",
+          "image": "/brandimg/east_side_marios/34-deluxe-pizza.webp",
+          "v": false
+        },
+        {
+          "name": "Balsamic Pesto Pizza",
+          "price": "",
+          "desc": "Basil pesto, pizza mozzarella, caramelized onions, goat cheese, fresh arugula and balsamic drizzle.",
+          "image": "/brandimg/east_side_marios/35-balsamic-pesto-pizza.webp",
+          "v": false
+        },
+        {
+          "name": "Hawaiian Heat Pizza",
+          "price": "",
+          "desc": "Topped with bacon, ham, pineapple and hot pepperoncini,  taste a lil' heat in every bite!",
+          "image": "/brandimg/east_side_marios/36-hawaiian-heat-pizza.webp",
+          "v": false
+        },
+        {
+          "name": "The Ultimate Canadian Pizza",
+          "price": "",
+          "desc": "Pepperoni, crispy bacon and sliced button mushrooms.  How about that, eh?",
+          "image": "/brandimg/east_side_marios/37-the-ultimate-canadian-pizza.webp",
+          "v": false
+        },
+        {
+          "name": "Four Meat Pizza",
+          "price": "",
+          "desc": "Pepperoni, spicy Italian sausage, ham and bacon.",
+          "image": "/brandimg/east_side_marios/38-four-meat-pizza.webp",
+          "v": false
+        },
+        {
+          "name": "Pepperoni Calzone",
+          "price": "",
+          "desc": "Pizza mozzarella and pepperoni.",
+          "image": "/brandimg/east_side_marios/39-pepperoni-calzone.webp",
+          "v": false
+        },
+        {
+          "name": "10'' Cauliflower Crust Pizza",
+          "price": "",
+          "desc": "Create your own pizza on our gluten free cauliflower crust. Topped with tomato and cheese you can create your own masterpiece with our choice of toppings. Please note that our Spicy Italian Sausage contains dairy and wheat.",
+          "image": "/brandimg/east_side_marios/41-10-cauliflower-crust-pizza.webp",
+          "v": false
+        },
+        {
+          "name": "Double Cheese Fritti Pizza",
+          "price": "",
+          "desc": "Extra cheese pizza topped with a crispy, house-made Five Cheese & Spinach Fritti for the ultimate cheesy finish.",
+          "image": "/brandimg/east_side_marios/40-double-cheese-fritti-pizza.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Parmigiana & Entrées",
+      "items": [
+        {
+          "name": "Mario's Chicken Parmigiana",
+          "price": "",
+          "desc": "Hand-breaded Chicken Parmigiana made fresh daily. Served with loads of spaghetti and Mario's Signature Tomato Sauce.",
+          "image": "/brandimg/east_side_marios/42-mario-s-chicken-parmigiana.webp",
+          "v": false
+        },
+        {
+          "name": "Triple Threat Parmigiana",
+          "price": "",
+          "desc": "Mario's famous Chicken Parmigiana with a triple sauce twist! Chicken parm topped with cheesy Alfredo sauce and loads of  pizza mozzarella served alongside spaghetti tossed in Mario's Signature Tomato Sauce.  Finished with a drizzle of basil pesto over everything!",
+          "image": "/brandimg/east_side_marios/43-triple-threat-parmigiana.webp",
+          "v": false
+        },
+        {
+          "name": "Veal Parmigiana",
+          "price": "",
+          "desc": "Golden brown veal cutlets, topped with Mario's Signature Tomato sauce, loads of pizza mozzarella and baked to perfection. Served with penne and more of Mario's Signature Tomato Sauce.",
+          "image": "/brandimg/east_side_marios/44-veal-parmigiana.webp",
+          "v": false
+        },
+        {
+          "name": "Mario's Mangia Sampler",
+          "price": "",
+          "desc": "Mario's Jr. Chicken Parm, Fettuccine Alfredo and a half portion of our meat house-made lasagna.",
+          "image": "/brandimg/east_side_marios/45-mario-s-mangia-sampler.webp",
+          "v": false
+        },
+        {
+          "name": "Hell's Kitchen Chicken",
+          "price": "",
+          "desc": "Two seasoned chicken scallopini simmered with roasted button mushrooms and marinated tomatoes in a spicy tomato broth. Served with roasted Italian vegetables and your choice of side.",
+          "image": "/brandimg/east_side_marios/46-hell-s-kitchen-chicken.webp",
+          "v": false
+        },
+        {
+          "name": "East Side Fish and Chips",
+          "price": "",
+          "desc": "Two battered haddock fillets with tartar sauce and fries.",
+          "image": "/brandimg/east_side_marios/47-east-side-fish-and-chips.webp",
+          "v": false
+        },
+        {
+          "name": "Baked Salmon Alfr-esto Bowl",
+          "price": "",
+          "desc": "Perfectly seasoned salmon baked to perfection. Served with roasted Italian vegetables and creamy Alfredo pesto bow ties.",
+          "image": "/brandimg/east_side_marios/48-baked-salmon-alfr-esto-bowl.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken & Shrimp Scampi",
+          "price": "",
+          "desc": "Two grilled seasoned chicken scallopini  & sautéed shrimp topped with a garlicky butter bruschetta sauce.  Served with roasted Italian vegetables and your choice of side.",
+          "image": "/brandimg/east_side_marios/49-chicken-shrimp-scampi.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Tenders",
+          "price": "",
+          "desc": "Crispy chicken tenders served with fries and plum sauce for dipping.",
+          "image": "/brandimg/east_side_marios/50-chicken-tenders.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Sandwiches",
+      "items": [
+        {
+          "name": "Chicken Parm Hero Sandwich",
+          "price": "",
+          "desc": "It's Gigantico! Two hand-breaded chicken scallopini, Mario's Signature Tomato sauce and provolone cheese, all served on a soft, toasted baguette.",
+          "image": "/brandimg/east_side_marios/51-chicken-parm-hero-sandwich.webp",
+          "v": false
+        },
+        {
+          "name": "Meatball Hoagie",
+          "price": "",
+          "desc": "Five meatballs stuffed in a toasted baguette topped with Mario's Signature Tomato Sauce, and melted provolone cheese. Served with even more sauce for dipping.",
+          "image": "/brandimg/east_side_marios/53-meatball-hoagie.webp",
+          "v": false
+        },
+        {
+          "name": "Club Wrap - Grilled",
+          "price": "",
+          "desc": "Grilled seasoned chicken, bacon, bruschetta, romaine lettuce and pesto aioli on a flour tortilla. Finished on the grill.",
+          "image": "/brandimg/east_side_marios/54-club-wrap-grilled.webp",
+          "v": false
+        },
+        {
+          "name": "Grilled Chicken Stromboli-wich",
+          "price": "",
+          "desc": "A cheesy pizza crust sandwich stuffed with grilled marinated chicken breasts, chopped romaine lettuce, sweet bell peppers, house-made bruschetta and drizzled with pesto aioli.",
+          "image": "/brandimg/east_side_marios/56-grilled-chicken-stromboli-wich.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Sweets",
+      "items": [
+        {
+          "name": "Strawberry Funnel Cake",
+          "price": "",
+          "desc": "Golden and deep fried dough tossed in cinnamon sugar and topped with vanilla ice cream, whipped cream and strawberry sauce!",
+          "image": "/brandimg/east_side_marios/57-strawberry-funnel-cake.webp",
+          "v": false
+        },
+        {
+          "name": "Mini Oreo Cheesecake",
+          "price": "",
+          "desc": "Oreo cheesecake on an oreo cookie crust.",
+          "image": "/brandimg/east_side_marios/59-mini-oreo-cheesecake.webp",
+          "v": false
+        },
+        {
+          "name": "Mini Cheesecake",
+          "price": "",
+          "desc": "Creamy cheesecake on a graham crust served with a mixed berry compote.",
+          "image": "/brandimg/east_side_marios/60-mini-cheesecake.webp",
+          "v": false
+        },
+        {
+          "name": "Mini Triple Chocolate Mousse Cake",
+          "price": "",
+          "desc": "Semi sweet chocolate mousse and white chocolate mousse sit on top of a decadent chocolate sponge cake. Dipped in rich chocolate glaze and white chocolate drizzle.",
+          "image": "/brandimg/east_side_marios/61-mini-triple-chocolate-mousse-cake.webp",
+          "v": false
+        },
+        {
+          "name": "Funfetti Cake",
+          "price": "",
+          "desc": "Moist funfetti sponge cake rolled with a vanilla buttercream. Served with whipped cream and sprinkles!",
+          "image": "/brandimg/east_side_marios/62-funfetti-cake.webp",
+          "v": false
+        },
+        {
+          "name": "Mini Dessert Trio",
+          "price": "",
+          "desc": "Try all three mini desserts - perfect for sharing for the ultimate mini indulgence.",
+          "image": "/brandimg/east_side_marios/63-mini-dessert-trio.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Mini Marios",
+      "items": [
+        {
+          "name": "Cheese Cappelletti",
+          "price": "",
+          "desc": "Pasta stuffed with ricotta cheese filling then baked with pizza mozzarella and tossed in rosé sauce. Includes your choice of drink and dessert.",
+          "image": "/brandimg/east_side_marios/64-cheese-cappelletti.webp",
+          "v": false
+        },
+        {
+          "name": "Chicken Fingers",
+          "price": "",
+          "desc": "Served with plum sauce and choice of salad or fries. Includes your choice of drink and dessert.",
+          "image": "/brandimg/east_side_marios/65-chicken-fingers.webp",
+          "v": false
+        },
+        {
+          "name": "Build Your Own Pasta",
+          "price": "",
+          "desc": "Pick Your Pasta, Select Your Sauce. Includes your choice of drinks and dessert.",
+          "image": "/brandimg/east_side_marios/66-build-your-own-pasta.webp",
+          "v": false
+        },
+        {
+          "name": "Cheesy Alfredo",
+          "price": "",
+          "desc": "Pasta with mozzarella and a creamy Alfredo sauce. Includes your choice of drink and dessert.",
+          "image": "/brandimg/east_side_marios/67-cheesy-alfredo.webp",
+          "v": false
+        },
+        {
+          "name": "Build Your Own 2-Topping Pizza",
+          "price": "",
+          "desc": "Comes with Mario's tomato sauce and pizza mozzarella. Then add two free toppings!  Includes your choice of drink and dessert.",
+          "image": "/brandimg/east_side_marios/68-build-your-own-2-topping-pizza.webp",
+          "v": false
+        },
+        {
+          "name": "Colour Changing Chiller",
+          "price": "",
+          "desc": "Blue raspberry lemonade that changes colour as you stir it! Finished with a sprinkle rim and a wand of cotton candy.",
+          "image": "/brandimg/east_side_marios/69-colour-changing-chiller.webp",
+          "v": false
+        },
+        {
+          "name": "Strawberry Orange Dreamsicle",
+          "price": "",
+          "desc": "Orange slush topped with strawberry purée! Garnished with a Whipped Cream Candy Cloud!",
+          "image": "/brandimg/east_side_marios/70-strawberry-orange-dreamsicle.webp",
+          "v": false
+        },
+        {
+          "name": "Rainbow Shirley",
+          "price": "",
+          "desc": "Comes with a cotton candy magic wand!",
+          "image": "/brandimg/east_side_marios/71-rainbow-shirley.webp",
+          "v": false
+        },
+        {
+          "name": "Green Apple Fizz",
+          "price": "",
+          "desc": "Jolly Rancher Green Apple, but as a delicious soda! Garnished with a Whipped Cream Candy Cloud!",
+          "image": "/brandimg/east_side_marios/72-green-apple-fizz.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Sides",
+      "items": [
+        {
+          "name": "Add Homeloaf",
+          "price": "",
+          "desc": "Add Homeloaf",
+          "image": "/brandimg/east_side_marios/73-add-homeloaf.webp",
+          "v": false
+        },
+        {
+          "name": "Spicy Arrabbiata Dip (2oz.)",
+          "price": "",
+          "desc": "Spicy Arrabbiata Dip",
+          "image": "/brandimg/east_side_marios/74-spicy-arrabbiata-dip-2oz.webp",
+          "v": false
+        },
+        {
+          "name": "Mario's Tomato Sauce Dip (2oz.)",
+          "price": "",
+          "desc": "Tomato Sauce Dip",
+          "image": "/brandimg/east_side_marios/75-mario-s-tomato-sauce-dip-2oz.webp",
+          "v": false
+        },
+        {
+          "name": "Creamy Garlic Dip (2oz.)",
+          "price": "",
+          "desc": "Creamy Garlic",
+          "image": "/brandimg/east_side_marios/76-creamy-garlic-dip-2oz.webp",
+          "v": false
+        },
+        {
+          "name": "Pesto Aioli Dip (2oz.)",
+          "price": "",
+          "desc": "Pesto Aioli Dip",
+          "image": "/brandimg/east_side_marios/77-pesto-aioli-dip-2oz.webp",
+          "v": false
+        },
+        {
+          "name": "Side Roasted Italian Vegetables",
+          "price": "",
+          "desc": "Green and red peppers, red onion, zucchini and button mushrooms are roasted together in a garlicky sauce.",
+          "image": "/brandimg/east_side_marios/78-side-roasted-italian-vegetables.webp",
+          "v": false
+        },
+        {
+          "name": "Mario's Potatoes",
+          "price": "",
+          "desc": "Mario's Potatoes",
+          "image": "/brandimg/east_side_marios/79-mario-s-potatoes.webp",
+          "v": false
+        },
+        {
+          "name": "French Fries",
+          "price": "",
+          "desc": "French Fries",
+          "image": "/brandimg/east_side_marios/80-french-fries.webp",
+          "v": false
+        }
+      ]
+    }
+  ],
+  "locations": [],
+  "about": {
+    "title": "About Us",
+    "body": "Bringing a Taste of Little Italy to Canada Since 1987! Since 1987, we've been serving up delicious, hearty Italian meals with a fun and welcoming atmosphere. We believe great Italian food should be abundant and accessible every day, bringing families together to Mangia! Mangia!"
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu items, descriptions and photos",
+        "url": "https://www.eastsidemarios.com/en/menu/food.html"
+      },
+      {
+        "what": "official site",
+        "url": "https://www.eastsidemarios.com/"
+      },
+      {
+        "what": "colours and fonts, from the live stylesheet: body #fbf8e7, nav green #186e38, buttons red #ed1f24, Cabin 400/700",
+        "url": "https://www.eastsidemarios.com/etc/designs/cara/eastsidemarios/clientlibs.min.css"
+      },
+      {
+        "what": "nav labels and their live URLs; hero headline is the live h1",
+        "url": "https://www.eastsidemarios.com/"
+      },
+      {
+        "what": "about copy: the site's own About Us page",
+        "url": "https://www.eastsidemarios.com/en/aboutus.html"
+      },
+      {
+        "what": "hero sub: the site's exact meta description",
+        "url": "https://www.eastsidemarios.com/"
+      }
+    ],
+    "missing": [
+      "prices (not published on the menu page)"
+    ]
+  },
+  "nav": [
+    {
+      "label": "LOCATIONS",
+      "go": "/en/locations.html"
+    },
+    {
+      "label": "MENUS",
+      "go": "/en/menu.html"
+    },
+    {
+      "label": "FREE APPETIZER",
+      "go": "/en/signup.html"
+    },
+    {
+      "label": "MINI MARIOS",
+      "go": "/en/minimarios.html"
+    },
+    {
+      "label": "GIFT CARDS",
+      "go": "/en/gift-cards.html"
+    },
+    {
+      "label": "GROUP EVENTS",
+      "go": "/en/groups.html"
+    },
+    {
+      "label": "SPECIALS",
+      "go": "/en/specials.html"
+    },
+    {
+      "label": "FRANCHISING",
+      "go": "/en/franchising.html"
+    }
+  ]
+}

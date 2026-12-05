@@ -1,0 +1,526 @@
+{
+ "id": "trainline",
+ "family": "booking",
+ "kind": "flight",
+ "name": "Trainline",
+ "country": "United Kingdom",
+ "site": "https://www.thetrainline.com/",
+ "blurb": "Train and coach tickets across the UK and Europe: times, prices and cheap tickets in one place.",
+ "verified": "yes",
+ "note": "Route data from thetrainline.com train-times pages (TrainTrip + FAQPage ld+json, published from-prices, journey times, ticket-type copy); city photos from thetrainline.com hero-images/cms media; logo trainline-mint.svg.",
+ "theme": {
+  "bg": "#f6fbfa",
+  "ink": "#192325",
+  "mute": "#6b6580",
+  "line": "#dcebe8",
+  "card": "#ffffff",
+  "accent": "#00a88f",
+  "accentFg": "#16003c",
+  "navBg": "#ffffff",
+  "navInk": "#192325",
+  "heroBg": "#d9f5ef",
+  "heroInk": "#16003c",
+  "radius": "12px",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+  "headFont": "DM Sans, system-ui, sans-serif",
+  "headWeight": 700
+ },
+ "logo": {
+  "text": "Trainline",
+  "image": "/brandlogos/trainline.svg"
+ },
+ "nav": [
+  {
+   "label": "Train times",
+   "go": "results"
+  },
+  {
+   "label": "Deals",
+   "go": "offers"
+  },
+  {
+   "label": "Destinations",
+   "go": "places"
+  },
+  {
+   "label": "My bookings",
+   "go": "account"
+  },
+  {
+   "label": "Help",
+   "go": "help"
+  }
+ ],
+ "promo": "Save 1/3 on train travel with a Railcard",
+ "hero": {
+  "eyebrow": "Trainline",
+  "headline": "Buy train tickets for travel in the UK and Europe",
+  "sub": "Live times and cheap tickets for UK and European rail, booked in a couple of taps.",
+  "cta": "Find cheap tickets",
+  "cta2": "See deals",
+  "image": "/brandimg/trainline/hero.webp"
+ },
+ "homeSections": [
+  "search",
+  "listings",
+  "offers",
+  "story"
+ ],
+ "labels": {
+  "noun": "train",
+  "placeCta": "View route",
+  "continueCta": "Continue to booking",
+  "placesLabel": "To",
+  "nightsLabel": "Journey type",
+  "guestsLabel": "Passengers"
+ },
+ "search": {
+  "title": "Where are you off to?",
+  "fields": [
+   {
+    "label": "From",
+    "placeholder": "London",
+    "bind": "place"
+   },
+   {
+    "label": "Out",
+    "placeholder": "Leaving at",
+    "bind": "checkin"
+   }
+  ],
+  "places": [
+   "Manchester",
+   "Edinburgh",
+   "Paris",
+   "Amsterdam",
+   "Brighton",
+   "Liverpool"
+  ],
+  "nights": [
+   "One way",
+   "Return",
+   "Open return"
+  ],
+  "guests": [
+   "1 Adult",
+   "2 Adults",
+   "1 Adult, 1 Child",
+   "2 Adults, 2 Children"
+  ],
+  "cta": "Find cheap tickets"
+ },
+ "filters": [
+  {
+   "label": "Fastest",
+   "flag": "fastest"
+  }
+ ],
+ "listings": {
+  "title": "Popular train routes from London",
+  "sub": "Journey times for six popular routes.",
+  "items": [
+   {
+    "id": "manchester",
+    "name": "London to Manchester",
+    "area": "Manchester",
+    "address": "London to Manchester",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "",
+    "per": "",
+    "tags": [
+     "Fastest 2 hours and 6 minutes",
+     "Average 2 hours and 44 minutes"
+    ],
+    "lacks": [],
+    "about": "You can get from London to Manchester by train in 2 hours and 44 minutes on average, with the fastest journeys taking just 2 hours and 6 minutes. You can also take the bus from London to Manchester. Check out our Journey Planner for more details.",
+    "policy": "The average journey time by train between London and Manchester is 2 hours and 44 minutes, with around 82 trains per day running on this route.",
+    "images": [
+     "/brandimg/trainline/manchester-1.webp",
+     "/brandimg/trainline/manchester-2.webp"
+    ],
+    "image": "/brandimg/trainline/manchester-1.webp",
+    "v": true
+   },
+   {
+    "id": "edinburgh",
+    "name": "London to Edinburgh (Waverley)",
+    "area": "Edinburgh (Waverley)",
+    "address": "London to Edinburgh (Waverley)",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "",
+    "per": "",
+    "tags": [
+     "Average 5 hours and 23 minutes"
+    ],
+    "lacks": [
+     "fastest"
+    ],
+    "about": "To get to Edinburgh (Waverley) from London, why not take the train? With 69 trains per day and an average journey time of 5 hours and 23 minutes, taking the train is a great way to travel. You can also catch the bus from London to Edinburgh (Waverley). See our",
+    "policy": "On average, it takes around 5 hours and 23 minutes to travel from London to Edinburgh (Waverley) by train, although you can get there in 4 hours and 5 minutes on the fastest servic",
+    "images": [
+     "/brandimg/trainline/edinburgh-1.webp",
+     "/brandimg/trainline/edinburgh-2.webp",
+     "/brandimg/trainline/edinburgh-3.webp"
+    ],
+    "image": "/brandimg/trainline/edinburgh-1.webp",
+    "v": true
+   },
+   {
+    "id": "paris",
+    "name": "London to Paris",
+    "area": "Paris",
+    "address": "London to Paris",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "",
+    "per": "",
+    "tags": [
+     "Fastest 2 hours and 20 minutes",
+     "Average 2 hours and 30 minutes"
+    ],
+    "lacks": [],
+    "about": "To travel to Paris from London, you can take the train - on average, the journey takes around 2 hours and 30 minutes, though the fastest trains can take 2 hours and 20 minutes. Alternatively, you can also take the bus from London to Paris. Use our Journey Plan",
+    "policy": "Trains from London to Paris take an average of 2 hours and 30 minutes, although on the fastest services it can take just 2 hours and 20 minutes.",
+    "images": [
+     "/brandimg/trainline/paris-1.webp",
+     "/brandimg/trainline/paris-2.webp",
+     "/brandimg/trainline/paris-3.webp"
+    ],
+    "image": "/brandimg/trainline/paris-1.webp",
+    "v": true
+   },
+   {
+    "id": "amsterdam",
+    "name": "London to Amsterdam",
+    "area": "Amsterdam",
+    "address": "London to Amsterdam",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "",
+    "per": "",
+    "tags": [
+     "Fastest 4 hours and 4 minutes",
+     "Average 5 hours and 11 minutes"
+    ],
+    "lacks": [],
+    "about": "You can get from London to Amsterdam by train in 5 hours and 11 minutes on average, with the fastest journeys taking just 4 hours and 4 minutes. You can also take the bus from London to Amsterdam. Check out our Journey Planner for more details.",
+    "policy": "The average journey time by train between London and Amsterdam is 5 hours and 11 minutes, with around 11 trains per day running on this route.",
+    "images": [
+     "/brandimg/trainline/amsterdam-1.webp",
+     "/brandimg/trainline/amsterdam-2.webp",
+     "/brandimg/trainline/amsterdam-3.webp"
+    ],
+    "image": "/brandimg/trainline/amsterdam-1.webp",
+    "v": true
+   },
+   {
+    "id": "brighton",
+    "name": "London to Brighton",
+    "area": "Brighton",
+    "address": "London to Brighton",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "",
+    "per": "",
+    "tags": [
+     "Average 1 hour and 26 minutes"
+    ],
+    "lacks": [
+     "fastest"
+    ],
+    "about": "You can travel from London to Brighton by train in about 1 hour and 26 minutes. With around 467 trains running each day, taking the train is easy. Find out more in our Journey Planner.",
+    "policy": "On average, the train journey from London to Brighton takes around 1 hour and 26 minutes, with 467 trains per day.",
+    "images": [
+     "/brandimg/trainline/brighton-1.webp",
+     "/brandimg/trainline/brighton-2.webp",
+     "/brandimg/trainline/brighton-3.webp"
+    ],
+    "image": "/brandimg/trainline/brighton-1.webp",
+    "v": true
+   },
+   {
+    "id": "liverpool",
+    "name": "London to Liverpool",
+    "area": "Liverpool",
+    "address": "London to Liverpool",
+    "phone": "",
+    "checkIn": "",
+    "checkOut": "",
+    "rating": "",
+    "reviews": "",
+    "price": "",
+    "per": "",
+    "tags": [
+     "Average 2 hours and 50 minutes"
+    ],
+    "lacks": [
+     "fastest"
+    ],
+    "about": "To get to Liverpool from London, why not take the train? With 75 trains per day and an average journey time of 2 hours and 50 minutes, taking the train is a great way to travel. You can also catch the bus from London to Liverpool. See our Journey Planner for u",
+    "policy": "On average, it takes around 2 hours and 50 minutes to travel from London to Liverpool by train, although you can get there in 2 hours and 15 minutes on the fastest services.",
+    "images": [
+     "/brandimg/trainline/liverpool-1.webp",
+     "/brandimg/trainline/liverpool-2.webp",
+     "/brandimg/trainline/liverpool-3.webp"
+    ],
+    "image": "/brandimg/trainline/liverpool-1.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "Ticket types",
+  "sub": "The main UK fare types, explained.",
+  "items": [
+   {
+    "id": "advance",
+    "name": "Advance",
+    "desc": "Advance tickets up to 12 weeks ahead of time, and these can be cheaper than tickets bought on the day of travel.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Cheapest when booked early",
+     "One specific train"
+    ],
+    "image": "/brandimg/trainline/unit_advance.webp",
+    "v": true
+   },
+   {
+    "id": "offpeak",
+    "name": "Off-Peak",
+    "desc": "If you can be flexible with your travel times, Off-Peak and Super Off-Peak tickets are usually cheaper in the UK.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Cheaper outside rush hour",
+     "Flexible times"
+    ],
+    "image": "/brandimg/trainline/unit_offpeak.webp",
+    "v": true
+   },
+   {
+    "id": "anytime",
+    "name": "Anytime",
+    "desc": "Flexible tickets that allow you to travel at any time of the day. Perfect if you have to be somewhere but are not sure for how long.",
+    "price": "",
+    "per": "",
+    "feats": [
+     "Any train, any time",
+     "Fully flexible"
+    ],
+    "image": "/brandimg/trainline/unit_anytime.webp",
+    "v": true
+   }
+  ]
+ },
+ "extras": {
+  "title": "Ways to pay less",
+  "sub": "Published saving options.",
+  "items": [
+   {
+    "name": "Railcard",
+    "price": "£35",
+    "desc": "Railcards cost just £35 for one year. Save 1/3 on train travel.",
+    "v": true
+   },
+   {
+    "name": "SplitSave",
+    "price": "",
+    "desc": "SplitSave will 'split' your train journey into multiple tickets, which can be much cheaper than buying a single ticket.",
+    "v": true
+   },
+   {
+    "name": "First Class",
+    "price": "",
+    "desc": "Enjoy perks like more spacious seating, complimentary refreshments and lounge access with First Class train tickets.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Complete your booking",
+  "sub": "Passenger details for your tickets.",
+  "arrivals": [
+   "08:00",
+   "10:00",
+   "12:00",
+   "15:00",
+   "18:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Tickets booked",
+  "sub": "Your e-tickets are on their way to your email and the app."
+ },
+ "offers": {
+  "title": "Deals",
+  "items": [
+   {
+    "title": "Railcard savings",
+    "body": "Save 1/3 on train travel with a Railcard.",
+    "cta": "Find routes",
+    "go": "results"
+   },
+   {
+    "title": "SplitSave",
+    "body": "SplitSave will 'split' your train journey into multiple tickets, which can be much cheaper than buying a single ticket.",
+    "cta": "Try a route",
+    "go": "results"
+   },
+   {
+    "title": "Ticket Alert",
+    "body": "Sign up to Ticket Alert and we will let you know when cheap Advance tickets go on sale for your trip.",
+    "cta": "Get times",
+    "go": "results"
+   }
+  ]
+ },
+ "places": {
+  "title": "Destinations from London",
+  "items": [
+   {
+    "id": "manchester",
+    "name": "Manchester",
+    "address": "London to Manchester",
+    "meta": "Average 2 hours and 44 minutes"
+   },
+   {
+    "id": "edinburgh",
+    "name": "Edinburgh (Waverley)",
+    "address": "London to Edinburgh (Waverley)",
+    "meta": "Direct trains"
+   },
+   {
+    "id": "paris",
+    "name": "Paris",
+    "address": "London to Paris",
+    "meta": "Average 2 hours and 30 minutes"
+   },
+   {
+    "id": "amsterdam",
+    "name": "Amsterdam",
+    "address": "London to Amsterdam",
+    "meta": "Average 5 hours and 11 minutes"
+   },
+   {
+    "id": "brighton",
+    "name": "Brighton",
+    "address": "London to Brighton",
+    "meta": "Direct trains"
+   },
+   {
+    "id": "liverpool",
+    "name": "Liverpool",
+    "address": "London to Liverpool",
+    "meta": "Direct trains"
+   }
+  ]
+ },
+ "help": {
+  "title": "Help",
+  "items": [
+   {
+    "q": "How long does the train from London to Manchester take?",
+    "a": "The average journey time by train between London and Manchester is 2 hours and 44 minutes, with around 82 trains per day running on this route. The journey time may be longer on weekends and holidays, so use our Journey Planner on this page to search for a specific travel date."
+   },
+   {
+    "q": "How much does the train from London to Manchester cost?",
+    "a": "Train tickets from London to Manchester can start from as little as $19.08 when you book in advance and are usually more expensive when purchased on the day. Prices can also vary depending on the time of day, route and class you book."
+   },
+   {
+    "q": "How long does it take to get from London to Edinburgh (Waverley) by train?",
+    "a": "On average, it takes around 5 hours and 23 minutes to travel from London to Edinburgh (Waverley) by train, although you can get there in 4 hours and 5 minutes on the fastest services. With 69 trains per day running on this route, journey times may vary, so check our Journey Planner for more information."
+   },
+   {
+    "q": "How much is the train ticket from London to Edinburgh (Waverley)?",
+    "a": "The price of a train ticket from London to Edinburgh (Waverley) can start from as little as $34.18, depending on the time of day, route and class you book. Train tickets may also be cheaper when you book in advance compared to buying them on the day."
+   },
+   {
+    "q": "How long is the train ride from London to Paris?",
+    "a": "Trains from London to Paris take an average of 2 hours and 30 minutes, although on the fastest services it can take just 2 hours and 20 minutes. You'll usually find 17 trains per day on this route, so use our Journey Planner to check specific dates as times may vary."
+   },
+   {
+    "q": "How much does it cost to get from London to Paris by train?",
+    "a": "Train tickets from London to Paris can start from $68.79 when booked in advance, but they’re usually more expensive if bought on the day of travel. Prices may also vary depending on the time of day, route, and class you choose."
+   }
+  ]
+ },
+ "about": {
+  "title": "Trainline",
+  "body": "Trainline sells train and coach tickets for the UK and Europe, with live times, prices and e-tickets across hundreds of operators in one place.",
+  "points": [
+   "Live times and prices for UK and European rail",
+   "Save 1/3 with a Railcard and more with SplitSave",
+   "E-tickets to your phone"
+  ]
+ },
+ "account": {
+  "title": "My bookings",
+  "sub": "Sign in to see your tickets, times and refunds."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "routes, prices, times, FAQ, ticket types",
+    "url": "https://www.thetrainline.com/train-times/london-to-manchester"
+   },
+   {
+    "what": "images",
+    "url": "https://www.thetrainline.com/content/vul/hero-images/"
+   },
+   {
+    "what": "logo",
+    "url": "https://static.trainlinecontent.com/content/vul/logos/trainline-mint.svg"
+   },
+   {
+    "what": "font and colour: Computed styles on the home page: headings TLCircular, body system stack, white header, buttons #00a88f and #192325.",
+    "url": "https://www.thetrainline.com/"
+   },
+   {
+    "what": "font files, unmodified woff2 with OFL licence text in public/brandfonts/trainline: DM Sans 500/700 (stand-in for TLCircular)",
+    "url": "https://fontsource.org/"
+   }
+  ],
+  "missing": [
+   "operators per route not reliably published in fetched pages",
+   "TLCircular is a proprietary Trainline font with no open file; DM Sans is the closest open match, so the heading font is not an exact copy"
+  ]
+ }
+}

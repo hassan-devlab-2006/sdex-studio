@@ -1,0 +1,610 @@
+[
+ {
+  "sku": "779500STK",
+  "brand": "Jumbo",
+  "title": "  Jumbo - Fijn Volkoren - Half",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/24112026_1795530817399_1795530825695_8726900077493_1.png",
+  "link": "/producten/jumbo-fijn-volkoren-half-779500STK",
+  "price": 99,
+  "promo": null,
+  "ppu": {
+   "price": 248,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "1+ dag houdbaar"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "188501PAK",
+  "brand": "Jumbo",
+  "title": "Jumbo - Kaiserbroodjes - 4 Stuks ",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/10092026_1789058720402_1789058728415_8717228617492_1.png",
+  "link": "/producten/jumbo-kaiserbroodjes-4-stuks-188501PAK",
+  "price": 46,
+  "promo": null,
+  "ppu": {
+   "price": 230,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Goedkoopje"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "188503PAK",
+  "brand": "Jumbo",
+  "title": "Jumbo - Roomboter Croissant - 4 Stuks",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/23022026_1771864430296_1771864440081_8718452948062_1.png",
+  "link": "/producten/jumbo-roomboter-croissant-4-stuks-188503PAK",
+  "price": 145,
+  "promo": null,
+  "ppu": {
+   "price": 36,
+   "unit": "pieces",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Goedkoopje"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "779542STK",
+  "brand": "Merkloos",
+  "title": "Waldkorn - Volkoren Brood - Half",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/24112026_1795530817587_1795530827474_8726900077516_1.png",
+  "link": "/producten/waldkorn-volkoren-brood-half-779542STK",
+  "price": 139,
+  "promo": null,
+  "ppu": {
+   "price": 278,
+   "unit": "pieces",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "1+ dag houdbaar",
+   "Nieuw"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "532148ZK",
+  "brand": "Dole",
+  "title": "Jumbo Dole Bananen 5 Stuks",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/18092023_1695061234816_1695061248872_8718452709458_9.png",
+  "link": "/producten/jumbo-dole-bananen-5-stuks-532148ZK",
+  "price": 199,
+  "promo": null,
+  "ppu": {
+   "price": 40,
+   "unit": "pieces",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "479521STK",
+  "brand": "Jumbo",
+  "title": "Jumbo Broccoli 500 g",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/03072025_1751538775495_1751538783215_8718452633531_1.png",
+  "link": "/producten/jumbo-broccoli-500-g-479521STK",
+  "price": 135,
+  "promo": null,
+  "ppu": {
+   "price": 270,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Goedkoopje",
+   "Van dichtbij"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "302249STK",
+  "brand": "Jumbo",
+  "title": "Jumbo Bloemkool",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/12122024_1734014380396_1734014385659_25003697_1.png",
+  "link": "/producten/jumbo-bloemkool-302249STK",
+  "price": 179,
+  "promo": null,
+  "ppu": {
+   "price": 179,
+   "unit": "pieces",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Goedkoopje"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "772466ZK",
+  "brand": "Jumbo",
+  "title": "Jumbo Jonagold Appels 1,5 kg",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/JumboJonagold15kgwit11a432263d-6933-47a2-9cd0-d8308fc09757-1793703127331.png",
+  "link": "/producten/jumbo-jonagold-appels-1,5-kg-772466ZK",
+  "price": 195,
+  "promo": null,
+  "ppu": {
+   "price": 130,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Van dichtbij",
+   "Goedkoopje"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "412061BAK",
+  "brand": "Jumbo",
+  "title": "Jumbo Braadworst Varken 390 g",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/06112026_1793953953723_1793953962517_8726900076281_1.png",
+  "link": "/producten/jumbo-braadworst-varken-390-g-412061BAK",
+  "price": 265,
+  "promo": null,
+  "ppu": {
+   "price": 679,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Van dichtbij",
+   "2+ dagen houdbaar"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "163322TRA",
+  "brand": "Jumbo",
+  "title": "Jumbo Varkens Saucijzen 10 Stuks",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/18062025_1750260788633_1750260793937_8718452397006_1.png",
+  "link": "/producten/jumbo-varkens-saucijzen-10-stuks-163322TRA",
+  "price": 609,
+  "promo": null,
+  "ppu": {
+   "price": 761,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "2+ dagen houdbaar",
+   "Van dichtbij"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "684613TRA",
+  "brand": "Jumbo",
+  "title": "Jumbo Rundervink 4 Stuks",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/30092026_1790753643032_1790753648313_8726900073167_1.png",
+  "link": "/producten/jumbo-rundervink-4-stuks-684613TRA",
+  "price": 598,
+  "promo": null,
+  "ppu": {
+   "price": 1495,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "2+ dagen houdbaar"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "680651TRA",
+  "brand": "Jumbo",
+  "title": "Jumbo Angus Burger Premium Rundvlees 2 Stuks",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/09042025_1744198387901_1744198393416_8718452911066_1.png",
+  "link": "/producten/jumbo-angus-burger-premium-rundvlees-2-stuks-680651TRA",
+  "price": 439,
+  "promo": null,
+  "ppu": {
+   "price": 2195,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "2+ dagen houdbaar",
+   "Bekroond"
+  ],
+  "avail": true,
+  "promos": true
+ },
+ {
+  "sku": "498518PAK",
+  "brand": "Jumbo",
+  "title": "Jumbo Verse Halfvolle Melk 1 L",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/10092026_1789058721732_1789058729056_8717228611711_596.png",
+  "link": "/producten/jumbo-verse-halfvolle-melk-1-l-498518PAK",
+  "price": 129,
+  "promo": null,
+  "ppu": {
+   "price": 129,
+   "unit": "l",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "6+ dagen houdbaar",
+   "Van dichtbij"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "293850EM",
+  "brand": "Jumbo",
+  "title": "Jumbo Yoghurt Griekse Stijl Naturel 10% Vet 1KG",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/04082025_1754292812810_1754292826956_8718452520671_596.png",
+  "link": "/producten/jumbo-yoghurt-griekse-stijl-naturel-10-vet-1kg-293850EM",
+  "price": 155,
+  "promo": null,
+  "ppu": {
+   "price": 155,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "10+ dagen houdbaar",
+   "Bekroond",
+   "Goedkoopje"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "394270CUP",
+  "brand": "Jumbo",
+  "title": "Jumbo Franse Kwark Mager 1000 g",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/15042026_1776260037305_1776260049463_8718452979462_596.png",
+  "link": "/producten/jumbo-franse-kwark-mager-1000-g-394270CUP",
+  "price": 159,
+  "promo": null,
+  "ppu": {
+   "price": 159,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "8+ dagen houdbaar",
+   "Bekroond"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "383449CUP",
+  "brand": "Jumbo",
+  "title": "Jumbo Goed Begin 500 g",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/11032025_1741710792378_1741710799104_8718452468034_1.png",
+  "link": "/producten/jumbo-goed-begin-500-g-383449CUP",
+  "price": 92,
+  "promo": null,
+  "ppu": {
+   "price": 184,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Goedkoopje"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "612604ZK",
+  "brand": "Jumbo",
+  "title": "Jumbo Aardappel Kroketjes 600 g",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/26042024_1714145596951_1714145622611_8718452792993_596.png",
+  "link": "/producten/jumbo-aardappel-kroketjes-600-g-612604ZK",
+  "price": 95,
+  "promo": null,
+  "ppu": {
+   "price": 158,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Diepvries",
+   "Goedkoopje"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "477239DS",
+  "brand": "Jumbo",
+  "title": "Jumbo Kip Nuggets 500 g",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/24052024_1716554112463_1716554131363_8718452766918_596.png",
+  "link": "/producten/jumbo-kip-nuggets-500-g-477239DS",
+  "price": 299,
+  "promo": null,
+  "ppu": {
+   "price": 598,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Diepvries",
+   "Goedkoopje"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "73888DS",
+  "brand": "Jumbo",
+  "title": "Jumbo Pizza Salami 320 g",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/26042024_1714127650071_1714127684048_8718452777020_596.png",
+  "link": "/producten/jumbo-pizza-salami-320-g-73888DS",
+  "price": 249,
+  "promo": null,
+  "ppu": {
+   "price": 778,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Diepvries"
+  ],
+  "avail": true,
+  "promos": true
+ },
+ {
+  "sku": "180726ZK",
+  "brand": "Jumbo",
+  "title": "Jumbo Patat Frites 1kg",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/29092023_1695995098454_1695995104753_8718452295104_1.png",
+  "link": "/producten/jumbo-patat-frites-1kg-180726ZK",
+  "price": 148,
+  "promo": null,
+  "ppu": {
+   "price": 148,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Goedkoopje",
+   "Diepvries"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "634973FLS",
+  "brand": "Jumbo",
+  "title": "Jumbo Sinas 1,5 L",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/17072024_1721205201114_1721205213174_8718452800568_596.png",
+  "link": "/producten/jumbo-sinas-1,5-l-634973FLS",
+  "price": 67,
+  "promo": null,
+  "ppu": {
+   "price": 45,
+   "unit": "l",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Goedkoopje"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "427785FLS",
+  "brand": "Jumbo",
+  "title": "Jumbo Cola Zero Sugar 1,5 L",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/10082023_1691675813326_1691675824637_8718452537280_1.png",
+  "link": "/producten/jumbo-cola-zero-sugar-1,5-l-427785FLS",
+  "price": 87,
+  "promo": null,
+  "ppu": {
+   "price": 58,
+   "unit": "l",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Goedkoopje",
+   "Bekroond"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "658844PAK",
+  "brand": "Jumbo",
+  "title": "Jumbo Sinaasappel Sap 1,5 L",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/12122024_1734021201864_1734021213353_8718452864331_596.png",
+  "link": "/producten/jumbo-sinaasappel-sap-1,5-l-658844PAK",
+  "price": 114,
+  "promo": null,
+  "ppu": {
+   "price": 76,
+   "unit": "l",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Goedkoopje"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "592435PAK",
+  "brand": "Jumbo",
+  "title": "Jumbo Tintelfris Appel-Perzik 1,5L",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/03112025_1762158791148_1762158802448_8718452776849_596.png",
+  "link": "/producten/jumbo-tintelfris-appel-perzik-1,5l-592435PAK",
+  "price": 109,
+  "promo": null,
+  "ppu": {
+   "price": 73,
+   "unit": "l",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "637316ZK",
+  "brand": "Jumbo's",
+  "title": "Jumbo's Beste Koffiebonen Aroma 1 kg",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/26092024_1727353960004_1727353964477_8718452848904_1.png",
+  "link": "/producten/jumbo-s-beste-koffiebonen-aroma-1-kg-637316ZK",
+  "price": 1499,
+  "promo": null,
+  "ppu": {
+   "price": 1499,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "711243ZK",
+  "brand": "Jumbo's",
+  "title": "Jumbo's Dolce Koffiebonen 500 g",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/03102025_1759480551609_1759480564386_8718452928026_596.png",
+  "link": "/producten/jumbo-s-dolce-koffiebonen-500-g-711243ZK",
+  "price": 999,
+  "promo": null,
+  "ppu": {
+   "price": 1998,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [],
+  "avail": true,
+  "promos": true
+ },
+ {
+  "sku": "220752PAK",
+  "brand": "Douwe Egberts",
+  "title": "Douwe Egberts Aroma Rood Filterkoffie 500 g",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/8711000003244_1784229111006_.png",
+  "link": "/producten/douwe-egberts-aroma-rood-filterkoffie-500-g-220752PAK",
+  "price": 959,
+  "promo": null,
+  "ppu": {
+   "price": 1918,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "685904DS",
+  "brand": "Nestlé",
+  "title": "NESQUIK Chocoladepoeder 500 g",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/07610100088056C1N1s01930e490f-fad7-4725-b14c-30e165ee059d-1789633326922.png",
+  "link": "/producten/nesquik-chocoladepoeder-500-g-685904DS",
+  "price": 419,
+  "promo": null,
+  "ppu": {
+   "price": 838,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "517741BLK",
+  "brand": "Jumbo",
+  "title": "Jumbo Tomatensoep met Soepballetjes 800ML",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/10092026_1789058629974_1789058651314_8718452651900_596.png",
+  "link": "/producten/jumbo-tomatensoep-met-soepballetjes-800ml-517741BLK",
+  "price": 148,
+  "promo": null,
+  "ppu": {
+   "price": 185,
+   "unit": "l",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Goedkoopje"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "222818FLS",
+  "brand": "Jumbo",
+  "title": "Jumbo Tomatenketchup 500ML",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/01052025_1746102746137_1746102751060_8718452795956_1.png",
+  "link": "/producten/jumbo-tomatenketchup-500ml-222818FLS",
+  "price": 46,
+  "promo": null,
+  "ppu": {
+   "price": 92,
+   "unit": "l",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Goedkoopje"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "535580POT",
+  "brand": "Jumbo",
+  "title": "Jumbo Mayonaise Romig 650 ml",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/10082023_1691677956652_1691677971086_8718452659364_1.png",
+  "link": "/producten/jumbo-mayonaise-romig-650-ml-535580POT",
+  "price": 45,
+  "promo": null,
+  "ppu": {
+   "price": 69,
+   "unit": "l",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [
+   "Goedkoopje"
+  ],
+  "avail": true,
+  "promos": false
+ },
+ {
+  "sku": "646183POT",
+  "brand": "Jumbo",
+  "title": "Jumbo Pastasaus Traditioneel 510 g",
+  "img": "https://www.jumbo.com/dam-images/fit-in/360x360/Products/21112024_1732214242981_1732214248572_8718452876617_1.png",
+  "link": "/producten/jumbo-pastasaus-traditioneel-510-g-646183POT",
+  "price": 71,
+  "promo": null,
+  "ppu": {
+   "price": 139,
+   "unit": "kg",
+   "__typename": "PricePerUnit"
+  },
+  "badges": [],
+  "avail": true,
+  "promos": false
+ }
+]

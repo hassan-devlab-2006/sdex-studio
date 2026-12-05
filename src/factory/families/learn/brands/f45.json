@@ -1,0 +1,194 @@
+{
+ "id": "f45",
+ "kind": "gym",
+ "name": "F45 Training",
+ "country": "United States",
+ "site": "https://f45training.com",
+ "blurb": "F45 Training is group training with the effectiveness and attention of a certified personal trainer.",
+ "verified": "partial",
+ "note": "Workouts, copy and photos from f45training.com workout pages and home page. FAQ from f45training.com/faq. Studio pricing is set by each studio, so none is shown.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#211551",
+  "mute": "#5a5478",
+  "line": "#e6e4ee",
+  "card": "#ffffff",
+  "accent": "#d6001c",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#211551",
+  "heroBg": "#211551",
+  "heroInk": "#ffffff",
+  "radius": "16px",
+  "font": "sans",
+  "caps": true,
+  "variant": "center",
+  "fontFamily": "Montserrat, system-ui, sans-serif",
+  "headFont": "Barlow Condensed, Montserrat, system-ui, sans-serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "F45 Training",
+  "image": "/brandlogos/f45.svg"
+ },
+ "hero": {
+  "headline": "Global Gym. Local Community.",
+  "sub": "F45 Training is group training with the effectiveness and attention of a certified personal trainer.",
+  "cta": "F45 Workouts",
+  "cta2": "Start A Trial"
+ },
+ "stats": [],
+ "featuresTitle": "Experience the F45 Difference",
+ "features": [
+  {
+   "title": "Made by community",
+   "body": "At F45 Training, community is at the heart of everything we do. More than just a workout, we’re a global family driven by connection, support, and shared goals.",
+   "icon": "users"
+  },
+  {
+   "title": "Why F45 works",
+   "body": "Born in Australia, F45 Training merges three leading-edge fitness training styles into one 45-minute functional training class.",
+   "icon": "check"
+  },
+  {
+   "title": "Start your F45 workout",
+   "body": "With over 5,000 exercises and 80+ workout classes in our database, F45 has an extensive selection of fun, fast-paced exercises that will keep you motivated to do more, achieve more, and be more!",
+   "icon": "layers"
+  }
+ ],
+ "items": [
+  {
+   "name": "Cardio",
+   "kind": "F45 Workouts",
+   "meta": "Maximum Fat Burn",
+   "desc": "We believe our F45 Training classes should encompass a variety of energy systems to deliver ultimate effectiveness.",
+   "price": "",
+   "image": "/brandimg/f45/01-cardio.webp",
+   "v": true
+  },
+  {
+   "name": "Resistance",
+   "kind": "F45 Workouts",
+   "meta": "Increase Muscle Mass",
+   "desc": "Resistance training is the foundation of lasting strength.",
+   "price": "",
+   "image": "/brandimg/f45/02-resistance.webp",
+   "v": true
+  },
+  {
+   "name": "Hybrid",
+   "kind": "F45 Workouts",
+   "meta": "Cardio + Resistance",
+   "desc": "Looking for the best of both worlds when it comes to cardio and resistance training?",
+   "price": "",
+   "image": "/brandimg/f45/03-hybrid.webp",
+   "v": true
+  },
+  {
+   "name": "Reset",
+   "kind": "F45 Workouts",
+   "meta": "Mobility & Flexibility",
+   "desc": "To get the most out of each F45 workout, you’ll need to have our two winning combinations: mobility and flexibility.",
+   "price": "",
+   "image": "/brandimg/f45/04-reset.webp",
+   "v": true
+  }
+ ],
+ "itemLabels": {
+  "list": "F45 Workouts",
+  "one": "Workout",
+  "cta": "Learn more"
+ },
+ "groups": [
+  "F45 Workouts"
+ ],
+ "plans": [],
+ "faq": [
+  {
+   "q": "How much does an F45 membership cost?",
+   "a": "As F45 is a franchise with each studio independently owned and operated, membership pricing may differ slightly based on location. It would be best to contact your local studio directly for more information on membership pricing. The staff there will be happy to discuss the various membership options available to you! You can find your nearest location using our studio locator tool, here."
+  },
+  {
+   "q": "How do I cancel my F45 membership?",
+   "a": "To cancel your F45 membership, please contact your local studio. They will provide you with the relevant information and assistance for correct F45 contract cancellation."
+  },
+  {
+   "q": "Can I workout at multiple studios with one membership?",
+   "a": "As an F45 member, your membership generally can only be used at the studio where you initially signed up. While currently you won’t be able to use your membership at other F45 locations, you still have full access to all the amazing benefits and community at your home studio. For members on paid-in-full and autopay unlimited memberships, F45 also offers Passporting, which lets you visit other eligible F45 studios worldwide for a set number of visits each month at no extra cost. If you have any questions or want to confirm Passport availability, don’t hesitate to reach out to your home studio – they’re always there to help and ensure you have the best experience possible."
+  },
+  {
+   "q": "Can I be a member of more than one studio?",
+   "a": "Your F45 membership is linked to a single studio and generally covers just that location. Most members find that once they start training, they quickly connect with the community and staff at their home studio. If you’d like to train at multiple studios, many locations offer options such as a 10-class pass that can be purchased separately. In addition, members on paid-in-full and autopay unlimited memberships have access to Passporting, which allows visits to other eligible F45 studios worldwide for a set number of sessions each month at no extra cost. For details on pricing, availability, or Passporting, please visit the Find a Studio page and contact your nearest studio directly."
+  },
+  {
+   "q": "How do I change my F45 membership?",
+   "a": "Ready to switch up your F45 membership in your current studio? No problem! Contact your F45 studio to discuss the options. Our friendly staff will provide you with all the info and assistance you need to make the change."
+  }
+ ],
+ "about": {
+  "title": "Why F45 Works",
+  "body": "Born in Australia, F45 Training merges three leading-edge fitness training styles into one 45-minute functional training class. With each session, you’ll experience the elite, proven benefits of combining high-intensity interval training (HIIT), circuit training, and functional training in order to provide you with the results you’re looking for."
+ },
+ "nav": [
+  {
+   "label": "Why F45 Training?",
+   "go": "about"
+  },
+  {
+   "label": "F45 Workouts",
+   "go": "classes"
+  },
+  {
+   "label": "F45 Challenge",
+   "go": "challenge"
+  },
+  {
+   "label": "Partners",
+   "go": "partners"
+  },
+  {
+   "label": "Blog",
+   "go": "blog"
+  },
+  {
+   "label": "Fit Rewards",
+   "go": "rewards"
+  }
+ ],
+ "assets": {
+  "sources": [
+   {
+    "what": "home copy, hero, features",
+    "url": "https://f45training.com/"
+   },
+   {
+    "what": "workout copy and hero photos (1920x811): cardio, resistance, hybrid, reset",
+    "url": "https://f45training.com/workouts/cardio/"
+   },
+   {
+    "what": "FAQ",
+    "url": "https://f45training.com/faq/"
+   },
+   {
+    "what": "logo file served in the header",
+    "url": "https://cdn.f45training.com/web-v2/uploads/2023/07/01054540/F45-logo-desktop.svg"
+   },
+   {
+    "what": "photo host",
+    "url": "https://cdn.f45training.com/web-v2/uploads/2026/04/"
+   },
+   {
+    "what": "computed styles: text #211551, header white, Start A Trial button #211551 or #d6001c pill, nav Gotham Condensed 700, body Gotham",
+    "url": "https://f45training.com/"
+   }
+  ],
+  "missing": [
+   "Studio prices and locations: set per studio, none shown",
+   "Font: Gotham and Gotham Condensed (proprietary) not shipped; Montserrat and Barlow Condensed (OFL) shipped as the open match",
+   "Nav labels F45 Challenge, Partners, Blog, Fit Rewards have no screen here so they are hidden",
+   "Site hero is a video, not mirrored; Start A Trial header button not mirrored",
+   "Workout pages' deeper sections (Science behind, exercises) not mirrored",
+   "Hybrid photo: the site's file has a 40px white strip on its right edge; trimmed (crop only, no other change)"
+  ]
+ }
+}

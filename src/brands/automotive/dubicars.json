@@ -1,0 +1,411 @@
+{
+  "id": "dubicars",
+  "domain": "automotive",
+  "name": "DubiCars",
+  "country": "United Arab Emirates",
+  "site": "https://www.dubicars.com/",
+  "blurb": "Used and new car marketplace in the UAE",
+  "currency": "AED",
+  "verified": "yes",
+  "note": "Listings, AED prices and photos captured from dubicars.com/dubai/used/<make> pages (toyota, nissan, mercedes-benz, porsche) and listing detail pages via the cloud browser on 2026-12-01; logo is DubiCars' own header logo; company facts from dubicars.com/about-dubicars.html.",
+  "theme": {
+    "bg": "#f6f6fa",
+    "ink": "#0b1b4d",
+    "mute": "#575d75",
+    "line": "#dfe0ea",
+    "card": "#ffffff",
+    "accent": "#a0139f",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#0b1b4d",
+    "heroBg": "#0b1b4d",
+    "heroInk": "#ffffff",
+    "deal": "#a0139f",
+    "stock": "#0a7d4f",
+    "radius": "8px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Plus Jakarta Sans",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/dubicars/Plus-Jakarta-Sans-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/dubicars/Plus-Jakarta-Sans-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "DubiCars",
+    "image": "/brandlogos/dubicars.png"
+  },
+  "hero": {
+    "headline": "Smarter Choices. One Marketplace.",
+    "sub": "Buy, Sell, Smile with DubiCars",
+    "cta": "Browse used cars",
+    "cta2": "Toyota"
+  },
+  "departments": [
+    {
+      "title": "Toyota",
+      "icon": "car",
+      "products": [
+        {
+          "name": "Toyota Land Cruiser EXR",
+          "price": "AED 202,000",
+          "desc": "2025 · 48,000 km",
+          "v": true,
+          "image": "/brandimg/dubicars/toy00.webp",
+          "url": "https://www.dubicars.com/2025-toyota-land-cruiser-1042763.html",
+          "specs": [
+            [
+              "Year",
+              "2025"
+            ],
+            [
+              "Mileage",
+              "48,000 km"
+            ]
+          ]
+        },
+        {
+          "name": "Toyota Urban Cruiser 1.5L",
+          "price": "AED 57,000",
+          "desc": "2023 · 49,000 km",
+          "v": true,
+          "image": "/brandimg/dubicars/toy01.webp",
+          "url": "https://www.dubicars.com/2023-toyota-urban-cruiser-2023-toyota-urban-cruiser-15l-automatic-suv-998426.html",
+          "specs": [
+            [
+              "Year",
+              "2023"
+            ],
+            [
+              "Mileage",
+              "49,000 km"
+            ]
+          ]
+        },
+        {
+          "name": "Toyota Yaris Sedan 1.5L",
+          "price": "AED 40,000",
+          "desc": "2024 · 44,623 km",
+          "v": true,
+          "image": "/brandimg/dubicars/toy02.webp",
+          "url": "https://www.dubicars.com/2024-toyota-yaris-used-2024-toyota-yaris-sedan-15l-gcc-specs-excellent-condition-999130.html",
+          "specs": [
+            [
+              "Year",
+              "2024"
+            ],
+            [
+              "Mileage",
+              "44,623 km"
+            ]
+          ]
+        },
+        {
+          "name": "Toyota Innova 2.0L 8 Seater",
+          "price": "AED 67,000",
+          "desc": "2024 · 81,423 km",
+          "v": true,
+          "image": "/brandimg/dubicars/toy03.webp",
+          "url": "https://www.dubicars.com/2024-toyota-innova-2023-toyota-innova-used-20l-petrol-automatic-8-seater-1013783.html",
+          "specs": [
+            [
+              "Year",
+              "2024"
+            ],
+            [
+              "Mileage",
+              "81,423 km"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Nissan",
+      "icon": "tag",
+      "products": [
+        {
+          "name": "Nissan Patrol LE T2",
+          "price": "AED 170,000",
+          "desc": "2024 · 116,947 km",
+          "v": true,
+          "image": "/brandimg/dubicars/nis04.webp",
+          "url": "https://www.dubicars.com/2024-nissan-patrol-2024-aed-2644month-0-dp-30-day-return-warranty-service-history-1033923.html",
+          "specs": [
+            [
+              "Year",
+              "2024"
+            ],
+            [
+              "Mileage",
+              "116,947 km"
+            ]
+          ]
+        },
+        {
+          "name": "Nissan Patrol SE T2",
+          "price": "AED 146,000",
+          "desc": "2023 · 59,070 km",
+          "v": true,
+          "image": "/brandimg/dubicars/nis05.webp",
+          "url": "https://www.dubicars.com/2023-nissan-patrol-2023-aed-2262month-0-dp-30-day-return-warranty-service-history-1021408.html",
+          "specs": [
+            [
+              "Year",
+              "2023"
+            ],
+            [
+              "Mileage",
+              "59,070 km"
+            ]
+          ]
+        },
+        {
+          "name": "Nissan Pathfinder SL",
+          "price": "AED 154,000",
+          "desc": "2024 · 26,621 km",
+          "v": true,
+          "image": "/brandimg/dubicars/nis06.webp",
+          "url": "https://www.dubicars.com/2024-nissan-pathfinder-2456pm-zero-down-payment-sl-gcc-specs-1051483.html",
+          "specs": [
+            [
+              "Year",
+              "2024"
+            ],
+            [
+              "Mileage",
+              "26,621 km"
+            ]
+          ]
+        },
+        {
+          "name": "Nissan Patrol Super Safari",
+          "price": "AED 124,000",
+          "desc": "2020 · 140,000 km",
+          "v": true,
+          "image": "/brandimg/dubicars/nis07.webp",
+          "url": "https://www.dubicars.com/2020-nissan-patrol-1026624.html",
+          "specs": [
+            [
+              "Year",
+              "2020"
+            ],
+            [
+              "Mileage",
+              "140,000 km"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mercedes-Benz",
+      "icon": "shield",
+      "products": [
+        {
+          "name": "Mercedes-Benz 280 CE",
+          "price": "AED 112,000",
+          "desc": "1985 · 108,000 km",
+          "v": true,
+          "image": "/brandimg/dubicars/mer08.webp",
+          "url": "https://www.dubicars.com/1985-mercedes-benz-280-ce-280-ce-937670.html",
+          "specs": [
+            [
+              "Year",
+              "1985"
+            ],
+            [
+              "Mileage",
+              "108,000 km"
+            ]
+          ]
+        },
+        {
+          "name": "Mercedes-Benz S500 AMG",
+          "price": "AED 284,000",
+          "desc": "2022 · 70,000 km",
+          "v": true,
+          "image": "/brandimg/dubicars/mer09.webp",
+          "url": "https://www.dubicars.com/2022-mercedes-benz-s500-amg-1048671.html",
+          "specs": [
+            [
+              "Year",
+              "2022"
+            ],
+            [
+              "Mileage",
+              "70,000 km"
+            ]
+          ]
+        },
+        {
+          "name": "Mercedes-Benz GLE 63 AMG S",
+          "price": "AED 510,000",
+          "desc": "2024 · 47,000 km",
+          "v": true,
+          "image": "/brandimg/dubicars/mer10.webp",
+          "url": "https://www.dubicars.com/2024-mercedes-benz-gle-63-amg-1056302.html",
+          "specs": [
+            [
+              "Year",
+              "2024"
+            ],
+            [
+              "Mileage",
+              "47,000 km"
+            ]
+          ]
+        },
+        {
+          "name": "Mercedes-Benz G63 AMG",
+          "price": "AED 600,000",
+          "desc": "2023 · 64,000 km",
+          "v": true,
+          "image": "/brandimg/dubicars/mer11.webp",
+          "url": "https://www.dubicars.com/2023-mercedes-benz-g63-amg-mercedes-g63-model-2023-no-accident-or-paint-920322.html",
+          "specs": [
+            [
+              "Year",
+              "2023"
+            ],
+            [
+              "Mileage",
+              "64,000 km"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Porsche",
+      "icon": "sparkles",
+      "products": [
+        {
+          "name": "Porsche Cayenne Platinum Edition",
+          "price": "AED 287,000",
+          "desc": "2023 · 44,612 km",
+          "v": true,
+          "image": "/brandimg/dubicars/por12.webp",
+          "url": "https://www.dubicars.com/2023-porsche-cayenne-2023-aed-4453month-0-dp-30-day-return-warranty-service-history-1041124.html",
+          "specs": [
+            [
+              "Year",
+              "2023"
+            ],
+            [
+              "Mileage",
+              "44,612 km"
+            ]
+          ]
+        },
+        {
+          "name": "Porsche 911 GT3",
+          "price": "AED 610,000",
+          "desc": "2018 · 5,000 km",
+          "v": true,
+          "image": "/brandimg/dubicars/por13.webp",
+          "url": "https://www.dubicars.com/2018-porsche-911-japanese-specs-immaculate-condition-1035337.html",
+          "specs": [
+            [
+              "Year",
+              "2018"
+            ],
+            [
+              "Mileage",
+              "5,000 km"
+            ]
+          ]
+        },
+        {
+          "name": "Porsche 911 Targa 4S",
+          "price": "AED 189,000",
+          "desc": "2007 · 126,000 km",
+          "v": true,
+          "image": "/brandimg/dubicars/por14.webp",
+          "url": "https://www.dubicars.com/2007-porsche-911-9971-targa-4s-1035349.html",
+          "specs": [
+            [
+              "Year",
+              "2007"
+            ],
+            [
+              "Mileage",
+              "126,000 km"
+            ]
+          ]
+        },
+        {
+          "name": "Porsche Panamera 4",
+          "price": "AED 184,000",
+          "desc": "2021 · 90,680 km",
+          "v": true,
+          "image": "/brandimg/dubicars/por15.webp",
+          "url": "https://www.dubicars.com/2021-porsche-panamera-porsche-panamera-2021-gcc-specs-1052964.html",
+          "specs": [
+            [
+              "Year",
+              "2021"
+            ],
+            [
+              "Mileage",
+              "90,680 km"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Dubai",
+      "Abu Dhabi",
+      "Sharjah",
+      "Ajman"
+    ]
+  },
+  "stores": [
+    {
+      "name": "DubiCars",
+      "address": "Dubai, United Arab Emirates",
+      "detail": "Online marketplace since 2014"
+    }
+  ],
+  "about": {
+    "title": "About DubiCars",
+    "body": "Since 2014, DubiCars has been the number one marketplace, making a complex environment easier and more convenient for buyers, sellers, and the dealer community."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Listings, AED prices and photos",
+        "url": "https://www.dubicars.com/dubai/used/toyota (plus nissan, mercedes-benz, porsche)"
+      },
+      {
+        "what": "Logo (own header logo)",
+        "url": "https://www.dubicars.com/"
+      },
+      {
+        "what": "Company facts and hero copy",
+        "url": "https://www.dubicars.com/about-dubicars.html"
+      }
+    ],
+    "missing": []
+  },
+  "labels": {
+    "search": "Make, model, trim, or keyword"
+  },
+  "nav": [
+    {
+      "label": "Used cars",
+      "go": "shop"
+    }
+  ]
+}

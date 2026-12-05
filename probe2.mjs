@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import pptr from 'puppeteer-core';
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+const url=fs.readFileSync('/tmp/m_url.txt','utf8').trim();
+const b=await pptr.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:1440,height:1000});
+await p.goto(url,{waitUntil:'networkidle2'}); await sleep(1000);
+console.log('HREFS', JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('a')].map(a=>a.textContent.trim()+' => '+a.getAttribute('href')))));
+await p.evaluate(()=>{const a=[...document.querySelectorAll('a')].find(x=>x.textContent.trim()==='Pricing'); a && a.click();});
+await sleep(1500);
+console.log('AFTER', await p.evaluate(()=>location.href+' :: '+(document.body.innerText||'').slice(0,150).replace(/\n+/g,' | ')));
+await b.close();

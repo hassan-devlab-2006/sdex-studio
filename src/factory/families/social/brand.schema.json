@@ -1,0 +1,1130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SDEX social brand",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "family",
+    "layout",
+    "name",
+    "country",
+    "site",
+    "blurb",
+    "verified",
+    "note",
+    "theme",
+    "logo",
+    "avatars",
+    "photos",
+    "hero",
+    "labels",
+    "nav",
+    "posts",
+    "thread",
+    "profile",
+    "notifications",
+    "chats",
+    "conversation",
+    "trends",
+    "feeds",
+    "lists",
+    "suggestions",
+    "communities",
+    "jobs",
+    "about",
+    "assets"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "family": {
+      "enum": [
+        "social"
+      ]
+    },
+    "layout": {
+      "enum": [
+        "feed",
+        "photo",
+        "forum",
+        "professional",
+        "blog",
+        "topics"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "type": "string",
+      "minLength": 2
+    },
+    "site": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "blurb": {
+      "type": "string",
+      "minLength": 10
+    },
+    "verified": {
+      "enum": [
+        "yes",
+        "partial",
+        "no"
+      ]
+    },
+    "note": {
+      "type": "string",
+      "minLength": 10
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bg",
+        "ink",
+        "mute",
+        "line",
+        "card",
+        "accent",
+        "accentFg",
+        "navBg",
+        "navInk",
+        "heroBg",
+        "heroInk",
+        "radius",
+        "font",
+        "variant"
+      ],
+      "properties": {
+        "bg": {
+          "$ref": "#/definitions/hex"
+        },
+        "ink": {
+          "$ref": "#/definitions/hex"
+        },
+        "mute": {
+          "$ref": "#/definitions/hex"
+        },
+        "line": {
+          "$ref": "#/definitions/hex"
+        },
+        "card": {
+          "$ref": "#/definitions/hex"
+        },
+        "accent": {
+          "$ref": "#/definitions/hex"
+        },
+        "accentFg": {
+          "$ref": "#/definitions/hex"
+        },
+        "navBg": {
+          "$ref": "#/definitions/hex"
+        },
+        "navInk": {
+          "$ref": "#/definitions/hex"
+        },
+        "heroBg": {
+          "$ref": "#/definitions/hex"
+        },
+        "heroInk": {
+          "$ref": "#/definitions/hex"
+        },
+        "radius": {
+          "type": "string",
+          "pattern": "^\\d+px$"
+        },
+        "font": {
+          "enum": [
+            "sans",
+            "serif",
+            "mono"
+          ]
+        },
+        "variant": {
+          "enum": [
+            "light",
+            "dark"
+          ]
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^(https://|/brandlogos/|/brandimg/)"
+        }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headline",
+        "sub",
+        "cta",
+        "cta2"
+      ],
+      "properties": {
+        "headline": {
+          "type": "string"
+        },
+        "sub": {
+          "type": "string"
+        },
+        "cta": {
+          "type": "string"
+        },
+        "cta2": {
+          "type": "string"
+        }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "home",
+        "explore",
+        "notifications",
+        "messages",
+        "profile",
+        "settings",
+        "bookmarks",
+        "feeds",
+        "lists",
+        "network",
+        "jobs",
+        "post",
+        "composer",
+        "reply",
+        "like",
+        "repost",
+        "share",
+        "save",
+        "follow",
+        "following",
+        "followers",
+        "editProfile",
+        "search",
+        "trending",
+        "discoverFeeds",
+        "homeTabs",
+        "profileTabs",
+        "signIn",
+        "join",
+        "joined",
+        "community"
+      ],
+      "properties": {
+        "home": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explore": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notifications": {
+          "type": "string",
+          "minLength": 1
+        },
+        "messages": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "settings": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bookmarks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "feeds": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lists": {
+          "type": "string",
+          "minLength": 1
+        },
+        "network": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jobs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "post": {
+          "type": "string",
+          "minLength": 1
+        },
+        "composer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reply": {
+          "type": "string",
+          "minLength": 1
+        },
+        "like": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repost": {
+          "type": "string"
+        },
+        "share": {
+          "type": "string",
+          "minLength": 1
+        },
+        "save": {
+          "type": "string",
+          "minLength": 1
+        },
+        "follow": {
+          "type": "string",
+          "minLength": 1
+        },
+        "following": {
+          "type": "string",
+          "minLength": 1
+        },
+        "followers": {
+          "type": "string",
+          "minLength": 1
+        },
+        "editProfile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "search": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trending": {
+          "type": "string",
+          "minLength": 1
+        },
+        "discoverFeeds": {
+          "type": "string",
+          "minLength": 1
+        },
+        "homeTabs": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "profileTabs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "signIn": {
+          "type": "string",
+          "minLength": 1
+        },
+        "join": {
+          "type": "string",
+          "minLength": 1
+        },
+        "joined": {
+          "type": "string",
+          "minLength": 1
+        },
+        "community": {
+          "type": "string",
+          "minLength": 1
+        },
+        "postPage": {
+          "type": "string",
+          "description": "Page title above a single post; falls back to labels.post."
+        },
+        "signUp": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "nav": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "home",
+          "explore",
+          "notifications",
+          "messages",
+          "profile",
+          "settings",
+          "bookmarks",
+          "feeds",
+          "lists",
+          "network",
+          "jobs"
+        ]
+      }
+    },
+    "posts": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "author",
+          "handle",
+          "time",
+          "text"
+        ],
+        "properties": {
+          "author": {
+            "type": "string",
+            "minLength": 1
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 2
+          },
+          "time": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string"
+          },
+          "likes": {
+            "type": "string"
+          },
+          "replies": {
+            "type": "string"
+          },
+          "reposts": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string",
+            "pattern": "^(https://|/brandimg/)"
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "maxItems": 8
+          },
+          "category": {
+            "type": "string"
+          },
+          "views": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "thread": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "community",
+        "author",
+        "handle",
+        "time",
+        "body",
+        "votes",
+        "comments"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "community": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "handle": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "votes": {
+          "type": "string"
+        },
+        "comments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "author",
+              "handle",
+              "time",
+              "text",
+              "likes"
+            ],
+            "properties": {
+              "author": {
+                "type": "string"
+              },
+              "handle": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "likes": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "handle",
+        "bio",
+        "location",
+        "joined",
+        "followers",
+        "following",
+        "postCount"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "handle": {
+          "type": "string"
+        },
+        "bio": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "joined": {
+          "type": "string"
+        },
+        "followers": {
+          "type": "string"
+        },
+        "following": {
+          "type": "string"
+        },
+        "postCount": {
+          "type": "string"
+        },
+        "posts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "author",
+              "handle",
+              "time",
+              "text"
+            ],
+            "properties": {
+              "author": {
+                "type": "string",
+                "minLength": 1
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 2
+              },
+              "time": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string"
+              },
+              "likes": {
+                "type": "string"
+              },
+              "replies": {
+                "type": "string"
+              },
+              "reposts": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string",
+                "pattern": "^(https://|/brandimg/)"
+              },
+              "pinned": {
+                "type": "boolean"
+              },
+              "title": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 8
+              }
+            }
+          },
+          "maxItems": 12
+        },
+        "banner": {
+          "type": "string"
+        }
+      }
+    },
+    "notifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "who",
+          "text",
+          "time"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "like",
+              "reply",
+              "follow",
+              "repost",
+              "mention"
+            ]
+          },
+          "who": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "time": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "chats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "handle",
+          "snippet",
+          "time"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 2
+          },
+          "snippet": {
+            "type": "string",
+            "minLength": 1
+          },
+          "time": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unread": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "conversation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "text"
+        ],
+        "properties": {
+          "from": {
+            "enum": [
+              "them",
+              "me"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "trends": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "meta"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "meta": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "feeds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "by",
+          "desc"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "by": {
+            "type": "string",
+            "minLength": 1
+          },
+          "desc": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "lists": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "members",
+          "desc"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "members": {
+            "type": "string",
+            "minLength": 1
+          },
+          "desc": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "suggestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "handle",
+          "desc"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 2
+          },
+          "desc": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "communities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "members",
+          "desc"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "members": {
+            "type": "string",
+            "minLength": 1
+          },
+          "desc": {
+            "type": "string",
+            "minLength": 1
+          },
+          "banner": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "company",
+          "place",
+          "posted"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "company": {
+            "type": "string",
+            "minLength": 1
+          },
+          "place": {
+            "type": "string",
+            "minLength": 1
+          },
+          "posted": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "about": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "body"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sources",
+        "missing"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "what",
+              "url"
+            ],
+            "properties": {
+              "what": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://"
+              }
+            }
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "avatars": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "image"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image": {
+            "type": "string",
+            "pattern": "^(https://|/brandimg/)"
+          }
+        }
+      }
+    },
+    "photos": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "string",
+        "pattern": "^(https://|/brandimg/)"
+      }
+    },
+    "explore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tabs",
+        "first",
+        "second"
+      ],
+      "properties": {
+        "tabs": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "first": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "author",
+              "handle",
+              "time",
+              "text"
+            ],
+            "properties": {
+              "author": {
+                "type": "string",
+                "minLength": 1
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 2
+              },
+              "time": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string"
+              },
+              "likes": {
+                "type": "string"
+              },
+              "replies": {
+                "type": "string"
+              },
+              "reposts": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string",
+                "pattern": "^(https://|/brandimg/)"
+              },
+              "pinned": {
+                "type": "boolean"
+              },
+              "title": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 8
+              }
+            }
+          },
+          "maxItems": 12
+        },
+        "second": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "author",
+              "handle",
+              "time",
+              "text"
+            ],
+            "properties": {
+              "author": {
+                "type": "string",
+                "minLength": 1
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 2
+              },
+              "time": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string"
+              },
+              "likes": {
+                "type": "string"
+              },
+              "replies": {
+                "type": "string"
+              },
+              "reposts": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string",
+                "pattern": "^(https://|/brandimg/)"
+              },
+              "pinned": {
+                "type": "boolean"
+              },
+              "title": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 8
+              }
+            }
+          },
+          "maxItems": 12
+        }
+      }
+    }
+  },
+  "definitions": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    }
+  }
+}

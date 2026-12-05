@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core';
+const sl=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+const p = await b.newPage(); await p.setViewport({ width: 1440, height: 1000 });
+const reqs=[];
+p.on('response', async (r)=>{ try{ const ct=r.headers()['content-type']||''; if(/javascript|css/.test(ct)){ const buf=await r.buffer().catch(()=>null); reqs.push({url:r.url().split('/').pop(),bytes:buf?buf.length:0}); } }catch{} });
+const t0=Date.now();
+await p.goto('http://localhost:3100', { waitUntil: 'networkidle0', timeout: 60000 });
+await sl(2500);
+const total=reqs.reduce((a,r)=>a+r.bytes,0);
+console.log(JSON.stringify({ms:Date.now()-t0, totalKB:Math.round(total/1024), big:reqs.sort((a,b)=>b.bytes-a.bytes).slice(0,5)}));
+await b.close();

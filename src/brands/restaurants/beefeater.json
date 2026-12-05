@@ -1,0 +1,602 @@
+{
+ "id": "beefeater",
+ "domain": "restaurants",
+ "name": "Beefeater",
+ "country": "GB",
+ "site": "https://www.beefeater.co.uk/",
+ "blurb": "Beefeater: British grill restaurant serving steaks, burgers and roasts.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the fullmenuprices.com Beefeater page (October 2026 capture), loaded 1 Dec 2026; prices stay in the data and vary by site.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1d1d1d",
+  "mute": "#5c5c5c",
+  "line": "#e8e4de",
+  "card": "#ffffff",
+  "accent": "#c8102e",
+  "accentFg": "#ffffff",
+  "navBg": "#1a1a1a",
+  "navInk": "#ffffff",
+  "heroBg": "#c8102e",
+  "heroInk": "#ffffff",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "BEEFEATER"
+ },
+ "hero": {
+  "headline": "Grills, burgers and roasts",
+  "sub": "Full menu with prices.",
+  "cta": "Order now",
+  "cta2": "See the menu"
+ },
+ "categories": [
+  {
+   "title": "Starters",
+   "items": [
+    {
+     "name": "Buttermilk Chicken Goujons",
+     "price": "£6.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheesy Filled Mushrooms",
+     "price": "£5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Golden Potato Dippers",
+     "price": "£5.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Prawn Cocktail",
+     "price": "£5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Salt & Pepper Calamari",
+     "price": "£6.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cauli Popcorn",
+     "price": "£5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Loaded Wedge Salad",
+     "price": "£4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Signature Sharing Platter",
+     "price": "£13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Stonebaked Garlic Flatbread",
+     "price": "£4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Loaded Nachos Pulled Beef",
+     "price": "£8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Loaded Nachos Sloppy Joe Chilli",
+     "price": "£7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Crunch Wings (4pc)",
+     "price": "£5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Crunch Wings (8pc)",
+     "price": "£8.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Double Crunch Wings (12pc)",
+     "price": "£11.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Thrill of the Grill",
+   "items": [
+    {
+     "name": "Chargrilled Salmon",
+     "price": "£15.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Classic Mixed Grill",
+     "price": "£17.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chargrilled Lamb Chops",
+     "price": "£15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chargrilled Gammon Steak",
+     "price": "£12.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Smothered Chicken Melt",
+     "price": "£13.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chargrilled Prawns",
+     "price": "£15.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Surf & Turf Combo",
+     "price": "£20.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Beefeater House Salad",
+     "price": "£10.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "The Beefeater BBQ",
+   "items": [
+    {
+     "name": "The Flame Grill Combo",
+     "price": "£19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Full Rack of Ribs",
+     "price": "£24.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Rack of Pork Ribs",
+     "price": "£17.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chargrilled 1/2 Chicken",
+     "price": "£13.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chick & Ribs",
+     "price": "£15.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Steak Your Way",
+   "items": [
+    {
+     "name": "Premium T-Bone",
+     "price": "£24.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "8oz Sirloin",
+     "price": "£15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "10oz Ribeye",
+     "price": "£19.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "8oz Fillet",
+     "price": "£20.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "8oz Rump",
+     "price": "£14.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Top It Up",
+   "items": [
+    {
+     "name": "Jumbo Garlic Prawns",
+     "price": "£3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pulled Beef Barbacoa",
+     "price": "£2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Egg",
+     "price": "£0.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Get Saucy",
+   "items": [
+    {
+     "name": "Peppercorn Sauce",
+     "price": "£1.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Béarnaise Sauce",
+     "price": "£1.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Red Wine Sauce",
+     "price": "£1.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blue Cheese Sauce",
+     "price": "£1.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Beer Can Marinade",
+     "price": "£1.69",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Super Sides",
+   "items": [
+    {
+     "name": "Cheese Topped Fries",
+     "price": "£3.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fired Up Fries",
+     "price": "£4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mac & Cheese",
+     "price": "£3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "BBQ Pit Beans",
+     "price": "£2.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Bring on the Burgers",
+   "items": [
+    {
+     "name": "The House Stack",
+     "price": "£12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Double Crunch",
+     "price": "£12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Sloppy Joe",
+     "price": "£12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Chick N’ Grill",
+     "price": "£11.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Big Dipper",
+     "price": "£14.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Hallo-Me",
+     "price": "£12.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Classics",
+   "items": [
+    {
+     "name": "Beer Battered Haddock & Chips",
+     "price": "£12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lasagne",
+     "price": "£12.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Beef & Ale Pie",
+     "price": "£12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spinach & Ricotta Cannelloni",
+     "price": "£11.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "A Bit on the Side",
+   "items": [
+    {
+     "name": "Beer Battered Onion Rings",
+     "price": "£3.59",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Slaw",
+     "price": "£1.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Halloumi Fries",
+     "price": "£4.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mixed Salad",
+     "price": "£3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Skinny Fries",
+     "price": "£3.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sweet Potato Fries",
+     "price": "£3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Triple-Cooked Chips",
+     "price": "£3.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Skin-On Mini Roasties",
+     "price": "£2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chargrilled Veggies",
+     "price": "£2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chargrilled Corn",
+     "price": "£2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mash & Red Wine Sauce",
+     "price": "£2.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasoned Veggie Rice",
+     "price": "£2.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Something Sweet",
+   "items": [
+    {
+     "name": "Apple & Blackberry Crumble",
+     "price": "£5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blackforest Sundae",
+     "price": "£5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Churros Sundae",
+     "price": "£5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate & Hazelnut Dome",
+     "price": "£5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sticky Toffee Pudding",
+     "price": "£5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Triple Chocolate Brownie",
+     "price": "£5.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York Cheesecake",
+     "price": "£5.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mini Vegan Choc Torte & Hot Drink",
+     "price": "£4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Vegan Chocolate Layer Torte",
+     "price": "£5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Waffles & Ice Cream",
+     "price": "£5.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ice Cream Cookie Sandwich",
+     "price": "£5.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mini Sundae",
+     "price": "£4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Vanilla Ice Cream & Berries",
+     "price": "£5.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Banoffee Waffle Sundae",
+     "price": "£5.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Beefeater",
+   "address": "See the brand site for restaurants",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Beefeater is a restaurant brand serving the menu listed below."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and prices (October 2026)",
+    "url": "https://fullmenuprices.com/beefeater-menu-with-prices/"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.beefeater.co.uk/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "brand colours (site palette used)"
+  ]
+ }
+}

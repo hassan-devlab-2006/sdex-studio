@@ -1,0 +1,1495 @@
+{
+ "id": "koyeb",
+ "domain": "hosting",
+ "name": "Koyeb",
+ "country": "France",
+ "site": "https://www.koyeb.com/pricing",
+ "blurb": "Serverless platform for deploying apps on bare metal, with GPU instances and serverless Postgres.",
+ "verified": "partial",
+ "note": "Prices in USD as listed on koyeb.com/pricing 2026-12-01, billed per hour; Postgres rows also show the monthly figure.",
+ "theme": {
+  "bg": "#e6e5de",
+  "ink": "#181618",
+  "mute": "#181618",
+  "line": "#bdbcb6",
+  "card": "#ffffff",
+  "accent": "#181618",
+  "accentFg": "#e6e5de",
+  "navBg": "#e6e5de",
+  "navInk": "#000000",
+  "heroBg": "#e6e5de",
+  "heroInk": "#000000",
+  "radius": "6px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split",
+  "headFont": "Anton",
+  "headWeight": "400"
+ },
+ "logo": {
+  "text": "Koyeb",
+  "image": "/brandlogos/koyeb.svg"
+ },
+ "nav": [
+  {
+   "label": "Standard",
+   "go": "dept-0"
+  },
+  {
+   "label": "Eco",
+   "go": "dept-1"
+  },
+  {
+   "label": "GPU",
+   "go": "dept-2"
+  },
+  {
+   "label": "Postgres",
+   "go": "dept-3"
+  },
+  {
+   "label": "Q&A",
+   "go": "support"
+  }
+ ],
+ "hero": {
+  "headline": "PRICING FOR INTENSIVE INFRASTRUCTURE",
+  "sub": "Only pay for what you use, by the second. Scale with your team and stay in control with autoscaling limits.",
+  "cta": "Get started",
+  "ctaGo": "dept-0"
+ },
+ "departments": [
+  {
+   "title": "Standard",
+   "items": [
+    {
+     "name": "Nano",
+     "price": "$0.0036",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "0.25"
+      },
+      {
+       "k": "RAM",
+       "v": "256MB"
+      },
+      {
+       "k": "Disk",
+       "v": "2000MB"
+      }
+     ],
+     "features": [
+      "vCPU 0.25",
+      "256MB RAM",
+      "2000MB Disk"
+     ]
+    },
+    {
+     "name": "Micro",
+     "price": "$0.0072",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "0.5"
+      },
+      {
+       "k": "RAM",
+       "v": "512MB"
+      },
+      {
+       "k": "Disk",
+       "v": "5GB"
+      }
+     ],
+     "features": [
+      "vCPU 0.5",
+      "512MB RAM",
+      "5GB Disk"
+     ]
+    },
+    {
+     "name": "Small",
+     "price": "$0.0144",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "1"
+      },
+      {
+       "k": "RAM",
+       "v": "1GB"
+      },
+      {
+       "k": "Disk",
+       "v": "10GB"
+      }
+     ],
+     "features": [
+      "vCPU 1",
+      "1GB RAM",
+      "10GB Disk"
+     ]
+    },
+    {
+     "name": "Medium",
+     "price": "$0.0288",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "2"
+      },
+      {
+       "k": "RAM",
+       "v": "2GB"
+      },
+      {
+       "k": "Disk",
+       "v": "20GB"
+      }
+     ],
+     "features": [
+      "vCPU 2",
+      "2GB RAM",
+      "20GB Disk"
+     ]
+    },
+    {
+     "name": "Large",
+     "price": "$0.0576",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "4"
+      },
+      {
+       "k": "RAM",
+       "v": "4GB"
+      },
+      {
+       "k": "Disk",
+       "v": "40GB"
+      }
+     ],
+     "features": [
+      "vCPU 4",
+      "4GB RAM",
+      "40GB Disk"
+     ]
+    },
+    {
+     "name": "XLarge",
+     "price": "$0.1152",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "8"
+      },
+      {
+       "k": "RAM",
+       "v": "8GB"
+      },
+      {
+       "k": "Disk",
+       "v": "80GB"
+      }
+     ],
+     "features": [
+      "vCPU 8",
+      "8GB RAM",
+      "80GB Disk"
+     ],
+     "badge": "Popular"
+    },
+    {
+     "name": "2XLarge",
+     "price": "$0.2304",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "16"
+      },
+      {
+       "k": "RAM",
+       "v": "16GB"
+      },
+      {
+       "k": "Disk",
+       "v": "160GB"
+      }
+     ],
+     "features": [
+      "vCPU 16",
+      "16GB RAM",
+      "160GB Disk"
+     ]
+    },
+    {
+     "name": "3XLarge",
+     "price": "$0.4608",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "24"
+      },
+      {
+       "k": "RAM",
+       "v": "32GB"
+      },
+      {
+       "k": "Disk",
+       "v": "240GB"
+      }
+     ],
+     "features": [
+      "vCPU 24",
+      "32GB RAM",
+      "240GB Disk"
+     ]
+    },
+    {
+     "name": "4XLarge",
+     "price": "$0.9216",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "32"
+      },
+      {
+       "k": "RAM",
+       "v": "64GB"
+      },
+      {
+       "k": "Disk",
+       "v": "320GB"
+      }
+     ],
+     "features": [
+      "vCPU 32",
+      "64GB RAM",
+      "320GB Disk"
+     ]
+    },
+    {
+     "name": "5XLarge",
+     "price": "$1.8432",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "40"
+      },
+      {
+       "k": "RAM",
+       "v": "128GB"
+      },
+      {
+       "k": "Disk",
+       "v": "400GB"
+      }
+     ],
+     "features": [
+      "vCPU 40",
+      "128GB RAM",
+      "400GB Disk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Eco",
+   "items": [
+    {
+     "name": "Free",
+     "price": "",
+     "desc": "Free",
+     "v": false,
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "0.1"
+      },
+      {
+       "k": "RAM",
+       "v": "512MB"
+      },
+      {
+       "k": "Disk",
+       "v": "2000MB"
+      }
+     ],
+     "features": [
+      "vCPU 0.1",
+      "512MB RAM",
+      "2000MB Disk"
+     ]
+    },
+    {
+     "name": "eNano",
+     "price": "$0.0022",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "0.1"
+      },
+      {
+       "k": "RAM",
+       "v": "256MB"
+      },
+      {
+       "k": "Disk",
+       "v": "2000MB"
+      }
+     ],
+     "features": [
+      "vCPU 0.1",
+      "256MB RAM",
+      "2000MB Disk"
+     ]
+    },
+    {
+     "name": "eMicro",
+     "price": "$0.0036",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "0.25"
+      },
+      {
+       "k": "RAM",
+       "v": "512MB"
+      },
+      {
+       "k": "Disk",
+       "v": "4GB"
+      }
+     ],
+     "features": [
+      "vCPU 0.25",
+      "512MB RAM",
+      "4GB Disk"
+     ]
+    },
+    {
+     "name": "eSmall",
+     "price": "$0.0072",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "0.5"
+      },
+      {
+       "k": "RAM",
+       "v": "1GB"
+      },
+      {
+       "k": "Disk",
+       "v": "8GB"
+      }
+     ],
+     "features": [
+      "vCPU 0.5",
+      "1GB RAM",
+      "8GB Disk"
+     ]
+    },
+    {
+     "name": "eMedium",
+     "price": "$0.0144",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "1"
+      },
+      {
+       "k": "RAM",
+       "v": "2GB"
+      },
+      {
+       "k": "Disk",
+       "v": "16GB"
+      }
+     ],
+     "features": [
+      "vCPU 1",
+      "2GB RAM",
+      "16GB Disk"
+     ],
+     "badge": "Popular"
+    },
+    {
+     "name": "eLarge",
+     "price": "$0.0288",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "2"
+      },
+      {
+       "k": "RAM",
+       "v": "4GB"
+      },
+      {
+       "k": "Disk",
+       "v": "20GB"
+      }
+     ],
+     "features": [
+      "vCPU 2",
+      "4GB RAM",
+      "20GB Disk"
+     ]
+    },
+    {
+     "name": "eXLarge",
+     "price": "$0.0576",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "4"
+      },
+      {
+       "k": "RAM",
+       "v": "8GB"
+      },
+      {
+       "k": "Disk",
+       "v": "20GB"
+      }
+     ],
+     "features": [
+      "vCPU 4",
+      "8GB RAM",
+      "20GB Disk"
+     ]
+    },
+    {
+     "name": "e2XLarge",
+     "price": "$0.1152",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "8"
+      },
+      {
+       "k": "RAM",
+       "v": "16GB"
+      },
+      {
+       "k": "Disk",
+       "v": "20GB"
+      }
+     ],
+     "features": [
+      "vCPU 8",
+      "16GB RAM",
+      "20GB Disk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GPU",
+   "items": [
+    {
+     "name": "RTX-4000-SFF-ADA",
+     "price": "$0.50",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "20GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "6"
+      },
+      {
+       "k": "RAM",
+       "v": "44GB"
+      },
+      {
+       "k": "Disk",
+       "v": "240GB"
+      }
+     ],
+     "features": [
+      "20GB VRAM",
+      "vCPU 6",
+      "44GB RAM",
+      "240GB Disk"
+     ]
+    },
+    {
+     "name": "L4",
+     "price": "$0.70",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "24GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "6"
+      },
+      {
+       "k": "RAM",
+       "v": "32GB"
+      },
+      {
+       "k": "Disk",
+       "v": "160GB"
+      }
+     ],
+     "features": [
+      "24GB VRAM",
+      "vCPU 6",
+      "32GB RAM",
+      "160GB Disk"
+     ]
+    },
+    {
+     "name": "RTX-A6000",
+     "price": "$0.75",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "48GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "6"
+      },
+      {
+       "k": "RAM",
+       "v": "64GB"
+      },
+      {
+       "k": "Disk",
+       "v": "160GB"
+      }
+     ],
+     "features": [
+      "48GB VRAM",
+      "vCPU 6",
+      "64GB RAM",
+      "160GB Disk"
+     ]
+    },
+    {
+     "name": "L40S",
+     "price": "$1.20",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "48GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "15"
+      },
+      {
+       "k": "RAM",
+       "v": "64GB"
+      },
+      {
+       "k": "Disk",
+       "v": "160GB"
+      }
+     ],
+     "features": [
+      "48GB VRAM",
+      "vCPU 15",
+      "64GB RAM",
+      "160GB Disk"
+     ]
+    },
+    {
+     "name": "A100",
+     "price": "$1.60",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "80GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "15"
+      },
+      {
+       "k": "RAM",
+       "v": "180GB"
+      },
+      {
+       "k": "Disk",
+       "v": "320GB"
+      }
+     ],
+     "features": [
+      "80GB VRAM",
+      "vCPU 15",
+      "180GB RAM",
+      "320GB Disk"
+     ],
+     "badge": "Popular"
+    },
+    {
+     "name": "A100 SXM",
+     "price": "$2.15",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "80GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "15"
+      },
+      {
+       "k": "RAM",
+       "v": "180GB"
+      },
+      {
+       "k": "Disk",
+       "v": "320GB"
+      }
+     ],
+     "features": [
+      "80GB VRAM",
+      "vCPU 15",
+      "180GB RAM",
+      "320GB Disk"
+     ]
+    },
+    {
+     "name": "RTX-PRO-6000",
+     "price": "$2.20",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "96GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "15"
+      },
+      {
+       "k": "RAM",
+       "v": "220GB"
+      },
+      {
+       "k": "Disk",
+       "v": "240GB"
+      }
+     ],
+     "features": [
+      "96GB VRAM",
+      "vCPU 15",
+      "220GB RAM",
+      "240GB Disk"
+     ]
+    },
+    {
+     "name": "H100",
+     "price": "$2.50",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "80GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "15"
+      },
+      {
+       "k": "RAM",
+       "v": "180GB"
+      },
+      {
+       "k": "Disk",
+       "v": "320GB"
+      }
+     ],
+     "features": [
+      "80GB VRAM",
+      "vCPU 15",
+      "180GB RAM",
+      "320GB Disk"
+     ]
+    },
+    {
+     "name": "H200",
+     "price": "$3.00",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "141GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "15"
+      },
+      {
+       "k": "RAM",
+       "v": "240GB"
+      },
+      {
+       "k": "Disk",
+       "v": "320GB"
+      }
+     ],
+     "features": [
+      "141GB VRAM",
+      "vCPU 15",
+      "240GB RAM",
+      "320GB Disk"
+     ]
+    },
+    {
+     "name": "2x A100",
+     "price": "$3.2",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "160GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "30"
+      },
+      {
+       "k": "RAM",
+       "v": "360GB"
+      },
+      {
+       "k": "Disk",
+       "v": "640GB"
+      }
+     ],
+     "features": [
+      "160GB VRAM",
+      "vCPU 30",
+      "360GB RAM",
+      "640GB Disk"
+     ]
+    },
+    {
+     "name": "2x A100 SXM",
+     "price": "$4.30",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "160GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "30"
+      },
+      {
+       "k": "RAM",
+       "v": "360GB"
+      },
+      {
+       "k": "Disk",
+       "v": "640GB"
+      }
+     ],
+     "features": [
+      "160GB VRAM",
+      "vCPU 30",
+      "360GB RAM",
+      "640GB Disk"
+     ]
+    },
+    {
+     "name": "2x H100",
+     "price": "$5.0",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "160GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "30"
+      },
+      {
+       "k": "RAM",
+       "v": "360GB"
+      },
+      {
+       "k": "Disk",
+       "v": "640GB"
+      }
+     ],
+     "features": [
+      "160GB VRAM",
+      "vCPU 30",
+      "360GB RAM",
+      "640GB Disk"
+     ]
+    },
+    {
+     "name": "B200",
+     "price": "$5.50",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "180GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "15"
+      },
+      {
+       "k": "RAM",
+       "v": "240GB"
+      },
+      {
+       "k": "Disk",
+       "v": "320GB"
+      }
+     ],
+     "features": [
+      "180GB VRAM",
+      "vCPU 15",
+      "240GB RAM",
+      "320GB Disk"
+     ]
+    },
+    {
+     "name": "2x H200",
+     "price": "$6.0",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "282GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "30"
+      },
+      {
+       "k": "RAM",
+       "v": "480GB"
+      },
+      {
+       "k": "Disk",
+       "v": "640GB"
+      }
+     ],
+     "features": [
+      "282GB VRAM",
+      "vCPU 30",
+      "480GB RAM",
+      "640GB Disk"
+     ]
+    },
+    {
+     "name": "4x A100",
+     "price": "$6.4",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "320GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "60"
+      },
+      {
+       "k": "RAM",
+       "v": "720GB"
+      },
+      {
+       "k": "Disk",
+       "v": "1280GB"
+      }
+     ],
+     "features": [
+      "320GB VRAM",
+      "vCPU 60",
+      "720GB RAM",
+      "1280GB Disk"
+     ]
+    },
+    {
+     "name": "4x A100 SXM",
+     "price": "$8.6",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "320GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "60"
+      },
+      {
+       "k": "RAM",
+       "v": "720GB"
+      },
+      {
+       "k": "Disk",
+       "v": "1280GB"
+      }
+     ],
+     "features": [
+      "320GB VRAM",
+      "vCPU 60",
+      "720GB RAM",
+      "1280GB Disk"
+     ]
+    },
+    {
+     "name": "4x H100",
+     "price": "$10.0",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "320GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "60"
+      },
+      {
+       "k": "RAM",
+       "v": "720GB"
+      },
+      {
+       "k": "Disk",
+       "v": "1280GB"
+      }
+     ],
+     "features": [
+      "320GB VRAM",
+      "vCPU 60",
+      "720GB RAM",
+      "1280GB Disk"
+     ]
+    },
+    {
+     "name": "4x H200",
+     "price": "$12.0",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "564GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "60"
+      },
+      {
+       "k": "RAM",
+       "v": "960GB"
+      },
+      {
+       "k": "Disk",
+       "v": "1280GB"
+      }
+     ],
+     "features": [
+      "564GB VRAM",
+      "vCPU 60",
+      "960GB RAM",
+      "1280GB Disk"
+     ]
+    },
+    {
+     "name": "8x A100",
+     "price": "$12.8",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "640GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "120"
+      },
+      {
+       "k": "RAM",
+       "v": "1440GB"
+      },
+      {
+       "k": "Disk",
+       "v": "2560GB"
+      }
+     ],
+     "features": [
+      "640GB VRAM",
+      "vCPU 120",
+      "1440GB RAM",
+      "2560GB Disk"
+     ]
+    },
+    {
+     "name": "8x A100 SXM",
+     "price": "$17.2",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "640GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "120"
+      },
+      {
+       "k": "RAM",
+       "v": "1440GB"
+      },
+      {
+       "k": "Disk",
+       "v": "2560GB"
+      }
+     ],
+     "features": [
+      "640GB VRAM",
+      "vCPU 120",
+      "1440GB RAM",
+      "2560GB Disk"
+     ]
+    },
+    {
+     "name": "8x H100",
+     "price": "$20.0",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "640GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "120"
+      },
+      {
+       "k": "RAM",
+       "v": "1440GB"
+      },
+      {
+       "k": "Disk",
+       "v": "2560GB"
+      }
+     ],
+     "features": [
+      "640GB VRAM",
+      "vCPU 120",
+      "1440GB RAM",
+      "2560GB Disk"
+     ]
+    },
+    {
+     "name": "8x H200",
+     "price": "$24.0",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "VRAM",
+       "v": "1128GB"
+      },
+      {
+       "k": "vCPU",
+       "v": "120"
+      },
+      {
+       "k": "RAM",
+       "v": "1920GB"
+      },
+      {
+       "k": "Disk",
+       "v": "2560GB"
+      }
+     ],
+     "features": [
+      "1128GB VRAM",
+      "vCPU 120",
+      "1920GB RAM",
+      "2560GB Disk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Serverless Postgres",
+   "items": [
+    {
+     "name": "Free 5h",
+     "price": "$0",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "0.25"
+      },
+      {
+       "k": "RAM",
+       "v": "1 GB"
+      },
+      {
+       "k": "Storage",
+       "v": "1GB"
+      },
+      {
+       "k": "Per month",
+       "v": "$0 /mo"
+      }
+     ],
+     "features": [
+      "vCPU 0.25",
+      "1 GB RAM",
+      "1GB Storage",
+      "$0 /mo"
+     ]
+    },
+    {
+     "name": "Small",
+     "price": "$0.04",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "0.25"
+      },
+      {
+       "k": "RAM",
+       "v": "1 GB"
+      },
+      {
+       "k": "Storage",
+       "v": "∞"
+      },
+      {
+       "k": "Per month",
+       "v": "$29.76 /mo"
+      }
+     ],
+     "features": [
+      "vCPU 0.25",
+      "1 GB RAM",
+      "∞ Storage",
+      "$29.76 /mo"
+     ]
+    },
+    {
+     "name": "Medium",
+     "price": "$0.08",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "0.5"
+      },
+      {
+       "k": "RAM",
+       "v": "2 GB"
+      },
+      {
+       "k": "Storage",
+       "v": "∞"
+      },
+      {
+       "k": "Per month",
+       "v": "$59.52 /mo"
+      }
+     ],
+     "features": [
+      "vCPU 0.5",
+      "2 GB RAM",
+      "∞ Storage",
+      "$59.52 /mo"
+     ],
+     "badge": "Popular"
+    },
+    {
+     "name": "Large",
+     "price": "$0.16",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "1"
+      },
+      {
+       "k": "RAM",
+       "v": "4 GB"
+      },
+      {
+       "k": "Storage",
+       "v": "∞"
+      },
+      {
+       "k": "Per month",
+       "v": "$119.04 /mo"
+      }
+     ],
+     "features": [
+      "vCPU 1",
+      "4 GB RAM",
+      "∞ Storage",
+      "$119.04 /mo"
+     ]
+    },
+    {
+     "name": "XLarge",
+     "price": "$0.32",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "2"
+      },
+      {
+       "k": "RAM",
+       "v": "8 GB"
+      },
+      {
+       "k": "Storage",
+       "v": "∞"
+      },
+      {
+       "k": "Per month",
+       "v": "$238.08 /mo"
+      }
+     ],
+     "features": [
+      "vCPU 2",
+      "8 GB RAM",
+      "∞ Storage",
+      "$238.08 /mo"
+     ]
+    },
+    {
+     "name": "2XLarge",
+     "price": "$0.64",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "4"
+      },
+      {
+       "k": "RAM",
+       "v": "16 GB"
+      },
+      {
+       "k": "Storage",
+       "v": "∞"
+      },
+      {
+       "k": "Per month",
+       "v": "$476.16 /mo"
+      }
+     ],
+     "features": [
+      "vCPU 4",
+      "16 GB RAM",
+      "∞ Storage",
+      "$476.16 /mo"
+     ]
+    },
+    {
+     "name": "3XLarge",
+     "price": "$1.28",
+     "desc": "",
+     "v": true,
+     "per": "/hr",
+     "specs": [
+      {
+       "k": "vCPU",
+       "v": "8"
+      },
+      {
+       "k": "RAM",
+       "v": "32 GB"
+      },
+      {
+       "k": "Storage",
+       "v": "∞"
+      },
+      {
+       "k": "Per month",
+       "v": "$952.32 /mo"
+      }
+     ],
+     "features": [
+      "vCPU 8",
+      "32 GB RAM",
+      "∞ Storage",
+      "$952.32 /mo"
+     ]
+    }
+   ],
+   "blurb": "Fully managed, highly available, and scalable serverless Postgres databases billed by the second."
+  }
+ ],
+ "about": {
+  "title": "About Koyeb",
+  "body": "Only pay for what you use, by the second."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "Instance tables (Standard, Eco, GPU) and Serverless Postgres, names, specs and prices",
+    "url": "https://www.koyeb.com/pricing"
+   },
+   {
+    "what": "Logo: the site's own inline SVG (viewBox 0 0 120 32) in the header, unedited except its fill currentColor, which the site draws as rgb(0,0,0), written as #000000",
+    "url": "https://www.koyeb.com/pricing"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01: hero h1 Anton 64px 400 colour rgb(0,0,0), body text rgb(24,22,24), button background oklab(0.2034 0.0041 -0.0028 / 0.9) (about #181618) text rgb(230,229,222) radius 6px, card border 20% of the dark ink, white card fill; page background is a textured beige, #e6e5de is its computed layer",
+    "url": "https://www.koyeb.com/pricing"
+   },
+   {
+    "what": "Font file Anton latin woff2 served by koyeb.com, copied unmodified to public/brandfonts/koyeb with the OFL text",
+    "url": "https://www.koyeb.com/_next/static/media/9e9f04e3c37952ab-s.p.07uvnuj.ona6k.woff2"
+   }
+  ],
+  "missing": [
+   "no photo: the pricing page has no product photos",
+   "Plans (Pro, Scale, Enterprise) are 3, under the 4 item rule, so there is no Plans department",
+   "two GPU rows marked REQUEST ACCESS (N300s, 4x N300s) have no price and are left out",
+   "JetBrains Mono (nav and buttons on the site) is not declared as a theme font; body text on the site is the system sans",
+   "the site shows an announcement bar and a cookie notice; neither is reproduced",
+   "dev: the site's text-transform is not known, so the headline is written as the site displays it, in capitals"
+  ]
+ },
+ "support": {
+  "title": "Q&A",
+  "faq": [
+   {
+    "q": "When can I cancel my subscription?",
+    "a": "Whenever you want! Your subscription will end immediately and you will receive a prorated credit for the subscription's unused time."
+   }
+  ]
+ }
+}

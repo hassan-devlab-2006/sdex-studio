@@ -1,0 +1,94 @@
+{
+ "id": "barbeque_nation",
+ "domain": "restaurants",
+ "name": "Barbeque Nation",
+ "country": "IN",
+ "site": "https://www.barbequenation.com/",
+ "blurb": "Barbeque Nation: Indian buffet and live-grill chain - unlimited starters, big buffet and kulfi desserts.",
+ "mode": "reserve",
+ "verified": "partial",
+ "note": "Experiences and facts from the official homepage (loaded 1 Dec 2026): live grill starters at the table, 'The Big Buffet' with 30+ dishes, kulfi desserts, restaurants in 85+ Indian cities. Buffet prices are shown per city/date on the booking flow, which we did not capture, so prices are blank. Accent #ee5735 seen in the site CSS. No logo found on Wikimedia Commons.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#ee5735",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#fdf0ea",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "BARBEQUE NATION"
+ },
+ "hero": {
+  "headline": "Live grills, unlimited buffet",
+  "sub": "Grills on your table, 30+ buffet dishes and kulfi desserts.",
+  "cta": "Book a table",
+  "cta2": "Find a restaurant",
+  "image": "/brandimg/barbeque_nation/02-the-big-buffet.webp"
+ },
+ "categories": [
+  {
+   "title": "The buffet experience (official site)",
+   "items": [
+    {
+     "name": "Live Grill Starters",
+     "price": "",
+     "desc": "Unlimited grilled starters served at your table.",
+     "v": false,
+     "image": "/brandimg/barbeque_nation/01-live-grill-starters.webp"
+    },
+    {
+     "name": "The Big Buffet",
+     "price": "",
+     "desc": "Unlimited menu of 30+ dishes with sizzlers, Indian curries, biryanis and global favourites.",
+     "v": false,
+     "image": "/brandimg/barbeque_nation/02-the-big-buffet.webp"
+    },
+    {
+     "name": "Kulfi Shulfi Desserts",
+     "price": "",
+     "desc": "Kulfi and dessert counter.",
+     "v": false,
+     "image": "/brandimg/barbeque_nation/03-kulfi-shulfi-desserts.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "India locations",
+   "address": "Restaurants in more than 85 cities across India",
+   "hours": "See barbequenation.com for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Barbeque Nation brings live grills to the table with unlimited starters, mains and desserts in one buffet, across 85+ Indian cities (from the official site)."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "buffet experiences and facts (official homepage)",
+    "url": "https://www.barbequenation.com/"
+   },
+   {
+    "what": "accent colour (site CSS)",
+    "url": "https://www.barbequenation.com/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "prices (per city/date on booking flow)",
+   "full location list"
+  ]
+ }
+}

@@ -1,0 +1,243 @@
+{
+  "id": "lazada",
+  "domain": "marketplace",
+  "name": "Lazada",
+  "country": "Singapore",
+  "site": "https://www.lazada.sg/",
+  "blurb": "Southeast Asian online marketplace",
+  "currency": "SGD",
+  "verified": "yes",
+  "note": "All 16 products with real names, SGD prices and photos captured from lazada.sg catalog search pages via the cloud browser on 2026-12-01 (bot fetch returns a punish page); photos from img.lazcdn.com at 720px; logo is Lazada's own header PNG from img.lazcdn.com; company facts from en.wikipedia.org.",
+  "theme": {
+    "bg": "#f5f5f5",
+    "ink": "#1a1a2e",
+    "mute": "#6a6a7a",
+    "line": "#e8e8ee",
+    "card": "#ffffff",
+    "accent": "#ef6a1c",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#1a1a2e",
+    "heroBg": "#0f146d",
+    "heroInk": "#ffffff",
+    "deal": "#ef6a1c",
+    "stock": "#1e7e34",
+    "radius": "6px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split",
+    "fontFamily": "Noto Sans",
+    "fontFallback": "Arial, Helvetica, sans-serif",
+    "fontFiles": [
+      {
+        "file": "/brandfonts/lazada/Noto-Sans-400.woff2",
+        "weight": 400
+      },
+      {
+        "file": "/brandfonts/lazada/Noto-Sans-700.woff2",
+        "weight": 700
+      }
+    ]
+  },
+  "logo": {
+    "text": "Lazada",
+    "image": "/brandlogos/lazada.png"
+  },
+  "hero": {
+    "headline": "Effortless Shopping",
+    "sub": "Singapore's one-stop shop for electronics, fashion, home and beauty, delivered fast.",
+    "cta": "Shop now",
+    "cta2": "About Lazada"
+  },
+  "promo": "Free shipping vouchers",
+  "departments": [
+    {
+      "title": "Headphones",
+      "icon": "headphones",
+      "products": [
+        {
+          "name": "Sony WH-CH520 Wireless Bluetooth Headphones",
+          "price": "$11.78",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/headph1.webp",
+          "url": "https://www.lazada.sg/products/pdp-i3384082436.html"
+        },
+        {
+          "name": "Mpow Wired Foldable Headphones for Kids",
+          "price": "$19.95",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/headph2.webp",
+          "url": "https://www.lazada.sg/products/pdp-i325464351.html"
+        },
+        {
+          "name": "Over-Ear Bluetooth Wireless Headphones",
+          "price": "$11.81",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/headph3.webp",
+          "url": "https://www.lazada.sg/products/pdp-i14039231133.html"
+        },
+        {
+          "name": "Soundcore by Anker Space Q45 Adaptive ANC Headphones",
+          "price": "$208.14",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/headph4.webp",
+          "url": "https://www.lazada.sg/products/pdp-i13986743184.html"
+        }
+      ]
+    },
+    {
+      "title": "Sneakers",
+      "icon": "tag",
+      "products": [
+        {
+          "name": "Nike Men's Air Max Solo Shoes - White",
+          "price": "$130.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/sneake1.webp",
+          "url": "https://www.lazada.sg/products/pdp-i3061895399.html"
+        },
+        {
+          "name": "PUMA Unisex Smash Vulcanised V3 Low Shoes",
+          "price": "$67.70",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/sneake2.webp",
+          "url": "https://www.lazada.sg/products/pdp-i2659292339.html"
+        },
+        {
+          "name": "HOBIBEAR Unisex Barefoot Wide Toe Shoes",
+          "price": "$34.85",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/sneake3.webp",
+          "url": "https://www.lazada.sg/products/pdp-i3500893468.html"
+        },
+        {
+          "name": "PUMA Unisex Club II Era Sneakers - Black",
+          "price": "$79.20",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/sneake4.webp",
+          "url": "https://www.lazada.sg/products/pdp-i3612197193.html"
+        }
+      ]
+    },
+    {
+      "title": "Air Fryers",
+      "icon": "box",
+      "products": [
+        {
+          "name": "Ninja Air Fryer Pro 4.7L",
+          "price": "$109.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/airfry1.webp",
+          "url": "https://www.lazada.sg/products/pdp-i3600420299.html"
+        },
+        {
+          "name": "Mayer 5.5L Digital Glass Air Fryer",
+          "price": "$119.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/airfry2.webp",
+          "url": "https://www.lazada.sg/products/pdp-i2788723762.html"
+        },
+        {
+          "name": "Severin FR 2461 4L Digital Air Fryer",
+          "price": "$129.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/airfry3.webp",
+          "url": "https://www.lazada.sg/products/pdp-i13773514398.html"
+        },
+        {
+          "name": "Toshiba 7.4L Air Fryer AF-74CS1TRSG(B)",
+          "price": "$142.00",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/airfry4.webp",
+          "url": "https://www.lazada.sg/products/pdp-i3011756874.html"
+        }
+      ]
+    },
+    {
+      "title": "Backpacks",
+      "icon": "package",
+      "products": [
+        {
+          "name": "P&D 24L Waterproof Laptop Backpack",
+          "price": "$43.99",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/backpa1.webp",
+          "url": "https://www.lazada.sg/products/pdp-i1633451417.html"
+        },
+        {
+          "name": "The North Face White Label Super Pack Backpack",
+          "price": "$70.50",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/backpa2.webp",
+          "url": "https://www.lazada.sg/products/pdp-i3048157845.html"
+        },
+        {
+          "name": "JanSport Student Backpack - Large Capacity",
+          "price": "$19.95",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/backpa3.webp",
+          "url": "https://www.lazada.sg/products/pdp-i3537882578.html"
+        },
+        {
+          "name": "Multifunctional Large Capacity Backpack 20L",
+          "price": "$30.93",
+          "desc": "",
+          "v": true,
+          "image": "/brandimg/lazada/backpa4.webp",
+          "url": "https://www.lazada.sg/products/pdp-i13850280883.html"
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "Singapore",
+      "Jurong",
+      "Tampines",
+      "Woodlands"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Lazada Singapore (Alibaba Group)",
+      "address": "Singapore",
+      "detail": "Launched 2012; part of Alibaba Group since 2016"
+    }
+  ],
+  "about": {
+    "title": "About Lazada",
+    "body": "Lazada is a Southeast Asian e-commerce marketplace founded in 2012 and majority-owned by Alibaba Group since 2016. Headquartered in Singapore, it operates across six countries in the region."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "Products, SGD prices and photos",
+        "url": "https://www.lazada.sg/catalog/?q=headphones (plus q=sneakers, q=air fryer, q=backpack)"
+      },
+      {
+        "what": "Logo (own header PNG)",
+        "url": "https://www.lazada.sg/"
+      },
+      {
+        "what": "Company facts",
+        "url": "https://en.wikipedia.org/wiki/Lazada"
+      }
+    ],
+    "missing": []
+  }
+}

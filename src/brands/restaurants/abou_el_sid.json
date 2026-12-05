@@ -1,0 +1,159 @@
+{
+ "id": "abou_el_sid",
+ "domain": "restaurants",
+ "name": "Abou El Sid",
+ "country": "EG",
+ "site": "https://www.abouelsid.com/",
+ "blurb": "Abou El Sid: Cairo institution for Egyptian home cooking - mezze, tagines, grilled meats and breakfast.",
+ "mode": "reserve",
+ "verified": "yes",
+ "note": "Items, EGP prices and photos come from the menumisr.com menu page for the Zamalek branch (loaded 1 Dec 2026), a Cairo menu directory that lists the restaurant's current menu. Address, phone, hours and rating cross-checked on elmenus.com. The official abouelsid.com FoodMenu page loads via JavaScript and returned no text to us.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#7c2d12",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#faf0e8",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "serif",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "ABOU EL SID"
+ },
+ "hero": {
+  "headline": "Egyptian home cooking, Zamalek",
+  "sub": "Mezze, tagines and grills the way Cairo remembers them.",
+  "cta": "Reserve a table",
+  "cta2": "See the menu",
+  "image": "/brandimg/abou_el_sid/10-special-breakfast-tray.webp"
+ },
+ "categories": [
+  {
+   "title": "Mezze & appetizers (menumisr.com)",
+   "items": [
+    {
+     "name": "Abou El Sid Salad",
+     "price": "58.00 EGP",
+     "desc": "Grilled mashed eggplant with vegetables and olive oil, Abou El Sid's way.",
+     "v": true,
+     "image": "/brandimg/abou_el_sid/01-abou-el-sid-salad.webp"
+    },
+    {
+     "name": "Tehina",
+     "price": "63.00 EGP",
+     "desc": "Sesame cream dip.",
+     "v": true,
+     "image": "/brandimg/abou_el_sid/02-tehina.webp"
+    },
+    {
+     "name": "Baba Ghanoug",
+     "price": "67.00 EGP",
+     "desc": "Aubergine dip.",
+     "v": true,
+     "image": "/brandimg/abou_el_sid/03-baba-ghanoug.webp"
+    },
+    {
+     "name": "Bessara",
+     "price": "80.00 EGP",
+     "desc": "Fava and coriander dip.",
+     "v": true,
+     "image": "/brandimg/abou_el_sid/04-bessara.webp"
+    },
+    {
+     "name": "Kobeba",
+     "price": "255.00 EGP",
+     "desc": "Fried cracked wheat and lamb meatballs with baba ghanoug dip.",
+     "v": true,
+     "image": "/brandimg/abou_el_sid/05-kobeba.webp"
+    },
+    {
+     "name": "Lamb Kofta",
+     "price": "272.00 EGP",
+     "desc": "Lamb kofta.",
+     "v": true,
+     "image": "/brandimg/abou_el_sid/06-lamb-kofta.webp"
+    },
+    {
+     "name": "Grilled Quail",
+     "price": "277.00 EGP",
+     "desc": "Grilled quail.",
+     "v": true,
+     "image": "/brandimg/abou_el_sid/07-grilled-quail.webp"
+    }
+   ]
+  },
+  {
+   "title": "Mains and breakfast",
+   "items": [
+    {
+     "name": "Okra and Veal Mouza Tagin",
+     "price": "468.00 EGP",
+     "desc": "Served with white rice.",
+     "v": true,
+     "image": "/brandimg/abou_el_sid/08-okra-and-veal-mouza-tagin.webp"
+    },
+    {
+     "name": "Falafel",
+     "price": "76.00 EGP",
+     "desc": "Egyptian falafel.",
+     "v": true,
+     "image": "/brandimg/abou_el_sid/09-falafel.webp"
+    },
+    {
+     "name": "Special Breakfast Tray",
+     "price": "321.00 EGP",
+     "desc": "Foul with tehina, falafel, French fries, oriental salad, grilled eggplant and green pepper.",
+     "v": true,
+     "image": "/brandimg/abou_el_sid/10-special-breakfast-tray.webp"
+    },
+    {
+     "name": "Lentil Soup",
+     "price": "89.00 EGP",
+     "desc": "Lentil soup.",
+     "v": true,
+     "image": "/brandimg/abou_el_sid/11-lentil-soup.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Abou El Sid Zamalek",
+   "address": "157, 26th of July Street, Zamalek, Cairo, Egypt",
+   "hours": "07:00 AM - 08:30 PM (elmenus.com listing) - phone 0227359640"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Abou El Sid is a well-known Cairo restaurant serving Egyptian, oriental and grill dishes; the Zamalek branch is at 157, 26th of July Street."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items, EGP prices and photos",
+    "url": "https://www.menumisr.com/cairo/zamalek/abou-el-sid-menu-lkt2ih.php"
+   },
+   {
+    "what": "address, hours, phone (directory listing)",
+    "url": "https://www.elmenus.com/cairo/abou-el-sid-595q"
+   },
+   {
+    "what": "official site",
+    "url": "https://www.abouelsid.com/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "full menu (menumisr lists 13 breakfast items, 5 soups, 27 mezze and more)",
+   "full location list"
+  ]
+ }
+}

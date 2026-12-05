@@ -1,0 +1,471 @@
+{
+ "id": "hard_rock_cafe",
+ "domain": "restaurants",
+ "name": "Hard Rock Cafe",
+ "country": "US",
+ "site": "https://www.hardrockcafe.com/",
+ "blurb": "Hard Rock Cafe: rock 'n' roll themed American bar and grill - Legendary burgers, ribs and music memorabilia.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://fastfoodmenuprices.com/hard-rock-cafe-menu-prices/ (2020-03-08), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#f5c518",
+  "accentFg": "#141414",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#fff8dd",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": true,
+  "variant": "dark"
+ },
+ "logo": {
+  "text": "HARD ROCK CAFE",
+  "image": "/brandlogos/hard_rock_cafe.svg"
+ },
+ "hero": {
+  "headline": "Legendary burgers and rock 'n' roll",
+  "sub": "Smash burgers, baby back ribs and music memorabilia.",
+  "cta": "Order now",
+  "cta2": "Find a cafe"
+ },
+ "categories": [
+  {
+   "title": "How Hard Rock Cafe Compares",
+   "items": [
+    {
+     "name": "Cotton Patch",
+     "price": "$8.40",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Marlow's Tavern",
+     "price": "$8.70",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hopcat",
+     "price": "$9.15",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "O'Charley's Restaurant And Bar",
+     "price": "$9.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Romano's Macaroni Grill",
+     "price": "$10.50",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Polly's Pies",
+     "price": "$11.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Dave & Buster's",
+     "price": "$11.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hard Rock Cafe",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Appetizers",
+   "items": [
+    {
+     "name": "Classic Wings Our signature slow-roasted jumbo wings tossed with classic buffalo, sweet & spicy tangy, gochujang, stardust dry rub or barbecue sauce, served with celery and blue cheese dressing.",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Build Your Own Nacho Bar A perfect way to snack for a big game, good time or just a night at home with friends! Customizable nacho bar so that yours guests can snack exactly the way they want to. What's Included: Seasoned tortilla chips, our signature cheese sauce, fresh pico de gallo, black beans, grilled tomato salsa, pickled jalapeños, pickled red onions, and sour cream.",
+     "price": "$49.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chips, Guacamole & Salsa A perfect extra with fresh guacamole, fresh pico de gallo, grilled tomato salsa and seasoned chips",
+     "price": "$29.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tupelo Dippers Crispy hand breaded chicken tenders served with your choice of 2 dipping sauces",
+     "price": "$16.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pepperoni Flatbread Melted mozzarella, Parmesan and Romano cheeses, layered with sliced pepperoni and traditional pizza sauce, topped with a sprinkle of grated Romano cheese.",
+     "price": "$16.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Margherita Flatbread A blend of mozzarella, Parmesan and Romano cheeses, topped with Roma tomatoes and fresh basil, drizzled with cilantro pesto.",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Burgers",
+   "items": [
+    {
+     "name": "BBQ Bacon Smashed Burger 2 Smashed Burgers, seasoned and seared with a signature spice blend, topped with house-made barbecue sauce, crispy shoestring onions, cheddar cheese, applewood bacon, leaf lettuce, and vine-ripened tomato served with seasoned fries.",
+     "price": "$20.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Legendary Smash Burger 2 Smashed Burgers, Cheddar, Bacon Onion Jam, Cheese Sauce, Legendary Sauce, Pickles, Applewood Bacon, Toasted Artisan bun. Served with Seasoned Fries.",
+     "price": "$21.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spicy Diablo Burger Two smashed & stacked burgers seasoned and seared to medium-well, with pepper jack cheese, pickled jalapenos, leaf lettuce, vine-ripened tomato and spicy mayonnaise",
+     "price": "$20.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "The Classic Burger Two smashed & stacked burgers seared with shaved white onion to medium-well, with American cheese, leaf lettuce, vine-ripened tomato, pickles and Legendary sauce.",
+     "price": "$20.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Entrees",
+   "items": [
+    {
+     "name": "Baby Back Ribs Seasoned with our signature spice blend, then glazed with our house-made barbecue sauce and grilled to perfection, served with seasoned fries, and coleslaw.",
+     "price": "$39.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York Strip Steak USDA choice 12 oz New York strip steak, grilled and topped with herb butter, served with Yukon gold mashed potatoes and fresh vegetables.",
+     "price": "$37.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Twisted Mac, Chicken & Cheese 100% all natural grilled chicken breast, sliced and served on cavatappi pasta tossed in a four-cheese sauce blend with diced red peppers.",
+     "price": "$25.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tupelo Chicken Tenders Crispy chicken tenders served with seasoned fries, honey mustard and our house-made barbecue sauce.",
+     "price": "$21.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ribeye USDA choice 16 oz bone-in ribeye grilled and topped with herb butter, served with Yukon gold mashed potatoes and fresh vegetables.",
+     "price": "$45.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Salmon Grilled Norwegian salmon, served with sweet & spicy mustard glaze, served with Yukon gold mashed potatoes and fresh vegetables.",
+     "price": "$28.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "NY Strip 12 oz NY Strip grilled and topped with herb butter, served with Yukon Gold mashed potatoes and fresh vegetables.",
+     "price": "$42.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Smokehouse BBQ Bundle",
+   "items": [
+    {
+     "name": "Smokehouse BBQ Bundle The perfect bbq bundle for any celebration with our signature smokehouse favorites. Included: baby back ribs(2 full racks) basted with barbecue sauce and served by the each. Jumbo wings(20 each) with our signature seasoning and bbq sauce. Bbq pulled pork, tender & tossed in our house-made bbq sauce. Served with our signature twisted macaroni & cheese, coleslaw and extra bbq sauce.",
+     "price": "$199.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sandwiches",
+   "items": [
+    {
+     "name": "Grilled Chicken Sandwich Grilled fresh chicken with melted Monterey Jack cheese, applewood bacon, leaf lettuce and vine-ripened tomato, served on a fresh toasted bun with honey mustard sauce. Served with seasoned fries.",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "BBQ Pulled Pork Sandwich Hand-pulled smoked pork with our house-made barbecue sauce, served on a fresh toasted bun with coleslaw, pickles and shoestring onions.",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Messi Chicken Sandwich Our Milanese style delicious crispy Chicken Sandwich served on a toasted artisan bun with provolone cheese, herb aioli, tomato, arugula, served with seasoned fries.",
+     "price": "$20.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Salads",
+   "items": [
+    {
+     "name": "Cobb Salad Fresh mixed greens tossed in ranch dressing with charred corn, egg, avocado, applewood bacon, crispy shoestring onions, blue cheese and diced tomatoes",
+     "price": "$19.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Southwestern Bowl Mixed greens tossed in ranch dressing topped with quinoa corn salad, pico de gallo, seasoned black beans and red cabbage",
+     "price": "$17.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caesar Salad Mixed greens tossed in ranch dressing topped with quinoa corn salad, pico de gallo, seasoned black beans and red cabbage",
+     "price": "$17.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sides",
+   "items": [
+    {
+     "name": "Cheese Fries Premium Side",
+     "price": "$6.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Twisted Mac & Cheese",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Seasoned French Fries",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caesar or House Salad",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fresh Vegetables",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Onion Rings",
+     "price": "$6.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Hot Fudge Brownie Warm chocolate brownie topped hot fudge, chocolate sprinkles, fresh whipped cream, and a cherry",
+     "price": "$14.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York Cheesecake Rich and creamy NY-style cheesecake served with fresh strawberry sauce.",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Apple Cobbler Old-fashioned apple cobbler with warm Granny Smith apples, baked until golden brown and topped with caramel sauce.",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kid's Menu",
+   "items": [
+    {
+     "name": "Mini Messi Chicken Sandwich A crispy tender chicken filet, marinara, mozzarella cheese, garlic aioli and served with seasoned fries.",
+     "price": "$12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mini Messi Burger The legendary Messi Burger, in a version worthy of future stars. A 4oz burger, white cheddar cheese, garlic aioli and served with seasoned fries.",
+     "price": "$12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kid's Cheese Pizza 6\" cheese pizza made with house-made marinara and melted mozzarella cheese.",
+     "price": "$12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kid's Pepperoni Pizza 6\" cheese pizza made with house-made marinara, sliced pepperoni and melted mozzarella cheese.",
+     "price": "$12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Chicken Tenders Crispy chicken tenders, served with honey mustard and barbecue sauce on the side with seasoned fries.",
+     "price": "$12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kid's Twisted Mac & Cheese Twisted Cavatappi pasta and a creamy cheese sauce served with fresh fruit.",
+     "price": "$12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kid's Grilled Chicken Breast Grilled chicken breast served with fresh vegetables.",
+     "price": "$12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Bacon Cheeseburger Our famous Hard Rock Cafe® burger with crispy bacon, American cheese on a toasted bun served with seasoned fries.",
+     "price": "$12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kid's Hot Dog All-beef hot dog served with seasoned fries.",
+     "price": "$12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Twisted & Tasty Cavatappi Pasta Twisted cavatappi pasta topped with marinara sauce and served with fresh broccoli.",
+     "price": "$12.95",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kid's Salad with Chicken Mixed fresh greens with diced chicken, Monteray Jack & Cheddar cheeses.",
+     "price": "$12.95",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Beverages",
+   "items": [
+    {
+     "name": "Coca Cola (20 oz)",
+     "price": "$2.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Diet Coke (20 oz)",
+     "price": "$2.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sprite (20 oz)",
+     "price": "$2.25",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Icelandic Water (16.9 oz)",
+     "price": "$2.00",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Worldwide locations",
+   "address": "Cafes in cities worldwide",
+   "hours": "See hardrockcafe.com for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Hard Rock Cafe is a rock 'n' roll themed chain of American bar and grill restaurants filled with music memorabilia."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items and July 2026 prices",
+    "url": "https://www.fastfoodmenuprices.com/hard-rock-cafe-menu-prices/"
+   },
+   {
+    "what": "logo (Wikimedia Commons)",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo_Hard_Rock_Cafe_neutral.svg"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/hard-rock-cafe-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/hard-rock-cafe-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/hard-rock-cafe-menu-prices/"
+   }
+  ],
+  "missing": [
+   "product photos",
+   "full location list",
+   "hero photo"
+  ]
+ }
+}

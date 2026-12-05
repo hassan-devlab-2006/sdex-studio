@@ -1,0 +1,287 @@
+{
+ "id": "philo",
+ "domain": "media",
+ "kind": "video",
+ "mode": "subscribe",
+ "name": "Philo",
+ "country": "United States",
+ "site": "https://www.philo.com",
+ "blurb": "70+ top-rated live channels, unlimited DVR, and 75,000+ movies and shows, starting at $25/month.",
+ "verified": "2026-12-01",
+ "note": "Plans, prices, trial and plan copy verified on philo.com (2026-12-01): Essential $25/mo with 7-day free trial, Bundle+ $33/mo. Show titles, synopses, seasons, genres and ratings from philo.com/player/show pages; images from Philo's own CDN (all 1920x1080). 2026-12-01 patch: hero backdrop swapped to Gracenote's textless _bd_ variant (baked-logo banner removed per gate flag). All six title backdrops now textless Gracenote _bd_ art.",
+ "theme": {
+  "bg": "#0F0E0E",
+  "ink": "#EBEAE9",
+  "mute": "#A5A4A3",
+  "line": "#383736",
+  "card": "#1A1919",
+  "accent": "#EBEAE9",
+  "accentFg": "#0F0E0E",
+  "navBg": "#0F0E0E",
+  "navInk": "#EBEAE9",
+  "heroBg": "#0F0E0E",
+  "heroInk": "#ffffff",
+  "radius": 8,
+  "font": "sans",
+  "caps": false,
+  "variant": "dark",
+  "fontFamily": "Roobert, DM Sans, system-ui, sans-serif",
+  "headFont": "VC Honey, Source Serif 4, serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "Philo",
+  "image": "/brandlogos/philo.svg"
+ },
+ "hero": {
+  "headline": "The TV you love for a price you can't beat!",
+  "sub": "70+ top-rated live channels, unlimited DVR, and 75,000+ movies and shows, starting at $25/month.",
+  "cta": "Start your free 7-day trial",
+  "cta2": "Browse"
+ },
+ "rails": [
+  {
+   "title": "Comedy",
+   "refs": [
+    "schitts-creek",
+    "somebody-somewhere",
+    "getting-on",
+    "good-grief",
+    "the-ms-pat-show"
+   ]
+  },
+  {
+   "title": "True Crime",
+   "refs": [
+    "fatal-attraction"
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "id": "schitts-creek",
+   "name": "Schitt's Creek",
+   "artist": "Philo",
+   "year": "6 seasons",
+   "meta": "Comedy, Sitcom / TV-14",
+   "kind": "series",
+   "desc": "In the sitcom \"Schitt's Creek,\" a wealthy couple -- video store magnate Johnny and his soap opera star wife Moira -- suddenly find themselves completely broke. With only one remaining asset, a small town called Schitt's Creek, which the Roses bought years earlier as a joke, this once-wealthy couple must give up life as they know it.",
+   "image": "/brandimg/philo/schitts-creek.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "somebody-somewhere",
+   "name": "Somebody Somewhere",
+   "artist": "Philo",
+   "year": "3 seasons",
+   "meta": "Comedy, Sitcom / TV-MA",
+   "kind": "series",
+   "desc": "The Peabody Award-winning and critically acclaimed series follows Sam, a true Kansan on the surface who, beneath it all, struggles to fit the hometown mold and its expectations. As she grapples with loss and acceptance, Sam finds a saving grace in singing.",
+   "image": "/brandimg/philo/somebody-somewhere.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "getting-on",
+   "name": "Getting On",
+   "artist": "Philo",
+   "year": "3 seasons",
+   "meta": "Comedy, Sitcom / TV-MA",
+   "kind": "series",
+   "desc": "Based on the BBC series of the same name, \"Getting On\" follows the daily lives of overworked nurses and doctors attending to the needs of elderly female patients at Mt. Palms Hospital in Long Beach, Calif.",
+   "image": "/brandimg/philo/getting-on.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "fatal-attraction",
+   "name": "Fatal Attraction",
+   "artist": "Philo",
+   "year": "10 seasons",
+   "meta": "Documentary, Crime / TV-14",
+   "kind": "series",
+   "desc": "A docuseries that explores the potential consequences when an all-consuming romance causes people to commit unthinkable criminal acts in the name of love. Each hourlong episode brings together first-person testimonials with evocative cinematography and interrogation footage.",
+   "image": "/brandimg/philo/fatal-attraction.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "good-grief",
+   "name": "Good Grief",
+   "artist": "Philo",
+   "year": "2 seasons",
+   "meta": "Comedy, Sitcom",
+   "kind": "series",
+   "desc": "A pair of sisters are not prepared for what lies ahead when they inherit a funeral home in a small New Zealand town from their grandfather.",
+   "image": "/brandimg/philo/good-grief.webp",
+   "tracks": [],
+   "v": true
+  },
+  {
+   "id": "the-ms-pat-show",
+   "name": "The Ms. Pat Show",
+   "artist": "Philo",
+   "year": "2 seasons",
+   "meta": "Comedy, Sitcom / TV-MA",
+   "kind": "series",
+   "desc": "A street-wise woman finds herself living in middle America as an unlikely suburban mom.",
+   "image": "/brandimg/philo/the-ms-pat-show.webp",
+   "tracks": [],
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "id": "essential",
+   "name": "Essential",
+   "price": "25",
+   "per": "/mo",
+   "blurb": "Live TV. $25/month with a 7-day free trial.",
+   "feats": [
+    "200+ live pay TV & free channels",
+    "1-year unlimited DVR",
+    "75,000+ on-demand titles"
+   ],
+   "cta": "Start free trial",
+   "v": true
+  },
+  {
+   "id": "bundle-plus",
+   "name": "Bundle+",
+   "price": "33",
+   "per": "/mo",
+   "blurb": "Live TV + streaming apps. Save $22/mo vs. buying apps separately.",
+   "feats": [
+    "Everything in Essential",
+    "Expanded on-demand library",
+    "Access to HBO Max Basic with Ads plan, AMC+, discovery+, All Reality"
+   ],
+   "cta": "Subscribe now",
+   "hot": true,
+   "v": true
+  }
+ ],
+ "features": [
+  {
+   "title": "Live TV",
+   "body": "Stream top networks live on Philo with 70+ top-rated live channels."
+  },
+  {
+   "title": "Unlimited DVR",
+   "body": "Record the shows and movies you love, rewatch them anytime, and skip the ads."
+  },
+  {
+   "title": "No box, no fees",
+   "body": "Say goodbye to clutter, sneaky fees, and deposits."
+  },
+  {
+   "title": "Save everything",
+   "body": "With unlimited DVR storage, you've always got room for TV you love."
+  }
+ ],
+ "about": {
+  "title": "What does Philo offer?",
+  "body": "Philo is a live TV streaming service that offers two plans to fit your entertainment needs. Watch live channels and over 75,000 movies and shows on-demand. New users get a 7-day free trial."
+ },
+ "assets": {
+  "sources": [
+   {
+    "label": "Plans, prices and plan copy",
+    "url": "https://www.philo.com/"
+   },
+   {
+    "label": "Logo SVG (inline on philo.com)",
+    "url": "https://www.philo.com/",
+    "local": "/brandlogos/philo.svg"
+   },
+   {
+    "label": "Show page: Good Grief",
+    "url": "https://www.philo.com/player/show/U2hvdzo2MDg1NDg4OTk2NDg1MTAyOTk",
+    "local": "/brandimg/philo/good-grief.webp"
+   },
+   {
+    "label": "Show page: The Ms. Pat Show",
+    "url": "https://www.philo.com/player/show/U2hvdzo2MDg1NDg4OTk2NDg1MTM3OTk",
+    "local": "/brandimg/philo/the-ms-pat-show.webp"
+   },
+   {
+    "label": "Show page: Schitt's Creek",
+    "url": "https://www.philo.com/player/show/U2hvdzo2MDg1NDg4OTk2NDg0NzQ5MjY",
+    "local": "/brandimg/philo/schitts-creek.webp"
+   },
+   {
+    "label": "Show page: Somebody Somewhere",
+    "url": "https://www.philo.com/player/show/U2hvdzo2MDg1NDg4OTk2NDg1NTAxODM",
+    "local": "/brandimg/philo/somebody-somewhere.webp"
+   },
+   {
+    "label": "Show page: Getting On",
+    "url": "https://www.philo.com/player/show/U2hvdzo2MDg1NDg4OTk2NDg1NDk5NjM",
+    "local": "/brandimg/philo/getting-on.webp"
+   },
+   {
+    "label": "Show page: Fatal Attraction",
+    "url": "https://www.philo.com/player/show/U2hvdzo2MDg1NDg4OTk2NDg0OTUyMDc",
+    "local": "/brandimg/philo/fatal-attraction.webp"
+   },
+   {
+    "label": "Fonts: Roobert body (109 uses), VC Honey headings (16 uses), Gotham Rounded buttons per philo.com inline CSS; DM Sans v17 var + Source Serif 4 var (OFL, unmodified) shipped",
+    "url": "https://www.philo.com/",
+    "local": "/brandfonts/philo/DM-Sans-var.woff2"
+   },
+   {
+    "label": "Nav labels TV Shows / Pricing from philo.com header",
+    "url": "https://www.philo.com/"
+   },
+   {
+    "label": "Font: Source Serif 4 variable woff2 (OFL, unmodified) + OFL licence",
+    "url": "https://fonts.google.com/specimen/Source+Serif+4",
+    "local": "/brandfonts/philo/Source-Serif-4-var.woff2"
+   },
+   {
+    "label": "Key art: Schitt's Creek textless backdrop (Gracenote _bd_ asset via Philo's CDN, unmodified) - replaces the logo-baked banner art so no baked text sits behind the hero headline",
+    "url": "https://prod-s.cdn-cf.philo.com/gracenote/assets/p11311723_bd_h8_az.jpg?auto=webp&ver=2&width=1920",
+    "local": "/brandimg/philo/schitts-creek.webp"
+   },
+   {
+    "label": "Key art: Somebody Somewhere textless backdrop (Gracenote _bd_ asset via Philo's CDN, unmodified) - replaces logo-baked banner art",
+    "url": "https://prod-s.cdn-cf.philo.com/gracenote/assets/p21140282_bd_h8_ab.jpg?ver=2&width=1920",
+    "local": "/brandimg/philo/somebody-somewhere.webp"
+   },
+   {
+    "label": "Key art: Getting On textless backdrop (Gracenote _bd_ asset via Philo's CDN, unmodified) - replaces logo-baked banner art",
+    "url": "https://prod-s.cdn-cf.philo.com/gracenote/assets/p10212654_bd_h8_aa.jpg?ver=2&width=1920",
+    "local": "/brandimg/philo/getting-on.webp"
+   },
+   {
+    "label": "Key art: Fatal Attraction textless backdrop (Gracenote _bd_ asset via Philo's CDN, unmodified) - replaces logo-baked banner art",
+    "url": "https://prod-s.cdn-cf.philo.com/gracenote/assets/p9960142_bd_h10_aa.jpg?ver=2&width=1920",
+    "local": "/brandimg/philo/fatal-attraction.webp"
+   },
+   {
+    "label": "Key art: Good Grief textless backdrop (Gracenote _bd_ asset via Philo's CDN, unmodified) - replaces logo-baked banner art",
+    "url": "https://prod-s.cdn-cf.philo.com/gracenote/assets/p20314645_bd_h10_ab.jpg?ver=2&width=1920",
+    "local": "/brandimg/philo/good-grief.webp"
+   },
+   {
+    "label": "Key art: The Ms. Pat Show textless backdrop (Gracenote _bd_ asset via Philo's CDN, unmodified) - replaces logo-baked banner art",
+    "url": "https://prod-s.cdn-cf.philo.com/gracenote/assets/p20432784_bd_h8_af.jpg?ver=2&width=1920",
+    "local": "/brandimg/philo/the-ms-pat-show.webp"
+   }
+  ],
+  "missing": [
+   "Roobert (commercial, Displaay) - real UI font; VC Honey (commercial) - real marketing headline serif; Gotham Rounded (commercial) - buttons. No files shipped; open OFL DM Sans (body) and Source Serif 4 (headings) are the shipped fallbacks"
+  ]
+ },
+ "nav": [
+  {
+   "label": "TV Shows",
+   "go": "browse"
+  },
+  {
+   "label": "Pricing",
+   "go": "plans"
+  }
+ ]
+}

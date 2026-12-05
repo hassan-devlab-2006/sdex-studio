@@ -1,0 +1,23 @@
+import puppeteer from 'puppeteer-core';
+import fs from 'fs';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--user-data-dir=/tmp/chrome-scan'] });
+const p = (await b.pages())[0];
+const urls = new Set();
+p.on('response', async (r) => { const u = r.url(); if (u.includes('/_next/static/') && u.endsWith('.js')) urls.add(u); });
+await p.setViewport({ width: 1440, height: 900 });
+await p.goto('https://sdex-studio.vercel.app', { waitUntil: 'domcontentloaded', timeout: 45000 });
+await new Promise(r=>setTimeout(r,6000));
+await p.evaluate(() => { const t=[...document.querySelectorAll('button')].find(e=>/start building/i.test(e.textContent||'')); if(t) t.click(); });
+await new Promise(r=>setTimeout(r,800));
+await p.evaluate(() => { const t=[...document.querySelectorAll('button,[role=button]')].find(e=>/^templates/i.test((e.textContent||'').trim())); if(t) t.click(); });
+await new Promise(r=>setTimeout(r,2500));
+await p.evaluate(() => { const card=[...document.querySelectorAll('[role=button]')].find(e=>/blaze pizza/i.test(e.textContent||'')); if(card) card.click(); });
+await new Promise(r=>setTimeout(r,5000));
+// also open Code view + Export dialog to pull remaining chunks
+await p.evaluate(() => { const t=[...document.querySelectorAll('button,[role=button]')].find(e=>/^\s*code\s*$/i.test((e.textContent||'').trim())); if(t) t.click(); });
+await new Promise(r=>setTimeout(r,2500));
+await p.evaluate(() => { const t=[...document.querySelectorAll('button')].find(e=>/export/i.test(e.textContent||'')); if(t) t.click(); });
+await new Promise(r=>setTimeout(r,3000));
+fs.writeFileSync('/tmp/bundle/allurls.txt', [...urls].join('\n'));
+console.log('chunks seen:', urls.size);
+await b.close();

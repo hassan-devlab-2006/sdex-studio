@@ -1,0 +1,604 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sdex.studio/schema/saas-brand.json",
+  "title": "SaaS family brand",
+  "type": "object",
+  "required": [
+    "id",
+    "family",
+    "domain",
+    "kind",
+    "name",
+    "country",
+    "site",
+    "blurb",
+    "verified",
+    "note",
+    "theme",
+    "logo",
+    "nav",
+    "hero",
+    "library",
+    "features",
+    "plans",
+    "categories",
+    "resources",
+    "faq",
+    "about",
+    "signup",
+    "assets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "family": {
+      "enum": [
+        "saas"
+      ]
+    },
+    "domain": {
+      "enum": [
+        "productivity",
+        "crm",
+        "design"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "projects",
+        "notes",
+        "crm",
+        "email",
+        "design",
+        "docs",
+        "chat"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "site": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "blurb": {
+      "type": "string"
+    },
+    "verified": {
+      "enum": [
+        "yes",
+        "partial",
+        "no"
+      ]
+    },
+    "note": {
+      "type": "string"
+    },
+    "theme": {
+      "type": "object",
+      "required": [
+        "bg",
+        "ink",
+        "mute",
+        "line",
+        "card",
+        "accent",
+        "accentFg",
+        "navBg",
+        "navInk",
+        "heroBg",
+        "heroInk",
+        "radius",
+        "font",
+        "caps",
+        "variant"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bg": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "ink": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "mute": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "line": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "card": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accentFg": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "navBg": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "navInk": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "heroBg": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "heroInk": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "radius": {
+          "type": "string"
+        },
+        "font": {
+          "enum": [
+            "sans",
+            "serif",
+            "grotesk",
+            "mono"
+          ]
+        },
+        "caps": {
+          "type": "boolean"
+        },
+        "variant": {
+          "enum": [
+            "split",
+            "center",
+            "dark"
+          ]
+        },
+        "btnRadius": {
+          "type": "string"
+        },
+        "fontFamily": {
+          "type": "string"
+        },
+        "headFont": {
+          "type": "string"
+        },
+        "headWeight": {
+          "type": "string"
+        },
+        "footBg": {
+          "type": "string"
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        }
+      }
+    },
+    "nav": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "go"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "go": {
+            "enum": [
+              "home",
+              "product",
+              "pricing",
+              "templates",
+              "resources",
+              "about",
+              "contact",
+              "app"
+            ]
+          }
+        }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "required": [
+        "headline",
+        "sub",
+        "cta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "headline": {
+          "type": "string"
+        },
+        "sub": {
+          "type": "string"
+        },
+        "cta": {
+          "type": "string"
+        },
+        "cta2": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        }
+      }
+    },
+    "library": {
+      "type": "object",
+      "required": [
+        "label",
+        "singular",
+        "useLabel"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "singular": {
+          "type": "string"
+        },
+        "useLabel": {
+          "type": "string"
+        },
+        "intro": {
+          "type": "string"
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "body",
+          "v"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "v": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "price",
+          "per",
+          "blurb",
+          "feats",
+          "cta",
+          "v"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "string"
+          },
+          "priceYearly": {
+            "type": "string"
+          },
+          "per": {
+            "type": "string"
+          },
+          "blurb": {
+            "type": "string"
+          },
+          "feats": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cta": {
+            "type": "string"
+          },
+          "badge": {
+            "type": "string"
+          },
+          "v": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "billing": {
+      "type": "object",
+      "required": [
+        "monthly",
+        "yearly"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "monthly": {
+          "type": "string"
+        },
+        "yearly": {
+          "type": "string"
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "items"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "desc",
+                "v"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "desc": {
+                  "type": "string"
+                },
+                "image": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "string"
+                },
+                "v": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "body"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "faq": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "q",
+          "a"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "q": {
+            "type": "string"
+          },
+          "a": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "about": {
+      "type": "object",
+      "required": [
+        "title",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "required": [
+        "title",
+        "body",
+        "cta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "cta": {
+          "type": "string"
+        }
+      }
+    },
+    "signup": {
+      "type": "object",
+      "required": [
+        "title",
+        "cta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "cta": {
+          "type": "string"
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "features",
+          "plans",
+          "library",
+          "resources",
+          "faq",
+          "cta",
+          "statement"
+        ]
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": [
+        "sources",
+        "missing"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "what",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "what": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "app": {
+      "type": "object"
+    },
+    "chrome": {
+      "type": "object"
+    },
+    "statement": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      }
+    },
+    "closing": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "homeTitles": {
+      "type": "object",
+      "properties": {
+        "features": {
+          "type": "string"
+        },
+        "resources": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

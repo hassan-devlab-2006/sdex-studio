@@ -1,0 +1,240 @@
+{
+ "id": "ogilvy",
+ "kind": "marketing",
+ "name": "Ogilvy",
+ "country": "United States",
+ "site": "https://www.ogilvy.com",
+ "blurb": "At Ogilvy, we design the brand; we turn the brand into an experience; and we communicate the brand’s story. We make brands matter.",
+ "verified": "partial",
+ "note": "Case studies, capabilities and history from ogilvy.com home, /about and the six /work case pages listed in assets.sources. The site publishes no prices and has no FAQ page. Logo is the site's own inline header SVG, saved unmodified.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#000000",
+  "mute": "#595959",
+  "line": "#e0e0e0",
+  "card": "#ffffff",
+  "accent": "#000000",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#000000",
+  "heroBg": "#ffffff",
+  "heroInk": "#000000",
+  "radius": "2px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Ogilvy Sans, Inter, system-ui, sans-serif",
+  "headFont": "Ogilvy Sans, Inter, system-ui, sans-serif",
+  "headWeight": "400"
+ },
+ "logo": {
+  "text": "Ogilvy",
+  "image": "/brandlogos/ogilvy.svg"
+ },
+ "hero": {
+  "headline": "We make brands matter.",
+  "sub": "Ogilvy has been creating impact for brands through iconic, culture-changing, value-driving ideas since the company was founded by David Ogilvy 75 years ago.",
+  "cta": "Work",
+  "cta2": "Contact",
+  "image": "/brandimg/ogilvy/hero.webp"
+ },
+ "stats": [
+  {
+   "label": "Offices",
+   "value": "120+",
+   "sub": "Nearly 90 countries"
+  },
+  {
+   "label": "Founded",
+   "value": "1948",
+   "sub": "By David Ogilvy"
+  }
+ ],
+ "featuresTitle": "Our Capabilities",
+ "features": [
+  {
+   "title": "Cultural Discovery",
+   "body": "A brand doesn’t exist in a vacuum. The people that buy into your brand are part of cultures and subcultures that reflect their tastes and habits. We explore the tensions, trends and insights that form today's cultural fabric and identify ways to effectively weave your brand or business into it.",
+   "icon": "users"
+  },
+  {
+   "title": "Brand Strategy",
+   "body": "Every brand must have a solid foundation on which everything stands. Our experts discover, define, and develop a point of view for the brand that is purposeful in spirit and impactful in presence.",
+   "icon": "chart"
+  },
+  {
+   "title": "Brand Experience",
+   "body": "A brand isn’t something that a person interacts with, it’s something they experience. It’s our job to ensure that those connections are emotional, creating long-lasting loyalty and affinity.",
+   "icon": "layers"
+  },
+  {
+   "title": "Comms Strategy",
+   "body": "A brand’s voice is crucial, and so is how and when a brand avails itself to people. We plan and design communications initiatives that grow brand equity, boost sales and ultimately support growth across time horizons.",
+   "icon": "check"
+  },
+  {
+   "title": "Impactful Advertising",
+   "body": "More is expected of the modern brand than to merely exist as the public face of a business. We create ideas for our clients’ brands and businesses that win people's attention, create affinity at scale and drive action at the last mile.",
+   "icon": "settings"
+  },
+  {
+   "title": "AdTech & Data",
+   "body": "Implementing the latest and buzziest technology to simply check a box is a fast-track to disaster and irrelevance. We audit, develop, and deploy the right Ad-Tech Stack solutions for your brand and business.",
+   "icon": "code"
+  }
+ ],
+ "items": [
+  {
+   "name": "Quarter and Half",
+   "kind": "Advertising",
+   "meta": "Cruzcampo",
+   "desc": "Ogilvy Spain and Cruzcampo partnered with Rolser to create a campaign connecting two generations around the social ritual of neighborhood shopping. Starring actress Carmina Barrios alongside Gen-Z content creator Paula Sevillano, the film and campaign perfectly capture the vibrant, authentic soul of Andalusia, bridging generations through the use of a common item: a shopping cart.",
+   "price": "",
+   "image": "/brandimg/ogilvy/01-quarter-half.webp",
+   "v": true
+  },
+  {
+   "name": "Ann Alibi - KFC Funeral",
+   "kind": "Advertising",
+   "meta": "KFC",
+   "desc": "To mark the long-awaited launch of Grand Theft Auto VI, KFC Australia gave gamers the ultimate excuse to clear their calendars: a full-scale memorial service for fictional character Ann Alibi. Fans helped spread word of Ann’s “passing” before gathering at KFC Robina for a funeral complete with community tributes, a livestream and official Certificates of Attendance.",
+   "price": "",
+   "image": "/brandimg/ogilvy/02-ann-alibi-kfc-funeral.webp",
+   "v": true
+  },
+  {
+   "name": "Protection for the Biggest Releases",
+   "kind": "Advertising",
+   "meta": "Huggies",
+   "desc": "There’s no bigger release than the highly anticipated launch of GTA VI, except perhaps a baby’s blowout, according to Huggies. The brand has stepped into the conversation with a playful creative execution by DAVID New York, reminding gamer parents that Huggies is here to help them play in peace.",
+   "price": "",
+   "image": "/brandimg/ogilvy/03-protection-biggest-releases.webp",
+   "v": true
+  },
+  {
+   "name": "Caution: Hot Collab!",
+   "kind": "Advertising",
+   "meta": "Heinz & TABASCO",
+   "desc": "To give spicy food lovers in Brazil more options, Heinz has teamed up with TABASCO to launch a brand new product. The partnership combines the bold, iconic taste of the world’s number one ketchup with TABASCO's signature heat, offering a new flavor experience to complement everyday meals.",
+   "price": "",
+   "image": "/brandimg/ogilvy/04-caution-hot-collab.webp",
+   "v": true
+  },
+  {
+   "name": "The Big Delivery",
+   "kind": "Advertising",
+   "meta": "Sainsbury's",
+   "desc": "For the third year running, Sainsbury's Christmas campaign features the BFG. This year, the BFG isn't feeling so great, so Annie, a Sainsbury's colleague, springs into action to help out. The campaign follows Annie's whimsical, high-speed adventure into Giant Country to complete the perfect delivery.",
+   "price": "",
+   "image": "/brandimg/ogilvy/05-big-delivery.webp",
+   "v": true
+  },
+  {
+   "name": "Make Your Own Kind of Holiday",
+   "kind": "Advertising",
+   "meta": "TJ Maxx",
+   "desc": "TJ Maxx's new spot for the holidays challenges merry monotony, Following a wide-ranging cast of characters spanning seasonal scenes and breaking through the uniformity simply by being themselves, the spot is anchored by an original remake of \"Make Your Own Kind of Music\" that turns the iconic anthem into a joyful invitation to make the holidays your own for less.",
+   "price": "",
+   "image": "/brandimg/ogilvy/06-make-your-own-kind-holiday.webp",
+   "v": true
+  }
+ ],
+ "itemLabels": {
+  "list": "Our Work",
+  "one": "Case study",
+  "cta": "Learn more"
+ },
+ "groups": [
+  "Advertising"
+ ],
+ "plans": [],
+ "faq": [],
+ "about": {
+  "title": "Borderless Creativity",
+  "body": "Ogilvy has been creating impact for brands through iconic, culture-changing, value-driving ideas since the company was founded by David Ogilvy 75 years ago. It builds on that rich legacy through Borderless Creativity – innovating at the intersections of its advertising, public relations, relationship design, consulting, and health capabilities with experts collaborating seamlessly across over 120 offices in nearly 90 countries."
+ },
+ "nav": [
+  {
+   "label": "Work",
+   "go": "work"
+  },
+  {
+   "label": "About",
+   "go": "about"
+  },
+  {
+   "label": "Team",
+   "go": "team"
+  },
+  {
+   "label": "Ideas",
+   "go": "ideas"
+  },
+  {
+   "label": "Careers",
+   "go": "careers"
+  },
+  {
+   "label": "Contact",
+   "go": "contact"
+  }
+ ],
+ "assets": {
+  "sources": [
+   {
+    "what": "nav labels, work grid campaign titles, blurb (site meta description)",
+    "url": "https://www.ogilvy.com/"
+   },
+   {
+    "what": "intro paragraph (Borderless Creativity), Our Capabilities service descriptions, office and founding numbers",
+    "url": "https://www.ogilvy.com/about"
+   },
+   {
+    "what": "case study: Quarter and Half (Cruzcampo)",
+    "url": "https://www.ogilvy.com/work/quarter-half"
+   },
+   {
+    "what": "case study: Ann Alibi - KFC Funeral",
+    "url": "https://www.ogilvy.com/work/ann-alibi-kfc-funeral"
+   },
+   {
+    "what": "case study: Protection for the Biggest Releases (Huggies)",
+    "url": "https://www.ogilvy.com/work/protection-biggest-releases"
+   },
+   {
+    "what": "case study: Caution: Hot Collab! (Heinz & TABASCO)",
+    "url": "https://www.ogilvy.com/work/caution-hot-collab"
+   },
+   {
+    "what": "case study: The Big Delivery (Sainsbury's)",
+    "url": "https://www.ogilvy.com/work/big-delivery"
+   },
+   {
+    "what": "case study: Make Your Own Kind of Holiday (TJ Maxx)",
+    "url": "https://www.ogilvy.com/work/make-your-own-kind-holiday"
+   },
+   {
+    "what": "photos: the site's own splash originals (1800x1200, downscaled to 1600) from the home banner and work grid; Huggies photo is the site's 720w gallery image",
+    "url": "https://www.ogilvy.com/sites/g/files/dhpsjz106/files/work/splash/regular/"
+   },
+   {
+    "what": "logo: the site's own inline header SVG (class branding__logo), saved unmodified, black wordmark as served",
+    "url": "https://www.ogilvy.com/"
+   },
+   {
+    "what": "computed styles: header white, nav and h1 black Ogilvy Sans 400, buttons black with white text, radius 0-2px",
+    "url": "https://www.ogilvy.com/"
+   }
+  ],
+  "missing": [
+   "Font: Ogilvy Sans (proprietary, Monotype) not shipped; Inter variable (OFL) shipped as the open match",
+   "Nav labels Team, Ideas and Careers have no screen here so they are hidden",
+   "Home hero is a rotating campaign reel on the site; mirrored with one current slide image (KFC 'Make Room For More')",
+   "The site's Services, Team and Ideas sections are not mirrored (no screens for them); capabilities are the six Advertising service lines from /about",
+   "No prices: agency services are not priced on the site",
+   "No FAQ page on the site, so no FAQ band",
+   "Huggies campaign creative is typographic (a quote billboard); the item photo is the site's in-situ gallery image at 720px",
+   "Case study bodies are the overview paragraphs from each case page; deeper case content (films, galleries, results) not mirrored"
+  ]
+ }
+}

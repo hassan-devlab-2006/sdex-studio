@@ -1,0 +1,285 @@
+{
+ "id": "ionos",
+ "domain": "hosting",
+ "name": "IONOS",
+ "country": "United States",
+ "site": "https://www.ionos.com/servers/vps",
+ "blurb": "Web hosting, domains and VPS provider with VPS+ plans on Dell enterprise hardware.",
+ "verified": "partial",
+ "note": "Prices in USD per month as listed on ionos.com/servers/vps 2026-12-01. State and local sales taxes may apply.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#001b41",
+  "mute": "#465a75",
+  "line": "#e5e7eb",
+  "card": "#f4f7fa",
+  "accent": "#11c7e6",
+  "accentFg": "#0b2a63",
+  "navBg": "#0b2a63",
+  "navInk": "#ffffff",
+  "heroBg": "#0b2a63",
+  "heroInk": "#ffffff",
+  "radius": "12px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Open Sans",
+  "headFont": "Overpass",
+  "headWeight": "600"
+ },
+ "logo": {
+  "text": "IONOS",
+  "image": "/brandlogos/ionos.svg"
+ },
+ "nav": [
+  {
+   "label": "Plans & pricing",
+   "go": "dept-0"
+  },
+  {
+   "label": "Features",
+   "go": "dept-1"
+  },
+  {
+   "label": "FAQs",
+   "go": "support"
+  }
+ ],
+ "hero": {
+  "headline": "VPS hosting at an unbeatable price",
+  "sub": "Unlimited traffic and no setup fees",
+  "cta": "See plans",
+  "ctaGo": "dept-0"
+ },
+ "departments": [
+  {
+   "title": "Plans & pricing",
+   "items": [
+    {
+     "name": "VPS S+",
+     "price": "$6",
+     "desc": "Cancel anytime",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "CPU",
+       "v": "1 vCore CPU"
+      },
+      {
+       "k": "RAM",
+       "v": "2 GB RAM"
+      },
+      {
+       "k": "Storage",
+       "v": "60 GB NVMe"
+      }
+     ],
+     "features": [
+      "1 vCore CPU",
+      "2 GB RAM",
+      "60 GB NVMe"
+     ]
+    },
+    {
+     "name": "VPS M+",
+     "price": "$14",
+     "desc": "Cancel anytime",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "CPU",
+       "v": "2 vCores CPU"
+      },
+      {
+       "k": "RAM",
+       "v": "4 GB RAM"
+      },
+      {
+       "k": "Storage",
+       "v": "120 GB NVMe"
+      }
+     ],
+     "features": [
+      "2 vCores CPU",
+      "4 GB RAM",
+      "120 GB NVMe"
+     ]
+    },
+    {
+     "name": "VPS L+",
+     "price": "$25",
+     "desc": "Cancel anytime",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "CPU",
+       "v": "4 vCores CPU"
+      },
+      {
+       "k": "RAM",
+       "v": "8 GB RAM"
+      },
+      {
+       "k": "Storage",
+       "v": "240 GB NVMe"
+      }
+     ],
+     "features": [
+      "4 vCores CPU",
+      "8 GB RAM",
+      "240 GB NVMe"
+     ],
+     "badge": "Bestseller"
+    },
+    {
+     "name": "VPS XL+",
+     "price": "$47",
+     "desc": "Cancel anytime",
+     "v": true,
+     "per": "/month",
+     "specs": [
+      {
+       "k": "CPU",
+       "v": "8 vCores CPU"
+      },
+      {
+       "k": "RAM",
+       "v": "16 GB RAM"
+      },
+      {
+       "k": "Storage",
+       "v": "480 GB NVMe"
+      }
+     ],
+     "features": [
+      "8 vCores CPU",
+      "16 GB RAM",
+      "480 GB NVMe"
+     ]
+    }
+   ],
+   "blurb": "VPS hosting at an unbeatable price"
+  },
+  {
+   "title": "Features",
+   "items": [
+    {
+     "name": "1-click installation",
+     "price": "",
+     "desc": "Install applications like n8n, Hermes, or OpenClaw with just one click. Your server comes pre-configured and is ready to use right away.",
+     "v": false
+    },
+    {
+     "name": "VM cloning",
+     "price": "",
+     "desc": "Test safely and scale fast. Duplicate your entire server environment in seconds.",
+     "v": false
+    },
+    {
+     "name": "Additional VMs",
+     "price": "",
+     "desc": "Add servers on demand and pay only for what you use, without any upfront costs or commitment.",
+     "v": false
+    },
+    {
+     "name": "Load balancer",
+     "price": "",
+     "desc": "Distribute traffic automatically across multiple instances for maximum uptime and zero bottlenecks.",
+     "v": false
+    },
+    {
+     "name": "Private network",
+     "price": "",
+     "desc": "Let your servers communicate securely without touching the public internet, for better performance and stronger isolation.",
+     "v": false
+    },
+    {
+     "name": "Block storage",
+     "price": "",
+     "desc": "Add more high-performance storage whenever you need it. Attach persistent volumes directly to your VPS for data-intensive workloads.",
+     "v": false
+    },
+    {
+     "name": "Object storage",
+     "price": "",
+     "desc": "S3-compatible storage for big data and media archives, with maximum performance at a price that's hard to beat.",
+     "v": false
+    }
+   ],
+   "blurb": "Get more from your VPS, without paying more"
+  },
+  {
+   "title": "All plans include",
+   "items": [
+    {
+     "name": "Full virtualization",
+     "price": "",
+     "desc": "Get guaranteed resources, full root access, stable performance, and your own independent server environment.",
+     "v": false
+    },
+    {
+     "name": "No caps on your growth",
+     "price": "",
+     "desc": "Handle traffic spikes with 1 Gbps bandwidth and zero overage fees.",
+     "v": false
+    },
+    {
+     "name": "1-click app installation",
+     "price": "",
+     "desc": "Install apps like OpenClaw, Hermes, or dev stacks with just one click. Free and pre-configured.",
+     "v": false
+    },
+    {
+     "name": "30-day money-back guarantee",
+     "price": "",
+     "desc": "Try your plan risk-free. If you’re not satisfied, cancel within 30 days for a full refund.",
+     "v": false
+    }
+   ],
+   "blurb": "All plans include:"
+  }
+ ],
+ "about": {
+  "title": "About IONOS",
+  "body": "Free 24/7 expert support and 99.99%+ uptime. Unlimited traffic and no setup fees."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "VPS plans, prices, features, copy",
+    "url": "https://www.ionos.com/servers/vps"
+   },
+   {
+    "what": "Logo: the site's own served file ionos.svg (the white version drawn on the dark header), unedited",
+    "url": "https://www.ionos.com/_astro/ionos.Bw92jskw.svg"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01: hero and header bg #0b2a63, page bg #ffffff, panels #f4f7fa, text #001b41, secondary #465a75, border #e5e7eb, primary button #11c7e6 text #0b2a63 radius 40px; h2 Overpass 400/600, body Open Sans",
+    "url": "https://www.ionos.com/servers/vps"
+   },
+   {
+    "what": "Font files Overpass Regular, SemiBold and Bold woff2 served by ionos.com, copied unmodified to public/brandfonts/ionos with the OFL text",
+    "url": "https://www.ionos.com/fonts/overpass-semibold.woff2"
+   }
+  ],
+  "missing": [
+   "no photo: the VPS page has no product photos",
+   "Open Sans is served by ionos.com but its licence was not verified, so it is declared and not copied; the system sans shows instead",
+   "only the VPS page (VPS S+ to XL+) is built; web hosting, WordPress, domains and cloud are not",
+   "the page's own h1 is the eyebrow 'VPS HOSTING (VIRTUAL PRIVATE SERVERS)'; the hero headline here is the page's section heading 'VPS hosting at an unbeatable price' because the page headline contains a dash character",
+   "FAQs tab: answers were not read, the single FAQ uses the page's money-back sentence"
+  ]
+ },
+ "support": {
+  "title": "FAQs",
+  "faq": [
+   {
+    "q": "Is there a money-back guarantee?",
+    "a": "Try your plan risk-free. If you’re not satisfied, cancel within 30 days for a full refund."
+   }
+  ]
+ }
+}

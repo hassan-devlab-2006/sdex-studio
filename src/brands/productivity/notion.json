@@ -1,0 +1,412 @@
+{
+ "id": "notion",
+ "family": "saas",
+ "domain": "productivity",
+ "kind": "notes",
+ "name": "Notion",
+ "country": "United States",
+ "site": "https://www.notion.com",
+ "blurb": "Notion is where your company's knowledge and context lives so your team and agents can get more done, faster.",
+ "verified": "yes",
+ "note": "Home text from notion.com, plans from notion.com/pricing (rendered page), marketplace entries from the notion.com/templates page data. Monthly prices only; no yearly prices captured.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#0d0d0d",
+  "mute": "#615d59",
+  "line": "#e9e9e7",
+  "card": "#f6f5f4",
+  "accent": "#000000",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#0d0d0d",
+  "heroBg": "#ffffff",
+  "heroInk": "#0d0d0d",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split",
+  "btnRadius": "9999px",
+  "fontFamily": "NotionInter, Inter, system-ui, sans-serif",
+  "headFont": "Die Grotesk, Inter, system-ui, sans-serif",
+  "headWeight": "500"
+ },
+ "logo": {
+  "text": "Notion",
+  "image": "/brandlogos/notion.svg"
+ },
+ "nav": [
+  {
+   "label": "Product",
+   "go": "product"
+  },
+  {
+   "label": "Pricing",
+   "go": "pricing"
+  }
+ ],
+ "hero": {
+  "headline": "A shared brain for your team and agents.",
+  "sub": "Notion turns your team's knowledge into the context your AI is missing.",
+  "cta": "Get Notion free",
+  "cta2": "Request a demo",
+  "image": ""
+ },
+ "library": {
+  "label": "Templates",
+  "singular": "template",
+  "useLabel": "Add to workspace",
+  "intro": "Find all the best templates and set-ups built by Notion's community"
+ },
+ "features": [
+  {
+   "title": "Bring all your context together",
+   "body": "With docs, projects, meetings, and tools together, your team and agents work off the same info.",
+   "v": true
+  },
+  {
+   "title": "Make any agent smarter",
+   "body": "ChatGPT, Claude, Cursor... they all share your context. Switch agents without starting over.",
+   "v": true
+  },
+  {
+   "title": "More control, lower cost",
+   "body": "With Notion MCP, you decide what agents can and can't do. All while spending up to 91% fewer tokens.",
+   "v": true
+  },
+  {
+   "title": "Know what everyone knows",
+   "body": "Never wonder where you saw that stat. Your team's knowledge is just a search away.",
+   "v": true
+  },
+  {
+   "title": "Do the work once",
+   "body": "Stop re-explaining old decisions and re-researching what the company already knows.",
+   "v": true
+  },
+  {
+   "title": "Have more aha moments",
+   "body": "Three customers asked for the same thing, in three different places. Now you'll know.",
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "name": "Free",
+   "price": "$0",
+   "per": "per seat / month",
+   "blurb": "For individuals to organize personal projects and life.",
+   "feats": [
+    "Limited storage",
+    "Trial of Notion AI",
+    "Basic forms",
+    "Basic sites",
+    "Notion Calendar"
+   ],
+   "cta": "Sign up",
+   "v": true
+  },
+  {
+   "name": "Plus",
+   "price": "$10",
+   "per": "per seat / month",
+   "blurb": "For small teams and professionals to work together.",
+   "feats": [
+    "Custom forms",
+    "Custom sites",
+    "Charts",
+    "Collaborative blocks",
+    "File uploads"
+   ],
+   "cta": "Get started",
+   "v": true
+  },
+  {
+   "name": "Business",
+   "price": "$20",
+   "per": "per seat / month",
+   "blurb": "For growing businesses to streamline teamwork.",
+   "feats": [
+    "Notion Agent",
+    "Custom Agents",
+    "Notion Notetaker",
+    "Enterprise Search",
+    "SAML SSO",
+    "Private teamspaces"
+   ],
+   "cta": "Get started",
+   "badge": "Recommended",
+   "v": true
+  },
+  {
+   "name": "Enterprise",
+   "price": "Custom pricing",
+   "per": "",
+   "blurb": "For organizations to operate with scalability, control, and security.",
+   "feats": [
+    "Zero data retention with LLM providers",
+    "User provisioning (SCIM)",
+    "Audit log",
+    "Customer success manager",
+    "Domain management"
+   ],
+   "cta": "Contact Sales",
+   "v": true
+  }
+ ],
+ "categories": [
+  {
+   "title": "Templates",
+   "items": [
+    {
+     "name": "Aesthetic New Year Planner 2027: Goals & Habits",
+     "desc": "Aesthetic New Year Planner 2027 helps you set gentle goals across glow, money, career, love and home, with a progress bar on every goal.",
+     "image": "/brandimg/notion/01-aesthetic-new-year-planner-2027-goals-ha.webp",
+     "price": "",
+     "v": true
+    },
+    {
+     "name": "Agentic Business OS | Ultimate AI Workspace",
+     "desc": "Agentic Business OS the ultimate all-in-one AI ready organisation system for knowledge work, freelancers and teams.",
+     "image": "/brandimg/notion/02-agentic-business-os-ultimate-ai-workspac.webp",
+     "price": "",
+     "v": true
+    },
+    {
+     "name": "2027 Bucket List Planner",
+     "desc": "Plan your 2027 bucket list, organize adventures, track your progress, and save your favorite memories in Notion.",
+     "image": "/brandimg/notion/03-2027-bucket-list-planner.webp",
+     "price": "",
+     "v": true
+    },
+    {
+     "name": "Piano Practice Tracker",
+     "desc": "A goal-oriented Notion template to manage your piano practice efficiently.",
+     "image": "/brandimg/notion/04-piano-practice-tracker.webp",
+     "price": "",
+     "v": true
+    },
+    {
+     "name": "Networking Hub",
+     "desc": "Networking Hub Pro – Build and manage meaningful professional relationships with ease.",
+     "image": "/brandimg/notion/05-networking-hub.webp",
+     "price": "",
+     "v": true
+    },
+    {
+     "name": "Holiday & Gift Planner: Budget, Gifts & Checklist",
+     "desc": "Plan every gift with a budget per person, a gift board from Idea to Given and a holiday checklist sorted by date.",
+     "image": "/brandimg/notion/06-holiday-gift-planner-budget-gifts-checkl.webp",
+     "price": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Categories",
+   "items": [
+    {
+     "name": "Analysis Skills",
+     "desc": "258 templates",
+     "image": "/brandimg/notion/07-analysis-skills.webp",
+     "v": true
+    },
+    {
+     "name": "Freelance",
+     "desc": "14,227 templates",
+     "image": "/brandimg/notion/08-freelance.webp",
+     "v": true
+    },
+    {
+     "name": "Writing Skills",
+     "desc": "171 templates",
+     "image": "/brandimg/notion/09-writing-skills.webp",
+     "v": true
+    },
+    {
+     "name": "Invoicing",
+     "desc": "238 templates",
+     "v": true
+    },
+    {
+     "name": "Hobbies",
+     "desc": "4,972 templates",
+     "v": true
+    },
+    {
+     "name": "Teaching",
+     "desc": "706 templates",
+     "image": "/brandimg/notion/12-teaching.webp",
+     "v": true
+    },
+    {
+     "name": "Summary & Organization Skills",
+     "desc": "186 templates",
+     "image": "/brandimg/notion/13-summary-organization-skills.webp",
+     "v": true
+    },
+    {
+     "name": "Time Tracking",
+     "desc": "270 templates",
+     "image": "/brandimg/notion/14-time-tracking.webp",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Agents",
+   "items": [
+    {
+     "name": "Team Weekly Digest",
+     "desc": "Stop chasing teammates for status updates.",
+     "v": true
+    },
+    {
+     "name": "New Hire Onboarding Agent",
+     "desc": "Automatically creates a personalised onboarding plan, task checklist, and welcome email the moment a new employee is added to Notion.",
+     "v": true
+    },
+    {
+     "name": "Social Media Planning Trends and News Updater",
+     "desc": "Social Media Content Planning with Trends and News Updates",
+     "v": true
+    },
+    {
+     "name": "Lead Funnel",
+     "desc": "A complete lead management system, built for local businesses.",
+     "v": true
+    },
+    {
+     "name": "Client Workflow Operator",
+     "desc": "Turn messy client notes, emails, and meeting inputs into a structured execution plan with scope, deliverables, priorities, risks, and client-ready...",
+     "v": true
+    },
+    {
+     "name": "Design Auditor",
+     "desc": "Drop in a screenshot or spec — get a structured design audit with scores across 18 categories, prioritized fixes, and auto-created tasks for every...",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Consultants",
+   "items": [
+    {
+     "name": "Notioners",
+     "desc": "6+ years of Notion consulting with a background of over 20 years in software, UX design, and digital strategy.",
+     "image": "/brandimg/notion/21-notioners.webp",
+     "v": true
+    },
+    {
+     "name": "Rim | The Founder Boost",
+     "desc": "Available | Certified Notion Consultant & Engineer | 100+ custom workspaces for founders, agencies & scaling teams | Automations, integrations & AI...",
+     "v": true
+    },
+    {
+     "name": "시리얼 SIREAL",
+     "desc": "노션 공식 컨설팅 파트너로서 노션, 구글, 슬랙, 생성형 AI 등을 활용해 조직의 업무 방식 개선을 위한 강의, 컨설팅, 콘텐츠를 제작합니다.",
+     "v": true
+    },
+    {
+     "name": "株式会社Modelist",
+     "desc": "- 企業業務の型化に関するコンサルティング、研修、システム開発 - 人材教育に関するコンサルティング、研修、システム開発 - 会社経営及び事業運営に対するコンサルティングサービスの提供 - ITサービスの自社開発及び提供",
+     "image": "/brandimg/notion/24-modelist.webp",
+     "v": true
+    },
+    {
+     "name": "Tammy Hazel",
+     "desc": "6+ years of experience | +75 projects delivered | 100+ one-to-one setup sessions.",
+     "image": "/brandimg/notion/25-tammy-hazel.webp",
+     "v": true
+    },
+    {
+     "name": "media junction®",
+     "desc": "AI is only as effective as the context it can access.",
+     "v": true
+    },
+    {
+     "name": "Scale Operators",
+     "desc": "▶︎ We connect the systems, work, and knowledge behind your business — so you can see clearly, execute consistently, and grow without holding...",
+     "image": "/brandimg/notion/27-scale-operators.webp",
+     "v": true
+    },
+    {
+     "name": "Tenex",
+     "desc": "Tenex helps you shift from AI-absent to AI-native.",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "resources": [],
+ "faq": [],
+ "about": {
+  "title": "Notion",
+  "body": "Notion is where your company's knowledge and context lives so your team and agents can get more done, faster."
+ },
+ "contact": {
+  "title": "Request a demo",
+  "body": "Talk to the Notion team about the plan that fits your company.",
+  "cta": "Request a demo"
+ },
+ "signup": {
+  "title": "Get Notion free",
+  "cta": "Get Notion free"
+ },
+ "sections": [
+  "features",
+  "statement",
+  "cta"
+ ],
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://www.notion.com/"
+   },
+   {
+    "what": "pricing",
+    "url": "https://www.notion.com/pricing"
+   },
+   {
+    "what": "templates",
+    "url": "https://www.notion.com/templates"
+   },
+   {
+    "what": "logo",
+    "url": "https://www.notion.com/front-static/shared/logos/block-sticker.svg (official favicon logo file)"
+   },
+   {
+    "what": "style",
+    "url": "https://www.notion.com/ computed styles: text rgba(0,0,0,.95), primary buttons #000 white text pill radius, secondary #f6f5f4"
+   }
+  ],
+  "missing": [
+   "agent images are brand icons not photos",
+   "photo: Invoicing",
+   "photo: Hobbies",
+   "photo under 720px: Rim | The Founder Boost",
+   "photo under 720px: 시리얼 SIREAL",
+   "photo under 720px: media junction®",
+   "photo under 720px: Tenex",
+   "font: body NotionInter is Inter-based (shipped: Inter OFL, public/brandfonts/notion/inter-latin-var.woff2). Headlines Die Grotesk is commercial: no file, Inter used.",
+   "nav How to, Enterprise, Resources: no matching screen, labels hidden"
+  ]
+ },
+ "chrome": {
+  "announce": {
+   "tag": "New",
+   "text": "Introducing Notion Notetaker",
+   "cta": "Learn more",
+   "go": "product"
+  },
+  "centerLogo": true,
+  "secondary": {
+   "label": "Request a demo",
+   "go": "contact"
+  },
+  "primary": "Try Notion"
+ },
+ "statement": {
+  "title": "The smartest teams already work this way."
+ }
+}

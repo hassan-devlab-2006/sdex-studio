@@ -1,0 +1,283 @@
+{
+ "id": "criterion",
+ "domain": "media",
+ "kind": "video",
+ "mode": "subscribe",
+ "name": "Criterion Channel",
+ "country": "United States",
+ "site": "https://www.criterionchannel.com",
+ "blurb": "A movie lover's dream: exclusive new releases, classic films, and global discoveries, with bonus features, all ad-free",
+ "verified": "2026-12-01",
+ "note": "Plan names and prices verified on criterionchannel.com/subscribe (2026-12-01): Monthly $10.99/month, Annual $99.99/year. Film titles, directors, years, runtimes, ratings and synopses from criterionchannel.com film pages; images from the brand's own player CDN (2048x1152 source).",
+ "theme": {
+  "bg": "#121212",
+  "ink": "#ffffff",
+  "mute": "#a8a8a8",
+  "line": "#2e2e2e",
+  "card": "#1c1c1c",
+  "accent": "#B4841E",
+  "accentFg": "#000000",
+  "navBg": "#121212",
+  "navInk": "#ffffff",
+  "heroBg": "#121212",
+  "heroInk": "#ffffff",
+  "radius": 999,
+  "font": "sans",
+  "caps": true,
+  "variant": "dark",
+  "fontFamily": "Gotham, Montserrat, system-ui, sans-serif",
+  "headFont": "Mercury Display, Source Serif 4, serif",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "The Criterion Channel",
+  "image": "/brandlogos/criterion.svg"
+ },
+ "hero": {
+  "headline": "A movie lover's dream",
+  "sub": "Criterion offers exclusive new releases, classic films, and global discoveries, with bonus features, all ad-free.",
+  "cta": "Subscribe",
+  "cta2": "Browse"
+ },
+ "rails": [
+  {
+   "title": "Popular Movies",
+   "refs": [
+    "being-john-malkovich",
+    "lost-highway",
+    "barry-lyndon",
+    "trainspotting",
+    "rumble-fish",
+    "lolita"
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "id": "being-john-malkovich",
+   "name": "Being John Malkovich",
+   "artist": "Spike Jonze",
+   "year": "1999",
+   "meta": "1999 / 1 hr 53 min",
+   "kind": "film",
+   "desc": "Have you ever wanted to be someone else? Or, more specifically, have you ever wanted to crawl through a portal hidden in an anonymous office building and thereby enter the cerebral cortex of John Malkovich for fifteen minutes, before being spat out on the side of the New Jersey Turnpike?",
+   "image": "/brandimg/criterion/being-john-malkovich.webp",
+   "poster": "/brandimg/criterion/being-john-malkovich-bonus.webp",
+   "tracks": [],
+   "line": "Bonus feature: 7 1/2 Floor Orientation",
+   "v": true
+  },
+  {
+   "id": "lost-highway",
+   "name": "Lost Highway",
+   "artist": "David Lynch",
+   "year": "1997",
+   "meta": "1997 / 2 hr 14 min / R",
+   "kind": "film",
+   "desc": "\u201cWe\u2019ve met before, haven\u2019t we?\u201d A mesmerizing meditation on the mysterious nature of identity, LOST HIGHWAY, David Lynch\u2019s seventh feature film, is one of the filmmaker\u2019s most potent cinematic dreamscapes.",
+   "image": "/brandimg/criterion/lost-highway.webp",
+   "poster": "/brandimg/criterion/lost-highway-bonus.webp",
+   "tracks": [],
+   "line": "Bonus feature: PRETTY AS A PICTURE: THE ART OF DAVID LYNCH Outtakes",
+   "v": true
+  },
+  {
+   "id": "barry-lyndon",
+   "name": "Barry Lyndon",
+   "artist": "Stanley Kubrick",
+   "year": "1975",
+   "meta": "1975 / 3 hr 5 min",
+   "kind": "film",
+   "desc": "Stanley Kubrick bent the conventions of the historical drama to his own will in this dazzling vision of a pitiless aristocracy, adapted from a novel by William Makepeace Thackeray.",
+   "image": "/brandimg/criterion/barry-lyndon.webp",
+   "poster": "/brandimg/criterion/barry-lyndon-bonus.webp",
+   "tracks": [],
+   "line": "Bonus feature: Achieving Perfection",
+   "v": true
+  },
+  {
+   "id": "trainspotting",
+   "name": "Trainspotting",
+   "artist": "Danny Boyle",
+   "year": "1995",
+   "meta": "1995 / 1 hr 34 min",
+   "kind": "film",
+   "desc": "Danny Boyle\u2019s electrifying 1996 adaptation of the cult novel by Irvine Welsh is a heady tour through Edinburgh\u2019s scuzzy eighties underground, where Renton, an aimless young man, bounces from heroin highs to desperate lows as he tries, fails, and tries again to get his life on track.",
+   "image": "/brandimg/criterion/trainspotting.webp",
+   "poster": "/brandimg/criterion/trainspotting-bonus.webp",
+   "tracks": [],
+   "line": "Bonus feature: Off the Rails: The Making of TRAINSPOTTING",
+   "v": true
+  },
+  {
+   "id": "rumble-fish",
+   "name": "Rumble Fish",
+   "artist": "Francis Ford Coppola",
+   "year": "1983",
+   "meta": "1983 / 1 hr 34 min",
+   "kind": "film",
+   "desc": "In this deeply personal tale of estrangement and reconciliation between two rebellious brothers, set in a dreamlike and timeless Tulsa, Francis Ford Coppola gives mythic dimensions to intimate, painful emotions. The director\u2019s \u201cart film for teenagers\u201d was his second adaptation of young-adult novelist S. E.",
+   "image": "/brandimg/criterion/rumble-fish.webp",
+   "poster": "/brandimg/criterion/rumble-fish-bonus.webp",
+   "tracks": [],
+   "line": "Bonus feature: \"Don\u2019t Box Me In\"",
+   "v": true
+  },
+  {
+   "id": "lolita",
+   "name": "Lolita",
+   "artist": "Stanley Kubrick",
+   "year": "1962",
+   "meta": "1962 / 2 hr 33 min",
+   "kind": "film",
+   "desc": "Working from Vladimir Nabakov\u2019s adaptation of his own novel, Stanley Kubrick brought one of the most controversial stories of the twentieth century to the screen in the form of a devilishly dark comedy.",
+   "image": "/brandimg/criterion/lolita.webp",
+   "poster": "/brandimg/criterion/lolita-bonus.webp",
+   "tracks": [],
+   "line": "Bonus feature: Desperately Seeking LOLITA",
+   "v": true
+  }
+ ],
+ "plans": [
+  {
+   "id": "monthly",
+   "name": "Monthly",
+   "price": "10.99",
+   "per": "/month",
+   "blurb": "Billed monthly.",
+   "feats": [
+    "Exclusive new releases",
+    "Classic films and global discoveries",
+    "Bonus features",
+    "All ad-free"
+   ],
+   "cta": "Continue",
+   "v": true
+  },
+  {
+   "id": "annual",
+   "name": "Annual",
+   "price": "99.99",
+   "per": "/year",
+   "blurb": "Billed annually.",
+   "feats": [
+    "Exclusive new releases",
+    "Classic films and global discoveries",
+    "Bonus features",
+    "All ad-free"
+   ],
+   "cta": "Continue",
+   "hot": true,
+   "v": true
+  }
+ ],
+ "features": [],
+ "about": {
+  "title": "The Criterion Channel",
+  "body": "A movie lover's dream, Criterion offers exclusive new releases, classic films, and global discoveries, with bonus features, all ad-free."
+ },
+ "assets": {
+  "sources": [
+   {
+    "label": "Plans and prices",
+    "url": "https://www.criterionchannel.com/subscribe"
+   },
+   {
+    "label": "Logo: the site's own symbol and wordmark SVG paths from criterionchannel.com, combined into one file, fill pinned to #ffffff",
+    "url": "https://www.criterionchannel.com/",
+    "local": "/brandlogos/criterion.svg"
+   },
+   {
+    "label": "Film page: Being John Malkovich",
+    "url": "https://www.criterionchannel.com/films/0FlsiqLT/being-john-malkovich",
+    "local": "/brandimg/criterion/being-john-malkovich.webp"
+   },
+   {
+    "label": "Bonus feature still: 7 1/2 Floor Orientation",
+    "url": "https://www.criterionchannel.com/supplements/Ozk41O2m",
+    "local": "/brandimg/criterion/being-john-malkovich-bonus.webp"
+   },
+   {
+    "label": "Film page: Lost Highway",
+    "url": "https://www.criterionchannel.com/films/0dKmz3go/lost-highway",
+    "local": "/brandimg/criterion/lost-highway.webp"
+   },
+   {
+    "label": "Bonus feature still: PRETTY AS A PICTURE: THE ART OF DAVID LYNCH Outtakes",
+    "url": "https://www.criterionchannel.com/supplements/KP29CYRh",
+    "local": "/brandimg/criterion/lost-highway-bonus.webp"
+   },
+   {
+    "label": "Film page: Barry Lyndon",
+    "url": "https://www.criterionchannel.com/films/aAUEybAm/barry-lyndon",
+    "local": "/brandimg/criterion/barry-lyndon.webp"
+   },
+   {
+    "label": "Bonus feature still: Achieving Perfection",
+    "url": "https://www.criterionchannel.com/supplements/bniXXWRm",
+    "local": "/brandimg/criterion/barry-lyndon-bonus.webp"
+   },
+   {
+    "label": "Film page: Trainspotting",
+    "url": "https://www.criterionchannel.com/films/UGyyPk4K/trainspotting",
+    "local": "/brandimg/criterion/trainspotting.webp"
+   },
+   {
+    "label": "Bonus feature still: Off the Rails: The Making of TRAINSPOTTING",
+    "url": "https://www.criterionchannel.com/supplements/QcXxThZS",
+    "local": "/brandimg/criterion/trainspotting-bonus.webp"
+   },
+   {
+    "label": "Film page: Rumble Fish",
+    "url": "https://www.criterionchannel.com/films/1NZVg0oN/rumble-fish",
+    "local": "/brandimg/criterion/rumble-fish.webp"
+   },
+   {
+    "label": "Bonus feature still: \"Don\u2019t Box Me In\"",
+    "url": "https://www.criterionchannel.com/supplements/EqyD8tLZ",
+    "local": "/brandimg/criterion/rumble-fish-bonus.webp"
+   },
+   {
+    "label": "Film page: Lolita",
+    "url": "https://www.criterionchannel.com/films/mqTObC4P/lolita",
+    "local": "/brandimg/criterion/lolita.webp"
+   },
+   {
+    "label": "Bonus feature still: Desperately Seeking LOLITA",
+    "url": "https://www.criterionchannel.com/supplements/Aub2dg9s",
+    "local": "/brandimg/criterion/lolita-bonus.webp"
+   },
+   {
+    "label": "Fonts: gotham/gothamNarrow UI + mercuryDisplay editorial per criterionchannel.com CSS; Montserrat var + Source Serif 4 var (OFL, unmodified) shipped",
+    "url": "https://www.criterionchannel.com/_next/static/immutable/chunks/129yp81w4j915.css",
+    "local": "/brandfonts/criterion/Montserrat-var.woff2"
+   },
+   {
+    "label": "Nav labels Home / New / All Films / Subscribe from criterionchannel.com header",
+    "url": "https://www.criterionchannel.com/"
+   },
+   {
+    "label": "Font: Source Serif 4 variable woff2 (OFL, unmodified) + OFL licence",
+    "url": "https://fonts.google.com/specimen/Source+Serif+4",
+    "local": "/brandfonts/criterion/Source-Serif-4-var.woff2"
+   }
+  ],
+  "missing": [
+   "Gotham + Gotham Narrow (commercial, Hoefler) - real UI faces; Mercury Display (commercial, Hoefler) - real editorial display face. No files shipped; open OFL Montserrat (body) and Source Serif 4 (headings) are the shipped fallbacks"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Home",
+   "go": "home"
+  },
+  {
+   "label": "All Films",
+   "go": "browse"
+  },
+  {
+   "label": "Subscribe",
+   "go": "plans"
+  }
+ ]
+}

@@ -1,0 +1,1584 @@
+{
+ "id": "mobilebg",
+ "family": "mobility",
+ "domain": "autos",
+ "mode": "classified",
+ "name": "Mobile.bg",
+ "country": "България",
+ "site": "https://www.mobile.bg/",
+ "blurb": "Добре дошли в mobile.bg - №1 сайт за автомобили в България!",
+ "verified": "partial",
+ "note": "Listings read from public category pages; robots allow all paths. Only ads with a published price and a photo of 720 px or more are shown, titles as posted. Logo is the site's own SVG. Colours read from computed styles.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#000000",
+  "mute": "#605d5d",
+  "line": "#cccccc",
+  "card": "#f4f4f4",
+  "accent": "#008fc6",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#000000",
+  "heroBg": "#f4f4f4",
+  "heroInk": "#000000",
+  "radius": "3px",
+  "font": "Verdana",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Verdana, Geneva, sans-serif"
+ },
+ "logo": {
+  "text": "mobile.bg",
+  "image": "/brandlogos/mobilebg.svg"
+ },
+ "nav": [
+  {
+   "label": "Търсене",
+   "go": "browse",
+   "cat": 0
+  }
+ ],
+ "hero": {
+  "headline": "Българският автомобилен пазар - Mobile.bg",
+  "sub": "Добре дошли в mobile.bg - №1 сайт за автомобили в България!",
+  "cta": "Търсене",
+  "cta2": "Контакти"
+ },
+ "search": {
+  "title": "Обяви",
+  "cta": "Търсене",
+  "chipsLabel": "Категория"
+ },
+ "filters": [],
+ "departments": [
+  {
+   "title": "Автомобили и Джипове",
+   "sub": "България",
+   "items": [
+    {
+     "name": "Audi Rs5 Coupe | NOGARO EDITION 1 of 25",
+     "sub": "",
+     "price": "37 700 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "декември 2018 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "91 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Бензинов"
+      },
+      {
+       "label": "Мощност",
+       "value": "450 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 6"
+      },
+      {
+       "label": "Обем",
+       "value": "2900 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/01-11791748949279970.webp",
+     "images": [
+      "/brandimg/mobilebg/01-11791748949279970.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "BMW M8 Competition",
+     "sub": "",
+     "price": "63 999 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "януари 2020 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "83 957 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Бензинов"
+      },
+      {
+       "label": "Мощност",
+       "value": "850 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 6"
+      },
+      {
+       "label": "Обем",
+       "value": "4400 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/02-11794700933105374.webp",
+     "images": [
+      "/brandimg/mobilebg/02-11794700933105374.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "KGM Actyon 1.5 GDI-Turbo 4x4 НОВ",
+     "sub": "",
+     "price": "35 000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "август 2026 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "1 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Бензинов"
+      },
+      {
+       "label": "Мощност",
+       "value": "163 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 6"
+      },
+      {
+       "label": "Обем",
+       "value": "1497 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/03-11793437792242110.webp",
+     "images": [
+      "/brandimg/mobilebg/03-11793437792242110.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "KGM Musso Grand 2.2 XDI  4x4 НОВ",
+     "sub": "",
+     "price": "45 600 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "август 2026 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "1 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "204 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 6"
+      },
+      {
+       "label": "Обем",
+       "value": "2157 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/04-11788686983767048.webp",
+     "images": [
+      "/brandimg/mobilebg/04-11788686983767048.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Mazda 3 2.2 SkyActiv-D 150кс Автомат Revolution",
+     "sub": "",
+     "price": "9 900 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "юли 2017 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "72 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "150 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 6"
+      },
+      {
+       "label": "Обем",
+       "value": "2200 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/05-11795861199192866.webp",
+     "images": [
+      "/brandimg/mobilebg/05-11795861199192866.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Mercedes-Benz GLE 350",
+     "sub": "",
+     "price": "22 700 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "юли 2016 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "216 190 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "258 к.с."
+      },
+      {
+       "label": "Обем",
+       "value": "3000 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/06-21793312352611763.webp",
+     "images": [
+      "/brandimg/mobilebg/06-21793312352611763.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Mercedes-Benz GLE 400 d4MATIC| AMG LINE| NIGHT PACKAGE| HEAD-UP",
+     "sub": "",
+     "price": "64 000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "януари 2024 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "68 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "330 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 6"
+      },
+      {
+       "label": "Обем",
+       "value": "2999 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/07-21793169595910882.webp",
+     "images": [
+      "/brandimg/mobilebg/07-21793169595910882.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Mercedes-Benz GLS 450  4MATIC | AMG LINE | 367 к.с.",
+     "sub": "",
+     "price": "45 000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "януари 2020 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "163 350 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Бензинов"
+      },
+      {
+       "label": "Мощност",
+       "value": "367 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 6"
+      },
+      {
+       "label": "Обем",
+       "value": "2999 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/08-11793110145678398.webp",
+     "images": [
+      "/brandimg/mobilebg/08-11793110145678398.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Бусове",
+   "sub": "България",
+   "items": [
+    {
+     "name": "Ford Transit 2.2TDCi* 125к.с* Euro5* MAXI* Климатик",
+     "sub": "",
+     "price": "7 200 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "януари 2014 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "180 544 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "125 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 5"
+      },
+      {
+       "label": "Обем",
+       "value": "2200 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Ръчна"
+      }
+     ],
+     "image": "/brandimg/mobilebg/101-31760336755619485.webp",
+     "images": [
+      "/brandimg/mobilebg/101-31760336755619485.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Ford Transit 2.2TDCi* Euro5* Тристранен самосвал* 3.20м кош",
+     "sub": "",
+     "price": "14 800 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "юли 2015 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "154 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "155 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 5"
+      },
+      {
+       "label": "Обем",
+       "value": "2200 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Ръчна"
+      }
+     ],
+     "image": "/brandimg/mobilebg/102-31779629225927973.webp",
+     "images": [
+      "/brandimg/mobilebg/102-31779629225927973.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Iveco 35c15 3.0HPI* Тристранен самосвал",
+     "sub": "",
+     "price": "14 700 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "април 2009 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "201 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "150 к.с."
+      },
+      {
+       "label": "Обем",
+       "value": "3000 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Ръчна"
+      }
+     ],
+     "image": "/brandimg/mobilebg/103-31753450116160884.webp",
+     "images": [
+      "/brandimg/mobilebg/103-31753450116160884.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Iveco Daily 3.0HPI* 35C15* Климатик* 4.90 метра каросерия",
+     "sub": "",
+     "price": "9 900 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "февруари 2008 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "220 445 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "150 к.с."
+      },
+      {
+       "label": "Обем",
+       "value": "3000 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Ръчна"
+      }
+     ],
+     "image": "/brandimg/mobilebg/104-31751115342494841.webp",
+     "images": [
+      "/brandimg/mobilebg/104-31751115342494841.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Iveco Daily 3.0HPI* 35C18* 4.30 метра каросерия",
+     "sub": "",
+     "price": "10 200 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "март 2008 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "249 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "180 к.с."
+      },
+      {
+       "label": "Обем",
+       "value": "3000 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Ръчна"
+      }
+     ],
+     "image": "/brandimg/mobilebg/105-31719056070304163.webp",
+     "images": [
+      "/brandimg/mobilebg/105-31719056070304163.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Iveco Daily 35C13* 2.8HPT* Тристранен самосвал* 3.00 метра кош",
+     "sub": "",
+     "price": "10 200 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "май 2001 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "283 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "130 к.с."
+      },
+      {
+       "label": "Обем",
+       "value": "2800 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Ръчна"
+      }
+     ],
+     "image": "/brandimg/mobilebg/106-31794054191191860.webp",
+     "images": [
+      "/brandimg/mobilebg/106-31794054191191860.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Iveco Daily 3.0HPI* 35S18* КЛИМАТИК* Тристранен самосвал",
+     "sub": "",
+     "price": "12 500 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "септември 2009 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "227 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "180 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 4"
+      },
+      {
+       "label": "Обем",
+       "value": "3000 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Ръчна"
+      }
+     ],
+     "image": "/brandimg/mobilebg/107-31781343683031732.webp",
+     "images": [
+      "/brandimg/mobilebg/107-31781343683031732.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Iveco Daily 3.0HPI* 35S17* Падащ борд* Климатик* 3.60м. фургон",
+     "sub": "",
+     "price": "12 900 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "март 2016 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "240 433 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "170 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 5"
+      },
+      {
+       "label": "Обем",
+       "value": "3000 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Ръчна"
+      }
+     ],
+     "image": "/brandimg/mobilebg/108-31703848516824450.webp",
+     "images": [
+      "/brandimg/mobilebg/108-31703848516824450.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Камиони",
+   "sub": "България",
+   "items": [
+    {
+     "name": "Daf Lf DAF LF 45 250 к.с. EURO 5 / 12 Т /",
+     "sub": "",
+     "price": "11 000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "декември 2009 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "349 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "250 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 5"
+      },
+      {
+       "label": "Обем",
+       "value": "6700 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Ръчна"
+      }
+     ],
+     "image": "/brandimg/mobilebg/201-41787749111002348.webp",
+     "images": [
+      "/brandimg/mobilebg/201-41787749111002348.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Man Tgm 15.280",
+     "sub": "",
+     "price": "15 400 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "декември 2008 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "1 200 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "280 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 4"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/202-41791780289796576.webp",
+     "images": [
+      "/brandimg/mobilebg/202-41791780289796576.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Man Tgx 460",
+     "sub": "",
+     "price": "19 000 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "август 2018 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "989 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "460 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 6"
+      },
+      {
+       "label": "Обем",
+       "value": "12400 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/203-41795095389186123.webp",
+     "images": [
+      "/brandimg/mobilebg/203-41795095389186123.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Daf 85400 ДАФ 85-400 АТИ Пътна помощ ТРИОСНА с буге",
+     "sub": "",
+     "price": "27 500 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "юли 1998 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "510 788 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "400 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 2"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Ръчна"
+      }
+     ],
+     "image": "/brandimg/mobilebg/204-41693217330089744.webp",
+     "images": [
+      "/brandimg/mobilebg/204-41693217330089744.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Daf XF 633000 км",
+     "sub": "",
+     "price": "9 850 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "септември 2015 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "633 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/205-41795532731158605.webp",
+     "images": [
+      "/brandimg/mobilebg/205-41795532731158605.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Daf XF МЕГА",
+     "sub": "",
+     "price": "13 500 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "януари 2018 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "853 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "480 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 6"
+      },
+      {
+       "label": "Обем",
+       "value": "13000 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/206-41790859728894889.webp",
+     "images": [
+      "/brandimg/mobilebg/206-41790859728894889.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Daf XF РЕТАРДЕР 460 FT",
+     "sub": "",
+     "price": "13 700 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "януари 2018 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "725 360 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/207-41795970311004737.webp",
+     "images": [
+      "/brandimg/mobilebg/207-41795970311004737.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Daf XF EURO 6",
+     "sub": "",
+     "price": "24 500 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "май 2020 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "601 900 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Дизелов"
+      },
+      {
+       "label": "Мощност",
+       "value": "480 к.с."
+      },
+      {
+       "label": "Евро стандарт",
+       "value": "Евро 6"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/208-41796131443683168.webp",
+     "images": [
+      "/brandimg/mobilebg/208-41796131443683168.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Мотоциклети",
+   "sub": "България",
+   "items": [
+    {
+     "name": "Aeon Cobra Кеш цена намалена",
+     "sub": "",
+     "price": "999 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "февруари 2025 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "1 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Бензинов"
+      },
+      {
+       "label": "Мощност",
+       "value": "12 к.с."
+      },
+      {
+       "label": "Обем",
+       "value": "125 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Полуавтоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/301-51665648859548724.webp",
+     "images": [
+      "/brandimg/mobilebg/301-51665648859548724.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Aprilia RSV4 1000 MILLE R ЛИЗИНГ",
+     "sub": "",
+     "price": "8 200 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "април 2005 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "30 848 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Бензинов"
+      },
+      {
+       "label": "Мощност",
+       "value": "153 к.с."
+      },
+      {
+       "label": "Обем",
+       "value": "1000 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Ръчна"
+      }
+     ],
+     "image": "/brandimg/mobilebg/302-51777274862075900.webp",
+     "images": [
+      "/brandimg/mobilebg/302-51777274862075900.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Barton OF-Road NXT 300 Водно Охлаждане",
+     "sub": "",
+     "price": "3 590 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "ноември 2026 г."
+      },
+      {
+       "label": "Гориво",
+       "value": "Бензинов"
+      },
+      {
+       "label": "Мощност",
+       "value": "32 к.с."
+      },
+      {
+       "label": "Обем",
+       "value": "300 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Ръчна"
+      }
+     ],
+     "image": "/brandimg/mobilebg/303-51721389007445180.webp",
+     "images": [
+      "/brandimg/mobilebg/303-51721389007445180.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Bashan BS ПАРКИНГА на СБ Илиянци",
+     "sub": "",
+     "price": "750 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "януари 2026 г."
+      },
+      {
+       "label": "Гориво",
+       "value": "Бензинов"
+      },
+      {
+       "label": "Мощност",
+       "value": "12 к.с."
+      },
+      {
+       "label": "Обем",
+       "value": "125 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Полуавтоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/304-51509898508811008.webp",
+     "images": [
+      "/brandimg/mobilebg/304-51509898508811008.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Bashan BS 125 куб-Кеш",
+     "sub": "",
+     "price": "999 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "март 2021 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "10 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Бензинов"
+      },
+      {
+       "label": "Мощност",
+       "value": "10 к.с."
+      },
+      {
+       "label": "Обем",
+       "value": "125 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Полуавтоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/305-51674811500337058.webp",
+     "images": [
+      "/brandimg/mobilebg/305-51674811500337058.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "Beta Rr 300 racing",
+     "sub": "",
+     "price": "6 500 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "март 2024 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "1 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Бензинов"
+      },
+      {
+       "label": "Обем",
+       "value": "300 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Ръчна"
+      }
+     ],
+     "image": "/brandimg/mobilebg/306-51795759735224775.webp",
+     "images": [
+      "/brandimg/mobilebg/306-51795759735224775.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "BMW C C650 SPORT 2018",
+     "sub": "",
+     "price": "4 200 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "юли 2018 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "54 000 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Бензинов"
+      },
+      {
+       "label": "Мощност",
+       "value": "55 к.с."
+      },
+      {
+       "label": "Обем",
+       "value": "650 куб.см"
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/307-51792827365842445.webp",
+     "images": [
+      "/brandimg/mobilebg/307-51792827365842445.webp"
+     ],
+     "tags": [],
+     "v": true
+    },
+    {
+     "name": "BMW C CE 04",
+     "sub": "",
+     "price": "7 100 €",
+     "per": "",
+     "desc": "",
+     "specs": [
+      {
+       "label": "Производство",
+       "value": "септември 2022 г."
+      },
+      {
+       "label": "Пробег",
+       "value": "4 868 км"
+      },
+      {
+       "label": "Гориво",
+       "value": "Електрически"
+      },
+      {
+       "label": "Мощност",
+       "value": "42 к.с."
+      },
+      {
+       "label": "Скоростна кутия",
+       "value": "Автоматична"
+      }
+     ],
+     "image": "/brandimg/mobilebg/308-51791201153585832.webp",
+     "images": [
+      "/brandimg/mobilebg/308-51791201153585832.webp"
+     ],
+     "tags": [],
+     "v": true
+    }
+   ]
+  }
+ ],
+ "services": {
+  "title": "",
+  "items": []
+ },
+ "places": {
+  "title": "",
+  "items": []
+ },
+ "faq": {
+  "title": "Помощ",
+  "items": []
+ },
+ "enquiry": {
+  "title": "Въпроси и предложения",
+  "sub": "Изпратете данните си и ще получите отговор.",
+  "cta": "Изпращане",
+  "fields": [
+   {
+    "label": "Име",
+    "placeholder": "Име",
+    "bind": "enq-name"
+   },
+   {
+    "label": "Имейл",
+    "placeholder": "Имейл",
+    "bind": "enq-email"
+   },
+   {
+    "label": "Съобщение",
+    "placeholder": "Съобщение",
+    "bind": "enq-msg"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Съобщението е изпратено",
+  "sub": "Ще получите отговор скоро."
+ },
+ "about": {
+  "title": "Mobile.bg",
+  "body": "Mobile.bg - Най-големият автомобилен пазар в България, Автомобили и Джипове, Бусове и Камиони, Мотоциклети, Джетове, Търговски превозни средства, Обяви от Автокъщи, Намерете сега!",
+  "points": []
+ },
+ "labels": {
+  "noun": "обява",
+  "saveCta": "В бележника",
+  "savedCta": "В бележника",
+  "enquireCta": "Контакти",
+  "savedTitle": "Бележник",
+  "emptySaved": "Нямате обяви в бележника.",
+  "photoFit": "contain",
+  "browseTitle": "Обяви",
+  "specsTitle": "Данни",
+  "descTitle": "Описание",
+  "ui": {
+   "view": "Виж обявата",
+   "seeAll": "Виж още обяви",
+   "aboutMore": "Повече за Mobile.bg",
+   "signIn": "Моите обяви",
+   "signInOff": "Влизането е изключено.",
+   "backHome": "Начало",
+   "home": "Начало",
+   "reviewSaved": "Бележник",
+   "filter": "Филтър",
+   "clear": "Изчисти",
+   "moreIn": "Още: ",
+   "keepBrowsing": "Към обявите",
+   "email": "Имейл",
+   "password": "Парола",
+   "total": "Общо"
+  }
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "homepage, h1, h2, meta description, logo SVG, computed styles",
+    "url": "https://www.mobile.bg/"
+   },
+   {
+    "what": "Автомобили и Джипове category page",
+    "url": "https://www.mobile.bg/obiavi/avtomobili-dzhipove"
+   },
+   {
+    "what": "Бусове category page",
+    "url": "https://www.mobile.bg/obiavi/busove"
+   },
+   {
+    "what": "Камиони category page",
+    "url": "https://www.mobile.bg/obiavi/kamioni"
+   },
+   {
+    "what": "Мотоциклети category page",
+    "url": "https://www.mobile.bg/obiavi/motori"
+   },
+   {
+    "what": "listing: Audi Rs5 Coupe | NOGARO EDITION 1 of 25",
+    "url": "https://www.mobile.bg/obiava-11791748949279970"
+   },
+   {
+    "what": "listing: BMW M8 Competition",
+    "url": "https://www.mobile.bg/obiava-11794700933105374"
+   },
+   {
+    "what": "listing: KGM Actyon 1.5 GDI-Turbo 4x4 НОВ",
+    "url": "https://www.mobile.bg/obiava-11793437792242110"
+   },
+   {
+    "what": "listing: KGM Musso Grand 2.2 XDI  4x4 НОВ",
+    "url": "https://www.mobile.bg/obiava-11788686983767048"
+   },
+   {
+    "what": "listing: Mazda 3 2.2 SkyActiv-D 150кс Автомат Revolution",
+    "url": "https://www.mobile.bg/obiava-11795861199192866"
+   },
+   {
+    "what": "listing: Mercedes-Benz GLE 350",
+    "url": "https://www.mobile.bg/obiava-21793312352611763"
+   },
+   {
+    "what": "listing: Mercedes-Benz GLE 400 d4MATIC| AMG LINE| NIGHT PACKAGE| HEAD-UP",
+    "url": "https://www.mobile.bg/obiava-21793169595910882"
+   },
+   {
+    "what": "listing: Mercedes-Benz GLS 450  4MATIC | AMG LINE | 367 к.с.",
+    "url": "https://www.mobile.bg/obiava-11793110145678398"
+   },
+   {
+    "what": "listing: Ford Transit 2.2TDCi* 125к.с* Euro5* MAXI* Климатик",
+    "url": "https://www.mobile.bg/obiava-31760336755619485"
+   },
+   {
+    "what": "listing: Ford Transit 2.2TDCi* Euro5* Тристранен самосвал* 3.20м кош",
+    "url": "https://www.mobile.bg/obiava-31779629225927973"
+   },
+   {
+    "what": "listing: Iveco 35c15 3.0HPI* Тристранен самосвал",
+    "url": "https://www.mobile.bg/obiava-31753450116160884"
+   },
+   {
+    "what": "listing: Iveco Daily 3.0HPI* 35C15* Климатик* 4.90 метра каросерия",
+    "url": "https://www.mobile.bg/obiava-31751115342494841"
+   },
+   {
+    "what": "listing: Iveco Daily 3.0HPI* 35C18* 4.30 метра каросерия",
+    "url": "https://www.mobile.bg/obiava-31719056070304163"
+   },
+   {
+    "what": "listing: Iveco Daily 35C13* 2.8HPT* Тристранен самосвал* 3.00 метра кош",
+    "url": "https://www.mobile.bg/obiava-31794054191191860"
+   },
+   {
+    "what": "listing: Iveco Daily 3.0HPI* 35S18* КЛИМАТИК* Тристранен самосвал",
+    "url": "https://www.mobile.bg/obiava-31781343683031732"
+   },
+   {
+    "what": "listing: Iveco Daily 3.0HPI* 35S17* Падащ борд* Климатик* 3.60м. фургон",
+    "url": "https://www.mobile.bg/obiava-31703848516824450"
+   },
+   {
+    "what": "listing: Daf Lf DAF LF 45 250 к.с. EURO 5 / 12 Т /",
+    "url": "https://www.mobile.bg/obiava-41787749111002348"
+   },
+   {
+    "what": "listing: Man Tgm 15.280",
+    "url": "https://www.mobile.bg/obiava-41791780289796576"
+   },
+   {
+    "what": "listing: Man Tgx 460",
+    "url": "https://www.mobile.bg/obiava-41795095389186123"
+   },
+   {
+    "what": "listing: Daf 85400 ДАФ 85-400 АТИ Пътна помощ ТРИОСНА с буге",
+    "url": "https://www.mobile.bg/obiava-41693217330089744"
+   },
+   {
+    "what": "listing: Daf XF 633000 км",
+    "url": "https://www.mobile.bg/obiava-41795532731158605"
+   },
+   {
+    "what": "listing: Daf XF МЕГА",
+    "url": "https://www.mobile.bg/obiava-41790859728894889"
+   },
+   {
+    "what": "listing: Daf XF РЕТАРДЕР 460 FT",
+    "url": "https://www.mobile.bg/obiava-41795970311004737"
+   },
+   {
+    "what": "listing: Daf XF EURO 6",
+    "url": "https://www.mobile.bg/obiava-41796131443683168"
+   },
+   {
+    "what": "listing: Aeon Cobra Кеш цена намалена",
+    "url": "https://www.mobile.bg/obiava-51665648859548724"
+   },
+   {
+    "what": "listing: Aprilia RSV4 1000 MILLE R ЛИЗИНГ",
+    "url": "https://www.mobile.bg/obiava-51777274862075900"
+   },
+   {
+    "what": "listing: Barton OF-Road NXT 300 Водно Охлаждане",
+    "url": "https://www.mobile.bg/obiava-51721389007445180"
+   },
+   {
+    "what": "listing: Bashan BS ПАРКИНГА на СБ Илиянци",
+    "url": "https://www.mobile.bg/obiava-51509898508811008"
+   },
+   {
+    "what": "listing: Bashan BS 125 куб-Кеш",
+    "url": "https://www.mobile.bg/obiava-51674811500337058"
+   },
+   {
+    "what": "listing: Beta Rr 300 racing",
+    "url": "https://www.mobile.bg/obiava-51795759735224775"
+   },
+   {
+    "what": "listing: BMW C C650 SPORT 2018",
+    "url": "https://www.mobile.bg/obiava-51792827365842445"
+   },
+   {
+    "what": "listing: BMW C CE 04",
+    "url": "https://www.mobile.bg/obiava-51791201153585832"
+   }
+  ],
+  "missing": [
+   "font Verdana: system font, not shipped",
+   "hero photo: none used",
+   "ad descriptions: left out",
+   "header labels Публикуване, Новини, Дилъри, + Още..., Моите обяви: no matching screen, hidden",
+   "UI words not read on the public pages (card button, contact, sign-in form, back, clear, filter, total, password): plain Bulgarian used",
+   "header label Начало: the logo already links home, hidden"
+  ]
+ }
+}

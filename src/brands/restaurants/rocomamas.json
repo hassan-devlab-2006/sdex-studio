@@ -1,0 +1,304 @@
+{
+ "id": "rocomamas",
+ "domain": "restaurants",
+ "name": "RocoMamas",
+ "country": "ZA",
+ "site": "https://rocomamas.com/za",
+ "blurb": "RocoMamas: smash burgers, ribs and wings. We're not normal.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Item names, descriptions, prices and photos come from the official menu page rocomamas.com/za/menu, loaded 1 Dec 2026. Prices are in rand; some items sharing one photo on the site are shown once.",
+ "theme": {
+  "bg": "#12100c",
+  "ink": "#ffffff",
+  "mute": "#b9b2a8",
+  "line": "#2a2620",
+  "card": "#1f1f27",
+  "accent": "#e78a3e",
+  "accentFg": "#12100c",
+  "navBg": "#12100c",
+  "navInk": "#ffffff",
+  "heroBg": "#1f1b18",
+  "heroInk": "#ffffff",
+  "radius": "14px",
+  "font": "sans",
+  "caps": true,
+  "variant": "center"
+ },
+ "logo": {
+  "text": "ROCOMAMAS",
+  "image": "/brandlogos/rocomamas.svg"
+ },
+ "hero": {
+  "headline": "Smash burgers, ribs & wings",
+  "sub": "We're all about vibing with life's unique flavours. Home of the Not Normal and the Rockstars.",
+  "cta": "Order now",
+  "cta2": "Explore the menu",
+  "image": "/brandimg/rocomamas/hero.webp"
+ },
+ "categories": [
+  {
+   "title": "The Legends",
+   "items": [
+    {
+     "name": "Old Skool Burger",
+     "price": "R85",
+     "desc": "150g Smash, Tomato, Red Onion & RocoMayo",
+     "image": "/brandimg/rocomamas/01-old-skool-burger.webp",
+     "v": false
+    },
+    {
+     "name": "Classic Cheese Burger",
+     "price": "R105",
+     "desc": "150g Smash, Aged Cheddar, Sweet Pickle, Tomato, Red Onion & RocoMayo",
+     "image": "/brandimg/rocomamas/02-classic-cheese-burger.webp",
+     "v": false
+    },
+    {
+     "name": "Cheese + Bacon Burger",
+     "price": "R115",
+     "desc": "150g Smash, Bacon, Aged Cheddar, Sweet Pickle, Tomato, Red Onion & RocoMayo",
+     "image": "/brandimg/rocomamas/03-cheese-bacon-burger.webp",
+     "v": false
+    },
+    {
+     "name": "Wings Four",
+     "price": "R59",
+     "desc": "",
+     "image": "/brandimg/rocomamas/04-wings-four.webp",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Smashburgers",
+   "items": [
+    {
+     "name": "Rockstar Burger",
+     "price": "R115",
+     "desc": "150g Smash, Swiss Cheese, Caramelised Red Onions & RocoMayo",
+     "image": "/brandimg/rocomamas/05-rockstar-burger.webp",
+     "v": false
+    },
+    {
+     "name": "Mushroom Swizz Burger",
+     "price": "R125",
+     "desc": "150g Smash, Swiss Cheese, Sautéed Mushrooms & RocoMayo",
+     "image": "/brandimg/rocomamas/06-mushroom-swizz-burger.webp",
+     "v": false
+    },
+    {
+     "name": "Bacon Cheeze Guac Burger",
+     "price": "R135",
+     "desc": "150g Smash, Bacon, Aged Cheddar, Tomato, Guacamole, Red Onion & Smoked Mayo",
+     "image": "/brandimg/rocomamas/07-bacon-cheeze-guac-burger.webp",
+     "v": false
+    },
+    {
+     "name": "Slacker Burger",
+     "price": "R165",
+     "desc": "3 x 100g Beef Smash, 3 x Gouda Cheese, Sweet Pickle & RocoMayo",
+     "image": "/brandimg/rocomamas/08-slacker-burger.webp",
+     "v": false
+    },
+    {
+     "name": "Chilli Cheeze Bomb Burger",
+     "price": "R135",
+     "desc": "150g Smash, Aged Cheddar, Bacon, Mozzarella, Bomb, Fresh Chilli & Chilli Mayo",
+     "image": "/brandimg/rocomamas/09-chilli-cheeze-bomb-burger.webp",
+     "v": false
+    },
+    {
+     "name": "Double Cheese Burger",
+     "price": "R135",
+     "desc": "2x 100g Smashed Beef, 2x Aged Gouda, Sweet Pickle, Mayo & Yellow Mustard.",
+     "image": "/brandimg/rocomamas/10-double-cheese-burger.webp",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Combos",
+   "items": [
+    {
+     "name": "4 Wings & 250gr Pork Ribs",
+     "price": "R199",
+     "desc": "Southern BBQ Ribs, Wings, Stoney Onion Rings, Coleslaw & Side",
+     "image": "/brandimg/rocomamas/11-4-wings-250gr-pork-ribs.webp",
+     "v": false
+    },
+    {
+     "name": "8 Wings & 500gr Pork Ribs",
+     "price": "R345",
+     "desc": "Southern BBQ Ribs, Wings, Stoney Onion Rings, Coleslaw & Side",
+     "image": "/brandimg/rocomamas/12-8-wings-500gr-pork-ribs.webp",
+     "v": false
+    },
+    {
+     "name": "12 Wings & 500gr Pork Ribs",
+     "price": "R379",
+     "desc": "Southern BBQ Ribs, Wings, Stoney Onion Rings, Coleslaw & Side",
+     "image": "/brandimg/rocomamas/13-12-wings-500gr-pork-ribs.webp",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Ribs",
+   "items": [
+    {
+     "name": "250g Pork Ribs",
+     "price": "R130",
+     "desc": "",
+     "image": "/brandimg/rocomamas/14-250g-pork-ribs.webp",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Bombs",
+   "items": [
+    {
+     "name": "Chilli Bombs 6",
+     "price": "R84",
+     "desc": "",
+     "image": "/brandimg/rocomamas/15-chilli-bombs-6.webp",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Salads",
+   "items": [
+    {
+     "name": "Spicy Slaw",
+     "price": "R45",
+     "desc": "Crunchy coleslaw with spicy mayo",
+     "image": "/brandimg/rocomamas/16-spicy-slaw.webp",
+     "v": false
+    },
+    {
+     "name": "Chicken Caesar Salad",
+     "price": "R120",
+     "desc": "ChickenSmash, Bacon, Butter Lettuce, Croutons, Red Onion, Parmesan Cheese & Caesar Dressing",
+     "image": "/brandimg/rocomamas/17-chicken-caesar-salad.webp",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Chicken Strips",
+   "items": [
+    {
+     "name": "Southern Fried Chicken Strips",
+     "price": "R85",
+     "desc": "Crispy & tender Southern Fried Chicken Strips with a dip",
+     "image": "/brandimg/rocomamas/18-southern-fried-chicken-strips.webp",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Fries",
+   "items": [
+    {
+     "name": "Regular Shoestring Fries",
+     "price": "R37",
+     "desc": "",
+     "image": "/brandimg/rocomamas/19-regular-shoestring-fries.webp",
+     "v": false
+    },
+    {
+     "name": "Crinkle Cut Fries",
+     "price": "R45",
+     "desc": "",
+     "image": "/brandimg/rocomamas/20-crinkle-cut-fries.webp",
+     "v": false
+    },
+    {
+     "name": "Crinkle Cut Fries to Share",
+     "price": "R76",
+     "desc": "",
+     "image": "/brandimg/rocomamas/21-crinkle-cut-fries-to-share.webp",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Turbo Charged Cheese Fries",
+   "items": [
+    {
+     "name": "Regular Cheesy Fries",
+     "price": "R57",
+     "desc": "",
+     "image": "/brandimg/rocomamas/22-regular-cheesy-fries.webp",
+     "v": false
+    },
+    {
+     "name": "Regular Chilli Cheese Fries",
+     "price": "R57",
+     "desc": "",
+     "image": "/brandimg/rocomamas/23-regular-chilli-cheese-fries.webp",
+     "v": false
+    }
+   ]
+  },
+  {
+   "title": "Sidekicks",
+   "items": [
+    {
+     "name": "Mac'n'Cheese",
+     "price": "R49",
+     "desc": "Creamy Mac'N Cheese Roco-Style",
+     "image": "/brandimg/rocomamas/24-mac-n-cheese.webp",
+     "v": false
+    },
+    {
+     "name": "Mac'n'Nash",
+     "price": "R89",
+     "desc": "Creamy Mac'N Cheese with Southern Fried Chicken in Nashville Heat",
+     "image": "/brandimg/rocomamas/25-mac-n-nash.webp",
+     "v": false
+    },
+    {
+     "name": "Nachos Classico",
+     "price": "R135",
+     "desc": "Nacho Chips with melted Cheddar & Mozzarella Cheese, RocoSalsa, Sour Cream and Guacamole",
+     "image": "/brandimg/rocomamas/26-nachos-classico.webp",
+     "v": false
+    },
+    {
+     "name": "Nachos Classico Half",
+     "price": "R79",
+     "desc": "Nacho Chips with melted Cheddar & Mozzarella Cheese, RocoSalsa, Sour Cream and Guacamole",
+     "image": "/brandimg/rocomamas/27-nachos-classico-half.webp",
+     "v": false
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "RocoMamas",
+   "address": "See the brand site for restaurants",
+   "hours": "Hours vary by location"
+  }
+ ],
+ "about": {
+  "title": "Not normal",
+  "body": "RocoMamas is a South African burger joint for the brave, the not normal and the rockstars: smash burgers, ribs, wings and cheese bombs."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu names, descriptions, prices, photos",
+    "url": "https://rocomamas.com/za/menu"
+   },
+   {
+    "what": "logo and colours",
+    "url": "https://rocomamas.com/za"
+   }
+  ],
+  "missing": []
+ }
+}

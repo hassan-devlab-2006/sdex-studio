@@ -1,0 +1,186 @@
+{
+  "id": "marksandspencer",
+  "domain": "fashion",
+  "name": "M&S",
+  "country": "United Kingdom",
+  "site": "https://www.marksandspencer.com/",
+  "blurb": "Quality fashion, home and food from Marks & Spencer",
+  "currency": "GBP",
+  "verified": "yes",
+  "note": "All 12 products with real names and GBP list prices captured from marksandspencer.com category pages (__NEXT_DATA__ search results) on 2026-12-01 with the declared ForgeBot UA; photos are the products' own asset.marksandspencer.com images (asset IDs from the same payload), all eyeballed clean; logo is the site's own MAndSLogo-v2.svg from static.marksandspencer.com; hero copy from the site's meta description.",
+  "theme": {
+    "bg": "#f7f6f5",
+    "ink": "#161616",
+    "mute": "#5f5b58",
+    "line": "#e3e0dd",
+    "card": "#ffffff",
+    "accent": "#161616",
+    "accentFg": "#ffffff",
+    "navBg": "#161616",
+    "navInk": "#ffffff",
+    "heroBg": "#161616",
+    "heroInk": "#ffffff",
+    "deal": "#d80027",
+    "stock": "#0a7d4f",
+    "radius": "2px",
+    "font": "sans",
+    "caps": false,
+    "variant": "split"
+  },
+  "logo": {
+    "text": "M&S",
+    "image_url": "file://public/brandlogos/mands.svg"
+  },
+  "hero": {
+    "headline": "M&S | Fashion, Home, Beauty, Food & Gifts",
+    "sub": "Shop on-trend womenswear, quality menswear, home and beauty essentials and mouth-watering food and drink.",
+    "cta": "Shop now",
+    "cta2": "Women"
+  },
+  "departments": [
+    {
+      "title": "Dresses",
+      "icon": "tag",
+      "products": [
+        {
+          "name": "Ribbed Mini Knitted Dress",
+          "price": "£36",
+          "desc": "M&S",
+          "image_url": "https://asset.marksandspencer.com/is/image/mands/SD_01_T38_5083_L1_X_EC_90?wid=700&fmt=jpeg",
+          "url": "https://www.marksandspencer.com/ribbed-mini-knitted-dress-with-wool/p/clp61248841",
+          "specs": []
+        },
+        {
+          "name": "Jersey Ribbed Midi Column Dress",
+          "price": "£40",
+          "desc": "M&S",
+          "image_url": "https://asset.marksandspencer.com/is/image/mands/SD_01_T42_4624J_KM_X_EC_90?wid=700&fmt=jpeg",
+          "url": "https://www.marksandspencer.com/jersey-ribbed-midi-column-dress/p/clp61266470",
+          "specs": []
+        },
+        {
+          "name": "Jersey Sparkly One Shoulder Midi Column Dress",
+          "price": "£30",
+          "desc": "M&S",
+          "image_url": "https://asset.marksandspencer.com/is/image/mands/SD_01_T42_9137J_XX_X_EC_90?wid=700&fmt=jpeg",
+          "url": "https://www.marksandspencer.com/jersey-sparkly-one-shoulder-midi-column-dress/p/clp61268331",
+          "specs": []
+        },
+        {
+          "name": "Cosy Belted Waist Mini Dress",
+          "price": "£36",
+          "desc": "M&S",
+          "image_url": "https://asset.marksandspencer.com/is/image/mands/SD_01_T42_3555J_QK_X_EC_90?wid=700&fmt=jpeg",
+          "url": "https://www.marksandspencer.com/textured-belted-mini-waisted-dress/p/clp61271109",
+          "specs": []
+        }
+      ]
+    },
+    {
+      "title": "Knitwear",
+      "icon": "package",
+      "products": [
+        {
+          "name": "Checked Funnel Neck Relaxed Jumper",
+          "price": "£38",
+          "desc": "M&S",
+          "image_url": "https://asset.marksandspencer.com/is/image/mands/SD_01_T38_0286_Y4_X_EC_90?wid=700&fmt=jpeg",
+          "url": "https://www.marksandspencer.com/checked-funnel-neck-relaxed-jumper-with-wool/p/clp61248842",
+          "specs": []
+        },
+        {
+          "name": "Alpaca Blend Textured Relaxed Jumper",
+          "price": "£50",
+          "desc": "M&S",
+          "image_url": "https://asset.marksandspencer.com/is/image/mands/SD_01_T38_0816_SB_X_EC_90?wid=700&fmt=jpeg",
+          "url": "https://www.marksandspencer.com/alpaca-blend-textured-relaxed-jumper/p/clp60753699",
+          "specs": []
+        },
+        {
+          "name": "Cable Knit Crew Neck Jumper",
+          "price": "£36",
+          "desc": "M&S",
+          "image_url": "https://asset.marksandspencer.com/is/image/mands/SD_01_T38_0537_K0_X_EC_90?wid=700&fmt=jpeg",
+          "url": "https://www.marksandspencer.com/cable-knit-crew-neck-jumper-with-wool/p/clp61271168",
+          "specs": []
+        },
+        {
+          "name": "Pure Cashmere Crew Neck Jumper",
+          "price": "£90",
+          "desc": "M&S",
+          "image_url": "https://asset.marksandspencer.com/is/image/mands/SD_01_T38_3896_Y0_X_EC_90?wid=700&fmt=jpeg",
+          "url": "https://www.marksandspencer.com/pure-cashmere-crew-neck-jumper/p/clp61223565",
+          "specs": []
+        }
+      ]
+    },
+    {
+      "title": "Coats & Jackets",
+      "icon": "shield",
+      "products": [
+        {
+          "name": "Pure Cotton Waisted Faux Fur Trim Parka",
+          "price": "£85",
+          "desc": "M&S",
+          "image_url": "https://asset.marksandspencer.com/is/image/mands/SD_01_T49_1667_SS_X_EC_90?wid=700&fmt=jpeg",
+          "url": "https://www.marksandspencer.com/pure-cotton-waisted-faux-fur-trim-parka/p/clp61267635",
+          "specs": []
+        },
+        {
+          "name": "Single Breasted Longline Coat With Wool",
+          "price": "£70",
+          "desc": "M&S",
+          "image_url": "https://asset.marksandspencer.com/is/image/mands/SD_01_T59_7321C_SH_X_EC_90?wid=700&fmt=jpeg",
+          "url": "https://www.marksandspencer.com/longline-tailored-coat-with-wool/p/clp61227297",
+          "specs": []
+        },
+        {
+          "name": "Air-Yarn Collared Faux Fur Trim Knitted Jacket",
+          "price": "£45",
+          "desc": "M&S",
+          "image_url": "https://asset.marksandspencer.com/is/image/mands/SD_01_T38_8961_N7_X_EC_90?wid=700&fmt=jpeg",
+          "url": "https://www.marksandspencer.com/air-yarn-collared-faux-fur-trim-knitted-jacket/p/clp61267045",
+          "specs": []
+        },
+        {
+          "name": "Faux Leather Thermowarmth Funnel Neck Jacket",
+          "price": "£60",
+          "desc": "M&S",
+          "image_url": "https://asset.marksandspencer.com/is/image/mands/SD_01_T49_8916_AJ_X_EC_90?wid=700&fmt=jpeg",
+          "url": "https://www.marksandspencer.com/faux-leather-thermowarmth-funnel-neck-jacket/p/clp61226990",
+          "specs": []
+        }
+      ]
+    }
+  ],
+  "checkout": {
+    "cities": [
+      "London",
+      "Manchester",
+      "Birmingham",
+      "Edinburgh"
+    ]
+  },
+  "stores": [
+    {
+      "name": "Marks and Spencer plc",
+      "address": "London, United Kingdom",
+      "detail": "Founded 1884; over a thousand stores across the UK and international markets"
+    }
+  ],
+  "about": {
+    "title": "About M&S",
+    "body": "Marks & Spencer is a British retailer founded in Leeds in 1884 by Michael Marks and Thomas Spencer. From its London headquarters it sells clothing, homeware and food through hundreds of UK stores and its online shop."
+  },
+  "sources": [
+    {
+      "what": "Products, prices and photos",
+      "url": "https://www.marksandspencer.com/l/women/dresses"
+    },
+    {
+      "what": "Hero copy and logo",
+      "url": "https://www.marksandspencer.com/"
+    }
+  ],
+  "missing": []
+}

@@ -1,0 +1,93 @@
+{
+ "id": "genki_sushi",
+ "domain": "restaurants",
+ "name": "Genki Sushi",
+ "country": "HK",
+ "site": "https://www.genkisushi.com.hk/",
+ "blurb": "Genki Sushi: Hong Kong sushi chain - sushi plates ordered online for pickup across ~70 shops.",
+ "mode": "order",
+ "verified": "yes",
+ "note": "Every listed item, HKD price and photo comes from the official Genki Sushi Hong Kong online ordering menu (genkisushi.com.hk/menu, loaded 1 Dec 2026; prices in HKD, regular price before member price shown). Logo from Wikimedia Commons. This card uses the Hong Kong chain; sister companies operate in other markets.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#44403c",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#eef3ee",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "GENKI SUSHI",
+  "image": "/brandlogos/genki_sushi.jpg"
+ },
+ "hero": {
+  "headline": "Fresh sushi, ordered your way",
+  "sub": "Sushi plates for pickup across Hong Kong.",
+  "cta": "Order now",
+  "cta2": "Find a shop",
+  "image": "/brandimg/genki_sushi/01-seared-flounder-with-monkfish-liver.webp"
+ },
+ "categories": [
+  {
+   "title": "Sushi (official online menu)",
+   "items": [
+    {
+     "name": "Seared Flounder with Monkfish Liver (漬燒平目配鮟鱇魚肝)",
+     "price": "16 HKD",
+     "desc": "Seared flounder topped with monkfish liver.",
+     "v": true,
+     "image": "/brandimg/genki_sushi/01-seared-flounder-with-monkfish-liver.webp"
+    },
+    {
+     "name": "Flounder with Sesame Salt and Kelp (胡麻鹽昆布平目)",
+     "price": "15 HKD",
+     "desc": "Flounder with sesame salt and kelp.",
+     "v": true,
+     "image": "/brandimg/genki_sushi/02-flounder-with-sesame-salt-and-kelp.webp"
+    },
+    {
+     "name": "Jumbo Red Shrimp (特大赤海蝦)",
+     "price": "16 HKD",
+     "desc": "Jumbo red shrimp sushi.",
+     "v": true,
+     "image": "/brandimg/genki_sushi/03-jumbo-red-shrimp.webp"
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "Hong Kong locations",
+   "address": "Nearly 70 shops across Hong Kong (per the official site)",
+   "hours": "See genkisushi.com.hk for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Genki Sushi (元気寿司) runs nearly 70 sushi shops across Hong Kong with online ordering for pickup."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "menu items, HKD prices and photos (official online menu)",
+    "url": "https://www.genkisushi.com.hk/menu/"
+   },
+   {
+    "what": "logo (Wikimedia Commons)",
+    "url": "https://commons.wikimedia.org/wiki/File:Genki_sushi_logo.jpg"
+   }
+  ],
+  "missing": [
+   "full location list"
+  ]
+ }
+}

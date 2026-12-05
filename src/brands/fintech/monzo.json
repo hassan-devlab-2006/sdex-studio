@@ -1,0 +1,479 @@
+{
+ "id": "monzo",
+ "family": "fintech",
+ "kind": "bank",
+ "name": "Monzo",
+ "country": "GB",
+ "site": "https://monzo.com/",
+ "blurb": "Monzo",
+ "verified": "yes",
+ "note": "Plans, prices, savings rates and card terms read on monzo.com/current-account/ (1 December 2026). Brand colours from monzo.com (Hot Coral #FF4F40, deep teal #03363B). Balances, transactions, payees and bills in the app screens are the built-in account's own figures, not a customer's.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#03363b",
+  "mute": "#5b6b6d",
+  "line": "#e6e8e8",
+  "card": "#ffffff",
+  "accent": "#ff4f40",
+  "accentFg": "#001a1d",
+  "navBg": "#ffffff",
+  "navInk": "#03363b",
+  "heroBg": "#fdf0ed",
+  "heroInk": "#03363b",
+  "appBg": "#ffffff",
+  "appCard": "#f5f7f7",
+  "appInk": "#03363b",
+  "appMute": "#5b6b6d",
+  "appLine": "#e6e8e8",
+  "cardArt": [
+   "#ff4f40",
+   "#e81c30"
+  ],
+  "radius": "20px",
+  "font": "grotesk",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "Monzo",
+  "image": "/brandlogos/monzo.svg"
+ },
+ "hero": {
+  "image": "/brandimg/monzo/hero.webp",
+  "headline": "Current accounts that keep up",
+  "cta": {
+   "label": "Open a free Monzo account",
+   "go": "products"
+  },
+  "cta2": {
+   "label": "Compare current accounts and plans",
+   "go": "pricing"
+  },
+  "shape": "split"
+ },
+ "products": [
+  {
+   "name": "Personal account",
+   "blurb": "A place to manage your everyday money and savvy ways to save for the future.",
+   "price": "Free",
+   "features": [
+    "Hot Coral debit card"
+   ],
+   "icon": "wallet",
+   "v": true
+  },
+  {
+   "name": "Extra",
+   "blurb": "Unlock advanced money management tools, dig into your credit health, multiple spare change, and more.",
+   "price": "£3 a month",
+   "features": [],
+   "icon": "trending-up",
+   "v": true
+  },
+  {
+   "name": "Perks",
+   "blurb": "Everything in Extra, plus our best interest rate on Select Access Savings Pots, a weekly Greggs treat, and annual Railcard, and more.",
+   "price": "£9 a month",
+   "features": [
+    "Weekly Greggs treat",
+    "Annual Railcard"
+   ],
+   "icon": "gift",
+   "v": true
+  },
+  {
+   "name": "Max",
+   "blurb": "Get everything in Extra and Perks, plus worldwide travel and phone insurance, and UK & Europe breakdown cover.",
+   "price": "£19 a month",
+   "features": [
+    "Worldwide travel insurance",
+    "Phone insurance"
+   ],
+   "icon": "shield",
+   "v": true
+  },
+  {
+   "name": "Monzo Flex",
+   "blurb": "With 0% interest options that won't expire, and credit limits up to £10,000.",
+   "price": "",
+   "features": [
+    "0% interest options",
+    "Credit limits up to £10,000",
+    "Representative APR 29% (variable)"
+   ],
+   "icon": "credit-card",
+   "v": true
+  },
+  {
+   "name": "Savings and ISAs",
+   "blurb": "",
+   "price": "",
+   "features": [
+    "£500 minimum deposit"
+   ],
+   "icon": "piggy-bank",
+   "v": true
+  }
+ ],
+ "cards": [
+  {
+   "name": "Monzo debit card",
+   "network": "Mastercard",
+   "blurb": "You'll get our signature Hot Coral debit card, too.",
+   "fee": "Free",
+   "features": [],
+   "image": "/brandimg/monzo/card.webp",
+   "v": true
+  }
+ ],
+ "fees": [
+  {
+   "title": "Accounts and plans",
+   "items": [
+    {
+     "label": "Free current account",
+     "value": "Free",
+     "v": true
+    },
+    {
+     "label": "Extra",
+     "value": "£3 a month",
+     "note": "Aged 18+",
+     "v": true
+    },
+    {
+     "label": "Perks",
+     "value": "£9 a month",
+     "note": "Aged 18+",
+     "v": true
+    },
+    {
+     "label": "Max",
+     "value": "£19 a month",
+     "note": "3 months minimum, aged 18-69",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Cash",
+   "items": [
+    {
+     "label": "Cash deposits at a PayPoint or Post Office",
+     "value": "£1 per deposit",
+     "v": true
+    },
+    {
+     "label": "Fee-free withdrawals abroad on Free and Extra",
+     "value": "Up to £200 a month",
+     "v": true
+    },
+    {
+     "label": "Fee-free withdrawals abroad on Perks and Max",
+     "value": "Up to £600 a month",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Savings",
+   "items": [
+    {
+     "label": "Instant Access savings",
+     "value": "2.80% AER",
+     "note": "Variable, paid monthly",
+     "v": true
+    },
+    {
+     "label": "Instant Access savings on Extra",
+     "value": "3.15% AER",
+     "note": "Variable, paid monthly",
+     "v": true
+    },
+    {
+     "label": "Instant Access savings on Perks",
+     "value": "3.55% AER",
+     "note": "Variable, paid monthly",
+     "v": true
+    },
+    {
+     "label": "Instant Access savings on Max",
+     "value": "3.80% AER",
+     "note": "Variable, paid monthly",
+     "v": true
+    },
+    {
+     "label": "Select Access savings",
+     "value": "3.45% AER",
+     "note": "£500 minimum deposit",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Borrowing",
+   "items": [
+    {
+     "label": "Monzo Flex representative APR",
+     "value": "29% (variable)",
+     "v": true
+    },
+    {
+     "label": "Monzo Flex credit limit",
+     "value": "Up to £10,000",
+     "note": "Eligibility criteria apply",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "security": {
+  "title": "Security you can bank on",
+  "body": "We keep your money safe with industry-first fraud protection and 24/7 support. Eligible deposits are protected by the FSCS up to £120,000 per person.",
+  "points": [
+   {
+    "title": "Call status",
+    "body": "",
+    "icon": "phone"
+   },
+   {
+    "title": "Card freeze",
+    "body": "Instantly freeze your card in the app if it gets lost, stolen or you suspect fraud.",
+    "icon": "lock"
+   },
+   {
+    "title": "Biometric login",
+    "body": "Switch on face or fingerprint ID to unlock your app and authorise payments.",
+    "icon": "fingerprint"
+   },
+   {
+    "title": "Extra security controls",
+    "body": "",
+    "icon": "shield"
+   }
+  ]
+ },
+ "faq": [],
+ "stats": [
+  {
+   "label": "customers",
+   "value": "16 million"
+  },
+  {
+   "label": "FSCS protection per person",
+   "value": "£120,000"
+  },
+  {
+   "label": "to apply for an account",
+   "value": "10 minutes"
+  },
+  {
+   "label": "customer support",
+   "value": "24/7"
+  }
+ ],
+ "about": {
+  "title": "",
+  "body": "By solving your problems, treating you fairly and being totally transparent, we believe we can make banking better.",
+  "mission": "We're here to make money work for everyone"
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "plans, prices, savings rates, card terms, FSCS cover",
+    "url": "https://monzo.com/current-account/"
+   },
+   {
+    "what": "mission and company background",
+    "url": "https://monzo.com/about/"
+   },
+   {
+    "what": "logo",
+    "url": "https://images.ctfassets.net/ro61k101ee59/3UDH4KCS8yWzLZSpgCAIB/e2b8303100034431aaac8ba8213ae354/monzo-logo.svg"
+   },
+   {
+    "what": "card photos",
+    "url": "https://images.ctfassets.net/ro61k101ee59/1gemwJqJIKJLaGCyjWB4Fk/f84de96a473328b454dfa34bc6f173e4/blue-coral-card-overlay.avif"
+   },
+   {
+    "what": "brand colours",
+    "url": "https://monzo.com/"
+   }
+  ],
+  "missing": [
+   "app screenshots"
+  ]
+ },
+ "lang": "en-GB",
+ "nav": [
+  {
+   "label": "Personal account",
+   "go": "products"
+  },
+  {
+   "label": "Compare plans",
+   "go": "pricing"
+  },
+  {
+   "label": "Security at Monzo",
+   "go": "security"
+  },
+  {
+   "label": "Company",
+   "go": "company"
+  }
+ ],
+ "navCta": {
+  "label": "Open a free Monzo account",
+  "go": "products"
+ },
+ "footer": [
+  {
+   "title": "Products",
+   "links": [
+    {
+     "label": "Current accounts",
+     "go": "products"
+    },
+    {
+     "label": "Business accounts"
+    },
+    {
+     "label": "Savings",
+     "go": "pricing"
+    },
+    {
+     "label": "Credit cards"
+    }
+   ]
+  },
+  {
+   "title": "Company",
+   "links": [
+    {
+     "label": "Careers"
+    },
+    {
+     "label": "Press"
+    },
+    {
+     "label": "Blog"
+    },
+    {
+     "label": "Investor information"
+    }
+   ]
+  },
+  {
+   "title": "Using Monzo",
+   "links": [
+    {
+     "label": "Currency Converter"
+    },
+    {
+     "label": "Savings hub"
+    },
+    {
+     "label": "Personal loan calculator"
+    }
+   ]
+  },
+  {
+   "title": "Help and security",
+   "links": [
+    {
+     "label": "Help centre"
+    },
+    {
+     "label": "Security at Monzo",
+     "go": "security"
+    },
+    {
+     "label": "Fraud protection",
+     "go": "security"
+    },
+    {
+     "label": "FSCS information"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "kind": "products",
+   "title": "Make Monzo even more you",
+   "source": "monzo.com/current-account/",
+   "link": {
+    "label": "Compare plans",
+    "go": "pricing"
+   },
+   "count": 3
+  },
+  {
+   "kind": "text",
+   "title": "An award-winning bank account with built-in budgeting tools",
+   "source": "monzo.com/current-account/",
+   "sub": "Making budgeting feel like a breeze with tools to keep track of your everyday spending and monthly bills."
+  },
+  {
+   "kind": "security",
+   "title": "Security you can bank on",
+   "source": "monzo.com/current-account/",
+   "link": {
+    "label": "Security at Monzo",
+    "go": "security"
+   }
+  },
+  {
+   "kind": "stats",
+   "title": "16 million personal and business customers have changed the way they bank",
+   "source": "monzo.com/current-account/"
+  },
+  {
+   "kind": "text",
+   "title": "We're here to make money work for everyone",
+   "source": "monzo.com/about/",
+   "link": {
+    "label": "Company",
+    "go": "company"
+   },
+   "sub": "Now more than 16 million personal and business customers trust Monzo with their banking."
+  },
+  {
+   "kind": "cta",
+   "title": "Apply for an account in 10 minutes",
+   "source": "monzo.com/current-account/",
+   "link": {
+    "label": "Open a free Monzo account",
+    "go": "products"
+   },
+   "sub": "Download the Monzo app on iOS or Android and join more than 16 million personal and business customers who've changed the way they bank."
+  }
+ ],
+ "pages": {
+  "products": {
+   "title": "Current accounts that keep up",
+   "sub": ""
+  },
+  "pricing": {
+   "title": "Make Monzo even more you",
+   "sub": ""
+  },
+  "cards": {
+   "title": "Meet Flex, it's the best of Monzo in a credit card",
+   "sub": ""
+  },
+  "security": {
+   "title": "Security you can bank on",
+   "sub": ""
+  },
+  "company": {
+   "title": "We're building a bank, together",
+   "sub": ""
+  },
+  "help": {
+   "title": "",
+   "sub": ""
+  }
+ }
+}

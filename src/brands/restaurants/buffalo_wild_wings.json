@@ -1,0 +1,886 @@
+{
+ "id": "buffalo_wild_wings",
+ "domain": "restaurants",
+ "name": "Buffalo Wild Wings",
+ "country": "US",
+ "site": "https://www.buffalowildwings.com/",
+ "blurb": "Buffalo Wild Wings: sports-bar wings chain - traditional and boneless wings with 20+ sauces.",
+ "mode": "order",
+ "verified": "partial",
+ "note": "Menu sections, item names and prices come from the price capture at https://fastfoodmenuprices.com/buffalo-wild-wings-menu-prices/ (Buffalo Wild Wings Menu & Prices — fastfoodmenuprices.com), loaded 1 Dec 2026; prices are kept in the data only and vary by location. The official site does not publish a machine-readable price list.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6b6b6b",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#ffc600",
+  "accentFg": "#141414",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#fff6dd",
+  "heroInk": "#1a1a1a",
+  "radius": "10px",
+  "font": "sans",
+  "caps": true,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "BUFFALO WILD WINGS"
+ },
+ "hero": {
+  "headline": "Wings. Beer. Sports.",
+  "sub": "Traditional and boneless wings with 20+ sauces and rubs.",
+  "cta": "Order now",
+  "cta2": "Find a B-Dubs"
+ },
+ "categories": [
+  {
+   "title": "Deals",
+   "items": [
+    {
+     "name": "20 Boneless Wings + Fries",
+     "price": "$21.09",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Wing Group Bundles",
+   "items": [
+    {
+     "name": "15 Boneless + 15 Bone-In Wings & Fries",
+     "price": "$49.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "20 Boneless + 20 Bone-In Wings & Fries",
+     "price": "$56.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bone-In & Boneless Combo",
+     "price": "$31.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Poppin' Ranch",
+     "price": "$0.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Wings",
+   "items": [
+    {
+     "name": "Cauliflower Wings 6 Boneless Wings",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Crispy Chicken Dippers",
+   "items": [
+    {
+     "name": "Spicy Chicken Dippers",
+     "price": "$15.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Original Chicken Dippers",
+     "price": "$15.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Saucy Chicken Dippers",
+     "price": "$15.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Chicken Dippers",
+     "price": "$15.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Burgers",
+   "items": [
+    {
+     "name": "All-American Cheeseburger",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Southwestern Black Bean Burger",
+     "price": "$15.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon-Smashed Hatch Chile Burger",
+     "price": "$19.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Triple-Bacon Cheeseburger",
+     "price": "$19.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon Mac & Cheese Burger",
+     "price": "$19.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mushroom Swiss Burger",
+     "price": "$17.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Appetizers",
+   "items": [
+    {
+     "name": "Ultimate Sampler",
+     "price": "$21.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Potato Wedges",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "French Fries",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mozzarella Sticks",
+     "price": "$12.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Cheddar Cheese Curds",
+     "price": "$8.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Everything Pretzel Knots",
+     "price": "$12.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Fried Pickles",
+     "price": "$12.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hatch Queso",
+     "price": "$11.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ultimate Nachos",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buffalo Chicken Tots",
+     "price": "$16.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chips and Salsa",
+     "price": "$7.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chips & House-made Guacamole",
+     "price": "$11.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "King's Hawaiian® Cheeseburger Sliders",
+     "price": "$13.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buffalo Chicken Dip",
+     "price": "$12.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon Cheddar Jumbo Tots",
+     "price": "$12.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Beer-Battered Onion Rings",
+     "price": "$7.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tater Tots",
+     "price": "$5.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sides",
+   "items": [
+    {
+     "name": "Mac & Cheese",
+     "price": "$5.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carrots & Celery",
+     "price": "$1.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chile-Lime Slaw",
+     "price": "$5.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Side Salad",
+     "price": "$7.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Dips & Extras",
+   "items": [
+    {
+     "name": "Hatch Queso Dip",
+     "price": "$0.75",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Celery",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Salsa",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chili",
+     "price": "$0.65",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Pico de Gallo",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Carrots",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "House-made Guacamole",
+     "price": "$1.19",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "B-Dubs Dip",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ranch",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bleu Cheese",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Honey Mustard",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Southwestern Ranch",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Marinara",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caramel Sauce",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crema",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New Belgium Fat Tire® Beer Cheese",
+     "price": "$0.75",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Salads",
+   "items": [
+    {
+     "name": "Honey BBQ Chicken Salad",
+     "price": "$16.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chicken Caesar Salad",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Crispy Buffalo Chicken Salad",
+     "price": "$17.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Sandwiches & Wraps",
+   "items": [
+    {
+     "name": "Buffalo Ranch Chicken Wrap",
+     "price": "$14.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Chicken Wrap",
+     "price": "$14.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Street Tacos",
+     "price": "$14.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buffalo Ranch Chicken Sandwich",
+     "price": "$16.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Classic Chicken Sandwich",
+     "price": "$13.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kickin' Chicken Sandwich",
+     "price": "$17.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Beer Cheese Cheesesteak",
+     "price": "$17.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Beer Cheese Chicken Cheesesteak",
+     "price": "$16.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bacon Patty Melt",
+     "price": "$17.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Grilled Classic Chicken Sandwich",
+     "price": "$13.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Spicy Chicken Sandwich",
+     "price": "$13.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Saucy Chicken Sandwich",
+     "price": "$13.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Kids Menu",
+   "items": [
+    {
+     "name": "Kids Boneless Wings",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Bone-In Wings",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Cheeseburger",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Chicken Dippers",
+     "price": "$9.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Mac & Cheese",
+     "price": "$8.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Kids Grilled Cheese Sandwich",
+     "price": "$8.99",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Drinks",
+   "items": [
+    {
+     "name": "Bottled Drinks",
+     "price": "$2.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "20oz Fountain Drinks",
+     "price": "$4.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Strawberry Lemonade",
+     "price": "$4.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Limebubly™ Sparkling Water",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Red Bull®",
+     "price": "$5.79",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Desserts",
+   "items": [
+    {
+     "name": "Triple Chocolate Chip Cookie Skillet",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chocolate Fudge Cake",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Ghirardelli Chocolate Chunk Brownie",
+     "price": "$3.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "New York-Style Cheesecake",
+     "price": "$7.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Triple Chocolate Chip Cookie",
+     "price": "$2.49",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Side Sauces",
+   "items": [
+    {
+     "name": "Spicy Garlic",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Parmesan Garlic",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mango Habanero™",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Medium",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Asian Zing®",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Honey BBQ",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Mild",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Hot",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Blazin'® Knockout",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Caribbean Jerk",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Sweet BBQ",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Wild®",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemon Pepper",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Teriyaki",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Lemon Pepper (Dry Seasoning)",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Original Buffalo",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Salt & Vinegar (Dry Seasoning)",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Jammin Jalapeño",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Thai Curry",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chipotle BBQ (Dry Seasoning)",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Desert Heat® (Dry Seasoning)",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buffalo (Dry Seasoning)",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Buffalo Ranch",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Golden Fire",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Honey Garlic",
+     "price": "$0.60",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Limited Time Only",
+   "items": [
+    {
+     "name": "Around the World Sampler",
+     "price": "$24.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Around the World Original Dipper Bundle",
+     "price": "$23.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Around the World Spicy Dipper Bundle",
+     "price": "$23.49",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Around the World Dip Flight",
+     "price": "$3.99",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "6 Buffalo Ranch Bone-In Wings",
+     "price": "$12.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "6 Buffalo Ranch Boneless Wings",
+     "price": "$11.69",
+     "desc": "",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Match Day",
+   "items": [
+    {
+     "name": "Boneless Wings",
+     "price": "$11.69",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Bone-In Wings",
+     "price": "$12.79",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Tater Trio",
+     "price": "$14.29",
+     "desc": "",
+     "v": true
+    },
+    {
+     "name": "Chips & Dip Trio",
+     "price": "$15.29",
+     "desc": "",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "name": "US locations",
+   "address": "Sports bars across the US",
+   "hours": "See buffalowildwings.com for local hours"
+  }
+ ],
+ "about": {
+  "title": "Our story",
+  "body": "Buffalo Wild Wings is an American sports-bar chain built around chicken wings, sauces and game-day viewing."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "wing sizes, prices and sauce list (Nov 2026)",
+    "url": "https://menusprices.us/buffalo-wild-wings-menu/"
+   },
+   {
+    "what": "accent colour (site CSS)",
+    "url": "https://www.buffalowildwings.com/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/buffalo-wild-wings-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/buffalo-wild-wings-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/buffalo-wild-wings-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/buffalo-wild-wings-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/buffalo-wild-wings-menu-prices/"
+   },
+   {
+    "what": "menu items and prices (capture date in page title)",
+    "url": "https://fastfoodmenuprices.com/buffalo-wild-wings-menu-prices/"
+   }
+  ],
+  "missing": [
+   "logo",
+   "product photos",
+   "full location list",
+   "hero photo"
+  ]
+ }
+}

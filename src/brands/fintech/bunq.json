@@ -1,0 +1,439 @@
+{
+ "id": "bunq",
+ "family": "fintech",
+ "kind": "bank",
+ "name": "bunq",
+ "country": "NL",
+ "site": "https://www.bunq.com",
+ "blurb": "bunq",
+ "verified": "partial",
+ "note": "Copy read from bunq.com home, personal plans, personal cards, security and about pages.",
+ "theme": {
+  "bg": "#0e0e12",
+  "ink": "#f2f2f5",
+  "mute": "#a5a5aa",
+  "line": "#2c2c33",
+  "card": "#17171d",
+  "accent": "#8fd3ff",
+  "accentFg": "#0e0e12",
+  "navBg": "#0e0e12",
+  "navInk": "#f2f2f5",
+  "heroBg": "#0e0e12",
+  "heroInk": "#f2f2f5",
+  "cardArt": [
+   "#17171d",
+   "#2c2c33"
+  ],
+  "radius": "20px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "lang": "en",
+ "nav": [
+  {
+   "label": "Personal Banking",
+   "go": "products"
+  },
+  {
+   "label": "Personal Cards",
+   "go": "cards"
+  },
+  {
+   "label": "Personal Plans",
+   "go": "pricing"
+  },
+  {
+   "label": "Security",
+   "go": "security"
+  },
+  {
+   "label": "Meet bunq",
+   "go": "company"
+  }
+ ],
+ "navCta": {
+  "label": "Sign up",
+  "go": "products"
+ },
+ "footer": [
+  {
+   "title": "Personal",
+   "links": [
+    {
+     "label": "Personal Banking",
+     "go": "products"
+    },
+    {
+     "label": "Personal Plans",
+     "go": "pricing"
+    },
+    {
+     "label": "Personal Reviews"
+    },
+    {
+     "label": "Personal Comparisons"
+    },
+    {
+     "label": "Personal Cards",
+     "go": "cards"
+    }
+   ]
+  },
+  {
+   "title": "Business",
+   "links": [
+    {
+     "label": "Business Banking"
+    },
+    {
+     "label": "Business Plans"
+    },
+    {
+     "label": "Business Reviews"
+    },
+    {
+     "label": "Business Comparisons"
+    },
+    {
+     "label": "Business Cards"
+    }
+   ]
+  },
+  {
+   "title": "Discover",
+   "links": [
+    {
+     "label": "Blog"
+    },
+    {
+     "label": "Glossary"
+    },
+    {
+     "label": "Updates"
+    },
+    {
+     "label": "Mortgages"
+    },
+    {
+     "label": "tricount"
+    }
+   ]
+  },
+  {
+   "title": "About",
+   "links": [
+    {
+     "label": "Meet bunq",
+     "go": "company"
+    },
+    {
+     "label": "Transparency"
+    },
+    {
+     "label": "Security",
+     "go": "security"
+    },
+    {
+     "label": "Sustainability"
+    },
+    {
+     "label": "Press"
+    },
+    {
+     "label": "Careers"
+    }
+   ]
+  },
+  {
+   "title": "Legal",
+   "links": [
+    {
+     "label": "Imprint"
+    },
+    {
+     "label": "Website Terms"
+    },
+    {
+     "label": "Privacy"
+    },
+    {
+     "label": "Cookies"
+    },
+    {
+     "label": "Accessibility"
+    },
+    {
+     "label": "Complaints"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "kind": "cards",
+   "title": "A card for every way you pay",
+   "style": "feature",
+   "source": "bunq.com/en/personal/cards"
+  },
+  {
+   "kind": "security",
+   "title": "Built to stop fraud before it reaches you",
+   "style": "split",
+   "source": "bunq.com/en/security"
+  },
+  {
+   "kind": "products",
+   "title": "Compare bunq plans",
+   "sub": "Start for free, or pick a plan from €3.99 a month. Switch anytime in the app.",
+   "link": {
+    "label": "Personal Plans",
+    "go": "pricing"
+   },
+   "count": 4,
+   "source": "bunq.com/en/personal/plans"
+  },
+  {
+   "kind": "stats",
+   "title": "Trusted by 22+ million people on bunq platforms",
+   "style": "cards",
+   "source": "bunq.com/"
+  },
+  {
+   "kind": "cta",
+   "title": "Open your Bank Account in 5 minutes",
+   "link": {
+    "label": "Sign up",
+    "go": "products"
+   },
+   "source": "bunq.com/"
+  }
+ ],
+ "pages": {
+  "products": {
+   "title": "Compare bunq plans",
+   "sub": "Start for free, or pick a plan from €3.99 a month. Switch anytime in the app."
+  },
+  "pricing": {
+   "title": "What each plan gets you",
+   "sub": "Each plan includes up to 3.11%* interest on your savings, Digital Cards, and multiple Bank Accounts."
+  },
+  "cards": {
+   "title": "A card for every way you pay",
+   "sub": "Get a free Digital Card in 5 minutes. Add a Physical or Metal Card when you want one. Pay anywhere Mastercard is accepted."
+  },
+  "security": {
+   "title": "Built to keep your money yours",
+   "sub": "A full European banking license, help around the clock, and technology working quietly in the background. So your money stays where it belongs: with you."
+  },
+  "company": {
+   "title": "We're the bank of The Free",
+   "sub": "Built to break through banking and put you in control."
+  },
+  "help": {
+   "title": "",
+   "sub": ""
+  }
+ },
+ "logo": {
+  "text": "bunq",
+  "image": "/brandlogos/bunq.png"
+ },
+ "hero": {
+  "headline": "bank of The Free",
+  "sub": "A fully licensed European bank in one app. Open a Personal or Business Account in 5 minutes with no paperwork or branch visits.",
+  "cta": {
+   "label": "Sign up",
+   "go": "products"
+  },
+  "cta2": {
+   "label": "Personal Plans",
+   "go": "pricing"
+  },
+  "image": "/brandimg/bunq/hero.webp",
+  "shape": "imageLeft"
+ },
+ "products": [
+  {
+   "name": "bunq Free",
+   "price": "€0.00 per month",
+   "blurb": "Everything you need to get started.",
+   "features": [
+    "Open your account in minutes",
+    "Start earning on your savings today"
+   ],
+   "v": true
+  },
+  {
+   "name": "bunq Core",
+   "price": "€3.99 per month",
+   "blurb": "The bank account for everyday use.",
+   "features": [
+    "Pay anywhere with a Physical Card",
+    "Spend abroad with no extra FX fees"
+   ],
+   "v": true
+  },
+  {
+   "name": "bunq Pro",
+   "price": "€9.99 per month",
+   "blurb": "More ways to save, budget, and travel.",
+   "features": [
+    "Organize your money across 25 Bank Accounts",
+    "Pay 20% less on stock trades"
+   ],
+   "v": true
+  },
+  {
+   "name": "bunq Elite",
+   "price": "€18.99 per month",
+   "blurb": "Premium banking for your international life.",
+   "features": [
+    "Travel insured, worldwide",
+    "8GB of global eSIM data",
+    "Half-price trading"
+   ],
+   "v": true
+  }
+ ],
+ "cards": [
+  {
+   "name": "Digital Card",
+   "network": "Mastercard",
+   "blurb": "Get a free Digital Card the moment you sign up. Add it instantly to Apple Pay or Google Pay and start using it right away.",
+   "fee": "",
+   "features": [
+    "A digital version from day one"
+   ],
+   "image": "/brandimg/bunq/card.webp",
+   "v": true
+  },
+  {
+   "name": "Physical Card",
+   "network": "Mastercard",
+   "blurb": "Pay in stores and at the ATM. Included from bunq Core, as a Debit Card or a Credit Card.",
+   "fee": "",
+   "features": [
+    "Add your Card to your digital wallet and leave the plastic at home."
+   ],
+   "image": "/brandimg/bunq/card2.webp",
+   "v": true
+  }
+ ],
+ "fees": [
+  {
+   "title": "bunq plans",
+   "items": [
+    {
+     "label": "bunq Free",
+     "value": "€0.00 per month",
+     "v": true
+    },
+    {
+     "label": "bunq Core",
+     "value": "€3.99 per month",
+     "v": true
+    },
+    {
+     "label": "bunq Pro",
+     "value": "€9.99 per month",
+     "v": true
+    },
+    {
+     "label": "bunq Elite",
+     "value": "€18.99 per month",
+     "v": true
+    },
+    {
+     "label": "Metal Card",
+     "value": "€99",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "security": {
+  "title": "Built to keep your money yours",
+  "points": [
+   {
+    "title": "Finn",
+    "body": "Finn is here 24/7, wherever you are. Need a second set of eyes? Our guides step in.",
+    "icon": "shield"
+   },
+   {
+    "title": "Safety Shield",
+    "body": "Get 24 hours to review any payment that looks unusual—before it goes through",
+    "icon": "shield"
+   },
+   {
+    "title": "IBAN Name Check",
+    "body": "Know your money's going to the right person. We match the recipient's name to their account before any transfer leaves.",
+    "icon": "shield"
+   },
+   {
+    "title": "Control",
+    "body": "Something feel off? Freeze your card or your whole account in under a minute, right from the app—and unfreeze just as fast when you're sure.",
+    "icon": "shield"
+   }
+  ]
+ },
+ "faq": [],
+ "stats": [
+  {
+   "value": "22+ million",
+   "label": "people on bunq platforms"
+  },
+  {
+   "value": "€100,000",
+   "label": "protected"
+  },
+  {
+   "value": "1",
+   "label": "trusted app"
+  },
+  {
+   "value": "24/7",
+   "label": "Online Support"
+  }
+ ],
+ "about": {
+  "title": "Break through banking",
+  "body": "In 2012, founder Ali Niknam set out to build banking that puts you first. When the bunq app launched in 2015, the bank of The Free was born. We've been challenging the status quo ever since.",
+  "mission": "We help go-getters skip the money admin and stay in control, wherever you are. A decade in, we're Europe's second-largest neobank, trusted by 22+ million users."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "home",
+    "url": "https://www.bunq.com/en"
+   },
+   {
+    "what": "plans",
+    "url": "https://www.bunq.com/en/personal/plans"
+   },
+   {
+    "what": "cards",
+    "url": "https://www.bunq.com/en/personal/cards"
+   },
+   {
+    "what": "security",
+    "url": "https://www.bunq.com/en/security"
+   },
+   {
+    "what": "about",
+    "url": "https://www.bunq.com/en/about"
+   },
+   {
+    "what": "logo",
+    "url": "https://static.bunq.com/website/brand/bunq-icon-squircle-white-on-rainbow.png"
+   },
+   {
+    "what": "images",
+    "url": "https://www.bunq.com/en"
+   }
+  ],
+  "missing": [
+   "app screenshots"
+  ]
+ }
+}

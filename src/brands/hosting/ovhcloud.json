@@ -1,0 +1,336 @@
+{
+ "id": "ovhcloud",
+ "domain": "hosting",
+ "name": "OVHcloud",
+ "country": "France",
+ "site": "https://www.ovhcloud.com/en/vps/",
+ "blurb": "Virtual private servers with NVMe storage, daily backup and unlimited traffic.",
+ "verified": "partial",
+ "note": "Prices in USD per month as listed on ovhcloud.com/en/vps 2026-12-01 (From prices). VPS-1 to VPS-4 are the 2027 range.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#00185e",
+  "mute": "#4d5592",
+  "line": "#cccccc",
+  "card": "#f5feff",
+  "accent": "#0050d7",
+  "accentFg": "#ffffff",
+  "navBg": "#000e9c",
+  "navInk": "#ffffff",
+  "heroBg": "#000e9c",
+  "heroInk": "#ffffff",
+  "radius": "8px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split",
+  "fontFamily": "Source Sans Pro",
+  "headFont": "Source Sans Pro",
+  "headWeight": "700"
+ },
+ "logo": {
+  "text": "OVHcloud",
+  "image": "/brandlogos/ovhcloud.svg"
+ },
+ "nav": [
+  {
+   "label": "Our prices",
+   "go": "dept-0"
+  },
+  {
+   "label": "Services and options",
+   "go": "dept-1"
+  },
+  {
+   "label": "Use cases",
+   "go": "dept-2"
+  },
+  {
+   "label": "Support",
+   "go": "support"
+  }
+ ],
+ "hero": {
+  "headline": "Virtual Private Servers (VPS)",
+  "sub": "A simple, powerful cloud platform tailored to your needs",
+  "cta": "Choose a VPS",
+  "ctaGo": "dept-0"
+ },
+ "departments": [
+  {
+   "title": "VPS",
+   "items": [
+    {
+     "name": "VPS-1",
+     "price": "$4.54",
+     "desc": "VPS 2027",
+     "v": true,
+     "per": "/month, from",
+     "specs": [
+      {
+       "k": "vCores",
+       "v": "2 vCores"
+      },
+      {
+       "k": "RAM",
+       "v": "4 GB"
+      },
+      {
+       "k": "Storage",
+       "v": "40 GB SSD NVMe"
+      },
+      {
+       "k": "Public bandwidth",
+       "v": "500 Mbps"
+      }
+     ],
+     "features": [
+      "2 vCores",
+      "4 GB RAM",
+      "40 GB SSD NVMe",
+      "Daily backup of the previous 24 hours",
+      "Unlimited traffic",
+      "500 Mbps public bandwidth"
+     ],
+     "cta": "Configure"
+    },
+    {
+     "name": "VPS-2",
+     "price": "$8.50",
+     "desc": "VPS 2027",
+     "v": true,
+     "per": "/month, from",
+     "specs": [
+      {
+       "k": "vCores",
+       "v": "4 vCores"
+      },
+      {
+       "k": "RAM",
+       "v": "8 GB"
+      },
+      {
+       "k": "Storage",
+       "v": "75 GB SSD NVMe"
+      },
+      {
+       "k": "Public bandwidth",
+       "v": "1 Gbps"
+      }
+     ],
+     "features": [
+      "4 vCores",
+      "8 GB RAM",
+      "75 GB SSD NVMe",
+      "Daily backup of the previous 24 hours",
+      "Unlimited traffic",
+      "1 Gbps public bandwidth"
+     ],
+     "cta": "Configure"
+    },
+    {
+     "name": "VPS-3",
+     "price": "$12.32",
+     "desc": "VPS 2027",
+     "v": true,
+     "per": "/month, from",
+     "specs": [
+      {
+       "k": "vCores",
+       "v": "6 vCores"
+      },
+      {
+       "k": "RAM",
+       "v": "12 GB"
+      },
+      {
+       "k": "Storage",
+       "v": "100 GB SSD NVMe"
+      },
+      {
+       "k": "Public bandwidth",
+       "v": "2 Gbps"
+      }
+     ],
+     "features": [
+      "6 vCores",
+      "12 GB RAM",
+      "100 GB SSD NVMe",
+      "Daily backup of the previous 24 hours",
+      "Unlimited traffic",
+      "2 Gbps public bandwidth"
+     ],
+     "cta": "Configure"
+    },
+    {
+     "name": "VPS-4",
+     "price": "$23.37",
+     "desc": "VPS 2027",
+     "v": true,
+     "per": "/month, from",
+     "specs": [
+      {
+       "k": "vCores",
+       "v": "8 vCores"
+      },
+      {
+       "k": "RAM",
+       "v": "24 GB"
+      },
+      {
+       "k": "Storage",
+       "v": "200 GB SSD NVMe"
+      },
+      {
+       "k": "Public bandwidth",
+       "v": "3 Gbps"
+      }
+     ],
+     "features": [
+      "8 vCores",
+      "24 GB RAM",
+      "200 GB SSD NVMe",
+      "Daily backup of the previous 24 hours",
+      "Unlimited traffic",
+      "3 Gbps public bandwidth"
+     ],
+     "cta": "Configure"
+    }
+   ],
+   "blurb": "Choose the configuration that fits your needs – web hosting, gaming, VPN, development and more."
+  },
+  {
+   "title": "Options",
+   "items": [
+    {
+     "name": "Standard automatic backup",
+     "price": "",
+     "desc": "Effortlessly protect your data every day. Daily backups are a free feature of your VPS. Included.",
+     "v": false,
+     "features": [
+      "Included"
+     ]
+    },
+    {
+     "name": "Premium automatic backup",
+     "price": "$1.40",
+     "desc": "Your custom backup, with a rolling 7-day restore.",
+     "v": true,
+     "per": "/month, from",
+     "features": [
+      "Rolling 7-day restore",
+      "Secure external storage"
+     ]
+    },
+    {
+     "name": "Snapshots",
+     "price": "$0.40",
+     "desc": "Easily back up and restore your data at any time.",
+     "v": true,
+     "per": "/month, from"
+    },
+    {
+     "name": "1-click scaling",
+     "price": "",
+     "desc": "Get more VPS resources instantly, with no service disruption or data migration. This keeps your configuration aligned with your project’s changing needs. Included.",
+     "v": false,
+     "features": [
+      "Included"
+     ]
+    }
+   ],
+   "blurb": "Our services and options included with your VPS"
+  },
+  {
+   "title": "Use cases",
+   "items": [
+    {
+     "name": "Web hosting",
+     "price": "",
+     "desc": "Host your websites on a flexible, high-powered VPS, with dedicated resources and high availability to deliver fast load times and a smooth user experience.",
+     "v": false
+    },
+    {
+     "name": "Software hosting",
+     "price": "",
+     "desc": "Deploy your applications on a secure, scalable VPS, with configurations tailored to your business development and usage.",
+     "v": false
+    },
+    {
+     "name": "Database hosting",
+     "price": "",
+     "desc": "Store and manage your databases on our fast and reliable VPS, designed to scale and adapt to the most demanding workloads.",
+     "v": false
+    },
+    {
+     "name": "Hosting a WordPress multisite platform",
+     "price": "",
+     "desc": "Build and manage your multisite platform in the cloud, at the very best price.",
+     "v": false
+    },
+    {
+     "name": "Game hosting",
+     "price": "",
+     "desc": "Host your online games on a scalable, secure VPS. It’s the perfect solution for creating private servers for Minecraft, Counter-Strike, DayZ, and many other titles.",
+     "v": false
+    },
+    {
+     "name": "Test server deployment",
+     "price": "",
+     "desc": "In just a few seconds, create a dynamic virtual sandbox to accelerate your workflow from concept to production.",
+     "v": false
+    },
+    {
+     "name": "Hosting trading applications",
+     "price": "",
+     "desc": "Run your Forex trading strategies on a high-performing and stable VPS built to handle market demands.",
+     "v": false
+    }
+   ],
+   "blurb": "Use cases"
+  }
+ ],
+ "about": {
+  "title": "About OVHcloud",
+  "body": "New VPS range: the essentials included, with added peace of mind. Our new range is designed to focus on the essentials: configurations calibrated for your actual usage, automatic daily backup included to protect your data, and NVMe-level performance."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "VPS plans, options, use cases, copy (prices shown in $ on the World site)",
+    "url": "https://www.ovhcloud.com/en/vps/"
+   },
+   {
+    "what": "Logo: symbol ocmscloud_logo from the site's own logo sprite, paths unmodified, white as drawn on the header",
+    "url": "https://www.ovhcloud.com/7af16cdb/contrib/ovh_theme_patternlab/images/logos/OVHcloud_logo.svg"
+   },
+   {
+    "what": "Computed styles read in headless Chrome 2026-12-01: headings #00185e, links and buttons #0050d7 text #ffffff radius 8px, hero #000e9c, muted #4d5592, border #cccccc, light panel #f5feff / #f2f2f2; Source Sans Pro 400/600/700; header labels Home, Dedicated servers, VPS, Storage & Backup, Network, Security & Identity, Support, Contact Sales",
+    "url": "https://www.ovhcloud.com/en/vps/"
+   },
+   {
+    "what": "Font files Source Sans Pro latin 400/600/700 copied unmodified to public/brandfonts/ovhcloud with the OFL text",
+    "url": "https://www.ovhcloud.com/7af16cdb/contrib/ovh_theme_patternlab/dist/fonts/source-sans-pro/"
+   }
+  ],
+  "missing": [
+   "only the VPS page is built; Dedicated servers, Storage & Backup, Network, Security & Identity and the Public Cloud menus are not",
+   "the live header has the logo on a transparent bar over the dark hero; here the bar is the hero colour #000e9c",
+   "FAQ answers on the site load on click and could not be read; the two Q&As use the page's own sentences about daily backup and 1-click scaling",
+   "prices are the USD amounts the World site shows today",
+   "no photo: the only images on the VPS page available to the generator are small illustrations (400x400 and 314x259, under the 720px minimum), so no hero or department image is used"
+  ]
+ },
+ "support": {
+  "title": "Support",
+  "faq": [
+   {
+    "q": "Is automatic backup included with my VPS?",
+    "a": "Daily backups are a free feature of your VPS."
+   },
+   {
+    "q": "Can I easily upgrade my VPS to a higher or downgrade to a lower configuration?",
+    "a": "1-click scaling: get more VPS resources instantly, with no service disruption or data migration. This keeps your configuration aligned with your project’s changing needs."
+   }
+  ]
+ }
+}

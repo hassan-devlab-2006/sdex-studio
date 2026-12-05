@@ -1,0 +1,367 @@
+{
+  "id": "franco_manca",
+  "domain": "restaurants",
+  "name": "Franco Manca",
+  "country": "GB",
+  "site": "https://www.francomanca.co.uk/",
+  "blurb": "Franco Manca: sourdough pizza, small plates and Italian desserts.",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names, descriptions and photos come from the official menu at francomanca.co.uk/menu, loaded 1 Dec 2026. The page lists calories, not prices. Gate pass: hero replaced with the site's Four Cheese Fonduta photo (1536x864), distinct from every item photo. Nav, font contract and real homepage headlines added.",
+  "theme": {
+    "bg": "#f8f4f2",
+    "ink": "#232323",
+    "mute": "#5a5c5e",
+    "line": "#e3dddd",
+    "card": "#ffffff",
+    "accent": "#e02b28",
+    "accentFg": "#ffffff",
+    "navBg": "#e02b28",
+    "navInk": "#f8f4f2",
+    "heroBg": "#f3efe7",
+    "heroInk": "#232323",
+    "radius": "20px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "AHAMONO, 'Space Mono', monospace",
+    "headFont": "MapleWebMedium, 'Space Mono', monospace",
+    "headWeight": "500"
+  },
+  "logo": {
+    "text": "Franco Manca",
+    "image": "/brandlogos/franco_manca.svg"
+  },
+  "hero": {
+    "headline": "Sourdough pizza. As it should be.",
+    "sub": "Straight from a Napoli trattoria — via Brixton.",
+    "cta": "See the menu",
+    "cta2": "Find a restaurant",
+    "image": "/brandimg/franco_manca/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "Pre-pizza",
+      "items": [
+        {
+          "name": "Mixed Olives",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/franco_manca/000.webp",
+          "v": false
+        },
+        {
+          "name": "Tarallini",
+          "price": "",
+          "desc": "Crunchy Italian snacks",
+          "image": "/brandimg/franco_manca/001.webp",
+          "v": false
+        },
+        {
+          "name": "Smoked Almonds",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/franco_manca/002.webp",
+          "v": false
+        },
+        {
+          "name": "Nibbles Trio",
+          "price": "",
+          "desc": "Olives, tarallini & almonds",
+          "image": "/brandimg/franco_manca/003.webp",
+          "v": false
+        },
+        {
+          "name": "Antipasti Platter",
+          "price": "",
+          "desc": "Butternut squash, cherry tomatoes, marinated roasted peppers, grilled artichoke, Kalamata olives, rocket, Franco's grana, balsamic glaze, basil, sourdough bread",
+          "image": "/brandimg/franco_manca/004.webp",
+          "v": false
+        },
+        {
+          "name": "Charcuterie Platter",
+          "price": "",
+          "desc": "Italian cured meats, baby plum tomatoes, marinated roasted peppers, Kalamata olives, rocket, Franco’s Grana, balsamic glaze, sourdough bread",
+          "image": "/brandimg/franco_manca/005.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Bites",
+      "items": [
+        {
+          "name": "Sourdough Pizza Bread",
+          "price": "",
+          "desc": "w/ salt & rosemary",
+          "image": "/brandimg/franco_manca/006.webp",
+          "v": false
+        },
+        {
+          "name": "Garlic bread",
+          "price": "",
+          "desc": "w/ a light tomato base & mozzarella",
+          "image": "/brandimg/franco_manca/007.webp",
+          "v": false
+        },
+        {
+          "name": "Goat's Cheese Bread",
+          "price": "",
+          "desc": "w/ caramelised red onion, mozzarella",
+          "image": "/brandimg/franco_manca/008.webp",
+          "v": false
+        },
+        {
+          "name": "Bruschetta Marinara",
+          "price": "",
+          "desc": "w/ vine tomatoes, Kalamata olives, capers, garlic, oregano, rocket, basil",
+          "image": "/brandimg/franco_manca/010.webp",
+          "v": false
+        },
+        {
+          "name": "Bruschetta Speck & Whipped Goat's Cheese",
+          "price": "",
+          "desc": "w/ rocket, hot honey, sourdough bread",
+          "image": "/brandimg/franco_manca/011.webp",
+          "v": false
+        },
+        {
+          "name": "Oven-baked Tuscan Sausage",
+          "price": "",
+          "desc": "Friarielli (Neapolitan brocolli) cream, mozzerella, Franco's grana, crispy pancetta, chilli flakes",
+          "image": "/brandimg/franco_manca/012.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Sourdough Pizza",
+      "items": [
+        {
+          "name": "MARINARA",
+          "price": "",
+          "desc": "100% Italian tomato, garlic, basil & oregano",
+          "image": "/brandimg/franco_manca/014.webp",
+          "v": false
+        },
+        {
+          "name": "MARGHERITA",
+          "price": "",
+          "desc": "100% Italian tomato, mozzarella & basil\n\nChoose buffalo mozzarella instead [268kcal]",
+          "image": "/brandimg/franco_manca/015.webp",
+          "v": false
+        },
+        {
+          "name": "FRANCO'S OG MARGHERITA",
+          "price": "",
+          "desc": "100% Italian tomato, buffalo mozzarella, red Piennolo tomato from Vesuvio D.O.P. with extra virgin olive oil & basil",
+          "image": "/brandimg/franco_manca/016.webp",
+          "v": false
+        },
+        {
+          "name": "PROSCIUTTO & FUNGHI",
+          "price": "",
+          "desc": "Roasted cured ham, ricotta, mozzarella, 100% Italian tomato & wild mushrooms (white base)",
+          "image": "/brandimg/franco_manca/017.webp",
+          "v": false
+        },
+        {
+          "name": "NAPOLI",
+          "price": "",
+          "desc": "Cantabrian anchovies, 100% Italian tomato, mozzarella, Kalamata black olives, capers, garlic & oregano",
+          "image": "/brandimg/franco_manca/018.webp",
+          "v": false
+        },
+        {
+          "name": "CHORIZO",
+          "price": "",
+          "desc": "Cured Iberico chorizo (dry & semi-dry), 100% Italian tomato & mozzarella\n\n*Please note our chorizo contains lactose.",
+          "image": "/brandimg/franco_manca/019.webp",
+          "v": false
+        },
+        {
+          "name": "SPICY SALAMI",
+          "price": "",
+          "desc": "Smoked spicy salami, 100% Italian tomato, mozzarella, caramelised red onions, basil",
+          "image": "/brandimg/franco_manca/020.webp",
+          "v": false
+        },
+        {
+          "name": "MEZZALUNA",
+          "price": "",
+          "desc": "Part pizza w/ Ventricina salami, \"ciccioli\" (slow-cooked pork), 100% Italian tomato, mozzarella, ricotta, basil. Part calzone filled w/ ricotta, spinach & Franco’s Grana",
+          "image": "/brandimg/franco_manca/021.webp",
+          "v": false
+        },
+        {
+          "name": "TRE PORCELLINI",
+          "price": "",
+          "desc": "Yellow tomato base, mozzarella, Tuscan sausage, crispy pancetta, hot honey & 'nduja sauce, basil, chilli threads",
+          "image": "/brandimg/franco_manca/022.webp",
+          "v": false
+        },
+        {
+          "name": "TRUFFLE & BURRATA",
+          "price": "",
+          "desc": "Wild mushrooms, truffle pesto base, mozzarella, burrata, truffle oil & basil",
+          "image": "/brandimg/franco_manca/023.webp",
+          "v": false
+        },
+        {
+          "name": "POTATO AND GORGONZOLA",
+          "price": "",
+          "desc": "Mozzarella, a touch of 100% Italian tomato, gorgonzola, baked potatoes, semi dried tomato pesto, basil",
+          "image": "/brandimg/franco_manca/024.webp",
+          "v": false
+        },
+        {
+          "name": "RAGÙ GENOVESE",
+          "price": "",
+          "desc": "Ragù slow-cooked beef ragù (H), a touch of 100% Italian tomato, mozzarella, basil infused grana, crispy grana",
+          "image": "/brandimg/franco_manca/025.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Salads",
+      "items": [
+        {
+          "name": "MEDITERRANEAN CHICKEN SALAD",
+          "price": "",
+          "desc": "Marinated chicken, mixed grains, roasted butternut squash, caramelised red onions, cherry tomatoes, spinach, rocket, Franco's dressing",
+          "image": "/brandimg/franco_manca/026.webp",
+          "v": false
+        },
+        {
+          "name": "MEDITERRANEAN ARTICHOKE SALAD",
+          "price": "",
+          "desc": "Roasted artichoke, mixed grains, roasted butternut squash, caramelised red onions, cherry tomatoes, spinach, rocket, Franco's dressing",
+          "image": "/brandimg/franco_manca/027.webp",
+          "v": false
+        },
+        {
+          "name": "CAPRESE SALAD",
+          "price": "",
+          "desc": "Burrata, cherry and semi-dried tomatoes, rocket, toasted pine kernels & balsamic glaze w/ charred sourdough",
+          "image": "/brandimg/franco_manca/028.webp",
+          "v": false
+        },
+        {
+          "name": "YELLOWFIN TUNA",
+          "price": "",
+          "desc": "Kalamata olives, capers, cherry & semi-dried tomatoes, marinated mixed peppers, spinach, rocket, Franco's dressing",
+          "image": "/brandimg/franco_manca/029.webp",
+          "v": false
+        },
+        {
+          "name": "FRANCO’S",
+          "price": "",
+          "desc": "Kalamata olives, baby plum tomatoes, cucumber, rocket, spinach, citrus dressing",
+          "image": "/brandimg/franco_manca/031.webp",
+          "v": false
+        },
+        {
+          "name": "BAKED POTATOES",
+          "price": "",
+          "desc": "w/ rosemary, truffle oil, Franco's grana",
+          "image": "/brandimg/franco_manca/032.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "Post-pizza",
+      "items": [
+        {
+          "name": "Affogato",
+          "price": "",
+          "desc": "Madagascan vanilla ice cream with an espresso shot",
+          "image": "/brandimg/franco_manca/033.webp",
+          "v": false
+        },
+        {
+          "name": "Cheesecake",
+          "price": "",
+          "desc": "w/ Amarena cherries",
+          "image": "/brandimg/franco_manca/034.webp",
+          "v": false
+        },
+        {
+          "name": "Chocolate Mousse Cake",
+          "price": "",
+          "desc": "",
+          "image": "/brandimg/franco_manca/035.webp",
+          "v": false
+        },
+        {
+          "name": "Cannolo",
+          "price": "",
+          "desc": "w/ ricotta & dark chocolate drops, pistachio crumbs, icing sugar",
+          "image": "/brandimg/franco_manca/037.webp",
+          "v": false
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "name": "Franco Manca",
+      "address": "Restaurants across the UK",
+      "hours": "Hours vary by restaurant"
+    }
+  ],
+  "about": {
+    "title": "Our story",
+    "body": "Franco Manca makes sourdough pizza with a slow-proved base, alongside small plates, desserts and drinks."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "menu names, descriptions, photos",
+        "url": "https://www.francomanca.co.uk/menu"
+      },
+      {
+        "what": "logo and colours",
+        "url": "https://www.francomanca.co.uk/"
+      },
+      {
+        "what": "hero photo (Four Cheese Fonduta, menu page)",
+        "url": "https://www.francomanca.co.uk/menu/"
+      },
+      {
+        "what": "hero headline/sub (homepage copy)",
+        "url": "https://www.francomanca.co.uk/"
+      }
+    ],
+    "missing": [
+      "AHAMONO Regular, MapleWebMedium and 'Franco Manca' webfonts (commercial, site-licensed; not redistributable). Space Mono (OFL) shipped in brandfonts as the open monospace fallback; brand faces named first in the stacks."
+    ]
+  },
+  "nav": [
+    {
+      "label": "Pizzerias",
+      "go": "https://www.francomanca.co.uk/pizzerias/"
+    },
+    {
+      "label": "Menu",
+      "go": "https://www.francomanca.co.uk/menu/"
+    },
+    {
+      "label": "Christmas",
+      "go": "https://www.francomanca.co.uk/christmas/"
+    },
+    {
+      "label": "Loyalty",
+      "go": "https://www.francomanca.co.uk/loyalty-rewards/"
+    },
+    {
+      "label": "Gift Cards",
+      "go": "https://www.francomanca.co.uk/gift-cards-t-shirts/"
+    },
+    {
+      "label": "Book",
+      "go": "https://www.francomanca.co.uk/book/"
+    }
+  ]
+}

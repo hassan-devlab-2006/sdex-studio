@@ -1,0 +1,550 @@
+{
+ "id": "motel_one",
+ "family": "booking",
+ "kind": "hotel",
+ "name": "Motel One",
+ "country": "Germany",
+ "site": "https://www.motel-one.com",
+ "blurb": "Design hotel booking from the Motel One site: destinations, Berlin hotels, room categories, extras and the booking form.",
+ "verified": "partial",
+ "note": "Hotel names, addresses, phone numbers, guest ratings, review counts, descriptions and amenities were read from the Motel One Berlin hotel pages. Room categories, sizes and features come from the room categories page, the breakfast and dog prices from the food and drink page and the FAQ, and the palette from the site CSS. Motel One publishes room rates only in the booking flow, so prices are empty and every card links to the rates step.",
+ "theme": {
+  "bg": "#f5f3ee",
+  "ink": "#032b30",
+  "mute": "#4b6872",
+  "line": "#d7e5ea",
+  "card": "#ffffff",
+  "accent": "#005a5e",
+  "accentFg": "#ffffff",
+  "navBg": "#f5f3ee",
+  "navInk": "#032b30",
+  "heroBg": "#032b30",
+  "heroInk": "#f5f3ee",
+  "radius": "4px",
+  "caps": false,
+  "variant": "dark",
+  "fontFamily": "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+ },
+ "logo": {
+  "text": "Motel One",
+  "image": "/brandlogos/motel_one.png"
+ },
+ "nav": [
+  {
+   "label": "Hotels",
+   "go": "results"
+  },
+  {
+   "label": "Offers",
+   "go": "offers"
+  },
+  {
+   "label": "beOne",
+   "go": "account"
+  },
+  {
+   "label": "Help",
+   "go": "help"
+  },
+  {
+   "label": "About us",
+   "go": "about"
+  }
+ ],
+ "promo": "beOne members save 10% night after night",
+ "hero": {
+  "eyebrow": "Design hotels",
+  "headline": "Arrive, feel at home, unwind",
+  "sub": "Affordable design hotels in central locations, with a best price guarantee and free WiFi.",
+  "cta": "Find a hotel",
+  "cta2": "See offers",
+  "image": "/brandimg/motel_one/hero.webp"
+ },
+ "homeSections": [
+  "listings",
+  "search",
+  "story",
+  "offers"
+ ],
+ "search": {
+  "title": "Book your stay",
+  "fields": [
+   {
+    "label": "Destination",
+    "placeholder": "City or hotel",
+    "bind": "dest"
+   },
+   {
+    "label": "Arrival",
+    "placeholder": "Add date",
+    "bind": "in"
+   },
+   {
+    "label": "Departure",
+    "placeholder": "Add date",
+    "bind": "out"
+   }
+  ],
+  "places": [
+   "Berlin"
+  ],
+  "nights": [
+   "1 night",
+   "2 nights",
+   "3 nights",
+   "4 nights"
+  ],
+  "guests": [
+   "1 guest",
+   "2 guests"
+  ],
+  "cta": "Check availability"
+ },
+ "filters": [
+  {
+   "label": "Parking",
+   "flag": "parking"
+  },
+  {
+   "label": "Quick Check-in",
+   "flag": "quickcheckin"
+  },
+  {
+   "label": "EV charging",
+   "flag": "ev"
+  }
+ ],
+ "listings": {
+  "title": "Our Berlin hotels",
+  "sub": "Central locations, one design standard.",
+  "items": [
+   {
+    "id": "alexanderplatz",
+    "name": "Berlin-Alexanderplatz",
+    "area": "Berlin",
+    "address": "Grunerstraße 11, 10179 Berlin",
+    "phone": "+49 30 2096978-0",
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "rating": "8.8",
+    "reviews": "5487",
+    "price": "",
+    "per": "per night",
+    "tags": [
+     "Pets welcome",
+     "Bar"
+    ],
+    "lacks": [
+     "parking",
+     "quickcheckin",
+     "ev"
+    ],
+    "about": "Motel One Berlin-Alexanderplatz combines a central location, urban design and Berlin street art right on Alexanderplatz. Your hotel at Berlin Alexanderplatz is ideal if you want to combine sightseeing, shopping and nightlife with easy access to the S-Bahn and U-Bahn. In short: a design hotel for anyone who wants to experience Berlin right in the heart of the action.",
+    "policy": "Check-in from 15:00, check-out by 12:00. Quick Check-in for beOne members from two days before arrival.",
+    "images": [
+     "/brandimg/motel_one/alexanderplatz-1.webp",
+     "/brandimg/motel_one/alexanderplatz-2.webp",
+     "/brandimg/motel_one/alexanderplatz-3.webp"
+    ],
+    "image": "/brandimg/motel_one/alexanderplatz-1.webp",
+    "v": true
+   },
+   {
+    "id": "bellevue",
+    "name": "Berlin-Bellevue",
+    "area": "Berlin",
+    "address": "Paulstraße 21, 10557 Berlin",
+    "phone": "+49 30 3906334-0",
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "rating": "8.7",
+    "reviews": "2905",
+    "price": "",
+    "per": "per night",
+    "tags": [
+     "Parking",
+     "Pets welcome",
+     "Bar"
+    ],
+    "lacks": [
+     "quickcheckin"
+    ],
+    "about": "Long walks along the Spree or a visit to the famous Bellevue Palace: situated in Berlin’s Hansaviertel district, this Motel One is central but at the same time surrounded by green.",
+    "policy": "Check-in from 15:00, check-out by 12:00. Quick Check-in for beOne members from two days before arrival.",
+    "images": [
+     "/brandimg/motel_one/bellevue-2.webp",
+     "/brandimg/motel_one/bellevue-3.webp"
+    ],
+    "image": "/brandimg/motel_one/bellevue-2.webp",
+    "v": true
+   },
+   {
+    "id": "hackescher_markt",
+    "name": "Berlin-Hackescher Markt",
+    "area": "Berlin",
+    "address": "Dircksenstraße 36, 10179 Berlin",
+    "phone": "+49 30 2005408-0",
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "rating": "8.7",
+    "reviews": "2529",
+    "price": "",
+    "per": "per night",
+    "tags": [
+     "Pets welcome",
+     "Quick Check-in",
+     "Bar"
+    ],
+    "lacks": [
+     "parking"
+    ],
+    "about": "Situated near the Berlin hotspot of Alexanderplatz and the TV Tower, this Motel One is ideal for anyone who wants to delve right into the vibrant life of the capital.",
+    "policy": "Check-in from 15:00, check-out by 12:00. Quick Check-in for beOne members from two days before arrival.",
+    "images": [
+     "/brandimg/motel_one/hackescher-markt-1.webp"
+    ],
+    "image": "/brandimg/motel_one/hackescher-markt-1.webp",
+    "v": true
+   },
+   {
+    "id": "hauptbahnhof",
+    "name": "Berlin-Hauptbahnhof",
+    "area": "Berlin",
+    "address": "Invalidenstraße 54, 10557 Berlin",
+    "phone": "+49 30 3641005-0",
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "rating": "8.8",
+    "reviews": "6398",
+    "price": "",
+    "per": "per night",
+    "tags": [
+     "Parking",
+     "Pets welcome",
+     "Bar"
+    ],
+    "lacks": [
+     "quickcheckin"
+    ],
+    "about": "Brandenburg Gate, the government district or Potsdamer Platz: from the Motel One Berlin-Hauptbahnhof it’s easy to reach all the important sites in the German capital on foot or by public transport.",
+    "policy": "Check-in from 15:00, check-out by 12:00. Quick Check-in for beOne members from two days before arrival.",
+    "images": [
+     "/brandimg/motel_one/hauptbahnhof-2.webp",
+     "/brandimg/motel_one/hauptbahnhof-3.webp"
+    ],
+    "image": "/brandimg/motel_one/hauptbahnhof-2.webp",
+    "v": true
+   },
+   {
+    "id": "kudamm",
+    "name": "Berlin-Ku'damm",
+    "area": "Berlin",
+    "address": "Kantstraße 10, 10623 Berlin",
+    "phone": "+49 30 3151736-0",
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "rating": "8.8",
+    "reviews": "3620",
+    "price": "",
+    "per": "per night",
+    "tags": [
+     "Pets welcome",
+     "Bar"
+    ],
+    "lacks": [
+     "parking",
+     "quickcheckin",
+     "ev"
+    ],
+    "about": "The legendary Kürfürstendamm is Berlin’s most prominent shopping boulevard, home to countless brand-name retail shops. And your Motel One is not even 100 metres away from it all.",
+    "policy": "Check-in from 15:00, check-out by 12:00. Quick Check-in for beOne members from two days before arrival.",
+    "images": [
+     "/brandimg/motel_one/kudamm-2.webp",
+     "/brandimg/motel_one/kudamm-3.webp"
+    ],
+    "image": "/brandimg/motel_one/kudamm-2.webp",
+    "v": true
+   },
+   {
+    "id": "mitte",
+    "name": "Berlin-Mitte",
+    "area": "Berlin",
+    "address": "Prinzenstraße 40, 10969 Berlin",
+    "phone": "+49 30 69567174-0",
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "rating": "8.8",
+    "reviews": "2030",
+    "price": "",
+    "per": "per night",
+    "tags": [
+     "Pets welcome",
+     "Quick Check-in",
+     "Bar"
+    ],
+    "lacks": [
+     "parking"
+    ],
+    "about": "With its trendy bars, clubs and shops, Berlin-Mitte is arguably the capital’s hottest district. This Motel One is the perfect starting point for your Berlin adventure, by day or night.",
+    "policy": "Check-in from 15:00, check-out by 12:00. Quick Check-in for beOne members from two days before arrival.",
+    "images": [
+     "/brandimg/motel_one/mitte-3.webp"
+    ],
+    "image": "/brandimg/motel_one/mitte-3.webp",
+    "v": true
+   }
+  ]
+ },
+ "units": {
+  "title": "Room categories",
+  "sub": "Compact, well-thought-out rooms with high-quality box-spring beds.",
+  "items": [
+   {
+    "id": "cosy",
+    "name": "Cosy One",
+    "desc": "14 m² room with a 120–140 cm bed, high-quality Breckle mattresses, Mühldorfer duvets and pillows, bed linen made from 100 per cent Egyptian cotton and a granite bathroom with a Raindance rain shower.",
+    "price": "",
+    "per": "per night",
+    "feats": [
+     "Free Wi-Fi",
+     "Raindance rain shower",
+     "Egyptian cotton linen"
+    ],
+    "image": "/brandimg/motel_one/room-cosy.webp",
+    "v": false
+   },
+   {
+    "id": "special",
+    "name": "Special One",
+    "desc": "18–25 m² room with a queen-size (160 × 200 cm) or king-size bed (180 × 200 cm), high-quality Breckle mattresses and a granite bathroom with a Raindance rain shower.",
+    "price": "",
+    "per": "per night",
+    "feats": [
+     "Free Wi-Fi",
+     "Queen or king bed",
+     "Raindance rain shower"
+    ],
+    "image": "/brandimg/motel_one/room-special.webp",
+    "v": false
+   },
+   {
+    "id": "accessible",
+    "name": "Accessible One",
+    "desc": "Barrier-free room certified by Reisen für Alle: wheelchair-accessible routes, an accessible bathroom and the same box-spring comfort as every Motel One room.",
+    "price": "",
+    "per": "per night",
+    "feats": [
+     "Free Wi-Fi",
+     "Barrier-free bathroom",
+     "Certified accessible"
+    ],
+    "image": "/brandimg/motel_one/room-accessible.webp",
+    "v": false
+   }
+  ]
+ },
+ "extras": {
+  "title": "Add to your stay",
+  "sub": "Breakfast and other extras for your stay.",
+  "items": [
+   {
+    "name": "Urban organic breakfast",
+    "price": "€17.90",
+    "desc": "An extensive organic breakfast buffet with organic cheese, milk, butter and yoghurt, vegan spreads and organic jam.",
+    "v": true
+   },
+   {
+    "name": "Bring your dog",
+    "price": "€15",
+    "desc": "Dogs are welcome in every Motel One. The fee is per pet and per night.",
+    "v": true
+   },
+   {
+    "name": "Luggage storage",
+    "price": "",
+    "desc": "Leave your luggage free of charge at reception on the day of arrival and departure.",
+    "v": true
+   }
+  ]
+ },
+ "book": {
+  "title": "Confirm your stay",
+  "sub": "Add your details and arrival time.",
+  "arrivals": [
+   "15:00",
+   "17:00",
+   "19:00",
+   "21:00"
+  ],
+  "fields": [
+   {
+    "label": "First name",
+    "placeholder": "First name",
+    "bind": "first"
+   },
+   {
+    "label": "Last name",
+    "placeholder": "Last name",
+    "bind": "last"
+   },
+   {
+    "label": "Email",
+    "placeholder": "you@example.com",
+    "bind": "email"
+   },
+   {
+    "label": "Phone",
+    "placeholder": "Phone number",
+    "bind": "phone"
+   }
+  ],
+  "note": ""
+ },
+ "done": {
+  "title": "Your stay is booked",
+  "sub": "We look forward to welcoming you."
+ },
+ "offers": {
+  "title": "Offers",
+  "items": [
+   {
+    "title": "beOne membership",
+    "body": "Members save 10% night after night, use Quick Check-in from two days before arrival and collect One Coins. Membership is free of charge.",
+    "cta": "Join beOne",
+    "go": "account"
+   },
+   {
+    "title": "One Deals",
+    "body": "One Deals offer savings of up to 30% on stays booked in the beOne app or on motel-one.com.",
+    "cta": "Find a deal",
+    "go": "results"
+   },
+   {
+    "title": "Best price guarantee",
+    "body": "The cheapest way to book is directly on motel-one.com or in the beOne app.",
+    "cta": "Book direct",
+    "go": "results"
+   }
+  ]
+ },
+ "places": {
+  "title": "All Berlin locations",
+  "items": [
+   {
+    "id": "alexanderplatz",
+    "name": "Berlin-Alexanderplatz",
+    "address": "Grunerstraße 11, 10179 Berlin",
+    "meta": "Check-in from 15:00"
+   },
+   {
+    "id": "bellevue",
+    "name": "Berlin-Bellevue",
+    "address": "Paulstraße 21, 10557 Berlin",
+    "meta": "Check-in from 15:00"
+   },
+   {
+    "id": "hackescher_markt",
+    "name": "Berlin-Hackescher Markt",
+    "address": "Dircksenstraße 36, 10179 Berlin",
+    "meta": "Check-in from 15:00"
+   },
+   {
+    "id": "hauptbahnhof",
+    "name": "Berlin-Hauptbahnhof",
+    "address": "Invalidenstraße 54, 10557 Berlin",
+    "meta": "Check-in from 15:00"
+   },
+   {
+    "id": "kudamm",
+    "name": "Berlin-Ku'damm",
+    "address": "Kantstraße 10, 10623 Berlin",
+    "meta": "Check-in from 15:00"
+   },
+   {
+    "id": "mitte",
+    "name": "Berlin-Mitte",
+    "address": "Prinzenstraße 40, 10969 Berlin",
+    "meta": "Check-in from 15:00"
+   }
+  ]
+ },
+ "help": {
+  "title": "Good to know",
+  "items": [
+   {
+    "q": "From what time can I check in on the arrival date?",
+    "a": "You can check in from 15.00 on the arrival date."
+   },
+   {
+    "q": "By what time should I leave the room on the day of departure?",
+    "a": "You can check out up to 12.00 on the day of departure."
+   },
+   {
+    "q": "Can I also book breakfast on the spot?",
+    "a": "Yes, you can add breakfast at any time at reception or directly at breakfast, even if you did not select it when you booked."
+   },
+   {
+    "q": "Do you allow dogs?",
+    "a": "Yes, please mention that you will be bringing your dog when you make your booking. The fee is EUR 15 per pet and per night."
+   },
+   {
+    "q": "Can I store my luggage before check-in or after check-out?",
+    "a": "Yes, you can leave your luggage free of charge at reception or in the luggage room on the day of arrival and departure."
+   }
+  ]
+ },
+ "about": {
+  "title": "Design for little money",
+  "body": "Our concept is focused on the essentials: compact, well-thought-out rooms, lean processes and digital services such as Quick Check-in. You sleep in a high-quality box-spring bed, shower under a rain shower and start the day at an organic breakfast buffet.",
+  "points": [
+   "High-quality box-spring beds",
+   "Raindance rain showers",
+   "Free Wi-Fi",
+   "Organic breakfast"
+  ]
+ },
+ "account": {
+  "title": "beOne sign in",
+  "sub": "Manage your bookings, One Coins and Quick Check-in."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "hotel names, addresses, phone numbers, guest ratings, review counts, descriptions and amenities",
+    "url": "https://www.motel-one.com/en/hotels/berlin/hotel-berlin-alexanderplatz/"
+   },
+   {
+    "what": "the six Berlin hotels and their pages",
+    "url": "https://www.motel-one.com/en/hotels/berlin/"
+   },
+   {
+    "what": "room category names, sizes, beds and features",
+    "url": "https://www.motel-one.com/en/services/room-categories/"
+   },
+   {
+    "what": "breakfast price and the organic breakfast buffet",
+    "url": "https://www.motel-one.com/en/services/food-drink/"
+   },
+   {
+    "what": "dog fee, check-in and check-out times, Quick Check-in, beOne 10% and One Deals 30%",
+    "url": "https://www.motel-one.com/en/services/faq/"
+   },
+   {
+    "what": "homepage headline, sub copy and logo",
+    "url": "https://www.motel-one.com/en/"
+   },
+   {
+    "what": "font and colour: Computed styles on the home page: system UI font stack (no web font), buttons #005a5e and #08c4cf, dark teal #032b30.",
+    "url": "https://www.motel-one.com/en/"
+   },
+   {
+    "what": "font files: none needed, the site uses the system UI font stack",
+    "url": "https://www.motel-one.com/en/"
+   }
+  ],
+  "missing": [
+   "room rates (Motel One shows prices only in the booking flow)",
+   "parking prices (they vary by hotel)"
+  ]
+ }
+}

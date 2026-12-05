@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import pptr from 'puppeteer-core';
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const url = fs.readFileSync('/tmp/k_url.txt', 'utf8').trim();
+const b = await pptr.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 900 });
+await p.goto(url, { waitUntil: 'networkidle2' });
+await sleep(1400);
+await p.screenshot({ path: '/downloads/kestrel-chat.png' });
+await p.evaluate(() => { const el=[...document.querySelectorAll('a,button,summary')].find(e => /^Pricing$/i.test((e.textContent||'').trim())); if (el) el.click(); });
+await sleep(1200);
+await p.screenshot({ path: '/downloads/kestrel-pricing.png' });
+const t = await p.evaluate(() => (document.body.innerText||'').slice(0,140).replace(/\n+/g,' | '));
+console.log('PRICING', t);
+await b.close();

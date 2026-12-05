@@ -1,0 +1,476 @@
+{
+ "id": "pentagram",
+ "kind": "marketing",
+ "name": "Pentagram",
+ "country": "United Kingdom",
+ "site": "https://www.pentagram.com",
+ "blurb": "A multi-disciplinary, independently owned design studio with 23 partners.",
+ "verified": "partial",
+ "note": "Projects, descriptions, disciplines and images from pentagram.com/work. Studio description and service lines from pentagram.com/about. The site publishes no prices. Logo glyph is the site's own header mark.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#1a1a1a",
+  "mute": "#6f6f6f",
+  "line": "#dcdcdc",
+  "card": "#ffffff",
+  "accent": "#1a1a1a",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#1a1a1a",
+  "heroBg": "#ffffff",
+  "heroInk": "#1a1a1a",
+  "radius": "0px",
+  "font": "sans",
+  "caps": false,
+  "variant": "center",
+  "fontFamily": "Archivo, system-ui, sans-serif",
+  "headFont": "Archivo, system-ui, sans-serif",
+  "headWeight": "500",
+  "logoFont": "Archivo, system-ui, sans-serif",
+  "logoWeight": "500"
+ },
+ "logo": {
+  "text": "Pentagram"
+ },
+ "hero": {
+  "headline": "Pentagram is a multi-disciplinary, independently owned design studio.",
+  "sub": "23 partners work independently and collaboratively to shape the future of design.",
+  "cta": "View work",
+  "cta2": "Get in touch",
+  "image": "/brandimg/pentagram/hero.webp"
+ },
+ "stats": [
+  {
+   "label": "Partners",
+   "value": "23",
+   "sub": "All practicing designers"
+  },
+  {
+   "label": "Portfolio",
+   "value": "5 decades",
+   "sub": "Many industries, clients of every size"
+  }
+ ],
+ "features": [
+  {
+   "title": "Graphics and identity",
+   "body": "Philharmonia: brand identity for one of the world's most recorded orchestras.",
+   "icon": "layers"
+  },
+  {
+   "title": "Strategy and positioning",
+   "body": "Xsolla: brand identity and narrative framework for the gaming technology company.",
+   "icon": "chart"
+  },
+  {
+   "title": "Products and packaging",
+   "body": "Living Optics Hyperspectral Camera: industrial design of camera hardware for developers.",
+   "icon": "settings"
+  },
+  {
+   "title": "Exhibitions and installations",
+   "body": "'Es Devlin: Other Worlds' at the Design Museum London: exhibition graphics, film and marketing campaign.",
+   "icon": "check"
+  },
+  {
+   "title": "Websites and digital experiences",
+   "body": "Univers: strategy, brand system, and website for the world's most comprehensive source of universities.",
+   "icon": "code"
+  },
+  {
+   "title": "Data visualizations and typefaces",
+   "body": "Rugiet: brand identity and custom typeface for a fast-growing leader in men's health.",
+   "icon": "chart"
+  }
+ ],
+ "items": [
+  {
+   "name": "‘Seeing Red..Overdrawn’, Antalya",
+   "kind": "Arts & Culture",
+   "meta": "Arts & Culture",
+   "desc": "Art installation for the Red List, showing 6,000 species of plant, insect and animal in critical danger of extinction.",
+   "price": "",
+   "image": "/brandimg/pentagram/01-seeing-red-overdrawn-antalya.webp",
+   "v": true
+  },
+  {
+   "name": "Parker Institute",
+   "kind": "Non-profits",
+   "meta": "Non-profits · Health",
+   "desc": "A striking new brand for a pioneering cancer immunotherapy nonprofit.",
+   "price": "",
+   "image": "/brandimg/pentagram/02-parker-institute.webp",
+   "v": true
+  },
+  {
+   "name": "Philharmonia",
+   "kind": "Arts & Culture",
+   "meta": "Arts & Culture",
+   "desc": "Brand identity for one of the world’s most recorded orchestras.",
+   "price": "",
+   "image": "/brandimg/pentagram/03-philharmonia.webp",
+   "v": true
+  },
+  {
+   "name": "Poetry Foundation",
+   "kind": "Publishing",
+   "meta": "Publishing · Arts & Culture",
+   "desc": "A bold new identity where poets' words become the building blocks of every expression.",
+   "price": "",
+   "image": "/brandimg/pentagram/04-poetry-foundation.webp",
+   "v": true
+  },
+  {
+   "name": "Alpha Bank",
+   "kind": "Finance",
+   "meta": "Finance",
+   "desc": "A new brand identity for one of Greece’s oldest financial institutions.",
+   "price": "",
+   "image": "/brandimg/pentagram/05-alpha-bank.webp",
+   "v": true
+  },
+  {
+   "name": "Firaxis Games",
+   "kind": "Entertainment",
+   "meta": "Entertainment",
+   "desc": "A new identity, bespoke typography and motion for Firaxis Games",
+   "price": "",
+   "image": "/brandimg/pentagram/06-firaxis-games.webp",
+   "v": true
+  },
+  {
+   "name": "London Life",
+   "kind": "Arts & Culture",
+   "meta": "Arts & Culture",
+   "desc": "A typographic love letter to the capital shown on London’s most iconic big screen.",
+   "price": "",
+   "image": "/brandimg/pentagram/07-london-life.webp",
+   "v": true
+  },
+  {
+   "name": "Thames Tideway’s Bronze Drain Covers",
+   "kind": "Arts & Culture",
+   "meta": "Arts & Culture",
+   "desc": "A special set of bronze drain covers celebrating the engineering bringing cleaner water to the city.",
+   "price": "",
+   "image": "/brandimg/pentagram/08-thames-tideway-s-bronze-drain-covers.webp",
+   "v": true
+  },
+  {
+   "name": "‘All Our Blood’",
+   "kind": "Arts & Culture",
+   "meta": "Arts & Culture",
+   "desc": "A new large-scale installation presented by Harry Pearce at the inaugural Kyoto YouMe Triennale.",
+   "price": "",
+   "image": "/brandimg/pentagram/09-all-our-blood.webp",
+   "v": true
+  },
+  {
+   "name": "MTA Arts & Design 40th",
+   "kind": "Civic & Public",
+   "meta": "Civic & Public",
+   "desc": "A commemorative identity for the 40th anniversary of MTA Arts & Design.",
+   "price": "",
+   "image": "/brandimg/pentagram/10-mta-arts-design-40th.webp",
+   "v": true
+  },
+  {
+   "name": "Design Doha Biennial",
+   "kind": "Arts & Culture",
+   "meta": "Arts & Culture",
+   "desc": "A dynamic bilingual identity for Design Doha Biennial, connecting languages, disciplines and voices across the Arab region.",
+   "price": "",
+   "image": "/brandimg/pentagram/11-design-doha-biennial.webp",
+   "v": true
+  },
+  {
+   "name": "‘Es Devlin: Other Worlds’ exhibition at the Design Museum London",
+   "kind": "Arts & Culture",
+   "meta": "Arts & Culture",
+   "desc": "Exhibition graphics, film and marketing campaign for the celebrated artist and designer’s major exhibition.",
+   "price": "",
+   "image": "/brandimg/pentagram/12-es-devlin-other-worlds-exhibition-at-the.webp",
+   "v": true
+  },
+  {
+   "name": "‘Pentagram x Deus Ex Machina’",
+   "kind": "Fashion & Beauty",
+   "meta": "Fashion & Beauty · Arts & Culture · Transport",
+   "desc": "An exhibition exploring design, craftsmanship and the culture of making at Pentagram‘s Osh Gallery.",
+   "price": "",
+   "image": "/brandimg/pentagram/13-pentagram-x-deus-ex-machina.webp",
+   "v": true
+  },
+  {
+   "name": "SMCC",
+   "kind": "Finance",
+   "meta": "Finance",
+   "desc": "Sumitomo Mitsui Card Company",
+   "price": "",
+   "image": "/brandimg/pentagram/14-smcc.webp",
+   "v": true
+  },
+  {
+   "name": "520 Fifth Avenue",
+   "kind": "Real Estate",
+   "meta": "Real Estate",
+   "desc": "An elegant identity inspired by the building’s architecture allows luxurious details and striking imagery to take center stage.",
+   "price": "",
+   "image": "/brandimg/pentagram/15-520-fifth-avenue.webp",
+   "v": true
+  },
+  {
+   "name": "Living Optics Hyperspectral Camera",
+   "kind": "Technology",
+   "meta": "Technology",
+   "desc": "Industrial design of camera hardware for developers.",
+   "price": "",
+   "image": "/brandimg/pentagram/16-living-optics-hyperspectral-camera.webp",
+   "v": true
+  },
+  {
+   "name": "Cass Art King’s Cross Store",
+   "kind": "Consumer Brands",
+   "meta": "Consumer Brands",
+   "desc": "Environmental graphics for Cass Art’s new King’s Cross store exploring the materials and chemistry behind some of the world’s best-known paintings.",
+   "price": "",
+   "image": "/brandimg/pentagram/17-cass-art-king-s-cross-store.webp",
+   "v": true
+  },
+  {
+   "name": "London Design Festival 2026",
+   "kind": "Arts & Culture",
+   "meta": "Arts & Culture",
+   "desc": "Visual identity and signage for the capital’s premier design event.",
+   "price": "",
+   "image": "/brandimg/pentagram/18-london-design-festival-2026.webp",
+   "v": true
+  },
+  {
+   "name": "Women+ on the Edge of Democracy",
+   "kind": "Arts & Culture",
+   "meta": "Arts & Culture",
+   "desc": "Identity for a collection of short plays exploring the state of American democracy and civic life.",
+   "price": "",
+   "image": "/brandimg/pentagram/19-women-on-the-edge-of-democracy.webp",
+   "v": true
+  },
+  {
+   "name": "Xsolla",
+   "kind": "Technology",
+   "meta": "Technology",
+   "desc": "Brand identity and narrative framework for the gaming technology company that provides developers, publishers and players with the platform to get more from their games.",
+   "price": "",
+   "image": "/brandimg/pentagram/20-xsolla.webp",
+   "v": true
+  },
+  {
+   "name": "La Nouvelle Maison",
+   "kind": "Publishing",
+   "meta": "Publishing · Arts & Culture",
+   "desc": "Book design for the publication tracing the complete history and restoration of the house designed by pioneering Belgian architect Henry van de Velde.",
+   "price": "",
+   "image": "/brandimg/pentagram/21-la-nouvelle-maison.webp",
+   "v": true
+  },
+  {
+   "name": "Sada Mada",
+   "kind": "Arts & Culture",
+   "meta": "Arts & Culture · Real Estate",
+   "desc": "Building a family of brands for a growing creative ecosystem.",
+   "price": "",
+   "image": "/brandimg/pentagram/22-sada-mada.webp",
+   "v": true
+  },
+  {
+   "name": "De Niro Con",
+   "kind": "Entertainment",
+   "meta": "Entertainment",
+   "desc": "Visual identity and exhibition design for a celebration of the iconic actor.",
+   "price": "",
+   "image": "/brandimg/pentagram/23-de-niro-con.webp",
+   "v": true
+  },
+  {
+   "name": "SUNY Binghamton Libraries Installation",
+   "kind": "Education",
+   "meta": "Education",
+   "desc": "A data-driven mural for SUNY Binghamton University's Glenn G. Bartle Library.",
+   "price": "",
+   "image": "/brandimg/pentagram/24-suny-binghamton-libraries-installation.webp",
+   "v": true
+  },
+  {
+   "name": "Shakespeare in the Park 2026",
+   "kind": "Arts & Culture",
+   "meta": "Arts & Culture",
+   "desc": "Promotional campaign for the free performances presented by The Public Theater at the Delacorte Theater in Central Park.",
+   "price": "",
+   "image": "/brandimg/pentagram/25-shakespeare-in-the-park-2026.webp",
+   "v": true
+  },
+  {
+   "name": "De Bijloke",
+   "kind": "Arts & Culture",
+   "meta": "Arts & Culture",
+   "desc": "A new identity for De Bijloke, a beloved music centre in Ghent.",
+   "price": "",
+   "image": "/brandimg/pentagram/26-de-bijloke.webp",
+   "v": true
+  },
+  {
+   "name": "‘Breaking Through’",
+   "kind": "Education",
+   "meta": "Education",
+   "desc": "Retrospective book for the 50th anniversary of the Rice University School of Engineering and Computing.",
+   "price": "",
+   "image": "/brandimg/pentagram/27-breaking-through.webp",
+   "v": true
+  },
+  {
+   "name": "Jetour",
+   "kind": "Manufacturing & Industrials",
+   "meta": "Manufacturing & Industrials · Transport",
+   "desc": "Brand identity for the new G Series of premium off-road vehicles.",
+   "price": "",
+   "image": "/brandimg/pentagram/28-jetour.webp",
+   "v": true
+  },
+  {
+   "name": "Pfizer",
+   "kind": "Health",
+   "meta": "Health",
+   "desc": "Creating a branding system that can scale, flex, and maintain trust.",
+   "price": "",
+   "image": "/brandimg/pentagram/29-pfizer.webp",
+   "v": true
+  },
+  {
+   "name": "LenLen",
+   "kind": "Food & Drink",
+   "meta": "Food & Drink",
+   "desc": "Playful identity for a serious Thai restaurant.",
+   "price": "",
+   "image": "/brandimg/pentagram/30-lenlen.webp",
+   "v": true
+  },
+  {
+   "name": "Nothing Personal",
+   "kind": "Arts & Culture",
+   "meta": "Arts & Culture · Non-profits",
+   "desc": "Brand identity for the counterculture magazine and editorial platform launched by the Mozilla Foundation.",
+   "price": "",
+   "image": "/brandimg/pentagram/31-nothing-personal.webp",
+   "v": true
+  },
+  {
+   "name": "Queens Tourism Council",
+   "kind": "Civic & Public",
+   "meta": "Civic & Public",
+   "desc": "A new visual identity and promotional campaign highlights the diversity of the NYC borough.",
+   "price": "",
+   "image": "/brandimg/pentagram/32-queens-tourism-council.webp",
+   "v": true
+  },
+  {
+   "name": "Rugiet",
+   "kind": "Health",
+   "meta": "Health",
+   "desc": "Brand identity and custom typeface for a fast-growing leader in men’s health.",
+   "price": "",
+   "image": "/brandimg/pentagram/33-rugiet.webp",
+   "v": true
+  },
+  {
+   "name": "Univers",
+   "kind": "Technology",
+   "meta": "Technology · Climate & Sustainability",
+   "desc": "Strategy, brand system, and website for the world’s most comprehensive decarbonisation platform.",
+   "price": "",
+   "image": "/brandimg/pentagram/34-univers.webp",
+   "v": true
+  }
+ ],
+ "itemLabels": {
+  "list": "Work",
+  "one": "Project",
+  "cta": "View project"
+ },
+ "groups": [
+  "Arts & Culture",
+  "Non-profits",
+  "Publishing",
+  "Finance",
+  "Entertainment",
+  "Civic & Public",
+  "Fashion & Beauty",
+  "Real Estate",
+  "Technology",
+  "Consumer Brands",
+  "Education",
+  "Manufacturing & Industrials",
+  "Health",
+  "Food & Drink"
+ ],
+ "plans": [],
+ "faq": [
+  {
+   "q": "Who leads each project?",
+   "a": "The owners of the business are the creators of the work and serve as the primary contact for every client."
+  },
+  {
+   "q": "What does Pentagram design?",
+   "a": "Graphics and identity, strategy and positioning, products and packaging, exhibitions and installations, websites and digital experiences, advertising and communications, data visualizations and typefaces, sound and motion."
+  }
+ ],
+ "about": {
+  "title": "The world's most acclaimed creative collective",
+  "body": "Pentagram is a multi-disciplinary, independently owned design studio. Its 23 partners are all practicing designers, and whether working collaboratively or independently, they do so in friendship. Guided by curiosity and intellect, they create work that redefines ideas, shifts perceptions, and leaves an imprint across disciplines and industries."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "projects, descriptions, disciplines, images",
+    "url": "https://www.pentagram.com/work"
+   },
+   {
+    "what": "studio description, service lines",
+    "url": "https://www.pentagram.com/about"
+   },
+   {
+    "what": "computed styles: bg #ffffff, text #1a1a1a, nav links Plain 400, headline Plain 500, grey tiles #e3e4e5",
+    "url": "https://www.pentagram.com/"
+   }
+  ],
+  "missing": [
+   "Prices: not published",
+   "Per-project case study pages not captured",
+   "Font: Plain (proprietary) not shipped; Archivo (OFL) shipped as the open match",
+   "Nav labels News and Archive have no screen here so they are hidden",
+   "Services nav link removed: the site's nav has no Services label",
+   "Logo: the live header shows the plain text Pentagram in Plain 500, no logo image; rendered as text in Archivo 500"
+  ]
+ },
+ "nav": [
+  {
+   "label": "Work",
+   "go": "work"
+  },
+  {
+   "label": "About",
+   "go": "about"
+  },
+  {
+   "label": "News",
+   "go": "news"
+  },
+  {
+   "label": "Contact",
+   "go": "contact"
+  },
+  {
+   "label": "Archive",
+   "go": "archive"
+  }
+ ]
+}

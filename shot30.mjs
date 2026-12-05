@@ -1,0 +1,34 @@
+import fs from 'node:fs';
+import pptr from 'puppeteer-core';
+const code = fs.readFileSync('/tmp/last-code.txt', 'utf8').trim();
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const b = await pptr.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 900 });
+await p.goto('https://sdex-studio.vercel.app/', { waitUntil: 'networkidle2' });
+await sleep(1300);
+await p.evaluate(() => { const el=[...document.querySelectorAll('button')].find(y=>/Start building/i.test(y.textContent||'')); if(el) el.click(); });
+await sleep(600);
+await p.screenshot({ path: '/downloads/after-projects.png', fullPage: true });
+await p.evaluate(() => { const el=[...document.querySelectorAll('button')].find(y=>/Open with a code/i.test(y.textContent||'')); if(el) el.click(); });
+await sleep(400);
+const i = await p.$('input[aria-label="Connection code"]'); if (i) await i.type(code);
+await p.evaluate(() => { const el=[...document.querySelectorAll('button')].find(y=>/Open project/i.test(y.textContent||'')); if(el) el.click(); });
+await sleep(2600);
+await p.evaluate(() => { const el=[...document.querySelectorAll('button')].find(y=>/Start building/i.test(y.textContent||'')); if(el) el.click(); });
+await sleep(1600);
+await p.keyboard.press('Escape'); await sleep(600);
+await p.screenshot({ path: '/downloads/after-nosel.png' });
+const pick = async (re) => p.evaluate((src) => {
+  const r = new RegExp(src, 'i');
+  const el = [...document.querySelectorAll('[data-forge-id]')].find(e => r.test(e.getAttribute('data-forge-type') || ''));
+  if (!el) return null; const b = el.getBoundingClientRect();
+  return { x: Math.round(b.x + Math.min(b.width / 2, 80)), y: Math.round(b.y + Math.min(b.height / 2, 8)) };
+}, re.source);
+const c = await pick(/section|container|group|frame/);
+if (c) { await p.mouse.click(c.x, c.y); await sleep(700); }
+await p.screenshot({ path: '/downloads/after-container.png' });
+await p.evaluate(() => { const el=[...document.querySelectorAll('button')].find(y=>(y.textContent||'').trim()==='Theme'); if(el) el.click(); });
+await sleep(700);
+await p.screenshot({ path: '/downloads/after-theme.png' });
+await b.close(); console.log('done');

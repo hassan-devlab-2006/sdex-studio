@@ -1,0 +1,763 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://sdex.studio/schema/learn-brand.json",
+ "title": "Learn family brand",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "kind",
+  "name",
+  "country",
+  "site",
+  "blurb",
+  "verified",
+  "note",
+  "theme",
+  "logo",
+  "hero",
+  "stats",
+  "features",
+  "items",
+  "itemLabels",
+  "groups",
+  "plans",
+  "faq",
+  "about",
+  "assets"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9_]+$"
+  },
+  "kind": {
+   "enum": [
+    "education",
+    "saas",
+    "hosting",
+    "gym",
+    "marketing"
+   ]
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "country": {
+   "type": "string",
+   "minLength": 2
+  },
+  "site": {
+   "type": "string",
+   "pattern": "^https://"
+  },
+  "blurb": {
+   "type": "string",
+   "minLength": 8
+  },
+  "verified": {
+   "enum": [
+    "yes",
+    "partial",
+    "no"
+   ]
+  },
+  "note": {
+   "type": "string",
+   "minLength": 10
+  },
+  "promo": {
+   "type": "string"
+  },
+  "imageAspect": {
+   "type": "number",
+   "minimum": 0.8,
+   "maximum": 3
+  },
+  "featuresTitle": {
+   "type": "string",
+   "minLength": 3
+  },
+  "nav": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "label",
+     "go"
+    ],
+    "properties": {
+     "label": {
+      "type": "string",
+      "minLength": 2
+     },
+     "go": {
+      "type": "string",
+      "minLength": 2
+     }
+    }
+   }
+  },
+  "theme": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "bg",
+    "ink",
+    "mute",
+    "line",
+    "card",
+    "accent",
+    "accentFg",
+    "navBg",
+    "navInk",
+    "heroBg",
+    "heroInk",
+    "radius",
+    "font",
+    "caps",
+    "variant"
+   ],
+   "properties": {
+    "bg": {
+     "$ref": "#/definitions/hex"
+    },
+    "ink": {
+     "$ref": "#/definitions/hex"
+    },
+    "mute": {
+     "$ref": "#/definitions/hex"
+    },
+    "line": {
+     "$ref": "#/definitions/hex"
+    },
+    "card": {
+     "$ref": "#/definitions/hex"
+    },
+    "accent": {
+     "$ref": "#/definitions/hex"
+    },
+    "accentFg": {
+     "$ref": "#/definitions/hex"
+    },
+    "navBg": {
+     "$ref": "#/definitions/hex"
+    },
+    "navInk": {
+     "$ref": "#/definitions/hex"
+    },
+    "heroBg": {
+     "$ref": "#/definitions/hex"
+    },
+    "heroInk": {
+     "$ref": "#/definitions/hex"
+    },
+    "radius": {
+     "type": "string",
+     "pattern": "^\\d+px$"
+    },
+    "font": {
+     "enum": [
+      "sans",
+      "serif"
+     ]
+    },
+    "fontFamily": {
+     "type": "string",
+     "minLength": 3
+    },
+    "headFont": {
+     "type": "string",
+     "minLength": 3
+    },
+    "logoFont": {
+     "type": "string",
+     "minLength": 3
+    },
+    "logoWeight": {
+     "type": "string",
+     "pattern": "^\\d{3}$"
+    },
+    "headWeight": {
+     "type": "string",
+     "pattern": "^\\d{3}$"
+    },
+    "caps": {
+     "type": "boolean"
+    },
+    "variant": {
+     "enum": [
+      "split",
+      "center",
+      "dark"
+     ]
+    },
+    "accentText": {
+     "$ref": "#/definitions/hex"
+    }
+   }
+  },
+  "logo": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "text"
+   ],
+   "properties": {
+    "text": {
+     "type": "string",
+     "minLength": 1
+    },
+    "image": {
+     "$ref": "#/definitions/image"
+    }
+   }
+  },
+  "hero": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "headline",
+    "sub",
+    "cta",
+    "cta2"
+   ],
+   "properties": {
+    "headline": {
+     "type": "string",
+     "minLength": 2
+    },
+    "sub": {
+     "type": "string",
+     "minLength": 2
+    },
+    "cta": {
+     "type": "string",
+     "minLength": 2
+    },
+    "cta2": {
+     "type": "string",
+     "minLength": 2
+    },
+    "image": {
+     "$ref": "#/definitions/image"
+    },
+    "ctaGo": {
+     "type": "string",
+     "minLength": 2
+    },
+    "cta2Go": {
+     "type": "string",
+     "minLength": 2
+    }
+   }
+  },
+  "proof": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "title",
+    "names"
+   ],
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 2
+    },
+    "names": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "stats": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "label",
+     "value"
+    ],
+    "properties": {
+     "label": {
+      "type": "string",
+      "minLength": 1
+     },
+     "value": {
+      "type": "string",
+      "minLength": 1
+     },
+     "sub": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "features": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "title",
+     "body",
+     "icon"
+    ],
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 2
+     },
+     "body": {
+      "type": "string",
+      "minLength": 4
+     },
+     "icon": {
+      "type": "string",
+      "minLength": 2
+     }
+    }
+   }
+  },
+  "items": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "kind",
+     "meta",
+     "desc",
+     "price",
+     "v"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 2
+     },
+     "kind": {
+      "type": "string",
+      "minLength": 2
+     },
+     "meta": {
+      "type": "string",
+      "minLength": 2
+     },
+     "desc": {
+      "type": "string"
+     },
+     "price": {
+      "type": "string",
+      "pattern": "^$|^[^\\d\\s-]{0,4}\\s?\\d[\\d,]*(\\.\\d+)?(\\s?/\\s?[A-Za-z]+|\\s?[A-Za-z]{2,4})?$"
+     },
+     "bullets": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 2
+      }
+     },
+     "image": {
+      "$ref": "#/definitions/image"
+     },
+     "v": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "itemLabels": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "list",
+    "one",
+    "cta"
+   ],
+   "properties": {
+    "list": {
+     "type": "string",
+     "minLength": 2
+    },
+    "one": {
+     "type": "string",
+     "minLength": 2
+    },
+    "cta": {
+     "type": "string",
+     "minLength": 2
+    }
+   }
+  },
+  "groups": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "minLength": 2
+   }
+  },
+  "plans": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "price",
+     "per",
+     "blurb",
+     "feats",
+     "cta",
+     "v"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "price": {
+      "type": "string",
+      "pattern": "^$|^[^\\d\\s-]{0,4}\\s?\\d[\\d,]*(\\.\\d+)?$"
+     },
+     "per": {
+      "type": "string"
+     },
+     "monthly": {
+      "type": "string",
+      "pattern": "^$|^[^\\d\\s-]{0,4}\\s?\\d[\\d,]*(\\.\\d+)?$"
+     },
+     "monthlyPer": {
+      "type": "string"
+     },
+     "blurb": {
+      "type": "string",
+      "minLength": 4
+     },
+     "feats": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 2
+      }
+     },
+     "hot": {
+      "type": "boolean"
+     },
+     "badge": {
+      "type": "string"
+     },
+     "cta": {
+      "type": "string",
+      "minLength": 2
+     },
+     "v": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "billing": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "annual",
+    "monthly",
+    "note"
+   ],
+   "properties": {
+    "annual": {
+     "type": "string",
+     "minLength": 2
+    },
+    "monthly": {
+     "type": "string",
+     "minLength": 2
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "matrix": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "head",
+    "rows"
+   ],
+   "properties": {
+    "head": {
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "string"
+     }
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "faq": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "q",
+     "a"
+    ],
+    "properties": {
+     "q": {
+      "type": "string",
+      "minLength": 4
+     },
+     "a": {
+      "type": "string",
+      "minLength": 8
+     }
+    }
+   }
+  },
+  "testimonials": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "quote",
+     "who",
+     "role"
+    ],
+    "properties": {
+     "quote": {
+      "type": "string",
+      "minLength": 8
+     },
+     "who": {
+      "type": "string",
+      "minLength": 2
+     },
+     "role": {
+      "type": "string",
+      "minLength": 2
+     }
+    }
+   }
+  },
+  "regions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "code",
+     "city",
+     "country"
+    ],
+    "properties": {
+     "code": {
+      "type": "string",
+      "minLength": 2
+     },
+     "city": {
+      "type": "string",
+      "minLength": 2
+     },
+     "country": {
+      "type": "string",
+      "minLength": 2
+     },
+     "slug": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "schedule": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "day",
+     "rows"
+    ],
+    "properties": {
+     "day": {
+      "type": "string",
+      "minLength": 2
+     },
+     "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "time",
+        "name",
+        "coach",
+        "spots"
+       ],
+       "properties": {
+        "time": {
+         "type": "string",
+         "minLength": 3
+        },
+        "name": {
+         "type": "string",
+         "minLength": 2
+        },
+        "coach": {
+         "type": "string",
+         "minLength": 2
+        },
+        "spots": {
+         "type": "string",
+         "minLength": 1
+        },
+        "price": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "docs": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "title",
+    "steps"
+   ],
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 2
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 4
+     }
+    },
+    "code": {
+     "type": "string"
+    }
+   }
+  },
+  "locations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "address",
+     "hours"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 2
+     },
+     "address": {
+      "type": "string",
+      "minLength": 4
+     },
+     "hours": {
+      "type": "string",
+      "minLength": 2
+     }
+    }
+   }
+  },
+  "about": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "title",
+    "body"
+   ],
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 2
+    },
+    "body": {
+     "type": "string",
+     "minLength": 20
+    }
+   }
+  },
+  "assets": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "sources",
+    "missing"
+   ],
+   "properties": {
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "what",
+       "url"
+      ],
+      "properties": {
+       "what": {
+        "type": "string",
+        "minLength": 2
+       },
+       "url": {
+        "type": "string",
+        "pattern": "^https://"
+       }
+      }
+     }
+    },
+    "missing": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "definitions": {
+  "hex": {
+   "type": "string",
+   "pattern": "^#[0-9a-fA-F]{6}$"
+  },
+  "image": {
+   "type": "string",
+   "pattern": "^(/brandlogos/|/brandimg/|data:image/svg\\+xml;base64,)"
+  }
+ }
+}

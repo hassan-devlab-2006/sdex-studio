@@ -1,0 +1,471 @@
+{
+ "id": "stripe",
+ "family": "fintech",
+ "kind": "payments",
+ "name": "Stripe",
+ "country": "US",
+ "site": "https://stripe.com/",
+ "blurb": "Stripe",
+ "verified": "yes",
+ "note": "Every fee and product price read on stripe.com/pricing (1 December 2026): 2.9% + 30c per successful domestic card transaction, 1.5% for international cards, 1% for currency conversion, 0.5% for manually entered cards, 0.8% ACH Direct Debit, 5.99% + 30c Klarna, 1.8% + 30c Pix and UPI, 0.8% stablecoins, 1.5% Instant Payouts with a 50c minimum, 30% of a won dispute on Smart Disputes, $0.10 per virtual Issuing card and $3.50 per physical card. Uptime and API volume from stripe.com/payments. Brand colours Blurple #635BFF and navy #0A2540 from stripe.com. Balances, transactions, payees and bills in the app screens are the built-in account's own figures.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#0a2540",
+  "mute": "#5b7086",
+  "line": "#e5edf5",
+  "card": "#ffffff",
+  "accent": "#635bff",
+  "accentFg": "#ffffff",
+  "navBg": "#ffffff",
+  "navInk": "#0a2540",
+  "heroBg": "#0a2540",
+  "heroInk": "#ffffff",
+  "appBg": "#0a2540",
+  "appCard": "#123a5c",
+  "appInk": "#ffffff",
+  "appMute": "#9db2c6",
+  "appLine": "#1f4b6e",
+  "cardArt": [
+   "#635bff",
+   "#533afd"
+  ],
+  "radius": "10px",
+  "font": "sans",
+  "caps": false,
+  "variant": "dark"
+ },
+ "logo": {
+  "text": "Stripe",
+  "image": "/brandlogos/stripe.svg"
+ },
+ "hero": {
+  "image": "/brandimg/stripe/hero.webp",
+  "headline": "Financial infrastructure to grow your revenue",
+  "cta": {
+   "label": "Start now",
+   "go": "products"
+  },
+  "cta2": {
+   "label": "Pricing",
+   "go": "pricing"
+  },
+  "shape": "split"
+ },
+ "products": [
+  {
+   "name": "Payments",
+   "blurb": "An online payments platform engineered for growth.",
+   "price": "2.9% + 30¢",
+   "features": [
+    "1.5% for international cards",
+    "125+ payment methods"
+   ],
+   "icon": "credit-card",
+   "v": true
+  },
+  {
+   "name": "Billing",
+   "blurb": "Subscription management software",
+   "price": "",
+   "features": [
+    "Invoicing",
+    "Custom reports"
+   ],
+   "icon": "receipt",
+   "v": true
+  },
+  {
+   "name": "Terminal",
+   "blurb": "Tools to accept in-person payments and unify commerce.",
+   "price": "",
+   "features": [
+    "Card readers",
+    "Apps on device"
+   ],
+   "icon": "smartphone",
+   "v": true
+  },
+  {
+   "name": "Connect",
+   "blurb": "Embedded payments for platforms and marketplaces.",
+   "price": "",
+   "features": [
+    "Payouts to third parties",
+    "Stripe handles pricing for your users",
+    "Embedded financial services"
+   ],
+   "icon": "share",
+   "v": true
+  },
+  {
+   "name": "Issuing",
+   "blurb": "Infrastructure to create and manage virtual and physical cards.",
+   "price": "$0.10 a card",
+   "features": [
+    "$0.10 per virtual card",
+    "Spending limits and custom rules",
+    "Earn a share of interchange revenue"
+   ],
+   "icon": "credit-card",
+   "v": true
+  },
+  {
+   "name": "Radar",
+   "blurb": "AI-powered fraud and abuse protection.",
+   "price": "",
+   "features": [
+    "Adapts to new fraud patterns",
+    "No integration required"
+   ],
+   "icon": "shield",
+   "v": true
+  }
+ ],
+ "cards": [
+  {
+   "name": "Stripe Issuing card",
+   "network": "Visa",
+   "blurb": "Go from integration to live cards in minutes, not months.",
+   "fee": "$0.10 a card",
+   "features": [
+    "$0.10 per virtual card",
+    "Spending limits and custom rules"
+   ],
+   "image": "/brandimg/stripe/card.webp",
+   "v": true
+  }
+ ],
+ "fees": [
+  {
+   "title": "Cards and wallets",
+   "items": [
+    {
+     "label": "Successful domestic card transaction",
+     "value": "2.9% + 30¢",
+     "v": true
+    },
+    {
+     "label": "International cards",
+     "value": "+1.5%",
+     "v": true
+    },
+    {
+     "label": "Currency conversion",
+     "value": "+1%",
+     "v": true
+    },
+    {
+     "label": "Manually entered cards",
+     "value": "+0.5%",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Other payment methods",
+   "items": [
+    {
+     "label": "ACH Direct Debit",
+     "value": "0.8%",
+     "v": true
+    },
+    {
+     "label": "Klarna",
+     "value": "5.99% + 30¢",
+     "note": "Per successful transaction",
+     "v": true
+    },
+    {
+     "label": "Pix and UPI",
+     "value": "1.8% + 30¢",
+     "v": true
+    },
+    {
+     "label": "Stablecoins",
+     "value": "0.8%",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Money movement",
+   "items": [
+    {
+     "label": "Instant Payouts",
+     "value": "1.5%",
+     "note": "Minimum fee of 50¢",
+     "v": true
+    },
+    {
+     "label": "Instant currency conversion",
+     "value": "From 0.5%",
+     "v": true
+    },
+    {
+     "label": "Standard payouts",
+     "value": "Free",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Issuing and disputes",
+   "items": [
+    {
+     "label": "Virtual Issuing card",
+     "value": "$0.10",
+     "v": true
+    },
+    {
+     "label": "Standard physical Issuing card",
+     "value": "$3.50",
+     "v": true
+    },
+    {
+     "label": "Smart Disputes",
+     "value": "30%",
+     "note": "Of the disputed amount for each dispute you win",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "security": {
+  "title": "Security, reliability and compliance",
+  "body": "Payments run on isolated infrastructure with AES encryption, and Radar's machine learning watches every charge for fraud.",
+  "points": [
+   {
+    "title": "Isolated infrastructure",
+    "body": "Stripe's infrastructure for storing, decrypting, and transmitting card numbers runs in separate hosting infrastructure.",
+    "icon": "server"
+   },
+   {
+    "title": "AES encryption",
+    "body": "All card numbers are encrypted on disk with AES-256. Decryption keys are stored on separate machines.",
+    "icon": "lock"
+   },
+   {
+    "title": "3D Secure authentication",
+    "body": "Verify a customer's identity using 3D Secure, an authentication method, before an online card purchase.",
+    "icon": "shield"
+   }
+  ]
+ },
+ "faq": [],
+ "stats": [
+  {
+   "label": "average historical uptime",
+   "value": "99.999%"
+  },
+  {
+   "label": "API requests a day",
+   "value": "250 million+"
+  },
+  {
+   "label": "payment methods",
+   "value": "125+"
+  },
+  {
+   "label": "per successful domestic card charge",
+   "value": "2.9% + 30¢"
+  }
+ ],
+ "about": {
+  "title": "",
+  "body": "From startups to Fortune 500s, explore how millions of businesses use Stripe to start and scale their companies.",
+  "mission": ""
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "every fee, product price, Issuing card prices, payout fees",
+    "url": "https://stripe.com/pricing"
+   },
+   {
+    "what": "uptime, API volume, payment methods, product descriptions",
+    "url": "https://stripe.com/payments"
+   },
+   {
+    "what": "Issuing cards and card program",
+    "url": "https://stripe.com/issuing"
+   },
+   {
+    "what": "logo",
+    "url": "https://stripe.com/"
+   },
+   {
+    "what": "hero image",
+    "url": "https://images.stripeassets.com/fzn2n1nzq965/m9HBEK464p46FeNIhs2PV/f5054a93c8a0a6aabdd1c47675d610ae/wave_crop.jpg"
+   }
+  ],
+  "missing": [
+   "app screenshots"
+  ]
+ },
+ "lang": "en-US",
+ "nav": [
+  {
+   "label": "Payments",
+   "go": "products"
+  },
+  {
+   "label": "Issuing",
+   "go": "cards"
+  },
+  {
+   "label": "Pricing",
+   "go": "pricing"
+  },
+  {
+   "label": "Radar",
+   "go": "security"
+  }
+ ],
+ "navCta": {
+  "label": "Start now",
+  "go": "products"
+ },
+ "footer": [
+  {
+   "title": "Products",
+   "links": [
+    {
+     "label": "Payments",
+     "go": "products"
+    },
+    {
+     "label": "Billing"
+    },
+    {
+     "label": "Connect"
+    },
+    {
+     "label": "Issuing",
+     "go": "cards"
+    },
+    {
+     "label": "Radar",
+     "go": "security"
+    },
+    {
+     "label": "Terminal"
+    },
+    {
+     "label": "Pricing",
+     "go": "pricing"
+    }
+   ]
+  },
+  {
+   "title": "Solutions",
+   "links": [
+    {
+     "label": "Enterprises"
+    },
+    {
+     "label": "Startups"
+    },
+    {
+     "label": "Platforms"
+    },
+    {
+     "label": "Marketplaces"
+    },
+    {
+     "label": "SaaS"
+    }
+   ]
+  },
+  {
+   "title": "Developers",
+   "links": [
+    {
+     "label": "Documentation"
+    },
+    {
+     "label": "API reference"
+    },
+    {
+     "label": "API status"
+    },
+    {
+     "label": "Libraries and SDKs"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "kind": "products",
+   "title": "Flexible solutions for every business model.",
+   "source": "stripe.com/",
+   "link": {
+    "label": "Pricing",
+    "go": "pricing"
+   },
+   "count": 6,
+   "sub": "Grow your business with a comprehensive set of payments and financial tools",
+   "style": "cols2"
+  },
+  {
+   "kind": "stats",
+   "title": "The backbone of global commerce",
+   "source": "stripe.com/"
+  },
+  {
+   "kind": "cards",
+   "title": "Card issuing, on your terms.",
+   "source": "stripe.com/issuing",
+   "link": {
+    "label": "Issuing",
+    "go": "cards"
+   },
+   "sub": "Issue cards across markets with flexible options."
+  },
+  {
+   "kind": "security",
+   "title": "Security, reliability and compliance",
+   "source": "stripe.com/pricing",
+   "link": {
+    "label": "Radar",
+    "go": "security"
+   }
+  },
+  {
+   "kind": "cta",
+   "title": "Reliable, extensible infrastructure for every stack.",
+   "source": "stripe.com/",
+   "link": {
+    "label": "Start now",
+    "go": "products"
+   },
+   "sub": "Handle thousands of transactions per second with consistent speed and reliability, even during peak traffic periods."
+  }
+ ],
+ "pages": {
+  "products": {
+   "title": "Unified, global payments to grow your revenue",
+   "sub": ""
+  },
+  "pricing": {
+   "title": "Pricing built for businesses of all sizes",
+   "sub": ""
+  },
+  "cards": {
+   "title": "Launch faster with card issuing infrastructure built to scale.",
+   "sub": ""
+  },
+  "security": {
+   "title": "Security, reliability and compliance",
+   "sub": ""
+  },
+  "company": {
+   "title": "The backbone of global commerce",
+   "sub": ""
+  },
+  "help": {
+   "title": "",
+   "sub": ""
+  }
+ }
+}

@@ -1,0 +1,403 @@
+{
+  "id": "white_castle",
+  "domain": "fastfood",
+  "name": "White Castle",
+  "country": "US",
+  "site": "https://www.whitecastle.com/",
+  "blurb": "Crave Thy Castle.",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Item names, photos, logo and colours were read from the brand's own site (whitecastle.com/menu) in Dec 2026. The site publishes no prices and no item descriptions without a selected location, so both are left blank.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#000000",
+    "mute": "#5b6772",
+    "line": "#d9e6f2",
+    "card": "#f8f8f8",
+    "accent": "#0060a8",
+    "accentFg": "#ffffff",
+    "navBg": "#ffffff",
+    "navInk": "#000000",
+    "heroBg": "#0060a8",
+    "heroInk": "#ffffff",
+    "radius": "6px",
+    "font": "sans",
+    "caps": false,
+    "variant": "dark",
+    "fontFamily": "system-ui, sans-serif",
+    "headFont": "system-ui, sans-serif",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "WHITE CASTLE",
+    "image": "/brandlogos/white_castle.svg"
+  },
+  "hero": {
+    "headline": "White Castle",
+    "sub": "Crave Thy Castle.",
+    "cta": "See menu",
+    "cta2": "Find a location"
+  },
+  "categories": [
+    {
+      "title": "Menu",
+      "items": [
+        {
+          "name": "Sloppy Joe Slider",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/01-sloppy-joe-slider.webp"
+        },
+        {
+          "name": "Mac & Cheese Nibblers",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/02-mac-cheese-nibblers.webp"
+        },
+        {
+          "name": "Double Cheese Slider",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/03-double-cheese-slider.webp"
+        },
+        {
+          "name": "Cheese Slider",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/04-cheese-slider.webp"
+        },
+        {
+          "name": "The Original Slider®",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/05-the-original-slider.webp"
+        },
+        {
+          "name": "Crispy Chicken Slider",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/06-crispy-chicken-slider.webp"
+        },
+        {
+          "name": "Bacon & Cheddar Chicken Slider",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/07-bacon-cheddar-chicken-slider.webp"
+        },
+        {
+          "name": "Panko Breaded Fish Slider",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/08-panko-breaded-fish-slider.webp"
+        },
+        {
+          "name": "Bacon Cheese Slider",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/09-bacon-cheese-slider.webp"
+        },
+        {
+          "name": "Chicken Ring Slider",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/10-chicken-ring-slider.webp"
+        },
+        {
+          "name": "Breakfast Slider",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/11-breakfast-slider.webp"
+        },
+        {
+          "name": "Original Slider® with Egg & Cheese",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/12-original-slider-with-egg-cheese.webp"
+        },
+        {
+          "name": "Breakfast Toast Sandwich",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/13-breakfast-toast-sandwich.webp"
+        },
+        {
+          "name": "Hash Brown Nibblers®",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/14-hash-brown-nibblers.webp"
+        },
+        {
+          "name": "Two Breakfast Sliders Combo",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/15-two-breakfast-sliders-combo.webp"
+        },
+        {
+          "name": "Two Breakfast Toast Sandwiches Combo",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/16-two-breakfast-toast-sandwiches-combo.webp"
+        },
+        {
+          "name": "Chicken Ring Combo",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/17-chicken-ring-combo.webp"
+        },
+        {
+          "name": "Chicken Ring Slider Combo",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/18-chicken-ring-slider-combo.webp"
+        },
+        {
+          "name": "10 Sack of Original Sliders",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/19-10-sack-of-original-sliders.webp"
+        },
+        {
+          "name": "Crave Clutch",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/20-crave-clutch.webp"
+        },
+        {
+          "name": "Shareable Meal #8",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/21-shareable-meal-8.webp"
+        },
+        {
+          "name": "Shareable Meal #9",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/22-shareable-meal-9.webp"
+        },
+        {
+          "name": "Shareable Meal #10",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/23-shareable-meal-10.webp"
+        },
+        {
+          "name": "Buy ’em by the Sack™",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/24-buy-em-by-the-sack.webp"
+        },
+        {
+          "name": "Crave Case®",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/25-crave-case.webp"
+        },
+        {
+          "name": "Crave Crate®",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/26-crave-crate.webp"
+        },
+        {
+          "name": "French Fries",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/27-french-fries.webp"
+        },
+        {
+          "name": "Loaded Fries",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/28-loaded-fries.webp"
+        },
+        {
+          "name": "Onion Chips/Onion Rings",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/29-onion-chips-onion-rings.webp"
+        },
+        {
+          "name": "Mozzarella Cheese Sticks",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/30-mozzarella-cheese-sticks.webp"
+        },
+        {
+          "name": "Fish Nibblers®",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/31-fish-nibblers.webp"
+        },
+        {
+          "name": "Chicken Rings",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/32-chicken-rings.webp"
+        },
+        {
+          "name": "Strawberry Cheesecake on-a-Stick",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/33-strawberry-cheesecake-on-a-stick.webp"
+        },
+        {
+          "name": "Fudge Dipped Brownie-on-a-Stick",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/34-fudge-dipped-brownie-on-a-stick.webp"
+        },
+        {
+          "name": "Gooey Buttercake-on-a-Stick",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/35-gooey-buttercake-on-a-stick.webp"
+        },
+        {
+          "name": "Chicken Breast Sliders",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/36-chicken-breast-sliders.webp"
+        },
+        {
+          "name": "Sausage, Egg and Cheese Sliders",
+          "price": "",
+          "desc": "",
+          "v": false,
+          "image": "/brandimg/white_castle/37-sausage-egg-and-cheese-sliders.webp"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "title": "About White Castle",
+    "body": "White Castle has been the destination for crave-worthy food since 1921. Explore the menu, find a location near you, or order ahead for pickup or delivery. When cravings hit, Crave Thy Castle."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "official menu page (item names, photos, categories)",
+        "url": "https://www.whitecastle.com/menu"
+      },
+      {
+        "what": "item photos, all served from the brand own image host",
+        "url": "https://www.whitecastle.com/dA/"
+      },
+      {
+        "what": "official logo (SVG)",
+        "url": "https://www.whitecastle.com/dA/ac90b6b7ef/white-castle-logo-blue.svg"
+      },
+      {
+        "what": "about text and tagline (home page description)",
+        "url": "https://www.whitecastle.com/"
+      },
+      {
+        "what": "brand colour (site header background #0060a8)",
+        "url": "https://www.whitecastle.com/menu"
+      },
+      {
+        "what": "colours, fonts and nav labels read from the live site computed styles and header links, Dec 2026",
+        "url": "https://www.whitecastle.com/"
+      },
+      {
+        "what": "hero copy, live page heading (Dec 2026)",
+        "url": "https://www.whitecastle.com/"
+      },
+      {
+        "what": "accent #0060a8: computed button background-color on the live home/menu page; hero band #0060a8; individual stylesheet files not captured, values read with getComputedStyle",
+        "url": "https://www.whitecastle.com/"
+      },
+      {
+        "what": "landing section order, headings and copy from the live home page, Dec 2026 (read in order)",
+        "url": "https://www.whitecastle.com/"
+      }
+    ],
+    "missing": [
+      "prices (not published without a selected location)",
+      "item descriptions (not published on the menu page)",
+      "font: the site font was not identified, a generic sans is used",
+      "hidden nav entries (no screen built): Grocery, More",
+      "location list (not published without a selected location)",
+      "font: site font file not identified (no @font-face read); generic sans used"
+    ]
+  },
+  "locations": [],
+  "nav": [
+    {
+      "label": "Menu",
+      "go": "menu"
+    },
+    {
+      "label": "Locations",
+      "go": "locations"
+    },
+    {
+      "label": "Grocery",
+      "go": "grocery"
+    },
+    {
+      "label": "More",
+      "go": "more"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "hero",
+      "variant": "compact"
+    },
+    {
+      "kind": "band",
+      "variant": "tint",
+      "title": "Earn Points, Complete Quests, Get Rewards!",
+      "body": "Your first mobile order when you sign up for Craver Nation Rewards in the app.",
+      "cta": "Order now",
+      "cta2": "menu"
+    },
+    {
+      "kind": "band",
+      "variant": "light",
+      "title": "We’re a Best Place to Work",
+      "body": "Our team members voted and their feedback has earned us top honors as a Crave-worthy employer.",
+      "cta2": "menu"
+    },
+    {
+      "kind": "app",
+      "title": "Download the App"
+    }
+  ]
+}

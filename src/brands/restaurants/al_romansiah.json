@@ -1,0 +1,329 @@
+{
+  "id": "al_romansiah",
+  "domain": "restaurants",
+  "name": "Al Romansiah",
+  "country": "SA",
+  "site": "https://www.alromansiah.com/ar",
+  "blurb": "Al Romansiah: Saudi popular food since 1997 - mandi, madhbi, grills and boxes, 60+ branches across Saudi Arabia and Bahrain.",
+  "mode": "order",
+  "verified": "partial",
+  "note": "Rebuilt from the official ordering API (apis.alromansiah.com, branchId=1): 28 items across 5 departments, every photo a cloudfront original at 900-1290px pre-crop, 1:1 crops at 900px. Sections dropped because their photos only exist at ~500px or fewer than 4 distinct compliant photos: الأطباق الجانبية, الحلويات, بوكسات الرومانسية, منيو الجمعات; المشويات and اللحوم merged into one combined department. ربع تيس مندي and تيس مندي dropped (site uses the same photo as نصف تيس مندي). Hero is the signature بوكس الرومانسية product photo, not used by any menu item. Items priced 0 in the API are shown unpriced (v=false). verified=partial: three API products carry no price.",
+  "theme": {
+    "bg": "#ffffff",
+    "ink": "#591d1a",
+    "mute": "#9ca3af",
+    "line": "#f7f5ec",
+    "card": "#ffffff",
+    "accent": "#e86f31",
+    "accentFg": "#ffffff",
+    "navBg": "#591d1a",
+    "navInk": "#ffffff",
+    "heroBg": "#faf5ed",
+    "heroInk": "#591d1a",
+    "radius": "10px",
+    "font": "sans",
+    "caps": false,
+    "variant": "center",
+    "fontFamily": "IBM Plex Sans Arabic, system-ui, sans-serif",
+    "headFont": "IBM Plex Sans Arabic, system-ui, sans-serif",
+    "headWeight": "700"
+  },
+  "logo": {
+    "text": "الرومانسية",
+    "image": "/brandlogos/al_romansiah.svg"
+  },
+  "hero": {
+    "headline": "اكل يحبه قلبك",
+    "sub": "",
+    "cta": "اطلب الان",
+    "cta2": "المنتجات",
+    "image": "/brandimg/al_romansiah/hero.webp"
+  },
+  "categories": [
+    {
+      "title": "المشويات واللحوم",
+      "items": [
+        {
+          "name": "مشويات دجاج",
+          "price": "27 SAR",
+          "desc": "تشكيلة من كباب دجاج مع أوصال دجاج مطهي بالتتبيلة الخاصة والمميزة بطعهما يُقدم مع الطماطم والبصل المشوي",
+          "image": "/brandimg/al_romansiah/001.webp",
+          "v": true
+        },
+        {
+          "name": "اوصال دجاج",
+          "price": "27 SAR",
+          "desc": "أسياخ الأوصال بالتتبيلة اللذيذة  يُقدم مع الطماطم والبصل المشوي",
+          "image": "/brandimg/al_romansiah/002.webp",
+          "v": true
+        },
+        {
+          "name": "اوصال لحم",
+          "price": "33 SAR",
+          "desc": "أسياخ من اوصال اللحم مع تتبيلة لذيذة تقدم مع الطماطم المشوية والبصل",
+          "image": "/brandimg/al_romansiah/003.webp",
+          "v": true
+        },
+        {
+          "name": "نصف تيس مندي",
+          "price": "744 SAR",
+          "desc": "نصف تيس بنكهته الخاصة طهي مندي",
+          "image": "/brandimg/al_romansiah/004.webp",
+          "v": true
+        },
+        {
+          "name": "مقلوبة لحم",
+          "price": "",
+          "desc": "مقلوبة الرومانسية طبقات من اللحم والخضار والأرز",
+          "image": "/brandimg/al_romansiah/005.webp",
+          "v": false
+        },
+        {
+          "name": "تيس حنيذ",
+          "price": "",
+          "desc": "تيس  بنكهته الخاصة طهي حنيذ",
+          "image": "/brandimg/al_romansiah/006.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "الدجاج",
+      "items": [
+        {
+          "name": "دجاج مشوي على الفحم",
+          "price": "24 SAR",
+          "desc": "دجاج وطني مشوي على الفحم",
+          "image": "/brandimg/al_romansiah/007.webp",
+          "v": true
+        },
+        {
+          "name": "دجاج مدفون",
+          "price": "24 SAR",
+          "desc": "دجاج بالتتبيلة الرومانسية طهي مدفون",
+          "image": "/brandimg/al_romansiah/008.webp",
+          "v": true
+        },
+        {
+          "name": "دجاج شواية",
+          "price": "24 SAR",
+          "desc": "دجاج بتتبيلة الشواء المميزة بطعمها",
+          "image": "/brandimg/al_romansiah/009.webp",
+          "v": true
+        },
+        {
+          "name": "دجاج سادة",
+          "price": "16 SAR",
+          "desc": "دجاج بالتتبيلة الرومانسية",
+          "image": "/brandimg/al_romansiah/010.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "بوكسات المتكتك",
+      "items": [
+        {
+          "name": "بُوكس تكاماسالا",
+          "price": "26 SAR",
+          "desc": "بُوكس تكاماسالا + طحينة + سلطة حار + صنفين إضافية من اختيارك",
+          "image": "/brandimg/al_romansiah/011.webp",
+          "v": true
+        },
+        {
+          "name": "بوكس دجاج مظبي",
+          "price": "26 SAR",
+          "desc": "بُوكس دجاج مظبي + طحينة + سلطة حار + صنفين إضافية من اختيارك",
+          "image": "/brandimg/al_romansiah/012.webp",
+          "v": true
+        },
+        {
+          "name": "بوكس دجاج شواية",
+          "price": "26 SAR",
+          "desc": "بُوكس دجاج شواية + طحينة + سلطة حار + صنفين إضافية من اختيارك",
+          "image": "/brandimg/al_romansiah/013.webp",
+          "v": true
+        },
+        {
+          "name": "بُوكس بتر تشكن",
+          "price": "26 SAR",
+          "desc": "بُوكس بتر تشكن+ طحينة + سلطة حار + صنفين إضافية من اختيارك",
+          "image": "/brandimg/al_romansiah/014.webp",
+          "v": true
+        },
+        {
+          "name": "بُوكس مشكل مشاوي",
+          "price": "30 SAR",
+          "desc": "بُوكس مشكل مشاوي مع الأرز او بدون الأرز + طحينة + سلطة حار + صنفين إضافية من اختيارك",
+          "image": "/brandimg/al_romansiah/015.webp",
+          "v": true
+        },
+        {
+          "name": "بُوكس مشكل مشاوي لحم",
+          "price": "33 SAR",
+          "desc": "بُوكس مشكل مشاوي لحم مع الأرز او بدون الأرز + طحينة + سلطة حار + صنفين إضافية من اختيارك",
+          "image": "/brandimg/al_romansiah/016.webp",
+          "v": true
+        },
+        {
+          "name": "بُوكس كباب دجاج",
+          "price": "27 SAR",
+          "desc": "بُوكس كباب دجاج  مع الأرز او بدون الأرز + طحينة + سلطة حار + صنفين إضافية من اختيارك",
+          "image": "/brandimg/al_romansiah/017.webp",
+          "v": true
+        },
+        {
+          "name": "بُوكس أوصال دجاج",
+          "price": "27 SAR",
+          "desc": "بُوكس أوصال دجاج  مع الأرز او بدون الأرز + طحينة + سلطة حار + صنفين إضافية من اختيارك",
+          "image": "/brandimg/al_romansiah/018.webp",
+          "v": true
+        }
+      ]
+    },
+    {
+      "title": "المقبلات",
+      "items": [
+        {
+          "name": "مقبلات مشكلة جاهزة",
+          "price": "15 SAR",
+          "desc": "طبق مشكل من المقبلات اللذيذة",
+          "image": "/brandimg/al_romansiah/019.webp",
+          "v": true
+        },
+        {
+          "name": "سلطة خضراء",
+          "price": "9 SAR",
+          "desc": "تشكيلة من الخضار الخيار والطماطم الخس والملفوف",
+          "image": "/brandimg/al_romansiah/020.webp",
+          "v": true
+        },
+        {
+          "name": "سلطة الجرجير",
+          "price": "9 SAR",
+          "desc": "يُحضر من اجود أنواع الخضار الجرجير الطماطم والبصل والليمون",
+          "image": "/brandimg/al_romansiah/021.webp",
+          "v": true
+        },
+        {
+          "name": "حمص",
+          "price": "9 SAR",
+          "desc": "حمص الرومانسية المميز بالطحينة والزيت الزيتون يُقدم مع الخبز",
+          "image": "/brandimg/al_romansiah/022.webp",
+          "v": true
+        },
+        {
+          "name": "متبل",
+          "price": "9 SAR",
+          "desc": "مزيج من الباذنجان والطحينة وزيت الزيتون يُقدم على طريقة الرومانسية",
+          "image": "/brandimg/al_romansiah/023.webp",
+          "v": true
+        },
+        {
+          "name": "سلطة الفتوش",
+          "price": "",
+          "desc": "مزيج من الخضار والخبز المُحمص يتميز بنكهته الخاصة",
+          "image": "/brandimg/al_romansiah/024.webp",
+          "v": false
+        }
+      ]
+    },
+    {
+      "title": "المشروبات والعصائر",
+      "items": [
+        {
+          "name": "لبن العتش",
+          "price": "3 SAR",
+          "desc": "لبن العتش",
+          "image": "/brandimg/al_romansiah/025.webp",
+          "v": true
+        },
+        {
+          "name": "العصائر الطبيعية",
+          "price": "10 SAR",
+          "desc": "عصائر طبيعية لجميع أنواع الفاكهة",
+          "image": "/brandimg/al_romansiah/026.webp",
+          "v": true
+        },
+        {
+          "name": "مشروبات غازية",
+          "price": "4 SAR",
+          "desc": "مشروبات غازية",
+          "image": "/brandimg/al_romansiah/027.webp",
+          "v": true
+        },
+        {
+          "name": "لبن",
+          "price": "2 SAR",
+          "desc": "لبن المراعي",
+          "image": "/brandimg/al_romansiah/028.webp",
+          "v": true
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "name": "فرع الروابي",
+      "address": "3908 الزبير بن العوام، الروابي، الرياض 14214 7823، السعودية",
+      "hours": "حسب الفرع، انظر alromansiah.com/ar/branches"
+    }
+  ],
+  "about": {
+    "title": "قصتنا",
+    "body": "بدأت مطاعم الرومانسية مسيرتها عام 1997م بافتتاح أول فروعها، وواصلت منذ ذلك الحين تقديم الأكلات الشعبية الأصيلة بجودة عالية ومذاق مميز. توسعت السلسلة إلى اكثر من 60 فرعًا تغطى مختلف مناطق المملكة العربية السعودية والبحرين."
+  },
+  "assets": {
+    "sources": [
+      {
+        "what": "departments, item names, Arabic descriptions, SAR prices and photos",
+        "url": "https://apis.alromansiah.com/api/v1/products?categoryId=60&branchId=1"
+      },
+      {
+        "what": "slogan, nav labels, story, branch address",
+        "url": "https://www.alromansiah.com/ar"
+      },
+      {
+        "what": "logo",
+        "url": "https://www.alromansiah.com/Roman-Logo.svg"
+      },
+      {
+        "what": "colours and font: brand orange #E86F31 (live markup), dark brown #591D1A, cream #FAF5ED, IBM Plex Sans Arabic",
+        "url": "https://www.alromansiah.com/_next/static/chunks/1z-m4u_p62rre.css"
+      }
+    ],
+    "missing": [
+      "اطلب الان (order now) opens the mobile-app prompt on the live site; there is no web order page to link"
+    ]
+  },
+  "nav": [
+    {
+      "label": "قصتنا",
+      "go": "/ar/story"
+    },
+    {
+      "label": "المركز الإعلامي",
+      "go": "/ar/media"
+    },
+    {
+      "label": "المنتجات",
+      "go": "/ar/products"
+    },
+    {
+      "label": "مضياف للحفلات",
+      "go": "https://medhyaf.alromansiah.com/"
+    },
+    {
+      "label": "عوافي",
+      "go": "/ar/awafi"
+    },
+    {
+      "label": "فروعنا",
+      "go": "/ar/branches"
+    },
+    {
+      "label": "اطلب الان",
+      "go": "/ar"
+    }
+  ]
+}

@@ -1,0 +1,422 @@
+{
+ "id": "cashapp",
+ "family": "fintech",
+ "kind": "wallet",
+ "name": "Cash App",
+ "country": "US",
+ "site": "https://cash.app/",
+ "blurb": "Cash App",
+ "verified": "yes",
+ "note": "Card terms, ATM fee, monthly fee answer and Green benefits read on cash.app/card (1 December 2026). Overdraft, Borrow, savings interest, account numbers and support hours from cash.app. Security figures from cash.app/security. Brand green #00D632 from cash.app. Balances, transactions, payees and bills in the app screens are the built-in account's own figures.",
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#000000",
+  "mute": "#5c5c5c",
+  "line": "#e6e6e6",
+  "card": "#ffffff",
+  "accent": "#00d632",
+  "accentFg": "#000000",
+  "navBg": "#000000",
+  "navInk": "#ffffff",
+  "heroBg": "#f6f6f6",
+  "heroInk": "#000000",
+  "appBg": "#ffffff",
+  "appCard": "#f6f6f6",
+  "appInk": "#000000",
+  "appMute": "#5c5c5c",
+  "appLine": "#e6e6e6",
+  "cardArt": [
+   "#00d632",
+   "#0f1a12"
+  ],
+  "radius": "22px",
+  "font": "sans",
+  "caps": false,
+  "variant": "split"
+ },
+ "logo": {
+  "text": "Cash App",
+  "image": "/brandlogos/cashapp.svg"
+ },
+ "hero": {
+  "image": "/brandimg/cashapp/hero.webp",
+  "headline": "The way money should work",
+  "cta": {
+   "label": "Sign up now",
+   "go": "products"
+  },
+  "cta2": {
+   "label": "Order a Cash App Card",
+   "go": "cards"
+  },
+  "shape": "wide"
+ },
+ "products": [
+  {
+   "name": "Cash App Card",
+   "blurb": "Your card should arrive in the mail within 10 business days.",
+   "price": "Free",
+   "features": [
+    "No monthly or hidden fees",
+    "No minimum balance or activity requirements"
+   ],
+   "icon": "credit-card",
+   "v": true
+  },
+  {
+   "name": "Cash App Green",
+   "blurb": "It's easier than ever to earn our best benefits yet—higher Borrow limits, up to 3.5% savings interest, free overdraft coverage, and free withdrawals from 40k in-network ATMs.",
+   "price": "",
+   "features": [
+    "Up to 3.5% savings interest",
+    "Up to $200 in overdraft coverage",
+    "Free withdrawals",
+    "Higher Borrow limits"
+   ],
+   "icon": "sparkles",
+   "v": true
+  },
+  {
+   "name": "Savings",
+   "blurb": "We make it easy to save and grow your money with up to 3.5% interest, automatic savings tools",
+   "price": "",
+   "features": [
+    "Up to 3.5% interest",
+    "Automatic savings tools",
+    "No minimum balance"
+   ],
+   "icon": "piggy-bank",
+   "v": true
+  },
+  {
+   "name": "Borrow",
+   "blurb": "",
+   "price": "",
+   "features": [
+    "Borrow up to $500",
+    "No credit check",
+    "Free overdraft coverage up to $200",
+    "Eligibility requirements apply"
+   ],
+   "icon": "banknote",
+   "v": true
+  },
+  {
+   "name": "Afterpay on Cash App",
+   "blurb": "",
+   "price": "",
+   "features": [
+    "No hidden fees"
+   ],
+   "icon": "calendar",
+   "v": true
+  },
+  {
+   "name": "Stocks and bitcoin",
+   "blurb": "",
+   "price": "",
+   "features": [
+    "Buy and sell bitcoin"
+   ],
+   "icon": "trending-up",
+   "v": true
+  }
+ ],
+ "cards": [
+  {
+   "name": "Cash App Card",
+   "network": "Visa",
+   "blurb": "When you have a Cash App Card, there are no minimum balance or activity requirements.",
+   "fee": "Free",
+   "features": [
+    "You can use your Cash App Card at any ATM for a $2.50 fee"
+   ],
+   "image": "/brandimg/cashapp/card.webp",
+   "v": true
+  }
+ ],
+ "fees": [
+  {
+   "title": "Card and account",
+   "items": [
+    {
+     "label": "Cash App Card",
+     "value": "Free",
+     "v": true
+    },
+    {
+     "label": "Monthly fee",
+     "value": "None",
+     "v": true
+    },
+    {
+     "label": "Minimum balance",
+     "value": "None",
+     "v": true
+    },
+    {
+     "label": "ATM withdrawal",
+     "value": "$2.50",
+     "note": "Plus any out-of-network fee from the ATM operator",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Green and credit",
+   "items": [
+    {
+     "label": "Cash App Green monthly card spend",
+     "value": "$500 or more",
+     "v": true
+    },
+    {
+     "label": "Overdraft coverage with Green",
+     "value": "Up to $200",
+     "v": true
+    },
+    {
+     "label": "Borrow",
+     "value": "Up to $500",
+     "note": "No credit check",
+     "v": true
+    }
+   ]
+  },
+  {
+   "title": "Savings",
+   "items": [
+    {
+     "label": "Savings interest",
+     "value": "Up to 3.5%",
+     "v": true
+    }
+   ]
+  }
+ ],
+ "security": {
+  "title": "Security built into every swipe, tap, and send",
+  "body": "Cash App monitors, detects and blocks scams around the clock, and has helped protect customers from $3.5B+ in scam losses.",
+  "points": [
+   {
+    "title": "Lock your card in seconds",
+    "body": "Lock Cash App Card instantly from the app. Transactions get declined automatically until you unlock it.",
+    "icon": "lock"
+   },
+   {
+    "title": "Real-time alerts when it counts",
+    "body": "Cash App sends alerts for sign-ins, large transactions, and changes to your account settings.",
+    "icon": "bell"
+   },
+   {
+    "title": "Require extra security to move money",
+    "body": "You can add an extra layer of security to your account using your face, fingerprint, or PIN so only you can access your money.",
+    "icon": "shield"
+   },
+   {
+    "title": "Call us 7 days a week",
+    "body": "Prefer to talk? Reach our phone support team at 1 (800) 969-1940, available 7 days a week.",
+    "icon": "phone"
+   }
+  ]
+ },
+ "faq": [],
+ "stats": [
+  {
+   "label": "active accounts",
+   "value": "59 million+"
+  },
+  {
+   "label": "protected from scam losses",
+   "value": "$3.5B+"
+  },
+  {
+   "label": "savings interest",
+   "value": "Up to 3.5%"
+  },
+  {
+   "label": "FDIC insurance",
+   "value": "$250,000"
+  }
+ ],
+ "about": {
+  "title": "",
+  "body": "From getting paid to growing what you've got, Cash App makes managing your money effortless and instant—without all the fees.",
+  "mission": "The way money should work."
+ },
+ "assets": {
+  "sources": [
+   {
+    "what": "card terms, ATM fee, monthly fee answer, custom designs",
+    "url": "https://cash.app/card"
+   },
+   {
+    "what": "Green benefits, overdraft, Borrow, savings interest, support hours",
+    "url": "https://cash.app/"
+   },
+   {
+    "what": "Zero Fraud Liability, scam figures, FDIC insurance",
+    "url": "https://cash.app/security"
+   },
+   {
+    "what": "logo",
+    "url": "https://cash.app/card"
+   },
+   {
+    "what": "hero image",
+    "url": "https://images.ctfassets.net/jwea2w833xe7/43hZWUYuR2wCb28MJGZAXw/393d2ebfa849e3c9c98be38c0de0ba06/Card_scrollstopper.png"
+   }
+  ],
+  "missing": [
+   "app screenshots"
+  ]
+ },
+ "lang": "en-US",
+ "nav": [
+  {
+   "label": "Send money for free",
+   "go": "products"
+  },
+  {
+   "label": "Order a Cash App Card",
+   "go": "cards"
+  },
+  {
+   "label": "Know your money is safe",
+   "go": "security"
+  },
+  {
+   "label": "Press",
+   "go": "company"
+  }
+ ],
+ "navCta": {
+  "label": "Sign up",
+  "go": "products"
+ },
+ "footer": [
+  {
+   "title": "Cash App",
+   "links": [
+    {
+     "label": "Careers"
+    },
+    {
+     "label": "Press",
+     "go": "company"
+    },
+    {
+     "label": "Help"
+    },
+    {
+     "label": "Status"
+    },
+    {
+     "label": "Legal"
+    },
+    {
+     "label": "Licenses"
+    },
+    {
+     "label": "Privacy Notice"
+    }
+   ]
+  },
+  {
+   "title": "Cards",
+   "links": [
+    {
+     "label": "Sutton prepaid card"
+    },
+    {
+     "label": "Sutton debit flex card"
+    },
+    {
+     "label": "Bancorp debit flex card"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "kind": "products",
+   "title": "Earn, save, and do more with Cash App Green",
+   "source": "cash.app/",
+   "link": {
+    "label": "Send money for free",
+    "go": "products"
+   },
+   "count": 3,
+   "sub": "It's easier than ever to earn our best benefits yet—higher Borrow limits, up to 3.5% savings interest, free overdraft coverage, and free withdrawals from 40k in-network ATMs.",
+   "style": "list"
+  },
+  {
+   "kind": "text",
+   "title": "Sending money is fast, free, and made for you",
+   "source": "cash.app/",
+   "sub": "We monitor, detect, and block scams around the clock so you can send and spend with confidence."
+  },
+  {
+   "kind": "cards",
+   "title": "Cash App Card is the debit card that works for you",
+   "source": "cash.app/",
+   "link": {
+    "label": "Order a Cash App Card",
+    "go": "cards"
+   },
+   "sub": "Explore our flexible ways to bridge the gap between payday and bill pay."
+  },
+  {
+   "kind": "security",
+   "title": "Security built into every swipe, tap, and send",
+   "source": "cash.app/",
+   "link": {
+    "label": "Know your money is safe",
+    "go": "security"
+   },
+   "style": "split"
+  },
+  {
+   "kind": "stats",
+   "title": "The money app trusted by 59 million+ active accounts",
+   "source": "cash.app/",
+   "style": "cards"
+  },
+  {
+   "kind": "cta",
+   "title": "Make your money go even further",
+   "source": "cash.app/",
+   "link": {
+    "label": "Sign up now",
+    "go": "products"
+   },
+   "sub": "We make it easy to save and grow your money with up to 3.5% interest, automatic savings tools"
+  }
+ ],
+ "pages": {
+  "products": {
+   "title": "Earn, save, and do more with Cash App Green",
+   "sub": ""
+  },
+  "pricing": {
+   "title": "Make your money go even further",
+   "sub": ""
+  },
+  "cards": {
+   "title": "Meet Cash App Card",
+   "sub": ""
+  },
+  "security": {
+   "title": "Cash App helps you keep your money safe from fraud",
+   "sub": ""
+  },
+  "company": {
+   "title": "The money app trusted by 59 million+ active accounts",
+   "sub": ""
+  },
+  "help": {
+   "title": "",
+   "sub": ""
+  }
+ }
+}
