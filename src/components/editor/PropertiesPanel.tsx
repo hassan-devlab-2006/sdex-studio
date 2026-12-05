@@ -6,6 +6,8 @@ import { CHARACTER_DEFAULTS } from "@/lib/ast/character";
 import type { ForgeNode } from "@/lib/ast/types";
 import { ELEMENTS } from "@/lib/ast/registry";
 import { FONTS } from "@/lib/ast/fonts";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
 import { Icon } from "./Icon";
 
 const inputClass =
@@ -13,7 +15,7 @@ const inputClass =
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="mb-1.5 flex items-center gap-2">
+    <div className="mb-[4px] flex items-center gap-2">
       <div className="w-[84px] flex-none whitespace-nowrap text-[length:var(--text-sm)] text-[color:var(--fg-3)]">{label}</div>
       <div className="min-w-0 flex-1">{children}</div>
     </div>
@@ -69,16 +71,18 @@ function SelectField({
 }) {
   return (
     <Field label={label}>
-      <select
-        aria-label={label}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="h-[30px] w-full appearance-none rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] text-[#dcdce3] outline-none focus:border-[color:var(--line-2)]"
-      >
-        {options.map((option) => (
-          <option key={option || "__empty"} value={option} className="bg-[var(--bg-2)]">{option || "Default"}</option>
-        ))}
-      </select>
+      <Select value={value || "__none"} onValueChange={(next) => onChange(next === "__none" ? "" : next)}>
+        <SelectTrigger aria-label={label}>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {options.map((option) => (
+            <SelectItem key={option || "__empty"} value={option || "__none"}>
+              {option || "Default"}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </Field>
   );
 }
@@ -260,18 +264,17 @@ function SliderField({
   const v = Number.isFinite(n) && value.trim() !== "" ? n : fallback;
   return (
     <Field label={label}>
-      <div className="flex h-[30px] items-center gap-2">
-        <input
-          type="range"
+      <div className="flex h-[28px] items-center gap-2">
+        <Slider
           aria-label={label}
+          className="min-w-0 flex-1"
           min={min}
           max={max}
           step={step}
-          value={v}
-          onChange={(event) => onChange(String(Math.round(Number(event.target.value) * 100) / 100))}
-          className="h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-[var(--bg-5)] accent-[var(--accent)]"
+          value={[v]}
+          onValueChange={([next]) => onChange(String(Math.round(Number(next) * 100) / 100))}
         />
-        <span className="w-[34px] flex-none text-right font-mono text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{Math.round(v * 100)}%</span>
+        <span className="w-[34px] flex-none text-right font-mono text-[length:var(--text-micro)] text-[color:var(--fg-2)]">{Math.round(v * 100)}%</span>
       </div>
     </Field>
   );
