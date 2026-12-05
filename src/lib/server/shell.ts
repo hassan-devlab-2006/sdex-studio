@@ -1,5 +1,5 @@
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
-import { openSync } from "node:fs";
+import { existsSync, openSync, realpathSync } from "node:fs";
 import path from "node:path";
 
 /**
@@ -14,8 +14,10 @@ import path from "node:path";
  *    started.
  *
  * The Windows details are the ones that bite: npm, npx, pnpm and yarn are .cmd shims, and spawning a
- * .cmd without a shell throws EINVAL (CVE-2024-27980), so they are resolved to the shim and started
- * through a shell that is told to hand the arguments over verbatim.
+ * .cmd without a shell throws EINVAL (CVE-2024-27980), so they are resolved to the shim's full path
+ * and started through cmd.exe with a fixed argument vector. Every argument is checked against the
+ * characters cmd.exe treats as syntax and refused if it has one, so nothing is ever interpolated
+ * into a command line as code.
  */
 
 const OUT_CAP = 24000;
@@ -33,12 +35,42 @@ export function resolveProgram(name: string, platform: NodeJS.Platform = process
 /**
  * A path inside the workspace, or a refusal. Both separators are handled, so a Windows machine
  * refuses "..\\.." the same way a Linux one refuses "../..".
+ *
+ * The check is also made on real paths: a symlink (or junction) inside the workspace that points
+ * outside it is refused, for existing paths and for new files below an existing link. Pass
+ * realpath = null to skip that step, which only makes sense for tests with a foreign path module.
  */
-export function safeJoin(root: string, rel: string, api: Pick<typeof path, "resolve" | "relative" | "isAbsolute"> = path): string {
+export function safeJoin(
+  root: string,
+  rel: string,
+  api: Pick<typeof path, "resolve" | "relative" | "isAbsolute" | "dirname"> = path,
+  realpath: ((p: string) => string) | null = api === path ? realpathSync : null,
+): string {
   const trimmed = String(rel ?? "").replace(/^[\\/]+/, "");
   const abs = api.resolve(root, trimmed);
-  const back = api.relative(root, abs);
-  if (back.startsWith("..") || api.isAbsolute(back)) throw new Error("path escapes the workspace");
+  const outside = (back: string) => back === ".." || back.startsWith("..\\") || back.startsWith("../") || api.isAbsolute(back);
+  if (outside(api.relative(root, abs))) throw new Error("path escapes the workspace");
+  if (realpath) {
+    // The target may not exist yet: resolve its deepest existing ancestor and put the rest back.
+    const real = (p: string): string => {
+      let head = p;
+      const tail: string[] = [];
+      for (;;) {
+        try {
+          const resolved = realpath(head);
+          return tail.length ? api.resolve(resolved, ...tail.reverse()) : resolved;
+        } catch (error) {
+          const code = (error as NodeJS.ErrnoException)?.code;
+          if (code !== "ENOENT" && code !== "ENOTDIR") throw new Error("path cannot be verified inside the workspace");
+          const up = api.dirname(head);
+          if (up === head) return p;
+          tail.push(head.slice(up.length).replace(/^[\\/]+/, ""));
+          head = up;
+        }
+      }
+    };
+    if (outside(api.relative(real(root), real(abs)))) throw new Error("path escapes the workspace");
+  }
   return abs;
 }
 
@@ -132,14 +164,56 @@ function collect(child: ChildProcess, started: number, timeoutMs: number): Promi
   });
 }
 
+// cmd.exe reads these as syntax even inside quotes (% and ! expand, " ends the quote) or outside them.
+const CMD_UNSAFE = /[\r\n\0"%^&|<>!`]/;
+
+function findOnPath(file: string, env: NodeJS.ProcessEnv, exists: (p: string) => boolean): string | null {
+  const dirs = (env.Path ?? env.PATH ?? "").split(";").filter(Boolean);
+  for (const dir of dirs) {
+    const candidate = `${dir.replace(/[\\/]+$/, "")}\\${file}`;
+    if (exists(candidate)) return candidate;
+  }
+  return null;
+}
+
+export type Launch = { file: string; args: string[]; verbatim: boolean };
+
+/**
+ * What to hand to spawn for a fixed program and its arguments. Anywhere but Windows, or for a
+ * program that is not a .cmd shim, that is the program itself. For npm, npx, pnpm and yarn on
+ * Windows it is cmd.exe with the shim's full path and the arguments, each checked and quoted.
+ */
+export function launchFor(
+  program: string,
+  args: string[],
+  platform: NodeJS.Platform = process.platform,
+  env: NodeJS.ProcessEnv = process.env,
+  exists: (p: string) => boolean = existsSync,
+): Launch {
+  const resolved = resolveProgram(program, platform);
+  if (platform !== "win32" || resolved === program) return { file: resolved, args, verbatim: false };
+  const shim = findOnPath(resolved, env, exists);
+  if (!shim) throw new Error(`${program} was not found on PATH`);
+  for (const part of [shim, ...args]) {
+    if (CMD_UNSAFE.test(part)) throw new Error(`refused: an argument for ${program} contains a character cmd.exe would read as syntax`);
+  }
+  const quote = (part: string) => (part === "" || /[\s,;=()]/.test(part) ? `"${part}"` : part);
+  // A trailing backslash would escape the closing quote of its own argument.
+  if (args.some((a) => a.endsWith("\\") && quote(a) !== a)) throw new Error(`refused: an argument for ${program} ends in a backslash`);
+  const line = [`"${shim}"`, ...args.map(quote)].join(" ");
+  return { file: env.ComSpec ?? "cmd.exe", args: ["/d", "/s", "/c", `"${line}"`], verbatim: true };
+}
+
 /** A fixed program with an argument array: no shell, nothing to escape. */
 export function runArgv(argv: string[], opts: { cwd: string; timeoutMs?: number; env?: NodeJS.ProcessEnv }): Promise<RunResult> {
   const [program, ...args] = argv;
   const started = Date.now();
-  const child = spawn(resolveProgram(program), args, {
+  const launch = launchFor(program, args);
+  const child = spawn(launch.file, launch.args, {
     cwd: opts.cwd,
     env: { ...process.env, ...opts.env },
     shell: false,
+    windowsVerbatimArguments: launch.verbatim,
     windowsHide: true,
     detached: process.platform !== "win32",
     stdio: ["ignore", "pipe", "pipe"],
@@ -147,8 +221,35 @@ export function runArgv(argv: string[], opts: { cwd: string; timeoutMs?: number;
   return collect(child, started, opts.timeoutMs ?? 120000);
 }
 
-/** A command string: one shell for this platform, non-interactive, output as UTF-8. */
-export function runShell(cmd: string, opts: { cwd: string; timeoutMs?: number; env?: NodeJS.ProcessEnv }): Promise<RunResult> {
+/**
+ * A command that has been through the review path (the person approved it, or it is a fixed string
+ * written in our own code). The only way to get one is markReviewed, and runShell checks the
+ * registry, so a plain object or string made up elsewhere is refused.
+ */
+export type ReviewedCommand = { readonly command: string; readonly source: string };
+const reviewedRegistry = new WeakSet<object>();
+
+/** Call this at the point where a command has actually been reviewed, and say where in `source`. */
+export function markReviewed(command: string, source: string): ReviewedCommand {
+  if (typeof command !== "string" || !command.trim() || command.includes("\0")) throw new Error("not a runnable command");
+  const token: ReviewedCommand = Object.freeze({ command, source });
+  reviewedRegistry.add(token);
+  return token;
+}
+
+/**
+ * A command string: one shell for this platform, non-interactive, output as UTF-8.
+ *
+ * ASSUMPTION: the string is run as shell code, so anything that reaches here can do anything the
+ * user can. It must only ever be a command that came through the review path. runShell therefore
+ * accepts a ReviewedCommand, never a bare string, and refuses anything markReviewed did not make.
+ * Fixed programs with arguments belong in runArgv, which has no shell.
+ */
+export function runShell(reviewed: ReviewedCommand, opts: { cwd: string; timeoutMs?: number; env?: NodeJS.ProcessEnv }): Promise<RunResult> {
+  if (!reviewed || typeof reviewed !== "object" || !reviewedRegistry.has(reviewed)) {
+    throw new Error("runShell only runs commands that went through the review path");
+  }
+  const cmd = reviewed.command;
   const shell = hostShell();
   const started = Date.now();
   const child = spawn(shell.program, shell.args(cmd), {
@@ -166,10 +267,12 @@ export function runShell(cmd: string, opts: { cwd: string; timeoutMs?: number; e
 export function startDetached(argv: string[], opts: { cwd: string; logFile: string; env?: Record<string, string> }): { pid: number } {
   const [program, ...args] = argv;
   const fd = openSync(opts.logFile, "a");
-  const child = spawn(resolveProgram(program), args, {
+  const launch = launchFor(program, args);
+  const child = spawn(launch.file, launch.args, {
     cwd: opts.cwd,
     env: { ...process.env, ...opts.env },
     shell: false,
+    windowsVerbatimArguments: launch.verbatim,
     windowsHide: true,
     detached: true,
     stdio: ["ignore", fd, fd],
