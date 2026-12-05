@@ -41,6 +41,19 @@ jobs:
           if (-not (Test-Path -LiteralPath $server -PathType Leaf)) { throw "standalone server.js was not produced by next build" }
           "standalone server: $server ($((Get-Item -LiteralPath $server).Length) bytes)"
 
+      # What is actually inside the package, by weight: the app side versus the image library.
+      - name: Measure what the package carries
+        shell: pwsh
+        run: |
+          foreach ($part in @(".next/standalone", ".next/static", "public", "public/brandimg")) {
+            if (Test-Path -LiteralPath $part) {
+              $bytes = (Get-ChildItem -LiteralPath $part -Recurse -File | Measure-Object -Property Length -Sum).Sum
+              "PACKAGE {0} = {1} MB ({2} bytes)" -f $part, [math]::Round($bytes / 1MB, 1), $bytes
+            }
+          }
+          $maps = Get-ChildItem -LiteralPath ".next/standalone" -Recurse -File -Filter *.map -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum
+          "PACKAGE source maps = {0} files, {1} MB" -f $maps.Count, [math]::Round(($maps.Sum | ForEach-Object { if ($_) { $_ } else { 0 } }) / 1MB, 1)
+
       - name: Package the installer
         run: npx electron-builder --win --config electron-builder.yml --publish never
 
