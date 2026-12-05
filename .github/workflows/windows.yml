@@ -40,6 +40,13 @@ jobs:
           $server = Join-Path $PWD ".next/standalone/server.js"
           if (-not (Test-Path -LiteralPath $server -PathType Leaf)) { throw "standalone server.js was not produced by next build" }
           "standalone server: $server ($((Get-Item -LiteralPath $server).Length) bytes)"
+          # server.js requires the next package at runtime. Without these modules the app opens a
+          # window and shows a failure screen, which is exactly what shipped in rc5.
+          foreach ($need in @("node_modules/next/package.json")) {
+            $path = Join-Path $PWD ".next/standalone/$need"
+            if (-not (Test-Path -LiteralPath $path)) { throw "the standalone output has no $need, so the bundled server cannot run" }
+            "standalone carries: $need"
+          }
 
       # What is actually inside the package, by weight: the app side versus the image library.
       - name: Measure what the package carries
@@ -79,7 +86,7 @@ jobs:
         run: |
           $app = "release/win-unpacked/resources/app"
           if (-not (Test-Path -LiteralPath $app)) { throw "the packaged app folder is missing: $app" }
-          foreach ($need in @("server.js", ".next/static", "public")) {
+          foreach ($need in @("server.js", "node_modules/next/package.json", ".next/static", "public")) {
             $path = Join-Path $app $need
             if (-not (Test-Path -LiteralPath $path)) { throw "the packaged app is missing $need" }
             "carried: $need"
@@ -145,7 +152,18 @@ jobs:
           "hasExited: $($proc.HasExited)  window shown: $shown  title: $($proc.MainWindowTitle)"
           if ($proc.HasExited) { throw "the installed app exited (code $($proc.ExitCode)) before showing a window" }
           if (-not $shown) { throw "the installed app ran for 240s and never showed a window" }
-          Start-Sleep -Seconds 60
+          # A window is not the editor. The shell pages are titled "SDEX Studio"; the editor page is
+          # titled "SDEX Studio: visual UI platform". Wait for the real title, then take the shot.
+          $titleDeadline = (Get-Date).AddSeconds(150)
+          $editorUp = $false
+          while ((Get-Date) -lt $titleDeadline) {
+            Start-Sleep -Seconds 5
+            $proc.Refresh()
+            if ($proc.HasExited) { break }
+            if ($proc.MainWindowTitle -like "SDEX Studio:*") { $editorUp = $true; break }
+          }
+          "editor title: $($proc.MainWindowTitle)  editor up: $editorUp"
+          Start-Sleep -Seconds 8
           $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
           "screen: $($screen.Width)x$($screen.Height)"
           $bmp = New-Object System.Drawing.Bitmap $screen.Width, $screen.Height
@@ -157,6 +175,7 @@ jobs:
           $bmp.Dispose()
           "screenshot: $out ($((Get-Item $out).Length) bytes)"
           if ((Get-Item $out).Length -lt 12000) { throw "the screenshot is too small to show a rendered window" }
+          if (-not $editorUp) { throw "the app opened a window but the editor never loaded (title stayed '$($proc.MainWindowTitle)'); the screenshot shows what the person would see" }
           Get-Process -Id $proc.Id -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
       # The window opens immediately now, so a screenshot alone no longer says why the editor did
@@ -170,6 +189,9 @@ jobs:
             Copy-Item -LiteralPath $found.FullName -Destination (Join-Path $PWD "server.log")
             "server log at $($found.FullName):"
             Get-Content -LiteralPath $found.FullName -Tail 80
+            if (-not (Select-String -LiteralPath $found.FullName -Pattern "server answered on port" -Quiet)) {
+              throw "the bundled server never answered a request; server.log is attached to this run"
+            }
           } else {
             "no server.log anywhere under APPDATA or LOCALAPPDATA"
           }
