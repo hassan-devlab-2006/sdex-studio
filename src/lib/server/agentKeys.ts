@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { get, put, del, storageOn } from "@/lib/server/storage";
+import { dataRoot } from "./dataDir";
 
 /**
  * The model key for one editor session, held on the server and nowhere else.
@@ -22,7 +23,7 @@ export type AgentKey = {
   savedAt: string;
 };
 
-const DIR = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "agent-keys");
+const DIR = path.join(dataRoot(), "agent-keys");
 const BLOB_ON = storageOn;
 
 /** Gemini keys are a fixed, recognizable shape. A pasted sentence is refused before it is stored. */

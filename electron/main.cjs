@@ -322,7 +322,17 @@ async function startBundledServerNow() {
       continue;
     }
     server = spawn(process.execPath, [entry], {
-      env: { ...process.env, PORT: String(port), HOSTNAME: "127.0.0.1", ELECTRON_RUN_AS_NODE: "1", NODE_ENV: "production", ...(buildId ? { FORGE_BUILD_ID: buildId } : {}) },
+      env: {
+        ...process.env,
+        PORT: String(port),
+        HOSTNAME: "127.0.0.1",
+        ELECTRON_RUN_AS_NODE: "1",
+        NODE_ENV: "production",
+        // The package directory is read-only (an MSIX lives under C:\Program Files\WindowsApps),
+        // so the server must never write next to itself. Hand it a folder we know it may write.
+        FORGE_DATA_DIR: path.join(app.getPath("userData"), "forge-data"),
+        ...(buildId ? { FORGE_BUILD_ID: buildId } : {}),
+      },
       stdio: ["ignore", "pipe", "pipe"],
     });
     server.stdout.on("data", (chunk) => logLine(`server out: ${String(chunk).trimEnd()}`));

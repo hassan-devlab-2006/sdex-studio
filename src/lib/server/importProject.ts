@@ -6,6 +6,7 @@ import http from "isomorphic-git/http/node";
 import { frameworks } from "@vercel/frameworks";
 import { classifyCloneFailure, looksLikeProject, packageManagerFor, type ImportFailure, type ImportSource } from "@/lib/import/state";
 import { detectFramework, type PackageFacts } from "@/lib/import/framework";
+import { dataRoot } from "./dataDir";
 
 /**
  * Bringing a project in from outside the editor.
@@ -18,7 +19,7 @@ import { detectFramework, type PackageFacts } from "@/lib/import/framework";
  * before it starts so an interrupted one can be removed instead of left as a half-project.
  */
 
-const ROOT = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data");
+const ROOT = path.join(dataRoot());
 const IMPORTS = path.join(ROOT, "imports");
 const JOURNAL = path.join(ROOT, "import-journal.json");
 

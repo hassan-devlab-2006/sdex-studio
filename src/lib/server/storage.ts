@@ -2,6 +2,7 @@ import type { Dirent } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import * as blob from "@vercel/blob";
+import { dataRoot } from "./dataDir";
 
 /**
  * Where the server keeps its data.
@@ -12,7 +13,7 @@ import * as blob from "@vercel/blob";
  */
 
 const USE_BLOB = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
-const ROOT = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "blobs");
+const ROOT = path.join(dataRoot(), "blobs");
 
 /** Storage is always available now: blob in the cloud, the filesystem on a machine. */
 export const storageOn = true;

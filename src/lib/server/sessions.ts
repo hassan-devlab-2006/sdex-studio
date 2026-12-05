@@ -3,6 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { get, put, storageOn } from "@/lib/server/storage";
 import type { ForgeNode } from "@/lib/ast/types";
+import { dataRoot } from "./dataDir";
 
 /**
  * Editor sessions: the person's own work, stored on the server without a sign-in.
@@ -36,8 +37,8 @@ export type Session = {
   claimedBy?: string;
 };
 
-const DIR = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "sessions");
-const CLAIM_DIR = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "claims");
+const DIR = path.join(dataRoot(), "sessions");
+const CLAIM_DIR = path.join(dataRoot(), "claims");
 const BLOB_ON = storageOn;
 const MAX_VERSIONS_PER_PROJECT = 20;
 const MAX_BYTES = 6_000_000;
