@@ -22,6 +22,11 @@ extraResources:
     to: app/public
 asar: true
 win:
+  # There is no code signing certificate yet, and electron-builder 27 refuses to write app-update.yml
+  # without a publisher name to derive from one. The app ships no updater, so signature verification
+  # is opted out explicitly here instead of left to a certificate that does not exist. Revisit the
+  # day the build is signed.
+  verifyUpdateCodeSignature: false
   target:
     - target: nsis
       arch:
