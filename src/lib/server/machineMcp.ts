@@ -1,10 +1,12 @@
 import { authorizeMachine, createMachineRecord, exec, getMachine, hydrateMachine, listFiles, readFile, serve, writeFiles } from "./machine";
+import { describeHost } from "./shell";
 
 /**
  * MCP surface for agent machines: the same operations the workspace UI has, for an agent with no UI.
  * Every tool takes machineId + machineKey, so a fresh agent can create a machine and keep working.
  */
 export function machineTools() {
+  const host = describeHost();
   const auth = {
     machineId: { type: "string", description: "Id returned by machine_create." },
     machineKey: { type: "string", description: "Key returned by machine_create. Shown once." },
@@ -13,12 +15,12 @@ export function machineTools() {
   return [
     {
       name: "machine_create",
-      description: "Create a real Linux workspace (a Vercel sandbox) and get its id and key. Node 24, Python 3.14, git and the coding agents are installed. Then run commands, write files, start its server and look at the result. No project key needed.",
+      description: `Create a real workspace (${host.os}, commands run in ${host.shell}) and get its id and key. Then run commands, write files, start its server and look at the result. No project key needed.`,
       inputSchema: { type: "object", properties: { name: { type: "string" } } },
     },
     {
       name: "machine_exec",
-      description: "Run one real shell command in the workspace and get its exit code, stdout and stderr. This is a real machine: npm install, git, builds and tests all work. Long builds are fine; call it again to check.",
+      description: `Run one real command in the workspace and get its exit code, stdout and stderr. It runs in ${host.shell} on ${host.os}: npm install, git, builds and tests all work, and a shell builtin that only exists in bash does not. Prefer the file tools over cat, ls and mkdir. Long builds are fine; call it again to check.`,
       inputSchema: { type: "object", properties: { ...auth, cmd: { type: "string" }, cwd: { type: "string", description: "Optional directory, defaults to the workspace root." } }, required: [...req, "cmd"] },
     },
     {
@@ -52,7 +54,7 @@ export function machineTools() {
 export async function runMachineTool(name: string, a: Record<string, unknown>): Promise<{ ok: boolean; data: unknown }> {
   if (name === "machine_create") {
     const { machine, key } = createMachineRecord(String(a.name ?? ""));
-    return { ok: true, data: { machineId: machine.id, machineKey: key, name: machine.name, how: "Pass machineId and machineKey on every other machine_ tool. Store the key now: it is shown once." } };
+    return { ok: true, data: { machineId: machine.id, machineKey: key, name: machine.name, host: { os: describeHost().os, shell: describeHost().shell, workspace: machine.dir }, how: "Pass machineId and machineKey on every other machine_ tool. Store the key now: it is shown once." } };
   }
   const id = String(a.machineId ?? "");
   await hydrateMachine(id);

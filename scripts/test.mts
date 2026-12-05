@@ -11,6 +11,8 @@ import { RunLog, toParts, toThreadMessage, type RunEvent } from "../src/lib/agen
 import { abandonedClones, classifyCloneFailure, looksLikeProject, packageManagerFor, reduce, type ImportState } from "../src/lib/import/state";
 import type { ForgeNode } from "../src/lib/ast/types";
 import { detectFramework } from "../src/lib/import/framework";
+import { resolveProgram, safeJoin } from "../src/lib/server/shell";
+import path from "node:path";
 
 let passed = 0;
 const t = async (name: string, fn: () => void | Promise<void>) => { await fn(); passed++; console.log("ok  ", name); };
@@ -243,6 +245,19 @@ await t("a framework is named from what the project depends on, not from a file 
   const modernSvelteKit = { deps: new Set(["@sveltejs/kit"]), text: JSON.stringify({ devDependencies: { "@sveltejs/kit": "^2.0.0" } }) };
   assert.equal(detectFramework(["package.json", "svelte.config.js"], modernSvelteKit).name, "SvelteKit");
   assert.equal(detectFramework(["package.json"], { deps: new Set(), text: "not json" }).name, null);
+});
+
+await t("a workspace path cannot climb out, on either separator, and npm is started as its Windows shim", () => {
+  const root = "/work/m_abc";
+  assert.equal(safeJoin(root, "src/app.ts"), "/work/m_abc/src/app.ts");
+  assert.equal(safeJoin(root, "/src/app.ts"), "/work/m_abc/src/app.ts");
+  assert.throws(() => safeJoin(root, "../../etc/passwd"), /escapes the workspace/);
+  assert.equal(safeJoin("C:\\work\\m_abc", "src\\app.ts", path.win32), "C:\\work\\m_abc\\src\\app.ts");
+  assert.throws(() => safeJoin("C:\\work\\m_abc", "..\\..\\Windows\\System32", path.win32), /escapes the workspace/);
+  assert.equal(resolveProgram("npm", "win32"), "npm.cmd");
+  assert.equal(resolveProgram("npx", "win32"), "npx.cmd");
+  assert.equal(resolveProgram("git", "win32"), "git");
+  assert.equal(resolveProgram("npm", "linux"), "npm");
 });
 
 console.log(`\n${passed} test groups passed`);
