@@ -63,7 +63,7 @@ export function TopBar({
                 const bridge = (window as unknown as { forgeDesktop?: { window?: (a: string) => void } }).forgeDesktop;
                 if (bridge?.window) bridge.window(id);
               }}
-              className={`flex h-[26px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] ${id === "close" ? "hover:bg-[#e5484d] hover:text-white" : "hover:bg-[var(--bg-4)] hover:text-[color:var(--fg-1)]"}`}
+              className={`flex h-[26px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] ${id === "close" ? "hover:bg-[var(--danger)] hover:text-white" : "hover:bg-[var(--bg-4)] hover:text-[color:var(--fg-1)]"}`}
             >
               <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
                 {id === "minimize" ? <path d="M2 5h6" /> : id === "maximize" ? <rect x="2" y="2" width="6" height="6" rx="1" /> : <path d="M2.5 2.5l5 5M7.5 2.5l-5 5" />}
@@ -177,9 +177,9 @@ export function Rail({
     card: onPricing,
   };
   return (
-    <nav aria-label="Workspace" className="flex w-[var(--rail-w)] min-w-[var(--rail-w)] flex-col border-r border-[color:var(--bg-4)] bg-[#141416] px-2 py-3 transition-[width] duration-150">
+    <nav aria-label="Workspace" className="flex w-[var(--rail-w)] min-w-[var(--rail-w)] flex-col border-r border-[color:var(--bg-4)] bg-[var(--bg-canvas)] px-2 py-3 transition-[width] duration-150">
       {groups.map((g, gi) => (
-        <div key={g.label} className={gi ? "mt-2 border-t border-[#222228] pt-2" : ""}>
+        <div key={g.label} className={gi ? "mt-2 border-t border-[var(--bg-raised)] pt-2" : ""}>
           <div className={`px-1 pb-1 text-[8.5px] font-medium uppercase tracking-[0.14em] text-[color:var(--fg-4)] ${collapsed ? "sr-only" : ""}`}>{g.label}</div>
           <div className="flex flex-col gap-1">
             {g.items.map(([icon, label]) => (
@@ -190,7 +190,7 @@ export function Rail({
                 aria-current={active === icon ? "page" : undefined}
                 className={`relative flex h-[48px] flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] text-[9.5px] transition-colors ${
                   active === icon
-                    ? "bg-[#222228] text-[color:var(--fg-1)]"
+                    ? "bg-[var(--bg-raised)] text-[color:var(--fg-1)]"
                     : "text-[color:var(--fg-3)] hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]"
                 }`}
               >
@@ -205,11 +205,11 @@ export function Rail({
       ))}
       <div className="flex-1" />
       {onToggle && (
-        <button type="button" onClick={onToggle} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"} className="mb-1 flex h-[32px] items-center justify-center rounded-[var(--radius-md)] text-[#7c7c88] hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]">
+        <button type="button" onClick={onToggle} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"} className="mb-1 flex h-[32px] items-center justify-center rounded-[var(--radius-md)] text-[var(--text-secondary)] hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]">
           <span className={`inline-block transition-transform ${collapsed ? "rotate-180" : ""}`}><Icon name="chevron" size={14} /></span>
         </button>
       )}
-      <button type="button" onClick={onHelp} title="Help" className="flex h-[44px] flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] text-[9.5px] text-[#7c7c88] transition-colors hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]">
+      <button type="button" onClick={onHelp} title="Help" className="flex h-[44px] flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] text-[9.5px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]">
         <Icon name="help" size={16} />
         {!collapsed && <span className="leading-none">Help</span>}
       </button>
@@ -248,7 +248,7 @@ export function BottomBar({
     <footer className="flex h-11 flex-none items-center gap-3 border-t border-[color:var(--line-2)] bg-[var(--bg-1)] px-3">
       {/* Status bar: what state this document is in, always visible, never a guess. */}
       <span className="flex items-center gap-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-3)]" data-testid="save-state" data-state={saveState} title={saveError ?? (savedAt ? `Saved at ${new Date(savedAt).toLocaleTimeString()}` : undefined)}>
-        <span className={`h-[6px] w-[6px] rounded-full ${saveState === "saved" && !dirty ? "bg-[var(--accent)]" : saveState === "failed" ? "bg-[#e5484d]" : "bg-[#e5a13d]"}`} />
+        <span className={`h-[6px] w-[6px] rounded-full ${saveState === "saved" && !dirty ? "bg-[var(--accent)]" : saveState === "failed" ? "bg-[var(--danger)]" : "bg-[#e5a13d]"}`} />
         {saveState === "saving" ? "Saving..." : saveState === "failed" ? `Save failed: ${saveError ?? "unknown error"}` : dirty ? "Unsaved changes" : "All changes saved"}
       </span>
       <span className="h-[14px] w-px bg-[var(--line-2)]" />
@@ -267,7 +267,7 @@ export function BottomBar({
         ))}
       </div>
 
-      <div className="flex items-center gap-2.5 font-mono text-[length:var(--text-sm)] text-[#9a9aa5]">
+      <div className="flex items-center gap-2.5 font-mono text-[length:var(--text-sm)] text-[var(--text-secondary)]">
         <button
           onClick={() => onZoomChange(Math.max(0.5, Math.round((zoom - 0.1) * 10) / 10))}
           aria-label="Zoom out"

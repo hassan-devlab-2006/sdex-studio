@@ -25,7 +25,7 @@ export async function POST(req: Request, { params }: Ctx) {
   const r = await ws(req, id); if (r.err) return r.err;
   if (createBlocked(req)) return NextResponse.json({ error: "too many projects created, try later" }, { status: 429, headers: { "retry-after": "600" } });
   const body = (await readJson<any>(req)) as { name?: string; ast?: unknown } | null;
-  const raw = body?.ast ?? { id: "root", type: "Page", name: "Blank page", props: {}, style: { width: "100%", minHeight: "100%", background: "#0b0b0d", color: "#f2f2f4" }, children: [] };
+  const raw = body?.ast ?? { id: "root", type: "Page", name: "Blank page", props: {}, style: { width: "100%", minHeight: "100%", background: "var(--bg-canvas)", color: "var(--text-primary)" }, children: [] };
   const issues = validateNode(raw);
   if (issues.length) return NextResponse.json({ error: `invalid ast: ${issues[0].path} ${issues[0].problem}` }, { status: 422 });
   const safe = sanitizeNode(raw as never);

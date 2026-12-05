@@ -321,14 +321,14 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
       const bot = raw.startsWith("\u0001");
       const m = bot ? raw.slice(1) : raw;
       children.push(
-        <div key={`m${i}`} style={{ alignSelf: bot ? "flex-start" : "flex-end", maxWidth: "70%", padding: "10px 16px", borderRadius: "18px", background: bot ? "#1b1b20" : node.props.bubbleBg || "#2b2b2b", color: node.props.bubbleFg || "#fff", fontSize: "15px", lineHeight: 1.45, margin: "6px 0", whiteSpace: "pre-wrap" }}>{m}</div>,
+        <div key={`m${i}`} style={{ alignSelf: bot ? "flex-start" : "flex-end", maxWidth: "70%", padding: "10px 16px", borderRadius: "18px", background: bot ? "var(--bg-panel)" : node.props.bubbleBg || "#2b2b2b", color: node.props.bubbleFg || "var(--text-primary)", fontSize: "15px", lineHeight: 1.45, margin: "6px 0", whiteSpace: "pre-wrap" }}>{m}</div>,
       );
     });
   }
 
   const liveCart = !!(rt && rt.interactive);
   if (liveCart && rt && node.props.cartList) {
-    const ink = node.props.cartInk || "#111", line = node.props.cartLine || "#ddd", acc = node.props.cartAccent || "#111";
+    const ink = node.props.cartInk || "var(--bg-canvas)", line = node.props.cartLine || "#ddd", acc = node.props.cartAccent || "var(--bg-canvas)";
     const btn = { width: 26, height: 26, borderRadius: 13, border: `1px solid ${line}`, background: "transparent", color: ink, cursor: "pointer", lineHeight: "22px" } as const;
     return (
       <Tag {...common} style={style}>
@@ -414,7 +414,7 @@ function PreviewFrameInner({
   return (
     <div className="forge-keep forge-exact relative h-full w-full">
       {showViews && views.length > 1 && !interactive ? (
-        <div className="absolute bottom-2 right-3 z-10 opacity-80 hover:opacity-100 flex gap-1 rounded-md border border-[color:var(--bg-4)] bg-[#1a1a1d]/90 p-1 text-[length:var(--text-xs)] text-[#aaa]" onClick={(e) => e.stopPropagation()}>
+        <div className="absolute bottom-2 right-3 z-10 opacity-80 hover:opacity-100 flex gap-1 rounded-md border border-[color:var(--bg-4)] bg-[var(--bg-panel)]/90 p-1 text-[length:var(--text-xs)] text-[#aaa]" onClick={(e) => e.stopPropagation()}>
           {views.map((v) => (
             <button type="button" key={v} onClick={() => setViewRaw(v)} className={`rounded px-1.5 py-0.5 ${rt.view === v ? "bg-[var(--bg-4)] text-white" : ""}`}>{v}</button>
           ))}

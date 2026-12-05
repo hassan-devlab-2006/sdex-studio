@@ -80,7 +80,7 @@ export function ExportDialog({ project: live, onClose, docked = false }: { proje
                 key={file.path}
                 onClick={() => setActivePath(file.path)}
                 className={`flex w-full items-center gap-2 px-3 py-2 text-left font-mono text-[length:var(--text-sm)] ${
-                  file.path === activePath ? "bg-[var(--bg-3)] text-[color:var(--fg-1)]" : "text-[color:var(--fg-3)] hover:bg-[#1f1f24]"
+                  file.path === activePath ? "bg-[var(--bg-3)] text-[color:var(--fg-1)]" : "text-[color:var(--fg-3)] hover:bg-[var(--bg-panel)]"
                 }`}
               >
                 <span className="text-[8px] text-[color:var(--fg-3)]">{file.language.toUpperCase()}</span>

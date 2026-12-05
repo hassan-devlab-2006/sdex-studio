@@ -1046,7 +1046,7 @@ export default function Editor() {
       {home && pickFor && (
         <div data-testid="pick-banner" dir="rtl" className="fixed inset-x-0 bottom-4 z-[65] mx-auto flex w-max max-w-[94vw] items-center gap-3 rounded-full border border-[color:var(--line-2)] bg-[var(--bg-3)] px-4 py-2 text-[length:var(--text-md)] text-[color:var(--fg-1)] shadow-[0_18px_50px_rgba(0,0,0,0.7)]">
           <span>اختر قالبًا، وسيوضع في المعاينة ثم ترجع تلقائيًا للمحرر</span>
-          <button type="button" onClick={() => { setPickFor(null); setHome(false); }} className="rounded-full border border-[color:var(--line-2)] px-3 py-1 text-[length:var(--text-sm)] hover:bg-[#2d2d34]">إلغاء</button>
+          <button type="button" onClick={() => { setPickFor(null); setHome(false); }} className="rounded-full border border-[color:var(--line-2)] px-3 py-1 text-[length:var(--text-sm)] hover:bg-[var(--border)]">إلغاء</button>
         </div>
       )}
       {!mobile && <RightRail projects={visibleProjects} trash={trash} onRestore={restoreFromTrash} onServerRestored={() => flash("Restored")}
@@ -1092,12 +1092,12 @@ export default function Editor() {
         />}
         {leaveAsk && (
           <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60" role="dialog" aria-label="Save changes?" data-testid="leave-dialog">
-            <div className="w-[380px] rounded-[var(--radius-lg)] border border-[#2c2c36] bg-[var(--bg-2)] p-5 shadow-2xl">
+            <div className="w-[380px] rounded-[var(--radius-lg)] border border-[var(--bg-hover)] bg-[var(--bg-2)] p-5 shadow-2xl">
               <div className="text-[length:var(--text-xl)] font-semibold text-[color:var(--fg-1)]">Save changes?</div>
               <p className="mt-1.5 text-[length:var(--text-md)] leading-relaxed text-[color:var(--fg-3)]">You have unsaved changes in this project. Save them before you leave, or discard them.</p>
               <div className="mt-4 flex gap-2">
                 <button type="button" data-testid="leave-save" onClick={async () => { const t = leaveAsk; const ok = await saveProject(); if (!ok) return; setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)]">Yes, save</button>
-                <button type="button" data-testid="leave-discard" onClick={() => { const t = leaveAsk; discardChanges(); setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[var(--radius-sm)] border border-[#3a2a2a] text-[length:var(--text-md)] text-[color:var(--danger)] hover:bg-[#322022]">No, discard</button>
+                <button type="button" data-testid="leave-discard" onClick={() => { const t = leaveAsk; discardChanges(); setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[var(--radius-sm)] border border-[#3a2a2a] text-[length:var(--text-md)] text-[color:var(--danger)] hover:bg-[var(--danger)]">No, discard</button>
                 <button type="button" data-testid="leave-cancel" onClick={() => setLeaveAsk(null)} className="h-[34px] rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] px-3 text-[length:var(--text-md)] text-[color:var(--fg-2)]">Cancel</button>
               </div>
             </div>
@@ -1142,7 +1142,7 @@ export default function Editor() {
             aria-expanded={libOpen}
             title={libOpen ? "Hide components panel" : "Show components panel"}
             data-testid="library-toggle"
-            className="absolute -right-3 top-1/2 z-30 flex h-[44px] w-[22px] -translate-y-1/2 items-center justify-center rounded-full border border-[#2a2a33] bg-[#1f1f24] text-[color:var(--fg-2)] shadow-lg hover:border-[color:var(--line-2)] hover:text-white"
+            className="absolute -right-3 top-1/2 z-30 flex h-[44px] w-[22px] -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-panel)] text-[color:var(--fg-2)] shadow-lg hover:border-[color:var(--line-2)] hover:text-white"
           >
             <span className="inline-block transition-transform duration-200" style={{ transform: libOpen ? "rotate(90deg)" : "rotate(-90deg)" }}><Icon name="chevron" size={14} /></span>
           </button>}
@@ -1347,7 +1347,7 @@ export default function Editor() {
               onClick={() => setPreviewOpen(false)}
               aria-label="Close preview and return to the editor (Escape)"
               title="Close preview and return to the editor"
-              className="ml-auto flex h-[46px] flex-none items-center gap-2.5 rounded-[var(--radius-md)] border border-[color:var(--line-3)] bg-[var(--bg-3)] px-6 text-[13.5px] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--fg-1)] hover:bg-[#2c2c33]"
+              className="ml-auto flex h-[46px] flex-none items-center gap-2.5 rounded-[var(--radius-md)] border border-[color:var(--line-3)] bg-[var(--bg-3)] px-6 text-[13.5px] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--fg-1)] hover:bg-[var(--bg-raised)]"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
               Close preview

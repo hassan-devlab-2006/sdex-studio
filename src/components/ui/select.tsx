@@ -29,7 +29,7 @@ export function SelectContent({ className = "", children, ...props }: React.Comp
       <SelectPrimitive.Content
         position="popper"
         sideOffset={4}
-        className={`z-[120] max-h-[260px] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-[8px] border border-[#2C2C33] bg-[#1B1B1F] p-1 shadow-[0_12px_32px_rgba(0,0,0,0.5)] data-[state=open]:animate-in ${className}`}
+        className={`z-[120] max-h-[260px] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-[8px] border border-[var(--bg-raised)] bg-[var(--bg-panel)] p-1 shadow-[0_12px_32px_rgba(0,0,0,0.5)] data-[state=open]:animate-in ${className}`}
         {...props}
       >
         <SelectPrimitive.Viewport className="max-h-[240px] overflow-y-auto">{children}</SelectPrimitive.Viewport>

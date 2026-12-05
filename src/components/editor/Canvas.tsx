@@ -86,7 +86,7 @@ function ProjectPicker({ currentId, currentName, projects, onProject, onPlatform
   return (
     <>
       <aside aria-hidden={!open} inert={!open} data-testid="picker-drawer" onClick={(e) => e.stopPropagation()}
-        className={`fixed right-0 top-0 z-[90] flex h-full w-[min(360px,92vw)] flex-col border-l border-[#2b2b32] bg-[var(--bg-2)] shadow-[-20px_0_50px_rgba(0,0,0,0.45)] transition-transform duration-200 ${open ? "translate-x-0" : "translate-x-full"}`}>
+        className={`fixed right-0 top-0 z-[90] flex h-full w-[min(360px,92vw)] flex-col border-l border-[var(--border)] bg-[var(--bg-2)] shadow-[-20px_0_50px_rgba(0,0,0,0.45)] transition-transform duration-200 ${open ? "translate-x-0" : "translate-x-full"}`}>
         <div className="flex flex-none items-center justify-between px-4 pb-2 pt-4">
           <p className="text-[length:var(--text-xl)] font-semibold text-[color:var(--fg-1)]">Side picker</p>
           <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="h-[28px] w-[28px] rounded-[var(--radius-md)] text-[length:var(--text-2xl)] text-[color:var(--fg-3)] hover:bg-[var(--bg-4)] hover:text-white">×</button>
@@ -322,7 +322,7 @@ export function Canvas({
   return (
     <main className="relative flex min-w-0 flex-1 flex-col bg-[#151516]">
       <style dangerouslySetInnerHTML={{ __html: previewResponsiveCss() }} />
-      <div ref={insertLine} aria-hidden data-testid="insert-line" className="pointer-events-none fixed z-[70] h-[2px] rounded-full bg-[#5eead4] opacity-0 shadow-[0_0_0_1px_rgba(0,0,0,0.55)]" />
+      <div ref={insertLine} aria-hidden data-testid="insert-line" className="pointer-events-none fixed z-[70] h-[2px] rounded-full bg-[var(--accent)] opacity-0 shadow-[0_0_0_1px_rgba(0,0,0,0.55)]" />
       <div
         className="pointer-events-none absolute inset-0 opacity-60"
         style={{
@@ -438,12 +438,12 @@ export function Canvas({
                   event.preventDefault();
                 }}
                 className={`${compact ? "overflow-auto" : "overflow-hidden"} rounded-[0_9px_9px_9px] border bg-[var(--bg-2)] shadow-[0_18px_50px_rgba(0,0,0,0.55)] ${
-                  active ? "border-[#2a2a33]" : "border-[color:var(--line-1)]"
+                  active ? "border-[var(--border)]" : "border-[color:var(--line-1)]"
                 }`}
                 style={{ height: projects.length === 1 ? "calc(100vh - 190px)" : "max(340px, calc((100vh - 285px) / 2))" }}
               >
                 {marquee && (
-                  <div aria-hidden className="pointer-events-none fixed z-[70] rounded-[2px] border border-[#6ea8ff] bg-[#6ea8ff]/15" style={{ left: marquee.x, top: marquee.y, width: marquee.w, height: marquee.h }} />
+                  <div aria-hidden className="pointer-events-none fixed z-[70] rounded-[2px] border border-[var(--accent)] bg-[var(--accent)]/15" style={{ left: marquee.x, top: marquee.y, width: marquee.w, height: marquee.h }} />
                 )}
                 <FitBox enabled={device === "desktop"} onScale={onScaleChange}>
                 <PreviewFrame

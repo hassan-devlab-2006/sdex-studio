@@ -41,7 +41,7 @@ const SECTIONS: { id: Section; label: string }[] = [
 ];
 
 function SectionHead({ t, n }: { t: string; n: number }) {
-  return <p className="mb-1.5 text-[9.5px] uppercase tracking-[0.12em] text-[color:var(--fg-3)]">{t} <span className="text-[#5f5f6a]">{n}</span></p>;
+  return <p className="mb-1.5 text-[9.5px] uppercase tracking-[0.12em] text-[color:var(--fg-3)]">{t} <span className="text-[var(--text-muted)]">{n}</span></p>;
 }
 
 function TemplateThumb({ id, width, height, scale = 1 }: { id: string; width: number; height: number; scale?: number }) {
@@ -178,7 +178,7 @@ export function Library({
               value={allQ}
               onChange={(e) => setAllQ(e.target.value)}
               placeholder="Search every ready piece: sections, elements, characters, icons, templates, fonts"
-              className="h-[34px] w-full rounded-[var(--radius-md)] border border-[color:var(--bg-3)] bg-[var(--bg-2)] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none placeholder:text-[#6f6f7a] focus:border-[color:var(--line-3)]"
+              className="h-[34px] w-full rounded-[var(--radius-md)] border border-[color:var(--bg-3)] bg-[var(--bg-2)] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none placeholder:text-[var(--text-muted)] focus:border-[color:var(--line-3)]"
             />
             <p className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">One place for everything ready-made. Select where you want it on the page, then click a piece. Page sections always land on the page itself, right after the section you are in.</p>
             {(() => {
@@ -197,7 +197,7 @@ export function Library({
                   {basics.length > 0 && <div><SectionHead t="Elements" n={basics.length} /><div className="flex flex-wrap gap-1.5">{basics.map((x) => <button type="button" key={x.id} className={chip} onClick={() => onPreset ? onPreset(x.id) : undefined}>{x.label}</button>)}</div></div>}
                   {chars.length > 0 && <div><SectionHead t="Characters (outfit and animation included)" n={chars.length} /><div className="grid grid-cols-6 gap-1.5">{chars.map((pk) => (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <button type="button" key={pk.id} title={pk.name} {...dragPayload(packNode(pk))} onClick={() => onInsert(packNode(pk), pk.name)} className="overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[#242428] hover:border-[color:var(--line-3)]"><img loading="lazy" decoding="async" src={`/mascots/${pk.id}.png`} alt={pk.name} draggable={false} className="forge-keep block h-[78px] w-full object-contain" /></button>))}</div></div>}
+                    <button type="button" key={pk.id} title={pk.name} {...dragPayload(packNode(pk))} onClick={() => onInsert(packNode(pk), pk.name)} className="overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-raised)] hover:border-[color:var(--line-3)]"><img loading="lazy" decoding="async" src={`/mascots/${pk.id}.png`} alt={pk.name} draggable={false} className="forge-keep block h-[78px] w-full object-contain" /></button>))}</div></div>}
                   {icons.length > 0 && <div><SectionHead t="Icons" n={icons.length} /><div className="grid grid-cols-10 gap-1.5">{icons.map((icon) => (
                     <button type="button" key={icon.id} title={icon.label} {...dragPayload(iconNode(icon.id))} onClick={() => onInsert(iconNode(icon.id), icon.label)} className="flex h-[38px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-[color:var(--fg-2)] hover:border-[color:var(--line-3)] hover:text-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: icon.inner }} /></button>))}</div></div>}
                   {tpls.length > 0 && <div><SectionHead t="Templates (open the Templates tab to insert)" n={tpls.length} /><div className="flex flex-wrap gap-1.5">{tpls.map((t) => <button type="button" key={t.id} className={chip} onClick={() => { setSection("templates"); setOpenTemplateId(t.id); }}>{t.name}</button>)}</div></div>}
@@ -270,10 +270,10 @@ export function Library({
                       <div key={c.id} className="overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)]">
                         <button type="button" {...dragPayload(charNode(c))} onClick={() => onInsert(charNode(c), c.name)} title={c.credit} className="block w-full hover:bg-[var(--bg-3)]">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img loading="lazy" decoding="async" src={c.animated ? `/characters/${c.id}.svg` : `/characters/${c.id}.png`} alt={c.name} draggable={false} className="forge-keep block h-[110px] w-full object-contain bg-[#242428]" />
+                          <img loading="lazy" decoding="async" src={c.animated ? `/characters/${c.id}.svg` : `/characters/${c.id}.png`} alt={c.name} draggable={false} className="forge-keep block h-[110px] w-full object-contain bg-[var(--bg-raised)]" />
                         </button>
                         <div className="flex items-center justify-between px-2 pt-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)]"><span>{c.name}</span>{c.animated && <button type="button" onClick={() => onInsert(charNode(c, false), c.name + " (static)")} className="rounded border border-[color:var(--line-2)] px-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)] hover:text-white">PNG</button>}</div>
-                        <p className="px-2 pb-1.5 text-[8.5px] leading-[1.35] text-[#6f6f7a]">{c.credit}</p>
+                        <p className="px-2 pb-1.5 text-[8.5px] leading-[1.35] text-[var(--text-muted)]">{c.credit}</p>
                       </div>
                     ))}
                   </div>
@@ -290,7 +290,7 @@ export function Library({
               {PACKS.filter((pk) => packFam === "all" || pk.kind === packFam).map((pk) => (
                 <button type="button" key={pk.id} {...dragPayload(packNode(pk))} onClick={() => onInsert(packNode(pk), pk.name)} className="group overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-left hover:border-[color:var(--line-2)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img loading="lazy" decoding="async" src={`/mascots/${pk.id}.png`} alt={pk.name} draggable={false} className="forge-keep block h-[150px] w-full object-contain bg-[#242428]" />
+                  <img loading="lazy" decoding="async" src={`/mascots/${pk.id}.png`} alt={pk.name} draggable={false} className="forge-keep block h-[150px] w-full object-contain bg-[var(--bg-raised)]" />
                   <span className="flex items-center justify-between px-2 py-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)]"><span>{pk.name}</span><span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)] opacity-0 group-hover:opacity-100">{pk.props.anim}</span></span>
                 </button>
               ))}

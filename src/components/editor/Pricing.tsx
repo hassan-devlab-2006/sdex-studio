@@ -97,17 +97,17 @@ export function PricingScreen({ onClose }: { onClose: () => void }) {
                 <div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-2)]">{t.name}</div>
                 <div className="mt-3 flex items-baseline gap-2"><span className="text-[38px] font-semibold tracking-[-0.03em]">{t.price}</span><span className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">{t.per}</span></div>
                 <p className="mt-2 min-h-[40px] text-[length:var(--text-md)] leading-snug text-[color:var(--fg-3)]">{t.blurb}</p>
-                <button type="button" onClick={() => pick(t)} className={`mt-4 h-[38px] rounded-[var(--radius-md)] text-[length:var(--text-md)] font-medium ${t.hot ? "bg-[var(--fg-1)] text-[color:var(--bg-0)] hover:bg-white" : "border border-[#2a2a33] text-[#e4e4ea] hover:border-[color:var(--line-2)]"}`}>{t.cta}</button>
+                <button type="button" onClick={() => pick(t)} className={`mt-4 h-[38px] rounded-[var(--radius-md)] text-[length:var(--text-md)] font-medium ${t.hot ? "bg-[var(--fg-1)] text-[color:var(--bg-0)] hover:bg-white" : "border border-[var(--border)] text-[var(--text-primary)] hover:border-[color:var(--line-2)]"}`}>{t.cta}</button>
                 <ul className="mt-5 space-y-2.5 border-t border-[color:var(--line-1)] pt-5">
                   {t.feats.map((f) => (
-                    <li key={f} className="flex gap-2.5 text-[length:var(--text-md)] leading-snug text-[#d0d0d8]"><span className="mt-[2px] flex-none text-[color:var(--accent)]"><Icon name="check" size={14} /></span>{f}</li>
+                    <li key={f} className="flex gap-2.5 text-[length:var(--text-md)] leading-snug text-[var(--text-primary)]"><span className="mt-[2px] flex-none text-[color:var(--accent)]"><Icon name="check" size={14} /></span>{f}</li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
           {note && <p role="status" className="mt-4 text-center text-[length:var(--text-md)] text-[color:var(--fg-3)]">{note}</p>}
-          <p className="mt-4 text-center text-[length:var(--text-sm)] text-[#7c7c88]">* Fair-use limits apply. Prices are shown for planning. Payments are not switched on yet.</p>
+          <p className="mt-4 text-center text-[length:var(--text-sm)] text-[var(--text-secondary)]">* Fair-use limits apply. Prices are shown for planning. Payments are not switched on yet.</p>
 
           <h2 className="mt-14 text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em]">Compare plans</h2>
           <div className="mt-4 overflow-x-auto rounded-[var(--radius-lg)] border border-[color:var(--line-1)]">
@@ -115,7 +115,7 @@ export function PricingScreen({ onClose }: { onClose: () => void }) {
               <thead><tr className="bg-[var(--bg-2)] text-[color:var(--fg-3)]"><th className="px-4 py-3 font-medium">Feature</th><th className="px-4 py-3 font-medium">Free</th><th className="px-4 py-3 font-medium text-[color:var(--accent)]">Pro</th><th className="px-4 py-3 font-medium">Business</th></tr></thead>
               <tbody>
                 {ROWS.map((r) => (
-                  <tr key={r[0]} className="border-t border-[color:var(--line-1)]"><td className="px-4 py-3 text-[#d0d0d8]">{r[0]}</td><td className="px-4 py-3 text-[color:var(--fg-3)]">{r[1]}</td><td className="px-4 py-3 text-[#e4e4ea]">{r[2]}</td><td className="px-4 py-3 text-[color:var(--fg-3)]">{r[3]}</td></tr>
+                  <tr key={r[0]} className="border-t border-[color:var(--line-1)]"><td className="px-4 py-3 text-[var(--text-primary)]">{r[0]}</td><td className="px-4 py-3 text-[color:var(--fg-3)]">{r[1]}</td><td className="px-4 py-3 text-[var(--text-primary)]">{r[2]}</td><td className="px-4 py-3 text-[color:var(--fg-3)]">{r[3]}</td></tr>
                 ))}
               </tbody>
             </table>

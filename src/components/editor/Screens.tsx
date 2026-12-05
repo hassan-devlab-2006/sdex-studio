@@ -25,8 +25,8 @@ export function AgentsScreen({ project, onInsert, onPull, onClose }: { project: 
             <p className="text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.12em] text-[color:var(--fg-3)]">How to connect</p>
             <ol className="mt-3 grid gap-2.5">
               {STEPS.map(([t, d], i) => (
-                <li key={t} className="flex gap-3 rounded-[11px] border border-[#25252b] bg-[#1a1a1e] p-3">
-                  <span className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full border border-[color:var(--line-2)] bg-[#222228] text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-1)]">{i + 1}</span>
+                <li key={t} className="flex gap-3 rounded-[11px] border border-[var(--bg-raised)] bg-[#1a1a1e] p-3">
+                  <span className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full border border-[color:var(--line-2)] bg-[var(--bg-raised)] text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-1)]">{i + 1}</span>
                   <span className="min-w-0"><span className="block text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{t}</span><span className="mt-0.5 block text-[length:var(--text-sm)] leading-[1.55] text-[color:var(--fg-3)]">{d}</span></span>
                 </li>
               ))}
@@ -49,9 +49,9 @@ export function AgentsScreen({ project, onInsert, onPull, onClose }: { project: 
 export function SettingsScreen({ project, onAgents, onClose }: { project: ForgeProject; onAgents: () => void; onClose: () => void }) {
   const [, force] = useState(0);
   const conn = typeof window !== "undefined" ? readConn(project.id) : null;
-  const btn = "h-[34px] shrink-0 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-3.5 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--line-3)] hover:bg-[#25252b]";
+  const btn = "h-[34px] shrink-0 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-3.5 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--line-3)] hover:bg-[var(--bg-raised)]";
   const row = (title: string, desc: string, action: React.ReactNode) => (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#222228] px-4 py-3.5 first:border-t-0">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--bg-raised)] px-4 py-3.5 first:border-t-0">
       <div className="min-w-0 flex-1"><div className="text-[13.5px] font-medium text-[color:var(--fg-1)]">{title}</div><div className="mt-0.5 text-[length:var(--text-sm)] leading-[1.5] text-[color:var(--fg-3)]">{desc}</div></div>{action}
     </div>
   );

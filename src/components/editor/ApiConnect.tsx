@@ -24,10 +24,10 @@ function CopyBlock({ label, value }: { label: string; value: string }) {
     setOk(true); window.setTimeout(() => setOk(false), 1600);
   }
   return (
-    <div className="rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[#131315]" data-testid="copy-block">
+    <div className="rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-app)]" data-testid="copy-block">
       <div className="flex items-center justify-between border-b border-[color:var(--line-1)] px-2 py-1">
         <span className="text-[length:var(--text-xs)] font-semibold text-[#d8d8de]">{label}</span>
-        <button type="button" onClick={() => void copy()} className={`h-[24px] min-w-[64px] rounded-[var(--radius-sm)] border px-2 text-[length:var(--text-sm)] font-semibold ${ok ? "border-[#3d7a52] text-[#7fd49a]" : "border-[color:var(--line-2)] text-[color:var(--fg-1)] hover:bg-[var(--bg-2)]"}`}>{ok ? "Copied" : "Copy"}</button>
+        <button type="button" onClick={() => void copy()} className={`h-[24px] min-w-[64px] rounded-[var(--radius-sm)] border px-2 text-[length:var(--text-sm)] font-semibold ${ok ? "border-[#3d7a52] text-[var(--success)]" : "border-[color:var(--line-2)] text-[color:var(--fg-1)] hover:bg-[var(--bg-2)]"}`}>{ok ? "Copied" : "Copy"}</button>
       </div>
       <code style={{ userSelect: "all", WebkitUserSelect: "all", touchAction: "pan-x", overscrollBehavior: "contain" }} className="block overflow-x-auto whitespace-pre p-2 text-[length:var(--text-xs)] text-[color:var(--fg-2)]">{value}</code>
     </div>
@@ -87,12 +87,12 @@ export function ApiConnect({ project, onPull }: { project: ForgeProject; onPull:
     }
   }
   const btn = "h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[9.5px] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]";
-  const code = "block overflow-x-auto whitespace-pre rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[#131315] p-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)]";
+  const code = "block overflow-x-auto whitespace-pre rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-app)] p-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)]";
   return (
     <div className="border-t border-[color:var(--line-1)] px-2.5 py-2" data-testid="api-connect">
       <div className="flex items-center gap-1.5">
         <span className="text-[9.5px] font-semibold tracking-[0.08em] text-[color:var(--fg-3)]">Connect an agent</span>
-        {conn ? <span className="text-[length:var(--text-xs)] text-[#7fd49a]">connected · rev {conn.rev}</span> : <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">not connected</span>}
+        {conn ? <span className="text-[length:var(--text-xs)] text-[var(--success)]">connected · rev {conn.rev}</span> : <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">not connected</span>}
         <span className="ml-auto flex gap-1">
           {!conn && <button type="button" className={btn} onClick={connect}>Create API key</button>}
           {conn && <button type="button" className={btn} onClick={() => setAuto(!auto)}>{auto ? "Auto-sync on" : "Auto-sync off"}</button>}

@@ -420,7 +420,7 @@ export async function POST(req: Request) {
     if (msg.method === "tools/call" && msg.params?.name === "create_project") {
       if (createBlocked(req)) return rpc(msg.id, text("too many projects created, try later", true));
       const a0 = msg.params.arguments ?? {};
-      const raw = a0.ast ?? { id: "root", type: "Page", name: "Blank page", props: {}, style: { width: "100%", minHeight: "100%", background: "#0b0b0d", color: "#f2f2f4" }, children: [] };
+      const raw = a0.ast ?? { id: "root", type: "Page", name: "Blank page", props: {}, style: { width: "100%", minHeight: "100%", background: "var(--bg-canvas)", color: "var(--text-primary)" }, children: [] };
       const issues = validateNode(raw);
       if (issues.length) return rpc(msg.id, text(`invalid ast: ${issues[0].path} ${issues[0].problem}`, true));
       const safe = sanitizeNode(withIds(raw) as never);
@@ -434,7 +434,7 @@ export async function POST(req: Request) {
     if (msg.method === "tools/call" && (msg.params?.name === "start_platform" || msg.params?.name === "build_platform" || msg.params?.name === "compose" || msg.params?.name === "compose_page")) {
       if (createBlocked(req)) return rpc(msg.id, text("too many projects created, try later", true));
       const a1 = msg.params.arguments ?? {};
-      const blank = { id: "root", type: "Page", name: "Blank page", props: {}, style: { width: "100%", minHeight: "100%", background: "#0b0b0d", color: "#f2f2f4" }, children: [] };
+      const blank = { id: "root", type: "Page", name: "Blank page", props: {}, style: { width: "100%", minHeight: "100%", background: "var(--bg-canvas)", color: "var(--text-primary)" }, children: [] };
       const name1 = String(a1.name ?? "New project").trim().slice(0, 80) || "New project";
       let np1: ApiProject, key1: string;
       try { ({ project: np1, key: key1 } = await createProject(newId("p"), name1, sanitizeNode(blank as never) as never, clientFingerprint(req))); } catch (e) { return rpc(msg.id, text(`could not create project: ${(e as Error).message}`, true)); }
@@ -506,7 +506,7 @@ export async function POST(req: Request) {
   }
   if (isWs && tool === "create_project") {
     if (createBlocked(req)) return rpc(msg.id, text("too many projects created, try later", true));
-    const raw = a.ast ?? { id: "root", type: "Page", name: "Blank page", props: {}, style: { width: "100%", minHeight: "100%", background: "#0b0b0d", color: "#f2f2f4" }, children: [] };
+    const raw = a.ast ?? { id: "root", type: "Page", name: "Blank page", props: {}, style: { width: "100%", minHeight: "100%", background: "var(--bg-canvas)", color: "var(--text-primary)" }, children: [] };
     const issues = validateNode(raw);
     if (issues.length) return rpc(msg.id, text(`invalid ast: ${issues[0].path} ${issues[0].problem}`, true));
     const safe = sanitizeNode(withIds(raw) as never);
@@ -542,7 +542,7 @@ export async function POST(req: Request) {
     case "rename_project": { const nm = String(a.name ?? "").trim().slice(0, 80); if (!nm) return pack({ ok: false, status: 400, error: "name required" } as never); const w = writeProject(p.id, (q) => { q.name = nm; }); return rpc(msg.id, text(w ? { id: w.id, name: w.name, rev: w.rev, nodes: countNodes(w.ast) } : { error: "not found" })); }
     case "create_project": {
       if (createBlocked(req)) return rpc(msg.id, text("too many projects created, try later", true));
-      const raw = a.ast ?? { id: "root", type: "Page", name: "Blank page", props: {}, style: { width: "100%", minHeight: "100%", background: "#0b0b0d", color: "#f2f2f4" }, children: [] };
+      const raw = a.ast ?? { id: "root", type: "Page", name: "Blank page", props: {}, style: { width: "100%", minHeight: "100%", background: "var(--bg-canvas)", color: "var(--text-primary)" }, children: [] };
       const issues = validateNode(raw);
       if (issues.length) return rpc(msg.id, text(`invalid ast: ${issues[0].path} ${issues[0].problem}`, true));
       const safe = sanitizeNode(withIds(raw) as never);

@@ -48,7 +48,7 @@ export function TemplateThumb({ id, width, height, scale }: { id: string; width:
     void loadTemplateBuild(id).then((b) => { if (live && b) setNode(b()); });
     return () => { live = false; };
   }, [id]);
-  if (!node) return <div style={{ width, height }} className="bg-[#242428]" />;
+  if (!node) return <div style={{ width, height }} className="bg-[var(--bg-raised)]" />;
   return <Frame node={node} width={width} height={height} scale={scale} />;
 }
 
@@ -104,7 +104,7 @@ function DesktopWindowButtons() {
           aria-label={label}
           title={label}
           onClick={() => send(id)}
-          className={`flex h-[26px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] ${id === "close" ? "hover:bg-[#e5484d] hover:text-white" : "hover:bg-[var(--bg-4)] hover:text-[color:var(--fg-1)]"}`}
+          className={`flex h-[26px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] ${id === "close" ? "hover:bg-[var(--danger)] hover:text-white" : "hover:bg-[var(--bg-4)] hover:text-[color:var(--fg-1)]"}`}
         >
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
             {id === "minimize" ? <path d="M2 5h6" /> : id === "maximize" ? <rect x="2" y="2" width="6" height="6" rx="1" /> : <path d="M2.5 2.5l5 5M7.5 2.5l-5 5" />}
@@ -150,12 +150,12 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
     }
     for (const c of CHARS2D) {
       by.mascot.push({ key: "c" + c.id, kind: "mascot", title: c.name, sub: c.credit, action: "Use in a new project",
-        thumb: <div className="forge-keep flex h-full w-full items-center justify-center bg-[#242428]" style={{ height: T_H }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img loading="lazy" decoding="async" src={c.animated ? `/characters/${c.id}.svg` : `/characters/${c.id}.png`} alt="" draggable={false} className="h-full w-full object-contain p-2" /></div>,
+        thumb: <div className="forge-keep flex h-full w-full items-center justify-center bg-[var(--bg-raised)]" style={{ height: T_H }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img loading="lazy" decoding="async" src={c.animated ? `/characters/${c.id}.svg` : `/characters/${c.id}.png`} alt="" draggable={false} className="h-full w-full object-contain p-2" /></div>,
         run: () => onStart({ kind: "piece", name: c.name, node: charNode(c) }) });
     }
     for (const pk of PACKS) {
       by.mascot.push({ key: "m" + pk.id, kind: "mascot", title: pk.name, sub: `3D mascot, ${pk.props.anim} animation`, action: "Use in a new project",
-        thumb: <div className="forge-keep flex h-full w-full items-center justify-center bg-[#242428]" style={{ height: T_H }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img loading="lazy" decoding="async" src={`/mascots/${pk.id}.png`} alt="" draggable={false} className="h-full object-contain" /></div>,
+        thumb: <div className="forge-keep flex h-full w-full items-center justify-center bg-[var(--bg-raised)]" style={{ height: T_H }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img loading="lazy" decoding="async" src={`/mascots/${pk.id}.png`} alt="" draggable={false} className="h-full object-contain" /></div>,
         run: () => onStart({ kind: "piece", name: pk.name, node: packNode(pk) }) });
     }
     for (const g of ELEMENT_GROUPS) for (const it of g.items) {
@@ -316,7 +316,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
                       placeholder="p_xxxxxxxxxxxx.sdex_sk_xxxxxxxxxxxxxxxx"
                       aria-label="Connection code"
                       spellCheck={false}
-                      className="h-[34px] min-w-0 flex-1 rounded-[var(--radius-md)] border border-[#33333a] bg-[#131315] px-2.5 font-mono text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none placeholder:text-[#5f5f6a] focus:border-[color:var(--accent)]"
+                      className="h-[34px] min-w-0 flex-1 rounded-[var(--radius-md)] border border-[#33333a] bg-[var(--bg-app)] px-2.5 font-mono text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none placeholder:text-[var(--text-muted)] focus:border-[color:var(--accent)]"
                     />
                     <button type="button" onClick={() => void adopt()} disabled={adoptBusy || !adoptCode.trim()} className="h-[34px] flex-none rounded-[var(--radius-md)] bg-[var(--fg-1)] px-3 text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)] hover:bg-white disabled:opacity-40">{adoptBusy ? "Opening..." : "Open project"}</button>
                     <button type="button" onClick={() => { setAdoptOpen(false); setAdoptErr(null); }} className="h-[34px] flex-none rounded-[var(--radius-md)] px-2 text-[length:var(--text-md)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]">Cancel</button>

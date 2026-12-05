@@ -6,7 +6,7 @@ import { FONTS } from "@/lib/ast/fonts";
 import { Icon } from "./Icon";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 
-const SWATCHES = ["#FFFFFF", "var(--fg-1)", "#9A9AA5", "#1f1f22", "var(--bg-0)", "#EF4444", "#F97316", "#EAB308", "#22C55E", "var(--accent)", "#3B82F6", "#6366F1", "#A855F7", "#EC4899"];
+const SWATCHES = ["var(--text-primary)", "var(--fg-1)", "var(--text-secondary)", "#1f1f22", "var(--bg-0)", "#EF4444", "#F97316", "#EAB308", "var(--success)", "var(--accent)", "#3B82F6", "#6366F1", "#A855F7", "#EC4899"];
 const hex6 = (v: string | undefined) => (v && /^#[0-9a-f]{6}$/i.test(v) ? v : "var(--bg-0)");
 
 export type QuickEditProps = {
@@ -42,7 +42,7 @@ function ColorRow({ label, value, colors, onPick, allowClear }: { label: string;
           <button type="button" onClick={() => onPick("")} title="No color" className="flex h-[20px] w-[20px] items-center justify-center rounded-full border border-[color:var(--line-2)] text-[length:var(--text-xs)] text-[color:var(--fg-3)] hover:text-white">⌀</button>
         )}
         {colors.map((c) => (
-          <button type="button" key={c} onClick={() => onPick(c)} title={c} aria-label={`${label} ${c}`} className="h-[20px] w-[20px] rounded-full border" style={{ background: c, borderColor: value && value.toUpperCase() === c ? "#fff" : "var(--line-2)", boxShadow: value && value.toUpperCase() === c ? "0 0 0 1px #fff" : "none" }} />
+          <button type="button" key={c} onClick={() => onPick(c)} title={c} aria-label={`${label} ${c}`} className="h-[20px] w-[20px] rounded-full border" style={{ background: c, borderColor: value && value.toUpperCase() === c ? "var(--text-primary)" : "var(--line-2)", boxShadow: value && value.toUpperCase() === c ? "0 0 0 1px var(--text-primary)" : "none" }} />
         ))}
       </div>
     </div>
@@ -109,7 +109,7 @@ export function QuickEdit(p: QuickEditProps) {
       onOpenAutoFocus={(event) => event.preventDefault()}
       onInteractOutside={(event) => event.preventDefault()}
       onClick={(e) => e.stopPropagation()}
-      className={`fixed z-40 overflow-y-auto border border-[#2c2c36] bg-[var(--bg-2)] p-3 text-[#dcdce3] shadow-2xl focus:outline-none ${p.mobile ? "inset-x-0 bottom-[56px] max-h-[58vh] rounded-t-[14px]" : "w-[316px] rounded-[var(--radius-lg)] bg-[var(--bg-2)]/95 backdrop-blur"}`}
+      className={`fixed z-40 overflow-y-auto border border-[var(--bg-hover)] bg-[var(--bg-2)] p-3 text-[var(--text-primary)] shadow-2xl focus:outline-none ${p.mobile ? "inset-x-0 bottom-[56px] max-h-[58vh] rounded-t-[14px]" : "w-[316px] rounded-[var(--radius-lg)] bg-[var(--bg-2)]/95 backdrop-blur"}`}
       style={p.mobile ? undefined : { left, top, maxHeight: pos?.maxH }}
     >
       <DialogPrimitive.Title className="sr-only">Edit {node.name}</DialogPrimitive.Title>
@@ -122,7 +122,7 @@ export function QuickEdit(p: QuickEditProps) {
         onPointerMove={(e) => { if (drag.current) setManual({ left: e.clientX - drag.current.dx, top: e.clientY - drag.current.dy }); }}
         onPointerUp={() => { drag.current = null; }}
       >
-        <input aria-label="Element name" data-testid="qe-name" value={node.name} onChange={(e) => p.onName(e.target.value)} className="h-[28px] min-w-0 flex-1 rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] font-medium text-[color:var(--fg-1)] outline-none focus:border-[#4a4a58]" />
+        <input aria-label="Element name" data-testid="qe-name" value={node.name} onChange={(e) => p.onName(e.target.value)} className="h-[28px] min-w-0 flex-1 rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] font-medium text-[color:var(--fg-1)] outline-none focus:border-[var(--bg-hover)]" />
         <span className="rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] px-1.5 py-0.5 font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{node.type}</span>
         <button type="button" onClick={p.onClose} aria-label="Close quick edit" className="flex h-[22px] w-[22px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-3)] hover:text-white">✕</button>
       </div>
@@ -130,11 +130,11 @@ export function QuickEdit(p: QuickEditProps) {
       {hasText && (
         <>
         <div className="mb-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Text</div>
-        <textarea aria-label="Element text" data-testid="qe-text" value={node.props.text ?? ""} onChange={(e) => p.onProp("text", e.target.value)} rows={2} className="mb-2 w-full resize-none rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] px-2 py-1.5 text-[length:var(--text-sm)] leading-snug text-[#dcdce3] outline-none focus:border-[#4a4a58]" />
+        <textarea aria-label="Element text" data-testid="qe-text" value={node.props.text ?? ""} onChange={(e) => p.onProp("text", e.target.value)} rows={2} className="mb-2 w-full resize-none rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] px-2 py-1.5 text-[length:var(--text-sm)] leading-snug text-[var(--text-primary)] outline-none focus:border-[var(--bg-hover)]" />
         </>
       )}
       {node.type === "Input" && (
-        <input aria-label="Placeholder" value={node.props.placeholder ?? ""} onChange={(e) => p.onProp("placeholder", e.target.value)} className="mb-2 h-[28px] w-full rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] outline-none focus:border-[#4a4a58]" />
+        <input aria-label="Placeholder" value={node.props.placeholder ?? ""} onChange={(e) => p.onProp("placeholder", e.target.value)} className="mb-2 h-[28px] w-full rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] outline-none focus:border-[var(--bg-hover)]" />
       )}
 
       {!isMedia && <ColorRow label="Text color" value={node.style.color ?? ""} colors={palette} onPick={(v) => p.onStyle("color", v, hasChildren && deep)} />}
@@ -144,14 +144,14 @@ export function QuickEdit(p: QuickEditProps) {
         <div className="mb-2">
           <div className="mb-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Font</div>
           <div className="flex items-center gap-1.5">
-            <select aria-label="Font" data-testid="qe-font" value={fontValue} onChange={(e) => e.target.value && e.target.value !== "custom" && p.onStyle("fontFamily", e.target.value, hasChildren && deep)} className="h-[28px] min-w-0 flex-1 rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] px-1.5 text-[length:var(--text-sm)] text-[#dcdce3] outline-none">
+            <select aria-label="Font" data-testid="qe-font" value={fontValue} onChange={(e) => e.target.value && e.target.value !== "custom" && p.onStyle("fontFamily", e.target.value, hasChildren && deep)} className="h-[28px] min-w-0 flex-1 rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] px-1.5 text-[length:var(--text-sm)] text-[var(--text-primary)] outline-none">
               <option value="">Default (inherit)</option>
               {fontValue === "custom" && <option value="custom">Custom</option>}
               {FONTS.map((f) => (<option key={f.id} value={f.stack} style={{ fontFamily: f.stack }}>{f.label}</option>))}
             </select>
             <button type="button" onClick={() => p.onStyle("fontSize", `${Math.max(8, size - 1)}px`, false)} aria-label="Smaller text" className="h-[28px] w-[28px] rounded-[var(--radius-sm)] border border-[color:var(--line-2)] text-[length:var(--text-sm)] hover:bg-[var(--bg-3)]">A-</button>
             <button type="button" onClick={() => p.onStyle("fontSize", `${size + 1}px`, false)} aria-label="Bigger text" className="h-[28px] w-[28px] rounded-[var(--radius-sm)] border border-[color:var(--line-2)] text-[length:var(--text-md)] hover:bg-[var(--bg-3)]">A+</button>
-            <button type="button" onClick={() => p.onStyle("fontWeight", bold ? "400" : "700", false)} aria-label="Bold" className={`h-[28px] w-[28px] rounded-[var(--radius-sm)] border text-[length:var(--text-sm)] font-bold ${bold ? "border-[#8a8a98] bg-[#22222a]" : "border-[color:var(--line-2)] hover:bg-[var(--bg-3)]"}`}>B</button>
+            <button type="button" onClick={() => p.onStyle("fontWeight", bold ? "400" : "700", false)} aria-label="Bold" className={`h-[28px] w-[28px] rounded-[var(--radius-sm)] border text-[length:var(--text-sm)] font-bold ${bold ? "border-[var(--text-secondary)] bg-[var(--bg-raised)]" : "border-[color:var(--line-2)] hover:bg-[var(--bg-3)]"}`}>B</button>
           </div>
           {hasChildren && (
             <label className="mt-1.5 flex cursor-pointer items-center gap-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
@@ -163,18 +163,18 @@ export function QuickEdit(p: QuickEditProps) {
       )}
 
       {canMove && (
-        <div className="mb-2 rounded-[var(--radius-md)] border border-[#2d2d35] bg-[var(--bg-2)] p-2" data-testid="qe-move">
+        <div className="mb-2 rounded-[var(--radius-md)] border border-[var(--bg-raised)] bg-[var(--bg-2)] p-2" data-testid="qe-move">
           <div className="mb-1.5 text-[length:var(--text-xs)] font-semibold tracking-[0.08em] text-[color:var(--fg-3)] uppercase">Move</div>
           <div className="flex items-center gap-2">
-            <div className="flex-1 text-[length:var(--text-sm)] text-[#dcdce3]"><span className="font-medium">Only this element</span><div className="truncate text-[9.5px] text-[color:var(--fg-3)]">{node.name}</div></div>
-            <button type="button" onClick={() => p.onMoveElement(-1)} aria-label="Move element up" data-testid="qe-el-up" className="flex h-[28px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] border border-[#2c2c36] hover:bg-[var(--bg-3)]"><span className="inline-block -rotate-90"><Icon name="chevron" size={14} /></span></button>
-            <button type="button" onClick={() => p.onMoveElement(1)} aria-label="Move element down" data-testid="qe-el-down" className="flex h-[28px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] border border-[#2c2c36] hover:bg-[var(--bg-3)]"><span className="inline-block rotate-90"><Icon name="chevron" size={14} /></span></button>
+            <div className="flex-1 text-[length:var(--text-sm)] text-[var(--text-primary)]"><span className="font-medium">Only this element</span><div className="truncate text-[9.5px] text-[color:var(--fg-3)]">{node.name}</div></div>
+            <button type="button" onClick={() => p.onMoveElement(-1)} aria-label="Move element up" data-testid="qe-el-up" className="flex h-[28px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] border border-[var(--bg-hover)] hover:bg-[var(--bg-3)]"><span className="inline-block -rotate-90"><Icon name="chevron" size={14} /></span></button>
+            <button type="button" onClick={() => p.onMoveElement(1)} aria-label="Move element down" data-testid="qe-el-down" className="flex h-[28px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] border border-[var(--bg-hover)] hover:bg-[var(--bg-3)]"><span className="inline-block rotate-90"><Icon name="chevron" size={14} /></span></button>
           </div>
           {parent && parent.type !== "Page" && (
-            <div className="mt-1.5 flex items-center gap-2 border-t border-[#2d2d35] pt-1.5">
-              <div className="flex-1 text-[length:var(--text-sm)] text-[#dcdce3]"><span className="font-medium">Whole group / list</span><div className="truncate text-[9.5px] text-[color:var(--fg-3)]">{parent.name} · {parent.children.length} items</div></div>
-              <button type="button" onClick={() => p.onMoveGroup(-1)} aria-label="Move whole group up" data-testid="qe-grp-up" className="flex h-[28px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] border border-[#2c2c36] hover:bg-[var(--bg-3)]"><span className="inline-block -rotate-90"><Icon name="chevron" size={14} /></span></button>
-              <button type="button" onClick={() => p.onMoveGroup(1)} aria-label="Move whole group down" data-testid="qe-grp-down" className="flex h-[28px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] border border-[#2c2c36] hover:bg-[var(--bg-3)]"><span className="inline-block rotate-90"><Icon name="chevron" size={14} /></span></button>
+            <div className="mt-1.5 flex items-center gap-2 border-t border-[var(--bg-raised)] pt-1.5">
+              <div className="flex-1 text-[length:var(--text-sm)] text-[var(--text-primary)]"><span className="font-medium">Whole group / list</span><div className="truncate text-[9.5px] text-[color:var(--fg-3)]">{parent.name} · {parent.children.length} items</div></div>
+              <button type="button" onClick={() => p.onMoveGroup(-1)} aria-label="Move whole group up" data-testid="qe-grp-up" className="flex h-[28px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] border border-[var(--bg-hover)] hover:bg-[var(--bg-3)]"><span className="inline-block -rotate-90"><Icon name="chevron" size={14} /></span></button>
+              <button type="button" onClick={() => p.onMoveGroup(1)} aria-label="Move whole group down" data-testid="qe-grp-down" className="flex h-[28px] w-[34px] items-center justify-center rounded-[var(--radius-sm)] border border-[var(--bg-hover)] hover:bg-[var(--bg-3)]"><span className="inline-block rotate-90"><Icon name="chevron" size={14} /></span></button>
             </div>
           )}
         </div>
@@ -183,7 +183,7 @@ export function QuickEdit(p: QuickEditProps) {
       <div className="flex items-center gap-1.5">
         {parent && <button type="button" onClick={p.onSelectParent} data-testid="qe-select-group" className="h-[28px] flex-1 rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-3)]">Select group</button>}
         {canMove && <button type="button" onClick={p.onDuplicate} className="h-[28px] flex-1 rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-3)]">Duplicate</button>}
-        {canMove && <button type="button" onClick={p.onDelete} className="h-[28px] flex-1 rounded-[var(--radius-sm)] border border-[#4a2a2a] text-[length:var(--text-sm)] text-[color:var(--danger)] hover:bg-[#322022]">Delete</button>}
+        {canMove && <button type="button" onClick={p.onDelete} className="h-[28px] flex-1 rounded-[var(--radius-sm)] border border-[var(--danger)] text-[length:var(--text-sm)] text-[color:var(--danger)] hover:bg-[var(--danger)]">Delete</button>}
       </div>
     </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

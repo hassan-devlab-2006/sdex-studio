@@ -248,7 +248,7 @@ function FooterButton({
       aria-label={label}
       title={label}
       className={`flex h-[26px] flex-1 items-center justify-center gap-1.5 rounded-[5px] border border-transparent text-[length:var(--text-xs)] text-[color:var(--fg-3)] transition-colors duration-150 hover:border-[color:var(--line-2)] hover:bg-[var(--bg-3)] hover:text-[color:var(--fg-1)] disabled:pointer-events-none disabled:opacity-30 ${
-        danger ? "hover:border-[#4a2a2a] hover:bg-[#2a1c1e] hover:text-[#e8a5a5]" : ""
+        danger ? "hover:border-[var(--danger)] hover:bg-[#2a1c1e] hover:text-[var(--danger)]" : ""
       }`}
     >
       <Icon name={icon} size={13} />

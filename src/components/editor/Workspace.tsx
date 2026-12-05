@@ -12,8 +12,8 @@ export function Workspace({ title, subtitle, onClose, children, testid }: { titl
   }, [onClose]);
   return (
     <section role="dialog" aria-label={title} data-testid={testid} className="fixed inset-y-0 left-0 right-[52px] z-[72] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)]">
-      <header className="flex h-[56px] flex-none items-center gap-3 border-b border-[color:var(--bg-4)] bg-[#141416] px-4 sm:px-6">
-        <button type="button" onClick={onClose} data-testid="ws-back" aria-label="Back to the editor" className="flex h-[34px] items-center gap-1.5 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-3 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--line-3)] hover:bg-[#25252b]">
+      <header className="flex h-[56px] flex-none items-center gap-3 border-b border-[color:var(--bg-4)] bg-[var(--bg-canvas)] px-4 sm:px-6">
+        <button type="button" onClick={onClose} data-testid="ws-back" aria-label="Back to the editor" className="flex h-[34px] items-center gap-1.5 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-3 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--line-3)] hover:bg-[var(--bg-raised)]">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           Back to editor
         </button>
@@ -21,7 +21,7 @@ export function Workspace({ title, subtitle, onClose, children, testid }: { titl
           <h1 className="truncate text-[length:var(--text-xl)] font-semibold tracking-[-0.01em]">{title}</h1>
           {subtitle && <p className="hidden truncate text-[length:var(--text-sm)] text-[color:var(--fg-3)] sm:block">{subtitle}</p>}
         </div>
-        <button type="button" onClick={onClose} aria-label="Close" className="ml-auto flex h-[34px] w-[34px] items-center justify-center rounded-[var(--radius-md)] text-[color:var(--fg-3)] hover:bg-[#25252b] hover:text-white">
+        <button type="button" onClick={onClose} aria-label="Close" className="ml-auto flex h-[34px] w-[34px] items-center justify-center rounded-[var(--radius-md)] text-[color:var(--fg-3)] hover:bg-[var(--bg-raised)] hover:text-white">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
       </header>

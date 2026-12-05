@@ -15,7 +15,7 @@ function Thumb({ props, id, active, label, onClick, view = "0 -40 200 330" }: { 
     <button
       onClick={onClick}
       title={label}
-      className={`flex flex-col items-center gap-0.5 rounded-[var(--radius-sm)] border p-1 ${active ? "border-[color:var(--fg-1)] bg-[#25252a]" : "border-[#2d2d34] bg-[var(--bg-2)] hover:border-[#34343e]"}`}
+      className={`flex flex-col items-center gap-0.5 rounded-[var(--radius-sm)] border p-1 ${active ? "border-[color:var(--fg-1)] bg-[var(--bg-raised)]" : "border-[var(--border)] bg-[var(--bg-2)] hover:border-[#34343e]"}`}
     >
       <svg viewBox={view} className="h-[46px] w-[36px]" dangerouslySetInnerHTML={{ __html: renderCharacter({ ...props, anim: "none" }, `t${id}`) }} />
       <span className="max-w-full truncate text-[8.5px] text-[color:var(--fg-3)]">{label}</span>
@@ -39,7 +39,7 @@ function Swatches({ colors, value, onPick }: { colors: string[]; value: string; 
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="border-b border-[#25252a] px-3 py-2.5">
+    <div className="border-b border-[var(--bg-raised)] px-3 py-2.5">
       <div className="mb-1.5 text-[9.5px] font-medium uppercase tracking-[0.12em] text-[color:var(--fg-3)]">{title}</div>
       {children}
     </div>
@@ -94,7 +94,7 @@ export function CharacterStudio({ props, onProp, seed }: Props) {
   const human = !agent;
   return (
     <div className="pb-4">
-      <div className="relative border-b border-[#25252a] bg-[var(--bg-1)]">
+      <div className="relative border-b border-[var(--bg-raised)] bg-[var(--bg-1)]">
         <div className="h-[230px] w-full"><LazyMascot props={props} fallback={<div className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Loading 3D...</div>} /></div>
         <span className="pointer-events-none absolute bottom-1.5 left-0 right-0 text-center text-[9.5px] text-[color:var(--fg-3)]">Drag to rotate 360°</span>
       </div>
@@ -130,7 +130,7 @@ export function CharacterStudio({ props, onProp, seed }: Props) {
               </Group>
             </>
           )}
-          <Group title="Glow color"><Swatches colors={["var(--accent)", "#7aa2ff", "#ff7ab8", "#ffd166", "#a78bfa", "#86efac", "#ffffff"]} value={props.glowColor || "var(--accent)"} onPick={(c) => onProp("glowColor", c)} /></Group>
+          <Group title="Glow color"><Swatches colors={["var(--accent)", "#7aa2ff", "#ff7ab8", "#ffd166", "#a78bfa", "var(--success)", "var(--text-primary)"]} value={props.glowColor || "var(--accent)"} onPick={(c) => onProp("glowColor", c)} /></Group>
         </>
       )}
 

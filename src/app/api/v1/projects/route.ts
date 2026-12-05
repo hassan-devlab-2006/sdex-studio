@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   const body = (await readJson<any>(req)) as { name?: string; ast?: unknown } | null;
   if (!body) return NextResponse.json({ error: "send { name } to create a blank project, or { name, ast } to store an existing tree" }, { status: 400 });
   // Name-only create: a blank page root is generated, so an agent never has to hand-write a tree.
-  const rawAst = body.ast ?? { id: "root", type: "Page", name: String(body.name ?? "Blank page").slice(0, 80) || "Blank page", props: {}, style: { width: "100%", minHeight: "100%", background: "#0b0b0d", color: "#f2f2f4" }, children: [] };
+  const rawAst = body.ast ?? { id: "root", type: "Page", name: String(body.name ?? "Blank page").slice(0, 80) || "Blank page", props: {}, style: { width: "100%", minHeight: "100%", background: "var(--bg-canvas)", color: "var(--text-primary)" }, children: [] };
   const issues = validateNode(rawAst);
   if (issues.length) return NextResponse.json({ error: `invalid ast: ${issues[0].path} ${issues[0].problem}` }, { status: 422 });
   const safe = sanitizeNode(rawAst as never);

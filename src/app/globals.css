@@ -1,45 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  /* Depth: the canvas is the darkest thing on screen, every panel sits in front of it. */
-  --bg-0: #0c0c0e;   /* canvas well: the page you are editing */
-  --bg-1: #131316;   /* app chrome: title bar, menu bar, rails, status bar */
-  --bg-2: #191920;   /* panels: build, library, properties */
-  --bg-3: #212128;   /* raised: cards, inputs, popovers */
-  --bg-4: #2a2a33;   /* controls: pressed, selected, segmented */
-  --bg-5: #34343f;   /* the one step above a control, for drag-over and active */
-  --line-1: #23232a; /* hairline inside a panel */
-  --line-2: #31313b; /* edge between panels, control borders */
-  --line-3: #474753; /* emphasis, hover borders, drag targets */
+  /* ------------------------------------------------------------------------
+     Tokens. Every surface, border, text level and state reads from this block.
+     Nothing outside it may name a colour, a size or a duration of its own.
+     ------------------------------------------------------------------------ */
 
-  /* Text: four levels, each one a clear step. */
-  --fg-1: #f6f6f8;
-  --fg-2: #c4c4ce;
-  --fg-3: #8f8f9c;
-  --fg-4: #5f5f6c;
+  /* Surfaces, darkest first: the canvas is the darkest thing on screen. */
+  --bg-canvas: #0c0f14;
+  --bg-app: #101216;
+  --bg-panel: #171a20;
+  --bg-raised: #1e232b;
+  --bg-hover: #272e39;
+  --border: #2a303a;
 
-  --accent: #5eead4;
-  --accent-soft: rgba(94, 234, 212, 0.14);
-  --accent-line: rgba(94, 234, 212, 0.55);
-  --danger: #e5484d;
+  /* Text: three levels, no more. */
+  --text-primary: #e8ebf1;
+  --text-secondary: #a0a8b5;
+  --text-muted: #788292;
 
-  /* One type scale with hierarchy: panel title, section label, body, value, micro. */
-  --text-2xl: 16px;  /* panel titles, dialog titles */
-  --text-xl: 15px;   /* screen titles */
-  --text-lg: 13px;   /* body, values, buttons */
-  --text-md: 13px;   /* secondary body, chips */
-  --text-sm: 12px;   /* section labels, meta */
-  --text-xs: 11px;   /* micro: counts, shortcuts */
+  /* The accent means one thing: the current selection and the single primary action. */
+  --accent: #7189f5;
+  --accent-hover: #8298ff;
 
+  /* Semantic colours are their own thing and never decorate. */
+  --success: #45b88a;
+  --danger: #e16e72;
+
+  /* Names the app already uses, pointed at the tokens above. */
+  --bg-0: var(--bg-canvas);
+  --bg-1: var(--bg-app);
+  --bg-2: var(--bg-panel);
+  --bg-3: var(--bg-raised);
+  --bg-4: var(--bg-hover);
+  --bg-5: var(--bg-hover);
+  --line-1: var(--border);
+  --line-2: var(--border);
+  --line-3: var(--border);
+  --fg-1: var(--text-primary);
+  --fg-2: var(--text-secondary);
+  --fg-3: var(--text-muted);
+  --fg-4: var(--text-muted);
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 55%, transparent);
+  --success-soft: color-mix(in srgb, var(--success) 16%, transparent);
+  --danger-soft: color-mix(in srgb, var(--danger) 16%, transparent);
+
+  /* Type: seven steps, 11px is the floor, no all-caps labels. */
+  --text-2xl: 18px;  /* document title */
+  --text-xl: 15px;   /* panel title */
+  --text-lg: 14px;   /* component name */
+  --text-md: 13px;   /* body, labels, values, buttons */
+  --text-sm: 12px;   /* metadata */
+  --text-xs: 11px;   /* caption */
+  --leading-2xl: 24px;
+  --leading-xl: 20px;
+  --leading-lg: 20px;
+  --leading-md: 18px;
+  --leading-sm: 16px;
+  --leading-xs: 14px;
+  --weight-title: 600;
+  --weight-value: 500;
+  --weight-body: 400;
+
+  /* Space, on a 4px grid. */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+
+  /* Radii. */
   --radius-sm: 6px;
   --radius-md: 9px;
   --radius-lg: 12px;
+
+  /* One elevation scale. */
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --elev-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --elev-3: 0 18px 50px rgba(0, 0, 0, 0.55);
+
+  /* Rows and controls: one height each. */
+  --h-header: 52px;
+  --h-rail-row: 48px;
+  --h-panel-header: 48px;
+  --h-section: 36px;
+  --h-field: 40px;
+  --h-input: 40px;
+  --h-icon-btn: 36px;
+  --h-btn: 40px;
+  --w-card: 120px;
+  --h-card: 92px;
+  --pad-panel: 16px;
+  --gap-section: 24px;
+
+  /* Motion: one spec. Anything that follows the pointer is 0ms. */
+  --motion-hover: 100ms;
+  --motion-press: 80ms;
+  --motion-panel: 180ms;
+  --motion-dropdown: 120ms;
+  --motion-section: 160ms;
+  --motion-selection: 100ms;
+  --motion-insert: 160ms;
+  --motion-group: 180ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
 
   --forge-bg: var(--bg-1);
   --forge-panel: var(--bg-2);

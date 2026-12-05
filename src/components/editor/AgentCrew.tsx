@@ -47,7 +47,7 @@ function CrewCard({ c, active, onPick }: { c: CrewMember; active: boolean; onPic
   const [line, setLine] = useState(false);
   return (
     <button type="button" onClick={() => { onPick(); setAct(true); setLine(true); setTimeout(() => setAct(false), 800); setTimeout(() => setLine(false), 2600); }} data-testid="crew-card"
-      className={`group relative flex flex-col items-center rounded-[var(--radius-lg)] border px-3 pb-3 pt-4 text-center transition ${active ? "border-[#8a8a98] bg-[#1d1d22]" : "border-[color:var(--bg-4)] bg-[var(--bg-2)] hover:border-[#44444e]"}`}>
+      className={`group relative flex flex-col items-center rounded-[var(--radius-lg)] border px-3 pb-3 pt-4 text-center transition ${active ? "border-[var(--text-secondary)] bg-[#1d1d22]" : "border-[color:var(--bg-4)] bg-[var(--bg-2)] hover:border-[#44444e]"}`}>
       <span className="absolute left-2.5 top-2.5 rounded-full border border-[color:var(--line-1)] px-2 py-[1px] text-[9.5px] uppercase tracking-[0.08em] text-[color:var(--fg-3)]">{KIND_TAG[c.kind]}</span>
       <span className={`mt-3 flex h-[88px] w-[88px] items-end justify-center rounded-[18px] bg-[var(--bg-3)] transition group-hover:bg-[var(--bg-4)]`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -55,7 +55,7 @@ function CrewCard({ c, active, onPick }: { c: CrewMember; active: boolean; onPic
       </span>
       <span className="mt-2.5 text-[13.5px] font-semibold text-[color:var(--fg-1)]">{c.name}</span>
       <span className="mt-0.5 text-[length:var(--text-sm)] text-[color:var(--fg-3)]">{MOODS[c.mood].label}</span>
-      <span className="mt-2 min-h-[30px] rounded-[var(--radius-md)] bg-[#222228] px-2.5 py-1.5 text-[length:var(--text-sm)] leading-[1.35] text-[color:var(--fg-2)] transition" style={{ opacity: line || active ? 1 : 0.55 }}>{MOODS[c.mood].idle}</span>
+      <span className="mt-2 min-h-[30px] rounded-[var(--radius-md)] bg-[var(--bg-raised)] px-2.5 py-1.5 text-[length:var(--text-sm)] leading-[1.35] text-[color:var(--fg-2)] transition" style={{ opacity: line || active ? 1 : 0.55 }}>{MOODS[c.mood].idle}</span>
     </button>
   );
 }
@@ -86,8 +86,8 @@ export function AgentCrew({ project, onInsert }: { project: ForgeProject; onInse
       {cur && (
         <div className="mt-4 flex flex-col gap-3 border-t border-[color:var(--bg-4)] pt-4">
           <div className="flex flex-wrap items-center gap-2">
-            <input value={cur.name} onChange={(e) => patch(cur.id, { name: e.target.value.slice(0, 24) })} aria-label="Agent name" className="h-[34px] min-w-[140px] flex-1 rounded-[var(--radius-md)] border border-[#2b2b32] bg-[var(--bg-2)] px-3 text-[length:var(--text-md)] text-white outline-none focus:border-[color:var(--line-3)]" />
-            <select value={cur.mood} onChange={(e) => patch(cur.id, { mood: e.target.value as CrewMember["mood"] })} aria-label="Personality" className="h-[34px] rounded-[var(--radius-md)] border border-[#2b2b32] bg-[var(--bg-2)] px-2.5 text-[length:var(--text-md)] text-white">
+            <input value={cur.name} onChange={(e) => patch(cur.id, { name: e.target.value.slice(0, 24) })} aria-label="Agent name" className="h-[34px] min-w-[140px] flex-1 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-2)] px-3 text-[length:var(--text-md)] text-white outline-none focus:border-[color:var(--line-3)]" />
+            <select value={cur.mood} onChange={(e) => patch(cur.id, { mood: e.target.value as CrewMember["mood"] })} aria-label="Personality" className="h-[34px] rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-2)] px-2.5 text-[length:var(--text-md)] text-white">
               {Object.entries(MOODS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
             </select>
             <button type="button" onClick={() => { saveCrew(project.id, crew.filter((c) => c.id !== cur.id)); setSel(null); }} className="h-[34px] rounded-[var(--radius-md)] border border-[#3a2226] px-3 text-[length:var(--text-md)] text-[#e58a94] hover:bg-[#2a1a1d]">Remove</button>
@@ -122,7 +122,7 @@ export function CrewBar({ projectId }: { projectId: string }) {
     <div data-testid="crew-bar" className="pointer-events-none fixed bottom-[52px] left-[350px] z-[45] flex max-w-[60vw] flex-wrap items-center gap-2">
       <style>{`@keyframes crewBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes crewHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}`}</style>
       {crew.map((c, i) => (
-        <div key={c.id} className="flex items-center gap-1.5 rounded-full border border-[#2c2c36] bg-[#1b1b20] py-[3px] pe-3 ps-[3px]">
+        <div key={c.id} className="flex items-center gap-1.5 rounded-full border border-[var(--bg-hover)] bg-[var(--bg-panel)] py-[3px] pe-3 ps-[3px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src(c.mascot)} alt={c.name} draggable={false} className="forge-keep h-[38px] w-[38px] rounded-full bg-[#282830] object-contain" style={{ animation: `${live ? "crewHop .6s" : "crewBob 2.6s"} ease-in-out ${i * 0.3}s infinite` }} />
           <span className="flex flex-col leading-tight"><span className="text-[length:var(--text-sm)] font-medium text-[color:var(--fg-1)]">{c.name}</span><span className="max-w-[120px] truncate text-[9.5px] text-[#8fb8e8]">{live ? `${verb || "building"}…` : MOODS[c.mood].idle}</span></span>

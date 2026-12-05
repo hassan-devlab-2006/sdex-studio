@@ -6,7 +6,7 @@ import { getSessionId, projectsKey } from "@/lib/session";
 import { PetIcon, STATUS_EVENT, type AgentStatus } from "./LiveAgentBadge";
 
 const noticeKey = () => `forge.${getSessionId()}.notice.${NOTICE_VERSION}`;
-const TONE: Record<string, string> = { real: "#22c55e", simulated: "#e6c36a", "display-only": "#e6c36a", "not-connected": "var(--fg-3)" };
+const TONE: Record<string, string> = { real: "var(--success)", simulated: "#e6c36a", "display-only": "#e6c36a", "not-connected": "var(--fg-3)" };
 const LABEL: Record<string, string> = { real: "Real", simulated: "Simulated", "display-only": "Display only", "not-connected": "Not connected" };
 
 /** Top bar status: tells users and anyone watching whether an agent is connected. */
@@ -17,7 +17,7 @@ export function AgentStatusPill({ onOpen }: { onOpen: () => void }) {
     window.addEventListener(STATUS_EVENT, on);
     return () => window.removeEventListener(STATUS_EVENT, on);
   }, []);
-  const color = st.live ? "#22c55e" : st.connected ? "#86efac" : "var(--fg-3)";
+  const color = st.live ? "var(--success)" : st.connected ? "var(--success)" : "var(--fg-3)";
   const text = st.live ? "Live Agent working" : st.connected ? "Agent connected" : "No agent connected";
   return (
     <button type="button" onClick={onOpen} title="No AI model is connected until you add your own agent key. Click for details." data-testid="agent-status" className="flex h-[28px] items-center gap-1.5 rounded-full border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]">
@@ -46,7 +46,7 @@ function Modal({ children, onClose, wide, label }: { children: React.ReactNode; 
 
 function CapRows() {
   return (
-    <div className="divide-y divide-[#25252a] rounded-[var(--radius-md)] border border-[color:var(--line-1)]">
+    <div className="divide-y divide-[var(--bg-raised)] rounded-[var(--radius-md)] border border-[color:var(--line-1)]">
       {CAPABILITIES.map((c) => (
         <div key={c.id} className="flex items-start gap-3 px-3 py-2">
           <span className="mt-[2px] w-[92px] flex-none text-[length:var(--text-sm)] font-semibold uppercase tracking-[0.06em]" style={{ color: TONE[c.status] }}>{LABEL[c.status]}</span>
@@ -78,7 +78,7 @@ export function NoticeGate({ onGuide }: { onGuide: () => void }) {
         <ol className="mt-4 space-y-3">
           {steps.map(([t, d], i) => (
             <li key={t} className="flex gap-3">
-              <span className="mt-[1px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full border border-[#34343d] text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{i + 1}</span>
+              <span className="mt-[1px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full border border-[var(--bg-hover)] text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{i + 1}</span>
               <span className="text-[length:var(--text-md)] leading-[1.5] text-[color:var(--fg-3)]"><b className="font-medium text-[color:var(--fg-1)]">{t}.</b> {d}</span>
             </li>
           ))}
@@ -112,7 +112,7 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
   ];
   return (
     <Modal label="SDEX Studio guide" onClose={onClose} wide>
-      <div className="flex items-center justify-between border-b border-[#25252a] px-6 py-3.5">
+      <div className="flex items-center justify-between border-b border-[var(--bg-raised)] px-6 py-3.5">
         <div>
           <h2 className="text-[17px] font-semibold tracking-[-0.01em]">SDEX Studio guide</h2>
           <p className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">What it is, who it is for, and what is real today.</p>
@@ -120,9 +120,9 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
         <button type="button" onClick={onClose} aria-label="Close guide" className="h-8 rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]">Close</button>
       </div>
       <div className="flex min-h-0 flex-1">
-        <nav aria-label="Guide sections" className="w-[190px] flex-none border-r border-[#25252a] p-3">
+        <nav aria-label="Guide sections" className="w-[190px] flex-none border-r border-[var(--bg-raised)] p-3">
           {SECTIONS.map((s, i) => (
-            <button type="button" key={s} onClick={() => go(i)} className={`mb-0.5 block w-full rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-[length:var(--text-sm)] ${sec === i ? "bg-[#25252a] text-[color:var(--fg-1)]" : "text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"}`}>{i + 1}. {s}</button>
+            <button type="button" key={s} onClick={() => go(i)} className={`mb-0.5 block w-full rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-[length:var(--text-sm)] ${sec === i ? "bg-[var(--bg-raised)] text-[color:var(--fg-1)]" : "text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"}`}>{i + 1}. {s}</button>
           ))}
         </nav>
         <div ref={body} className="min-w-0 flex-1 space-y-9 overflow-y-auto px-7 py-6">
@@ -150,7 +150,7 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
             <ul className={`${p} list-disc space-y-1 pl-5`}>
               <li>MCP at <code className="rounded bg-[var(--bg-3)] px-1 text-[color:var(--fg-2)]">/api/mcp?project=ID</code>. Tools: describe_capabilities, list_components, get_project, add_node, update_node, remove_node, replace_project, export_code.</li>
               <li>REST under <code className="rounded bg-[var(--bg-3)] px-1 text-[color:var(--fg-2)]">/api/v1</code>, including a public <code className="rounded bg-[var(--bg-3)] px-1 text-[color:var(--fg-2)]">/api/v1/capabilities</code> that tells an agent what is real and what is simulated before it starts.</li>
-              <li>While an agent writes, a green <b className="text-[#bbf7d0]">Live Agent</b> badge appears on the element it is working on, follows it, and disappears when the agent is idle.</li>
+              <li>While an agent writes, a green <b className="text-[var(--success)]">Live Agent</b> badge appears on the element it is working on, follows it, and disappears when the agent is idle.</li>
               <li>SDEX Studio does not ship a model. The status chip in the top bar reads <i>No agent connected</i> until you connect your own.</li>
             </ul>
           </section>
@@ -180,7 +180,7 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
 /** Small, real settings: replay the welcome, or reset the starting projects. */
 export function SettingsPanel({ onClose }: { onClose: () => void }) {
   const row = "flex items-center justify-between gap-4 rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-3.5";
-  const btn = "h-[30px] shrink-0 rounded-[var(--radius-sm)] border border-[#2a2a33] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]";
+  const btn = "h-[30px] shrink-0 rounded-[var(--radius-sm)] border border-[var(--border)] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]";
   return (
     <Modal label="Settings" onClose={onClose}>
       <div className="p-6">

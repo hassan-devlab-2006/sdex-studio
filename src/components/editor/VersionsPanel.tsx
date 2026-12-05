@@ -83,7 +83,7 @@ export function VersionsPanel({
           current state stays in history so you can undo the restore.
         </p>
         {mine.length === 0 && (
-          <div className="rounded-[var(--radius-md)] border border-dashed border-[#2a2a33] px-3 py-6 text-center text-[length:var(--text-sm)] text-[color:var(--fg-3)]">
+          <div className="rounded-[var(--radius-md)] border border-dashed border-[var(--border)] px-3 py-6 text-center text-[length:var(--text-sm)] text-[color:var(--fg-3)]">
             No versions saved yet. Save one before a big change.
           </div>
         )}

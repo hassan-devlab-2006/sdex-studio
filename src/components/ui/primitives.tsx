@@ -73,7 +73,7 @@ export function MenuItem({
     <DropdownPrimitive.Item
       onSelect={onSelect}
       className={`flex h-[30px] cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] px-2 text-[length:var(--text-sm)] outline-none data-[highlighted]:bg-[var(--bg-4)] ${
-        danger ? "text-[#e8a5a5] data-[highlighted]:text-[#ffb4b4]" : "text-[color:var(--fg-2)] data-[highlighted]:text-[color:var(--fg-1)]"
+        danger ? "text-[var(--danger)] data-[highlighted]:text-[#ffb4b4]" : "text-[color:var(--fg-2)] data-[highlighted]:text-[color:var(--fg-1)]"
       }`}
     >
       {children}
