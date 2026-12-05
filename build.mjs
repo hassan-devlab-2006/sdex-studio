@@ -37,23 +37,6 @@ const readTurn = () =>
     return { cards, notes, answer: answer.slice(0, 900), label: label.slice(0, 120) };
   });
 
-// Start from a new project: the seed project is a template the agent is right not to build in.
-const opened = await p.evaluate(() => {
-  const rail = [...document.querySelectorAll('button')].find((b) => (b.getAttribute('aria-label') || b.textContent || "").trim() === "Projects");
-  if (rail) { rail.click(); return true; }
-  return false;
-});
-await sl(600);
-const made = await p.evaluate(() => {
-  const b = [...document.querySelectorAll('button')].find((x) => /New project/i.test(x.textContent || ""));
-  if (b) { b.click(); return true; }
-  return false;
-});
-await sl(1500);
-// The home overlay stays over the editor after creating a project, so reload onto the new one.
-await p.reload({ waitUntil: "domcontentloaded", timeout: 20000 });
-await sl(3000);
-console.log(JSON.stringify({ openedProjectsPanel: opened, createdProject: made, label: await p.evaluate(() => (document.querySelector('[data-testid="doc-label"]')?.innerText || document.body.innerText.slice(0, 80)).replace(/\s+/g, " ")) }));
 await click('[data-testid="agent-toggle"]');
 await sl(500);
 await click('[data-testid="chat-key"]');

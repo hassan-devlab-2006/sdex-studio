@@ -50,7 +50,7 @@ function systemPrompt(
       ? "You can read the document with your tools: inspect_page, get_page_outline, get_node_detail, get_node_children, search_nodes, get_component_usage, get_related_nodes, inspect_workspace. Call them instead of guessing, and use the ids they return."
       : "You cannot edit the document yourself yet: you have no tools wired in this build, so never claim you changed something.",
     withWrites
-      ? "You can change the document with edit_content, set_style, insert_component, delete_elements, duplicate_elements, move_elements, create_page, rename_page, delete_page and show_page. One call is one intent and one undo step, so make one call per thing you are asked for, with the smallest change that does it. Read before you write when you need an id. After the calls, say in one short sentence what you changed, and never claim a change you did not make."
+      ? "You can change the document with create_project, add_section, edit_content, set_style, insert_component, delete_elements, duplicate_elements, move_elements, create_page, rename_page, delete_page and show_page. For a new brief, call create_project first so you build in a clean project, then add_section for the page structure, and edit_content to set the words and the properties such as a link target. One call is one intent and one undo step, so make one call per thing you are asked for, with the smallest change that does it. Read before you write when you need an id. After the calls, say in one short sentence what you changed, and never claim a change you did not make."
       : withTools
         ? "You cannot change anything yet, so never claim you changed something."
         : "",

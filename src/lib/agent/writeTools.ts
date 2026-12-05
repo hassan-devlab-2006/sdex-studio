@@ -15,8 +15,9 @@ const obj = (properties: Record<string, unknown>, required: string[] = []) => ({
 export const WRITE_TOOLS: ToolDef[] = [
   {
     name: "edit_content",
-    description: "Change the words of one block. One call, one undo step, however many fields you change.",
-    parameters: obj({ node_id: { type: "string" }, text: { type: "string" }, name: { type: "string" } }, ["node_id"]),
+    description:
+      "Change one block: its words, its name, and any property such as a link target (go), an image source (src) or a placeholder. One call, one undo step, however many fields you change.",
+    parameters: obj({ node_id: { type: "string" }, text: { type: "string" }, name: { type: "string" }, props: { type: "object" } }, ["node_id"]),
   },
   {
     name: "set_style",
@@ -147,13 +148,14 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
     case "edit_content": {
       const text = typeof args.text === "string" ? args.text : undefined;
       const label = typeof args.name === "string" ? args.name : undefined;
-      if (text === undefined && label === undefined) return { ok: false, error: "nothing to change: pass text or name", revision: rev };
+      const extra = (args.props && typeof args.props === "object" ? args.props : undefined) as Record<string, unknown> | undefined;
+      if (text === undefined && label === undefined && !extra) return { ok: false, error: "nothing to change: pass text, name or props", revision: rev };
       const done = ctx.commit("Edited content", (ast) => {
         if (!findNode(ast, one)) return { error: `no block with id ${one}` };
         return mapTree(ast, one, (node) => ({
           ...node,
           name: label ?? node.name,
-          props: text === undefined ? node.props : { ...node.props, text },
+          props: { ...node.props, ...(text === undefined ? {} : { text }), ...(extra ?? {}) },
         }));
       });
       return done.ok ? { ok: true, revision: rev + 1, result: { changed: one, text, name: label } } : { ok: false, error: done.error, revision: rev };
