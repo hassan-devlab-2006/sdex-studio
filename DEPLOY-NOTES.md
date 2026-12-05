@@ -37,3 +37,26 @@ unterminated string. https://github.com/electron-userland/electron-builder/issue
 
 Until that is fixed upstream the workflow builds the `msix` target only. The Store package does not
 go through the wrapper, so it is unaffected.
+
+## Why the Store package is 651 MB (measured, do not reopen)
+
+Measured on run 47582340596, on the Windows runner, from the "Measure what the package carries"
+step, plus a local measure of the Electron runtime on the same version:
+
+| what | size |
+| --- | --- |
+| Electron runtime (`node_modules/electron/dist`) | ~275 MB |
+| `public/brandimg` (303.5 MB measured: 318,282,097 bytes, 5,833 files, 195 brand folders) | 303.5 MB |
+| `.next/standalone` (bundled Next server + its node_modules) | 46.3 MB |
+| `.next/static` | 6.3 MB |
+
+Source maps: 23 files, under 0.1 MB. Nothing else large is in the package: the `files` list is
+`electron/**` and `package.json`, and the extras are exactly the four things above. No vendor tree,
+no repo copy, no caches, no models.
+
+The package is 651,281,881 bytes against ~643 MB of content, so compression does almost nothing:
+webp images and Electron binaries are already compressed.
+
+The brand library stays in. It is what makes the brand templates look like real products offline,
+and trading it for a smaller download is the wrong trade for this app. 150 MB is not reachable with
+an Electron shell and a bundled Next server: the floor is ~305 MB, and ~275 of that is Electron.
