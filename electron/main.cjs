@@ -2,7 +2,7 @@
 // The editor is the same Next app; this process gives it a window, a real project file on disk
 // and the native window controls the title bar already draws. It never touches the document:
 // it stores what the editor hands it and reads it back byte for byte.
-const { app, BrowserWindow, ipcMain, shell } = require("electron");
+const { app, BrowserWindow, clipboard, ipcMain, shell } = require("electron");
 const path = require("node:path");
 const fs = require("node:fs/promises");
 const http = require("node:http");
@@ -29,106 +29,83 @@ function logLine(text) {
   } catch { /* a log that cannot be written must never stop the app */ }
 }
 
-function splashUrl(title, body) {
-  const safe = String(body).replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
-  const html = `<!doctype html><meta charset="utf-8"><title>SDEX Studio</title><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0B0B0D;color:#F4F4F7;font:13px/1.6 ui-sans-serif,system-ui,-apple-system,sans-serif"><div style="max-width:520px;padding:32px"><h1 style="font-size:15px;font-weight:600;margin:0 0 8px">${title}</h1><p style="margin:0;color:#8F8F9C;word-break:break-word">${safe}</p></div></body>`;
-  return `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
-}
+const esc = (value) => String(value).replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
 
-// Projects live where the person can find them: Documents\SDEX Projects. Settings and caches
-// belong in APPDATA, export staging in LOCALAPPDATA; neither is the project folder.
-function projectsDir() {
-  const docs = app.getPath("documents");
-  return path.join(docs, "SDEX Projects");
-}
-const storeFile = () => path.join(projectsDir(), "projects.json");
-const backupFile = () => path.join(projectsDir(), "projects.backup.json");
-
-/** Typed failures: the UI shows a different, plain message for each of these. */
-const codeOf = (error) => {
-  const code = error && error.code;
-  if (code === "ENOSPC") return "DISK_FULL";
-  if (code === "EBUSY" || code === "EPERM" || code === "EACCES") return "FILE_BUSY";
-  return "WRITE_FAILED";
-};
-
-/** Windows holds files open: Defender, the search indexer and OneDrive all do it. Retry, don't fail. */
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function withRetry(what, attempts = 6) {
-  let last;
-  for (let i = 0; i < attempts; i += 1) {
-    try {
-      return await what();
-    } catch (error) {
-      last = error;
-      const code = error && error.code;
-      if (code !== "EPERM" && code !== "EBUSY" && code !== "EACCES") throw error;
-      await sleep(50 * 2 ** i);
-    }
-  }
-  throw last;
-}
-
-async function readStore() {
-  const parse = (raw) => {
-    const parsed = JSON.parse(raw);
-    if (!parsed || !Array.isArray(parsed.projects)) throw new Error("INVALID_PROJECT");
-    return { projects: parsed.projects, ui: parsed.ui ?? null };
-  };
+function logTail(max = 8000) {
   try {
-    return parse(await fs.readFile(storeFile(), "utf8"));
-  } catch (error) {
-    if (error && error.code === "ENOENT") return { projects: [], ui: null };
-    // A half-written or damaged main file falls back to the last known-good copy.
-    try {
-      const back = parse(await fs.readFile(backupFile(), "utf8"));
-      return { projects: back.projects, ui: back.ui, recovered: true };
-    } catch {
-      return { projects: [], ui: null, error: codeOf(error) };
-    }
+    const text = fsSync.readFileSync(serverLog(), "utf8");
+    return text.length > max ? text.slice(-max) : text;
+  } catch {
+    return "";
   }
+}
+
+/** Plain words for the person in front of the screen, with a code we can act on. */
+function humanize(message) {
+  const log = logTail(8000);
+  let code = "SERVER_START_FAILED";
+  let body = "Something went wrong while starting the editor's internal server. Try again. If it keeps happening, copy the log and send it to us.";
+  if (/missing from the package/i.test(message)) {
+    code = "SERVER_MISSING";
+    body = "This installation is incomplete: the editor's internal server is not inside it. Reinstalling the app should fix it.";
+  } else if (/EADDRINUSE/i.test(log)) {
+    code = "PORT_IN_USE";
+    body = "Another copy of SDEX Studio is already running, or another program is using the port it needs. Close the other copy and try again.";
+  } else if (/ENOENT/i.test(log)) {
+    code = "FILES_MISSING";
+    body = "A file the editor needs is missing from this installation. Reinstalling the app should fix it.";
+  } else if (/did not start in time|did not start/i.test(message)) {
+    code = "SERVER_TIMEOUT";
+    body = "The editor's internal server did not start in time. Try again. If it keeps happening, copy the log and send it to us.";
+  }
+  return { title: "The editor could not start", body, code, technical: message, logPath: serverLog() };
 }
 
 /**
- * Save protocol: write a temp file in the same directory, flush it, read it back and compare,
- * move the current file aside as the backup, then replace atomically. Nothing is reported saved
- * until the bytes on disk match what we meant to write. A failure at any step leaves the previous
- * file in place.
+ * One screen for every way the app can fail to start, so the next failure does not need a new one.
+ * Nothing here is a stack trace in a console nobody can see: plain words, a code, and three ways out.
  */
-async function writeStore(payload) {
-  const dir = projectsDir();
-  await fs.mkdir(dir, { recursive: true });
-  const target = storeFile();
-  const tmp = `${target}.${process.pid}.tmp`;
-  const body = JSON.stringify({ projects: payload.projects ?? [], ui: payload.ui ?? null });
-  if (!Array.isArray(payload.projects)) return { ok: false, code: "INVALID_PROJECT", error: "the projects payload was not a list" };
-  try {
-    await withRetry(async () => {
-      await fs.writeFile(tmp, body, "utf8");
-      const fh = await fs.open(tmp, "r+");
-      await fh.sync();
-      await fh.close();
-      const back = await fs.readFile(tmp, "utf8");
-      if (back !== body) throw Object.assign(new Error("the temp file did not read back"), { code: "ESHORTREAD" });
-    });
-    // Keep one previous known-good copy before replacing the live file.
-    await withRetry(async () => {
-      try {
-        await fs.copyFile(target, backupFile());
-      } catch (error) {
-        if (!error || error.code !== "ENOENT") throw error;
-      }
-    });
-    await withRetry(async () => {
-      await fs.rename(tmp, target);
-    });
-    const back = await fs.readFile(target, "utf8");
-    if (back !== body) return { ok: false, code: "WRITE_FAILED", error: "the file was written but did not read back" };
-    return { ok: true, bytes: Buffer.byteLength(body), path: target };
-  } catch (error) {
-    try { await fs.rm(tmp, { force: true }); } catch { /* the temp file is disposable */ }
-    return { ok: false, code: codeOf(error), error: error instanceof Error ? error.message : "the project file could not be written" };
-  }
+function shellPage({ title, body, code, technical, logPath }) {
+  const detail = technical
+    ? `<details style="margin:0 0 18px"><summary style="cursor:pointer;color:#8F8F9C;font-size:12px">Technical detail</summary><pre style="margin:8px 0 0;padding:10px 12px;border:1px solid #232329;border-radius:8px;background:#141416;color:#B9B9C3;font:11.5px/1.6 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;word-break:break-word">${esc(technical)}</pre></details>`
+    : "";
+  const actions = code
+    ? `<div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="retry" type="button" style="height:32px;padding:0 14px;border:0;border-radius:6px;background:#F4F4F7;color:#0B0B0D;font:600 12px ui-sans-serif,system-ui,sans-serif;cursor:pointer">Try again</button>
+        <button id="copy" type="button" style="height:32px;padding:0 14px;border:1px solid #2C2C33;border-radius:6px;background:transparent;color:#F4F4F7;font:500 12px ui-sans-serif,system-ui,sans-serif;cursor:pointer">Copy the log</button>
+        <button id="open" type="button" style="height:32px;padding:0 14px;border:1px solid #2C2C33;border-radius:6px;background:transparent;color:#F4F4F7;font:500 12px ui-sans-serif,system-ui,sans-serif;cursor:pointer">Open the log folder</button>
+      </div>`
+    : `<p style="margin:0;color:#5E5E6A;font-size:12px">This usually takes a few seconds.</p>`;
+  const script = code
+    ? `<script>
+        const byId = (id) => document.getElementById(id);
+        byId("retry").onclick = async () => {
+          byId("retry").disabled = true;
+          byId("retry").textContent = "Trying again…";
+          const result = await window.forgeDesktop.recover("retry");
+          if (!result || !result.ok) { byId("retry").disabled = false; byId("retry").textContent = "Try again"; }
+        };
+        byId("copy").onclick = async () => {
+          const result = await window.forgeDesktop.recover("copyLog");
+          byId("copy").textContent = result && result.ok ? "Log copied" : "Could not copy the log";
+        };
+        byId("open").onclick = () => window.forgeDesktop.recover("openLog");
+      </script>`
+    : "";
+  const html = `<!doctype html><meta charset="utf-8"><title>SDEX Studio</title>
+<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0B0B0D;color:#F4F4F7;font:13px/1.6 ui-sans-serif,system-ui,-apple-system,sans-serif">
+  <div style="width:100%;max-width:560px;padding:32px">
+    <p style="margin:0 0 18px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#5E5E6A">SDEX Studio</p>
+    <h1 style="margin:0 0 8px;font-size:19px;font-weight:600;letter-spacing:-0.01em">${esc(title)}</h1>
+    <p style="margin:0 0 18px;color:#A9A9B4">${esc(body)}</p>
+    ${code ? `<p style="margin:0 0 18px;display:inline-block;padding:3px 8px;border:1px solid #232329;border-radius:4px;color:#8F8F9C;font:11px ui-monospace,SFMono-Regular,monospace">${esc(code)}</p>` : ""}
+    ${detail}
+    ${actions}
+    ${code ? `<p style="margin:16px 0 0;color:#5E5E6A;font-size:11.5px;word-break:break-all">Log: ${esc(logPath)}</p>` : ""}
+  </div>
+  ${script}
+</body>`;
+  return `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
 }
 
 function waitForServer(url, timeoutMs = 30000) {
@@ -191,16 +168,42 @@ async function createWindow() {
     return { action: "deny" };
   });
 
-  await win.loadURL(splashUrl("Starting SDEX Studio", "The window is up. The editor server starts behind it."));
+  await win.loadURL(shellPage({ title: "Starting SDEX Studio", body: "The window is up. The editor starts behind it.", code: "", technical: "", logPath: serverLog() }));
   try {
     const url = isDev ? DEV_URL : await startBundledServer();
     await win.loadURL(url);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     logLine(`the editor did not start: ${message}`);
-    await win.loadURL(splashUrl("The editor did not start", `${message}. The log is at ${serverLog()}`));
+    await win.loadURL(shellPage(humanize(message)));
   }
 }
+
+/** Retry, copy the log, or open its folder: the three things a stuck person can actually do. */
+ipcMain.handle("forge:recover", async (_event, action) => {
+  if (action === "retry") {
+    try {
+      if (server && !server.killed) { try { server.kill(); } catch { /* it may already be gone */ } }
+      const url = await startBundledServer();
+      if (win) await win.loadURL(url);
+      return { ok: true };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      logLine(`retry failed: ${message}`);
+      if (win) await win.loadURL(shellPage(humanize(message)));
+      return { ok: false, message };
+    }
+  }
+  if (action === "copyLog") {
+    const text = logTail(20000);
+    clipboard.writeText(text || "SDEX Studio wrote no log for this run.");
+    return { ok: true, bytes: text.length };
+  }
+  if (action === "openLog") {
+    try { shell.showItemInFolder(serverLog()); return { ok: true }; } catch { return { ok: false }; }
+  }
+  return { ok: false };
+});
 
 ipcMain.handle("forge:window", (event, action) => {
   const w = BrowserWindow.fromWebContents(event.sender);
