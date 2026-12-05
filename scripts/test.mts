@@ -8,6 +8,7 @@ import { groupNodes, ungroupNode } from "../src/lib/ast/group";
 import { hashSecret, checkSecret } from "../src/lib/server/store";
 import { planSwap } from "../src/lib/ast/swap";
 import { RunLog, toParts, toThreadMessage, type RunEvent } from "../src/lib/agent/dispatcher";
+import { abandonedClones, classifyCloneFailure, looksLikeProject, packageManagerFor, reduce, type ImportState } from "../src/lib/import/state";
 import type { ForgeNode } from "../src/lib/ast/types";
 
 let passed = 0;
@@ -199,6 +200,34 @@ await t("a stopped run reports the writes that landed and the calls still in fli
   done.complete();
   done.cancel();
   assert.equal(done.events.filter((e) => e.type === "run.cancelled").length, 0);
+});
+
+await t("an import classifies its failures and only offers the recovery it is allowed", () => {
+  assert.equal(classifyCloneFailure("fatal: Authentication failed for 'https://github.com/x/y'"), "auth");
+  assert.equal(classifyCloneFailure("remote: Repository not found. fatal: 403"), "not-shared");
+  assert.equal(classifyCloneFailure("fatal: unable to access: Could not resolve host: github.com"), "network");
+  assert.equal(classifyCloneFailure("something odd happened"), "unknown");
+  assert.equal(looksLikeProject(["package.json", "app/page.tsx"]), true);
+  assert.equal(looksLikeProject(["app/page.tsx", "src/index.ts"]), false, "no manifest at the root is not a project");
+  assert.equal(packageManagerFor(["pnpm-lock.yaml"]), "pnpm");
+  assert.equal(packageManagerFor(["yarn.lock"]), "yarn");
+  assert.equal(packageManagerFor(["package-lock.json"]), "npm");
+  assert.equal(packageManagerFor(["README.md"]), null);
+});
+
+await t("an import never jumps straight from idle to done, and abandoned clones are only the ones we own", () => {
+  const idle: ImportState = { phase: "idle" };
+  const done: ImportState = { phase: "done", projectId: "p1", name: "Imported" };
+  const folded = reduce(idle, done);
+  assert.equal(folded.phase, "failed", "idle to done is refused");
+  const loading: ImportState = { phase: "loading", source: { kind: "folder", path: "/tmp/x" } };
+  assert.equal(reduce(idle, loading).phase, "loading");
+  const entries = [
+    { id: "a", startedAt: "", source: { kind: "folder", path: "/a" } as const, target: "/tmp/a", owner: "me", phase: "cloning" as const },
+    { id: "b", startedAt: "", source: { kind: "folder", path: "/b" } as const, target: "/tmp/b", owner: "me", phase: "done" as const },
+    { id: "c", startedAt: "", source: { kind: "folder", path: "/c" } as const, target: "/tmp/c", owner: "someone-else", phase: "cloning" as const },
+  ];
+  assert.deepEqual(abandonedClones(entries, "me").map((e) => e.id), ["a"]);
 });
 
 console.log(`\n${passed} test groups passed`);
