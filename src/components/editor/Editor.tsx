@@ -45,6 +45,7 @@ import { BottomBar, Rail, TopBar } from "./Chrome";
 import { Icon } from "./Icon";
 import { QuickEdit } from "./QuickEdit";
 import { SelectionBar } from "./SelectionBar";
+import { SelectionActionBar } from "./SelectionActionBar";
 import { MobileBar } from "./MobileBar";
 import { RightRail } from "./RightRail";
 import { Toaster, TooltipProvider } from "../ui/primitives";
@@ -1310,6 +1311,21 @@ export default function Editor() {
           onGroup={groupSelected}
           canGroup={multi.length > 1}
         />
+        {selection && selectedNode && !home && !previewOpen && selectedNode.type !== "Page" && (
+          <SelectionActionBar
+            nodeId={selectedNode.id}
+            canGroup={multi.length > 1}
+            canUngroup={isGroupNode(selectedNode)}
+            editing={qeOpen}
+            onEdit={() => setQeOpen((v) => !v)}
+            onDuplicate={duplicateSelected}
+            onGroup={groupSelected}
+            onUngroup={ungroupSelected}
+            onUp={() => moveSelected(-1)}
+            onDown={() => moveSelected(1)}
+            onMore={removeWithGhost}
+          />
+        )}
         </div>
       </div>
       {mobile ? (
