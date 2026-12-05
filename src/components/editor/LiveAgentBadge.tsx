@@ -10,12 +10,12 @@ export type AgentStatus = { connected: boolean; live: boolean };
 
 /** Tiny pixel pet that stands for one agent connection. Pure SVG, so it costs nothing next to many badges. */
 export function PetIcon({ state = "work", color = "#6ec1ff" }: { state?: "work" | "idle"; color?: string }) {
-  const eye = state === "work" ? <><rect x="4" y="6" width="1.6" height="2" fill="var(--accent)" /><rect x="8.4" y="6" width="1.6" height="2" fill="var(--accent)" /></> : <><rect x="3.8" y="7" width="2.2" height="0.7" fill="var(--accent)" /><rect x="8" y="7" width="2.2" height="0.7" fill="var(--accent)" /></>;
+  const eye = state === "work" ? <><rect x="4" y="6" width="1.6" height="2" fill="var(--text-secondary)" /><rect x="8.4" y="6" width="1.6" height="2" fill="var(--text-secondary)" /></> : <><rect x="3.8" y="7" width="2.2" height="0.7" fill="var(--text-secondary)" /><rect x="8" y="7" width="2.2" height="0.7" fill="var(--text-secondary)" /></>;
   return (
     <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden style={{ overflow: "visible", animation: state === "work" ? "forgePetHop .7s ease-in-out infinite" : "forgePetBob 2.4s ease-in-out infinite" }} shapeRendering="crispEdges">
       <rect x="6.6" y="0.4" width="0.8" height="2" fill="var(--fg-3)" /><rect x="6" y="0" width="2" height="1.2" fill={state === "work" ? "var(--success)" : "var(--fg-3)"} />
       <rect x="2" y="2.4" width="10" height="8" rx="1" fill={color} /><rect x="3" y="4" width="8" height="5" fill="#202229" />{eye}
-      <rect x="5.4" y="8.2" width="3.2" height="0.7" fill={state === "work" ? "var(--accent)" : "#6b6b78"} />
+      <rect x="5.4" y="8.2" width="3.2" height="0.7" fill={state === "work" ? "var(--text-primary)" : "#6b6b78"} />
       <rect x="4" y="10.6" width="2" height="2.6" fill={color} /><rect x="8" y="10.6" width="2" height="2.6" fill={color} />
     </svg>
   );

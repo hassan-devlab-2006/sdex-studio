@@ -86,10 +86,10 @@ export function AssetBrowser({
               data-testid={`asset-kind-${k}`}
               aria-pressed={active}
               onClick={() => { setKind(k); setCat("all"); }}
-              className={`flex h-6 flex-none items-center gap-1.5 rounded-full border px-2.5 text-[length:var(--text-sm)] ${active ? "border-[color:var(--accent)] bg-[var(--accent-soft)] text-[color:var(--fg-1)]" : "border-[color:var(--line-2)] text-[color:var(--fg-3)] hover:border-[color:var(--line-3)] hover:text-[color:var(--fg-2)]"}`}
+              className={`flex h-6 flex-none items-center gap-1.5 rounded-full border px-2.5 text-[length:var(--text-sm)] ${active ? "border-[color:var(--text-primary)] bg-[var(--text-primary)] text-[color:var(--bg-canvas)]" : "border-[color:var(--line-2)] text-[color:var(--fg-3)] hover:border-[color:var(--line-3)] hover:text-[color:var(--fg-2)]"}`}
             >
               {k === "all" ? "Everything" : KIND_LABEL[k]}
-              <span className={active ? "text-[color:var(--accent)]" : "text-[color:var(--fg-4)]"}>{n}</span>
+              <span className={active ? "text-[color:var(--bg-canvas)]" : "text-[color:var(--fg-4)]"}>{n}</span>
             </button>
           );
         })}

@@ -86,21 +86,21 @@ export function PricingScreen({ onClose }: { onClose: () => void }) {
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-16 pt-10 sm:px-5 sm:pt-12">
         <div className="mx-auto max-w-[1040px]">
           <div className="text-center">
-            <div className="text-[length:var(--text-sm)] font-medium uppercase tracking-[0.14em] text-[color:var(--accent)]">Pricing</div>
+            <div className="text-[length:var(--text-sm)] font-medium tracking-[0.02em] text-[color:var(--text-muted)]">Pricing</div>
             <h1 className="mt-3 text-[28px] font-semibold tracking-[-0.025em] sm:text-[34px]">Simple plans. Start free.</h1>
             <p className="mx-auto mt-3 max-w-[520px] text-[length:var(--text-xl)] leading-relaxed text-[color:var(--fg-3)]">Compose interfaces from real product UIs, edit them visually, and export working code. Pick the plan that fits how you build.</p>
           </div>
           <div className="mt-10 grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
             {TIERS.map((t) => (
-              <div key={t.id} className={`relative flex flex-col rounded-[var(--radius-lg)] border p-6 ${t.hot ? "border-[color:var(--accent)]/60 bg-[#1c2021]" : "border-[color:var(--line-1)] bg-[var(--bg-2)]"}`}>
-                {t.hot && <span className="absolute -top-2.5 left-6 rounded-full bg-[var(--accent)] px-2.5 py-[2px] text-[length:var(--text-xs)] font-semibold text-[#142e2a]">Most popular</span>}
+              <div key={t.id} className={`relative flex flex-col rounded-[var(--radius-lg)] border p-6 ${t.hot ? "border-[color:var(--text-secondary)] bg-[var(--bg-raised)]" : "border-[color:var(--line-1)] bg-[var(--bg-2)]"}`}>
+                {t.hot && <span className="absolute -top-2.5 left-6 rounded-full bg-[var(--text-primary)] px-2.5 py-[2px] text-[length:var(--text-xs)] font-semibold text-[var(--bg-canvas)]">Most popular</span>}
                 <div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-2)]">{t.name}</div>
                 <div className="mt-3 flex items-baseline gap-2"><span className="text-[38px] font-semibold tracking-[-0.03em]">{t.price}</span><span className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">{t.per}</span></div>
                 <p className="mt-2 min-h-[40px] text-[length:var(--text-md)] leading-snug text-[color:var(--fg-3)]">{t.blurb}</p>
                 <button type="button" onClick={() => pick(t)} className={`mt-4 h-[38px] rounded-[var(--radius-md)] text-[length:var(--text-md)] font-medium ${t.hot ? "bg-[var(--fg-1)] text-[color:var(--bg-0)] hover:bg-white" : "border border-[var(--border)] text-[var(--text-primary)] hover:border-[color:var(--line-2)]"}`}>{t.cta}</button>
                 <ul className="mt-5 space-y-2.5 border-t border-[color:var(--line-1)] pt-5">
                   {t.feats.map((f) => (
-                    <li key={f} className="flex gap-2.5 text-[length:var(--text-md)] leading-snug text-[var(--text-primary)]"><span className="mt-[2px] flex-none text-[color:var(--accent)]"><Icon name="check" size={14} /></span>{f}</li>
+                    <li key={f} className="flex gap-2.5 text-[length:var(--text-md)] leading-snug text-[var(--text-primary)]"><span className="mt-[2px] flex-none text-[color:var(--text-secondary)]"><Icon name="check" size={14} /></span>{f}</li>
                   ))}
                 </ul>
               </div>

@@ -257,7 +257,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
       </header>
       <nav aria-label="Sections" className="flex flex-none items-center gap-1 overflow-x-auto border-b border-[color:var(--line-1)] bg-[var(--bg-1)] px-5">
         {TABS.map((t) => (
-          <button type="button" key={t.id} onClick={() => setTab(t.id)} aria-current={tab === t.id ? "page" : undefined} className={`-mb-px flex h-[44px] flex-none items-center gap-2 border-b-2 px-4 text-[length:var(--text-md)] ${tab === t.id ? "border-[color:var(--accent)] font-medium text-[color:var(--fg-1)]" : "border-transparent text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"}`}>{t.label}<span className="rounded-full bg-[#222226] px-1.5 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{cards[t.id].length}</span></button>
+          <button type="button" key={t.id} onClick={() => setTab(t.id)} aria-current={tab === t.id ? "page" : undefined} className={`-mb-px flex h-[44px] flex-none items-center gap-2 border-b-2 px-4 text-[length:var(--text-md)] ${tab === t.id ? "border-[color:var(--text-primary)] font-medium text-[color:var(--fg-1)]" : "border-transparent text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"}`}>{t.label}<span className="rounded-full bg-[#222226] px-1.5 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{cards[t.id].length}</span></button>
         ))}
       </nav>
       {selecting && tab === "project" && (
@@ -316,7 +316,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
                       placeholder="p_xxxxxxxxxxxx.sdex_sk_xxxxxxxxxxxxxxxx"
                       aria-label="Connection code"
                       spellCheck={false}
-                      className="h-[34px] min-w-0 flex-1 rounded-[var(--radius-md)] border border-[#33333a] bg-[var(--bg-app)] px-2.5 font-mono text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none placeholder:text-[var(--text-muted)] focus:border-[color:var(--accent)]"
+                      className="h-[34px] min-w-0 flex-1 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-app)] px-2.5 font-mono text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none placeholder:text-[var(--text-muted)] focus:border-[color:var(--accent)]"
                     />
                     <button type="button" onClick={() => void adopt()} disabled={adoptBusy || !adoptCode.trim()} className="h-[34px] flex-none rounded-[var(--radius-md)] bg-[var(--fg-1)] px-3 text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)] hover:bg-white disabled:opacity-40">{adoptBusy ? "Opening..." : "Open project"}</button>
                     <button type="button" onClick={() => { setAdoptOpen(false); setAdoptErr(null); }} className="h-[34px] flex-none rounded-[var(--radius-md)] px-2 text-[length:var(--text-md)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]">Cancel</button>

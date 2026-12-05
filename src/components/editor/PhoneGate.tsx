@@ -43,10 +43,10 @@ export function BrandCard({ height = 300 }: { height?: number }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img key={m.id} src={`/mascots/${m.id}.png`} alt="" draggable={false} className="forge-keep absolute object-contain" style={{ left: `${m.x}%`, top: m.y, width: m.s, height: m.s }} />
           ))}
-          <span aria-hidden className="absolute h-[12px] w-[12px] rounded-full" style={{ left: "66%", top: 226, background: "linear-gradient(135deg,var(--accent),#8b7cff)" }} />
-          <span aria-hidden className="absolute text-[length:var(--text-sm)] text-[var(--accent)]" style={{ left: "58%", top: 160 }}>✦</span>
+          <span aria-hidden className="absolute h-[12px] w-[12px] rounded-full" style={{ left: "66%", top: 226, background: "var(--text-muted)" }} />
+          <span aria-hidden className="absolute text-[length:var(--text-sm)] text-[var(--text-muted)]" style={{ left: "58%", top: 160 }}>✦</span>
           <span aria-hidden className="absolute text-[length:var(--text-sm)] text-[#a99bff]" style={{ left: "88%", top: 150 }}>✦</span>
-          <span aria-hidden className="absolute text-[length:var(--text-sm)] text-[var(--accent)]" style={{ left: "12%", top: 40 }}>✦</span>
+          <span aria-hidden className="absolute text-[length:var(--text-sm)] text-[var(--text-muted)]" style={{ left: "12%", top: 40 }}>✦</span>
         </div>
       </div>
   );
@@ -59,7 +59,7 @@ export function PhoneGate({ onPricing, onContinue }: { onPricing: () => void; on
       <div className="mx-auto mt-7 flex w-full max-w-[380px] flex-1 flex-col text-center">
         <p className="mx-auto max-w-[320px] text-[length:var(--text-sm)] leading-relaxed text-[color:var(--fg-3)]">Build web interfaces visually, drop in 3D characters, and export real React code. Best on a computer.</p>
         <div className="mt-auto flex w-full flex-col gap-2.5 pt-7">
-          <button type="button" onClick={onContinue} className="h-[48px] rounded-[var(--radius-lg)] text-[length:var(--text-xl)] font-semibold text-[#142228]" style={{ background: "linear-gradient(135deg,var(--accent),#8b7cff)" }}>Continue anyway</button>
+          <button type="button" onClick={onContinue} className="h-[48px] rounded-[var(--radius-lg)] text-[length:var(--text-xl)] font-semibold text-[#142228]" style={{ background: "var(--text-muted)" }}>Continue anyway</button>
         </div>
       </div>
     </div>

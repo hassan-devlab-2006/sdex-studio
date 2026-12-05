@@ -127,7 +127,7 @@ export function TopBar({
           )}
           <button
             onClick={onExport}
-            className="flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--fg-1)] px-3 text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)] hover:bg-white"
+            className="flex h-[26px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--border)] bg-[var(--bg-raised)] px-3 text-[length:var(--text-md)] font-medium text-[color:var(--text-primary)] hover:bg-[var(--bg-hover)]"
           >
             <Icon name="export" size={14} strokeWidth={1.8} />
             Export
@@ -194,7 +194,7 @@ export function Rail({
                     : "text-[color:var(--fg-3)] hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]"
                 }`}
               >
-                {active === icon && <span className="absolute left-0 top-[10px] bottom-[10px] w-[2px] rounded-full bg-[var(--accent)]" />}
+                {active === icon && <span className="absolute left-0 top-[10px] bottom-[10px] w-[2px] rounded-full bg-[var(--text-primary)]" />}
                 <Icon name={icon} size={16} />
                 {!collapsed && <span className="leading-none">{label}</span>}
               </button>
@@ -248,7 +248,7 @@ export function BottomBar({
     <footer className="flex h-11 flex-none items-center gap-3 border-t border-[color:var(--line-2)] bg-[var(--bg-1)] px-3">
       {/* Status bar: what state this document is in, always visible, never a guess. */}
       <span className="flex items-center gap-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-3)]" data-testid="save-state" data-state={saveState} title={saveError ?? (savedAt ? `Saved at ${new Date(savedAt).toLocaleTimeString()}` : undefined)}>
-        <span className={`h-[6px] w-[6px] rounded-full ${saveState === "saved" && !dirty ? "bg-[var(--accent)]" : saveState === "failed" ? "bg-[var(--danger)]" : "bg-[#e5a13d]"}`} />
+        <span className={`h-[6px] w-[6px] rounded-full ${saveState === "saved" && !dirty ? "bg-[var(--success)]" : saveState === "failed" ? "bg-[var(--danger)]" : "bg-[var(--text-muted)]"}`} />
         {saveState === "saving" ? "Saving..." : saveState === "failed" ? `Save failed: ${saveError ?? "unknown error"}` : dirty ? "Unsaved changes" : "All changes saved"}
       </span>
       <span className="h-[14px] w-px bg-[var(--line-2)]" />
@@ -307,7 +307,7 @@ export function BottomBar({
           onClick={onSave}
           data-testid="save-btn"
           title="Save (Ctrl+S). Nothing is saved until you press this, and Saved appears only after storage confirms the write."
-          className={`flex h-7 items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 text-[length:var(--text-sm)] ${!dirty && saveState === "saved" ? "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]" : "border-[color:var(--fg-1)] bg-[var(--fg-1)] font-semibold text-[color:var(--bg-0)] hover:bg-white"}`}
+          className={`flex h-7 items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 text-[length:var(--text-sm)] ${!dirty && saveState === "saved" ? "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]" : "border-[color:var(--accent)] bg-[var(--accent)] font-semibold text-[color:var(--text-primary)] hover:bg-[var(--accent-hover)]"}`}
         >
           <Icon name={saveState === "saving" ? "save" : saveState === "failed" ? "save" : dirty ? "save" : "check"} size={14} />
           {saveState === "saving" ? "Saving..." : saveState === "failed" ? "Retry save" : dirty ? "Save changes" : "Saved"}

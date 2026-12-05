@@ -329,7 +329,7 @@ export function PropertiesPanel({
       <div className="flex flex-none items-center gap-2 border-b border-[color:var(--line-1)] px-3 py-2">
         <div
           className={`flex h-[26px] w-[26px] flex-none items-center justify-center rounded-[6px] border ${
-            many ? "border-[color:var(--accent)]/40 bg-[color:var(--accent)]/10 text-[color:var(--accent)]" : "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-2)]"
+            many ? "border-[color:var(--border)] bg-[var(--bg-raised)] text-[color:var(--text-secondary)]" : "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-2)]"
           }`}
         >
           <Icon name={many ? "layers" : node ? ELEMENTS[node.type]?.icon ?? "box" : "page"} size={14} />
@@ -423,7 +423,7 @@ export function PropertiesPanel({
         aria-orientation="vertical"
         aria-label="Resize the properties panel"
         onPointerDown={onResizeStart}
-        className="absolute -left-[3px] top-0 z-10 h-full w-[6px] cursor-col-resize hover:bg-[var(--accent)]/25"
+        className="absolute -left-[3px] top-0 z-10 h-full w-[6px] cursor-col-resize hover:bg-[var(--border)]"
       />
     </aside>
   );

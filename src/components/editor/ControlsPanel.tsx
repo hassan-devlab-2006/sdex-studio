@@ -429,7 +429,7 @@ export function ControlsPanel({
         aria-orientation="vertical"
         aria-label="Resize the build panel"
         onPointerDown={onResizeStart}
-        className="absolute right-0 top-0 z-10 h-full w-[5px] cursor-col-resize hover:bg-[var(--accent)]/25"
+        className="absolute right-0 top-0 z-10 h-full w-[5px] cursor-col-resize hover:bg-[var(--border)]"
       />
     </aside>
   );
