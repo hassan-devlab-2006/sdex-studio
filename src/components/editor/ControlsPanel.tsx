@@ -254,10 +254,10 @@ export function ControlsPanel({
                           }}
                           onClick={() => onInsertPreset(preset.id)}
                           title={`Insert ${preset.label}`}
-                          className="group flex h-[54px] w-full flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--bg-raised)] px-1.5 py-2 text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+                          className="group flex min-h-[58px] w-full flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--bg-raised)] px-1.5 py-2 text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
                         >
                           <Icon name={preset.icon} size={16} />
-                          <span className="w-full truncate text-center text-[length:var(--text-xs)] leading-none text-[color:var(--fg-3)] group-hover:text-[color:var(--fg-2)]">{preset.label}</span>
+                          <span className="w-full text-center text-[length:var(--text-xs)] leading-[1.25] text-[color:var(--fg-3)] group-hover:text-[color:var(--fg-2)]">{preset.label}</span>
                         </button>
                       ))}
                     </div>
