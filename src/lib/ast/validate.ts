@@ -39,6 +39,20 @@ export function safeStyleValue(value: string): string {
   return value;
 }
 
+/**
+ * gridColumns becomes a Tailwind class in the exported code, so only a plain count renders:
+ * "repeat(4, 1fr)" exported as grid-cols-repeat(4,_1fr), which is not a class and does not compile.
+ * A count is kept, a repeat() is reduced to its count, anything else is dropped on write.
+ */
+export function normalizeStyleValue(key: string, value: string): string {
+  if (key !== "gridColumns") return value;
+  const raw = value.trim();
+  const plain = /^(\d{1,2})$/.exec(raw);
+  const repeat = /^repeat\(\s*(\d{1,2})\s*[,)]/i.exec(raw);
+  const n = Number((plain ?? repeat)?.[1] ?? NaN);
+  return Number.isFinite(n) && n >= 1 && n <= 12 ? String(n) : "";
+}
+
 /** Image sources are limited to real image transports. */
 export function safeImageSrc(value: string): string {
   const trimmed = value.trim();
@@ -90,7 +104,7 @@ export function sanitizeNode(node: ForgeNode, depth = 0, counter = { count: 0 })
   const style: Record<string, string> = {};
   for (const [key, value] of Object.entries(node.style ?? {})) {
     if (typeof value !== "string" || !SAFE_KEY.test(key)) continue;
-    style[key] = safeStyleValue(clip(value, 400));
+    style[key] = normalizeStyleValue(key, safeStyleValue(clip(value, 400)));
   }
 
   const children: ForgeNode[] = [];
@@ -151,6 +165,9 @@ export function validateNode(node: unknown, path = "root", depth = 0, issues: Va
     }
     if (value.length > 400) {
       issues.push({ path: `${path}.style.${key}`, problem: "style value too long" });
+    }
+    if (key === "gridColumns" && normalizeStyleValue(key, value) !== value) {
+      issues.push({ path: `${path}.style.${key}`, problem: "gridColumns must be a column count, 1 to 12; it is normalised on write" });
     }
   }
   if (candidate.type === "Image" && candidate.props?.src && !SAFE_SRC.test(candidate.props.src)) {
