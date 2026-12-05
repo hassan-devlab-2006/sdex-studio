@@ -371,8 +371,13 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
   // A session replaces the block's own element with a neutral container: a caret cannot live inside
   // a <p> or a <button>, and the block's style already carries how it should look.
   const EditingTag = (editing ? "div" : Tag) as React.ElementType;
+  // A block that was sized for one line has to grow while it is being written in, or the words
+  // spill out of their own box. Only the height is relaxed, and only for the session.
+  const editingStyle = editing
+    ? { ...(style as Record<string, unknown>), height: "auto", minHeight: (style as Record<string, unknown>).height }
+    : style;
   return (
-    <EditingTag {...common} type={!editing && node.type === "Button" ? "button" : undefined} style={style} data-editing={editing ? "true" : undefined}>
+    <EditingTag {...common} type={!editing && node.type === "Button" ? "button" : undefined} style={editingStyle} data-editing={editing ? "true" : undefined}>
       {children}
       {editing ? (
         <TextEditor
