@@ -1,0 +1,660 @@
+{
+  "id": "lumenly_week",
+  "type": "Page",
+  "name": "Lumenly",
+  "props": {},
+  "style": {
+    "background": "#FBF9F6",
+    "fontFamily": "'Instrument Sans', system-ui, sans-serif",
+    "color": "#1B1A17"
+  },
+  "children": [
+    {
+      "id": "lum_nav",
+      "type": "Row",
+      "name": "Nav",
+      "props": {},
+      "style": {
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "gap": "24px",
+        "padding": "18px 48px",
+        "borderWidth": "0px 0px 1px 0px",
+        "borderColor": "#E6E1D8",
+        "background": "#FBF9F6"
+      },
+      "children": [
+        {
+          "id": "lum_brand",
+          "type": "Row",
+          "name": "Brand",
+          "props": {},
+          "style": { "display": "flex", "alignItems": "center", "gap": "10px" },
+          "children": [
+            {
+              "id": "lum_mark",
+              "type": "Image",
+              "name": "Mark",
+              "props": { "src": "/original/lumenly/mark.svg", "alt": "Lumenly" },
+              "style": { "width": "26px", "height": "26px", "borderWidth": "0px" },
+              "children": []
+            },
+            {
+              "id": "lum_word",
+              "type": "Heading",
+              "name": "Wordmark",
+              "props": { "text": "Lumenly", "level": "h3" },
+              "style": { "fontSize": "17px", "fontWeight": "600", "color": "#1B1A17", "letterSpacing": "-0.2px" },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "lum_links",
+          "type": "Row",
+          "name": "Links",
+          "props": {},
+          "style": { "display": "flex", "alignItems": "center", "gap": "26px" },
+          "children": [
+            {
+              "id": "lum_l1",
+              "type": "Text",
+              "name": "Product",
+              "props": { "text": "Product" },
+              "style": { "fontSize": "13px", "color": "#5B564D" },
+              "children": []
+            },
+            {
+              "id": "lum_l2",
+              "type": "Text",
+              "name": "Pricing",
+              "props": { "text": "Pricing" },
+              "style": { "fontSize": "13px", "color": "#5B564D" },
+              "children": []
+            },
+            {
+              "id": "lum_l3",
+              "type": "Text",
+              "name": "Changelog",
+              "props": { "text": "Changelog" },
+              "style": { "fontSize": "13px", "color": "#5B564D" },
+              "children": []
+            },
+            {
+              "id": "lum_cta_nav",
+              "type": "Button",
+              "name": "Start free",
+              "props": { "text": "Start free" },
+              "style": {
+                "display": "inline-flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "paddingX": "16px",
+                "paddingY": "9px",
+                "borderRadius": "8px",
+                "background": "#2F6F4F",
+                "color": "#FFFFFF",
+                "fontSize": "13px",
+                "fontWeight": "600"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lum_hero",
+      "type": "Section",
+      "name": "Hero",
+      "props": {},
+      "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "gap": "18px",
+        "padding": "72px 48px 40px 48px",
+        "width": "100%",
+        "background": "radial-gradient(90% 70% at 50% 0%, #EFEDE4 0%, #FBF9F6 70%)"
+      },
+      "children": [
+        {
+          "id": "lum_badge",
+          "type": "Badge",
+          "name": "Badge",
+          "props": { "text": "New: weekly review mode" },
+          "style": {
+            "fontSize": "11.5px",
+            "fontWeight": "500",
+            "color": "#2F6F4F",
+            "background": "#E8F0EA",
+            "paddingX": "10px",
+            "paddingY": "5px",
+            "borderRadius": "999px",
+            "letterSpacing": "0.2px"
+          },
+          "children": []
+        },
+        {
+          "id": "lum_h1",
+          "type": "Heading",
+          "name": "Headline",
+          "props": { "text": "Plan the week your team actually keeps.", "level": "h1" },
+          "style": {
+            "fontSize": "54px",
+            "fontWeight": "600",
+            "lineHeight": "1.05",
+            "letterSpacing": "-1.6px",
+            "color": "#1B1A17",
+            "textAlign": "center",
+            "maxWidth": "760px"
+          },
+          "children": []
+        },
+        {
+          "id": "lum_sub",
+          "type": "Text",
+          "name": "Subhead",
+          "props": {
+            "text": "Lumenly turns scattered notes, tickets and calls into one page each person can read on Monday and still follow on Friday. No boards to groom, no standups to schedule."
+          },
+          "style": {
+            "fontSize": "16px",
+            "lineHeight": "1.6",
+            "color": "#5B564D",
+            "textAlign": "center",
+            "maxWidth": "620px"
+          },
+          "children": []
+        },
+        {
+          "id": "lum_hero_btns",
+          "type": "Row",
+          "name": "Hero actions",
+          "props": {},
+          "style": { "display": "flex", "alignItems": "center", "gap": "12px", "marginTop": "8px" },
+          "children": [
+            {
+              "id": "lum_cta_hero",
+              "type": "Button",
+              "name": "Start free",
+              "props": { "text": "Start free for 14 days" },
+              "style": {
+                "display": "inline-flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "paddingX": "20px",
+                "paddingY": "12px",
+                "borderRadius": "9px",
+                "background": "#1B1A17",
+                "color": "#FBF9F6",
+                "fontSize": "14px",
+                "fontWeight": "600"
+              },
+              "children": []
+            },
+            {
+              "id": "lum_cta_ghost",
+              "type": "Button",
+              "name": "See a live week",
+              "props": { "text": "See a live week" },
+              "style": {
+                "display": "inline-flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "paddingX": "18px",
+                "paddingY": "12px",
+                "borderRadius": "9px",
+                "background": "#FFFFFF",
+                "color": "#1B1A17",
+                "borderWidth": "1px",
+                "borderColor": "#DCD6CA",
+                "fontSize": "14px",
+                "fontWeight": "500"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "lum_shot",
+          "type": "Image",
+          "name": "Product shot",
+          "props": { "src": "/original/lumenly/dashboard.svg", "alt": "Lumenly weekly review page" },
+          "style": {
+            "width": "100%",
+            "maxWidth": "920px",
+            "height": "420px",
+            "marginTop": "34px",
+            "borderRadius": "14px",
+            "borderWidth": "1px",
+            "borderColor": "#E0DACD",
+            "background": "#FFFFFF"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lum_features",
+      "type": "Section",
+      "name": "Features",
+      "props": {},
+      "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "22px",
+        "padding": "56px 48px",
+        "width": "100%"
+      },
+      "children": [
+        {
+          "id": "lum_feat_h",
+          "type": "Heading",
+          "name": "Features heading",
+          "props": { "text": "Built for the week, not the sprint", "level": "h2" },
+          "style": { "fontSize": "30px", "fontWeight": "600", "letterSpacing": "-0.8px", "color": "#1B1A17" },
+          "children": []
+        },
+        {
+          "id": "lum_feat_grid",
+          "type": "Grid",
+          "name": "Feature grid",
+          "props": {},
+          "style": { "display": "grid", "gridColumns": "3", "gap": "16px" },
+          "children": [
+            {
+              "id": "lum_f1",
+              "type": "Card",
+              "name": "Card: one page",
+              "props": {},
+              "style": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "padding": "20px",
+                "background": "#FFFFFF",
+                "borderWidth": "1px",
+                "borderColor": "#E6E1D8",
+                "borderRadius": "12px"
+              },
+              "children": [
+                {
+                  "id": "lum_f1h",
+                  "type": "Heading",
+                  "name": "Card title",
+                  "props": { "text": "One page per person", "level": "h3" },
+                  "style": { "fontSize": "16px", "fontWeight": "600", "color": "#1B1A17" },
+                  "children": []
+                },
+                {
+                  "id": "lum_f1t",
+                  "type": "Text",
+                  "name": "Card body",
+                  "props": { "text": "Everyone gets a single running page for the week. Updates land there instead of in five threads." },
+                  "style": { "fontSize": "13.5px", "lineHeight": "1.6", "color": "#5B564D" },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "lum_f2",
+              "type": "Card",
+              "name": "Card: carry over",
+              "props": {},
+              "style": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "padding": "20px",
+                "background": "#FFFFFF",
+                "borderWidth": "1px",
+                "borderColor": "#E6E1D8",
+                "borderRadius": "12px"
+              },
+              "children": [
+                {
+                  "id": "lum_f2h",
+                  "type": "Heading",
+                  "name": "Card title",
+                  "props": { "text": "Carry-over that asks", "level": "h3" },
+                  "style": { "fontSize": "16px", "fontWeight": "600", "color": "#1B1A17" },
+                  "children": []
+                },
+                {
+                  "id": "lum_f2t",
+                  "type": "Text",
+                  "name": "Card body",
+                  "props": { "text": "Unfinished work does not silently pile up. Friday asks what to drop, what to move, and who is blocked." },
+                  "style": { "fontSize": "13.5px", "lineHeight": "1.6", "color": "#5B564D" },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "lum_f3",
+              "type": "Card",
+              "name": "Card: quiet by default",
+              "props": {},
+              "style": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "padding": "20px",
+                "background": "#FFFFFF",
+                "borderWidth": "1px",
+                "borderColor": "#E6E1D8",
+                "borderRadius": "12px"
+              },
+              "children": [
+                {
+                  "id": "lum_f3h",
+                  "type": "Heading",
+                  "name": "Card title",
+                  "props": { "text": "Quiet by default", "level": "h3" },
+                  "style": { "fontSize": "16px", "fontWeight": "600", "color": "#1B1A17" },
+                  "children": []
+                },
+                {
+                  "id": "lum_f3t",
+                  "type": "Text",
+                  "name": "Card body",
+                  "props": { "text": "No badge counts, no streaks. One digest at 8am, and a summary on Friday at 4pm." },
+                  "style": { "fontSize": "13.5px", "lineHeight": "1.6", "color": "#5B564D" },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lum_pricing",
+      "type": "Section",
+      "name": "Pricing",
+      "props": {},
+      "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "20px",
+        "padding": "56px 48px",
+        "width": "100%",
+        "background": "#F3F0E7"
+      },
+      "children": [
+        {
+          "id": "lum_price_h",
+          "type": "Heading",
+          "name": "Pricing heading",
+          "props": { "text": "Two plans, both honest", "level": "h2" },
+          "style": { "fontSize": "30px", "fontWeight": "600", "letterSpacing": "-0.8px", "color": "#1B1A17" },
+          "children": []
+        },
+        {
+          "id": "lum_price_row",
+          "type": "Row",
+          "name": "Plans",
+          "props": {},
+          "style": { "display": "flex", "flexDirection": "row", "gap": "16px", "alignItems": "stretch" },
+          "children": [
+            {
+              "id": "lum_p1",
+              "type": "Card",
+              "name": "Plan: Solo",
+              "props": {},
+              "style": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "padding": "24px",
+                "flex": "1",
+                "background": "#FFFFFF",
+                "borderWidth": "1px",
+                "borderColor": "#E6E1D8",
+                "borderRadius": "12px"
+              },
+              "children": [
+                {
+                  "id": "lum_p1n",
+                  "type": "Text",
+                  "name": "Plan name",
+                  "props": { "text": "Solo" },
+                  "style": { "fontSize": "13px", "fontWeight": "600", "color": "#2F6F4F", "letterSpacing": "0.4px" },
+                  "children": []
+                },
+                {
+                  "id": "lum_p1price",
+                  "type": "Heading",
+                  "name": "Price",
+                  "props": { "text": "$0", "level": "h3" },
+                  "style": { "fontSize": "34px", "fontWeight": "600", "color": "#1B1A17", "letterSpacing": "-1px" },
+                  "children": []
+                },
+                {
+                  "id": "lum_p1b",
+                  "type": "Text",
+                  "name": "Plan body",
+                  "props": { "text": "One person, unlimited weeks, export to Markdown." },
+                  "style": { "fontSize": "13.5px", "lineHeight": "1.6", "color": "#5B564D" },
+                  "children": []
+                },
+                {
+                  "id": "lum_p1btn",
+                  "type": "Button",
+                  "name": "Choose Solo",
+                  "props": { "text": "Start with Solo" },
+                  "style": {
+                    "display": "inline-flex",
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "paddingX": "16px",
+                    "paddingY": "10px",
+                    "borderRadius": "8px",
+                    "background": "#FFFFFF",
+                    "color": "#1B1A17",
+                    "borderWidth": "1px",
+                    "borderColor": "#DCD6CA",
+                    "fontSize": "13px",
+                    "fontWeight": "600"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "lum_p2",
+              "type": "Card",
+              "name": "Plan: Team",
+              "props": {},
+              "style": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "padding": "24px",
+                "flex": "1",
+                "background": "#1B1A17",
+                "borderWidth": "1px",
+                "borderColor": "#1B1A17",
+                "borderRadius": "12px"
+              },
+              "children": [
+                {
+                  "id": "lum_p2n",
+                  "type": "Text",
+                  "name": "Plan name",
+                  "props": { "text": "TEAM" },
+                  "style": { "fontSize": "13px", "fontWeight": "600", "color": "#A9C7B4", "letterSpacing": "0.4px" },
+                  "children": []
+                },
+                {
+                  "id": "lum_p2price",
+                  "type": "Heading",
+                  "name": "Price",
+                  "props": { "text": "$6 per person", "level": "h3" },
+                  "style": { "fontSize": "34px", "fontWeight": "600", "color": "#FBF9F6", "letterSpacing": "-1px" },
+                  "children": []
+                },
+                {
+                  "id": "lum_p2b",
+                  "type": "Text",
+                  "name": "Plan body",
+                  "props": { "text": "Shared weeks, Friday review, digests, and a page for every person on the team." },
+                  "style": { "fontSize": "13.5px", "lineHeight": "1.6", "color": "#CFC8BB" },
+                  "children": []
+                },
+                {
+                  "id": "lum_p2btn",
+                  "type": "Button",
+                  "name": "Choose Team",
+                  "props": { "text": "Start 14 days free" },
+                  "style": {
+                    "display": "inline-flex",
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "paddingX": "16px",
+                    "paddingY": "10px",
+                    "borderRadius": "8px",
+                    "background": "#2F6F4F",
+                    "color": "#FFFFFF",
+                    "fontSize": "13px",
+                    "fontWeight": "600"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lum_faq",
+      "type": "Section",
+      "name": "FAQ",
+      "props": {},
+      "style": { "display": "flex", "flexDirection": "column", "gap": "16px", "padding": "56px 48px", "width": "100%" },
+      "children": [
+        {
+          "id": "lum_faq_h",
+          "type": "Heading",
+          "name": "FAQ heading",
+          "props": { "text": "Questions people ask first", "level": "h2" },
+          "style": { "fontSize": "26px", "fontWeight": "600", "letterSpacing": "-0.6px", "color": "#1B1A17" },
+          "children": []
+        },
+        {
+          "id": "lum_q1",
+          "type": "Stack",
+          "name": "Q1",
+          "props": {},
+          "style": { "display": "flex", "flexDirection": "column", "gap": "6px", "maxWidth": "720px" },
+          "children": [
+            {
+              "id": "lum_q1h",
+              "type": "Heading",
+              "name": "Q1 title",
+              "props": { "text": "Does it replace our issue tracker?", "level": "h4" },
+              "style": { "fontSize": "15px", "fontWeight": "600", "color": "#1B1A17" },
+              "children": []
+            },
+            {
+              "id": "lum_q1t",
+              "type": "Text",
+              "name": "Q1 body",
+              "props": { "text": "No. Lumenly reads from it and writes a week page. Tickets stay where they are." },
+              "style": { "fontSize": "13.5px", "lineHeight": "1.6", "color": "#5B564D" },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "lum_q2",
+          "type": "Stack",
+          "name": "Q2",
+          "props": {},
+          "style": { "display": "flex", "flexDirection": "column", "gap": "6px", "maxWidth": "720px" },
+          "children": [
+            {
+              "id": "lum_q2h",
+              "type": "Heading",
+              "name": "Q2 title",
+              "props": { "text": "Where does the data live?", "level": "h4" },
+              "style": { "fontSize": "15px", "fontWeight": "600", "color": "#1B1A17" },
+              "children": []
+            },
+            {
+              "id": "lum_q2t",
+              "type": "Text",
+              "name": "Q2 body",
+              "props": { "text": "On your machine by default. Team plans sync to our servers in the EU, and export is always one click." },
+              "style": { "fontSize": "13.5px", "lineHeight": "1.6", "color": "#5B564D" },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "lum_q3",
+          "type": "Stack",
+          "name": "Q3",
+          "props": {},
+          "style": { "display": "flex", "flexDirection": "column", "gap": "6px", "maxWidth": "720px" },
+          "children": [
+            {
+              "id": "lum_q3h",
+              "type": "Heading",
+              "name": "Q3 title",
+              "props": { "text": "Can we try it with four people?", "level": "h4" },
+              "style": { "fontSize": "15px", "fontWeight": "600", "color": "#1B1A17" },
+              "children": []
+            },
+            {
+              "id": "lum_q3t",
+              "type": "Text",
+              "name": "Q3 body",
+              "props": { "text": "Yes. Team is free for fourteen days, no card, and nothing is deleted if you stop." },
+              "style": { "fontSize": "13.5px", "lineHeight": "1.6", "color": "#5B564D" },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lum_footer",
+      "type": "Row",
+      "name": "Footer",
+      "props": {},
+      "style": {
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "padding": "26px 48px",
+        "borderWidth": "1px 0px 0px 0px",
+        "borderColor": "#E6E1D8",
+        "background": "#FBF9F6"
+      },
+      "children": [
+        {
+          "id": "lum_foot_l",
+          "type": "Text",
+          "name": "Footer left",
+          "props": { "text": "Lumenly is a fictional product made for this template." },
+          "style": { "fontSize": "12px", "color": "#8A8377" },
+          "children": []
+        },
+        {
+          "id": "lum_foot_r",
+          "type": "Text",
+          "name": "Footer right",
+          "props": { "text": "Privacy · Terms · Status" },
+          "style": { "fontSize": "12px", "color": "#8A8377" },
+          "children": []
+        }
+      ]
+    }
+  ]
+}
