@@ -1,20 +1,28 @@
 "use client";
 
 /**
- * The Gemini provider, as the chat sees it.
+ * The providers the chat can be connected to, as the chat sees them.
  *
- * It runs on this side of the wire only as a pipe: the conversation goes to the app's own route and
- * deltas come back. The key is never here - it lives in a server record that only that route reads -
- * so this file cannot leak it into a page, a log or a saved session.
+ * Every one of them runs the same way: the conversation goes to the app's own route and deltas come
+ * back. The key is never here - it lives in a server record that only those routes read - so this
+ * file cannot leak it into a page, a log or a saved session.
  *
- * The provider is registered when the server says a key is saved. Nothing registers it before that,
- * which is why an unconnected editor behaves exactly as it did before a provider existed.
+ * Adding a provider is one line in `PROVIDERS` plus the branch that speaks its wire format on the
+ * server. Nothing in the pane changes, because the pane only knows `ModelProvider`.
  */
 
 import { providerRegistry, type ChatRequest, type ModelProvider, type StreamEvent } from "./provider";
 import { sessionId } from "@/lib/persist";
 
-type Status = { connected: boolean; provider?: string; model?: string; savedAt?: string };
+export type ProviderId = "gemini" | "agnes";
+
+/** What each provider is called in the header and in the connect block. */
+export const PROVIDERS: Record<ProviderId, { label: string; keyHint: string; where: string }> = {
+  gemini: { label: "Gemini", keyHint: "AIza…", where: "a key from Google AI Studio, free tier" },
+  agnes: { label: "Agnes", keyHint: "sk-…", where: "a key from Agnes AI" },
+};
+
+export type Status = { connected: boolean; provider?: ProviderId; model?: string; savedAt?: string };
 
 /** What the server says about this session's key. */
 export async function keyStatus(): Promise<Status> {
@@ -27,17 +35,17 @@ export async function keyStatus(): Promise<Status> {
   }
 }
 
-/** Save a key. The server checks it with the provider first and returns the provider's own words when it fails. */
-export async function saveKey(key: string): Promise<{ ok: boolean; model?: string; error?: string }> {
+/** Save a key. The server works out which provider it belongs to and checks it before storing it. */
+export async function saveKey(key: string): Promise<{ ok: boolean; provider?: ProviderId; model?: string; error?: string }> {
   try {
     const res = await fetch("/api/v1/agent/key", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ session: sessionId(), key }),
     });
-    const body = (await res.json().catch(() => null)) as { connected?: boolean; model?: string; error?: string } | null;
+    const body = (await res.json().catch(() => null)) as { connected?: boolean; provider?: ProviderId; model?: string; error?: string } | null;
     if (!res.ok) return { ok: false, error: body?.error ?? `the key could not be saved (${res.status})` };
-    return { ok: true, model: body?.model };
+    return { ok: true, provider: body?.provider, model: body?.model };
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : "the key could not be saved" };
   }
@@ -47,10 +55,11 @@ export async function clearKey(): Promise<void> {
   await fetch(`/api/v1/agent/key?session=${encodeURIComponent(sessionId())}`, { method: "DELETE" }).catch(() => null);
 }
 
-export function geminiProvider(model: string): ModelProvider {
+/** One provider over the app's own chat route. The wire format is the server's business. */
+export function serverProvider(id: ProviderId, model: string): ModelProvider {
   return {
-    id: "gemini",
-    label: "Gemini",
+    id,
+    label: PROVIDERS[id].label,
     model,
     async stream(request: ChatRequest, onEvent: (event: StreamEvent) => void) {
       const res = await fetch("/api/v1/agent/chat", {
@@ -95,15 +104,15 @@ export function geminiProvider(model: string): ModelProvider {
 }
 
 /**
- * Called when the chat pane opens: if this session already has a key, the provider is registered so
- * the pane is live from the first message. Returns the model name, or null when nothing is set.
+ * Called when the chat pane opens: if this session already has a key, that provider is registered so
+ * the pane is live from the first message. Returns what is connected, or null when nothing is.
  */
-export async function connectIfSaved(): Promise<string | null> {
+export async function connectIfSaved(): Promise<{ provider: ProviderId; label: string; model: string } | null> {
   const status = await keyStatus();
-  if (!status.connected || !status.model) {
+  if (!status.connected || !status.model || !status.provider) {
     providerRegistry.set(null);
     return null;
   }
-  providerRegistry.set(geminiProvider(status.model));
-  return status.model;
+  providerRegistry.set(serverProvider(status.provider, status.model));
+  return { provider: status.provider, label: PROVIDERS[status.provider].label, model: status.model };
 }

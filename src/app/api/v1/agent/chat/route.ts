@@ -17,6 +17,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
+const AGNES = "https://apihub.agnes-ai.com/v1";
 const MAX_TURNS = 24;
 const MAX_CHARS = 8000;
 
@@ -57,18 +58,46 @@ export async function POST(req: Request) {
   if (!saved) return Response.json({ error: "No model is connected yet. Your message stays here until one is." }, { status: 409 });
 
   const context = (body?.context ?? undefined) as { projectName?: string; page?: string; selection?: string[] } | undefined;
-  const payload = {
-    systemInstruction: { parts: [{ text: systemPrompt(context) }] },
-    contents: messages.slice(-MAX_TURNS).map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] })),
-    generationConfig: { temperature: 0.6, maxOutputTokens: 1024 },
-  };
+  const recent = messages.slice(-MAX_TURNS);
+  const system = systemPrompt(context);
 
-  const upstream = await fetch(`${GEMINI}/models/${encodeURIComponent(saved.model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(saved.key)}`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(payload),
-    cache: "no-store",
-  }).catch(() => null);
+  /**
+   * Each provider is asked in its own wire format and both are read back as the same frames, so the
+   * pane cannot tell them apart. Gemini streams `candidates[0].content.parts`; Agnes streams
+   * OpenAI-shaped `choices[0].delta`.
+   */
+  const request: { url: string; init: RequestInit } =
+    saved.provider === "agnes"
+      ? {
+          url: `${AGNES}/chat/completions`,
+          init: {
+            method: "POST",
+            headers: { "content-type": "application/json", authorization: `Bearer ${saved.key}` },
+            body: JSON.stringify({
+              model: saved.model,
+              messages: [{ role: "system", content: system }, ...recent.map((m) => ({ role: m.role, content: m.text }))],
+              stream: true,
+              temperature: 0.6,
+              max_tokens: 1024,
+            }),
+            cache: "no-store",
+          },
+        }
+      : {
+          url: `${GEMINI}/models/${encodeURIComponent(saved.model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(saved.key)}`,
+          init: {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: system }] },
+              contents: recent.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] })),
+              generationConfig: { temperature: 0.6, maxOutputTokens: 1024 },
+            }),
+            cache: "no-store",
+          },
+        };
+
+  const upstream = await fetch(request.url, request.init).catch(() => null);
 
   if (!upstream || !upstream.ok || !upstream.body) {
     const detail = upstream ? ((await upstream.json().catch(() => null)) as { error?: { message?: string } } | null)?.error?.message : null;
@@ -95,7 +124,11 @@ export async function POST(req: Request) {
             if (!line) continue;
             const raw = line.slice(5).trim();
             if (!raw || raw === "[DONE]") continue;
-            let chunk: { candidates?: { content?: { parts?: { text?: string; functionCall?: { name?: string; args?: unknown } }[] } }[]; error?: { message?: string } };
+            let chunk: {
+              candidates?: { content?: { parts?: { text?: string; functionCall?: { name?: string; args?: unknown } }[] } }[];
+              choices?: { delta?: { content?: string | null } }[];
+              error?: { message?: string };
+            };
             try {
               chunk = JSON.parse(raw);
             } catch {
@@ -105,6 +138,9 @@ export async function POST(req: Request) {
               send({ type: "error", message: chunk.error.message });
               continue;
             }
+            // Agnes, OpenAI-shaped: one delta per frame.
+            const delta = chunk.choices?.[0]?.delta?.content;
+            if (typeof delta === "string" && delta) send({ type: "text", delta });
             for (const part of chunk.candidates?.[0]?.content?.parts ?? []) {
               if (typeof part.text === "string" && part.text) send({ type: "text", delta: part.text });
               // No tools are declared in this build, so a call cannot arrive yet. The mapping is here

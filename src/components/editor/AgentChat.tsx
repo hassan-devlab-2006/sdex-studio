@@ -16,7 +16,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type StreamEvent, type ToolCall } from "@/lib/agent/provider";
 import { useSelectionIds } from "@/lib/editor/selectionStore";
-import { clearKey, connectIfSaved, saveKey } from "@/lib/agent/gemini";
+import { clearKey, connectIfSaved, saveKey, serverProvider, PROVIDERS } from "@/lib/agent/remote";
 import { Icon } from "./Icon";
 
 type Props = {
@@ -79,15 +79,15 @@ export function AgentChat({ agentName, agentKind, context, rightInset, onClose }
   const [busy, setBusy] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const provider = providerRegistry.get();
-  /** The model this session is connected to, or null. Set from the server, never from the browser. */
-  const [model, setModel] = useState<string | null>(provider?.model ?? null);
+  /** What this session is connected to, or null. Set from the server, never from the browser. */
+  const [conn, setConn] = useState<{ label: string; model: string } | null>(provider ? { label: provider.label, model: provider.model } : null);
   const [keyDraft, setKeyDraft] = useState("");
   const [keyBusy, setKeyBusy] = useState(false);
   const [keyError, setKeyError] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
     void connectIfSaved().then((m) => {
-      if (live) setModel(m);
+      if (live) setConn(m ? { label: m.label, model: m.model } : null);
     });
     return () => {
       live = false;
@@ -188,9 +188,9 @@ export function AgentChat({ agentName, agentKind, context, rightInset, onClose }
       className="fixed z-30 flex w-[360px] flex-col overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-1)] shadow-[0_18px_60px_rgba(0,0,0,0.55)]"
     >
       <div className="flex h-9 flex-none items-center gap-2 border-b border-[color:var(--line-2)] px-3" data-testid="chat-header">
-        <span aria-hidden className={`h-[7px] w-[7px] flex-none rounded-full ${provider ? "bg-[#3f9f6f]" : "bg-[var(--fg-3)]"}`} />
+        <span aria-hidden className={`h-[7px] w-[7px] flex-none rounded-full ${conn ? "bg-[#3f9f6f]" : "bg-[var(--fg-3)]"}`} />
         <span className="truncate text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-1)]">{agentName}</span>
-        <span className="truncate text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{provider ? `${provider.label} · ${provider.model}` : agentKind}</span>
+        <span className="truncate text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{conn ? `${conn.label} · ${conn.model}` : agentKind}</span>
         <button type="button" onClick={onClose} aria-label="Close chat" className="ml-auto flex h-[24px] w-[24px] flex-none items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-4)] hover:text-white">
           <Icon name="close" size={13} />
         </button>
@@ -222,21 +222,21 @@ export function AgentChat({ agentName, agentKind, context, rightInset, onClose }
         ))}
       </div>
 
-      {!model && (
+      {!conn && (
         <div className="flex-none border-t border-[color:var(--line-2)] bg-[var(--bg-2)] p-2.5" data-testid="chat-connect">
           <p className="text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-1)]">Connect a model</p>
           <p className="mt-1 text-[length:var(--text-xs)] leading-[1.5] text-[color:var(--fg-3)]">
-            Gemini, free tier. Paste a key from Google AI Studio. It is kept on the server for this session, never in this browser, and no message ever carries it.
+            Paste a key from Google AI Studio (starts with AIza) or from Agnes AI (starts with sk-). It is kept on the server for this session, never in this browser, and no message ever carries it.
           </p>
           <div className="mt-2 flex gap-1.5">
             <input
               type="password"
-              aria-label="Gemini API key"
+              aria-label="Model API key"
               data-testid="chat-key"
               value={keyDraft}
               onChange={(e) => { setKeyDraft(e.target.value); setKeyError(null); }}
-              onKeyDown={(e) => { if (e.key === "Enter") void (async () => { setKeyBusy(true); const r = await saveKey(keyDraft); setKeyBusy(false); if (r.ok) { setModel(r.model ?? "gemini"); setKeyDraft(""); } else setKeyError(r.error ?? "the key was refused"); })(); }}
-              placeholder="AIza…"
+              onKeyDown={(e) => { if (e.key === "Enter") void (async () => { setKeyBusy(true); const r = await saveKey(keyDraft); setKeyBusy(false); if (r.ok) { const id = r.provider ?? "gemini"; providerRegistry.set(serverProvider(id, r.model ?? "gemini")); setConn({ label: PROVIDERS[id].label, model: r.model ?? "gemini" }); setKeyDraft(""); } else setKeyError(r.error ?? "the key was refused"); })(); }}
+              placeholder="AIza… or sk-…"
               autoComplete="off"
               spellCheck={false}
               className="h-[28px] min-w-0 flex-1 rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-1)] px-2 font-mono text-[length:var(--text-xs)] text-[color:var(--fg-1)] outline-none focus:border-[color:var(--line-2)]"
@@ -249,7 +249,7 @@ export function AgentChat({ agentName, agentKind, context, rightInset, onClose }
                 setKeyBusy(true);
                 const r = await saveKey(keyDraft);
                 setKeyBusy(false);
-                if (r.ok) { setModel(r.model ?? "gemini"); setKeyDraft(""); } else setKeyError(r.error ?? "the key was refused");
+                if (r.ok) { const id = r.provider ?? "gemini"; providerRegistry.set(serverProvider(id, r.model ?? "gemini")); setConn({ label: PROVIDERS[id].label, model: r.model ?? "gemini" }); setKeyDraft(""); } else setKeyError(r.error ?? "the key was refused");
               }}
               className="h-[28px] flex-none rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-2.5 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] hover:bg-white disabled:opacity-35"
             >
@@ -259,10 +259,10 @@ export function AgentChat({ agentName, agentKind, context, rightInset, onClose }
           {keyError && <p className="mt-1.5 text-[length:var(--text-xs)] leading-[1.45] text-[color:var(--danger)]" data-testid="chat-key-error">{keyError}</p>}
         </div>
       )}
-      {model && (
+      {conn && (
         <p className="flex-none px-2.5 pt-2 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
-          {`Gemini · ${model}`}
-          <button type="button" onClick={() => void clearKey().then(() => { providerRegistry.set(null); setModel(null); })} className="ml-2 underline decoration-[color:var(--line-2)] underline-offset-2 hover:text-[color:var(--fg-2)]" data-testid="chat-key-forget">
+          {`${conn.label} · ${conn.model}`}
+          <button type="button" onClick={() => void clearKey().then(() => { providerRegistry.set(null); setConn(null); })} className="ml-2 underline decoration-[color:var(--line-2)] underline-offset-2 hover:text-[color:var(--fg-2)]" data-testid="chat-key-forget">
             Forget this key
           </button>
         </p>
@@ -299,7 +299,7 @@ export function AgentChat({ agentName, agentKind, context, rightInset, onClose }
           </div>
         </div>
         <p className="mt-1.5 px-0.5 text-[length:var(--text-xs)] leading-[1.4] text-[color:var(--fg-3)]">
-          {provider ? "Enter sends, Shift+Enter starts a new line." : NO_PROVIDER_LINE}
+          {conn ? "Enter sends, Shift+Enter starts a new line." : NO_PROVIDER_LINE}
         </p>
       </div>
     </aside>

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { readJson, limited } from "@/lib/server/guard";
 import { validSessionId } from "@/lib/server/sessions";
-import { clearAgentKey, looksLikeGeminiKey, readAgentKey, writeAgentKey } from "@/lib/server/agentKeys";
+import { clearAgentKey, providerForKey, readAgentKey, writeAgentKey, type AgentProvider } from "@/lib/server/agentKeys";
 
 /**
  * The model key for a session: set it, check it, remove it.
@@ -18,18 +18,42 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
-const MODEL = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
+const AGNES = "https://apihub.agnes-ai.com/v1";
+const MODELS: Record<AgentProvider, string> = {
+  gemini: process.env.GEMINI_MODEL ?? "gemini-2.5-flash",
+  agnes: process.env.AGNES_MODEL ?? "agnes-2.5-flash",
+};
+
+type Check = { ok: true } | { ok: false; status: number; message: string };
 
 /**
  * Ask the provider whether this key works, so a wrong paste is refused at the door with the
  * provider's own words instead of failing later inside a conversation.
+ *
+ * Gemini answers a plain models list with the key. Agnes answers that list for anybody, so the only
+ * honest check there is a real one-token completion: it either authenticates or it does not.
  */
-async function checkKey(key: string): Promise<{ ok: true } | { ok: false; status: number; message: string }> {
+async function checkKey(key: string, provider: AgentProvider): Promise<Check> {
   try {
-    const res = await fetch(`${GEMINI}/models?key=${encodeURIComponent(key)}&pageSize=1`, { cache: "no-store" });
+    if (provider === "gemini") {
+      const res = await fetch(`${GEMINI}/models?key=${encodeURIComponent(key)}&pageSize=1`, { cache: "no-store" });
+      if (res.ok) return { ok: true };
+      const body = (await res.json().catch(() => null)) as { error?: { message?: string; status?: string } } | null;
+      return { ok: false, status: res.status, message: body?.error?.message ?? `the provider refused the key (${res.status})` };
+    }
+    const res = await fetch(`${AGNES}/chat/completions`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+      body: JSON.stringify({ model: MODELS.agnes, messages: [{ role: "user", content: "hi" }], max_tokens: 1 }),
+      cache: "no-store",
+    });
     if (res.ok) return { ok: true };
-    const body = (await res.json().catch(() => null)) as { error?: { message?: string; status?: string } } | null;
-    return { ok: false, status: res.status, message: body?.error?.message ?? `the provider refused the key (${res.status})` };
+    const body = (await res.json().catch(() => null)) as { error?: { message?: string; code?: string } } | null;
+    const message = body?.error?.message ?? `the provider refused the key (${res.status})`;
+    // 401 and 403 are the provider saying the key itself is wrong. Anything else (a busy model, a
+    // free-tier rate limit) means the key got in, so it is saved rather than thrown away.
+    if (res.status === 401 || res.status === 403) return { ok: false, status: 400, message };
+    return { ok: true };
   } catch (error) {
     return { ok: false, status: 502, message: error instanceof Error ? error.message : "the provider could not be reached" };
   }
@@ -50,14 +74,18 @@ export async function POST(req: Request) {
   const session = body?.session;
   if (!validSessionId(session)) return NextResponse.json({ error: "session id missing or malformed" }, { status: 400 });
   const key = typeof body?.key === "string" ? body.key.trim() : "";
-  if (!looksLikeGeminiKey(key)) return NextResponse.json({ error: "that does not look like a Google AI Studio key: they start with AIza" }, { status: 400 });
+  const provider = providerForKey(key);
+  if (!provider) {
+    return NextResponse.json({ error: "that does not look like a model key: Google AI Studio keys start with AIza, Agnes keys with sk-" }, { status: 400 });
+  }
 
-  const checked = await checkKey(key);
+  const checked = await checkKey(key, provider);
   if (!checked.ok) return NextResponse.json({ error: checked.message }, { status: checked.status === 400 || checked.status === 403 ? 400 : 502 });
 
-  const written = await writeAgentKey(session, { provider: "gemini", model: MODEL, key, savedAt: new Date().toISOString() });
+  const model = MODELS[provider];
+  const written = await writeAgentKey(session, { provider, model, key, savedAt: new Date().toISOString() });
   if (!written.ok) return NextResponse.json({ error: written.error ?? "the key could not be stored" }, { status: 503 });
-  return NextResponse.json({ connected: true, provider: "gemini", model: MODEL });
+  return NextResponse.json({ connected: true, provider, model });
 }
 
 export async function DELETE(req: Request) {

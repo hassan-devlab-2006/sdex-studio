@@ -11,9 +11,11 @@ import { get, put, del } from "@vercel/blob";
  * answers "connected" and when it was saved, and that is all a page can learn.
  */
 
+export type AgentProvider = "gemini" | "agnes";
+
 export type AgentKey = {
   /** Which provider this key is for. One per session for now. */
-  provider: "gemini";
+  provider: AgentProvider;
   /** The model this key will be used with, so the pane can name it without guessing. */
   model: string;
   key: string;
@@ -26,6 +28,21 @@ const BLOB_ON = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 /** Gemini keys are a fixed, recognizable shape. A pasted sentence is refused before it is stored. */
 export function looksLikeGeminiKey(raw: unknown): raw is string {
   return typeof raw === "string" && /^AIza[0-9A-Za-z_-]{30,50}$/.test(raw.trim());
+}
+
+/** Agnes keys are `sk-` and a long token. Same idea: shape first, then the provider's own answer. */
+export function looksLikeAgnesKey(raw: unknown): raw is string {
+  return typeof raw === "string" && /^sk-[A-Za-z0-9_-]{24,}$/.test(raw.trim());
+}
+
+/**
+ * Which provider a pasted key belongs to, from its shape alone. Both providers we speak are
+ * recognizable, so a person pastes one key into one field and the app works the rest out.
+ */
+export function providerForKey(raw: unknown): AgentProvider | null {
+  if (looksLikeGeminiKey(raw)) return "gemini";
+  if (looksLikeAgnesKey(raw)) return "agnes";
+  return null;
 }
 
 function fileFor(sessionId: string) {
