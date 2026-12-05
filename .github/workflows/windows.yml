@@ -67,6 +67,79 @@ jobs:
           path: release/*.exe
           if-no-files-found: error
 
+      # A green build proves the .exe exists. This proves the app starts: install it, launch the
+      # installed exe, wait for a real window, screenshot it, and fail the job if no window appears.
+      - name: Install the app silently
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem -Path release -Filter *.exe -Recurse | Where-Object { $_.Name -notlike "*uninstall*" } | Select-Object -First 1).FullName
+          "setup: $setup"
+          $p = Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
+          "installer exit code: $($p.ExitCode)"
+          $app = Get-ChildItem -Path "$env:LOCALAPPDATA\Programs" -Filter *.exe -Recurse -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -notlike "*uninstall*" } |
+            Sort-Object Length -Descending | Select-Object -First 1
+          if (-not $app) { throw "the installer produced no exe under LOCALAPPDATA\Programs" }
+          "APP=$($app.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "installed app: $($app.FullName) ($($app.Length) bytes)"
+
+      - name: Launch the installed app and screenshot its window
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+          Get-Process -ErrorAction SilentlyContinue |
+            Where-Object { $_.Path -and $_.Path.StartsWith("$env:LOCALAPPDATA\Programs") } |
+            Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 3
+          $proc = Start-Process -FilePath $env:APP -PassThru
+          "launched: $($env:APP) pid $($proc.Id)"
+          $deadline = (Get-Date).AddSeconds(240)
+          $hwnd = 0
+          while ((Get-Date) -lt $deadline) {
+            Start-Sleep -Seconds 5
+            $proc.Refresh()
+            if ($proc.HasExited) { break }
+            if ($proc.MainWindowHandle -ne 0) { $hwnd = $proc.MainWindowHandle; break }
+          }
+          "hasExited: $($proc.HasExited)  window handle: $hwnd"
+          if ($proc.HasExited) { throw "the installed app exited (code $($proc.ExitCode)) before showing a window" }
+          if ($hwnd -eq 0) { throw "the installed app ran for 240s and never showed a window" }
+          Start-Sleep -Seconds 25   # the window opens before the embedded server is up; let the page paint
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class Win {
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+            public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
+          }
+"@
+          [Win]::SetForegroundWindow($hwnd) | Out-Null
+          Start-Sleep -Seconds 3
+          $r = New-Object Win+RECT
+          [Win]::GetWindowRect($hwnd, [ref]$r) | Out-Null
+          $w = $r.Right - $r.Left; $h = $r.Bottom - $r.Top
+          "window rect: left $($r.Left) top $($r.Top) size ${w}x${h}"
+          if ($w -lt 400 -or $h -lt 300) { throw "the window is ${w}x${h}, too small to be the editor" }
+          $bmp = New-Object System.Drawing.Bitmap $w, $h
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
+          $g.Dispose()
+          $out = Join-Path $PWD "launch-window.png"
+          $bmp.Save($out, [System.Drawing.Imaging.ImageFormat]::Png)
+          $bmp.Dispose()
+          "screenshot: $out ($((Get-Item $out).Length) bytes)"
+          if ((Get-Item $out).Length -lt 20000) { throw "the screenshot is too small to show a rendered window" }
+          Get-Process -Id $proc.Id -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+
+      - name: Upload the launch screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-launch-screenshot
+          path: launch-window.png
+          if-no-files-found: warn
+
       - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
