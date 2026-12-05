@@ -13,7 +13,7 @@ import type { ForgeNode } from "@/lib/ast/types";
 import { TextEditor } from "./TextEditor";
 import { editStore } from "@/lib/editor/editStore";
 import { collectFonts, fontFaceCss, googleFontsHref, onGoogleFonts } from "@/lib/fonts";
-import { dragStore, dropNodeId, dropPlace } from "@/lib/editor/dragStore";
+import { dragNodeId, dragStore, dropNodeId, dropPlace } from "@/lib/editor/dragStore";
 
 const fontRefs = new Map<string, number>();
 
@@ -197,7 +197,10 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
   const subscribeDrag = tracksDrag ? dragStore.subscribe : NO_SUBSCRIBE;
   const liveDropId = useSyncExternalStore(subscribeDrag, dropNodeId, dropNodeId);
   const liveDropPlace = useSyncExternalStore(subscribeDrag, dropPlace, dropPlace);
+  const liveDragId = useSyncExternalStore(subscribeDrag, dragNodeId, dragNodeId);
   const isDropTarget = tracksDrag && liveDropId === node.id;
+  // The block in flight keeps a dashed ring, so a cross-project swap shows both halves before the drop.
+  const isDragSource = tracksDrag && liveDragId === node.id && node.type !== "Page";
   const rt = useContext(RT);
   if (!visible(node, rt)) return null;
   const live = !!rt?.interactive;
@@ -222,6 +225,7 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
       if (node.type === "Page") return;
       event.preventDefault();
       event.stopPropagation();
+      dragStore.setAlt(event.altKey);
       const rect = event.currentTarget.getBoundingClientRect();
       handlers.onNodeDragOver(node.id, event.shiftKey, placeFor(event, canContain(node.type)), {
         x: event.clientX,
@@ -244,6 +248,7 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
     ...responsiveHooks(node),
     "data-selected": isSelected ? "true" : undefined,
     "data-drop": isDropTarget ? liveDropPlace ?? "inside" : undefined,
+    "data-dragsource": isDragSource ? "true" : undefined,
     onClick: (event: React.MouseEvent<Element>) => {
       // A click inside an open session moves the caret; it never re-selects and never closes it.
       if (editing) { event.stopPropagation(); return; }

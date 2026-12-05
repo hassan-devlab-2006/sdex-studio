@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ExportDialog } from "./ExportDialog";
-import type { Device, DragMode, ForgeProject, Selection } from "@/lib/ast/types";
+import type { Device, ForgeProject, Selection } from "@/lib/ast/types";
 import { countNodes, findNode } from "@/lib/ast/ops";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
-import { dragStore, dropTarget as readDropTarget, isDragging } from "@/lib/editor/dragStore";
+import { dragAlt, dragNodeId, dragProjectId, dragStore, dropTarget as readDropTarget, isDragging } from "@/lib/editor/dragStore";
 import { Icon } from "./Icon";
 import { AssetBrowser } from "./AssetBrowser";
 import { catChips, TEMPLATE_CAT_LABELS, templateItems } from "@/lib/assets/catalog";
@@ -193,8 +193,6 @@ export function Canvas({
   onReplaceSlot,
   allProjects,
   selection,
-  mode,
-  onModeChange,
   device,
   onDeviceChange,
   zoom,
@@ -229,8 +227,6 @@ export function Canvas({
   onReplaceSlot: (oldId: string, newId: string) => void;
   allProjects: { id: string; name: string; ast: ForgeProject["ast"] }[];
   selection: Selection;
-  mode: DragMode;
-  onModeChange: (mode: DragMode) => void;
   device: Device;
   onDeviceChange: (device: Device) => void;
   zoom: number;
@@ -339,6 +335,50 @@ export function Canvas({
   const altRef = useRef(0);
   const targetProject = dropTarget ? projects.find((p) => p.id === dropTarget.projectId) : null;
   const targetNode = targetProject && dropTarget ? findNode(targetProject.ast, dropTarget.nodeId) : null;
+  /**
+   * What the drop under the pointer will do, in one line: move inside a project, swap onto a block
+   * in the other preview, move across onto empty space, and copy for any of them while Alt is held.
+   * The gesture carries the intent, so nothing has to be switched on first.
+   */
+  // Alt is read from the keyboard too, so the line changes the moment it is pressed, not on the
+  // next pointer move. Every dragOver also refreshes it, which covers a drag that starts with Alt down.
+  useEffect(() => {
+    const down = (event: KeyboardEvent) => dragStore.setAlt(event.altKey);
+    const blur = () => dragStore.setAlt(false);
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", down);
+    window.addEventListener("blur", blur);
+    return () => {
+      window.removeEventListener("keydown", down);
+      window.removeEventListener("keyup", down);
+      window.removeEventListener("blur", blur);
+    };
+  }, []);
+  const draggedNodeId = useSyncExternalStore(dragStore.subscribe, dragNodeId, dragNodeId);
+  const draggedProjectId = useSyncExternalStore(dragStore.subscribe, dragProjectId, dragProjectId);
+  const altHeld = useSyncExternalStore(dragStore.subscribe, dragAlt, dragAlt);
+  const draggedIds = useSyncExternalStore(dragStore.subscribe, () => dragStore.get().drag?.ids ?? null, () => null);
+  const draggedProject = draggedProjectId ? projects.find((p) => p.id === draggedProjectId) : null;
+  // Over a preview's empty space there is no block to read, so the preview under the pointer is
+  // tracked here and the line can still name the project the block will land in.
+  const [frameHover, setFrameHover] = useState<string | null>(null);
+  useEffect(() => { if (!dragging && frameHover) setFrameHover(null); }, [dragging, frameHover]);
+  const hoverProjectId = dropTarget?.projectId ?? frameHover;
+  const hoverProject = hoverProjectId ? projects.find((p) => p.id === hoverProjectId) : null;
+  const draggedNode = draggedProject && draggedNodeId ? findNode(draggedProject.ast, draggedNodeId) : null;
+  const otherProject = Boolean(draggedProjectId && hoverProjectId && draggedProjectId !== hoverProjectId);
+  const swapping =
+    otherProject && !altHeld && Boolean(draggedNode && targetNode && draggedNode.type !== "Page" && targetNode.type !== "Page" && draggedNode.id !== targetNode.id) && !(draggedIds && draggedIds.length > 1);
+  const blockCount = draggedIds && draggedIds.length > 1 ? draggedIds.length : 0;
+  const intentLine = !draggedNode
+    ? "Drop on a project preview"
+    : swapping
+      ? `Drop to swap ${draggedNode.name} with ${targetNode?.name ?? "that block"} - Alt to copy`
+      : otherProject
+        ? `Drop to ${altHeld ? "copy" : "move"}${blockCount ? ` ${blockCount} blocks` : ""} to ${hoverProject?.name ?? "the other preview"} - ${altHeld ? "release Alt to move" : "Alt to copy"}`
+        : targetNode && targetNode.type !== "Page"
+          ? `Drop ${dropTarget?.place === "before" ? "above" : dropTarget?.place === "after" ? "below" : "into"} ${targetNode.name} - Alt to copy`
+          : `Drop to ${altHeld ? "copy" : "move"} here - ${altHeld ? "release Alt to move" : "Alt to copy"}`;
 
   return (
     <main className="relative flex min-w-0 flex-1 flex-col bg-[#151516]">
@@ -361,33 +401,13 @@ export function Canvas({
         </button>
 
 
-        <div className={compact ? "hidden" : "flex items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-0.5"}>
-          <span className="px-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Drag mode</span>
-          {(
-            [
-              ["swap", "Swap"],
-              ["copy", "Copy"],
-              ["move", "Move"],
-            ] as [DragMode, string][]
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              onClick={() => onModeChange(id)}
-              className={`h-[22px] rounded-[var(--radius-sm)] px-2 text-[length:var(--text-sm)] ${
-                mode === id ? "bg-[var(--bg-4)] text-[color:var(--fg-1)]" : "text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
         <div className="ml-auto flex items-center gap-2">
           {!compact && selectionActions}
-          {/* Only while a drag is in flight: the gap and the toolbar carry nothing permanent. */}
+          {/* Only while a drag is in flight: the gesture carries the intent, so this line says what
+              this drop will do and the toolbar holds nothing permanent. */}
           {dragging && (
             <span data-testid="drop-hint" className="rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-2 py-1 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">
-              {targetNode ? (dropTarget?.place === "before" ? `Drop above ${targetNode.name}` : dropTarget?.place === "after" ? `Drop below ${targetNode.name}` : `Drop into ${targetNode.name}`) : "Drop on a project preview"}
+              {intentLine}
             </span>
           )}
         </div>
@@ -475,6 +495,8 @@ export function Canvas({
               <div
                 onDragOver={(event) => {
                   event.preventDefault();
+                  dragStore.setAlt(event.altKey);
+                  if (frameHover !== project.id) setFrameHover(project.id);
                   // Over the frame itself there is no block to insert beside: the line still follows the cursor.
                   const rect = event.currentTarget.getBoundingClientRect();
                   dragStore.over(null, { x: event.clientX, y: event.clientY, left: rect.left, width: rect.width });

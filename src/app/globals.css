@@ -254,6 +254,12 @@ input[type="color"]::-webkit-color-swatch {
   outline-offset: -2px;
   background: rgba(94, 234, 212, 0.1) !important;
 }
+/* The block in flight: a dashed ring, so a cross-project swap shows both halves before the drop. */
+.forge-canvas-root [data-dragsource="true"] {
+  outline: 2px dashed var(--accent) !important;
+  outline-offset: 2px;
+}
+
 /* Where a block will land is drawn as one insertion line at the cursor, not as a per-block edge. */
 
 .forge-canvas-root input,

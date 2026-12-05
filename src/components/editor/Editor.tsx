@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { projectsKey } from "@/lib/session";
 import { loadProjects, saveProjects, type SaveState } from "@/lib/persist";
 import { dedupeProjectIds, newProjectId } from "@/lib/projects";
-import type { Device, DragMode, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
+import type { Device, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
 import type { SwapReport } from "@/lib/ast/swap";
 import { uid } from "@/lib/ast/types";
 import { groupNodes, isGroupNode, ungroupNode } from "@/lib/ast/group";
@@ -152,7 +152,6 @@ export default function Editor() {
   useEffect(() => { try { if (window.localStorage.getItem("sdex.library.open") === "0") setLibOpen(false); if (window.localStorage.getItem("sdex.rail.collapsed") === "1") setRailCollapsed(true); } catch { /* ignore */ } }, []);
   const toggleLib = () => setLibOpen((v) => { const n = !v; try { window.localStorage.setItem("sdex.library.open", n ? "1" : "0"); } catch { /* ignore */ } return n; });
   const [activeProjectId, setActiveProjectId] = useState<string>("proj_dashboard");
-  const [mode, setMode] = useState<DragMode>("swap");
   const [device, setDevice] = useState<Device>("desktop");
   const [zoom, setZoom] = useState(1);
   const [exportOpen, setExportOpen] = useState(false);
@@ -586,6 +585,9 @@ export default function Editor() {
 
   function dropOnNode(projectId: string, nodeId: string, shiftKey: boolean, dataTransfer: DataTransfer, place: "before" | "inside" | "after" = "inside") {
     const drag = dragStore.get().drag;
+    // The gesture carries the intent: Alt held means copy, and everything else follows from where
+    // the block is dropped. There is no mode to switch on.
+    const alt = dragStore.get().alt;
     const targetProject = projects.find((p) => p.id === projectId);
     if (!targetProject) return;
     const targetNode = findNode(targetProject.ast, nodeId);
@@ -614,8 +616,8 @@ export default function Editor() {
     // selection dragged from one preview to another arrives native to its new home, planned the same
     // way a single block is, so colours, fonts and links are decided before either tree is written.
     const draggedIds = drag && drag.ids && drag.ids.length > 1 ? drag.ids : null;
-    if (drag && draggedIds && !presetId && !jsonPayload && (mode === "move" || mode === "copy")) {
-      const copying = mode === "copy";
+    if (drag && draggedIds && !presetId && !jsonPayload) {
+      const copying = alt;
       const donor = projects.find((p) => p.id === drag.projectId);
       // Document order, not click order: the blocks land in the order they sit in the source.
       const picked = donor
@@ -681,12 +683,12 @@ export default function Editor() {
         return;
       }
       // A multi-selection with nothing left to carry (stale ids) must not fall through and copy the
-      // one grabbed block: the mode said the whole selection, so it does nothing instead.
+      // one grabbed block: the drag said the whole selection, so it does nothing instead.
       dragStore.end();
       return;
     }
 
-    if (!presetId && !jsonPayload && drag && mode === "swap" && !shiftKey) {
+    if (!presetId && !jsonPayload && drag && !alt && !shiftKey && drag.projectId !== projectId) {
       const sp = projects.find((p) => p.id === drag.projectId);
       const sn = sp ? findNode(sp.ast, drag.nodeId) : null;
       if (sp && sn && sn.type !== "Page" && targetNode.type !== "Page" && sn.id !== targetNode.id) {
@@ -727,15 +729,6 @@ export default function Editor() {
     }
 
 
-    // Swap mode means "put this block where that one is". When the drop has nothing to swap with -
-    // the page background, or the block itself - it must not fall through and quietly copy the block
-    // somewhere, which is what it used to do.
-    if (mode === "swap" && drag && !presetId && !jsonPayload && !shiftKey) {
-      dragStore.end();
-      flash("Swap needs a block to swap with: drop it onto another block");
-      return;
-    }
-
     if (presetId) {
       incoming = buildPreset(presetId);
     } else if (jsonPayload) {
@@ -750,7 +743,7 @@ export default function Editor() {
       const sourceNode = sourceProject ? findNode(sourceProject.ast, drag.nodeId) : null;
       if (sourceProject && sourceNode) {
         source = drag;
-        moving = mode === "move";
+        moving = !alt;
         incoming = moving ? sourceNode : cloneWithNewIds(sourceNode);
       }
     }
@@ -798,10 +791,19 @@ export default function Editor() {
     setSelection({ projectId, nodeId: inserted.id });
     setActiveProjectId(projectId);
     dragStore.end();
+    // Inside one project the name is the same on both sides, so "to <project>" would say nothing:
+    // the toast names the block and where it went instead.
+    const sameProject = Boolean(source && source.projectId === projectId);
+    const where =
+      targetNode.type === "Page"
+        ? ""
+        : ` ${place === "before" ? "above" : place === "after" ? "below" : "into"} ${targetNode.name}`;
     flash(
       presetId
         ? `${inserted.name} inserted`
-        : `${moving ? "Moved" : "Copied"} ${inserted.name} to ${targetProject.name}`,
+        : sameProject
+          ? `${moving ? "Moved" : "Copied"} ${inserted.name}${where}`
+          : `${moving ? "Moved" : "Copied"} ${inserted.name} to ${targetProject.name}`,
     );
   }
 
@@ -1406,8 +1408,6 @@ export default function Editor() {
             setSelection(null);
           }}
           selection={selection}
-          mode={mode}
-          onModeChange={setMode}
           device={device}
           onDeviceChange={setDevice}
           zoom={zoom}

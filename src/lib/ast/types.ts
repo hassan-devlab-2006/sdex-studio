@@ -26,7 +26,6 @@ export type ForgeProject = {
 
 export type Selection = { projectId: string; nodeId: string } | null;
 
-export type DragMode = "copy" | "move" | "swap";
 
 export type Device = "desktop" | "tablet" | "mobile";
 
