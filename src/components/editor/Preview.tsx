@@ -2,7 +2,7 @@
 
 import { addLine, bumpLine, cartCount, cartTotal, fmtMoney, type Cart } from "@/lib/cartUtil";
 import { safeImageSrc } from "@/lib/ast/validate";
-import { Component, createContext, memo, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { Component, createContext, memo, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { DragEvent, ReactNode } from "react";
 import { ELEMENTS } from "@/lib/ast/registry";
 import { ICON_MAP } from "@/lib/ast/icons";
@@ -11,6 +11,7 @@ import { styleToCss } from "@/lib/ast/style";
 import { responsiveHooks } from "@/lib/ast/responsive";
 import type { ForgeNode } from "@/lib/ast/types";
 import { collectFonts, fontFaceCss, googleFontsHref, onGoogleFonts } from "@/lib/fonts";
+import { dragStore, dropNodeId, dropPlace } from "@/lib/editor/dragStore";
 
 const fontRefs = new Map<string, number>();
 
@@ -69,8 +70,6 @@ export function placeFor(event: { clientY: number; currentTarget: Element }, can
 export type PreviewHandlers = {
   selectedId: string | null;
   selectedIds?: string[];
-  dropTargetId: string | null;
-  dropPlace?: Place;
   onSelect: (id: string, additive?: boolean) => void;
   onNodeDragStart: (id: string) => void;
   onNodeDragOver: (id: string, shiftKey: boolean, place: Place) => void;
@@ -143,6 +142,13 @@ function hasAction(node: ForgeNode) {
 /** Always-current handlers for event callbacks, so memoized nodes that skipped a render never call a stale closure. */
 const HandlersRef = createContext<{ current: PreviewHandlers } | null>(null);
 
+/**
+ * Only the editor canvas tracks the drag. Thumbnails and other previews of the same tree stay
+ * inert: they subscribe to nothing, so a drag never re-renders them.
+ */
+const DragTrack = createContext(false);
+const NO_SUBSCRIBE = () => () => {};
+
 function hasId(n: ForgeNode, id: string): boolean {
   if (n.id === id) return true;
   for (const c of n.children) if (hasId(c, id)) return true;
@@ -159,9 +165,6 @@ function nodeViewEqual(a: { node: ForgeNode; handlers: PreviewHandlers }, b: { n
   if (aSel.length !== bSel.length || aSel.some((id) => !bSel.includes(id))) {
     if (aSel.some((id) => hasId(n, id)) || bSel.some((id) => hasId(n, id))) return false;
   }
-  if (ah.dropTargetId !== bh.dropTargetId || ah.dropPlace !== bh.dropPlace) {
-    if ((ah.dropTargetId && hasId(n, ah.dropTargetId)) || (bh.dropTargetId && hasId(n, bh.dropTargetId))) return false;
-  }
   return true;
 }
 
@@ -169,14 +172,20 @@ const NodeView = memo(NodeViewImpl, nodeViewEqual);
 
 function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; handlers: PreviewHandlers }): ReactNode {
   const hr = useContext(HandlersRef);
-  const handlers = (hr ? new Proxy({} as PreviewHandlers, { get: (_t, k) => (k === "selectedId" || k === "selectedIds" || k === "dropTargetId" || k === "dropPlace" ? renderHandlers[k as "selectedId"] : hr.current[k as keyof PreviewHandlers]) }) : renderHandlers);
+  const handlers = (hr ? new Proxy({} as PreviewHandlers, { get: (_t, k) => (k === "selectedId" || k === "selectedIds" ? renderHandlers[k as "selectedId"] : hr.current[k as keyof PreviewHandlers]) }) : renderHandlers);
   const def = ELEMENTS[node.type];
   const tag = node.type === "Heading" ? (/^h[1-6]$/.test(node.props.level ?? "") ? node.props.level : "h2") : def?.tag ?? "div";
   const Tag = tag as unknown as React.ElementType;
   const style = styleToCss(node.style);
   const selectedSet = handlers.selectedIds ?? (handlers.selectedId ? [handlers.selectedId] : []);
   const isSelected = selectedSet.includes(node.id);
-  const isDropTarget = handlers.dropTargetId === node.id;
+  // The hovered block reads the drag store itself, so a dragOver re-renders this block and the
+  // canvas overlay, not the editor shell around them.
+  const tracksDrag = useContext(DragTrack);
+  const subscribeDrag = tracksDrag ? dragStore.subscribe : NO_SUBSCRIBE;
+  const liveDropId = useSyncExternalStore(subscribeDrag, dropNodeId, dropNodeId);
+  const liveDropPlace = useSyncExternalStore(subscribeDrag, dropPlace, dropPlace);
+  const isDropTarget = tracksDrag && liveDropId === node.id;
   const rt = useContext(RT);
   if (!visible(node, rt)) return null;
   const live = !!rt?.interactive;
@@ -210,7 +219,7 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
     "data-forge-type": node.type,
     ...responsiveHooks(node),
     "data-selected": isSelected ? "true" : undefined,
-    "data-drop": isDropTarget ? (handlers.dropPlace ?? "inside") : undefined,
+    "data-drop": isDropTarget ? liveDropPlace ?? "inside" : undefined,
     onClick: (event: React.MouseEvent<Element>) => {
       if (live && rt) {
         if (hasAction(node)) {
@@ -349,6 +358,7 @@ function PreviewFrameInner({
   maxWidth,
   interactive = false,
   showViews = false,
+  trackDrag = false,
 }: {
   node: ForgeNode;
   handlers: PreviewHandlers;
@@ -356,6 +366,7 @@ function PreviewFrameInner({
   maxWidth?: string;
   interactive?: boolean;
   showViews?: boolean;
+  trackDrag?: boolean;
 }) {
   const views = useMemo(() => { const o = new Set<string>(); collectViews(node, o); return Array.from(o); }, [node]);
   useFontLinks(node);
@@ -398,7 +409,7 @@ function PreviewFrameInner({
           ))}
         </div>
       ) : null}
-      <HandlersRef.Provider value={handlersRef}><RT.Provider value={rt}>
+      <HandlersRef.Provider value={handlersRef}><DragTrack.Provider value={trackDrag}><RT.Provider value={rt}>
         <div
           tabIndex={0} aria-label="Canvas preview" className="forge-canvas-root h-full w-full overflow-auto bg-[var(--bg-2)]"
           style={{ zoom, maxWidth, margin: "0 auto" }}
@@ -406,7 +417,7 @@ function PreviewFrameInner({
         >
           <NodeView node={node} handlers={handlers} />
         </div>
-      </RT.Provider></HandlersRef.Provider>
+      </RT.Provider></DragTrack.Provider></HandlersRef.Provider>
     </div>
   );
 }
@@ -429,6 +440,7 @@ export function PreviewFrame(props: {
   maxWidth?: string;
   interactive?: boolean;
   showViews?: boolean;
+  trackDrag?: boolean;
 }) {
   return (
     <PreviewErrorBoundary>

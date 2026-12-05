@@ -9,7 +9,6 @@ import { PreviewFrame, type PreviewHandlers } from "./Preview";
 
 const NOOP: PreviewHandlers = {
   selectedId: null,
-  dropTargetId: null,
   onSelect: () => {},
   onNodeDragStart: () => {},
   onNodeDragOver: () => {},

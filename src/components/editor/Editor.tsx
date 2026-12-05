@@ -60,6 +60,7 @@ import { LiveAgentBadge } from "./LiveAgentBadge";
 import { CrewBar } from "./AgentCrew";
 import { AgentSync } from "./ApiConnect";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
+import { dragStore } from "@/lib/editor/dragStore";
 
 
 function findByLabel(root: ForgeNode, label: string): ForgeNode | null {
@@ -150,8 +151,6 @@ export default function Editor() {
   const [mode, setMode] = useState<DragMode>("swap");
   const [device, setDevice] = useState<Device>("desktop");
   const [zoom, setZoom] = useState(1);
-  const [drag, setDrag] = useState<{ projectId: string; nodeId: string } | null>(null);
-  const [dropTarget, setDropTarget] = useState<{ projectId: string; nodeId: string; place?: "before" | "inside" | "after" } | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [libSection, setLibSection] = useState<"mascots" | "agents" | undefined>(undefined);
@@ -502,8 +501,7 @@ export default function Editor() {
     commit(projects.map((p) => (p.id === projectId ? { ...p, ast: updateNode(p.ast, targetId, (n) => ({ ...n, props: { ...n.props, ...props } })) } : p)));
     setSelection({ projectId, nodeId: targetId });
     setActiveProjectId(projectId);
-    setDrag(null);
-    setDropTarget(null);
+    dragStore.end();
     flash(`${label} applied to ${node?.name ?? "character"}`);
   }
 
@@ -551,6 +549,7 @@ export default function Editor() {
   }
 
   function dropOnNode(projectId: string, nodeId: string, shiftKey: boolean, dataTransfer: DataTransfer, place: "before" | "inside" | "after" = "inside") {
+    const drag = dragStore.get().drag;
     const targetProject = projects.find((p) => p.id === projectId);
     if (!targetProject) return;
     const targetNode = findNode(targetProject.ast, nodeId);
@@ -579,8 +578,7 @@ export default function Editor() {
       if (sp && sn && sn.type !== "Page" && targetNode.type !== "Page" && sn.id !== targetNode.id) {
         if (findNode(sn, targetNode.id) || findNode(targetNode, sn.id)) {
           flash("Can't swap a part with its own parent or child");
-          setDrag(null);
-          setDropTarget(null);
+          dragStore.end();
           return;
         }
         if (sp.id === targetProject.id) {
@@ -589,8 +587,7 @@ export default function Editor() {
           const b = swapInTree(a, sn.id, targetNode);
           commit(projects.map((project) => (project.id === sp.id ? { ...project, ast: b } : project)));
           setSelection({ projectId: sp.id, nodeId: targetNode.id });
-          setDrag(null);
-          setDropTarget(null);
+          dragStore.end();
           flash(`Swapped ${sn.name} with ${targetNode.name}`);
           return;
         }
@@ -609,8 +606,7 @@ export default function Editor() {
         );
         setSelection({ projectId: targetProject.id, nodeId: intoTarget.node.id });
         setActiveProjectId(targetProject.id);
-        setDrag(null);
-        setDropTarget(null);
+        dragStore.end();
         flash(`${sn.name} swapped with ${targetNode.name}. ${reportLine(intoTarget.report)}`);
         return;
       }
@@ -678,8 +674,7 @@ export default function Editor() {
     commit(next);
     setSelection({ projectId, nodeId: inserted.id });
     setActiveProjectId(projectId);
-    setDrag(null);
-    setDropTarget(null);
+    dragStore.end();
     flash(
       presetId
         ? `${inserted.name} inserted`
@@ -910,8 +905,6 @@ export default function Editor() {
     return {
       selectedId: selection?.projectId === projectId ? selection.nodeId : null,
       selectedIds: selection?.projectId === projectId ? Array.from(new Set([selection.nodeId, ...multi])) : [],
-      dropTargetId: dropTarget?.projectId === projectId ? dropTarget.nodeId : null,
-      dropPlace: dropTarget?.place,
       onSelect: (nodeId, additive) => {
         setActiveProjectId(projectId);
         if (!additive) {
@@ -924,16 +917,10 @@ export default function Editor() {
         setMulti(next);
         setSelection(next.length ? { projectId, nodeId: next[next.length - 1] } : null);
       },
-      onNodeDragStart: (nodeId) => {
-        setDrag({ projectId, nodeId });
-        setDropTarget(null);
-      },
-      onNodeDragOver: (nodeId, _s, place) => setDropTarget((d) => (d && d.projectId === projectId && d.nodeId === nodeId && d.place === place ? d : { projectId, nodeId, place })),
+      onNodeDragStart: (nodeId) => dragStore.begin({ projectId, nodeId }),
+      onNodeDragOver: (nodeId, _s, place) => dragStore.over({ projectId, nodeId, place }),
       onNodeDrop: (nodeId, shiftKey, dataTransfer, place) => dropOnNode(projectId, nodeId, shiftKey, dataTransfer, place),
-      onDragEnd: () => {
-        setDrag(null);
-        setDropTarget(null);
-      },
+      onDragEnd: () => dragStore.end(),
     };
   }
 
@@ -1035,7 +1022,6 @@ export default function Editor() {
 
   const noopHandlers: PreviewHandlers = {
     selectedId: null,
-    dropTargetId: null,
     onSelect: () => {},
     onNodeDragStart: () => {},
     onNodeDragOver: () => {},
@@ -1227,9 +1213,7 @@ export default function Editor() {
             setMulti(ids);
             setSelection(ids.length ? { projectId, nodeId: ids[0] } : null);
           }}
-          dropTarget={dropTarget}
           onFrameDrop={dropOnFrame}
-          dragging={Boolean(drag)}
           compact={mobile}
           onInsertChar={insertLibraryNode}
           onApplyCharacter={(patch, label) => { const sel = selection && selection.projectId === activeProjectId ? selection.nodeId : null; applyCharacterPatch(activeProjectId, sel, patch, label); }}

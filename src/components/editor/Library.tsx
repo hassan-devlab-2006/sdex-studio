@@ -21,7 +21,6 @@ import { catChips, TEMPLATE_CAT_LABELS, templateItems } from "@/lib/assets/catal
 
 const NOOP: PreviewHandlers = {
   selectedId: null,
-  dropTargetId: null,
   onSelect: () => {},
   onNodeDragStart: () => {},
   onNodeDragOver: () => {},

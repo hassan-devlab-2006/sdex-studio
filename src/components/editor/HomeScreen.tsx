@@ -25,7 +25,7 @@ export type StartItem =
   | { kind: "piece"; name: string; node: ForgeNode }
   | { kind: "font"; name: string; stack: string };
 
-const NOOP: PreviewHandlers = { selectedId: null, dropTargetId: null, onSelect: () => {}, onNodeDragStart: () => {}, onNodeDragOver: () => {}, onNodeDrop: () => {}, onDragEnd: () => {} };
+const NOOP: PreviewHandlers = { selectedId: null, onSelect: () => {}, onNodeDragStart: () => {}, onNodeDragOver: () => {}, onNodeDrop: () => {}, onDragEnd: () => {} };
 
 /** Renders its child only once it scrolls near the screen, so a feed of 100+ cards stays light. */
 export function Lazy({ children, h }: { children: () => React.ReactNode; h: number }) {

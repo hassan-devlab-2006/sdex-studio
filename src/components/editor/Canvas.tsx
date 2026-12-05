@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ExportDialog } from "./ExportDialog";
 import type { Device, DragMode, ForgeProject, Selection } from "@/lib/ast/types";
 import { countNodes, findNode } from "@/lib/ast/ops";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
+import { dragStore, dropTarget as readDropTarget, isDragging } from "@/lib/editor/dragStore";
 import { Icon } from "./Icon";
 import { AssetBrowser } from "./AssetBrowser";
 import { catChips, TEMPLATE_CAT_LABELS, templateItems } from "@/lib/assets/catalog";
@@ -188,9 +189,7 @@ export function Canvas({
   zoom,
   onZoomChange,
   handlersFor,
-  dropTarget,
   onFrameDrop,
-  dragging,
   compact,
   templates,
   onPickTemplate,
@@ -223,11 +222,15 @@ export function Canvas({
   zoom: number;
   onZoomChange: (zoom: number) => void;
   handlersFor: (projectId: string) => PreviewHandlers;
-  dropTarget: { projectId: string; nodeId: string; place?: "before" | "inside" | "after" } | null;
   onFrameDrop: (projectId: string, dataTransfer: DataTransfer) => void;
-  dragging: boolean;
 }) {
   const [live, setLive] = useState(false);
+  /**
+   * A drag is drawn here, not in the editor: the canvas and the block under the pointer subscribe to
+   * the drag store, so a pointer move over the canvas never re-renders the shell around it.
+   */
+  const dragging = useSyncExternalStore(dragStore.subscribe, isDragging, isDragging);
+  const dropTarget = useSyncExternalStore(dragStore.subscribe, readDropTarget, readDropTarget);
   const [marquee, setMarquee] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   /** Set once a marquee actually moved, so the click that ends it does not select a single block over the top. */
   const marqueeMoved = useRef(false);
@@ -421,6 +424,7 @@ export function Canvas({
                   maxWidth={DEVICE_WIDTH[device]}
                   interactive={live}
                   showViews
+                  trackDrag={!live}
                 />
                 </FitBox>
               </div>
