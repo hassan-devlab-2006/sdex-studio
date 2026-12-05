@@ -14,7 +14,8 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type StreamEvent, type ToolCall } from "@/lib/agent/provider";
+import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type StreamEvent, type ToolCall, type WireMessage } from "@/lib/agent/provider";
+import { READ_TOOLS, runRead, type ToolContext } from "@/lib/agent/tools";
 import { useSelectionIds } from "@/lib/editor/selectionStore";
 import { clearKey, connectIfSaved, saveKey, serverProvider, PROVIDERS } from "@/lib/agent/remote";
 import { Icon } from "./Icon";
@@ -25,6 +26,8 @@ type Props = {
   agentKind: string;
   /** What the agent is looking at, sent with every turn. The selection is read live below. */
   context: { projectId: string; projectName: string; page: string };
+  /** The workspace the tools read and write, built at call time so it is never stale. */
+  toolContext: () => ToolContext;
   /** Turns block ids into what those blocks are, so the agent can name what the person picked. */
   describeNodes: (ids: string[]) => { id: string; type: string; name: string; path: string; text?: string }[];
   /**
@@ -75,7 +78,7 @@ function ToolCard({ call }: { call: ToolCall }) {
   );
 }
 
-export function AgentChat({ agentName, agentKind, context, describeNodes, rightInset, onClose }: Props) {
+export function AgentChat({ agentName, agentKind, context, describeNodes, toolContext, rightInset, onClose }: Props) {
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -192,11 +195,54 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, rightI
     };
     const controller = new AbortController();
     abortRef.current = controller;
+    /**
+     * The turn is a small loop: ask, run the tools the model asked for, ask again with their answers,
+     * until it stops asking. Each tool is executed against the live editor, and a stop between two
+     * steps leaves everything already applied in place.
+     */
+    const wire: WireMessage[] = history.map((t) => ({ role: t.role, text: t.text }));
     try {
-      await active.stream(
-        { messages: history.map((t) => ({ role: t.role, text: t.text })), context: { ...context, selection, selectionNodes: describeNodes(selection) }, signal: controller.signal },
-        onEvent,
-      );
+      for (let step = 0; step < 6; step++) {
+        if (controller.signal.aborted) break;
+        const calls: { id: string; name: string; input: unknown }[] = [];
+        await active.stream(
+          {
+            messages: wire,
+            context: { ...context, selection, selectionNodes: describeNodes(selection) },
+            tools: READ_TOOLS,
+            signal: controller.signal,
+          },
+          (event) => {
+            if (event.type === "tool-start") calls.push({ id: event.call.id, name: event.call.name, input: event.call.input });
+            onEvent(event);
+          },
+        );
+        if (controller.signal.aborted || !calls.length) break;
+        const ctx = toolContext();
+        wire.push({
+          role: "assistant",
+          text: "",
+          toolCalls: calls.map((c) => ({ id: c.id, name: c.name, arguments: JSON.stringify(c.input ?? {}) })),
+        });
+        for (const call of calls) {
+          if (controller.signal.aborted) break;
+          const outcome = runRead(call.name, (call.input ?? {}) as Record<string, unknown>, ctx);
+          patchTool(reply.id, call.id, (c) => ({
+            ...c,
+            state: outcome.ok ? "done" : "error",
+            result: outcome.ok ? outcome.result : undefined,
+            error: outcome.ok ? undefined : outcome.error,
+          }));
+          const payload = JSON.stringify(outcome.ok ? outcome.result : { error: outcome.error });
+          wire.push({
+            role: "tool",
+            toolCallId: call.id,
+            // A tool answer is cut here rather than dropped: a huge outline is still usable in part,
+            // and the model can ask again for the piece it needs.
+            text: payload.length > 6000 ? `${payload.slice(0, 6000)}… (cut at 6000 characters; ask for a smaller piece)` : payload,
+          });
+        }
+      }
     } catch (error) {
       // A stop is not a failure: what arrived stays, marked as stopped, with no error under it.
       if (controller.signal.aborted) patchTurn(reply.id, (t) => ({ ...t, streaming: false, stopped: true }));

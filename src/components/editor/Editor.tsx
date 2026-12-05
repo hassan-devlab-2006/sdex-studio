@@ -1758,6 +1758,21 @@ export default function Editor() {
             agentKind={crew[0] ? (crew[0].kind === "claude" ? "Anthropic" : crew[0].kind === "chatgpt" ? "OpenAI" : "Any agent") : "Not connected"}
             rightInset={rightW}
             context={{ projectId: activeProject.id, projectName: activeProject.name, page: String(activeProject.ast.props.view0 ?? "") || "Home" }}
+            toolContext={() => {
+              const sel = selectionStore.get();
+              return {
+                projects,
+                activeProject,
+                page: String(activeProject.ast.props.view0 ?? "") || "Home",
+                selection: sel?.selection ? [sel.selection.nodeId, ...sel.multi] : [],
+                revision: history.past.length + history.future.length,
+                commit: () => ({ ok: false as const, error: "writing is not wired yet" }),
+                select: (ids: string[]) => {
+                  if (!ids.length) selectionStore.clear();
+                  else selectionStore.selectMany(activeProject.id, ids, ids[0]);
+                },
+              };
+            }}
             describeNodes={(ids) => {
               const pathOf = (id: string) => {
                 const names: string[] = [];

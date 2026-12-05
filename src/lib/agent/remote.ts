@@ -65,7 +65,7 @@ export function serverProvider(id: ProviderId, model: string): ModelProvider {
       const res = await fetch("/api/v1/agent/chat", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ session: sessionId(), messages: request.messages, context: request.context }),
+        body: JSON.stringify({ session: sessionId(), messages: request.messages, context: request.context, tools: request.tools }),
         signal: request.signal,
       }).catch(() => null);
 

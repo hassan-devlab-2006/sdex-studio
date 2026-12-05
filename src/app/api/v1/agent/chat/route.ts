@@ -21,11 +21,12 @@ const AGNES = process.env.AGNES_BASE ?? "https://apihub.agnes-ai.com/v1";
 const MAX_TURNS = 24;
 const MAX_CHARS = 8000;
 
-type Turn = { role: "user" | "assistant"; text: string };
+type WireCall = { id: string; name: string; arguments: string };
+type Turn = { role: "user" | "assistant"; text: string; toolCalls?: WireCall[] } | { role: "tool"; text: string; toolCallId: string };
 
 type SelectionNode = { id: string; type: string; name: string; path?: string; text?: string };
 
-function systemPrompt(context: { projectName?: string; page?: string; selection?: string[]; selectionNodes?: SelectionNode[] } | undefined): string {
+function systemPrompt(context: { projectName?: string; page?: string; selection?: string[]; selectionNodes?: SelectionNode[] } | undefined, withTools: boolean): string {
   const picked = context?.selectionNodes ?? [];
   const list = picked.length
     ? ` The selection is: ${picked
@@ -39,7 +40,9 @@ function systemPrompt(context: { projectName?: string; page?: string; selection?
   return [
     "You are the agent inside SDEX Studio, an editor for building interfaces.",
     "Answer in the person's language and keep it short. When they ask for a change, say what you would change and where, in one or two sentences, before anything else.",
-    "You cannot edit the document yourself yet: you have no tools wired in this build, so never claim you changed something.",
+    withTools
+      ? "You can read the document with your tools: inspect_page, get_page_outline, get_node_detail, get_node_children, search_nodes, get_component_usage, get_related_nodes, inspect_workspace. Call them instead of guessing, and use the ids they return. You cannot change anything yet, so never claim you changed something."
+      : "You cannot edit the document yourself yet: you have no tools wired in this build, so never claim you changed something.",
     "When the person asks about the selection, name the blocks you were told about above instead of saying you cannot see them.",
     where,
   ]
@@ -52,15 +55,24 @@ export async function POST(req: Request) {
     return Response.json({ error: "too many turns, wait a minute" }, { status: 429 });
   }
 
-  const body = (await req.json().catch(() => null)) as { session?: unknown; messages?: unknown; context?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { session?: unknown; messages?: unknown; context?: unknown; tools?: unknown } | null;
   const session = body?.session;
   if (!validSessionId(session)) return Response.json({ error: "session id missing or malformed" }, { status: 400 });
 
   const messages = Array.isArray(body?.messages)
-    ? (body.messages as Turn[]).filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.text === "string" && m.text.trim())
+    ? (body.messages as Turn[]).filter(
+        (m) =>
+          m &&
+          (m.role === "user" || m.role === "assistant" || m.role === "tool") &&
+          typeof m.text === "string" &&
+          (m.text.trim() || m.role === "assistant" || m.role === "tool"),
+      )
     : [];
+  const tools = Array.isArray(body?.tools) ? (body.tools as { name: string; description: string; parameters: unknown }[]) : [];
   if (!messages.length) return Response.json({ error: "there is nothing to send" }, { status: 400 });
-  if (messages.reduce((n, m) => n + m.text.length, 0) > MAX_CHARS) {
+  // Tool answers are machine payloads, not conversation: they are bounded on their own, so a long
+  // outline coming back from a read does not read as a conversation that is too long to send.
+  if (messages.filter((m) => m.role !== "tool").reduce((n, m) => n + m.text.length, 0) > MAX_CHARS) {
     return Response.json({ error: "this conversation is longer than the chat can send at once" }, { status: 413 });
   }
 
@@ -69,7 +81,7 @@ export async function POST(req: Request) {
 
   const context = (body?.context ?? undefined) as { projectName?: string; page?: string; selection?: string[] } | undefined;
   const recent = messages.slice(-MAX_TURNS);
-  const system = systemPrompt(context);
+  const system = systemPrompt(context, tools.length > 0);
 
   /**
    * Each provider is asked in its own wire format and both are read back as the same frames, so the
@@ -85,7 +97,23 @@ export async function POST(req: Request) {
             headers: { "content-type": "application/json", authorization: `Bearer ${saved.key}` },
             body: JSON.stringify({
               model: saved.model,
-              messages: [{ role: "system", content: system }, ...recent.map((m) => ({ role: m.role, content: m.text }))],
+              messages: [
+                { role: "system", content: system },
+                ...recent.map((m) =>
+                  m.role === "tool"
+                    ? { role: "tool", tool_call_id: m.toolCallId, content: m.text }
+                    : {
+                        role: m.role,
+                        content: m.text || null,
+                        ...(m.role === "assistant" && m.toolCalls?.length
+                          ? { tool_calls: m.toolCalls.map((c) => ({ id: c.id, type: "function", function: { name: c.name, arguments: c.arguments } })) }
+                          : {}),
+                      },
+                ),
+              ],
+              ...(tools.length
+                ? { tools: tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.parameters } })), tool_choice: "auto" }
+                : {}),
               stream: true,
               temperature: 0.6,
               max_tokens: 1024,
@@ -100,7 +128,9 @@ export async function POST(req: Request) {
             headers: { "content-type": "application/json" },
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: system }] },
-              contents: recent.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] })),
+              contents: recent
+                .filter((m) => m.role !== "tool")
+                .map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] })),
               generationConfig: { temperature: 0.6, maxOutputTokens: 1024 },
             }),
             cache: "no-store",
@@ -135,6 +165,7 @@ export async function POST(req: Request) {
       const reader = upstream.body!.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
+      const calls: { id: string; name: string; args: string }[] = [];
       try {
         for (;;) {
           const { value, done } = await reader.read();
@@ -149,7 +180,7 @@ export async function POST(req: Request) {
             if (!raw || raw === "[DONE]") continue;
             let chunk: {
               candidates?: { content?: { parts?: { text?: string; functionCall?: { name?: string; args?: unknown } }[] } }[];
-              choices?: { delta?: { content?: string | null } }[];
+              choices?: { delta?: { content?: string | null; tool_calls?: unknown[] }; finish_reason?: string | null }[];
               error?: { message?: string };
             };
             try {
@@ -161,9 +192,16 @@ export async function POST(req: Request) {
               send({ type: "error", message: chunk.error.message });
               continue;
             }
-            // Agnes, OpenAI-shaped: one delta per frame.
+            // Agnes, OpenAI-shaped: one delta per frame, and tool calls arrive in pieces.
             const delta = chunk.choices?.[0]?.delta?.content;
             if (typeof delta === "string" && delta) send({ type: "text", delta });
+            for (const piece of (chunk.choices?.[0]?.delta as { tool_calls?: { index?: number; id?: string; function?: { name?: string; arguments?: string } }[] } | undefined)?.tool_calls ?? []) {
+              const at = piece.index ?? calls.length;
+              if (!calls[at]) calls[at] = { id: piece.id ?? `call_${at}`, name: "", args: "" };
+              if (piece.id) calls[at].id = piece.id;
+              if (piece.function?.name) calls[at].name += piece.function.name;
+              if (piece.function?.arguments) calls[at].args += piece.function.arguments;
+            }
             for (const part of chunk.candidates?.[0]?.content?.parts ?? []) {
               if (typeof part.text === "string" && part.text) send({ type: "text", delta: part.text });
               // No tools are declared in this build, so a call cannot arrive yet. The mapping is here
@@ -171,6 +209,16 @@ export async function POST(req: Request) {
               else if (part.functionCall?.name) send({ type: "tool-start", call: { id: `${part.functionCall.name}-${Date.now()}`, name: part.functionCall.name, input: part.functionCall.args } });
             }
           }
+        }
+        for (const call of calls) {
+          if (!call?.name) continue;
+          let input: unknown = {};
+          try {
+            input = call.args ? JSON.parse(call.args) : {};
+          } catch {
+            input = { _raw: call.args };
+          }
+          send({ type: "tool-start", call: { id: call.id, name: call.name, input } });
         }
         send({ type: "done" });
       } catch (error) {

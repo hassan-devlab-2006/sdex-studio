@@ -35,8 +35,15 @@ export type ToolCall = {
 
 export type ChatTurn = ChatMessage & { tools?: ToolCall[] };
 
+/** What goes on the wire: the visible turns plus the tool calls and their results. */
+export type WireMessage =
+  | { role: "user" | "assistant"; text: string; toolCalls?: { id: string; name: string; arguments: string }[] }
+  | { role: "tool"; text: string; toolCallId: string };
+
 export type ChatRequest = {
-  messages: { role: ChatRole; text: string }[];
+  messages: WireMessage[];
+  /** The tools the model may call this turn. */
+  tools?: { name: string; description: string; parameters: unknown }[];
   /** What the agent is looking at: the project, the selection, the open page. */
   context?: {
     projectId: string;
