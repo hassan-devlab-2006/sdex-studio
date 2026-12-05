@@ -1,34 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  /* One colour set for the whole app: six surfaces, three lines, four text levels, one accent. */
-  --bg-0: #101012;   /* app base, canvas well */
-  --bg-1: #161618;   /* chrome: top bar, rails, toolbars */
-  --bg-2: #1b1b1f;   /* panels: build, library, properties */
-  --bg-3: #202025;   /* raised: cards, inputs, popovers */
-  --bg-4: #26262c;   /* controls: pressed, selected, segmented */
-  --line-1: #26262c; /* hairline between panels */
-  --line-2: #33333c; /* control borders */
-  --line-3: #45454f; /* emphasis, hover borders, drag targets */
-  --fg-1: #f3f3f5;   /* primary text */
-  --fg-2: #b9b9c3;   /* secondary text */
-  --fg-3: #8e8e9a;   /* muted text, labels */
-  --fg-4: #5f5f6b;   /* disabled, faint hints */
-  --accent: #5eead4; /* the one accent: focus, active tab, live state */
+  /* Depth: the canvas is the darkest thing on screen, every panel sits in front of it. */
+  --bg-0: #0c0c0e;   /* canvas well: the page you are editing */
+  --bg-1: #131316;   /* app chrome: title bar, menu bar, rails, status bar */
+  --bg-2: #191920;   /* panels: build, library, properties */
+  --bg-3: #212128;   /* raised: cards, inputs, popovers */
+  --bg-4: #2a2a33;   /* controls: pressed, selected, segmented */
+  --bg-5: #34343f;   /* the one step above a control, for drag-over and active */
+  --line-1: #23232a; /* hairline inside a panel */
+  --line-2: #31313b; /* edge between panels, control borders */
+  --line-3: #474753; /* emphasis, hover borders, drag targets */
+
+  /* Text: four levels, each one a clear step. */
+  --fg-1: #f6f6f8;
+  --fg-2: #c4c4ce;
+  --fg-3: #8f8f9c;
+  --fg-4: #5f5f6c;
+
+  --accent: #5eead4;
+  --accent-soft: rgba(94, 234, 212, 0.14);
+  --accent-line: rgba(94, 234, 212, 0.55);
   --danger: #e5484d;
 
-  /* One type scale, one spacing scale, one radius set. */
-  --text-xs: 10px;
-  --text-sm: 11px;
-  --text-md: 12px;
-  --text-lg: 13px;
-  --text-xl: 15px;
-  --text-2xl: 18px;
+  /* One type scale with hierarchy: panel title, section label, body, value, micro. */
+  --text-2xl: 16px;  /* panel titles, dialog titles */
+  --text-xl: 15px;   /* screen titles */
+  --text-lg: 13px;   /* body, values, buttons */
+  --text-md: 13px;   /* secondary body, chips */
+  --text-sm: 12px;   /* section labels, meta */
+  --text-xs: 11px;   /* micro: counts, shortcuts */
+
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 20px;
+  --space-6: 24px;
   --radius-sm: 6px;
   --radius-md: 9px;
   --radius-lg: 12px;
@@ -134,21 +142,23 @@ input[type="color"]::-webkit-color-swatch {
 }
 
 .forge-canvas-root [data-forge-id]:hover {
-  outline: 1px solid rgba(255, 255, 255, 0.22);
+  outline: 1px solid rgba(255, 255, 255, 0.32);
   outline-offset: -1px;
 }
 
 .forge-canvas-root [data-selected="true"],
 .forge-canvas-root [data-selected="true"]:hover {
-  outline: 1px solid #ffffff !important;
-  outline-offset: -1px;
+  outline: 2px solid var(--accent) !important;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.22) !important;
 }
 
 .forge-canvas-root [data-drop="inside"],
 .forge-canvas-root [data-drop="inside"]:hover,
 .forge-canvas-root [data-drop="true"] {
-  outline: 2px dashed #5eead4 !important;
+  outline: 2px dashed var(--accent) !important;
   outline-offset: -2px;
+  background: rgba(94, 234, 212, 0.1) !important;
 }
 .forge-canvas-root [data-drop="before"],
 .forge-canvas-root [data-drop="before"]:hover {
@@ -191,4 +201,34 @@ html,body{overflow-x:clip}
   outline: 2px solid #5eead4;
   outline-offset: 2px;
   border-radius: 6px;
+}
+
+/* Section labels: the small uppercase line that starts a group inside a panel. */
+.forge-label {
+  font-size: var(--text-sm);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  font-weight: 600;
+}
+
+/* A panel: header, body, and a clear edge. */
+.forge-panel {
+  background: var(--bg-2);
+  border-color: var(--line-2);
+}
+
+/* Values in the properties panel line up as numbers, not as prose. */
+.forge-value {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-lg);
+  color: var(--fg-1);
+}
+
+/* Selection: obvious at a glance, not a hairline to hunt for. */
+.forge-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  background: var(--accent-soft);
 }

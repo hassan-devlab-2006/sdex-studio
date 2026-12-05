@@ -171,8 +171,8 @@ export default function Editor() {
   const [saved, setSaved] = useState(true);
   const [railCollapsed, setRailCollapsed] = useState(false);
   const [fitScale, setFitScale] = useState(1);
-  const [leftW, setLeftW] = useState(280);
-  const [rightW, setRightW] = useState(300);
+  const [leftW, setLeftW] = useState(248);
+  const [rightW, setRightW] = useState(272);
   useEffect(() => {
     try {
       const l = Number(window.localStorage.getItem("sdex.left.w"));
