@@ -379,7 +379,7 @@ export async function POST(req: Request) {
       }
       const fp = clientFingerprint(req);
       const rows = (await listTasks()).filter((t) => ownedBy(t, fp) || t.claimFingerprint === fp).map((t) => ({ id: t.id, text: t.text, status: t.status, agent: t.agent ?? null, steps: t.steps?.length ?? 0, updatedAt: t.updatedAt }));
-      return rpc(msg.id, text({ tasks: rows, stats: await taskStats() }));
+      return rpc(msg.id, text({ tasks: rows, stats: await taskStats(clientFingerprint(req)) }));
     } catch (e) {
       return rpc(msg.id, text(`task error: ${(e as Error).message}`, true));
     }

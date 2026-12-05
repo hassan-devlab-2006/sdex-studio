@@ -42,7 +42,7 @@ export async function GET(req: Request) {
   // it, see it: an open listing of every task is one user's work handed to anyone.
   const fp = clientFingerprint(req);
   const rows = (await listTasks()).filter((t) => ownedBy(t, fp) || t.claimFingerprint === fp).map((t) => ({ id: t.id, text: t.text, status: t.status, agent: t.agent ?? null, createdAt: t.createdAt, updatedAt: t.updatedAt, steps: t.steps?.length ?? 0, machineId: t.machineId }));
-  return NextResponse.json({ tasks: rows, stats: await taskStats() }, { headers: CORS });
+  return NextResponse.json({ tasks: rows, stats: await taskStats(fp) }, { headers: CORS });
 }
 
 export async function OPTIONS() {

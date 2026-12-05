@@ -107,8 +107,8 @@ export async function claimTask(agent: string, claimFingerprint?: string): Promi
 }
 
 /** Numbers for the screens: everything is counted from the task records, nothing is made up. */
-export async function taskStats(): Promise<{ total: number; open: number; claimed: number; done: number; failed: number; medianMs: number | null; steps: number }> {
-  const all = await listTasks();
+export async function taskStats(owner?: string): Promise<{ total: number; open: number; claimed: number; done: number; failed: number; medianMs: number | null; steps: number }> {
+  const all = (await listTasks()).filter((t) => !owner || ownedBy(t, owner) || t.claimFingerprint === owner);
   const done = all.filter((t) => t.status === "done");
   const durations = done.map((t) => Date.parse(t.updatedAt) - Date.parse(t.claimedAt ?? t.createdAt)).filter((n) => n > 0).sort((a, b) => a - b);
   const medianMs = durations.length ? durations[Math.floor(durations.length / 2)] : null;
