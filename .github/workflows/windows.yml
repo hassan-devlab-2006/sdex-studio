@@ -1,0 +1,58 @@
+# The Windows installer is built here, on a runner that has the memory for a production build.
+# A green run means a real .exe exists: the last step fails the job if it does not.
+name: Windows installer
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Types are a gate of their own here, because the app's build skips Next's duplicate pass.
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build the editor
+        run: npm run build
+
+      - name: Package the installer
+        run: npx electron-builder --win --config electron-builder.yml
+
+      - name: Fail if no installer was produced
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Path release -Filter *.exe -Recurse |
+            Where-Object { $_.Name -notlike "*uninstall*" } |
+            Select-Object -First 1
+          if (-not $exe) { throw "electron-builder produced no installer" }
+          "INSTALLER=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          $exe.FullName
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdex-studio-windows
+          path: release/*.exe
+          if-no-files-found: error
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.exe
+          generate_release_notes: true
