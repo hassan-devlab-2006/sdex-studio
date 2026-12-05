@@ -37,6 +37,12 @@ await p.click('[data-testid="save-btn"]');
 await sl(2500);
 const session = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.endsWith(".session")).map((k) => localStorage.getItem(k)).find((v) => /^c_/.test(v || "")) || null);
 out.session = session;
+// Wait for the record to be readable before claiming it (a slow first write on the deployed build).
+for (let i = 0; i < 10; i++) {
+  const meta = await fetch(`${base}/api/v1/sync?session=${session}&meta=1`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (meta?.session) { out.recordBeforeClaim = { rev: meta.session.rev }; break; }
+  await sl(1000);
+}
 
 // The claim: the key adopts the record.
 out.claim = await p.evaluate(async ({ session, projectId, key }) => {
@@ -54,6 +60,7 @@ out.mcpSessionRead = await mcp("session_read", { projectId: created.id, projectK
 
 // The agent writes a change into the project that is open in the editor.
 const full = await fetch(`${base}/api/v1/sync?project=${created.id}`, { headers: { authorization: `Bearer ${created.key}` } }).then((r) => r.json());
+if (!full.session) { out.fullReadFailed = full; console.log(JSON.stringify(out, null, 2)); await b.close(); process.exit(1); }
 const activeId = full.session.ui?.activeProjectId ?? full.session.projects[0].id;
 const target = full.session.projects.find((x) => x.id === activeId) ?? full.session.projects[0];
 const marker = "Agent wrote this line";
