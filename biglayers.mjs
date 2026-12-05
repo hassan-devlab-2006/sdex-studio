@@ -21,6 +21,11 @@ await p.click('[data-testid="save-btn"]');
 await sl(2500);
 const session = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.endsWith(".session")).map((k) => localStorage.getItem(k)).find((v) => /^c_/.test(v || "")) || null);
 out.session = session;
+for (let i = 0; i < 10; i++) {
+  const meta = await fetch(`${BASE}/api/v1/sync?session=${session}&meta=1`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (meta?.session) break;
+  await sl(1000);
+}
 out.claim = await p.evaluate(async ({ s, pid, key }) => (await fetch("/api/v1/sync/claim", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ session: s, projectId: pid, key }) })).status, { s: session, pid, key });
 
 const rec = await fetch(`${BASE}/api/v1/sync?project=${pid}`, { headers: { authorization: `Bearer ${key}` } }).then((r) => r.json());
