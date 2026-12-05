@@ -151,11 +151,6 @@ const ADVANCED_FIELDS: FieldSpec[] = [S.letterSpacing, S.borderWidth, S.opacity,
 
 type Values = { value: string; mixed: boolean };
 
-/** How many blocks sit inside a page, the page itself not counted. */
-function countBlocks(node: ForgeNode): number {
-  return node.children.reduce((sum, child) => sum + 1 + countBlocks(child), 0);
-}
-
 function readValues(list: ForgeNode[], pick: (node: ForgeNode) => string | undefined): Values {
   const values = list.map((node) => pick(node) ?? "");
   const first = values[0] ?? "";
@@ -317,8 +312,6 @@ export function PropertiesPanel({
     return CONTENT_FIELDS.filter((spec) => allowed.has(spec.key));
   }, [many, propFields]);
 
-  const pageBlocks = useMemo(() => (node ? countBlocks(node) : 0), [node]);
-
   const heading = many
     ? `${list.length} blocks`
     : node
@@ -400,11 +393,9 @@ export function PropertiesPanel({
               <AutoField spec={S.background} value={styleOf("background").value} onChange={onStyle} />
               <AutoField spec={S.width} value={styleOf("width").value} onChange={onStyle} />
             </Section>
-            <Section title="Blocks on this page" count={pageBlocks} defaultOpen={false}>
-              <p className="px-3 pb-2 text-[length:var(--text-xs)] leading-snug text-[color:var(--fg-4)]">
-                Nothing is selected, so these are the page&rsquo;s own settings. Pick a block on the canvas to change that block.
-              </p>
-            </Section>
+            <p className="px-3 pb-3 pt-1 text-[length:var(--text-xs)] leading-snug text-[color:var(--fg-4)]">
+              Nothing is selected, so these are the page&rsquo;s own settings. Pick a block on the canvas to change that block.
+            </p>
           </>
         )}
 

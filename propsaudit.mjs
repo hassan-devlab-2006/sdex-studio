@@ -33,7 +33,9 @@ const canvasWidth = () => p.evaluate(() => {
 // One block selected.
 const pick = await p.evaluate(() => {
   const texts = [...document.querySelectorAll('[data-forge-type="Text"]')].filter((e) => (e.innerText || "").trim().length > 2 && e.getBoundingClientRect().top > 150);
-  const a = texts[0], b2 = texts[1];
+  // Two blocks that really do differ, so the mixed state is a mixed state.
+  const a = texts.find((e) => parseFloat(getComputedStyle(e).fontSize) > 18) || texts[0];
+  const b2 = texts.find((e) => e !== a && Math.abs(parseFloat(getComputedStyle(e).fontSize) - parseFloat(getComputedStyle(a).fontSize)) > 2) || texts[1];
   if (!a) return null;
   const ra = a.getBoundingClientRect(), rb = b2?.getBoundingClientRect();
   return { a: { x: ra.left + ra.width / 2, y: ra.top + ra.height / 2 }, b: rb ? { x: rb.left + rb.width / 2, y: rb.top + rb.height / 2 } : null };
