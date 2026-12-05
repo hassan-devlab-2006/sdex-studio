@@ -105,6 +105,154 @@ function TextField({
   );
 }
 
+/** Split a CSS length into its number and its unit, so a stepper can work on the number. */
+function parseLength(value: string): { n: number | null; unit: string } {
+  const m = /^\s*(-?[\d.]+)\s*([a-z%]*)\s*$/i.exec(value ?? "");
+  if (!m) return { n: null, unit: "" };
+  const n = Number(m[1]);
+  return { n: Number.isFinite(n) ? n : null, unit: m[2] };
+}
+
+/**
+ * A real number control: step buttons, arrow keys, and a unit that survives stepping.
+ * Typing still accepts anything CSS accepts ("auto", "100%"), because someone who knows the
+ * value should never have to fight the widget.
+ */
+function NumberField({
+  label,
+  value,
+  onChange,
+  placeholder,
+  step = 1,
+  min,
+  max,
+  suffix,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  step?: number;
+  min?: number;
+  max?: number;
+  suffix?: string;
+}) {
+  const { n, unit } = parseLength(value);
+  // The unit is drawn as a suffix, so the field itself shows only the number: "30px" would
+  // otherwise read as "30px px".
+  const shown = n === null ? value : String(n);
+  const commit = (next: number) => {
+    let v = next;
+    if (min !== undefined) v = Math.max(min, v);
+    if (max !== undefined) v = Math.min(max, v);
+    const rounded = Math.round(v * 1000) / 1000;
+    onChange(`${rounded}${unit || suffix || "px"}`);
+  };
+  const bump = (dir: 1 | -1, mult = 1) => commit((n ?? 0) + dir * step * mult);
+  const btn =
+    "flex h-[30px] w-[26px] flex-none items-center justify-center text-[length:var(--text-lg)] text-[color:var(--fg-3)] hover:bg-[var(--bg-4)] hover:text-[color:var(--fg-1)] disabled:opacity-30";
+  return (
+    <Field label={label}>
+      <div className="flex h-[30px] items-stretch overflow-hidden rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] focus-within:border-[color:var(--line-3)]">
+        <button type="button" aria-label={`Decrease ${label}`} tabIndex={-1} onClick={() => bump(-1)} className={`${btn} border-r border-[color:var(--line-1)]`}>−</button>
+        <div className="relative flex min-w-0 flex-1 items-center">
+          <input
+            aria-label={label}
+            inputMode="decimal"
+            value={shown}
+            placeholder={placeholder}
+            onChange={(event) => onChange(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+                event.preventDefault();
+                bump(event.key === "ArrowUp" ? 1 : -1, event.shiftKey ? 10 : event.altKey ? 0.1 : 1);
+              }
+            }}
+            className="w-full bg-transparent px-1.5 text-center font-mono text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none placeholder:text-[color:var(--fg-4)]"
+          />
+          {unit && <span className="pointer-events-none absolute right-1 font-mono text-[length:var(--text-xs)] text-[color:var(--fg-4)]">{unit}</span>}
+        </div>
+        <button type="button" aria-label={`Increase ${label}`} tabIndex={-1} onClick={() => bump(1)} className={`${btn} border-l border-[color:var(--line-1)]`}>+</button>
+      </div>
+    </Field>
+  );
+}
+
+/** Two to four choices that fit on one row read faster as buttons than as a dropdown. */
+function SegmentField({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  options: { value: string; label: string }[];
+  onChange: (value: string) => void;
+}) {
+  return (
+    <Field label={label}>
+      <div className="flex h-[30px] items-stretch gap-0.5 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-0.5">
+        {options.map((o) => {
+          const active = value === o.value;
+          return (
+            <button
+              key={o.value || "__empty"}
+              type="button"
+              aria-pressed={active}
+              aria-label={`${label}: ${o.label}`}
+              title={o.label}
+              onClick={() => onChange(o.value)}
+              className={`flex min-w-0 flex-1 items-center justify-center rounded-[3px] text-[length:var(--text-sm)] ${active ? "bg-[var(--bg-5)] font-medium text-[color:var(--fg-1)] shadow-[inset_0_0_0_1px_var(--line-3)]" : "text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"}`}
+            >
+              {o.label}
+            </button>
+          );
+        })}
+      </div>
+    </Field>
+  );
+}
+
+/** A slider for values that are a proportion rather than a length. */
+function SliderField({
+  label,
+  value,
+  onChange,
+  min = 0,
+  max = 1,
+  step = 0.05,
+  fallback = 1,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  min?: number;
+  max?: number;
+  step?: number;
+  fallback?: number;
+}) {
+  const n = Number(value);
+  const v = Number.isFinite(n) && value.trim() !== "" ? n : fallback;
+  return (
+    <Field label={label}>
+      <div className="flex h-[30px] items-center gap-2">
+        <input
+          type="range"
+          aria-label={label}
+          min={min}
+          max={max}
+          step={step}
+          value={v}
+          onChange={(event) => onChange(String(Math.round(Number(event.target.value) * 100) / 100))}
+          className="h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-[var(--bg-5)] accent-[var(--accent)]"
+        />
+        <span className="w-[34px] flex-none text-right font-mono text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{Math.round(v * 100)}%</span>
+      </div>
+    </Field>
+  );
+}
+
 function Group({
   title,
   hint,
@@ -236,9 +384,9 @@ export function PropertiesPanel({
         {node && (
           <>
             <Group title="Size & layout">
-              <TextField label="Width" value={node.style.width ?? ""} onChange={(v) => onStyle("width", v)} placeholder="auto" />
-              <TextField label="Height" value={node.style.height ?? ""} onChange={(v) => onStyle("height", v)} placeholder="auto" />
-              <SelectField label="Layout" value={node.style.display ?? ""} options={["", "flex", "grid", "block", "inline-block", "none"]} onChange={(v) => onStyle("display", v)} />
+              <NumberField label="Width" value={node.style.width ?? ""} onChange={(v) => onStyle("width", v)} placeholder="auto" step={4} />
+              <NumberField label="Height" value={node.style.height ?? ""} onChange={(v) => onStyle("height", v)} placeholder="auto" step={4} />
+              <SegmentField label="Layout" value={node.style.display ?? ""} options={[{ value: "block", label: "Block" }, { value: "flex", label: "Flex" }, { value: "grid", label: "Grid" }, { value: "", label: "Auto" }]} onChange={(v) => onStyle("display", v)} />
               {display === "flex" && (
                 <>
                   <SelectField label="Flow" value={node.style.flexDirection ?? ""} options={["", "row", "column"]} onChange={(v) => onStyle("flexDirection", v)} />
@@ -250,33 +398,33 @@ export function PropertiesPanel({
                 <SelectField label="Columns" value={node.style.gridColumns ?? ""} options={["", "1", "2", "3", "4", "5", "6"]} onChange={(v) => onStyle("gridColumns", v)} />
               )}
               {(display === "flex" || display === "grid") && (
-                <TextField label="Gap" value={node.style.gap ?? ""} onChange={(v) => onStyle("gap", v)} placeholder="0px" />
+                <NumberField label="Gap" value={node.style.gap ?? ""} onChange={(v) => onStyle("gap", v)} placeholder="0" step={2} />
               )}
             </Group>
 
             <Group title="Spacing">
-              <TextField label="Inner space" value={node.style.padding ?? ""} onChange={(v) => onStyle("padding", v)} placeholder="0px" />
-              <TextField label="Outer space" value={node.style.margin ?? ""} onChange={(v) => onStyle("margin", v)} placeholder="0px" />
+              <NumberField label="Inner space" value={node.style.padding ?? ""} onChange={(v) => onStyle("padding", v)} placeholder="0" step={2} />
+              <NumberField label="Outer space" value={node.style.margin ?? ""} onChange={(v) => onStyle("margin", v)} placeholder="0" step={2} />
             </Group>
 
             {hasText && <Group title="Typography">
-              <TextField label="Size" value={node.style.fontSize ?? ""} onChange={(v) => onStyle("fontSize", v)} placeholder="13px" />
+              <NumberField label="Size" value={node.style.fontSize ?? ""} onChange={(v) => onStyle("fontSize", v)} placeholder="13" step={1} />
               <SelectField label="Weight" value={node.style.fontWeight ?? ""} options={["", "400", "500", "550", "600", "700"]} onChange={(v) => onStyle("fontWeight", v)} />
-              <TextField label="Line height" value={node.style.lineHeight ?? ""} onChange={(v) => onStyle("lineHeight", v)} placeholder="1.5" />
-              <TextField label="Letter spacing" value={node.style.letterSpacing ?? ""} onChange={(v) => onStyle("letterSpacing", v)} placeholder="0" />
-              <SelectField label="Align" value={node.style.textAlign ?? ""} options={["", "left", "center", "right"]} onChange={(v) => onStyle("textAlign", v)} />
+              <NumberField label="Line height" value={node.style.lineHeight ?? ""} onChange={(v) => onStyle("lineHeight", v)} placeholder="1.5" step={0.1} suffix="" />
+              <NumberField label="Letter spacing" value={node.style.letterSpacing ?? ""} onChange={(v) => onStyle("letterSpacing", v)} placeholder="0" step={0.5} />
+              <SegmentField label="Align" value={node.style.textAlign ?? ""} options={[{ value: "left", label: "Left" }, { value: "center", label: "Center" }, { value: "right", label: "Right" }]} onChange={(v) => onStyle("textAlign", v)} />
             </Group>}
 
             <Group title="Colors & background">
               <ColorField label="Background" value={node.style.background ?? ""} onChange={(v) => onStyle("background", v)} />
               <ColorField label="Text" value={node.style.color ?? ""} onChange={(v) => onStyle("color", v)} />
               <ColorField label="Border" value={node.style.borderColor ?? ""} onChange={(v) => onStyle("borderColor", v)} />
-              <TextField label="Border width" value={node.style.borderWidth ?? ""} onChange={(v) => onStyle("borderWidth", v)} placeholder="0px" />
+              <NumberField label="Border width" value={node.style.borderWidth ?? ""} onChange={(v) => onStyle("borderWidth", v)} placeholder="0" step={1} />
             </Group>
 
             <Group title="Effects">
-              <TextField label="Corner roundness" value={node.style.borderRadius ?? ""} onChange={(v) => onStyle("borderRadius", v)} placeholder="0px" />
-              <TextField label="Opacity" value={node.style.opacity ?? ""} onChange={(v) => onStyle("opacity", v)} placeholder="1" />
+              <NumberField label="Corner roundness" value={node.style.borderRadius ?? ""} onChange={(v) => onStyle("borderRadius", v)} placeholder="0" step={2} />
+              <SliderField label="Opacity" value={node.style.opacity ?? ""} onChange={(v) => onStyle("opacity", v)} />
               <SelectField
                 label="Shadow"
                 value={node.style.boxShadow ?? ""}
