@@ -39,8 +39,11 @@ if (inactiveMenu) {
   out.menuItems = await p.evaluate(() => [...document.querySelectorAll("button")].map((x) => (x.textContent || "").trim()).filter((t) => ["Rename project", "Duplicate", "Move to Trash"].includes(t)));
   await p.screenshot({ path: `/downloads/${prefix}-1-menu.png` });
   await p.keyboard.press("Escape");
-  await p.mouse.click(700, 60);
-  await sl(300);
+  await p.mouse.click(900, 14);
+  await sl(250);
+  await p.mouse.click(900, 14);
+  await sl(250);
+  out.menuClosed = await p.evaluate(() => !document.body.innerText.includes("Rename project"));
 }
 
 const clickMode = async (label) => {
@@ -146,6 +149,7 @@ if (pair) {
     out.swapToast = await p.evaluate(() => (document.body.innerText.match(/(Swapped|Moved|Copied)[^\n]{0,60}/) || [""])[0]);
   }
 }
+await undo();
 await p.screenshot({ path: `/downloads/${prefix}-3-final.png` });
 console.log(JSON.stringify(out, null, 1));
 await b.close();
