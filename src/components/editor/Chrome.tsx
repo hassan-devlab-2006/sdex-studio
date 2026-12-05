@@ -51,13 +51,14 @@ export function TopBar({
         <span className="truncate text-[length:var(--text-md)] text-[color:var(--fg-3)]" data-testid="title-project">{projectName}</span>
         <span className="pointer-events-none absolute inset-x-0 mx-auto w-max text-[length:var(--text-md)] font-medium text-[color:var(--fg-2)] max-sm:hidden">SDEX Studio</span>
         <div className="ml-auto flex items-center gap-1">
-          {[["minimize", "Minimize"], ["maximize", "Maximize"], ["close", "Close"]].map(([id, label]) => (
+          {/* Only a packaged window has a window to control. In a browser these three did nothing. */}
+          {hasWindowBridge && [["minimize", "Minimize"], ["maximize", "Maximize"], ["close", "Close"]].map(([id, label]) => (
             <button
               key={id}
               type="button"
               data-testid={`win-${id}`}
               aria-label={label}
-              title={hasWindowBridge ? label : `${label} (desktop build)`}
+              title={label}
               onClick={() => {
                 const bridge = (window as unknown as { forgeDesktop?: { window?: (a: string) => void } }).forgeDesktop;
                 if (bridge?.window) bridge.window(id);
