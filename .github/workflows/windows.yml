@@ -32,6 +32,39 @@ jobs:
       - name: Build the editor
         run: npm run build
 
+      # The packaged server has to be able to say which build it is serving.
+      - name: Stamp the build id into the packaged app
+        shell: pwsh
+        run: |
+          $id = (Get-Content -LiteralPath ".next/BUILD_ID" -Raw).Trim()
+          if (-not $id) { throw "next build wrote no BUILD_ID" }
+          Set-Content -LiteralPath ".next/standalone/build-id.txt" -Value $id -NoNewline
+          "build id: $id"
+
+      # The image library is 319 MB and is not in the repo, so the build pulls the pinned copy.
+      # A build that silently ships an empty library is the same class of bug as a missing server.
+      - name: Carry the image library into the build
+        shell: pwsh
+        run: |
+          $url = "https://github.com/hassan-devlab-2006/sdex-studio/releases/download/brandimg-library-2026-12-05/brandimg-library-2026-12-05.tar.gz"
+          $archive = Join-Path $env:RUNNER_TEMP "brandimg-library.tar.gz"
+          Invoke-WebRequest -Uri $url -OutFile $archive -MaximumRedirection 5
+          "library archive: $((Get-Item -LiteralPath $archive).Length) bytes"
+          $staging = Join-Path $env:RUNNER_TEMP "brandimg-staging"
+          if (Test-Path -LiteralPath $staging) { Remove-Item -LiteralPath $staging -Recurse -Force }
+          New-Item -ItemType Directory -Path $staging -Force | Out-Null
+          tar -xzf $archive -C $staging
+          $source = Join-Path $staging "brandimg"
+          if (-not (Test-Path -LiteralPath $source)) { throw "the library archive did not unpack to brandimg/" }
+          $target = Join-Path $PWD "public/brandimg"
+          if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
+          Move-Item -LiteralPath $source -Destination $target
+          $files = Get-ChildItem -LiteralPath $target -Recurse -File
+          $bytes = ($files | Measure-Object -Property Length -Sum).Sum
+          "library: {0} files, {1} bytes" -f $files.Count, $bytes
+          if ($files.Count -ne 5833) { throw "the image library unpacked $($files.Count) files, expected 5833" }
+          if ($bytes -ne 319117681) { throw "the image library unpacked $bytes bytes, expected 319117681" }
+
       # The Next server must be a real file on disk, not a virtual path inside app.asar:
       # asar cannot be spawned, and the main process launches this file at startup.
       - name: Prove the standalone server is a real file
@@ -163,6 +196,20 @@ jobs:
             if ($proc.MainWindowTitle -like "SDEX Studio:*") { $editorUp = $true; break }
           }
           "editor title: $($proc.MainWindowTitle)  editor up: $editorUp"
+          # The editor route itself must answer, and it must be this build. A server that answers
+          # with something else is exactly the failure this check exists for.
+          $logFile = Get-ChildItem -Path $env:APPDATA, $env:LOCALAPPDATA -Filter "server.log" -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $logFile) { throw "the app wrote no server.log, so the editor never started" }
+          $port = $null
+          foreach ($line in Get-Content -LiteralPath $logFile.FullName) {
+            if ($line -match "server answered on port (\d+)") { $port = [int]$matches[1] }
+          }
+          if (-not $port) { throw "the app never reported a port the editor answered on" }
+          $health = Invoke-RestMethod -Uri "http://127.0.0.1:$port/api/health" -TimeoutSec 20
+          $expected = (Get-Content -LiteralPath ".next/BUILD_ID" -Raw).Trim()
+          "health: ok=$($health.ok) buildId=$($health.buildId) expected=$expected"
+          if (-not $health.ok) { throw "the editor health endpoint did not report ok" }
+          if ($health.buildId -ne $expected) { throw "the packaged editor serves build $($health.buildId), but this build is $expected" }
           Start-Sleep -Seconds 8
           $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
           "screen: $($screen.Width)x$($screen.Height)"

@@ -58,6 +58,9 @@ function humanize(message) {
   } else if (/did not start in time|did not start/i.test(message)) {
     code = "SERVER_TIMEOUT";
     body = "The editor's internal server did not start in time. Try again. If it keeps happening, copy the log and send it to us.";
+  } else if (/carries build|with build/i.test(message)) {
+    code = "BUILD_MISMATCH";
+    body = "The editor in this installation does not match the rest of the app, so it was stopped before it showed a half-old screen. Reinstalling the app lines the two up.";
   }
   return { title: "The editor could not start", body, code, technical: message, logPath: serverLog() };
 }
@@ -127,6 +130,42 @@ function waitForServer(url, timeoutMs = 30000) {
 }
 
 /**
+ * The build id next wrote, stamped into the package at packaging time. The editor server is handed
+ * it and asked for it back through /api/health, so a package that mixes two builds is caught here
+ * instead of showing someone a half-old screen.
+ */
+function packagedBuildId() {
+  const file = isDev
+    ? path.join(__dirname, "..", ".next", "standalone", "build-id.txt")
+    : path.join(process.resourcesPath, "app", "build-id.txt");
+  try {
+    return fsSync.readFileSync(file, "utf8").trim();
+  } catch {
+    return "";
+  }
+}
+
+/** Ask the running editor which build it is. */
+function readHealth(port, timeoutMs = 8000) {
+  return new Promise((resolve, reject) => {
+    const request = http.get({ host: "127.0.0.1", port, path: "/api/health", timeout: timeoutMs }, (response) => {
+      let body = "";
+      response.setEncoding("utf8");
+      response.on("data", (chunk) => { body += chunk; });
+      response.on("end", () => {
+        try {
+          resolve(JSON.parse(body));
+        } catch {
+          reject(new Error(`the editor health check returned no readable answer (status ${response.statusCode})`));
+        }
+      });
+    });
+    request.on("timeout", () => request.destroy(new Error("the editor health check did not answer in time")));
+    request.on("error", reject);
+  });
+}
+
+/**
  * Ask the operating system for a free port rather than scanning a list: bind port 0, read the port
  * it assigned, close, and hand that number to the editor server. Standard practice, no dependency.
  */
@@ -144,7 +183,9 @@ function freePort() {
 
 async function startBundledServer() {
   const entry = path.join(process.resourcesPath, "app", "server.js");
+  const buildId = packagedBuildId();
   logLine(`starting the editor server: ${entry}`);
+  logLine(`package build id: ${buildId || "not stamped"}`);
   if (!fsSync.existsSync(entry)) throw new Error(`the editor server is missing from the package at ${entry}`);
   let lastError = null;
   for (let attempt = 0; attempt < 4; attempt += 1) {
@@ -156,7 +197,7 @@ async function startBundledServer() {
       continue;
     }
     server = spawn(process.execPath, [entry], {
-      env: { ...process.env, PORT: String(port), HOSTNAME: "127.0.0.1", ELECTRON_RUN_AS_NODE: "1", NODE_ENV: "production" },
+      env: { ...process.env, PORT: String(port), HOSTNAME: "127.0.0.1", ELECTRON_RUN_AS_NODE: "1", NODE_ENV: "production", ...(buildId ? { FORGE_BUILD_ID: buildId } : {}) },
       stdio: ["ignore", "pipe", "pipe"],
     });
     server.stdout.on("data", (chunk) => logLine(`server out: ${String(chunk).trimEnd()}`));
@@ -166,6 +207,13 @@ async function startBundledServer() {
     try {
       await waitForServer(`http://127.0.0.1:${port}/`, 90000);
       logLine(`server answered on port ${port}`);
+      const health = await readHealth(port);
+      const served = String((health && health.buildId) || "unknown");
+      logLine(`health: ok=${health && health.ok} buildId=${served} expected=${buildId || "unset"}`);
+      if (!health || health.ok !== true) throw new Error("The editor answered, but its health check did not report it ready.");
+      if (buildId && served !== buildId) {
+        throw new Error(`The editor answered with build ${served}, but this app carries build ${buildId}. Reinstall the app to line them up.`);
+      }
       return `http://127.0.0.1:${port}/`;
     } catch (error) {
       lastError = error;
