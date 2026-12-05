@@ -26,12 +26,14 @@ export function MigrationReport({
   onApply: () => void;
   onCancel: () => void;
 }) {
+  // "2 blocks" is plural, so the sentence has to agree with what is actually travelling.
+  const many = /^\d+ blocks$/.test(a.part);
   const sentence =
     mode === "swap" && b
       ? `${a.part} in ${a.project} changes places with ${b.part} in ${b.project}.`
       : mode === "copy"
-        ? `${a.part} is copied into ${a.project}. The original stays where it is.`
-        : `${a.part} moves into ${a.project}.`;
+        ? `${a.part} ${many ? "are copied" : "is copied"} into ${a.project}. ${many ? "The originals stay" : "The original stays"} where ${many ? "they are" : "it is"}.`
+        : `${a.part} ${many ? "move" : "moves"} into ${a.project}.`;
   const sides = b ? [a, b] : [a];
   const totalMissing = sides.reduce((n, s) => n + s.report.cannotCarry.length, 0);
   const totalChanges = sides.reduce((n, s) => n + s.report.tokens.matched.length + s.report.fonts.length, 0);
@@ -71,7 +73,7 @@ export function MigrationReport({
             Cancel
           </button>
           <button type="button" onClick={onApply} data-testid="migration-apply" className="h-[34px] rounded-[var(--radius-md)] bg-[var(--fg-1)] px-4 text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)] hover:bg-white">
-            {mode === "swap" ? "Swap them" : mode === "copy" ? "Copy it" : "Move it"}
+            {mode === "swap" ? "Swap them" : mode === "copy" ? (many ? "Copy them" : "Copy it") : many ? "Move them" : "Move it"}
           </button>
         </footer>
       </div>
