@@ -102,6 +102,12 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
   const listRef = useRef<HTMLDivElement>(null);
   /** The turn in flight, so it can be stopped. Nothing else writes through it. */
   const abortRef = useRef<AbortController | null>(null);
+  /** When the last thing arrived from the model: the liveness clock the pane watches. */
+  const lastEventRef = useRef(Date.now());
+  /** The turn in flight, so the watchdog marks the right one. */
+  const liveTurnRef = useRef<string | null>(null);
+  /** What this run has made. Told to the model every step instead of asking it to remember ids. */
+  const runRef = useRef<{ projectId?: string; projectName?: string; pages: string[]; sections: string[] }>({ pages: [], sections: [] });
   const provider = providerRegistry.get();
   /** What this session is connected to, or null. Set from the server, never from the browser. */
   const [conn, setConn] = useState<{ label: string; model: string } | null>(provider ? { label: provider.label, model: provider.model } : null);
@@ -189,11 +195,19 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
   async function send() {
     const text = draft.trim();
     if (!text || busy) return;
+    setDraft("");
+    await submit(text);
+  }
+
+  /** One turn, from a message already in hand. Resume comes back through here. */
+  async function submit(text: string) {
+    if (!text || busy) return;
     const mine: ChatTurn = { id: uid(), role: "user", text, at: Date.now() };
     const reply: ChatTurn = { id: uid(), role: "assistant", text: "", at: Date.now(), streaming: true, tools: [] };
     const history = [...turns, mine];
     setTurns([...history, reply]);
-    setDraft("");
+    liveTurnRef.current = reply.id;
+    lastEventRef.current = Date.now();
 
     // The run records itself as events from the first moment, so a stop can say what landed.
     const log = new RunLog(reply.id, new Set(WRITE_TOOLS.map((t) => t.name)));
@@ -207,6 +221,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
 
     setBusy(true);
     const onEvent = (event: StreamEvent) => {
+      lastEventRef.current = Date.now();
       if (event.type === "text") {
         log.push({ type: "assistant.text.delta", delta: event.delta });
         patchTurn(reply.id, (t) => ({ ...t, text: t.text + event.delta }));
@@ -247,12 +262,19 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
         // A free tier that blinks is not the end of a run: back off, keep what is already applied,
         // and ask the same step again. Everything the model planned stays in the wire.
         for (let attempt = 0; ; attempt++) {
+          // A step that goes quiet is abandoned and retried: a hung connection must not look like
+          // a finished run. The pane shows the stall while this happens.
+          const attemptCtl = new AbortController();
+          const stopOnIdle = setInterval(() => {
+            if (Date.now() - lastEventRef.current > 75000) attemptCtl.abort();
+          }, 5000);
           try {
             await active.stream(
           {
             messages: wire,
             context: {
               ...context,
+              run: runRef.current,
               selection,
               selectionNodes: describeNodes(selection),
               // Built fresh each step: after a write the tree the model should see is the new one.
@@ -263,7 +285,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
               })(),
             },
             tools: [...READ_TOOLS, ...WRITE_TOOLS, REPORT_TOOL],
-            signal: controller.signal,
+            signal: attemptCtl.signal,
           },
               (event) => {
                 if (event.type === "tool-start") {
@@ -285,9 +307,12 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
             if (streamError) throw new Error(streamError);
             break;
           } catch (error) {
+            clearInterval(stopOnIdle);
             const message = error instanceof Error ? error.message : String(error);
-            const transient = /\b(429|503|rate limit|too many requests|no_available_workers|service unavailable|overloaded)\b/i.test(message);
+            const wentQuiet = !controller.signal.aborted && /abort/i.test(message);
+            const transient = wentQuiet || /\b(429|503|rate limit|too many requests|no_available_workers|service unavailable|overloaded)\b/i.test(message);
             if (!transient || attempt >= 4 || controller.signal.aborted) throw error;
+            if (wentQuiet) lastEventRef.current = Date.now();
             const wait = Math.min(30000, 2000 * 2 ** attempt);
             patchTurn(reply.id, (t) => ({ ...t, retryIn: Math.ceil(wait / 1000) }));
             await new Promise((resolve) => setTimeout(resolve, wait));
@@ -324,6 +349,17 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
           const outcome = landed.get(call.id) ?? (WRITE_TOOLS.some((t) => t.name === call.name) ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx));
           if (outcome.ok) log.push({ type: "tool.result", callId: call.id, result: outcome.result });
           else log.push({ type: "tool.failed", callId: call.id, error: outcome.error });
+          if (outcome.ok) {
+            const r = (outcome.result ?? {}) as Record<string, unknown>;
+            if (call.name === "create_project") {
+              if (typeof r.project === "string") runRef.current.projectId = r.project;
+              if (typeof r.name === "string") runRef.current.projectName = r.name;
+            } else if (call.name === "create_page" && typeof args.name === "string") {
+              runRef.current.pages.push(args.name);
+            } else if (call.name === "add_section") {
+              runRef.current.sections.push(String(args.preset ?? "section"));
+            }
+          }
           patchTool(reply.id, call.id, (c) => ({
             ...c,
             state: outcome.ok ? "done" : "error",
@@ -354,6 +390,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
       else patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: error instanceof Error ? error.message : "The turn did not finish." }));
     } finally {
       abortRef.current = null;
+      liveTurnRef.current = null;
       if (controller.signal.aborted) log.cancel();
       else log.complete();
       // A stop reports what landed and what was still in flight, counted from the run's own events.
@@ -368,6 +405,17 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
       setBusy(false);
     }
   }
+
+  // A run that goes quiet must say so: the pane marks the turn stalled, and the step retries itself.
+  useEffect(() => {
+    const id = setInterval(() => {
+      const turnId = liveTurnRef.current;
+      if (!turnId) return;
+      const quiet = Date.now() - lastEventRef.current > 20000;
+      patchTurn(turnId, (t) => (Boolean(t.stalled) === quiet ? t : { ...t, stalled: quiet }));
+    }, 2000);
+    return () => clearInterval(id);
+  }, []);
 
   const what = `${context.projectName} · ${context.page}`;
   // Fixed, not in the flow: the previews keep their size, the properties column keeps its width,
@@ -414,6 +462,14 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
                     <div>What I need: {note.need}</div>
                   </div>
                 ))}
+                {turn.stalled && (
+                  <p className="mt-1 flex items-center gap-2 text-[length:var(--text-xs)] text-[color:var(--fg-3)]" data-testid="chat-stalled">
+                    The run has gone quiet. Retrying on its own.
+                    <button type="button" data-testid="chat-resume" onClick={() => void submit("continue")} className="underline decoration-[color:var(--line-2)] underline-offset-2 hover:text-[color:var(--fg-1)]">
+                      Resume
+                    </button>
+                  </p>
+                )}
                 {turn.stopped && !turn.error && (
                   <p className="mt-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]" data-testid="chat-stopped">
                     Stopped

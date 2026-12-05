@@ -44,6 +44,8 @@ export type ChatTurn = ChatMessage & {
   pending?: number;
   /** Seconds until the next attempt, while a rate limit or an outage is being waited out. */
   retryIn?: number;
+  /** The run has gone quiet for long enough that the pane says so and offers to resume. */
+  stalled?: boolean;
 };
 
 /** What goes on the wire: the visible turns plus the tool calls and their results. */
@@ -63,6 +65,12 @@ export type ChatRequest = {
     selection: string[];
     /** What the selected blocks are, not just how many: the agent cannot name a block it cannot see. */
     selectionNodes?: { id: string; type: string; name: string; path?: string; text?: string }[];
+    /** The document as it stands, and how it was sent: the whole tree or an outline over the budget. */
+    tree?: string;
+    treeMode?: "full" | "outline";
+    treeTokens?: number;
+    /** What this run has already made, so ids come from the run and not from a re-read. */
+    run?: { projectId?: string; projectName?: string; pages?: string[]; sections?: string[] };
   };
   system?: string;
   signal?: AbortSignal;
