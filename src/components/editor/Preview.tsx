@@ -61,7 +61,12 @@ export function placeFor(event: { clientY: number; currentTarget: Element }, can
   const r = event.currentTarget.getBoundingClientRect();
   const y = event.clientY - r.top;
   if (!canContainKids) return y < r.height / 2 ? "before" : "after";
-  const edge = Math.min(Math.max(r.height * 0.28, 14), 70);
+  /**
+   * The edge is a share of the height with a floor of 14px, capped at 70px and never more than a
+   * third of the block. Without that last cap a short block had no middle at all: a 12px row put its
+   * whole height inside the edge zone, so there was nowhere to drop into it.
+   */
+  const edge = Math.min(Math.max(r.height * 0.28, 14), 70, r.height / 3);
   if (y < edge) return "before";
   if (y > r.height - edge) return "after";
   return "inside";
