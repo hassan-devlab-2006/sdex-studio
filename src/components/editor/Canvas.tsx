@@ -189,6 +189,7 @@ const DEVICE_WIDTH: Record<Device, string> = {
 export function Canvas({
   projects,
   activeProjectId,
+  onAddFirstSection,
   onSelectProject,
   onReplaceSlot,
   allProjects,
@@ -229,6 +230,8 @@ export function Canvas({
   compact?: boolean;
   projects: ForgeProject[];
   activeProjectId: string;
+  /** Opens the Insert panel for a project that has nothing on the page yet. */
+  onAddFirstSection: (projectId: string) => void;
   onSelectProject: (id: string) => void;
   onReplaceSlot: (oldId: string, newId: string) => void;
   allProjects: { id: string; name: string; ast: ForgeProject["ast"] }[];
@@ -567,6 +570,17 @@ export function Canvas({
                   <div aria-hidden className="pointer-events-none fixed z-[70] rounded-[2px] border border-[var(--accent)] bg-[var(--accent)]/15" style={{ left: marquee.x, top: marquee.y, width: marquee.w, height: marquee.h }} />
                 )}
                 <FitBox enabled={device === "desktop"} onScale={onScaleChange}>
+                {project.ast.children.length === 0 ? (
+                  // A new project is empty, so the frame says what to do next instead of showing a
+                  // blank sheet with no way in.
+                  <div className="flex h-full min-h-[260px] flex-col items-center justify-center gap-3 p-8 text-center" data-testid="empty-canvas">
+                    <p className="text-[length:var(--text-sm)] font-medium text-[color:var(--fg-1)]">This page is empty</p>
+                    <p className="max-w-[320px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Add a section from the Insert panel, or ask the agent to build one.</p>
+                    <button type="button" onClick={() => onAddFirstSection(project.id)} className="pointer-events-auto flex h-[30px] items-center gap-1.5 rounded-[var(--radius-md)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-3 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] hover:bg-white">
+                      Add your first section
+                    </button>
+                  </div>
+                ) : (
                 <PreviewFrame
                   node={project.ast}
                   handlers={handlersFor(project.id)}
@@ -577,6 +591,7 @@ export function Canvas({
                   trackDrag={!live}
                   trackSelection={true}
                 />
+                )}
                 </FitBox>
               </div>
             </div>

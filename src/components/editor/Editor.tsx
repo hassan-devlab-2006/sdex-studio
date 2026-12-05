@@ -96,33 +96,9 @@ function blankSkeleton(name: string, _n: number, existing: Iterable<string> = []
         flexDirection: "column",
         fontFamily: theme.font,
       },
-      children: [
-        {
-          id: uid("sect"),
-          type: "Section",
-          name: "Getting started",
-          props: {},
-          style: { display: "flex", flexDirection: "column", gap: "10px", padding: "28px", width: "100%" },
-          children: [
-            {
-              id: uid("head"),
-              type: "Heading",
-              name: "Project title",
-              props: { text: "Untitled project", level: "h1" },
-              style: { fontSize: "24px", fontWeight: "600", color: theme.text, lineHeight: "1.2" },
-              children: [],
-            },
-            {
-              id: uid("text"),
-              type: "Text",
-              name: "Hint",
-              props: { text: "Open the Library to drop in an element, a part of a template, or a whole interface." },
-              style: { fontSize: "12.5px", color: theme.muted, lineHeight: "1.6" },
-              children: [],
-            },
-          ],
-        },
-      ],
+      // A new project starts empty: no starter section, no placeholder copy. The first thing the
+      // person or the agent adds is the first thing in the document.
+      children: [],
     };
   return { id: newProjectId(existing), name, ast: page, theme };
 }
@@ -1691,6 +1667,7 @@ export default function Editor() {
         <Canvas
           projects={mobile ? [activeProject] : openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x)).length ? openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x)) : projects.slice(0, 2)}
           activeProjectId={activeProjectId}
+          onAddFirstSection={() => setLibraryOpen(true)}
           onSelectProject={openProject}
           allProjects={projects}
           onReplaceSlot={(oldId, newId) => {
