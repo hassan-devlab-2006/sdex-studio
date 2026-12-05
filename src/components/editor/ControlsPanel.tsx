@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { memo, useMemo, useRef, useState } from "react";
 import { Tree, type NodeRendererProps } from "react-arborist";
 import type { ForgeProject, ForgeNode, Selection } from "@/lib/ast/types";
 import { PRESETS } from "@/lib/ast/library";
@@ -11,6 +11,74 @@ import { Icon } from "./Icon";
 import { collectColors } from "@/lib/ast/ops";
 
 const GROUPS = ["Page sections", "Basic Elements", "Layout", "Advanced"] as const;
+
+/**
+ * The theme colours and the project's own colours, each drawn by a component that only re-renders
+ * when the colours themselves change.
+ *
+ * Every one of these is an <input type="color">. When the panel re-rendered on each keystroke of a
+ * text block, React re-initialised all of them: that was 78 attribute writes per keystroke and the
+ * bulk of the typing stutter. A colour list that did not change now does no work at all.
+ */
+const ThemeSwatches = memo(
+  function ThemeSwatches({
+    theme,
+    fields,
+    onChange,
+  }: {
+    theme: ForgeTheme;
+    fields: { key: keyof ForgeTheme; label: string }[];
+    onChange: (key: keyof ForgeTheme, value: string) => void;
+  }) {
+    const handler = useRef(onChange);
+    handler.current = onChange;
+    return (
+      <div className="mt-1.5 space-y-1">
+        {fields.map((field) => (
+          <label key={field.key} className="flex h-[26px] items-center gap-2 rounded-[var(--radius-sm)] px-1 transition-colors duration-150 hover:bg-[var(--bg-3)]">
+            <span className="relative block h-[16px] w-[16px] flex-none overflow-hidden rounded-[3px] border border-[#34343d]" style={{ background: theme[field.key] }}>
+              <input
+                type="color"
+                value={theme[field.key]}
+                onChange={(event) => handler.current(field.key, event.target.value)}
+                aria-label={field.label}
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+              />
+            </span>
+            <span className="flex-1 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{field.label}</span>
+            <span className="w-[58px] text-right font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{theme[field.key]}</span>
+          </label>
+        ))}
+      </div>
+    );
+  },
+  (a, b) =>
+    a.fields === b.fields &&
+    a.fields.every((field) => a.theme[field.key] === b.theme[field.key]),
+);
+
+const ProjectColors = memo(
+  function ProjectColors({ colors, onRecolor }: { colors: string[]; onRecolor: (from: string, to: string) => void }) {
+    const handler = useRef(onRecolor);
+    handler.current = onRecolor;
+    return (
+      <div className="mt-1.5 flex flex-wrap gap-1.5" data-testid="project-colors">
+        {colors.map((color) => (
+          <label key={color} title={`${color} (change everywhere)`} className="relative block h-[22px] w-[22px] cursor-pointer overflow-hidden rounded-[var(--radius-sm)] border border-[#34343d] transition-transform duration-150 hover:scale-[1.08]" style={{ background: color }}>
+            <input
+              type="color"
+              aria-label={`Change ${color} everywhere`}
+              value={color.toLowerCase()}
+              onChange={(event) => handler.current(color, event.target.value.toUpperCase())}
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+            />
+          </label>
+        ))}
+      </div>
+    );
+  },
+  (a, b) => a.colors.length === b.colors.length && a.colors.every((color, index) => color === b.colors[index]),
+);
 
 export function ControlsPanel({
   width = 280,
@@ -302,23 +370,7 @@ export function ControlsPanel({
               </div>
 
               <SectionTitle right={`${themeFields.length}`}>Design styles</SectionTitle>
-              <div className="mt-1.5 space-y-1">
-                {themeFields.map((field) => (
-                  <label key={field.key} className="flex h-[26px] items-center gap-2 rounded-[var(--radius-sm)] px-1 hover:bg-[var(--bg-3)]">
-                    <span className="relative block h-[16px] w-[16px] flex-none overflow-hidden rounded-[3px] border border-[#34343d]" style={{ background: theme[field.key] }}>
-                      <input
-                        type="color"
-                        value={theme[field.key]}
-                        onChange={(event) => onThemeChange(field.key, event.target.value)}
-                        aria-label={field.label}
-                        className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-                      />
-                    </span>
-                    <span className="flex-1 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{field.label}</span>
-                    <span className="w-[58px] text-right font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{theme[field.key]}</span>
-                  </label>
-                ))}
-              </div>
+              <ThemeSwatches theme={theme} fields={themeFields} onChange={onThemeChange} />
 
               <SectionTitle>Fonts and corners</SectionTitle>
               <label className="flex h-[26px] items-center gap-2 px-1">
@@ -346,13 +398,7 @@ export function ControlsPanel({
               </label>
 
               <SectionTitle right={`${colors.length}`}>Colors in this project</SectionTitle>
-              <div className="mt-1.5 flex flex-wrap gap-1.5" data-testid="project-colors">
-                {colors.map((color) => (
-                  <label key={color} title={`${color} (change everywhere)`} className="relative block h-[22px] w-[22px] cursor-pointer overflow-hidden rounded-[var(--radius-sm)] border border-[#34343d]" style={{ background: color }}>
-                    <input type="color" aria-label={`Change ${color} everywhere`} value={color.toLowerCase()} onChange={(event) => onRecolor(color, event.target.value.toUpperCase())} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
-                  </label>
-                ))}
-              </div>
+              <ProjectColors colors={colors} onRecolor={onRecolor} />
 
             </div>
           )}

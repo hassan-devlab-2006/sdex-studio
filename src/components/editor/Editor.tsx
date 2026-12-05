@@ -235,6 +235,16 @@ export default function Editor() {
     () => (selectedProject && selection ? findNode(selectedProject.ast, selection.nodeId) : null),
     [selectedProject, selection],
   );
+  /** Every selected block, primary first: the properties panel shows their shared values. */
+  const selectionNodes = useMemo(() => {
+    if (!selectedProject || !selection) return [];
+    const out: ForgeNode[] = [];
+    for (const id of [selection.nodeId, ...multi]) {
+      const found = findNode(selectedProject.ast, id);
+      if (found && !out.some((node) => node.id === found.id)) out.push(found);
+    }
+    return out;
+  }, [selectedProject, selection, multi]);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(projectsKey());
@@ -329,12 +339,16 @@ export default function Editor() {
   function withSelection(mutate: (project: ForgeProject, nodeId: string) => ForgeNode) {
     // With nothing selected the page itself is the target, so page-wide settings stay reachable.
     const target = selection ?? { projectId: activeProjectId, nodeId: activeProject.ast.id };
+    // A shift-clicked set edits together, in one undo step: the panel shows their shared value and
+    // every one of them receives the change.
+    const ids = selection ? [selection.nodeId, ...multi.filter((id) => id !== selection.nodeId)] : [target.nodeId];
     commit(
-      projects.map((project) =>
-        project.id === target.projectId
-          ? { ...project, ast: mutate(project, target.nodeId) }
-          : project,
-      ),
+      projects.map((project) => {
+        if (project.id !== target.projectId) return project;
+        let ast = project.ast;
+        for (const id of ids) ast = mutate({ ...project, ast }, id);
+        return { ...project, ast };
+      }),
     );
   }
 
@@ -1285,6 +1299,7 @@ export default function Editor() {
           width={rightW}
           onResizeStart={resizePanel("right")}
           node={selectedNode ?? activeProject.ast}
+          nodes={selectionNodes}
           selectionLabel={selectedNode ? undefined : "page"}
           onStyle={setStyle}
           onProp={setProp}
