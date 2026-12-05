@@ -10,6 +10,7 @@ import { planSwap } from "../src/lib/ast/swap";
 import { RunLog, toParts, toThreadMessage, type RunEvent } from "../src/lib/agent/dispatcher";
 import { abandonedClones, classifyCloneFailure, looksLikeProject, packageManagerFor, reduce, type ImportState } from "../src/lib/import/state";
 import type { ForgeNode } from "../src/lib/ast/types";
+import { detectFramework } from "../src/lib/import/framework";
 
 let passed = 0;
 const t = async (name: string, fn: () => void | Promise<void>) => { await fn(); passed++; console.log("ok  ", name); };
@@ -228,6 +229,20 @@ await t("an import never jumps straight from idle to done, and abandoned clones 
     { id: "c", startedAt: "", source: { kind: "folder", path: "/c" } as const, target: "/tmp/c", owner: "someone-else", phase: "cloning" as const },
   ];
   assert.deepEqual(abandonedClones(entries, "me").map((e) => e.id), ["a"]);
+});
+
+await t("a framework is named from what the project depends on, not from a file every project has", () => {
+  const plain = { deps: new Set(["typescript"]), text: JSON.stringify({ name: "x", dependencies: { typescript: "^5" } }) };
+  assert.equal(detectFramework(["package.json", "index.js"], plain).name, null, "a package.json alone does not make a framework");
+  const next = { deps: new Set(["next"]), text: JSON.stringify({ dependencies: { next: "16.0.0" } }) };
+  const found = detectFramework(["package.json", "next.config.ts"], next);
+  assert.equal(found.name, "Next.js");
+  assert.equal(typeof found.devCommand, "string", "the dev command is the table's value, not its whole object");
+  const oldSvelteKit = { deps: new Set(["@sveltejs/kit"]), text: JSON.stringify({ devDependencies: { "@sveltejs/kit": "1.0.0-next.1" } }) };
+  assert.equal(detectFramework(["package.json", "svelte.config.js"], oldSvelteKit).name, "SvelteKit (v0)");
+  const modernSvelteKit = { deps: new Set(["@sveltejs/kit"]), text: JSON.stringify({ devDependencies: { "@sveltejs/kit": "^2.0.0" } }) };
+  assert.equal(detectFramework(["package.json", "svelte.config.js"], modernSvelteKit).name, "SvelteKit");
+  assert.equal(detectFramework(["package.json"], { deps: new Set(), text: "not json" }).name, null);
 });
 
 console.log(`\n${passed} test groups passed`);

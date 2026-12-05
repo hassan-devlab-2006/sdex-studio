@@ -1,13 +1,15 @@
 import crypto from "node:crypto";
+import { installSecretSync } from "./install";
+import { storageOn } from "./storage";
 
 /** Stateless OAuth 2.1 helpers (authorization code + PKCE, DCR). Tokens are HMAC-signed JSON, nothing is stored. */
+const configured = process.env.OAUTH_SECRET ?? process.env.BLOB_READ_WRITE_TOKEN;
 const SECRET = (() => {
-  const configured = process.env.OAUTH_SECRET ?? process.env.BLOB_READ_WRITE_TOKEN;
   if (configured) return crypto.createHash("sha256").update(`sdex-oauth:${configured}`).digest();
   // Never a shared literal: without a configured secret the only safe choice is a per-boot random one (tokens die at restart) - and in production that misconfiguration is fatal.
   if (process.env.VERCEL) throw new Error("OAUTH_SECRET (or BLOB_READ_WRITE_TOKEN) must be set in production");
-  console.warn("[oauth] no OAUTH_SECRET set: using a random per-boot secret, tokens will not survive a restart");
-  return crypto.randomBytes(32);
+  // On a machine of its own the installation keeps one secret in .forge-data, so a restart does not log everyone out.
+  return crypto.createHash("sha256").update(`sdex-oauth:${installSecretSync()}`).digest();
 })();
 const b64 = (b: Buffer | string) => Buffer.from(b).toString("base64url");
 
@@ -53,7 +55,7 @@ export function consumeCode(code: string): boolean {
   return true;
 }
 
-const BLOB_ON = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const BLOB_ON = storageOn;
 /**
  * Single use across server instances. The in-memory set only sees this instance's
  * redemptions, so a replay spaced far enough apart to land on another instance got through.

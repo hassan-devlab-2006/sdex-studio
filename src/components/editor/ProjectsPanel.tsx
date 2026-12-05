@@ -41,6 +41,7 @@ export function ProjectsPanel({
   activeProjectId,
   onOpen,
   onNew,
+  onImport,
   onRename,
   onDuplicate,
   onDelete,
@@ -51,6 +52,7 @@ export function ProjectsPanel({
   activeProjectId: string;
   onOpen: (id: string) => void;
   onNew: () => void;
+  onImport: () => void;
   onRename: (id: string, name: string) => void;
   onDuplicate: (id: string) => void;
   onDelete: (id: string) => void;
@@ -63,8 +65,15 @@ export function ProjectsPanel({
         <span className="text-[length:var(--text-sm)] font-semibold tracking-[0.08em] text-[color:var(--fg-1)]">PROJECTS</span>
         <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{projects.length} total</span>
         <button
+          onClick={onImport}
+          data-testid="import-project"
+          className="ml-auto flex h-[24px] items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-2.5 text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-1)] hover:bg-[var(--bg-4)]"
+        >
+          Import
+        </button>
+        <button
           onClick={onNew}
-          className="ml-auto flex h-[24px] items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-2.5 text-[length:var(--text-xs)] font-semibold text-[color:var(--bg-0)] hover:bg-white"
+          className="flex h-[24px] items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-2.5 text-[length:var(--text-xs)] font-semibold text-[color:var(--bg-0)] hover:bg-white"
         >
           + New project
         </button>

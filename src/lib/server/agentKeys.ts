@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { get, put, del } from "@vercel/blob";
+import { get, put, del, storageOn } from "@/lib/server/storage";
 
 /**
  * The model key for one editor session, held on the server and nowhere else.
@@ -23,7 +23,7 @@ export type AgentKey = {
 };
 
 const DIR = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "agent-keys");
-const BLOB_ON = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const BLOB_ON = storageOn;
 
 /** Gemini keys are a fixed, recognizable shape. A pasted sentence is refused before it is stored. */
 export function looksLikeGeminiKey(raw: unknown): raw is string {

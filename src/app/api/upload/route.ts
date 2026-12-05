@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { put } from "@vercel/blob";
+import { put } from "@/lib/server/storage";
 import { randomBytes } from "node:crypto";
 import { limited, limitedShared } from "@/lib/server/guard";
 import { sniffImage, type ImageExt } from "@/lib/server/imagecheck";

@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { list, put, get } from "@vercel/blob";
+import { list, put, get, storageOn } from "@/lib/server/storage";
 import { createMachineRecord, type Machine } from "./machine";
 
 /**
@@ -29,7 +29,7 @@ export type Task = {
   previewUrl?: string;
 };
 
-const BLOB_ON = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const BLOB_ON = storageOn;
 const mem = new Map<string, Task>();
 
 export const newTaskId = () => `t_${crypto.randomBytes(6).toString("base64url")}`;

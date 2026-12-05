@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { put, get } from "@vercel/blob";
+import { put, get, storageOn } from "@/lib/server/storage";
 import { Sandbox } from "@vercel/sandbox";
 
 /**
@@ -38,7 +38,7 @@ export type Machine = {
   steps: Step[];
 };
 
-const BLOB_ON = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const BLOB_ON = storageOn;
 const FILE = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "machines.json");
 const DIR = "/home/ubuntu/work";
 const MAX_STEPS = 400;

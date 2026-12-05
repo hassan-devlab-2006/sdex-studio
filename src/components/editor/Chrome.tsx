@@ -21,7 +21,9 @@ export function TopBar({
   onPricing,
   onAgent,
   agentOpen,
+  onImport,
 }: {
+  onImport?: () => void;
   onAgent?: () => void;
   agentOpen?: boolean;
   onSettings?: () => void;
@@ -55,6 +57,18 @@ export function TopBar({
       </button>
       <span className="h-[14px] w-px bg-[var(--line-2)]" />
       <span className="truncate text-[length:var(--text-md)] text-[color:var(--fg-3)]" data-testid="title-project">{projectName}</span>
+      {onImport && (
+        <Tooltip label="Bring in a folder or a repository">
+          <button
+            type="button"
+            onClick={onImport}
+            data-testid="import-project"
+            className="ml-1 flex h-[28px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-2 text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-2)] hover:bg-[var(--bg-hover)] hover:text-[color:var(--fg-1)]"
+          >
+            <Icon name="export" size={13} /> Import
+          </button>
+        </Tooltip>
+      )}
       <div className="ml-auto flex items-center gap-2">
         {onGuide && !compact && (
           <Tooltip label="Guide"><button type="button" onClick={onGuide} data-testid="guide-btn" aria-label="Guide" className="flex h-[36px] w-[36px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-hover)] hover:text-[color:var(--fg-1)]"><Icon name="help" size={16} /></button></Tooltip>

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { get, put } from "@vercel/blob";
+import { get, put, storageOn } from "@/lib/server/storage";
 import type { ForgeNode } from "@/lib/ast/types";
 
 /**
@@ -38,7 +38,7 @@ export type Session = {
 
 const DIR = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "sessions");
 const CLAIM_DIR = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "claims");
-const BLOB_ON = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const BLOB_ON = storageOn;
 const MAX_VERSIONS_PER_PROJECT = 20;
 const MAX_BYTES = 6_000_000;
 

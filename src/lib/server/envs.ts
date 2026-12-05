@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { put, get } from "@vercel/blob";
+import { put, get, storageOn } from "@/lib/server/storage";
 import { createMachineRecord, hydrateMachine, getMachine, type Machine } from "./machine";
 
 /**
@@ -60,7 +60,7 @@ export type Env = {
   projectUrl?: string;
 };
 
-const BLOB_ON = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const BLOB_ON = storageOn;
 const mem = new Map<string, Env>();
 const MAX_EVENTS = 900;
 const MAX_TURNS = 200;

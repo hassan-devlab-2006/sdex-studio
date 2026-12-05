@@ -42,6 +42,7 @@ import { useCrew } from "./AgentCrew";
 import { EditorApiProvider, GhostSlot, QuickEditSlot, RightPanelSlot, SelectionActionsSlot, type EditorApi } from "./SelectionSlots";
 import { selectionStore } from "@/lib/editor/selectionStore";
 import { Canvas } from "./Canvas";
+import { ImportDialog } from "./ImportDialog";
 import { PropertiesPanel } from "./PropertiesPanel";
 const ExportDialog = dynamic(() => import("./ExportDialog").then((m) => m.ExportDialog), { ssr: false });
 import { Library } from "./Library";
@@ -168,6 +169,7 @@ export default function Editor() {
   const [zoom, setZoom] = useState(1);
   const [exportOpen, setExportOpen] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
   const [libSection, setLibSection] = useState<"mascots" | "agents" | undefined>(undefined);
   const [projectsOpen, setProjectsOpen] = useState(false);
   const [trash, setTrash] = useState<TrashItem[]>([]);
@@ -1506,7 +1508,7 @@ export default function Editor() {
     <TooltipProvider>
       <EditorApiProvider api={api}>
     <div className={`flex h-screen flex-col overflow-x-clip bg-[var(--bg-0)] text-[color:var(--fg-1)] ${mobile ? "" : "pr-[52px]"}`}>
-      <TopBar compact={mobile} projectName={activeProject.name} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} onAgent={home ? undefined : () => setChatOpen((v) => !v)} agentOpen={chatOpen} />
+      <TopBar compact={mobile} projectName={activeProject.name} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} onAgent={home ? undefined : () => setChatOpen((v) => !v)} agentOpen={chatOpen} onImport={() => setImportOpen(true)} />
       {home && <HomeScreen onDeleteMany={deleteProjects} key={homeTab} initialTab={homeTab} projects={visibleProjects} onOpen={(id) => { openProject(id); setSelection(null); setHome(false); }} onStart={startWith} onGuide={() => setGuideOpen(true)} onPricing={() => setPricingOpen(true)} onAdopt={adoptProject} />}
       {home && pickFor && (
         <div data-testid="pick-banner" dir="rtl" className="fixed inset-x-0 bottom-4 z-[65] mx-auto flex w-max max-w-[94vw] items-center gap-3 rounded-full border border-[color:var(--line-2)] bg-[var(--bg-3)] px-4 py-2 text-[length:var(--text-md)] text-[color:var(--fg-1)] shadow-[0_18px_50px_rgba(0,0,0,0.7)]">
@@ -1645,6 +1647,7 @@ export default function Editor() {
               setProjectsOpen(false);
             }}
             onNew={createProject}
+            onImport={() => setImportOpen(true)}
             onRename={renameProject}
             onDuplicate={duplicateProject}
             onDelete={deleteProject}
@@ -1812,6 +1815,16 @@ export default function Editor() {
           />
         )}
       </div>
+      {importOpen && (
+        <ImportDialog
+          onClose={() => setImportOpen(false)}
+          onImported={(name, dir, files) => {
+            setImportOpen(false);
+            flash(`${name} imported · ${files.length} files`);
+            void dir;
+          }}
+        />
+      )}
       {mobile ? (
         <MobileBar sheet={sheet} onSheet={(v) => setSheet(v)} saveState={saveState} dirty={dirty} onSave={saveProject} onPreview={() => setPreviewOpen(true)} onHome={() => requestHome("project")} />
       ) : (
