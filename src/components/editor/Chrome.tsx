@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { AgentStatusPill } from "./Transparency";
@@ -30,6 +31,15 @@ export function TopBar({
   onExport: () => void;
   onGuide?: () => void;
 }) {
+  /**
+   * A packaged window has real window controls and a browser tab does not, so the tooltip says which
+   * this is. Read after mount: branching on `typeof window` during render made the server and client
+   * disagree about these titles, which is a hydration error and shows up as a red badge.
+   */
+  const [hasWindowBridge, setHasWindowBridge] = useState(false);
+  useEffect(() => {
+    setHasWindowBridge(typeof (window as unknown as { forgeDesktop?: { window?: unknown } }).forgeDesktop?.window === "function");
+  }, []);
   return (
     <header className="flex flex-none flex-col border-b border-[color:var(--line-2)] bg-[var(--bg-1)]">
       {/* Title bar: this is a program someone installed, so it has a title bar and window controls. */}
@@ -47,7 +57,7 @@ export function TopBar({
               type="button"
               data-testid={`win-${id}`}
               aria-label={label}
-              title={`${label}${typeof window !== "undefined" && !(window as unknown as { forgeDesktop?: unknown }).forgeDesktop ? " (desktop build)" : ""}`}
+              title={hasWindowBridge ? label : `${label} (desktop build)`}
               onClick={() => {
                 const bridge = (window as unknown as { forgeDesktop?: { window?: (a: string) => void } }).forgeDesktop;
                 if (bridge?.window) bridge.window(id);
@@ -219,7 +229,6 @@ export function BottomBar({
   saveError,
   savedAt,
   onVersions,
-  hint,
 }: {
   device: Device;
   onDeviceChange: (device: Device) => void;
@@ -233,7 +242,6 @@ export function BottomBar({
   saveError?: string | null;
   savedAt?: number | null;
   onVersions: () => void;
-  hint?: React.ReactNode;
 }) {
   return (
     <footer className="flex h-11 flex-none items-center gap-3 border-t border-[color:var(--line-2)] bg-[var(--bg-1)] px-3">
@@ -277,7 +285,6 @@ export function BottomBar({
       </div>
 
       <div className="mx-auto flex min-w-0 items-center gap-3">
-        {hint && <span className="hidden max-w-[320px] min-[1500px]:flex">{hint}</span>}
       </div>
 
       <div className="flex flex-none items-center gap-2">

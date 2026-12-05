@@ -258,6 +258,8 @@ function Control({ spec, value, onChange }: { spec: FieldSpec; value: string; on
     }
     case "font": {
       const known = FONTS.some((font) => font.stack === value);
+      // A stack the list does not carry still has a name: show the family it starts with.
+      const family = (value.split(",")[0] ?? "").replace(/['"]/g, "").trim();
       return (
         <select
           aria-label={spec.label}
@@ -272,7 +274,7 @@ function Control({ spec, value, onChange }: { spec: FieldSpec; value: string; on
               {font.label}
             </option>
           ))}
-          {value && !known && <option value={value} className="bg-[var(--bg-2)]">Custom</option>}
+          {value && !known && family && <option value={value} className="bg-[var(--bg-2)]">{family}</option>}
         </select>
       );
     }

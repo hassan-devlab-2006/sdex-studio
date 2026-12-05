@@ -55,7 +55,7 @@ const SettingsScreen = dynamic(() => import("./Screens").then((m) => m.SettingsS
 const PricingScreen = dynamic(() => import("./Pricing").then((m) => m.PricingScreen), { ssr: false });
 import { PhoneGate, usePhoneGate } from "./PhoneGate";
 import { HomeScreen, type StartItem } from "./HomeScreen";
-import { FirstRunCoach, GuidePanel, NoticeGate, SettingsPanel } from "./Transparency";
+import { GuidePanel, NoticeGate, SettingsPanel } from "./Transparency";
 import { LiveAgentBadge } from "./LiveAgentBadge";
 import { CrewBar } from "./AgentCrew";
 import { AgentSync } from "./ApiConnect";
@@ -1332,7 +1332,6 @@ export default function Editor() {
           closePanels();
           setVersionsOpen(next);
         }}
-        hint={<FirstRunCoach inline />}
       />
       )}
 

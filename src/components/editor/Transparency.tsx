@@ -92,35 +92,6 @@ export function NoticeGate({ onGuide }: { onGuide: () => void }) {
   );
 }
 
-/** One small, dismissible hint shown right after the welcome. Docked in the bottom bar, never over the canvas. */
-export function FirstRunCoach({ inline = false }: { inline?: boolean } = {}) {
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const show = () => { try { if (!window.localStorage.getItem(coachKey())) setOpen(true); } catch { /* ignore */ } };
-    try { if (window.localStorage.getItem(noticeKey())) show(); } catch { /* ignore */ }
-    window.addEventListener("forge:welcome-done", show);
-    return () => window.removeEventListener("forge:welcome-done", show);
-  }, []);
-  if (!open) return null;
-  const close = () => { try { window.localStorage.setItem(coachKey(), "1"); } catch { /* ignore */ } setOpen(false); };
-  if (inline) {
-    return (
-      <span data-testid="first-run-coach" className="flex min-w-0 items-center gap-2 rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] bg-[#17171a] py-1 pl-2 pr-1">
-        <span className="truncate text-[length:var(--text-sm)] text-[color:var(--fg-3)]">
-          <b className="font-medium text-[color:var(--fg-2)]">Try a swap:</b> drag an element onto another in the other preview.
-        </span>
-        <button type="button" onClick={close} className="flex-none rounded-[var(--radius-sm)] px-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]">Got it</button>
-      </span>
-    );
-  }
-  return (
-    <div data-testid="first-run-coach-float" className="fixed bottom-3 left-1/2 z-40 flex w-max max-w-[94vw] -translate-x-1/2 items-center gap-3 rounded-full border border-[#2a2a33] bg-[var(--bg-3)] py-1.5 pl-4 pr-1.5 shadow-[0_10px_30px_rgba(0,0,0,.5)]">
-      <span className="text-[length:var(--text-sm)] text-[color:var(--fg-2)]"><b className="font-medium text-[color:var(--fg-1)]">Try a swap:</b> drag an element from the top preview onto one in the bottom preview. Click an element to edit its text.</span>
-      <button type="button" onClick={close} className="h-[26px] rounded-full bg-[var(--fg-1)] px-3.5 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-2)] hover:bg-white">Got it</button>
-    </div>
-  );
-}
-
 const SECTIONS = ["What SDEX Studio is", "Who it is for", "Agents and models", "Real vs simulated", "How it works"] as const;
 
 export function GuidePanel({ onClose }: { onClose: () => void }) {
