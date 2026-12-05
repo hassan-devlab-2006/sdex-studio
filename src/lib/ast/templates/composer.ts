@@ -84,7 +84,11 @@ type Theme = { bg: string; side: string; raised: string; text: string; sec: stri
 
 function wt(c: string, size: number, color: string, extra: Styles = {}, name?: string) {
   const pill = ("paddingX" in extra || "paddingY" in extra) && !("flex" in extra) && !("alignSelf" in extra);
-  return t(c, { fontSize: `${size}px`, color, lineHeight: "1.45", fontFamily: SANS, ...(pill ? { alignSelf: "center", height: "28px", lineHeight: `${parseInt(String((extra as Record<string, unknown>).height ?? "28"))}px`, paddingTop: "0px", paddingBottom: "0px", textAlign: "center", whiteSpace: "nowrap" } : {}), ...(pill ? Object.fromEntries(Object.entries(extra).filter(([k]) => k !== "paddingY")) : extra) }, name ?? (c.slice(0, 22) || "Text"));
+  // A pill is one line in a 28px box, so it can only fix that height when nothing is added above
+  // or below the line. With vertical padding of its own the box is left to the content: a fixed
+  // height plus padding is how a label ends up painted outside its own box.
+  const ownVPad = "paddingTop" in extra || "paddingBottom" in extra;
+  return t(c, { fontSize: `${size}px`, color, lineHeight: "1.45", fontFamily: SANS, ...(pill && !ownVPad ? { alignSelf: "center", height: "28px", lineHeight: `${parseInt(String((extra as Record<string, unknown>).height ?? "28"))}px`, paddingTop: "0px", paddingBottom: "0px", textAlign: "center", whiteSpace: "nowrap" } : {}), ...(pill ? Object.fromEntries(Object.entries(extra).filter(([k]) => k !== "paddingY")) : extra) }, name ?? (c.slice(0, 22) || "Text"));
 }
 function mono(c: string, size: number, color: string, extra: Styles = {}) {
   return t(c.replace(/ /g, "\u00a0"), { fontSize: `${size}px`, color, fontFamily: MONO, lineHeight: "1.6", whiteSpace: "pre", ...extra }, c.trim().slice(0, 18) || "Code line");
@@ -128,10 +132,10 @@ function claudeSidebar(th: Theme, active: string) {
     sideRow(th, "Chats", { act: { go: "list" }, icon: "message" }),
     sideRow(th, "Projects", { act: { go: "projects" }, icon: "folder" }),
     sideRow(th, "Artifacts", { act: { go: "artifacts" }, icon: "layout" }),
-    wt("Products", 11.5, th.mute, { paddingTop: "12px", paddingX: "9px", paddingBottom: "4px", fontWeight: "500" }),
+    wt("Products", 11.5, th.mute, { paddingX: "9px", fontWeight: "500" }),
     sideRow(th, "Code", { act: { go: "code" }, icon: "terminal" }),
     sideRow(th, "Design", { act: { go: "design" }, icon: "pen" }),
-    wt("Recents", 11.5, th.mute, { paddingTop: "12px", paddingX: "9px", paddingBottom: "4px", fontWeight: "500" }),
+    wt("Recents", 11.5, th.mute, { paddingX: "9px", fontWeight: "500" }),
     ...recents.map((r, i) => sideRow(th, r, { active: r === active, act: { go: "chat", set: `rc=${i}` } })),
     A(n("Stack", "Account menu", { marginTop: "auto", gap: "4px" }, [
       A(n("Stack", "Menu", { gap: "1px", padding: "6px", borderRadius: "10px", background: th.raised, borderWidth: "1px", borderColor: th.line }, ["Settings", "Language", "Get help", "Log out"].map((l) => A(wt(l, 12.5, th.sec, { paddingY: "7px", paddingX: "9px", borderRadius: "6px" }), { set: "acct=" }))), { showIf: "acct" }),
@@ -412,7 +416,7 @@ function devinWeb(): ForgeNode {
     n("Row", "App window", { ...AUTO, width: "100%", maxWidth: "1150px", marginTop: "56px", height: "470px", borderRadius: "14px 14px 0 0", borderWidth: "1px", borderColor: line, overflow: "hidden", alignItems: "stretch", boxShadow: "0 20px 60px rgba(0,0,0,0.08)" }, [
       n("Stack", "Rail", { width: "46px", flex: "none", paddingY: "34px", alignItems: "center", gap: "12px", borderRightWidth: "1px", borderColor: line }, [ic("home", 15, mute), n("Box", "active", { width: "28px", height: "28px", borderRadius: "7px", background: "#ececf0", display: "flex", alignItems: "center", justifyContent: "center" }, [ic("terminal", 14, ink)]), ic("settings", 15, mute), ic("clock", 15, mute), ic("search", 15, mute)]),
       n("Stack", "Bots", { width: "230px", flex: "none", padding: "14px 8px", gap: "2px", borderRightWidth: "1px", borderColor: line }, [
-        wt("Bots   +", 12.5, ink, { paddingX: "10px", paddingBottom: "6px", fontWeight: "500" }),
+        wt("Bots   +", 12.5, ink, { paddingX: "10px", fontWeight: "500" }),
         bot("Big Boss", "Everything you asked for, the Dropd…", false, "#9aa3b2"), bot("Security Reviewer", "Added to the PR. Admins can require…", true, "#3b5bdb"), bot("Design Engineer", "The Dropdown bug is fixed: Add Su…", false, "#e8590c"),
         wt("Needs you  2", 11.5, mute, { padding: "14px 10px 4px" }),
         wt("Pull requests  2", 11.5, mute, { padding: "6px 10px" }), wt("⑂ Add enterprise SSO", 12, ink, { padding: "4px 10px" }), wt("⑂ Migrate billing to Stripe", 12, ink, { padding: "4px 10px" }),
