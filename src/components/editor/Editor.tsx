@@ -274,20 +274,39 @@ export default function Editor() {
     return () => clearTimeout(idle);
   }, [activeProject]);
   const selectedProject = projects.find((p) => p.id === selection?.projectId) ?? null;
+  /**
+   * One id-to-node index per tree. Looking each selected block up by walking the tree cost a
+   * twenty-block selection fifty thousand node visits on a 2,500-node document, on every click.
+   */
+  const nodeIndex = useMemo(() => {
+    const map = new Map<string, ForgeNode>();
+    if (selectedProject) {
+      const walk = (node: ForgeNode) => {
+        map.set(node.id, node);
+        for (const child of node.children) walk(child);
+      };
+      walk(selectedProject.ast);
+    }
+    return map;
+  }, [selectedProject]);
   const selectedNode = useMemo(
-    () => (selectedProject && selection ? findNode(selectedProject.ast, selection.nodeId) : null),
-    [selectedProject, selection],
+    () => (selection ? nodeIndex.get(selection.nodeId) ?? null : null),
+    [nodeIndex, selection],
   );
   /** Every selected block, primary first: the properties panel shows their shared values. */
   const selectionNodes = useMemo(() => {
-    if (!selectedProject || !selection) return [];
+    if (!selection) return [];
     const out: ForgeNode[] = [];
+    const seen = new Set<string>();
     for (const id of [selection.nodeId, ...multi]) {
-      const found = findNode(selectedProject.ast, id);
-      if (found && !out.some((node) => node.id === found.id)) out.push(found);
+      const found = nodeIndex.get(id);
+      if (found && !seen.has(found.id)) {
+        seen.add(found.id);
+        out.push(found);
+      }
     }
     return out;
-  }, [selectedProject, selection, multi]);
+  }, [nodeIndex, selection, multi]);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(projectsKey());

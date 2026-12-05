@@ -1,0 +1,55 @@
+/** Where the time goes on a shift-click in the layer tree of a 2,500-node document. */
+import pptr from "puppeteer-core";
+import crypto from "node:crypto";
+import { openEditor } from "./open_editor.mjs";
+const sl = (ms) => new Promise((r) => setTimeout(r, ms));
+const BASE = process.argv[2] || "https://sdex-studio.vercel.app";
+const created = await fetch(`${BASE}/api/v1/projects`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Prof" }) }).then((r) => r.json());
+const pid = created.id, key = created.key;
+const b = await pptr.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const p = await b.newPage();
+await p.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
+if (!(await openEditor(p, BASE))) { console.log("NOEDITOR"); await b.close(); process.exit(1); }
+await sl(2500);
+await p.click('[data-testid="save-btn"]');
+await sl(2500);
+const session = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.endsWith(".session")).map((k) => localStorage.getItem(k)).find((v) => /^c_/.test(v || "")) || null);
+await p.evaluate(async ({ s, pid, key }) => fetch("/api/v1/sync/claim", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ session: s, projectId: pid, key }) }), { s: session, pid, key });
+const rec = await fetch(`${BASE}/api/v1/sync?project=${pid}`, { headers: { authorization: `Bearer ${key}` } }).then((r) => r.json());
+const activeId = rec.session.ui?.activeProjectId ?? rec.session.projects[0].id;
+const target = rec.session.projects.find((x) => x.id === activeId) ?? rec.session.projects[0];
+let n = 0;
+const newId = () => `n${(n++).toString(36)}${crypto.randomBytes(3).toString("hex")}`;
+const clone = (node) => ({ ...node, id: newId(), children: (node.children ?? []).map(clone) });
+const root = clone(target.ast);
+root.children = [];
+for (let i = 0; i < 4; i++) for (const child of target.ast.children) root.children.push(clone(child));
+await fetch(`${BASE}/api/mcp`, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "session_write", arguments: { projectId: pid, projectKey: key, sessionProjectId: target.id, ast: root, rev: rec.session.rev } } }) });
+await sl(9000);
+await p.evaluate(() => { const btn = [...document.querySelectorAll("button")].find((e) => /^layers$/i.test((e.innerText || "").trim())); if (btn) btn.click(); });
+await sl(1500);
+const rows = await p.evaluate(() => [...document.querySelectorAll("[data-layer-id]")].slice(0, 8).map((e) => { const r = e.getBoundingClientRect(); return { x: r.left + Math.min(60, r.width / 2), y: r.top + r.height / 2 }; }));
+await p.mouse.click(rows[0].x, rows[0].y);
+const client = await p.target().createCDPSession();
+await client.send("Profiler.enable");
+await client.send("Profiler.setSamplingInterval", { interval: 100 });
+await client.send("Profiler.start");
+await p.keyboard.down("Shift");
+for (const r of rows.slice(1)) await p.mouse.click(r.x, r.y);
+await p.keyboard.up("Shift");
+await sl(300);
+const { profile } = await client.send("Profiler.stop");
+const byId = new Map(profile.nodes.map((nd) => [nd.id, nd]));
+const self = new Map();
+const dt = profile.timeDeltas;
+const counts = new Map();
+profile.samples.forEach((id, i) => counts.set(id, (counts.get(id) ?? 0) + (dt[i] ?? 0)));
+for (const [id, t] of counts) {
+  const nd = byId.get(id);
+  if (!nd) continue;
+  const name = `${nd.callFrame.functionName || "(anon)"} ${nd.callFrame.url.split("/").pop()}:${nd.callFrame.lineNumber}`;
+  self.set(name, (self.get(name) ?? 0) + t);
+}
+const top = [...self.entries()].sort((a, b2) => b2[1] - a[1]).slice(0, 14).map(([k, v]) => `${(v / 1000).toFixed(1)}ms  ${k}`);
+console.log(JSON.stringify({ rows: rows.length, top }, null, 2));
+await b.close();
