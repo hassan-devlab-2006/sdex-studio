@@ -720,7 +720,7 @@ export default function Editor() {
         setSelection({ projectId: targetProject.id, nodeId: intoTarget.node.id });
         setActiveProjectId(targetProject.id);
         dragStore.end();
-        flash(`${sn.name} swapped with ${targetNode.name}. ${reportLine(intoTarget.report)}`);
+        flash(`Swapped ${sn.name} with ${targetNode.name}. ${reportLine(intoTarget.report)}`);
         return;
       }
     }
@@ -1411,6 +1411,9 @@ export default function Editor() {
             setSelection(ids.length ? { projectId, nodeId: ids[0] } : null);
           }}
           onFrameDrop={dropOnFrame}
+          onRenameProject={renameProject}
+          onDuplicateProject={duplicateProject}
+          onDeleteProject={deleteProject}
           compact={mobile}
           onInsertChar={insertLibraryNode}
           onApplyCharacter={(patch, label) => { const sel = selection && selection.projectId === activeProjectId ? selection.nodeId : null; applyCharacterPatch(activeProjectId, sel, patch, label); }}

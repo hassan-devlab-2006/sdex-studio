@@ -169,6 +169,17 @@ function ProjectPicker({ currentId, currentName, projects, onProject, onPlatform
   );
 }
 
+/** The screen a project opens on: the name the caption shows under the project. */
+function pageNameOf(ast: ForgeNode): string {
+  const views = new Set<string>();
+  const walk = (node: ForgeNode) => {
+    if (node.props.view) String(node.props.view).split("|").forEach((v) => v && views.add(v));
+    node.children.forEach(walk);
+  };
+  walk(ast);
+  return String(ast.props.view0 ?? "") || [...views][0] || "Home";
+}
+
 const DEVICE_WIDTH: Record<Device, string> = {
   desktop: "1200px",
   tablet: "760px",
@@ -199,6 +210,9 @@ export function Canvas({
   selectionActions,
   onScaleChange,
   onMarqueeSelect,
+  onRenameProject,
+  onDuplicateProject,
+  onDeleteProject,
 }: {
   onScaleChange?: (scale: number) => void;
   onMarqueeSelect: (projectId: string, ids: string[]) => void;
@@ -223,13 +237,21 @@ export function Canvas({
   onZoomChange: (zoom: number) => void;
   handlersFor: (projectId: string) => PreviewHandlers;
   onFrameDrop: (projectId: string, dataTransfer: DataTransfer) => void;
+  onRenameProject: (id: string, name: string) => void;
+  onDuplicateProject: (id: string) => void;
+  onDeleteProject: (id: string) => void;
 }) {
   const [live, setLive] = useState(false);
+  /** Which preview's project menu is open, and the name being typed into it. */
+  const [menuFor, setMenuFor] = useState<string | null>(null);
+  const [renameDraft, setRenameDraft] = useState<string | null>(null);
   /**
    * A drag is drawn here, not in the editor: the canvas and the block under the pointer subscribe to
    * the drag store, so a pointer move over the canvas never re-renders the shell around it.
    */
   const dragging = useSyncExternalStore(dragStore.subscribe, isDragging, isDragging);
+  /** Which project the block in flight came from, so the other preview can offer itself. */
+  const dragSourceId = useSyncExternalStore(dragStore.subscribe, () => dragStore.get().drag?.projectId ?? null, () => null);
   const dropTarget = useSyncExternalStore(dragStore.subscribe, readDropTarget, readDropTarget);
   /**
    * The insertion line is moved by writing its position straight to the element, not through state:
@@ -371,31 +393,81 @@ export function Canvas({
         </div>
       </div>
 
-      <div className={`relative flex min-h-0 flex-1 flex-col gap-4 overflow-hidden px-4 pt-3 ${compact ? "pb-32" : "pb-3"}`} onClick={() => onSelectProject(activeProjectId)}>
+      {/* Two previews is the working set: they split the height. More than two scroll, because three
+          squeezed previews are not readable. */}
+      <div className={`relative flex min-h-0 flex-1 flex-col gap-4 px-4 pt-3 ${compact ? "pb-32" : "pb-3"} ${projects.length > 2 ? "overflow-y-auto" : "overflow-hidden"}`} onClick={() => onSelectProject(activeProjectId)}>
         {projects.map((project, index) => {
           const active = project.id === activeProjectId;
           return (
-            <div key={project.id} className="flex min-h-0 flex-1 flex-col">
-              <div className="flex flex-none items-end gap-1">
+            <div
+              key={project.id}
+              className="relative flex min-h-0 flex-1 flex-col"
+              style={projects.length > 2 ? { height: "calc((100% - 16px) / 2)", flex: "none" } : undefined}
+            >
+              <div className="flex h-[32px] flex-none items-center gap-2 px-0.5" data-caption={project.id}>
+                {/* The marker and the weight of the name say which preview is being edited. */}
+                <span aria-hidden className={`h-[6px] w-[6px] flex-none rounded-full ${active ? "bg-[var(--accent)]" : "bg-[var(--fg-3)]/50"}`} />
                 <button
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    onSelectProject(project.id);
-                  }}
-                  className={`flex h-[30px] items-center gap-2 rounded-t-[7px] border border-b-0 px-2.5 text-[length:var(--text-sm)] ${
-                    active
-                      ? "border-[color:var(--line-1)] bg-[var(--bg-3)] text-[color:var(--fg-2)]"
-                      : "border-transparent bg-transparent text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"
-                  }`}
+                  type="button"
+                  onClick={(event) => { event.stopPropagation(); onSelectProject(project.id); }}
+                  title={active ? `${project.name}: the preview you are editing` : `${project.name}: click to edit this one`}
+                  className={`max-w-[240px] truncate text-[length:var(--text-md)] ${active ? "font-semibold text-[color:var(--fg-1)]" : "font-medium text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"}`}
                 >
-                  <span className={`h-[5px] w-[5px] rounded-full ${active ? "bg-[var(--fg-2)]" : "bg-[var(--fg-3)]"}`} />
                   {project.name}
                 </button>
-                <button type="button" data-testid="try-toggle" title="Try: clicks inside the preview work like the real site (nothing is selected). Switch off to select and edit parts. Different from Preview, which opens the template full screen."
-                  onClick={(e) => { e.stopPropagation(); onSelectProject(project.id); setLive((v) => !v); }}
-                  className={`mb-1 ml-1 h-[22px] whitespace-nowrap rounded-[var(--radius-sm)] border px-2 text-[length:var(--text-xs)] ${live ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-0)]" : "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-1)] hover:border-[color:var(--fg-1)]"}`}>{live ? "Try: on" : "Try"}</button>
+                <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">/</span>
+                <span className="truncate text-[length:var(--text-sm)] text-[color:var(--fg-3)]" title="The page this preview opens on">
+                  {pageNameOf(project.ast)}
+                </span>
+                <span className={`ml-1 rounded-full border px-1.5 py-[1px] text-[length:var(--text-xs)] ${active ? "border-[color:var(--accent)]/50 text-[color:var(--accent)]" : "border-[color:var(--line-2)] text-[color:var(--fg-3)]"}`}>
+                  {active ? "Editing" : "Drop target"}
+                </span>
+                <div className="ml-auto flex items-center gap-1">
+                  <button type="button" data-testid="try-toggle" title="Try: clicks inside the preview work like the real site (nothing is selected). Switch off to select and edit parts. Different from Preview, which opens the template full screen."
+                    onClick={(e) => { e.stopPropagation(); onSelectProject(project.id); setLive((v) => !v); }}
+                    className={`h-[22px] whitespace-nowrap rounded-[var(--radius-sm)] border px-2 text-[length:var(--text-xs)] ${live ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-0)]" : "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-1)] hover:border-[color:var(--fg-1)]"}`}>{live ? "Try: on" : "Try"}</button>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      data-testid={`project-menu-${project.id}`}
+                      aria-label={`${project.name} menu`}
+                      aria-expanded={menuFor === project.id}
+                      onClick={(e) => { e.stopPropagation(); setMenuFor((cur) => (cur === project.id ? null : project.id)); setRenameDraft(null); }}
+                      className="flex h-[22px] w-[24px] items-center justify-center rounded-[var(--radius-sm)] border border-transparent text-[color:var(--fg-3)] hover:border-[color:var(--line-2)] hover:text-[color:var(--fg-1)]"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden><circle cx="5" cy="12" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle cx="19" cy="12" r="1.7" /></svg>
+                    </button>
+                    {menuFor === project.id && (
+                      <div className="absolute right-0 top-[26px] z-[80] w-[184px] rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-2)] p-1 shadow-[0_16px_40px_rgba(0,0,0,0.6)]" onClick={(e) => e.stopPropagation()}>
+                        {renameDraft === null ? (
+                          <button type="button" onClick={() => { setRenameDraft(project.name); onSelectProject(project.id); }} className="flex h-[28px] w-full items-center rounded-[var(--radius-sm)] px-2 text-start text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-3)] hover:text-[color:var(--fg-1)]">Rename project</button>
+                        ) : (
+                          <input
+                            autoFocus
+                            value={renameDraft}
+                            aria-label="Project name"
+                            onChange={(e) => setRenameDraft(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") { const name = renameDraft.trim(); if (name) onRenameProject(project.id, name); setRenameDraft(null); setMenuFor(null); }
+                              if (e.key === "Escape") { setRenameDraft(null); }
+                            }}
+                            onBlur={() => { const name = renameDraft.trim(); if (name && name !== project.name) onRenameProject(project.id, name); setRenameDraft(null); }}
+                            className="mb-1 h-[26px] w-full rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none"
+                          />
+                        )}
+                        <button type="button" onClick={() => { onDuplicateProject(project.id); setMenuFor(null); }} className="flex h-[28px] w-full items-center rounded-[var(--radius-sm)] px-2 text-start text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-3)] hover:text-[color:var(--fg-1)]">Duplicate</button>
+                        <button type="button" disabled={projects.length < 2} onClick={() => { onDeleteProject(project.id); setMenuFor(null); }} className="flex h-[28px] w-full items-center rounded-[var(--radius-sm)] px-2 text-start text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-3)] hover:text-[color:var(--fg-1)] disabled:opacity-40">Move to Trash</button>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
 
+              {dragging && dragSourceId !== project.id && (
+                <span data-testid="drop-here" className="pointer-events-none absolute right-2 top-1 z-[60] rounded-full border border-[var(--accent)] bg-[var(--bg-2)] px-2 py-[2px] text-[length:var(--text-xs)] text-[color:var(--accent)]">
+                  Drop here
+                </span>
+              )}
               <div
                 onDragOver={(event) => {
                   event.preventDefault();
@@ -416,8 +488,12 @@ export function Canvas({
                   event.stopPropagation();
                   event.preventDefault();
                 }}
-                className={`min-h-0 flex-1 overflow-auto rounded-[0_9px_9px_9px] border bg-[var(--bg-2)] shadow-[0_18px_50px_rgba(0,0,0,0.55)] ${
-                  active ? "border-[var(--border)]" : "border-[color:var(--line-1)]"
+                className={`min-h-0 flex-1 overflow-auto rounded-[0_9px_9px_9px] border bg-[var(--bg-2)] ${
+                  dragging && dragSourceId !== project.id
+                    ? "border-[var(--accent)] shadow-[0_0_0_1px_var(--accent),0_18px_50px_rgba(0,0,0,0.55)]"
+                    : active
+                      ? "border-[var(--border)] shadow-[0_18px_50px_rgba(0,0,0,0.55)]"
+                      : "border-dashed border-[color:var(--line-2)] shadow-[0_18px_50px_rgba(0,0,0,0.55)]"
                 }`}
               >
                 {marquee && (
