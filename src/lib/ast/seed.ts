@@ -97,23 +97,6 @@ function statCard(label: string, value: string, delta: string) {
   );
 }
 
-function chartBars() {
-  const heights = ["30px", "46px", "38px", "58px", "51px", "68px", "61px", "82px"];
-  return node(
-    "Row",
-    "Bars",
-    { alignItems: "end", gap: "5px", height: "88px", marginTop: "6px" },
-    heights.map((h, i) =>
-      node("Box", `Bar ${i + 1}`, {
-        flex: "1",
-        height: h,
-        background: i === heights.length - 1 ? "#d9d9e1" : "#24242c",
-        borderRadius: "3px 3px 0px 0px",
-      }),
-    ),
-  );
-}
-
 function tableRow(cells: string[], head = false) {
   return node(
     "Row",
@@ -204,11 +187,7 @@ function dashboardProject(): ForgeProject {
                   text("Revenue overview", { fontSize: "10px", fontWeight: "550", color: "#dedee5" }, "Chart title"),
                   node("Badge", "Range", { fontSize: "8px", color: "#8a8a95", paddingX: "6px", paddingY: "2px" }, [], { text: "Last 30 days" }),
                 ]),
-                chartBars(),
-                node("Row", "Axis", { justifyContent: "between", marginTop: "4px" }, [
-                  text("Nov 1", { fontSize: "7.5px", color: "#4f4f59" }, "Axis start"),
-                  text("Nov 29", { fontSize: "7.5px", color: "#4f4f59" }, "Axis end"),
-                ]),
+                text("No data yet", { fontSize: "9px", color: "#6b6b76", paddingY: "34px", textAlign: "center" }, "Empty state"),
               ],
             ),
           ]),
@@ -218,9 +197,7 @@ function dashboardProject(): ForgeProject {
             { marginTop: "2px", padding: "6px 11px 4px", gap: "0px", borderRadius: "8px", background: "#0d0d11", borderColor: "#1c1c23" },
             [
               tableRow(["Order", "Customer", "Status", "Total"], true),
-              tableRow(["—", "Customer", "Paid", "—"]),
-              tableRow(["—", "Customer", "Paid", "—"]),
-              tableRow(["—", "Customer", "Pending", "—"]),
+              text("No orders yet", { fontSize: "9px", color: "#6b6b76", paddingY: "10px" }, "Empty state"),
             ],
           ),
         ]),
