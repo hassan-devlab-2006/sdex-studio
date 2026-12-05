@@ -236,6 +236,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
         if (controller.signal.aborted) break;
         const calls: { id: string; name: string; input: unknown }[] = [];
         let streamError: string | null = null;
+        const landed = new Map<string, ReturnType<typeof runWrite>>();
         // A free tier that blinks is not the end of a run: back off, keep what is already applied,
         // and ask the same step again. Everything the model planned stays in the wire.
         for (let attempt = 0; ; attempt++) {
@@ -258,7 +259,16 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
             signal: controller.signal,
           },
               (event) => {
-                if (event.type === "tool-start") calls.push({ id: event.call.id, name: event.call.name, input: event.call.input });
+                if (event.type === "tool-start") {
+                  calls.push({ id: event.call.id, name: event.call.name, input: event.call.input });
+                  // The centre pane is the point: a write lands on the canvas the moment its call
+                  // arrives, not when the turn ends. The outcome is kept so the loop below answers
+                  // the model with what actually happened instead of writing a second time.
+                  if (WRITE_TOOLS.some((t) => t.name === event.call.name)) {
+                    const early = runWrite(event.call.name, (event.call.input ?? {}) as Record<string, unknown>, contextRef.current());
+                    landed.set(event.call.id, early);
+                  }
+                }
                 if (event.type === "error") streamError = event.message;
                 onEvent(event);
               },
@@ -304,7 +314,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
           }
           // A write goes through the editor's commit, so it is one undo step and the tree the next
           // call reads is the tree the last one wrote.
-          const outcome = WRITE_TOOLS.some((t) => t.name === call.name) ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx);
+          const outcome = landed.get(call.id) ?? (WRITE_TOOLS.some((t) => t.name === call.name) ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx));
           if (outcome.ok) log.push({ type: "tool.result", callId: call.id, result: outcome.result });
           else log.push({ type: "tool.failed", callId: call.id, error: outcome.error });
           patchTool(reply.id, call.id, (c) => ({
