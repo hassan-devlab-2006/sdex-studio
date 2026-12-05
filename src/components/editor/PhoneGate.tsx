@@ -23,11 +23,11 @@ const PLAY = [{ id: "plush-kit", x: 54, y: 170, s: 58 }, { id: "plush-sprout", x
 
 export function BrandCard({ height = 300 }: { height?: number }) {
   return (
-    <div className="relative mx-auto w-full max-w-[380px] overflow-hidden rounded-[24px] border border-[#23232b] bg-[#19191d]" style={{ boxShadow: "0 0 0 1px rgba(94,234,212,.06), 0 30px 80px rgba(99,102,241,.18)" }} data-testid="gate-card">
+    <div className="relative mx-auto w-full max-w-[380px] overflow-hidden rounded-[24px] border border-[#23232b] bg-[var(--bg-panel)]" style={{ boxShadow: "0 0 0 1px rgba(94,234,212,.06), 0 30px 80px rgba(99,102,241,.18)" }} data-testid="gate-card">
         <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(60% 55% at 22% 18%, rgba(94,234,212,.20), transparent 70%), radial-gradient(60% 55% at 82% 80%, rgba(139,124,255,.24), transparent 70%)" }} />
-        <div aria-hidden className="absolute inset-0 opacity-[.07]" style={{ backgroundImage: "radial-gradient(#fff 1px, transparent 1px)", backgroundSize: "18px 18px" }} />
+        <div aria-hidden className="absolute inset-0 opacity-[.07]" style={{ backgroundImage: "radial-gradient(var(--text-primary) 1px, transparent 1px)", backgroundSize: "18px 18px" }} />
         <div className="relative" style={{ height }} data-testid="logo-scene">
-          <div className="absolute left-1/2 top-[62px] -translate-x-1/2 rounded-[18px] border border-[#2c2c36] bg-[#19191d] px-5 pb-3 pt-4" style={{ boxShadow: "0 10px 30px rgba(0,0,0,.5)" }}>
+          <div className="absolute left-1/2 top-[62px] -translate-x-1/2 rounded-[18px] border border-[var(--bg-hover)] bg-[var(--bg-panel)] px-5 pb-3 pt-4" style={{ boxShadow: "0 10px 30px rgba(0,0,0,.5)" }}>
             <Logo size={44} />
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -36,17 +36,17 @@ export function BrandCard({ height = 300 }: { height?: number }) {
             <div key={m.id}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/mascots/${m.id}.png`} alt="" draggable={false} className="forge-keep absolute object-contain" style={{ left: `${m.x}%`, top: m.y, width: m.s, height: m.s, transform: i === 1 ? "scaleX(-1)" : undefined }} />
-              <span className="absolute rounded-full border border-[#2c2c36] bg-[#222228] px-2 py-[1px] text-[9px] text-[#c9c9d2]" style={{ left: `${m.x + (i === 0 ? 4 : 6)}%`, top: m.y - 18 }}>{m.bubble}</span>
+              <span className="absolute rounded-full border border-[var(--bg-hover)] bg-[var(--bg-raised)] px-2 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-2)]" style={{ left: `${m.x + (i === 0 ? 4 : 6)}%`, top: m.y - 18 }}>{m.bubble}</span>
             </div>
           ))}
           {PLAY.map((m) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={m.id} src={`/mascots/${m.id}.png`} alt="" draggable={false} className="forge-keep absolute object-contain" style={{ left: `${m.x}%`, top: m.y, width: m.s, height: m.s }} />
           ))}
-          <span aria-hidden className="absolute h-[12px] w-[12px] rounded-full" style={{ left: "66%", top: 226, background: "linear-gradient(135deg,#5eead4,#8b7cff)" }} />
-          <span aria-hidden className="absolute text-[12px] text-[#9ff3e4]" style={{ left: "58%", top: 160 }}>✦</span>
-          <span aria-hidden className="absolute text-[12px] text-[#a99bff]" style={{ left: "88%", top: 150 }}>✦</span>
-          <span aria-hidden className="absolute text-[11px] text-[#9ff3e4]" style={{ left: "12%", top: 40 }}>✦</span>
+          <span aria-hidden className="absolute h-[12px] w-[12px] rounded-full" style={{ left: "66%", top: 226, background: "var(--text-muted)" }} />
+          <span aria-hidden className="absolute text-[length:var(--text-sm)] text-[var(--text-muted)]" style={{ left: "58%", top: 160 }}>✦</span>
+          <span aria-hidden className="absolute text-[length:var(--text-sm)] text-[#a99bff]" style={{ left: "88%", top: 150 }}>✦</span>
+          <span aria-hidden className="absolute text-[length:var(--text-sm)] text-[var(--text-muted)]" style={{ left: "12%", top: 40 }}>✦</span>
         </div>
       </div>
   );
@@ -54,12 +54,12 @@ export function BrandCard({ height = 300 }: { height?: number }) {
 
 export function PhoneGate({ onPricing, onContinue }: { onPricing: () => void; onContinue: () => void }) {
   return (
-    <div role="dialog" aria-label="Best on a computer" data-testid="phone-gate" className="fixed inset-0 z-[120] flex flex-col overflow-y-auto bg-[#141415] px-5 pb-8 pt-6 text-[#f2f2f4]">
+    <div role="dialog" aria-label="Best on a computer" data-testid="phone-gate" className="fixed inset-0 z-[120] flex flex-col overflow-y-auto bg-[var(--bg-0)] px-5 pb-8 pt-6 text-[color:var(--fg-1)]">
       <BrandCard />
       <div className="mx-auto mt-7 flex w-full max-w-[380px] flex-1 flex-col text-center">
-        <p className="mx-auto max-w-[320px] text-[11.5px] leading-relaxed text-[#8e8e9a]">Build web interfaces visually, drop in 3D characters, and export real React code. Best on a computer.</p>
+        <p className="mx-auto max-w-[320px] text-[length:var(--text-sm)] leading-relaxed text-[color:var(--fg-3)]">Build web interfaces visually, drop in 3D characters, and export real React code. Best on a computer.</p>
         <div className="mt-auto flex w-full flex-col gap-2.5 pt-7">
-          <button type="button" onClick={onContinue} className="h-[48px] rounded-[12px] text-[15px] font-semibold text-[#142228]" style={{ background: "linear-gradient(135deg,#5eead4,#8b7cff)" }}>Continue anyway</button>
+          <button type="button" onClick={onContinue} className="h-[48px] rounded-[var(--radius-lg)] text-[length:var(--text-xl)] font-semibold text-[#142228]" style={{ background: "var(--text-muted)" }}>Continue anyway</button>
         </div>
       </div>
     </div>

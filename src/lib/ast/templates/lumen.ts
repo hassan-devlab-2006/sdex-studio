@@ -58,7 +58,7 @@ function sidebar(active: string) {
       wt("Resets in 11 days", 11, C.sideText),
     ]),
     n("Row", "Account", { gap: "10px", alignItems: "center", padding: "12px 8px 2px 8px", borderTopWidth: "1px", borderColor: C.sideLine, marginTop: "10px" }, [
-      avatar("AM", "#6366f1", 32), n("Stack", "Who", { flex: "1", gap: "0px" }, [wt("Alex Morgan", 12.5, "#fff", { fontWeight: "600" }), wt("Owner", 11, C.sideText)]), ic("more-horizontal", 15, C.sideText),
+      avatar("Y", "#6366f1", 32), n("Stack", "Who", { flex: "1", gap: "0px" }, [wt("Your account", 12.5, "#fff", { fontWeight: "600" }), wt("Owner", 11, C.sideText)]), ic("more-horizontal", 15, C.sideText),
     ]),
   ]);
 }
@@ -95,8 +95,8 @@ const tabs = (items: string[], active: number, go: string) => n("Row", "Tabs", {
 
 function overview() {
   return screen("overview", [
-    header("Good morning, Alex", "Here is how Northwind is doing this month.", "overview", "New report", "reports"),
-    n("Row", "Stats", { gap: "16px" }, [stat("Revenue", "$48,290", "12.4%", true, "dollar"), stat("Active users", "12,840", "8.1%", true, "users"), stat("Conversion", "4.62%", "0.6%", false, "target"), stat("Avg. session", "6m 24s", "3.2%", true, "clock")]),
+    header("Good morning", "Here is how Northwind is doing this month.", "overview", "New report", "reports"),
+    n("Row", "Stats", { gap: "16px" }, [stat("Revenue", "—", "—", true, "dollar"), stat("Active users", "—", "—", true, "users"), stat("Conversion", "—", "—", false, "target"), stat("Avg. session", "—", "—", true, "clock")]),
     n("Row", "Charts", { gap: "16px", alignItems: "stretch" }, [
       card("Revenue overview", [cardHead("Revenue overview", "Monthly recurring revenue, last 12 months", ghost("Last 12 months", "analytics")), bars([22, 26, 24, 31, 35, 33, 39, 42, 40, 46, 52, 58], ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])], { flex: "2" }),
       card("AI insights", [
@@ -107,10 +107,10 @@ function overview() {
     ]),
     card("Top accounts", [cardHead("Top accounts", "Ranked by monthly recurring revenue", ghost("View all", "customers")),
       table(["Account", "Plan", "MRR", "Usage", "Status"], [
-        [who("Acme Robotics", "ops@acme.example", "#6366f1"), badge("Enterprise", C.acc, C.accSoft), "$4,200", "91%", badge("Healthy", C.up, C.upSoft)],
-        [who("Globex Labs", "team@globex.example", "#0f766e"), badge("Growth", C.warn, C.warnSoft), "$2,150", "64%", badge("Healthy", C.up, C.upSoft)],
-        [who("Initech", "it@initech.example", "#b45309"), badge("Growth", C.warn, C.warnSoft), "$1,980", "38%", badge("At risk", C.down, C.downSoft)],
-        [who("Umbrella Health", "data@umbrella.example", "#be185d"), badge("Enterprise", C.acc, C.accSoft), "$3,740", "82%", badge("Healthy", C.up, C.upSoft)],
+        [who("Customer", "name@example.com", "#6366f1"), badge("Enterprise", C.acc, C.accSoft), "—", "91%", badge("Healthy", C.up, C.upSoft)],
+        [who("Customer", "name@example.com", "#0f766e"), badge("Growth", C.warn, C.warnSoft), "—", "64%", badge("Healthy", C.up, C.upSoft)],
+        [who("Customer", "name@example.com", "#b45309"), badge("Growth", C.warn, C.warnSoft), "—", "38%", badge("At risk", C.down, C.downSoft)],
+        [who("Customer", "name@example.com", "#be185d"), badge("Enterprise", C.acc, C.accSoft), "—", "82%", badge("Healthy", C.up, C.upSoft)],
       ], ["300px", "130px", "110px", "90px", "120px"])]),
   ]);
 }
@@ -133,14 +133,14 @@ function analytics() {
 
 function customers() {
   const rows: [string, string, string, string, string, [string, string, string]][] = [
-    ["Acme Robotics", "ops@acme.example", "#6366f1", "Enterprise", "$4,200", ["Healthy", C.up, C.upSoft]],
-    ["Globex Labs", "team@globex.example", "#0f766e", "Growth", "$2,150", ["Healthy", C.up, C.upSoft]],
-    ["Initech", "it@initech.example", "#b45309", "Growth", "$1,980", ["At risk", C.down, C.downSoft]],
-    ["Umbrella Health", "data@umbrella.example", "#be185d", "Enterprise", "$3,740", ["Healthy", C.up, C.upSoft]],
-    ["Hooli Media", "growth@hooli.example", "#1d4ed8", "Starter", "$420", ["Onboarding", C.warn, C.warnSoft]],
-    ["Stark Logistics", "cfo@stark.example", "#475569", "Enterprise", "$5,310", ["Healthy", C.up, C.upSoft]],
-    ["Wayne Foods", "bi@wayne.example", "#7e22ce", "Growth", "$1,260", ["Healthy", C.up, C.upSoft]],
-    ["Pied Piper", "hello@piper.example", "#0e7490", "Starter", "$310", ["Churned", C.mute, "#efeee9"]],
+    ["Customer", "name@example.com", "#6366f1", "Enterprise", "—", ["Healthy", C.up, C.upSoft]],
+    ["Customer", "name@example.com", "#0f766e", "Growth", "—", ["Healthy", C.up, C.upSoft]],
+    ["Customer", "name@example.com", "#b45309", "Growth", "—", ["At risk", C.down, C.downSoft]],
+    ["Customer", "name@example.com", "#be185d", "Enterprise", "—", ["Healthy", C.up, C.upSoft]],
+    ["Customer", "name@example.com", "#1d4ed8", "Starter", "—", ["Onboarding", C.warn, C.warnSoft]],
+    ["Customer", "name@example.com", "#475569", "Enterprise", "—", ["Healthy", C.up, C.upSoft]],
+    ["Customer", "name@example.com", "#7e22ce", "Growth", "—", ["Healthy", C.up, C.upSoft]],
+    ["Customer", "name@example.com", "#0e7490", "Starter", "—", ["Churned", C.mute, "#efeee9"]],
   ];
   return screen("customers", [
     header("Customers", "8 accounts across 3 plans. Click a row to open the account.", "customers", "Add customer", "customers"),
@@ -150,8 +150,8 @@ function customers() {
         table(["Account", "Plan", "MRR", "Status"], rows.map(([nm, ml, bg, plan, mrr, st]) => [who(nm, ml, bg), badge(plan, C.mute, "#efeee9"), mrr, badge(...st)]), ["270px", "120px", "100px", "120px"]),
       ], { flex: "2" }),
       card("Account detail", [
-        n("Row", "Who", { gap: "13px", alignItems: "center" }, [avatar("AR", "#6366f1", 48), n("Stack", "w", { gap: "2px" }, [wt("Acme Robotics", 17, C.ink, { fontWeight: "650" }), badge("Enterprise", C.acc, C.accSoft)])]),
-        n("Row", "Mini stats", { gap: "10px" }, [["MRR", "$4,200"], ["Seats", "86"], ["Health", "92"]].map(([a, b]) => n("Stack", a, { flex: "1", padding: "12px", borderRadius: "11px", background: "#faf9f6", borderWidth: "1px", borderColor: C.line, gap: "2px" }, [wt(a, 11.5, C.mute), wt(b, 18, C.ink, { fontWeight: "650" })]))),
+        n("Row", "Who", { gap: "13px", alignItems: "center" }, [avatar("AR", "#6366f1", 48), n("Stack", "w", { gap: "2px" }, [wt("Customer", 17, C.ink, { fontWeight: "650" }), badge("Enterprise", C.acc, C.accSoft)])]),
+        n("Row", "Mini stats", { gap: "10px" }, [["MRR", "—"], ["Seats", "86"], ["Health", "92"]].map(([a, b]) => n("Stack", a, { flex: "1", padding: "12px", borderRadius: "11px", background: "#faf9f6", borderWidth: "1px", borderColor: C.line, gap: "2px" }, [wt(a, 11.5, C.mute), wt(b, 18, C.ink, { fontWeight: "650" })]))),
         progress("Seat usage", "86 of 100", 86), progress("Feature adoption", "7 of 9", 78, C.up),
         wt("Recent activity", 13, C.ink, { fontWeight: "600", paddingTop: "6px" }),
         ...[["Invited 4 teammates", "2h ago"], ["Created report: Q4 retention", "Yesterday"], ["Upgraded to 100 seats", "Nov 21"]].map(([a, b]) => n("Row", a, { justifyContent: "space-between", paddingY: "8px", borderBottomWidth: "1px", borderColor: "#f0efea" }, [wt(a, 12.5, C.ink), wt(b, 12, C.mute)])),
@@ -202,12 +202,12 @@ function settings() {
     tabs(["Profile", "Notifications", "API keys", "Billing"], 0, "settings"),
     n("Row", "Cols", { gap: "16px", alignItems: "flex-start" }, [
       n("Stack", "Left", { flex: "3", gap: "16px" }, [
-        card("Profile", [cardHead("Profile", "How you appear to your team"), n("Row", "Names", { gap: "14px" }, [input("Full name", "Alex Morgan"), input("Work email", "hassan@northwind.example")]), n("Row", "Org", { gap: "14px" }, [input("Company", "Northwind Co."), input("Timezone", "Africa/Cairo")])]),
+        card("Profile", [cardHead("Profile", "How you appear to your team"), n("Row", "Names", { gap: "14px" }, [input("Full name", "Your account"), input("Work email", "hassan@northwind.example")]), n("Row", "Org", { gap: "14px" }, [input("Company", "Northwind Co."), input("Timezone", "Africa/Cairo")])]),
         card("Notifications", [cardHead("Notifications", "Choose what Lumen tells you about"), toggle("Weekly summary", "A Monday email with the numbers that moved.", true), toggle("Anomaly alerts", "Tell me when a metric moves more than 15%.", true), toggle("Agent activity", "Notify me when an agent finishes a run.", false)]),
       ]),
       n("Stack", "Right", { flex: "2", gap: "16px" }, [
         card("API", [cardHead("API access", "One key per project. Shown once, stored hashed."), n("Row", "key", { padding: "11px 13px", borderRadius: "10px", background: "#101018", gap: "8px", alignItems: "center" }, [wt("forge_sk_••••••••••••9f3a", 12.5, "#c7d2fe", { fontFamily: MONO, flex: "1" }), wt("Copy", 11.5, "#a7a7b6", { fontWeight: "600" })]), n("Row", "acts", { gap: "8px" }, [ghost("Create key", "settings"), ghost("Revoke", "settings")])]),
-        card("Plan", [cardHead("Plan", "Display only. No payment is taken."), n("Row", "p", { alignItems: "flex-end", gap: "6px" }, [wt("$49", 32, C.ink, { fontWeight: "650", letterSpacing: "-0.03em" }), wt("per month, Growth", 13, C.mute, { paddingBottom: "6px" })]), progress("Seats", "12 of 20", 60), ghost("Change plan", "settings")]),
+        card("Plan", [cardHead("Plan", "Display only. No payment is taken."), n("Row", "p", { alignItems: "flex-end", gap: "6px" }, [wt("—", 32, C.ink, { fontWeight: "650", letterSpacing: "-0.03em" }), wt("per month, Growth", 13, C.mute, { paddingBottom: "6px" })]), progress("Seats", "12 of 20", 60), ghost("Change plan", "settings")]),
       ]),
     ]),
   ]);

@@ -118,7 +118,8 @@ const RULES: Record<string, Rule> = {
     css: (v) => (v ? ["backdropFilter", v] : null),
   },
   gridColumns: {
-    tw: (v) => (v ? `grid-cols-${v}` : null),
+    // Only a count is a real Tailwind class: anything else would print a class that does not exist.
+    tw: (v) => (/^\d{1,2}$/.test(v) ? `grid-cols-${v}` : null),
     css: (v) => (v ? ["gridTemplateColumns", `repeat(${v}, minmax(0, 1fr))`] : null),
   },
 };

@@ -1536,7 +1536,7 @@ export const CATALOG_META: CatalogMeta[] = [
   "name": "Philo",
   "category": "media",
   "categoryLabel": "Media",
-  "blurb": "70+ top-rated live channels, unlimited DVR, and 75,000+ movies and shows, starting at $25/month.",
+  "blurb": "70+ top-rated live channels, unlimited DVR, and 75,000+ movies and shows, starting at the listed price/month.",
   "archetype": "menu",
   "src": "factory:media:media:philo"
  },

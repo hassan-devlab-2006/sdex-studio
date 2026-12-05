@@ -1,0 +1,380 @@
+import assert from "node:assert/strict";
+import { TEMPLATE_CATALOG } from "../src/lib/ast/templates/catalog";
+import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
+import { sanitizeNode, validateNode, safeImageSrc } from "../src/lib/ast/validate";
+import { generateProjectFiles } from "../src/lib/codegen/react";
+import { countNodes, findNode, moveNode, moveNodes } from "../src/lib/ast/ops";
+import { groupNodes, ungroupNode } from "../src/lib/ast/group";
+import { hashSecret, checkSecret } from "../src/lib/server/store";
+import { planSwap } from "../src/lib/ast/swap";
+import { RunLog, toParts, toThreadMessage, type RunEvent } from "../src/lib/agent/dispatcher";
+import { abandonedClones, classifyCloneFailure, looksLikeProject, packageManagerFor, reduce, type ImportState } from "../src/lib/import/state";
+import type { ForgeNode } from "../src/lib/ast/types";
+import { detectFramework } from "../src/lib/import/framework";
+import { resolveProgram, safeJoin } from "../src/lib/server/shell";
+import { runWrite } from "../src/lib/agent/writeTools";
+import path from "node:path";
+import { runRead, type ToolContext } from "../src/lib/agent/tools";
+import { runWrite } from "../src/lib/agent/writeTools";
+
+let passed = 0;
+const t = async (name: string, fn: () => void | Promise<void>) => { await fn(); passed++; console.log("ok  ", name); };
+
+await t("catalog templates have unique ids", () => {
+  assert.ok(TEMPLATE_CATALOG.length > 200);
+  assert.equal(new Set(TEMPLATE_CATALOG.map((x) => x.id)).size, TEMPLATE_CATALOG.length);
+});
+await t("every template validates, survives sanitising unchanged in size, and exports", async () => {
+  for (const tpl of TEMPLATE_CATALOG) {
+    const ast = (await buildCatalogTemplate(tpl.id))!;
+    assert.deepEqual(validateNode(ast), [], tpl.name);
+    const safe = sanitizeNode(ast)!;
+    assert.equal(countNodes(safe), countNodes(ast), `${tpl.name} lost nodes in sanitising`);
+    const files = generateProjectFiles({ id: "x", name: tpl.name, ast } as never);
+    assert.ok(files.some((f) => f.path === "app/page.tsx"), tpl.name);
+  }
+});
+await t("template node ids are unique within each template", async () => {
+  for (const tpl of TEMPLATE_CATALOG) {
+    const ids: string[] = [];
+    (function w(n: ForgeNode) { ids.push(n.id); n.children.forEach(w); })((await buildCatalogTemplate(tpl.id))!);
+    assert.equal(new Set(ids).size, ids.length, tpl.name);
+  }
+});
+await t("every template has no inert buttons", async () => {
+  for (const tpl of TEMPLATE_CATALOG) (function w(n: ForgeNode) {
+    if (n.type === "Button") assert.ok(n.props.go || n.props.toggle || n.props.set || n.props.sendFeed, `${tpl.name}: ${n.props.text}`);
+    n.children.forEach(w);
+  })((await buildCatalogTemplate(tpl.id))!);
+});
+await t("dangerous values are rejected or cleaned", () => {
+  assert.equal(safeImageSrc("javascript:alert(1)"), "");
+  const bad: ForgeNode = { id: "a", type: "Heading", name: "x", props: { level: "script onload=1", onClick: "1" }, style: { color: "javascript:x" }, children: [] };
+  assert.ok(validateNode(bad).length > 0);
+  const clean = sanitizeNode(bad)!;
+  assert.equal(clean.style.color, "");
+  assert.equal(clean.props.onClick, "1"); // allowed key but never emitted: codegen is an allowlist
+  const out = generateProjectFiles({ id: "p", name: "p", ast: { id: "r", type: "Page", name: "P", props: {}, style: {}, children: [bad] } } as never);
+  assert.ok(!out.map((f) => f.content).join("\n").includes("onload"));
+  assert.ok(!out.map((f) => f.content).join("\n").includes("onClick"));
+});
+await t("multi-screen templates export one route per screen with links", async () => {
+  // No template is named here on purpose: the catalog changes, and a test that pins one name stops
+  // testing anything the moment that name is retired. Any template with five or more screens counts.
+  let checked = 0;
+  for (const tpl of TEMPLATE_CATALOG) {
+    const ast = (await buildCatalogTemplate(tpl.id))!;
+    const files = generateProjectFiles({ id: "n", name: tpl.name, ast } as never);
+    const pages = files.filter((f) => /^app\/(.+\/)?page\.tsx$/.test(f.path));
+    if (pages.length < 5) continue;
+    assert.ok(pages.some((f) => f.content.includes("next/link")), tpl.name);
+    checked += 1;
+    if (checked >= 3) break;
+  }
+  assert.ok(checked > 0, "no multi-screen template in the catalog to check");
+});
+await t("grouping two blocks that are not neighbours is undone into their own slots", () => {
+  const leaf = (id: string): ForgeNode => ({ id, type: "Text", name: id, props: { text: id }, style: {}, children: [] });
+  const page: ForgeNode = { id: "page", type: "Page", name: "Page", props: {}, style: {}, children: ["a", "b", "c", "d", "e"].map(leaf) };
+
+  const grouped = groupNodes(page, ["b", "d"], () => "grp_1");
+  if ("error" in grouped) assert.fail(grouped.error);
+  // The group takes the first slot; the blocks that sat between them keep their relative order.
+  assert.deepEqual(grouped.ast.children.map((c) => c.id), ["a", "grp_1", "c", "e"]);
+  assert.deepEqual(findNode(grouped.ast, "grp_1")!.children.map((c) => c.id), ["b", "d"]);
+
+  const back = ungroupNode(grouped.ast, "grp_1");
+  if ("error" in back) assert.fail(back.error);
+  assert.deepEqual(back.ast.children.map((c) => c.id), ["a", "b", "c", "d", "e"]);
+
+  // The record of those slots is part of the document, so it survives a save and a reload.
+  const safe = sanitizeNode(grouped.ast)!;
+  assert.deepEqual(findNode(safe, "grp_1")!.origin, { parentId: "page", order: ["a", "b", "c", "d", "e"] });
+  const afterSave = ungroupNode(safe, "grp_1");
+  if ("error" in afterSave) assert.fail(afterSave.error);
+  assert.deepEqual(afterSave.ast.children.map((c) => c.id), ["a", "b", "c", "d", "e"]);
+
+  // A group with no record (or one dragged somewhere else) still ungroups, in its own order.
+  const orphan = { ...grouped.ast, children: grouped.ast.children.map((c) => (c.id === "grp_1" ? { ...c, origin: undefined } : c)) };
+  const plain = ungroupNode(orphan, "grp_1");
+  if ("error" in plain) assert.fail(plain.error);
+  assert.deepEqual(plain.ast.children.map((c) => c.id), ["a", "b", "d", "c", "e"]);
+});
+await t("moving a selection takes all of it, in document order, in one change", () => {
+  const leaf = (id: string): ForgeNode => ({ id, type: "Text", name: id, props: { text: id }, style: {}, children: [] });
+  const box = (id: string, children: ForgeNode[]): ForgeNode => ({ id, type: "Box", name: id, props: {}, style: {}, children });
+  const page: ForgeNode = { id: "page", type: "Page", name: "Page", props: {}, style: {}, children: [box("left", ["a", "b", "c"].map(leaf)), box("right", ["x"].map(leaf))] };
+  const ids = (node: ForgeNode) => node.children.map((c) => c.id);
+
+  // Selected in the order the clicks happened, not the order on the page: the move still keeps the
+  // page's order.
+  const moved = moveNodes(page, ["c", "a"], "right", 0);
+  assert.deepEqual(ids(findNode(moved, "left")!), ["b"]);
+  assert.deepEqual(ids(findNode(moved, "right")!), ["a", "c", "x"]);
+
+  // The same parent, a new index: both land together.
+  const reordered = moveNodes(page, ["a", "b"], "left", 1);
+  assert.deepEqual(ids(findNode(reordered, "left")!), ["c", "a", "b"]);
+
+  // A block cannot be moved inside itself or inside one of the blocks coming with it.
+  assert.equal(moveNodes(page, ["left"], "left", 0), page);
+  assert.equal(moveNodes(page, ["left", "a"], "a", 0), page);
+});
+
+await t("a move with a missing parent keeps every node, and a selection never duplicates ids", () => {
+  const leaf = (id: string): ForgeNode => ({ id, type: "Text", name: id, props: { text: id }, style: {}, children: [] });
+  const box = (id: string, children: ForgeNode[]): ForgeNode => ({ id, type: "Box", name: id, props: {}, style: {}, children });
+  const page: ForgeNode = { id: "page", type: "Page", name: "Page", props: {}, style: {}, children: [box("left", ["a", "b"].map(leaf)), box("right", [leaf("x")])] };
+  const count = (n: ForgeNode) => countNodes(n);
+
+  const one = moveNode(page, "a", "nope", 0);
+  assert.equal(count(one), count(page));
+  assert.ok(findNode(one, "a"));
+
+  const many = moveNodes(page, ["a", "b"], "nope", 0);
+  assert.equal(count(many), count(page));
+  assert.ok(findNode(many, "a") && findNode(many, "b"));
+
+  // A container and its own descendant selected together: the descendant stays inside, once.
+  const both = moveNodes(page, ["left", "a"], "right", 0);
+  const seen: string[] = [];
+  (function w(n: ForgeNode) { seen.push(n.id); n.children.forEach(w); })(both);
+  assert.equal(new Set(seen).size, seen.length);
+  assert.equal(count(both), count(page));
+  assert.deepEqual(findNode(both, "right")!.children.map((c) => c.id), ["left", "x"]);
+  assert.deepEqual(findNode(both, "left")!.children.map((c) => c.id), ["a", "b"]);
+});
+
+await t("a cross-project swap carries the whole part and reports what it changes and what is missing", () => {
+  const donorPage: ForgeNode = {
+    id: "donor-page", type: "Page", name: "Donor", props: {}, style: { background: "#101014", fontFamily: "Inter" },
+    children: [
+      { id: "hero", type: "Box", name: "Hero", props: { view: "home" }, style: { background: "#101014", color: "#F5F5F5", fontFamily: "Inter", borderRadius: "8px" }, children: [
+        { id: "h1", type: "Heading", name: "Title", props: { text: "Welcome" }, style: { color: "#F5F5F5", fontFamily: "Inter", borderRadius: "8px" }, children: [] },
+        { id: "btn", type: "Button", name: "Go", props: { text: "Start", go: "pricing" }, style: { background: "#7C5CFF", color: "#FFFFFF" }, children: [] },
+        { id: "img", type: "Image", name: "Shot", props: { src: "/brandimg/shot.png" }, style: { borderRadius: "8px" }, children: [] },
+        { id: "card", type: "Box", name: "Card", props: {}, style: { background: "#101014" }, children: [
+          { id: "deep", type: "Text", name: "Deep", props: { text: "deep" }, style: { color: "#F5F5F5" }, children: [] },
+        ] },
+      ] },
+    ],
+  };
+  const targetPage: ForgeNode = {
+    id: "target-page", type: "Page", name: "Target", props: {}, style: { background: "#FFFFFF", fontFamily: "Georgia" },
+    children: [
+      { id: "slot", type: "Box", name: "Slot", props: {}, style: { background: "#FFFFFF", color: "#111111", fontFamily: "Georgia" }, children: [] },
+    ],
+  };
+  const hero = findNode(donorPage, "hero")!;
+  const { node, report } = planSwap(hero, donorPage, targetPage);
+
+  assert.deepEqual(node.children.map((c) => c.id), ["h1", "btn", "img", "card"]);
+  assert.equal(findNode(node, "deep")!.props.text, "deep");
+  assert.equal(findNode(node, "btn")!.props.go, "pricing");
+  assert.equal(findNode(node, "h1")!.props.text, "Welcome");
+  assert.deepEqual(node.children.map((c) => Object.keys(c.style).sort()), hero.children.map((c) => Object.keys(c.style).sort()));
+  assert.equal(findNode(node, "img")!.props.src, "/brandimg/shot.png");
+  assert.ok(report.carried.assets >= 1);
+  assert.equal(node.style.background, "#FFFFFF");
+  assert.ok(report.fonts.some((f) => f.from === "Inter" && f.to === "Georgia"));
+  assert.ok(report.cannotCarry.some((c) => /asset/i.test(c.what)), "the missing asset is reported");
+  assert.ok(report.cannotCarry.some((c) => /screen/i.test(c.what)), "the link to a screen this project lacks is reported");
+  assert.ok(report.carried.nodes === 6 && report.carried.props >= 4);
+});
+
+await t("API keys are hashed, verify, and reject wrong keys", () => {
+  const cred = hashSecret("forge_sk_example");
+  assert.ok(!JSON.stringify(cred).includes("forge_sk_example"));
+  assert.ok(checkSecret("forge_sk_example", cred));
+  assert.ok(!checkSecret("forge_sk_other", cred));
+});
+await t("a run's events become one message, with text and tool calls in the order they happened", () => {
+  const events: RunEvent[] = [
+    { type: "run.started", runId: "r1" },
+    { type: "assistant.text.delta", delta: "Reading " },
+    { type: "assistant.text.delta", delta: "the page." },
+    { type: "tool.started", callId: "c1", name: "inspect_page" },
+    { type: "tool.arguments", callId: "c1", input: { with_text: true } },
+    { type: "tool.result", callId: "c1", result: { outline: "…" } },
+    { type: "tool.started", callId: "c2", name: "edit_content" },
+    { type: "tool.result", callId: "c2", result: { changed: "text_1" } },
+    { type: "assistant.text.delta", delta: "Done." },
+    { type: "run.completed" },
+  ];
+  const parts = toParts(events) as { type: string; text?: string; toolCallId?: string; toolName?: string; result?: unknown; isError?: boolean }[];
+  assert.deepEqual(parts.map((p) => p.type), ["text", "tool-call", "tool-call", "text"]);
+  assert.equal(parts[0].text, "Reading the page.");
+  assert.equal(parts[1].toolCallId, "c1");
+  assert.equal(parts[1].toolName, "inspect_page");
+  assert.deepEqual(parts[1].result, { outline: "…" });
+  assert.equal(parts[3].text, "Done.");
+  const message = toThreadMessage(events, "m1");
+  assert.deepEqual(message.status, { type: "complete", reason: "stop" });
+});
+
+await t("a stopped run reports the writes that landed and the calls still in flight", () => {
+  const log = new RunLog("r2", new Set(["edit_content", "insert_component"]));
+  log.push({ type: "assistant.text.delta", delta: "Changing the heading." });
+  log.push({ type: "tool.started", callId: "w1", name: "inspect_page" });
+  log.push({ type: "tool.result", callId: "w1", result: { ok: true } });
+  log.push({ type: "tool.started", callId: "w2", name: "edit_content" });
+  log.push({ type: "tool.result", callId: "w2", result: { changed: "text_1" } });
+  log.push({ type: "tool.started", callId: "w3", name: "insert_component" });
+  // Stopped here: the third write never came back.
+  log.cancel();
+  assert.equal(log.changes, 1, "a read is not a change, and the unfinished write is not one either");
+  assert.equal(log.events.filter((e) => e.type === "tool.started").length, 3);
+  assert.deepEqual(toThreadMessage(log.events, "m2").status, { type: "incomplete", reason: "cancelled" });
+  // A completed run cannot be marked cancelled afterwards, so the stream never says both.
+  const done = new RunLog("r3", new Set(["edit_content"]));
+  done.complete();
+  done.cancel();
+  assert.equal(done.events.filter((e) => e.type === "run.cancelled").length, 0);
+});
+
+await t("an import classifies its failures and only offers the recovery it is allowed", () => {
+  assert.equal(classifyCloneFailure("fatal: Authentication failed for 'https://github.com/x/y'"), "auth");
+  assert.equal(classifyCloneFailure("remote: Repository not found. fatal: 403"), "not-shared");
+  assert.equal(classifyCloneFailure("fatal: unable to access: Could not resolve host: github.com"), "network");
+  assert.equal(classifyCloneFailure("something odd happened"), "unknown");
+  assert.equal(looksLikeProject(["package.json", "app/page.tsx"]), true);
+  assert.equal(looksLikeProject(["app/page.tsx", "src/index.ts"]), false, "no manifest at the root is not a project");
+  assert.equal(packageManagerFor(["pnpm-lock.yaml"]), "pnpm");
+  assert.equal(packageManagerFor(["yarn.lock"]), "yarn");
+  assert.equal(packageManagerFor(["package-lock.json"]), "npm");
+  assert.equal(packageManagerFor(["README.md"]), null);
+});
+
+await t("an import never jumps straight from idle to done, and abandoned clones are only the ones we own", () => {
+  const idle: ImportState = { phase: "idle" };
+  const done: ImportState = { phase: "done", projectId: "p1", name: "Imported" };
+  const folded = reduce(idle, done);
+  assert.equal(folded.phase, "failed", "idle to done is refused");
+  const loading: ImportState = { phase: "loading", source: { kind: "folder", path: "/tmp/x" } };
+  assert.equal(reduce(idle, loading).phase, "loading");
+  const entries = [
+    { id: "a", startedAt: "", source: { kind: "folder", path: "/a" } as const, target: "/tmp/a", owner: "me", phase: "cloning" as const },
+    { id: "b", startedAt: "", source: { kind: "folder", path: "/b" } as const, target: "/tmp/b", owner: "me", phase: "done" as const },
+    { id: "c", startedAt: "", source: { kind: "folder", path: "/c" } as const, target: "/tmp/c", owner: "someone-else", phase: "cloning" as const },
+  ];
+  assert.deepEqual(abandonedClones(entries, "me").map((e) => e.id), ["a"]);
+});
+
+await t("a framework is named from what the project depends on, not from a file every project has", () => {
+  const plain = { deps: new Set(["typescript"]), text: JSON.stringify({ name: "x", dependencies: { typescript: "^5" } }) };
+  assert.equal(detectFramework(["package.json", "index.js"], plain).name, null, "a package.json alone does not make a framework");
+  const next = { deps: new Set(["next"]), text: JSON.stringify({ dependencies: { next: "16.0.0" } }) };
+  const found = detectFramework(["package.json", "next.config.ts"], next);
+  assert.equal(found.name, "Next.js");
+  assert.equal(typeof found.devCommand, "string", "the dev command is the table's value, not its whole object");
+  const oldSvelteKit = { deps: new Set(["@sveltejs/kit"]), text: JSON.stringify({ devDependencies: { "@sveltejs/kit": "1.0.0-next.1" } }) };
+  assert.equal(detectFramework(["package.json", "svelte.config.js"], oldSvelteKit).name, "SvelteKit (v0)");
+  const modernSvelteKit = { deps: new Set(["@sveltejs/kit"]), text: JSON.stringify({ devDependencies: { "@sveltejs/kit": "^2.0.0" } }) };
+  assert.equal(detectFramework(["package.json", "svelte.config.js"], modernSvelteKit).name, "SvelteKit");
+  assert.equal(detectFramework(["package.json"], { deps: new Set(), text: "not json" }).name, null);
+});
+
+await t("a workspace path cannot climb out, on either separator, and npm is started as its Windows shim", () => {
+  const root = "/work/m_abc";
+  assert.equal(safeJoin(root, "src/app.ts"), "/work/m_abc/src/app.ts");
+  assert.equal(safeJoin(root, "/src/app.ts"), "/work/m_abc/src/app.ts");
+  assert.throws(() => safeJoin(root, "../../etc/passwd"), /escapes the workspace/);
+  assert.equal(safeJoin("C:\\work\\m_abc", "src\\app.ts", path.win32), "C:\\work\\m_abc\\src\\app.ts");
+  assert.throws(() => safeJoin("C:\\work\\m_abc", "..\\..\\Windows\\System32", path.win32), /escapes the workspace/);
+  assert.equal(resolveProgram("npm", "win32"), "npm.cmd");
+  assert.equal(resolveProgram("npx", "win32"), "npx.cmd");
+  assert.equal(resolveProgram("git", "win32"), "git");
+  assert.equal(resolveProgram("npm", "linux"), "npm");
+});
+
+// A three-screen project and a context that behaves like the editor's commit path: it runs the change
+// and bumps the revision only when the change is not an error. The no-op tool bugs are all "ok: true, nothing changed".
+const noopFixture = () => {
+  const mk = (id: string, view: string, text: string): ForgeNode => ({ id, type: "Heading", name: id, props: { view, text }, style: {}, children: [] });
+  const ast: ForgeNode = { id: "root", type: "Page", name: "P", props: { view0: "Home" }, style: {}, children: [mk("h1", "Home", "Welcome home"), mk("a1", "About", "About us text"), mk("c1", "Contact", "Contact text")] };
+  const state = { ast, revision: 0, commits: 0 };
+  const ctx = {
+    projects: [], selection: [], page: "Home",
+    get activeProject() { return { id: "p", name: "P", ast: state.ast }; },
+    get revision() { return state.revision; },
+    commit: (_label: string, change: (a: ForgeNode) => ForgeNode | { error: string }) => {
+      const out = change(state.ast);
+      if ("error" in out && typeof (out as { error?: unknown }).error === "string") return { ok: false as const, error: (out as { error: string }).error };
+      state.ast = out as ForgeNode; state.revision += 1; state.commits += 1;
+      return { ok: true as const };
+    },
+    newProject: () => ({ ok: false as const, error: "n/a" }), select: () => {},
+  } as unknown as ToolContext;
+  return { ctx, state };
+};
+await t("get_page_outline and inspect_page return the page that was asked for, and an error for one that does not exist", () => {
+  const { ctx } = noopFixture();
+  for (const tool of ["get_page_outline", "inspect_page"]) {
+    const about = runRead(tool, { page: "About" }, ctx);
+    assert.ok(about.ok, tool);
+    if (about.ok) {
+      const r = about.result as { page: string; outline: string };
+      assert.equal(r.page, "About");
+      assert.ok(r.outline.includes("About us text") && !r.outline.includes("Welcome home"), `${tool} returned the wrong page`);
+    }
+    const home = runRead(tool, {}, ctx);
+    assert.ok(home.ok && (home.result as { outline: string }).outline.includes("Welcome home"));
+    const missing = runRead(tool, { page: "Nowhere" }, ctx);
+    assert.equal(missing.ok, false, `${tool} must not succeed for a page that does not exist`);
+  }
+});
+await t("delete_page trims the name on both sides, and errors when nothing matched", () => {
+  const { ctx, state } = noopFixture();
+  const r = runWrite("delete_page", { name: "About " }, ctx);
+  assert.ok(r.ok && (r.result as { blocks: number }).blocks === 1, "About with a trailing space must delete the About block");
+  assert.ok(!state.ast.children.some((c) => c.id === "a1"));
+  const before = state.revision;
+  const none = runWrite("delete_page", { name: "Nowhere" }, ctx);
+  assert.equal(none.ok, false);
+  assert.equal(state.revision, before, "a failed delete must not bump the revision");
+  const padded = { ...state.ast, children: state.ast.children.map((c) => (c.id === "c1" ? { ...c, props: { ...c.props, view: "Contact | Extra" } } : c)) };
+  state.ast = padded;
+  const r2 = runWrite("delete_page", { name: "Extra" }, ctx);
+  assert.ok(r2.ok && (r2.result as { blocks: number }).blocks === 1, "a view written with spaces around the pipe must still match");
+});
+await t("edit_content with empty props is rejected and leaves no revision or undo step", () => {
+  const { ctx, state } = noopFixture();
+  const r = runWrite("edit_content", { node_id: "h1", props: {} }, ctx);
+  assert.equal(r.ok, false);
+  assert.equal(state.revision, 0);
+  assert.equal(state.commits, 0);
+  const ok = runWrite("edit_content", { node_id: "h1", props: { go: "About" } }, ctx);
+  assert.ok(ok.ok);
+  assert.equal(state.revision, 1);
+});
+
+console.log(`\n${passed} test groups passed`);
+
+// The run's project is a constraint, not advice: the model cannot start a second project mid-run
+// and cannot write into one that is not the run's.
+await t("a run with a project cannot start a second one or write into another", () => {
+  const page = { id: "root", type: "Page", name: "Home", props: {}, style: {}, children: [] };
+  const proj = (id: string) => ({ id, name: id, ast: page });
+  const ctx = {
+    projects: [proj("p_run"), proj("p_other")],
+    activeProject: proj("p_other"),
+    page: "Home",
+    selection: [] as string[],
+    revision: 1,
+    commit: () => ({ ok: false as const, error: "should not commit" }),
+    newProject: () => ({ ok: false as const, error: "should not create" }),
+    select: () => undefined,
+    runProjectId: "p_run",
+  };
+  const second = runWrite("create_project", { name: "Another" }, ctx as never);
+  assert.equal(second.ok, false);
+  assert.match(String(second.error), /p_run/);
+  const elsewhere = runWrite("add_section", { preset: "Hero" }, ctx as never);
+  assert.equal(elsewhere.ok, false);
+  assert.match(String(elsewhere.error), /p_other/);
+  const unbound = { ...ctx, runProjectId: undefined, activeProject: proj("p_other"), newProject: () => ({ ok: true as const, id: "p_new", name: "Another" }) };
+  const allowed = runWrite("create_project", { name: "Another" }, unbound as never);
+  assert.equal(allowed.ok, true);
+});
+
+console.log(`\n${passed} checks passed`);

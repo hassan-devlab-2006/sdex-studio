@@ -9,7 +9,6 @@ import { PreviewFrame, type PreviewHandlers } from "./Preview";
 
 const NOOP: PreviewHandlers = {
   selectedId: null,
-  dropTargetId: null,
   onSelect: () => {},
   onNodeDragStart: () => {},
   onNodeDragOver: () => {},
@@ -42,6 +41,7 @@ export function ProjectsPanel({
   activeProjectId,
   onOpen,
   onNew,
+  onImport,
   onRename,
   onDuplicate,
   onDelete,
@@ -52,6 +52,7 @@ export function ProjectsPanel({
   activeProjectId: string;
   onOpen: (id: string) => void;
   onNew: () => void;
+  onImport: () => void;
   onRename: (id: string, name: string) => void;
   onDuplicate: (id: string) => void;
   onDelete: (id: string) => void;
@@ -59,27 +60,34 @@ export function ProjectsPanel({
   onPull: (projectId: string, ast: ForgeNode, name?: string) => void;
 }) {
   return (
-    <aside aria-label="Projects" className="fixed bottom-14 left-[var(--rail-w)] top-14 z-30 flex w-[672px] flex-col border-r border-[#2b2b30] bg-[#101012] shadow-[24px_0_60px_rgba(0,0,0,0.55)]">
-      <div className="flex h-12 flex-none items-center gap-3 border-b border-[#2b2b30] px-4">
-        <span className="text-[12px] font-semibold tracking-[0.08em] text-[#ededf1]">PROJECTS</span>
-        <span className="text-[10px] text-[#8e8e9a]">{projects.length} total</span>
+    <aside aria-label="Projects" className="fixed bottom-14 left-[var(--rail-w)] top-14 z-30 flex w-[672px] flex-col border-r border-[color:var(--line-1)] bg-[var(--bg-0)] shadow-[24px_0_60px_rgba(0,0,0,0.55)]">
+      <div className="flex h-12 flex-none items-center gap-3 border-b border-[color:var(--line-1)] px-4">
+        <span className="text-[length:var(--text-sm)] font-semibold tracking-[0.08em] text-[color:var(--fg-1)]">PROJECTS</span>
+        <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{projects.length} total</span>
+        <button
+          onClick={onImport}
+          data-testid="import-project"
+          className="ml-auto flex h-[24px] items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-2.5 text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-1)] hover:bg-[var(--bg-4)]"
+        >
+          Import
+        </button>
         <button
           onClick={onNew}
-          className="ml-auto flex h-[24px] items-center gap-1 rounded-[5px] border border-[#f3f3f5] bg-[#f3f3f5] px-2.5 text-[10px] font-semibold text-[#18181a] hover:bg-white"
+          className="flex h-[24px] items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-2.5 text-[length:var(--text-xs)] font-semibold text-[color:var(--bg-0)] hover:bg-white"
         >
           + New project
         </button>
         <button
           onClick={onClose}
           aria-label="Close projects"
-          className="flex h-[26px] w-[26px] items-center justify-center rounded-[6px] border border-[#24242c] text-[#8a8a95] hover:text-[#f2f2f4]"
+          className="flex h-[26px] w-[26px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
         >
           ✕
         </button>
       </div>
 
       <div className="min-h-0 flex-1 overflow-auto px-4 py-3">
-        <p className="mb-2 text-[10px] text-[#8a8a96]">
+        <p className="mb-2 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
           Open two at once and the canvas stacks them, so a piece can move from one preview into the other.
         </p>
         <div className="grid grid-cols-2 gap-2">
@@ -89,12 +97,12 @@ export function ProjectsPanel({
             return (
               <div
                 key={project.id}
-                className={`overflow-hidden rounded-[9px] border bg-[#19191c] ${
-                  active ? "border-[#4a4a56]" : "border-[#2b2b30] hover:border-[#33333d]"
+                className={`overflow-hidden rounded-[var(--radius-md)] border bg-[var(--bg-2)] ${
+                  active ? "border-[color:var(--line-3)]" : "border-[color:var(--line-1)] hover:border-[color:var(--line-2)]"
                 }`}
               >
                 <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter") onOpen(project.id); }} onClick={() => onOpen(project.id)} className="block w-full cursor-pointer text-left">
-                  <span className="block w-full overflow-hidden border-b border-[#2b2b30]">
+                  <span className="block w-full overflow-hidden border-b border-[color:var(--line-1)]">
                     <Thumb project={project} />
                   </span>
                 </div>
@@ -108,35 +116,35 @@ export function ProjectsPanel({
                     onKeyDown={(event) => {
                       if (event.key === "Enter") (event.target as HTMLInputElement).blur();
                     }}
-                    className="w-full rounded-[4px] bg-transparent text-[11px] text-[#ededf1] outline-none hover:bg-[#202025] focus:bg-[#202025]"
+                    className="w-full rounded-[var(--radius-sm)] bg-transparent text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none hover:bg-[var(--bg-3)] focus:bg-[var(--bg-3)]"
                   />
                   <div className="mt-1 flex items-center gap-1.5">
                     {[theme.canvas, theme.surface, theme.border, theme.text, theme.accent].map((color, index) => (
                       <span
                         key={`${color}-${index}`}
-                        className="h-[9px] w-[9px] rounded-[2px] border border-[#2b2b34]"
+                        className="h-[9px] w-[9px] rounded-[2px] border border-[color:var(--line-1)]"
                         style={{ background: color }}
                       />
                     ))}
-                    <span className="ml-auto text-[9px] text-[#8e8e9a]">{countNodes(project.ast)} nodes</span>
+                    <span className="ml-auto text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{countNodes(project.ast)} nodes</span>
                   </div>
                   <div className="mt-1.5 flex items-center gap-1">
                     <button
                       onClick={() => onOpen(project.id)}
-                      className="h-[20px] rounded-[4px] border border-[#24242c] px-2 text-[9.5px] text-[#b9b9c3] hover:text-[#f2f2f4]"
+                      className="h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
                     >
                       Open
                     </button>
                     <button
                       onClick={() => onDuplicate(project.id)}
-                      className="h-[20px] rounded-[4px] border border-[#24242c] px-2 text-[9.5px] text-[#b9b9c3] hover:text-[#f2f2f4]"
+                      className="h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
                     >
                       Duplicate
                     </button>
                     <button
                       onClick={() => onDelete(project.id)}
                       disabled={projects.length < 2}
-                      className="ml-auto h-[20px] rounded-[4px] border border-[#24242c] px-2 text-[9.5px] text-[#8a8a95] hover:text-[#f2f2f4] disabled:opacity-30"
+                      className="ml-auto h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[length:var(--text-xs)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)] disabled:opacity-30"
                     >
                       Delete
                     </button>

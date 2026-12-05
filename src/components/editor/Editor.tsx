@@ -3,8 +3,11 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { projectsKey } from "@/lib/session";
-import type { Device, DragMode, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
+import { loadProjects, saveProjects, saveVersion as persistVersion, loadVersions, sessionMeta, serverRev, type SaveState, type SaveWhere } from "@/lib/persist";
+import { dedupeProjectIds, newProjectId } from "@/lib/projects";
+import type { Device, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
 import { uid } from "@/lib/ast/types";
+import { groupNodes, isGroupNode, ungroupNode } from "@/lib/ast/group";
 import { seedProjects } from "@/lib/ast/seed";
 import { TEMPLATE_CATALOG } from "@/lib/ast/templates/catalog";
 import { loadTemplateBuild } from "@/lib/ast/templates/loaders";
@@ -14,12 +17,14 @@ import {
   cloneWithNewIds,
   findNode,
   findParent,
+  flatten,
   insertAfter,
   insertBefore,
   insertChild,
   siblingIndex,
   moveSibling,
   moveNode,
+  moveNodes,
   removeNode,
   updateNode,
   recolorAll,
@@ -29,8 +34,16 @@ import {
 import { buildPreset } from "@/lib/ast/library";
 import { FORGE_BUILD } from "@/lib/build";
 import { DEFAULT_THEME, retheme, retokenProject, themeOf, type ForgeTheme } from "@/lib/ast/theme";
+import { carriedLine, combineReports, planSwap, swapInTree, reportLine, type SwapReport } from "@/lib/ast/swap";
+import { MigrationReport, type MigrationSide } from "./MigrationReport";
 import { ControlsPanel } from "./ControlsPanel";
+import { AgentChat } from "./AgentChat";
+import { useCrew } from "./AgentCrew";
+import { EditorApiProvider, GhostSlot, QuickEditSlot, RightPanelSlot, SelectionActionsSlot, type EditorApi } from "./SelectionSlots";
+import { selectionStore } from "@/lib/editor/selectionStore";
 import { Canvas } from "./Canvas";
+import { readProfile } from "@/lib/profile";
+import { ImportDialog } from "./ImportDialog";
 import { PropertiesPanel } from "./PropertiesPanel";
 const ExportDialog = dynamic(() => import("./ExportDialog").then((m) => m.ExportDialog), { ssr: false });
 import { Library } from "./Library";
@@ -41,6 +54,7 @@ import { BottomBar, Rail, TopBar } from "./Chrome";
 import { Icon } from "./Icon";
 import { QuickEdit } from "./QuickEdit";
 import { SelectionBar } from "./SelectionBar";
+import { SelectionActionBar } from "./SelectionActionBar";
 import { MobileBar } from "./MobileBar";
 import { RightRail } from "./RightRail";
 import { Toaster, TooltipProvider } from "../ui/primitives";
@@ -50,11 +64,13 @@ const SettingsScreen = dynamic(() => import("./Screens").then((m) => m.SettingsS
 const PricingScreen = dynamic(() => import("./Pricing").then((m) => m.PricingScreen), { ssr: false });
 import { PhoneGate, usePhoneGate } from "./PhoneGate";
 import { HomeScreen, type StartItem } from "./HomeScreen";
-import { FirstRunCoach, GuidePanel, NoticeGate, SettingsPanel } from "./Transparency";
+import { GuidePanel, NoticeGate, SettingsPanel } from "./Transparency";
 import { LiveAgentBadge } from "./LiveAgentBadge";
 import { CrewBar } from "./AgentCrew";
 import { AgentSync } from "./ApiConnect";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
+import { dragStore } from "@/lib/editor/dragStore";
+import { editStore } from "@/lib/editor/editStore";
 
 
 function findByLabel(root: ForgeNode, label: string): ForgeNode | null {
@@ -66,7 +82,7 @@ function findByLabel(root: ForgeNode, label: string): ForgeNode | null {
   return null;
 }
 
-function blankSkeleton(name: string, _n: number): ForgeProject {
+function blankSkeleton(name: string, _n: number, existing: Iterable<string> = []): ForgeProject {
     const theme = DEFAULT_THEME;
     const page: ForgeNode = {
       id: uid("page"),
@@ -82,40 +98,31 @@ function blankSkeleton(name: string, _n: number): ForgeProject {
         flexDirection: "column",
         fontFamily: theme.font,
       },
-      children: [
-        {
-          id: uid("sect"),
-          type: "Section",
-          name: "Getting started",
-          props: {},
-          style: { display: "flex", flexDirection: "column", gap: "10px", padding: "28px", width: "100%" },
-          children: [
-            {
-              id: uid("head"),
-              type: "Heading",
-              name: "Project title",
-              props: { text: "Untitled project", level: "h1" },
-              style: { fontSize: "24px", fontWeight: "600", color: theme.text, lineHeight: "1.2" },
-              children: [],
-            },
-            {
-              id: uid("text"),
-              type: "Text",
-              name: "Hint",
-              props: { text: "Open the Library to drop in an element, a part of a template, or a whole interface." },
-              style: { fontSize: "12.5px", color: theme.muted, lineHeight: "1.6" },
-              children: [],
-            },
-          ],
-        },
-      ],
+      // A new project starts empty: no starter section, no placeholder copy. The first thing the
+      // person or the agent adds is the first thing in the document.
+      children: [],
     };
-  return { id: uid("proj"), name, ast: page, theme };
+  return { id: newProjectId(existing), name, ast: page, theme };
 }
 
 export default function Editor() {
   const [projects, setProjects] = useState<ForgeProject[]>(() => seedProjects());
-  const [selection, setSelection] = useState<Selection>(null);
+  // The tree the last commit wrote, readable before React re-renders. Two agent intents can land in
+  // one turn, and the second must build on the first instead of on the tree from before it.
+  const liveProjects = useRef<ForgeProject[]>(projects);
+  /**
+   * Selection is not this component's state. A click on a block is the most repeated action in the
+   * editor, and while the selection lived here every click re-rendered the shell, both previews and
+   * the whole layer tree - on a 2,501-node document that was about 50ms before the highlight moved
+   * one row. The store holds it; the blocks, the tree rows and the right panel subscribe to it, and
+   * nothing else renders. These two names stay the write path, so the rest of the editor reads the
+   * same as before.
+   */
+  const setSelection = selectionStore.setSelection;
+  const setMulti = selectionStore.setMulti;
+  /** The selection as it is right now, read at call time: a handler made before a click still sees it. */
+  const sel = () => selectionStore.get().selection;
+  const multiNow = () => selectionStore.get().multi;
   const [home, setHome] = useState(true);
   const [openIds, setOpenIds] = useState<string[]>(() => seedProjects().slice(0, 2).map((x) => x.id));
   const [guideOpen, setGuideOpen] = useState(false);
@@ -123,6 +130,21 @@ export default function Editor() {
   const [agentsOpen, setAgentsOpen] = useState(false);
   useEffect(() => { const h = () => { setLibraryOpen(false); setAgentsOpen(true); }; window.addEventListener("forge-open-agents", h); return () => window.removeEventListener("forge-open-agents", h); }, []);
   const [pricingOpen, setPricingOpen] = useState(false);
+  /**
+   * The in-product chat. It floats over the canvas at every width and never takes space from it:
+   * building by hand is the product, and the agent is an addition that must not push the page around.
+   * It opens only from the Chat button.
+   */
+  const [chatOpen, setChatOpen] = useState(false);
+  /**
+   * A cross-project change waits here until its migration report is confirmed: the plans, the
+   * wording, and the one commit that writes them. Nothing touches the document before that.
+   */
+  const [pendingMigration, setPendingMigration] = useState<null | {
+    mode: "swap" | "move" | "copy";
+    sides: MigrationSide[];
+    apply: () => void;
+  }>(null);
   const phone = usePhoneGate();
   // Phones get the real mobile layout (bottom bar + sheets) instead of a 1280px desktop squeezed into 390px.
   const [mobile, setMobile] = useState(false);
@@ -135,49 +157,87 @@ export default function Editor() {
   }, []);
   const [sheet, setSheet] = useState<null | "build" | "props">(null);
   useEffect(() => { if (mobile) setDevice("desktop"); }, [mobile]);
+  // The name the entry screen took, shown in the account menu instead of a placeholder.
+  useEffect(() => { setUserName(readProfile()?.name ?? ""); }, []);
   const [homeTab, setHomeTab] = useState<"project" | "template">("project");
   const [libOpen, setLibOpen] = useState(true);
   useEffect(() => { try { if (window.localStorage.getItem("sdex.library.open") === "0") setLibOpen(false); if (window.localStorage.getItem("sdex.rail.collapsed") === "1") setRailCollapsed(true); } catch { /* ignore */ } }, []);
   const toggleLib = () => setLibOpen((v) => { const n = !v; try { window.localStorage.setItem("sdex.library.open", n ? "1" : "0"); } catch { /* ignore */ } return n; });
   const [activeProjectId, setActiveProjectId] = useState<string>("proj_dashboard");
-  const [mode, setMode] = useState<DragMode>("swap");
+
+  // The tool context is built once per render, but a run can create a project and then edit it in
+  // the same turn, so the commit path reads the open project from a ref instead of a closure.
+  const liveActiveId = useRef<string>(activeProjectId);
   const [device, setDevice] = useState<Device>("desktop");
   const [zoom, setZoom] = useState(1);
-  const [drag, setDrag] = useState<{ projectId: string; nodeId: string } | null>(null);
-  const [dropTarget, setDropTarget] = useState<{ projectId: string; nodeId: string; place?: "before" | "inside" | "after" } | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [userName, setUserName] = useState("");
   const [libSection, setLibSection] = useState<"mascots" | "agents" | undefined>(undefined);
   const [projectsOpen, setProjectsOpen] = useState(false);
   const [trash, setTrash] = useState<TrashItem[]>([]);
   const [qeOpen, setQeOpen] = useState(false);
+  /**
+   * The open text session, if any: the one block that has a caret in it. The ref is the truth
+   * (it is read inside click and key handlers that run before the next render); the state only
+   * exists so the canvas knows which block to give the editor to.
+   */
+  const [editSession, setEditSession] = useState<{ projectId: string; nodeId: string } | null>(null);
+  const sessionRef = useRef<{ projectId: string; nodeId: string; text: string } | null>(null);
   const [ghostFileRef, ghostFileSet] = [useRef<HTMLInputElement>(null), 0];
   const [ghost, setGhost] = useState<{ w: number; h: number; projectId: string; parentId: string; index: number; node: ForgeNode; left: number; top: number } | null>(null);
-  useEffect(() => { setQeOpen(false); }, [selection?.nodeId]);
+  // The quick editor belongs to one block: picking another closes it, the same as before.
+  useEffect(() => selectionStore.subscribe(() => setQeOpen(false)), []);
   useEffect(() => { setTrash(loadTrash()); }, []);
   const toTrash = (list: ForgeProject[]) => setTrash((t) => { const n = [...list.map((project) => ({ project, deletedAt: new Date().toISOString() })), ...t.filter((x) => !list.some((p) => p.id === x.project.id))]; saveTrash(n); return n; });
   function restoreFromTrash(id: string) {
     const item = trash.find((t) => t.project.id === id); if (!item) return;
     const n = trash.filter((t) => t.project.id !== id); setTrash(n); saveTrash(n);
     const exists = projects.some((p) => p.id === id);
-    const proj = exists ? { ...item.project, id: uid("proj") } : item.project;
+    const proj = exists ? { ...item.project, id: newProjectId(projects.map((p) => p.id)) } : item.project;
     commit([...projects, proj]); openProject(proj.id); flash(`${proj.name} restored`);
   }
   const [versionsOpen, setVersionsOpen] = useState(false);
   const [versions, setVersions] = useState<ForgeVersion[]>([]);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const [saved, setSaved] = useState(true);
+  const [dirty, setDirty] = useState(false);
+  const [saveState, setSaveState] = useState<SaveState>("saved");
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [savedAt, setSavedAt] = useState<number | null>(null);
+  /** Where the last successful save landed: the server record, or the browser cache. */
+  const [savedWhere, setSavedWhere] = useState<SaveWhere | null>(null);
+  const dirtyRef = useRef(dirty);
+  dirtyRef.current = dirty;
+  const savingRef = useRef(false);
+  /** Autosave: on unless the person turns it off, and never while a save is already running. */
+  const [autosave, setAutosave] = useState(true);
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("sdex.autosave") === "0") setAutosave(false);
+    } catch { /* ignore */ }
+  }, []);
+  const toggleAutosave = () =>
+    setAutosave((on) => {
+      const next = !on;
+      try {
+        window.localStorage.setItem("sdex.autosave", next ? "1" : "0");
+      } catch { /* ignore */ }
+      if (next && dirtyRef.current) flash("Autosave on");
+      return next;
+    });
   const [railCollapsed, setRailCollapsed] = useState(false);
   const [fitScale, setFitScale] = useState(1);
-  const [leftW, setLeftW] = useState(280);
+  const [leftW, setLeftW] = useState(248);
   const [rightW, setRightW] = useState(300);
   useEffect(() => {
     try {
       const l = Number(window.localStorage.getItem("sdex.left.w"));
       const r = Number(window.localStorage.getItem("sdex.right.w"));
       if (l >= 220 && l <= 520) setLeftW(l);
-      if (r >= 240 && r <= 560) setRightW(r);
+      // The properties column stays the narrower of the two side panels: a stored wider value is clamped.
+      if (r >= 260) setRightW(Math.min(340, Math.max(260, r)));
     } catch { /* ignore */ }
   }, []);
   const resizePanel = (side: "left" | "right") => (event: React.PointerEvent) => {
@@ -187,7 +247,7 @@ export default function Editor() {
     let latest = startW;
     const move = (ev: PointerEvent) => {
       const delta = side === "left" ? ev.clientX - startX : startX - ev.clientX;
-      latest = Math.round(Math.min(side === "left" ? 520 : 560, Math.max(side === "left" ? 220 : 240, startW + delta)));
+      latest = Math.round(Math.min(side === "left" ? 520 : 340, Math.max(side === "left" ? 220 : 260, startW + delta)));
       if (side === "left") setLeftW(latest); else setRightW(latest);
     };
     const up = () => {
@@ -203,7 +263,9 @@ export default function Editor() {
   };
   const [pickFor, setPickFor] = useState<string | null>(null);
   const [leaveAsk, setLeaveAsk] = useState<null | "project" | "template">(null);
-  const [history, setHistory] = useState<{ past: ForgeProject[][]; future: ForgeProject[][] }>({
+  /** Each snapshot keeps the project that was being edited, so undo goes back to it, not just to its tree. */
+  type Snapshot = { projects: ForgeProject[]; activeProjectId: string };
+  const [history, setHistory] = useState<{ past: Snapshot[]; future: Snapshot[] }>({
     past: [],
     future: [],
   });
@@ -216,16 +278,49 @@ export default function Editor() {
   }, [projects]);
 
   const activeProject = projects.find((p) => p.id === activeProjectId) ?? projects[0];
+  /** Whoever the person put in the crew is who the chat talks to; with an empty crew it is a plain agent. */
+  const crew = useCrew(activeProjectId);
   useEffect(() => {
     if (!activeProject) return;
     const idle = setTimeout(() => { getExportFiles(activeProject); }, 350);
     return () => clearTimeout(idle);
   }, [activeProject]);
-  const selectedProject = projects.find((p) => p.id === selection?.projectId) ?? null;
-  const selectedNode = useMemo(
-    () => (selectedProject && selection ? findNode(selectedProject.ast, selection.nodeId) : null),
-    [selectedProject, selection],
-  );
+  /**
+   * One id-to-node index per tree, cached against the tree object itself. It is not rebuilt when
+   * the selection changes, and a twenty-block selection costs twenty lookups instead of fifty
+   * thousand node visits.
+   */
+  const indexCache = useRef<{ ast: ForgeNode; map: Map<string, ForgeNode> } | null>(null);
+  function indexFor(ast: ForgeNode): Map<string, ForgeNode> {
+    if (indexCache.current && indexCache.current.ast === ast) return indexCache.current.map;
+    const map = new Map<string, ForgeNode>();
+    const walk = (node: ForgeNode) => {
+      map.set(node.id, node);
+      for (const child of node.children) walk(child);
+    };
+    walk(ast);
+    indexCache.current = { ast, map };
+    return map;
+  }
+  const projectOf = (projectId: string | null | undefined) => (projectId ? projects.find((p) => p.id === projectId) ?? null : null);
+  /** The selected block, or null. Read at call time, never captured. */
+  const nodeOf = (nodeId: string | null | undefined) => {
+    const project = projectOf(sel()?.projectId);
+    return project && nodeId ? indexFor(project.ast).get(nodeId) ?? null : null;
+  };
+  /** Every selected block, anchor first, no duplicates: the properties panel shows their shared values. */
+  const nodesFor = (ids: string[]) => {
+    const project = projectOf(sel()?.projectId);
+    if (!project) return [];
+    const index = indexFor(project.ast);
+    const out: ForgeNode[] = [];
+    for (const id of ids) {
+      const found = index.get(id);
+      if (found && !out.includes(found)) out.push(found);
+    }
+    return out;
+  };
+  const selectedNodeNow = () => nodeOf(sel()?.nodeId);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(projectsKey());
@@ -237,7 +332,18 @@ export default function Editor() {
           const clean = parsed
             .filter((x) => x && typeof x.id === "string" && x.ast && typeof x.ast === "object")
             .map((x) => sanitizeProject({ ...x, name: String(x.name ?? "Project").slice(0, 80) }));
-          if (clean.length) { next = clean; pristine.current = new Map(); }
+          if (clean.length) {
+            const repaired = dedupeProjectIds(clean);
+            next = repaired.projects;
+            pristine.current = new Map();
+            if (repaired.renamed.length) {
+              // Two projects shared one id, which is exactly how a save lands on the wrong project.
+              // Nothing is merged or dropped: the duplicates get ids of their own and the next save
+              // writes the repaired list, so the fix survives a reload.
+              setDirty(true);
+              flash(`Repaired ${repaired.renamed.length} duplicate project id${repaired.renamed.length === 1 ? "" : "s"}`);
+            }
+          }
         }
       } catch {
         /* ignore corrupt storage */
@@ -259,13 +365,91 @@ export default function Editor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const autosaveTimer = useRef<number | null>(null);
+  /**
+   * The server record is the truth for this session; the browser cache is only a copy of it.
+   * Read it once on mount and adopt it, so the same browser on another day, or after a reload,
+   * opens the work that was actually saved rather than whatever the cache last held.
+   */
+  /** Put a server record on screen: projects, open tabs, active project and the versions it holds. */
+  function adopt(loaded: NonNullable<Awaited<ReturnType<typeof loadProjects>>>) {
+    const clean = dedupeProjectIds(loaded.projects.filter((p) => p && p.ast && typeof p.ast === "object").map((p) => sanitizeProject({ ...p, name: String(p.name ?? "Project").slice(0, 80) })));
+    const next = clean.projects;
+    if (!next.length) return false;
+    setProjects(next);
+    const open = (loaded.ui?.openIds?.length ? loaded.ui.openIds : next.slice(0, 2).map((p) => p.id)).filter((id) => next.some((p) => p.id === id)).slice(0, 2);
+    setOpenIds(open.length ? open : [next[0].id]);
+    setActiveProjectId(loaded.ui?.activeProjectId && next.some((p) => p.id === loaded.ui!.activeProjectId) ? loaded.ui!.activeProjectId : next[0].id);
+    if (loaded.ui && loaded.ui.home === false) setHome(false);
+    setVersions(
+      (loaded.versions ?? [])
+        .filter((v) => (v as { ast?: unknown }).ast)
+        .map((v) => ({ id: v.id, projectId: v.projectId, name: v.name, at: v.at, ast: (v as unknown as { ast: ForgeNode }).ast })),
+    );
+    setSavedWhere("server");
+    setSaveState("saved");
+    setDirty(false);
+    return true;
+  }
+
+  /**
+   * A record claimed by an agent can change while this tab is open. Every few seconds, when there is
+   * nothing unsaved here, take the newer revision so the person sees what the agent did.
+   */
   useEffect(() => {
-    if (saved) return;
+    let stop = false;
+    const t = window.setInterval(async () => {
+      if (stop || dirtyRef.current || savingRef.current) return;
+      const meta = await sessionMeta();
+      if (!meta || stop || dirtyRef.current) return;
+      const known = serverRev();
+      if (known === null || meta.rev <= known) return;
+      const loaded = await loadProjects();
+      if (stop || !loaded || loaded.where !== "server" || dirtyRef.current) return;
+      if (adopt(loaded)) flash("Pulled the agent's change");
+    }, 5000);
+    return () => {
+      stop = true;
+      window.clearInterval(t);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const loaded = await loadProjects();
+      if (cancelled || !loaded || loaded.where !== "server") return;
+      if (dirtyRef.current) return;
+      adopt(loaded);
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const autosaveTimer = useRef<number | null>(null);
+  /**
+   * Autosave: a change saves itself once the person stops typing, about a second later. It is off
+   * while a save is in flight, and it parks after a failure until the next change (or Retry), so a
+   * broken server is reported once instead of being hammered every second.
+   */
+  useEffect(() => {
+    if (!autosave || !dirty || savingRef.current) return;
+    if (saveState === "failed" || saveState === "saving") return;
+    const t = window.setTimeout(() => {
+      void saveProject(true);
+    }, 1200);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autosave, dirty, projects, activeProjectId, openIds, home, saveState]);
+
+  useEffect(() => {
+    if (!dirty) return;
     const h = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
     window.addEventListener("beforeunload", h);
     return () => window.removeEventListener("beforeunload", h);
-  }, [saved]);
+  }, [dirty]);
 
   function flash(message: string) {
     setToast(message);
@@ -273,40 +457,65 @@ export default function Editor() {
   }
 
   function commit(next: ForgeProject[]) {
-    setHistory((prev) => ({ past: [...prev.past.slice(-49), projects], future: [] }));
+    const before = liveProjects.current;
+    liveProjects.current = next;
+    setHistory((prev) => ({ past: [...prev.past.slice(-49), { projects: before, activeProjectId }], future: [] }));
     setProjects(next);
-    setSaved(false);
-    scheduleSave(next);
+    markDirty();
   }
 
-  // Manual save only: nothing is written to storage until the user presses Save.
-  function scheduleSave(_next: ForgeProject[]) { void _next; setSaved(false); }
+  useEffect(() => {
+    liveProjects.current = projects;
+  }, [projects]);
+
+  useEffect(() => {
+    liveActiveId.current = activeProjectId;
+  }, [activeProjectId]);
+
+  /**
+   * A change only makes the document dirty. Nothing claims to be saved until storage has
+   * confirmed the write, so the status bar never says saved over an empty store.
+   */
+  function markDirty() {
+    setDirty(true);
+    setSaveState("idle");
+    setSaveError(null);
+  }
+
+  function scheduleSave(_next: ForgeProject[]) { void _next; markDirty(); }
 
   function undo() {
     if (!history.past.length) return;
     const previous = history.past[history.past.length - 1];
-    setHistory({ past: history.past.slice(0, -1), future: [projects, ...history.future] });
-    setProjects(previous);
-    scheduleSave(previous);
+    setHistory({ past: history.past.slice(0, -1), future: [{ projects, activeProjectId }, ...history.future] });
+    setProjects(previous.projects);
+    setActiveProjectId(previous.activeProjectId);
+    scheduleSave(previous.projects);
   }
 
   function redo() {
     if (!history.future.length) return;
     const next = history.future[0];
-    setHistory({ past: [...history.past, projects], future: history.future.slice(1) });
-    setProjects(next);
-    scheduleSave(next);
+    setHistory({ past: [...history.past, { projects, activeProjectId }], future: history.future.slice(1) });
+    setProjects(next.projects);
+    setActiveProjectId(next.activeProjectId);
+    scheduleSave(next.projects);
   }
 
   function withSelection(mutate: (project: ForgeProject, nodeId: string) => ForgeNode) {
     // With nothing selected the page itself is the target, so page-wide settings stay reachable.
-    const target = selection ?? { projectId: activeProjectId, nodeId: activeProject.ast.id };
+    const anchor = sel();
+    const target = anchor ?? { projectId: activeProjectId, nodeId: activeProject.ast.id };
+    // A shift-clicked set edits together, in one undo step: the panel shows their shared value and
+    // every one of them receives the change.
+    const ids = anchor ? selectionStore.idsFor(anchor.projectId) : [target.nodeId];
     commit(
-      projects.map((project) =>
-        project.id === target.projectId
-          ? { ...project, ast: mutate(project, target.nodeId) }
-          : project,
-      ),
+      projects.map((project) => {
+        if (project.id !== target.projectId) return project;
+        let ast = project.ast;
+        for (const id of ids) ast = mutate({ ...project, ast }, id);
+        return { ...project, ast };
+      }),
     );
   }
 
@@ -347,22 +556,35 @@ export default function Editor() {
   }
 
   function moveGroup(direction: -1 | 1) {
-    if (!selection || !selectedNode) return;
-    const project = projects.find((p) => p.id === selection.projectId);
+    const selectedNode = selectedNodeNow();
+    const anchor = sel();
+    if (!anchor || !selectedNode) return;
+    const project = projects.find((p) => p.id === anchor.projectId);
     const parent = project ? findParent(project.ast, selectedNode.id) : null;
     if (!project || !parent || parent.type === "Page") return;
     commit(projects.map((p) => (p.id === project.id ? { ...p, ast: moveSibling(p.ast, parent.id, direction) } : p)));
   }
 
   function deleteSelected() {
-    if (!selection || !selectedNode || selectedNode.type === "Page") return;
-    withSelection((project, nodeId) => removeNode(project.ast, nodeId));
-    setSelection(null);
+    const anchor = sel();
+    if (!anchor) return;
+    const project = projects.find((p) => p.id === anchor.projectId);
+    if (!project) return;
+    const multi = multiNow();
+    const ids = (multi.length > 1 ? multi : [anchor.nodeId]).filter((id) => id !== project.ast.id);
+    if (!ids.length) return;
+    let ast = project.ast;
+    for (const id of ids) ast = removeNode(ast, id);
+    commit(projects.map((p) => (p.id === project.id ? { ...p, ast } : p)));
+    selectionStore.clear();
+    flash(ids.length > 1 ? `Removed ${ids.length} blocks` : "Removed");
   }
 
   function removeWithGhost() {
-    if (!selection || !selectedNode || selectedNode.type === "Page") return;
-    const pr = projects.find((x) => x.id === selection.projectId);
+    const selectedNode = selectedNodeNow();
+    const anchor = sel();
+    if (!anchor || !selectedNode || selectedNode.type === "Page") return;
+    const pr = projects.find((x) => x.id === anchor.projectId);
     const par = pr ? findParent(pr.ast, selectedNode.id) : null;
     const el = document.querySelector(`[data-forge-id="${selectedNode.id}"]`) as HTMLElement | null;
     const r = el?.getBoundingClientRect();
@@ -395,18 +617,45 @@ export default function Editor() {
     setSelection({ projectId: ghost.projectId, nodeId: ghost.node.id });
     setGhost(null);
   }
-  useEffect(() => { if (selection) setGhost(null); }, [selection?.nodeId]);
+  // A dashed slot only exists while nothing is selected: selecting anything puts it away.
+  useEffect(() => selectionStore.subscribe(() => { if (selectionStore.get().selection) setGhost(null); }), []);
 
   function duplicateSelected() {
-    if (!selection || !selectedNode || selectedNode.type === "Page") return;
+    const selectedNode = selectedNodeNow();
+    const anchor = sel();
+    if (!anchor || !selectedNode || selectedNode.type === "Page") return;
     const copy = cloneWithNewIds(selectedNode);
     withSelection((project, nodeId) => insertAfter(project.ast, nodeId, copy));
-    setSelection({ projectId: selection.projectId, nodeId: copy.id });
+    selectionStore.select(anchor.projectId, copy.id);
   }
 
   /** Drag-to-reorder from the layer tree: land the node at an index inside its own parent. */
   function reorderNode(nodeId: string, parentId: string, index: number) {
     commit(projects.map((p) => (p.id === activeProjectId ? { ...p, ast: moveNode(p.ast, nodeId, parentId, index) } : p)));
+  }
+
+  /**
+   * A tree drag that carries a selection. The index the tree reports counts the parent's children
+   * before anything moves, so the blocks taken out from above it are discounted first.
+   */
+  function reorderNodes(ids: string[], parentId: string, index: number) {
+    const project = activeProject;
+    const parent = findNode(project.ast, parentId);
+    if (!parent) return;
+    const above = parent.children.slice(0, index).filter((child) => ids.includes(child.id)).length;
+    const at = Math.max(0, index - above);
+    commit(projects.map((p) => (p.id === project.id ? { ...p, ast: moveNodes(p.ast, ids, parentId, at) } : p)));
+  }
+
+  /**
+   * A drag that starts in the layer tree. The canvas reads the drag from the same store a canvas
+   * drag writes to, so a tree row dropped on another project travels the canvas path exactly.
+   */
+  function treeDragStart(nodeId: string) {
+    const project = activeProject;
+    const inSelection =
+      selectionStore.idsFor(project.id).length > 1 && selectionStore.has(nodeId);
+    dragStore.begin({ projectId: project.id, nodeId, ids: inSelection ? selectionStore.idsFor(project.id) : [nodeId] });
   }
 
   function moveSelected(direction: -1 | 1) {
@@ -418,8 +667,9 @@ export default function Editor() {
     const built = buildPreset(presetId);
     if (!built) return;
     const preset = retheme(built, themeOf(project));
+    const anchor = sel();
     const target =
-      selection && selection.projectId === project.id ? findNode(project.ast, selection.nodeId) : null;
+      anchor && anchor.projectId === project.id ? findNode(project.ast, anchor.nodeId) : null;
     const parent = target ? (canContain(target.type) ? target : findParent(project.ast, target.id)) : null;
     // Whole page sections (Navbar, Hero, Pricing...) always go on the page itself, right after the section you are in. They never nest inside each other.
     let ast: ForgeNode;
@@ -451,8 +701,7 @@ export default function Editor() {
     commit(projects.map((p) => (p.id === projectId ? { ...p, ast: updateNode(p.ast, targetId, (n) => ({ ...n, props: { ...n.props, ...props } })) } : p)));
     setSelection({ projectId, nodeId: targetId });
     setActiveProjectId(projectId);
-    setDrag(null);
-    setDropTarget(null);
+    dragStore.end();
     flash(`${label} applied to ${node?.name ?? "character"}`);
   }
 
@@ -469,9 +718,10 @@ export default function Editor() {
       };
     }
     if (!wholeTemplate) incoming = retheme(incoming, themeOf(project));
+    const anchor = sel();
     const target =
-      !wholeTemplate && selection && selection.projectId === project.id
-        ? findNode(project.ast, selection.nodeId)
+      !wholeTemplate && anchor && anchor.projectId === project.id
+        ? findNode(project.ast, anchor.nodeId)
         : null;
     const parent = target ? (canContain(target.type) ? target : findParent(project.ast, target.id)) : null;
     const page = project.ast;
@@ -489,8 +739,9 @@ export default function Editor() {
 
   function applyFont(stack: string, label: string) {
     const project = activeProject;
+    const anchor = sel();
     const targetId =
-      selection && selection.projectId === project.id ? selection.nodeId : project.ast.id;
+      anchor && anchor.projectId === project.id ? anchor.nodeId : project.ast.id;
     const ast = updateNode(project.ast, targetId, (node) => ({
       ...node,
       style: { ...node.style, fontFamily: stack },
@@ -500,6 +751,10 @@ export default function Editor() {
   }
 
   function dropOnNode(projectId: string, nodeId: string, shiftKey: boolean, dataTransfer: DataTransfer, place: "before" | "inside" | "after" = "inside") {
+    const drag = dragStore.get().drag;
+    // The gesture carries the intent: Alt held means copy, and everything else follows from where
+    // the block is dropped. There is no mode to switch on.
+    const alt = dragStore.get().alt;
     const targetProject = projects.find((p) => p.id === projectId);
     if (!targetProject) return;
     const targetNode = findNode(targetProject.ast, nodeId);
@@ -522,42 +777,139 @@ export default function Editor() {
 
     const jsonPayload = dataTransfer.getData("application/x-forge-json");
 
-    if (!presetId && !jsonPayload && drag && mode === "swap" && !shiftKey) {
+    // Dragging a multi-selection carries every selected block, in the order they sit in the document,
+    // as one change so a single undo puts them all back. Move takes them out of the project they came
+    // from; Copy leaves that project alone and lands fresh copies. Both work across projects: a
+    // selection dragged from one preview to another arrives native to its new home, planned the same
+    // way a single block is, so colours, fonts and links are decided before either tree is written.
+    const draggedIds = drag && drag.ids && drag.ids.length > 1 ? drag.ids : null;
+    if (drag && draggedIds && !presetId && !jsonPayload) {
+      const copying = alt;
+      const donor = projects.find((p) => p.id === drag.projectId);
+      // Document order, not click order: the blocks land in the order they sit in the source.
+      const picked = donor
+        ? flatten(donor.ast)
+            .map(({ node }) => node)
+            .filter((node) => draggedIds.includes(node.id))
+        : [];
+      if (donor && picked.length) {
+        // Dropping the selection onto itself, or into one of the blocks coming with it, is not a move.
+        if (picked.some((node) => node.id === nodeId || findNode(node, nodeId))) {
+          dragStore.end();
+          return;
+        }
+        const crossProject = donor.id !== targetProject.id;
+        const targetParent = targetNode.type === "Page" ? null : findParent(targetProject.ast, targetNode.id);
+        const parentId = place === "inside" && canContain(targetNode.type) ? targetNode.id : targetParent?.id ?? targetProject.ast.id;
+        let targetAst = targetProject.ast;
+        let sourceAst = donor.ast;
+        if (!copying) {
+          for (const node of picked) {
+            targetAst = removeNode(targetAst, node.id);
+            sourceAst = removeNode(sourceAst, node.id);
+          }
+        }
+        // Where the first block lands, read from the tree as it stands after the move, so a
+        // selection that already sits next to the target does not jump to the end.
+        const after = findNode(targetAst, parentId)?.children ?? [];
+        const at = after.findIndex((child) => child.id === targetNode.id);
+        const refId =
+          place === "before" && targetNode.type !== "Page"
+            ? targetNode.id
+            : place === "after" && targetNode.type !== "Page"
+              ? after[at + 1]?.id ?? null
+              : place === "inside" && canContain(targetNode.type)
+                ? null
+                : after[at + 1]?.id ?? null;
+        const base = refId ? Math.max(0, after.findIndex((child) => child.id === refId)) : after.length;
+        const inserted: ForgeNode[] = [];
+        const plans: SwapReport[] = [];
+        picked.forEach((node, offset) => {
+          let incoming = copying ? cloneWithNewIds(node) : node;
+          if (crossProject) {
+            const plan = planSwap(incoming, donor.ast, targetProject.ast);
+            incoming = plan.node;
+            plans.push(plan.report);
+          }
+          targetAst = insertChild(targetAst, parentId, incoming, base + offset);
+          inserted.push(incoming);
+        });
+        const next = projects.map((project) => {
+          if (project.id === targetProject.id) return { ...project, ast: targetAst };
+          if (!copying && project.id === donor.id) return { ...project, ast: sourceAst };
+          return project;
+        });
+        const verb = copying ? "Copied" : "Moved";
+        const carried = carriedLine(plans);
+        const write = () => {
+          commit(next);
+          setSelection({ projectId: targetProject.id, nodeId: inserted[0].id });
+          setMulti(inserted.map((node) => node.id));
+          setActiveProjectId(targetProject.id);
+          flash(`${verb} ${inserted.length} blocks to ${targetProject.name}${carried ? `. ${carried}` : ""}`);
+        };
+        dragStore.end();
+        // Across projects the report comes first: the same contract a swap gets.
+        if (crossProject && plans.length) {
+          setPendingMigration({
+            mode: copying ? "copy" : "move",
+            sides: [{ project: targetProject.name, part: `${inserted.length} blocks`, report: combineReports(plans) }],
+            apply: write,
+          });
+          return;
+        }
+        write();
+        return;
+      }
+      // A multi-selection with nothing left to carry (stale ids) must not fall through and copy the
+      // one grabbed block: the drag said the whole selection, so it does nothing instead.
+      dragStore.end();
+      return;
+    }
+
+    if (!presetId && !jsonPayload && drag && !alt && !shiftKey && drag.projectId !== projectId) {
       const sp = projects.find((p) => p.id === drag.projectId);
       const sn = sp ? findNode(sp.ast, drag.nodeId) : null;
       if (sp && sn && sn.type !== "Page" && targetNode.type !== "Page" && sn.id !== targetNode.id) {
         if (findNode(sn, targetNode.id) || findNode(targetNode, sn.id)) {
           flash("Can't swap a part with its own parent or child");
-          setDrag(null);
-          setDropTarget(null);
+          dragStore.end();
           return;
         }
-        const toTarget = sp.id === targetProject.id ? sn : retheme(sn, themeOf(targetProject));
-        const toSource = sp.id === targetProject.id ? targetNode : retheme(targetNode, themeOf(sp));
-        const replaceIn = (node: ForgeNode): ForgeNode => ({
-          ...node,
-          children: node.children.map((c) =>
-            c.id === sn.id && sp.id === targetProject.id ? toSource
-            : c.id === targetNode.id ? toTarget
-            : replaceIn(c),
-          ),
+        if (sp.id === targetProject.id) {
+          // Same project: the two parts change places inside one tree.
+          const a = swapInTree(sp.ast, targetNode.id, sn);
+          const b = swapInTree(a, sn.id, targetNode);
+          commit(projects.map((project) => (project.id === sp.id ? { ...project, ast: b } : project)));
+          setSelection({ projectId: sp.id, nodeId: targetNode.id });
+          dragStore.end();
+          flash(`Swapped ${sn.name} with ${targetNode.name}`);
+          return;
+        }
+        // Two projects: each part is planned into its new home (recoloured, re-fonted, checked
+        // for assets and links) before either tree is written, so a swap is never half done. The
+        // plans wait for the migration report: nothing is saved until it is confirmed.
+        const intoTarget = planSwap(sn, sp.ast, targetProject.ast);
+        const intoSource = planSwap(targetNode, targetProject.ast, sp.ast);
+        dragStore.end();
+        setPendingMigration({
+          mode: "swap",
+          sides: [
+            { project: targetProject.name, part: sn.name, report: intoTarget.report },
+            { project: sp.name, part: targetNode.name, report: intoSource.report },
+          ],
+          apply: () => {
+            const next = projects.map((project) =>
+              project.id === targetProject.id ? { ...project, ast: swapInTree(targetProject.ast, targetNode.id, intoTarget.node) }
+              : project.id === sp.id ? { ...project, ast: swapInTree(sp.ast, sn.id, intoSource.node) }
+              : project,
+            );
+            commit(next);
+            setSelection({ projectId: targetProject.id, nodeId: intoTarget.node.id });
+            setActiveProjectId(targetProject.id);
+            flash(`Swapped ${sn.name} with ${targetNode.name}. ${reportLine(intoTarget.report)}`);
+          },
         });
-        const replaceSrc = (node: ForgeNode): ForgeNode => ({
-          ...node,
-          children: node.children.map((c) => (c.id === sn.id ? toSource : replaceSrc(c))),
-        });
-        const swapped = projects.map((project) => {
-          if (sp.id === targetProject.id && project.id === sp.id) return { ...project, ast: replaceIn(project.ast) };
-          if (project.id === targetProject.id) return { ...project, ast: replaceIn(project.ast) };
-          if (project.id === sp.id) return { ...project, ast: replaceSrc(project.ast) };
-          return project;
-        });
-        commit(swapped);
-        setSelection({ projectId: targetProject.id, nodeId: toTarget.id });
-        setActiveProjectId(targetProject.id);
-        setDrag(null);
-        setDropTarget(null);
-        flash(`Swapped ${sn.name} with ${targetNode.name}`);
         return;
       }
     }
@@ -577,7 +929,7 @@ export default function Editor() {
       const sourceNode = sourceProject ? findNode(sourceProject.ast, drag.nodeId) : null;
       if (sourceProject && sourceNode) {
         source = drag;
-        moving = mode === "move";
+        moving = !alt;
         incoming = moving ? sourceNode : cloneWithNewIds(sourceNode);
       }
     }
@@ -585,7 +937,17 @@ export default function Editor() {
     if (!incoming) return;
     if (incoming.type === "Page") return;
     const fromElsewhere = Boolean(presetId || jsonPayload) || (source !== null && source.projectId !== projectId);
-    if (fromElsewhere) incoming = retheme(incoming, themeOf(targetProject));
+    let carryReport: SwapReport | null = null;
+    if (source && source.projectId !== projectId) {
+      // A part dragged out of another project arrives native: colours, fonts and radius follow the
+      // project it lands in, and anything that cannot come across is reported, not discovered later.
+      const donor = projects.find((p) => p.id === source.projectId);
+      if (donor) {
+        const plan = planSwap(incoming, donor.ast, targetProject.ast);
+        incoming = plan.node;
+        carryReport = plan.report;
+      }
+    } else if (fromElsewhere) incoming = retheme(incoming, themeOf(targetProject));
     if (source && (source.nodeId === nodeId || findNode(incoming, nodeId))) return;
 
     const inserted = incoming;
@@ -616,16 +978,44 @@ export default function Editor() {
       return ast === project.ast ? project : { ...project, ast };
     });
 
-    commit(next);
-    setSelection({ projectId, nodeId: inserted.id });
-    setActiveProjectId(projectId);
-    setDrag(null);
-    setDropTarget(null);
-    flash(
-      presetId
-        ? `${inserted.name} inserted`
-        : `${moving ? "Moved" : "Copied"} ${inserted.name} to ${targetProject.name}`,
-    );
+    // Inside one project the name is the same on both sides, so "to <project>" would say nothing:
+    // the toast names the block and where it went instead.
+    const sameProject = Boolean(source && source.projectId === projectId);
+    const where =
+      targetNode.type === "Page"
+        ? ""
+        : ` ${place === "before" ? "above" : place === "after" ? "below" : "into"} ${targetNode.name}`;
+    const write = () => {
+      commit(next);
+      setSelection({ projectId, nodeId: inserted.id });
+      setActiveProjectId(projectId);
+      flash(
+        presetId
+          ? `${inserted.name} inserted`
+          : sameProject
+            ? `${moving ? "Moved" : "Copied"} ${inserted.name}${where}`
+            : `${moving ? "Moved" : "Copied"} ${inserted.name} to ${targetProject.name}`,
+      );
+    };
+    dragStore.end();
+    // A part arriving from another project shows its migration report first, like a swap does.
+    if (carryReport && !sameProject && !presetId) {
+      setPendingMigration({
+        mode: moving ? "move" : "copy",
+        sides: [{ project: targetProject.name, part: inserted.name, report: carryReport }],
+        apply: write,
+      });
+      return;
+    }
+    write();
+  }
+
+  /** Write a confirmed migration: one commit, so one undo puts every project back. */
+  function applyPendingMigration() {
+    const migration = pendingMigration;
+    if (!migration) return;
+    setPendingMigration(null);
+    migration.apply();
   }
 
   function dropOnFrame(projectId: string, dataTransfer: DataTransfer) {
@@ -634,7 +1024,7 @@ export default function Editor() {
     dropOnNode(projectId, project.ast.id, false, dataTransfer);
   }
 
-  function saveVersion() {
+  async function saveVersion() {
     const version: ForgeVersion = {
       id: uid("ver"),
       projectId: activeProject.id,
@@ -643,7 +1033,21 @@ export default function Editor() {
       ast: cloneWithNewIds(activeProject.ast),
     };
     setVersions((prev) => [version, ...prev].slice(0, 40));
-    flash(`${version.name} saved`);
+    const wrote = await persistVersion(projects, { activeProjectId, openIds, home }, activeProject.id, version.name);
+    if (!wrote.ok) {
+      flash(`${version.name} kept in this browser only: ${wrote.error ?? "the server did not answer"}`);
+      return;
+    }
+    // The record is the truth for versions too: read back what it holds, newest first.
+    const list = await loadVersions();
+    if (list.length) {
+      setVersions(
+        list
+          .filter((v) => (v as { ast?: unknown }).ast)
+          .map((v) => ({ id: v.id, projectId: v.projectId, name: v.name, at: v.at, ast: (v as unknown as { ast: ForgeNode }).ast })),
+      );
+    }
+    flash(`${version.name} saved to the server`);
   }
 
   function restoreVersion(version: ForgeVersion) {
@@ -676,7 +1080,7 @@ export default function Editor() {
   }
 
   function requestHome(tab: "project" | "template") {
-    if (saved || home) { setHomeTab(tab); goHome(); return; }
+    if (!dirty || home) { setHomeTab(tab); goHome(); return; }
     setLeaveAsk(tab);
   }
 
@@ -694,7 +1098,9 @@ export default function Editor() {
     setActiveProjectId(next[0].id);
     setHistory({ past: [], future: [] });
     setSelection(null);
-    setSaved(true);
+    setDirty(false);
+    setSaveState("saved");
+    setSaveError(null);
   }
 
   /**
@@ -719,12 +1125,12 @@ export default function Editor() {
     const project: ForgeProject = { id: payload.id, name: payload.name || "Agent project", ast: payload.ast, theme: DEFAULT_THEME };
     const next = [...projects.filter((x) => x.id !== project.id), project];
     commit(next);
-    // An adopted project is already saved on the server: persist it here too, so leaving does not ask about unsaved changes.
-    try {
-      window.localStorage.setItem(projectsKey(), JSON.stringify(next));
-      window.localStorage.setItem(`${projectsKey()}.ui`, JSON.stringify({ activeProjectId: project.id, openIds: [project.id, ...openIds.filter((x) => x !== project.id)].slice(0, 2), home: false }));
-    } catch { /* storage full: the project stays open for this session */ }
-    setSaved(true);
+    // An adopted project is already saved on the server: persist it here too, and only report
+    // saved when the local write actually landed.
+    const wrote = await saveProjects(next, { activeProjectId: project.id, openIds: [project.id, ...openIds.filter((x) => x !== project.id)].slice(0, 2), home: false });
+    setSaveState(wrote.ok ? "saved" : "failed");
+    setDirty(!wrote.ok);
+    setSaveError(wrote.ok ? null : wrote.error ?? "the local copy did not save");
     setActiveProjectId(project.id);
     setOpenIds((prev) => [project.id, ...prev.filter((x) => x !== project.id)].slice(0, 2));
     setSelection(null);
@@ -742,7 +1148,7 @@ export default function Editor() {
     const theme = DEFAULT_THEME;
     let project: ForgeProject;
     if (item.kind === "template") {
-      project = { id: uid("proj"), name: item.name, ast: item.node };
+      project = { id: newProjectId(projects.map((p) => p.id)), name: item.name, ast: item.node };
     } else {
       const base = makeBlank(`${item.name}`);
       const section = base.ast.children[0];
@@ -771,8 +1177,7 @@ export default function Editor() {
   }
 
   function makeBlank(name: string): ForgeProject {
-    const p = blankSkeleton(name, projects.length + 1);
-    return p;
+    return blankSkeleton(name, projects.length + 1, projects.map((p) => p.id));
   }
 
   function createProject() {
@@ -807,7 +1212,7 @@ export default function Editor() {
     const next = projects.filter((project) => project.id !== id);
     commit(next);
     if (activeProjectId === id) setActiveProjectId(next[0].id);
-    if (selection?.projectId === id) setSelection(null);
+    if (sel()?.projectId === id) selectionStore.clear();
     flash("Moved to Trash");
   }
 
@@ -818,7 +1223,8 @@ export default function Editor() {
     commit(next);
     setOpenIds((prev) => { const k = prev.filter((x) => next.some((n) => n.id === x)); return k.length ? k : next.slice(0, 2).map((n) => n.id); });
     if (!next.some((x) => x.id === activeProjectId)) setActiveProjectId(next[0].id);
-    if (selection && !next.some((x) => x.id === selection.projectId)) setSelection(null);
+    const anchor = sel();
+    if (anchor && !next.some((x) => x.id === anchor.projectId)) selectionStore.clear();
     flash(`${ids.length} project${ids.length === 1 ? "" : "s"} moved to Trash`);
   }
 
@@ -846,25 +1252,90 @@ export default function Editor() {
     flash("Theme updated");
   }
 
+  /** Open a text session on one block. Only a block that holds text can be written in. */
+  function startSession(nodeId: string) {
+    if (sessionRef.current) return;
+    const project = projects.find((p) => p.id === activeProjectId) ?? activeProject;
+    const node = findNode(project.ast, nodeId);
+    if (!node || typeof node.props.text !== "string") return;
+    sessionRef.current = { projectId: project.id, nodeId, text: node.props.text };
+    editStore.set({ projectId: project.id, nodeId });
+    setEditSession({ projectId: project.id, nodeId });
+    setSelection({ projectId: project.id, nodeId });
+    setMulti([nodeId]);
+  }
+
+  /** Every keystroke lands here, in a ref: the document is not touched while someone is writing. */
+  function updateSessionText(nodeId: string, text: string) {
+    const session = sessionRef.current;
+    if (session && session.nodeId === nodeId) session.text = text;
+  }
+
+  /**
+   * Close the session. The whole session becomes one document operation, so one undo puts the
+   * block back the way it was before the first keystroke, not one character at a time.
+   */
+  function endSession() {
+    const session = sessionRef.current;
+    if (!session) return;
+    sessionRef.current = null;
+    editStore.set(null);
+    setEditSession(null);
+    const project = projects.find((p) => p.id === session.projectId);
+    const node = project ? findNode(project.ast, session.nodeId) : null;
+    if (!project || !node) return;
+    const before = node.props.text ?? "";
+    if (session.text === before) return;
+    commit(
+      projects.map((p) =>
+        p.id === session.projectId
+          ? { ...p, ast: updateNode(p.ast, session.nodeId, (n) => ({ ...n, props: { ...n.props, text: session.text } })) }
+          : p,
+      ),
+    );
+  }
+
+  // Selecting anything else closes the session first, so clicking another block commits what was
+  // written and selects the new block, with nothing to confirm.
+  const endSessionRef = useRef(endSession);
+  endSessionRef.current = endSession;
+  useEffect(
+    () =>
+      selectionStore.subscribe(() => {
+        const session = sessionRef.current;
+        if (!session) return;
+        const anchor = selectionStore.get().selection;
+        if (!anchor || anchor.projectId !== session.projectId || anchor.nodeId !== session.nodeId) endSessionRef.current();
+      }),
+    [],
+  );
+
   function handlersFor(projectId: string): PreviewHandlers {
+    const anchor = sel();
     return {
-      selectedId: selection?.projectId === projectId ? selection.nodeId : null,
-      dropTargetId: dropTarget?.projectId === projectId ? dropTarget.nodeId : null,
-      dropPlace: dropTarget?.place,
-      onSelect: (nodeId) => {
-        setSelection({ projectId, nodeId });
+      selectedId: anchor?.projectId === projectId ? anchor.nodeId : null,
+      selectedIds: selectionStore.idsFor(projectId),
+      editingId: editSession?.projectId === projectId ? editSession.nodeId : null,
+      onStartEdit: (nodeId) => startSession(nodeId),
+      onEditText: (nodeId, text) => updateSessionText(nodeId, text),
+      onExitEdit: () => endSession(),
+      onSelect: (nodeId, additive) => {
         setActiveProjectId(projectId);
+        // Both of these publish to the selection store; the block that gained the highlight and the
+        // block that lost it redraw themselves, and this editor does not render at all.
+        if (!additive) selectionStore.select(projectId, nodeId);
+        else selectionStore.toggle(projectId, nodeId);
       },
       onNodeDragStart: (nodeId) => {
-        setDrag({ projectId, nodeId });
-        setDropTarget(null);
+        // Grabbing a block that is part of a multi-selection drags the whole selection; grabbing
+        // anything else drags just that block, exactly as before.
+        const ids = selectionStore.idsFor(projectId);
+        const inSelection = ids.length > 1 && ids.includes(nodeId);
+        dragStore.begin({ projectId, nodeId, ids: inSelection ? ids : [nodeId] });
       },
-      onNodeDragOver: (nodeId, _s, place) => setDropTarget((d) => (d && d.projectId === projectId && d.nodeId === nodeId && d.place === place ? d : { projectId, nodeId, place })),
+      onNodeDragOver: (nodeId, _s, place, pointer) => dragStore.over({ projectId, nodeId, place }, pointer),
       onNodeDrop: (nodeId, shiftKey, dataTransfer, place) => dropOnNode(projectId, nodeId, shiftKey, dataTransfer, place),
-      onDragEnd: () => {
-        setDrag(null);
-        setDropTarget(null);
-      },
+      onDragEnd: () => dragStore.end(),
     };
   }
 
@@ -881,6 +1352,13 @@ export default function Editor() {
         return;
       }
       const mod = event.metaKey || event.ctrlKey;
+      const anchor = sel();
+      if (event.key === "Enter" && !mod && anchor && !el?.closest("button")) {
+        // Enter on a selected block starts writing in it. Double-click does the same on the canvas.
+        event.preventDefault();
+        startSession(anchor.nodeId);
+        return;
+      }
       if (mod && event.key.toLowerCase() === "s") { event.preventDefault(); saveProject(); return; }
       if (mod && event.key.toLowerCase() === "z") {
         event.preventDefault();
@@ -893,15 +1371,27 @@ export default function Editor() {
         duplicateSelected();
         return;
       }
+      if (mod && event.key.toLowerCase() === "g") {
+        event.preventDefault();
+        if (event.shiftKey) ungroupSelected();
+        else groupSelected();
+        return;
+      }
       if (event.key === "Delete" || event.key === "Backspace") {
-        if (selection) {
+        if (sel()) {
           event.preventDefault();
           deleteSelected();
         }
         return;
       }
       if (event.key === "Escape") {
-        setSelection(null);
+        // Escape closes the chat first, and closing it never touches the selection: a person who
+        // opened the pane to ask about a block should still have that block selected afterwards.
+        if (chatOpen) {
+          setChatOpen(false);
+          return;
+        }
+        selectionStore.clear();
         setPreviewOpen(false);
         setExportOpen(false);
         setSettingsOpen(false);
@@ -912,21 +1402,96 @@ export default function Editor() {
     return () => window.removeEventListener("keydown", onKeyDown);
   });
 
-  function saveProject() {
-    try {
-      window.localStorage.setItem(projectsKey(), JSON.stringify(projects));
-      window.localStorage.setItem(`${projectsKey()}.ui`, JSON.stringify({ activeProjectId, openIds, home }));
-    } catch {
-      flash("Could not save: browser storage is full. Export your work or delete a project.");
-      return;
-    }
-    setSaved(true);
-    flash("Saved");
+  /** Wrap the selected blocks in a container. One commit, so a single undo puts the page back. */
+  function groupSelected() {
+    const anchor = sel();
+    if (!anchor) return;
+    const project = projects.find((p) => p.id === anchor.projectId);
+    if (!project) return;
+    const multi = multiNow();
+    const ids = multi.length > 1 ? multi : [anchor.nodeId];
+    const result = groupNodes(project.ast, ids, () => uid("grp"));
+    if ("error" in result) { flash(result.error); return; }
+    commit(projects.map((p) => (p.id === project.id ? { ...p, ast: result.ast } : p)));
+    selectionStore.select(project.id, result.groupId);
+    flash(`Grouped ${result.count} blocks`);
   }
+
+  /** Take a group apart: its children go back where it was, each one keeping its own styles. */
+  function ungroupSelected() {
+    const anchor = sel();
+    if (!anchor) return;
+    const project = projects.find((p) => p.id === anchor.projectId);
+    if (!project) return;
+    const result = ungroupNode(project.ast, anchor.nodeId);
+    if ("error" in result) { flash(result.error); return; }
+    commit(projects.map((p) => (p.id === project.id ? { ...p, ast: result.ast } : p)));
+    selectionStore.selectMany(project.id, result.childIds);
+    flash(`Ungrouped ${result.childIds.length} blocks`);
+  }
+
+  async function saveProject(quiet = false) {
+    if (savingRef.current) return false;
+    savingRef.current = true;
+    setSaveState("saving");
+    setSaveError(null);
+    const result = await saveProjects(projects, { activeProjectId, openIds, home });
+    savingRef.current = false;
+    if (!result.ok) {
+      setSaveState("failed");
+      setSaveError(result.error ?? "the save did not complete");
+      setDirty(true);
+      // A conflict is not a transient failure: autosave stays parked until the next edit or a reload.
+      if (!quiet || result.conflict) flash(`Not saved: ${result.error ?? "the save did not complete"}`);
+      return false;
+    }
+    setSaveState("saved");
+    setDirty(false);
+    setSavedAt(result.at ?? Date.now());
+    setSavedWhere(result.where ?? null);
+    if (!quiet) flash(result.where === "server" ? "Saved to the server" : "Saved");
+    return true;
+  }
+
+  /**
+   * What the selection-driven parts of the editor read. The object itself never changes, so passing
+   * it down costs nothing; its fields are refreshed on every render of this component, which is what
+   * lets a slot act on the latest document while redrawing only when the selection changes.
+   */
+  const apiRef = useRef<EditorApi | null>(null);
+  apiRef.current = {
+    projects,
+    activeProject,
+    home,
+    previewOpen,
+    mobile,
+    qeOpen,
+    rightW,
+    editSession,
+    projectOf,
+    nodeOf,
+    nodesFor,
+    setQeOpen,
+    setSelection,
+    setStyle,
+    setStyleDeep,
+    setProp,
+    setName,
+    moveSelected,
+    moveGroup,
+    deleteSelected,
+    duplicateSelected,
+    groupSelected,
+    ungroupSelected,
+    removeWithGhost,
+    replaceSelectedImage: (file: File) => void replaceSelectedImage(file),
+    handlersFor,
+    resizePanel,
+  };
+  const api = useMemo(() => new Proxy({} as EditorApi, { get: (_target, key) => (apiRef.current as EditorApi)[key as keyof EditorApi] }), []);
 
   const noopHandlers: PreviewHandlers = {
     selectedId: null,
-    dropTargetId: null,
     onSelect: () => {},
     onNodeDragStart: () => {},
     onNodeDragOver: () => {},
@@ -945,13 +1510,14 @@ export default function Editor() {
 
   return (
     <TooltipProvider>
-    <div className={`flex h-screen flex-col overflow-x-clip bg-[#141415] text-[#f2f2f4] ${mobile ? "" : "pr-[52px]"}`}>
-      <TopBar compact={mobile} projectName={activeProject.name} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} />
+      <EditorApiProvider api={api}>
+    <div className={`flex h-screen flex-col overflow-x-clip bg-[var(--bg-0)] text-[color:var(--fg-1)] ${mobile ? "" : "pr-[52px]"}`}>
+      <TopBar compact={mobile} projectName={activeProject.name} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} onAgent={home ? undefined : () => setChatOpen((v) => !v)} agentOpen={chatOpen} onImport={() => setImportOpen(true)} userName={userName} />
       {home && <HomeScreen onDeleteMany={deleteProjects} key={homeTab} initialTab={homeTab} projects={visibleProjects} onOpen={(id) => { openProject(id); setSelection(null); setHome(false); }} onStart={startWith} onGuide={() => setGuideOpen(true)} onPricing={() => setPricingOpen(true)} onAdopt={adoptProject} />}
       {home && pickFor && (
-        <div data-testid="pick-banner" dir="rtl" className="fixed inset-x-0 bottom-4 z-[65] mx-auto flex w-max max-w-[94vw] items-center gap-3 rounded-full border border-[#3a3a44] bg-[#232328] px-4 py-2 text-[13px] text-[#f2f2f4] shadow-[0_18px_50px_rgba(0,0,0,0.7)]">
+        <div data-testid="pick-banner" dir="rtl" className="fixed inset-x-0 bottom-4 z-[65] mx-auto flex w-max max-w-[94vw] items-center gap-3 rounded-full border border-[color:var(--line-2)] bg-[var(--bg-3)] px-4 py-2 text-[length:var(--text-md)] text-[color:var(--fg-1)] shadow-[0_18px_50px_rgba(0,0,0,0.7)]">
           <span>اختر قالبًا، وسيوضع في المعاينة ثم ترجع تلقائيًا للمحرر</span>
-          <button type="button" onClick={() => { setPickFor(null); setHome(false); }} className="rounded-full border border-[#3a3a44] px-3 py-1 text-[12px] hover:bg-[#2d2d34]">إلغاء</button>
+          <button type="button" onClick={() => { setPickFor(null); setHome(false); }} className="rounded-full border border-[color:var(--line-2)] px-3 py-1 text-[length:var(--text-sm)] hover:bg-[var(--border)]">إلغاء</button>
         </div>
       )}
       {!mobile && <RightRail projects={visibleProjects} trash={trash} onRestore={restoreFromTrash} onServerRestored={() => flash("Restored")}
@@ -965,11 +1531,18 @@ export default function Editor() {
       <LiveAgentBadge />
       {!mobile && <CrewBar projectId={activeProject.id} />}
       <AgentSync projects={projects} onPull={pullFromApi} />
-      <div className="flex min-h-0 flex-1" style={{ ["--rail-w" as string]: railCollapsed ? "60px" : "76px" } as React.CSSProperties}>
+      <div className="relative flex min-h-0 flex-1" style={{ ["--rail-w" as string]: railCollapsed ? "60px" : "76px" } as React.CSSProperties}>
         {!mobile && <Rail
           collapsed={railCollapsed}
           onToggle={() => setRailCollapsed((v) => { try { window.localStorage.setItem("sdex.rail.collapsed", v ? "0" : "1"); } catch { /* ignore */ } return !v; })}
-          active={projectsOpen ? "projects" : libraryOpen ? "library" : ""}
+          active={
+            agentsOpen ? "agents"
+            : settingsOpen ? "settings"
+            : pricingOpen ? "card"
+            : projectsOpen ? "projects"
+            : libraryOpen ? (libSection === "mascots" ? "user" : "library")
+            : ""
+          }
           onOpenLibrary={() => {
             const next = !libraryOpen || libSection !== undefined;
             closePanels();
@@ -997,43 +1570,49 @@ export default function Editor() {
         />}
         {leaveAsk && (
           <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60" role="dialog" aria-label="Save changes?" data-testid="leave-dialog">
-            <div className="w-[380px] rounded-[14px] border border-[#2c2c36] bg-[#1d1d21] p-5 shadow-2xl">
-              <div className="text-[15px] font-semibold text-[#f2f2f4]">Save changes?</div>
-              <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#9c9ca7]">You have unsaved changes in this project. Save them before you leave, or discard them.</p>
+            <div className="w-[380px] rounded-[var(--radius-lg)] border border-[var(--bg-hover)] bg-[var(--bg-2)] p-5 shadow-2xl">
+              <div className="text-[length:var(--text-xl)] font-semibold text-[color:var(--fg-1)]">Save changes?</div>
+              <p className="mt-1.5 text-[length:var(--text-md)] leading-relaxed text-[color:var(--fg-3)]">You have unsaved changes in this project. Save them before you leave, or discard them.</p>
               <div className="mt-4 flex gap-2">
-                <button type="button" data-testid="leave-save" onClick={() => { const t = leaveAsk; saveProject(); setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[7px] border border-[#f3f3f5] bg-[#f3f3f5] text-[12.5px] font-semibold text-[#18181a]">Yes, save</button>
-                <button type="button" data-testid="leave-discard" onClick={() => { const t = leaveAsk; discardChanges(); setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[7px] border border-[#3a2a2a] text-[12.5px] text-[#f0a0a0] hover:bg-[#322022]">No, discard</button>
-                <button type="button" data-testid="leave-cancel" onClick={() => setLeaveAsk(null)} className="h-[34px] rounded-[7px] border border-[#26262e] px-3 text-[12.5px] text-[#c9c9d2]">Cancel</button>
+                <button type="button" data-testid="leave-save" onClick={async () => { const t = leaveAsk; const ok = await saveProject(); if (!ok) return; setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)]">Yes, save</button>
+                <button type="button" data-testid="leave-discard" onClick={() => { const t = leaveAsk; discardChanges(); setLeaveAsk(null); setHomeTab(t); goHome(); }} className="h-[34px] flex-1 rounded-[var(--radius-sm)] border border-[#3a2a2a] text-[length:var(--text-md)] text-[color:var(--danger)] hover:bg-[var(--danger)]">No, discard</button>
+                <button type="button" data-testid="leave-cancel" onClick={() => setLeaveAsk(null)} className="h-[34px] rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] px-3 text-[length:var(--text-md)] text-[color:var(--fg-2)]">Cancel</button>
               </div>
             </div>
           </div>
         )}
+        {pendingMigration && (
+          <MigrationReport
+            a={pendingMigration.sides[0]}
+            b={pendingMigration.sides[1]}
+            mode={pendingMigration.mode}
+            onApply={applyPendingMigration}
+            onCancel={() => setPendingMigration(null)}
+          />
+        )}
         {settingsOpen && <SettingsScreen project={activeProject} onClose={() => setSettingsOpen(false)} onAgents={() => { setSettingsOpen(false); setAgentsOpen(true); }} />}
         {agentsOpen && <AgentsScreen project={activeProject} onInsert={(n, l) => { setAgentsOpen(false); insertLibraryNode(n, l); }} onPull={(ast) => pullFromApi(activeProject.id, ast)} onClose={() => setAgentsOpen(false)} />}
         {pricingOpen && <PricingScreen onClose={() => setPricingOpen(false)} />}
-        <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[#19191b] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "build" ? "" : "hidden"}` : "relative flex-none transition-[width] duration-200 ease-out"} style={mobile ? undefined : { width: libOpen ? leftW : 0 }} data-testid="library-wrap">
+        <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[var(--bg-2)] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "build" ? "" : "hidden"}` : "relative flex-none transition-[width] duration-[var(--motion-panel)] ease-out"} style={mobile ? undefined : { width: libOpen ? leftW : 0 }} data-testid="library-wrap">
           <div className="flex h-full w-full overflow-hidden" aria-hidden={mobile ? sheet !== "build" : !libOpen} inert={mobile ? sheet !== "build" : !libOpen}>
         <ControlsPanel
           width={leftW}
           onResizeStart={resizePanel("left")}
           onReorderNode={reorderNode}
+          onReorderNodes={reorderNodes}
+          onTreeDragStart={treeDragStart}
+          onTreeDragEnd={() => dragStore.end()}
           projects={projects}
           activeProjectId={activeProjectId}
           onSelectProject={(id) => {
             openProject(id);
             setSelection(null);
           }}
-          selection={selection}
-          onSelectNode={(nodeId) => {
-            setSelection({ projectId: activeProjectId, nodeId });
+          onSelectNodes={(ids) => {
+            if (!ids.length) { selectionStore.clear(); return; }
+            selectionStore.selectMany(activeProjectId, ids);
           }}
           onInsertPreset={(id) => { insertPreset(id); if (mobile) setSheet(null); }}
-          onUndo={undo}
-          onRedo={redo}
-          onDuplicate={duplicateSelected}
-          onDelete={deleteSelected}
-          canUndo={history.past.length > 0}
-          canRedo={history.future.length > 0}
           theme={themeOf(activeProject)}
           onThemeChange={setTheme}
           onPalette={setPalette}
@@ -1047,9 +1626,9 @@ export default function Editor() {
             aria-expanded={libOpen}
             title={libOpen ? "Hide components panel" : "Show components panel"}
             data-testid="library-toggle"
-            className="absolute -right-3 top-1/2 z-30 flex h-[44px] w-[22px] -translate-y-1/2 items-center justify-center rounded-full border border-[#2a2a33] bg-[#1f1f24] text-[#b9b9c3] shadow-lg hover:border-[#3a3a46] hover:text-white"
+            className="absolute -right-3 top-1/2 z-30 flex h-[44px] w-[22px] -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-panel)] text-[color:var(--fg-2)] shadow-lg hover:border-[color:var(--line-2)] hover:text-white"
           >
-            <span className="inline-block transition-transform duration-200" style={{ transform: libOpen ? "rotate(90deg)" : "rotate(-90deg)" }}><Icon name="chevron" size={12} /></span>
+            <span className="inline-block transition-transform duration-[var(--motion-panel)]" style={{ transform: libOpen ? "rotate(90deg)" : "rotate(-90deg)" }}><Icon name="chevron" size={14} /></span>
           </button>}
         </div>
         {versionsOpen && (
@@ -1072,6 +1651,7 @@ export default function Editor() {
               setProjectsOpen(false);
             }}
             onNew={createProject}
+            onImport={() => setImportOpen(true)}
             onRename={renameProject}
             onDuplicate={duplicateProject}
             onDelete={deleteProject}
@@ -1094,6 +1674,7 @@ export default function Editor() {
         <Canvas
           projects={mobile ? [activeProject] : openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x)).length ? openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x)) : projects.slice(0, 2)}
           activeProjectId={activeProjectId}
+          onAddFirstSection={() => setLibraryOpen(true)}
           onSelectProject={openProject}
           allProjects={projects}
           onReplaceSlot={(oldId, newId) => {
@@ -1105,28 +1686,30 @@ export default function Editor() {
             setActiveProjectId(newId);
             setSelection(null);
           }}
-          selection={selection}
-          mode={mode}
-          onModeChange={setMode}
+          onUndo={undo}
+          onRedo={redo}
+          canUndo={history.past.length > 0}
+          canRedo={history.future.length > 0}
           device={device}
           onDeviceChange={setDevice}
           zoom={zoom}
           onZoomChange={setZoom}
           handlersFor={handlersFor}
-          dropTarget={dropTarget}
+          onMarqueeSelect={(projectId, ids) => {
+            setActiveProjectId(projectId);
+            if (!ids.length) { selectionStore.clear(); return; }
+            selectionStore.selectMany(projectId, ids, ids[0]);
+          }}
           onFrameDrop={dropOnFrame}
-          dragging={Boolean(drag)}
+          onRenameProject={renameProject}
+          onDuplicateProject={duplicateProject}
+          onDeleteProject={deleteProject}
           compact={mobile}
           onInsertChar={insertLibraryNode}
-          onApplyCharacter={(patch, label) => { const sel = selection && selection.projectId === activeProjectId ? selection.nodeId : null; applyCharacterPatch(activeProjectId, sel, patch, label); }}
+          onApplyCharacter={(patch, label) => { const anchor = sel(); applyCharacterPatch(activeProjectId, anchor && anchor.projectId === activeProjectId ? anchor.nodeId : null, patch, label); }}
           onChoosePlatform={(id) => { setPickFor(id); setHomeTab("template"); setHome(true); }}
           onScaleChange={setFitScale}
-          selectionActions={selection && selectedNode && !home && !previewOpen && selectedNode.type !== "Page" ? (
-            <SelectionBar nodeId={selectedNode.id} canEdit={typeof selectedNode.props.text === "string"} isImage={selectedNode.type === "Image"} onPickImage={(f) => void replaceSelectedImage(f)} gone={false} onRestoreGone={() => {}}
-              onEdit={() => setQeOpen((v) => !v)} onRemove={removeWithGhost} onAdd={duplicateSelected}
-              onUp={() => moveSelected(-1)} onDown={() => moveSelected(1)}
-              onGrab={() => handlersFor(selection.projectId).onNodeDragStart(selectedNode.id)} onGrabEnd={() => handlersFor(selection.projectId).onDragEnd()} />
-          ) : null}
+          selectionActions={<SelectionActionsSlot />}
           templates={TEMPLATE_CATALOG}
           onPickTemplate={(oldId, tplId) => {
             const t = TEMPLATE_CATALOG.find((x) => x.id === tplId);
@@ -1150,52 +1733,104 @@ export default function Editor() {
             })();
           }}
         />
-        {ghost && !selection && !home && (ghost.node.type === "Image" ? (
+        {ghost && (
+        <GhostSlot>
+        {ghost.node.type === "Image" ? (
           <>
             <input ref={ghostFileRef} data-testid="ghost-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void placeImage(f); e.currentTarget.value = ""; }} />
             <button type="button" data-testid="add-back" onClick={() => ghostFileRef.current?.click()} aria-label="Place an image here" title="Place image"
-              className="fixed z-[45] flex flex-col items-center justify-center gap-1 rounded-[10px] border-2 border-dashed border-[#6a6a78] bg-[#18181b]/90 text-[12px] text-[#e6e6ec] hover:border-white" style={{ left: ghost.left, top: ghost.top, width: Math.min(ghost.w, 420), height: Math.min(ghost.h, 320) }}>
+              className="fixed z-[45] flex flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] border-2 border-dashed border-[color:var(--fg-4)] bg-[var(--bg-2)]/90 text-[length:var(--text-sm)] text-[color:var(--fg-1)] hover:border-white" style={{ left: ghost.left, top: ghost.top, width: Math.min(ghost.w, 420), height: Math.min(ghost.h, 320) }}>
               <span className="text-[22px] leading-none">+</span>Place image</button>
           </>
         ) : (
           <button type="button" data-testid="add-back" onClick={addBack} aria-label="Add text here" title="Add text"
-            className="fixed z-[45] flex h-[30px] items-center gap-1.5 rounded-[8px] border border-dashed border-[#6a6a78] bg-[#18181b]/90 px-3 text-[12px] text-[#b9b9c3] hover:border-white hover:text-white" style={{ left: ghost.left, top: ghost.top, minWidth: Math.min(ghost.w, 360) }}>
-            <span className="text-[15px] leading-none">+</span> {ghost.node.type === "Text" || ghost.node.type === "Heading" ? "Add text" : "Add back"}</button>
-        ))}
-        {selection && selectedNode && !home && !previewOpen && (mobile || qeOpen || selectedNode.type === "Page") && (
-          <QuickEdit
-            mobile={mobile}
-            node={selectedNode}
-            parent={(() => { const pr = projects.find((x) => x.id === selection.projectId); return pr ? findParent(pr.ast, selectedNode.id) : null; })()}
-            projectColors={collectColors(activeProject.ast, 8)}
-            onStyle={setStyleDeep}
-            onName={setName}
-            onProp={setProp}
-            onMoveElement={moveSelected}
-            onMoveGroup={moveGroup}
-            onSelectParent={() => { const pr = projects.find((x) => x.id === selection.projectId); const par = pr ? findParent(pr.ast, selectedNode.id) : null; if (par) setSelection({ projectId: selection.projectId, nodeId: par.id }); }}
-            onDuplicate={duplicateSelected}
-            onDelete={deleteSelected}
-            onClose={() => { setQeOpen(false); setSelection(null); }}
+            className="fixed z-[45] flex h-[30px] items-center gap-1.5 rounded-[var(--radius-md)] border border-dashed border-[color:var(--fg-4)] bg-[var(--bg-2)]/90 px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-white hover:text-white" style={{ left: ghost.left, top: ghost.top, minWidth: Math.min(ghost.w, 360) }}>
+            <span className="text-[length:var(--text-xl)] leading-none">+</span> {ghost.node.type === "Text" || ghost.node.type === "Heading" ? "Add text" : "Add back"}</button>
+        )}
+        </GhostSlot>
+        )}
+        <QuickEditSlot />
+        <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[var(--bg-2)] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "props" ? "" : "hidden"}` : "contents"}>
+        <RightPanelSlot />
+        </div>
+        {chatOpen && !mobile && (
+          <AgentChat
+            agentName={crew[0]?.name ?? "Agent"}
+            agentKind={crew[0] ? (crew[0].kind === "claude" ? "Anthropic" : crew[0].kind === "chatgpt" ? "OpenAI" : "Any agent") : "Not connected"}
+            rightInset={rightW}
+            context={{ projectId: activeProject.id, projectName: activeProject.name, page: String(activeProject.ast.props.view0 ?? "") || "Home" }}
+            toolContext={() => {
+              const sel = selectionStore.get();
+              return {
+                projects,
+                activeProject,
+                page: String(activeProject.ast.props.view0 ?? "") || "Home",
+                selection: sel?.selection ? [sel.selection.nodeId, ...sel.multi] : [],
+                revision: history.past.length + history.future.length,
+                // An agent intent goes through the same commit as a button press: one history entry,
+                // one undo step, and the status bar treats it as an unsaved change like any other.
+                newProject: (name) => {
+                  try {
+                    const project = blankSkeleton(name.slice(0, 60) || `Untitled ${liveProjects.current.length + 1}`, liveProjects.current.length + 1, liveProjects.current.map((p) => p.id));
+                    commit([...liveProjects.current, project]);
+                    liveActiveId.current = project.id;
+                    openProject(project.id);
+                    selectionStore.select(project.id, project.ast.id);
+                    flash("Agent · New project");
+                    return { ok: true as const, id: project.id, name: project.name };
+                  } catch (error) {
+                    return { ok: false as const, error: error instanceof Error ? error.message : "the project could not be created" };
+                  }
+                },
+                commit: (label, change) => {
+                  const current = liveProjects.current.find((p) => p.id === liveActiveId.current) ?? liveProjects.current[0];
+                  if (!current) return { ok: false as const, error: "the open project is gone" };
+                  const next = change(current.ast);
+                  if ("error" in next) return { ok: false as const, error: next.error };
+                  if (next === current.ast) return { ok: false as const, error: "that changed nothing" };
+                  commit(liveProjects.current.map((p) => (p.id === current.id ? { ...p, ast: next } : p)));
+                  flash(`Agent \u00b7 ${label}`);
+                  return { ok: true as const };
+                },
+                select: (ids: string[]) => {
+                  if (!ids.length) selectionStore.clear();
+                  else selectionStore.selectMany(activeProject.id, ids, ids[0]);
+                },
+              };
+            }}
+            describeNodes={(ids) => {
+              const pathOf = (id: string) => {
+                const names: string[] = [];
+                let cur = findParent(activeProject.ast, id);
+                for (let i = 0; i < 4 && cur; i++) {
+                  names.unshift(`${cur.type} "${cur.name}"`);
+                  cur = findParent(activeProject.ast, cur.id);
+                }
+                return names.join(" > ");
+              };
+              return ids.slice(0, 8).flatMap((id) => {
+                const n = nodeOf(id);
+                if (!n) return [];
+                const text = typeof n.props.text === "string" ? n.props.text.slice(0, 160) : undefined;
+                return [{ id, type: n.type, name: n.name, path: pathOf(id), ...(text ? { text } : {}) }];
+              });
+            }}
+            onClose={() => setChatOpen(false)}
           />
         )}
-        <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[#19191b] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "props" ? "" : "hidden"}` : "contents"}>
-        <PropertiesPanel
-          width={rightW}
-          onResizeStart={resizePanel("right")}
-          node={selectedNode ?? activeProject.ast}
-          selectionLabel={selectedNode ? undefined : "page"}
-          onStyle={setStyle}
-          onProp={setProp}
-          onName={setName}
-          onDelete={deleteSelected}
-          onDuplicate={duplicateSelected}
-          onMove={moveSelected}
-        />
-        </div>
       </div>
+      {importOpen && (
+        <ImportDialog
+          onClose={() => setImportOpen(false)}
+          onImported={(name, dir, files) => {
+            setImportOpen(false);
+            flash(`${name} imported · ${files.length} files`);
+            void dir;
+          }}
+        />
+      )}
       {mobile ? (
-        <MobileBar sheet={sheet} onSheet={(v) => { setSheet(v); if (v) setSelection((x) => x); }} saved={saved} onSave={saveProject} onPreview={() => setPreviewOpen(true)} onHome={() => requestHome("project")} />
+        <MobileBar sheet={sheet} onSheet={(v) => setSheet(v)} saveState={saveState} dirty={dirty} onSave={saveProject} onPreview={() => setPreviewOpen(true)} onHome={() => requestHome("project")} />
       ) : (
       <BottomBar
         device={device}
@@ -1205,13 +1840,18 @@ export default function Editor() {
         effectiveScale={zoom * fitScale}
         onPreview={() => setPreviewOpen(true)}
         onSave={saveProject}
-        saved={saved}
+        saveState={saveState}
+        dirty={dirty}
+        saveError={saveError}
+        savedAt={savedAt}
+        savedWhere={savedWhere}
+        autosave={autosave}
+        onToggleAutosave={toggleAutosave}
         onVersions={() => {
           const next = !versionsOpen;
           closePanels();
           setVersionsOpen(next);
         }}
-        hint={<FirstRunCoach inline />}
       />
       )}
 
@@ -1220,18 +1860,18 @@ export default function Editor() {
       )}
 
       {previewOpen && (
-        <div className="fixed inset-0 z-[80] flex flex-col bg-[#141415]">
-          <div className="flex h-14 flex-none items-center gap-3 border-b border-[#2b2b30] px-4">
-            <span className="truncate text-[12px] text-[#b9b9c3]">{activeProject.name} · preview</span>
+        <div className="fixed inset-0 z-[80] flex flex-col bg-[var(--bg-0)]">
+          <div className="flex h-14 flex-none items-center gap-3 border-b border-[color:var(--line-1)] px-4">
+            <span className="truncate text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{activeProject.name} · preview</span>
             <button
               onClick={() => setPreviewOpen(false)}
               aria-label="Close preview and return to the editor (Escape)"
               title="Close preview and return to the editor"
-              className="ml-auto flex h-[46px] flex-none items-center gap-2.5 rounded-[9px] border border-[#4a4a56] bg-[#242429] px-6 text-[13.5px] font-medium text-[#f2f2f4] hover:border-[#f3f3f5] hover:bg-[#2c2c33]"
+              className="ml-auto flex h-[46px] flex-none items-center gap-2.5 rounded-[var(--radius-md)] border border-[color:var(--line-3)] bg-[var(--bg-3)] px-6 text-[13.5px] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--fg-1)] hover:bg-[var(--bg-raised)]"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
               Close preview
-              <kbd className="rounded border border-[#4a4a56] bg-[#1b1b1f] px-1.5 py-0.5 text-[10px] text-[#9a9aa6]">Esc</kbd>
+              <kbd className="rounded border border-[color:var(--line-3)] bg-[var(--bg-2)] px-1.5 py-0.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Esc</kbd>
             </button>
           </div>
           <div className="flex-1 overflow-auto">
@@ -1242,10 +1882,11 @@ export default function Editor() {
 
       <Toaster message={toast} onClose={() => setToast(null)} />
 
-      <div className={`pointer-events-none fixed bottom-2.5 right-3 z-[70] text-[10px] tracking-wide text-[#5c5c66] ${mobile ? "hidden" : ""}`}>
+      <div className={`pointer-events-none fixed bottom-2.5 right-3 z-[70] text-[length:var(--text-xs)] tracking-wide text-[#5c5c66] ${mobile ? "hidden" : ""}`}>
         b{FORGE_BUILD}
       </div>
     </div>
+      </EditorApiProvider>
     </TooltipProvider>
   );
 }

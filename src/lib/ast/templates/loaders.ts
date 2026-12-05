@@ -55,8 +55,30 @@ export function loadTemplateBuild(id: string): Promise<BuildFn | null> {
   return hit;
 }
 
+/**
+ * Node ids have to be unique inside a template. Several generators reuse one subtree across the
+ * screens of a multi-screen template, so a shared footer arrives on every screen carrying the same
+ * ids. Keep the first copy and renumber the rest, deterministically, at the one place every
+ * template is built.
+ */
+export function uniqueIds(root: ForgeNode): ForgeNode {
+  const seen = new Set<string>();
+  const walk = (node: ForgeNode): ForgeNode => {
+    let id = node.id;
+    if (seen.has(id)) {
+      let n = 2;
+      while (seen.has(`${node.id}_${n}`)) n += 1;
+      id = `${node.id}_${n}`;
+    }
+    seen.add(id);
+    const children = node.children.map(walk);
+    return id === node.id && children.every((child, i) => child === node.children[i]) ? node : { ...node, id, children };
+  };
+  return walk(root);
+}
+
 /** Builds the template tree on demand. */
 export async function buildCatalogTemplate(id: string): Promise<ForgeNode | null> {
   const build = await loadTemplateBuild(id);
-  return build ? build() : null;
+  return build ? uniqueIds(build()) : null;
 }

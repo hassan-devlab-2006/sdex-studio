@@ -2,7 +2,7 @@
 
 import { addLine, bumpLine, cartCount, cartTotal, fmtMoney, type Cart } from "@/lib/cartUtil";
 import { safeImageSrc } from "@/lib/ast/validate";
-import { Component, createContext, memo, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { Component, createContext, memo, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { DragEvent, ReactNode } from "react";
 import { ELEMENTS } from "@/lib/ast/registry";
 import { ICON_MAP } from "@/lib/ast/icons";
@@ -10,7 +10,11 @@ import { LazyMascot } from "@/components/mascot/LazyMascot";
 import { styleToCss } from "@/lib/ast/style";
 import { responsiveHooks } from "@/lib/ast/responsive";
 import type { ForgeNode } from "@/lib/ast/types";
+import { TextEditor } from "./TextEditor";
+import { editStore } from "@/lib/editor/editStore";
+import { useIsSelected } from "@/lib/editor/selectionStore";
 import { collectFonts, fontFaceCss, googleFontsHref, onGoogleFonts } from "@/lib/fonts";
+import { dragNodeId, dragStore, dropNodeId, dropPlace } from "@/lib/editor/dragStore";
 
 const fontRefs = new Map<string, number>();
 
@@ -60,7 +64,12 @@ export function placeFor(event: { clientY: number; currentTarget: Element }, can
   const r = event.currentTarget.getBoundingClientRect();
   const y = event.clientY - r.top;
   if (!canContainKids) return y < r.height / 2 ? "before" : "after";
-  const edge = Math.min(Math.max(r.height * 0.28, 14), 70);
+  /**
+   * The edge is a share of the height with a floor of 14px, capped at 70px and never more than a
+   * third of the block. Without that last cap a short block had no middle at all: a 12px row put its
+   * whole height inside the edge zone, so there was nowhere to drop into it.
+   */
+  const edge = Math.min(Math.max(r.height * 0.28, 14), 70, r.height / 3);
   if (y < edge) return "before";
   if (y > r.height - edge) return "after";
   return "inside";
@@ -68,11 +77,15 @@ export function placeFor(event: { clientY: number; currentTarget: Element }, can
 
 export type PreviewHandlers = {
   selectedId: string | null;
-  dropTargetId: string | null;
-  dropPlace?: Place;
-  onSelect: (id: string) => void;
+  selectedIds?: string[];
+  /** The block whose text session is open, if any. Only that block shows the in-canvas editor. */
+  editingId?: string | null;
+  onStartEdit?: (id: string) => void;
+  onEditText?: (id: string, text: string) => void;
+  onExitEdit?: (id: string) => void;
+  onSelect: (id: string, additive?: boolean) => void;
   onNodeDragStart: (id: string) => void;
-  onNodeDragOver: (id: string, shiftKey: boolean, place: Place) => void;
+  onNodeDragOver: (id: string, shiftKey: boolean, place: Place, pointer: { x: number; y: number; left: number; width: number }) => void;
   onNodeDrop: (id: string, shiftKey: boolean, dataTransfer: DataTransfer, place: Place) => void;
   onDragEnd: () => void;
 };
@@ -142,44 +155,60 @@ function hasAction(node: ForgeNode) {
 /** Always-current handlers for event callbacks, so memoized nodes that skipped a render never call a stale closure. */
 const HandlersRef = createContext<{ current: PreviewHandlers } | null>(null);
 
-function hasId(n: ForgeNode, id: string): boolean {
-  if (n.id === id) return true;
-  for (const c of n.children) if (hasId(c, id)) return true;
-  return false;
-}
+/**
+ * Only the editor canvas tracks the drag. Thumbnails and other previews of the same tree stay
+ * inert: they subscribe to nothing, so a drag never re-renders them.
+ */
+const DragTrack = createContext(false);
+/** Which previews draw the editor's selection. Separate from drag, which is off in Try it mode. */
+const SelectTrack = createContext(false);
+const NO_SUBSCRIBE = () => () => {};
 
-/** A node re-renders only when it, or something inside it, gained or lost selection / drop-target state. */
+/**
+ * A node re-renders only when its own tree changed. Selection is not compared here any more: a
+ * block asks the selection store whether it is selected, so a click redraws the two blocks that
+ * gained and lost the highlight instead of walking the tree to find out which ones were affected.
+ */
 function nodeViewEqual(a: { node: ForgeNode; handlers: PreviewHandlers }, b: { node: ForgeNode; handlers: PreviewHandlers }) {
-  if (a.node !== b.node) return false;
-  const n = a.node;
-  const ah = a.handlers, bh = b.handlers;
-  if (ah.selectedId !== bh.selectedId) {
-    if ((ah.selectedId && hasId(n, ah.selectedId)) || (bh.selectedId && hasId(n, bh.selectedId))) return false;
-  }
-  if (ah.dropTargetId !== bh.dropTargetId || ah.dropPlace !== bh.dropPlace) {
-    if ((ah.dropTargetId && hasId(n, ah.dropTargetId)) || (bh.dropTargetId && hasId(n, bh.dropTargetId))) return false;
-  }
-  return true;
+  return a.node === b.node;
 }
 
 const NodeView = memo(NodeViewImpl, nodeViewEqual);
 
 function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; handlers: PreviewHandlers }): ReactNode {
   const hr = useContext(HandlersRef);
-  const handlers = (hr ? new Proxy({} as PreviewHandlers, { get: (_t, k) => (k === "selectedId" || k === "dropTargetId" || k === "dropPlace" ? renderHandlers[k as "selectedId"] : hr.current[k as keyof PreviewHandlers]) }) : renderHandlers);
+  const handlers = (hr ? new Proxy({} as PreviewHandlers, { get: (_t, k) => (k === "selectedId" || k === "selectedIds" ? renderHandlers[k as "selectedId"] : hr.current[k as keyof PreviewHandlers]) }) : renderHandlers);
   const def = ELEMENTS[node.type];
   const tag = node.type === "Heading" ? (/^h[1-6]$/.test(node.props.level ?? "") ? node.props.level : "h2") : def?.tag ?? "div";
   const Tag = tag as unknown as React.ElementType;
   const style = styleToCss(node.style);
-  const isSelected = handlers.selectedId === node.id;
-  const isDropTarget = handlers.dropTargetId === node.id;
+  // The flag comes from the selection store, not from a list passed down the tree: this block
+  // redraws when its own highlight changes and stays put when somebody else's does.
+  const tracksSelection = useContext(SelectTrack);
+  const isSelected = useIsSelected(node.id, tracksSelection);
+  // The hovered block reads the drag store itself, so a dragOver re-renders this block and the
+  // canvas overlay, not the editor shell around them.
+  const tracksDrag = useContext(DragTrack);
+  const subscribeDrag = tracksDrag ? dragStore.subscribe : NO_SUBSCRIBE;
+  const liveDropId = useSyncExternalStore(subscribeDrag, dropNodeId, dropNodeId);
+  const liveDropPlace = useSyncExternalStore(subscribeDrag, dropPlace, dropPlace);
+  const liveDragId = useSyncExternalStore(subscribeDrag, dragNodeId, dragNodeId);
+  const isDropTarget = tracksDrag && liveDropId === node.id;
+  // The block in flight keeps a dashed ring, so a cross-project swap shows both halves before the drop.
+  const isDragSource = tracksDrag && liveDragId === node.id && node.type !== "Page";
   const rt = useContext(RT);
   if (!visible(node, rt)) return null;
   const live = !!rt?.interactive;
 
+  const hasText = ["Text", "Heading", "Button", "Badge"].includes(node.type);
+  // The session is read from its own store, so this block redraws when it gains or loses one
+  // without the memoized canvas above it having to re-render.
+  const editingNodeId = useSyncExternalStore(editStore.subscribe, editStore.nodeId, editStore.nodeId);
+  const editing = hasText && editingNodeId === node.id && !live;
+
   const dragProps = {
     // Only the selected element can be dragged. A plain click or tap never starts a drag, so no drag ghost box and no selection flicker.
-    draggable: node.type !== "Page" && !live && isSelected,
+    draggable: node.type !== "Page" && !live && isSelected && !editing,
     onDragStart: (event: DragEvent<Element>) => {
       event.stopPropagation();
       event.dataTransfer.effectAllowed = "copyMove";
@@ -191,7 +220,14 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
       if (node.type === "Page") return;
       event.preventDefault();
       event.stopPropagation();
-      handlers.onNodeDragOver(node.id, event.shiftKey, placeFor(event, canContain(node.type)));
+      dragStore.setAlt(event.altKey);
+      const rect = event.currentTarget.getBoundingClientRect();
+      handlers.onNodeDragOver(node.id, event.shiftKey, placeFor(event, canContain(node.type)), {
+        x: event.clientX,
+        y: event.clientY,
+        left: rect.left,
+        width: rect.width,
+      });
     },
     onDrop: (event: DragEvent<Element>) => {
       if (node.type === "Page") return;
@@ -206,8 +242,11 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
     "data-forge-type": node.type,
     ...responsiveHooks(node),
     "data-selected": isSelected ? "true" : undefined,
-    "data-drop": isDropTarget ? (handlers.dropPlace ?? "inside") : undefined,
+    "data-drop": isDropTarget ? liveDropPlace ?? "inside" : undefined,
+    "data-dragsource": isDragSource ? "true" : undefined,
     onClick: (event: React.MouseEvent<Element>) => {
+      // A click inside an open session moves the caret; it never re-selects and never closes it.
+      if (editing) { event.stopPropagation(); return; }
       if (live && rt) {
         if (hasAction(node)) {
           event.stopPropagation();
@@ -216,7 +255,13 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
         return;
       }
       event.stopPropagation();
-      handlers.onSelect(node.id);
+      // Shift and ctrl/cmd both add to or remove from the selection, the same as in the layer tree.
+      handlers.onSelect(node.id, event.shiftKey || event.metaKey || event.ctrlKey);
+    },
+    onDoubleClick: (event: React.MouseEvent<Element>) => {
+      if (!hasText || live) return;
+      event.stopPropagation();
+      handlers.onStartEdit?.(node.id);
     },
     ...(live && hasAction(node) ? { style: { cursor: "pointer" } } : {}),
     ...dragProps,
@@ -290,21 +335,20 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
     return <Tag {...common} style={style} />;
   }
 
-  const hasText = ["Text", "Heading", "Button", "Badge"].includes(node.type);
   const children = node.children.map((child) => <NodeView key={child.id} node={child} handlers={handlers} />);
   if (rt && node.props.feed) {
     (rt.feeds[node.props.feed] ?? []).forEach((raw, i) => {
       const bot = raw.startsWith("\u0001");
       const m = bot ? raw.slice(1) : raw;
       children.push(
-        <div key={`m${i}`} style={{ alignSelf: bot ? "flex-start" : "flex-end", maxWidth: "70%", padding: "10px 16px", borderRadius: "18px", background: bot ? "#1b1b20" : node.props.bubbleBg || "#2b2b2b", color: node.props.bubbleFg || "#fff", fontSize: "15px", lineHeight: 1.45, margin: "6px 0", whiteSpace: "pre-wrap" }}>{m}</div>,
+        <div key={`m${i}`} style={{ alignSelf: bot ? "flex-start" : "flex-end", maxWidth: "70%", padding: "10px 16px", borderRadius: "18px", background: bot ? "var(--bg-panel)" : node.props.bubbleBg || "#2b2b2b", color: node.props.bubbleFg || "var(--text-primary)", fontSize: "15px", lineHeight: 1.45, margin: "6px 0", whiteSpace: "pre-wrap" }}>{m}</div>,
       );
     });
   }
 
   const liveCart = !!(rt && rt.interactive);
   if (liveCart && rt && node.props.cartList) {
-    const ink = node.props.cartInk || "#111", line = node.props.cartLine || "#ddd", acc = node.props.cartAccent || "#111";
+    const ink = node.props.cartInk || "var(--bg-canvas)", line = node.props.cartLine || "#ddd", acc = node.props.cartAccent || "var(--bg-canvas)";
     const btn = { width: 26, height: 26, borderRadius: 13, border: `1px solid ${line}`, background: "transparent", color: ink, cursor: "pointer", lineHeight: "22px" } as const;
     return (
       <Tag {...common} style={style}>
@@ -325,11 +369,27 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
     return <Tag {...common} style={style}><span style={{ opacity: 0.6, fontSize: 13, padding: 8 }}>Items added to the cart appear here.</span></Tag>;
   }
   const liveText = liveCart && rt ? (node.props.cartCount ? String(cartCount(rt.cart)) : node.props.cartTotal ? (cartCount(rt.cart) ? cartTotal(rt.cart) : "0.00") : null) : null;
+  // A session replaces the block's own element with a neutral container: a caret cannot live inside
+  // a <p> or a <button>, and the block's style already carries how it should look.
+  const EditingTag = (editing ? "div" : Tag) as React.ElementType;
+  // A block that was sized for one line has to grow while it is being written in, or the words
+  // spill out of their own box. Only the height is relaxed, and only for the session.
+  const editingStyle = editing
+    ? { ...(style as Record<string, unknown>), height: "auto", minHeight: (style as Record<string, unknown>).height }
+    : style;
   return (
-    <Tag {...common} type={node.type === "Button" ? "button" : undefined} style={style}>
+    <EditingTag {...common} type={!editing && node.type === "Button" ? "button" : undefined} style={editingStyle} data-editing={editing ? "true" : undefined}>
       {children}
-      {hasText ? liveText ?? node.props.text ?? "" : null}
-    </Tag>
+      {editing ? (
+        <TextEditor
+          key={node.id}
+          text={node.props.text ?? ""}
+          placeholder="Type to write"
+          onText={(value) => handlers.onEditText?.(node.id, value)}
+          onExit={() => handlers.onExitEdit?.(node.id)}
+        />
+      ) : hasText ? liveText ?? node.props.text ?? "" : null}
+    </EditingTag>
   );
 }
 
@@ -345,6 +405,8 @@ function PreviewFrameInner({
   maxWidth,
   interactive = false,
   showViews = false,
+  trackDrag = false,
+  trackSelection = false,
 }: {
   node: ForgeNode;
   handlers: PreviewHandlers;
@@ -352,6 +414,9 @@ function PreviewFrameInner({
   maxWidth?: string;
   interactive?: boolean;
   showViews?: boolean;
+  trackDrag?: boolean;
+  /** The editor canvas: blocks draw the selection and follow it without the tree re-rendering. */
+  trackSelection?: boolean;
 }) {
   const views = useMemo(() => { const o = new Set<string>(); collectViews(node, o); return Array.from(o); }, [node]);
   useFontLinks(node);
@@ -388,21 +453,21 @@ function PreviewFrameInner({
   return (
     <div className="forge-keep forge-exact relative h-full w-full">
       {showViews && views.length > 1 && !interactive ? (
-        <div className="absolute bottom-2 right-3 z-10 opacity-80 hover:opacity-100 flex gap-1 rounded-md border border-[#2a2a30] bg-[#1a1a1d]/90 p-1 text-[10px] text-[#aaa]" onClick={(e) => e.stopPropagation()}>
+        <div className="absolute bottom-2 right-3 z-10 opacity-80 hover:opacity-100 flex gap-1 rounded-md border border-[color:var(--bg-4)] bg-[var(--bg-panel)]/90 p-1 text-[length:var(--text-xs)] text-[#aaa]" onClick={(e) => e.stopPropagation()}>
           {views.map((v) => (
-            <button type="button" key={v} onClick={() => setViewRaw(v)} className={`rounded px-1.5 py-0.5 ${rt.view === v ? "bg-[#26262c] text-white" : ""}`}>{v}</button>
+            <button type="button" key={v} onClick={() => setViewRaw(v)} className={`rounded px-1.5 py-0.5 ${rt.view === v ? "bg-[var(--bg-4)] text-white" : ""}`}>{v}</button>
           ))}
         </div>
       ) : null}
-      <HandlersRef.Provider value={handlersRef}><RT.Provider value={rt}>
+      <HandlersRef.Provider value={handlersRef}><DragTrack.Provider value={trackDrag}><SelectTrack.Provider value={trackSelection}><RT.Provider value={rt}>
         <div
-          tabIndex={0} aria-label="Canvas preview" className="forge-canvas-root h-full w-full overflow-auto bg-[#18181b]"
+          tabIndex={0} aria-label="Canvas preview" className="forge-canvas-root h-full w-full overflow-auto bg-[var(--bg-2)]"
           style={{ zoom, maxWidth, margin: "0 auto" }}
           onClick={() => !interactive && handlers.onSelect(node.id)}
         >
           <NodeView node={node} handlers={handlers} />
         </div>
-      </RT.Provider></HandlersRef.Provider>
+      </RT.Provider></SelectTrack.Provider></DragTrack.Provider></HandlersRef.Provider>
     </div>
   );
 }
@@ -413,7 +478,7 @@ class PreviewErrorBoundary extends Component<{ children: ReactNode }, { failed: 
   static getDerivedStateFromError() { return { failed: true }; }
   componentDidCatch(error: unknown) { console.error("preview render failed", error); }
   render() {
-    if (this.state.failed) return <div style={{ padding: 24, fontSize: 13, color: "#8b8b96" }}>This preview could not be drawn. Edit or remove the last element you changed.</div>;
+    if (this.state.failed) return <div style={{ padding: 24, fontSize: 13, color: "var(--fg-3)" }}>This preview could not be drawn. Edit or remove the last element you changed.</div>;
     return this.props.children;
   }
 }
@@ -425,6 +490,8 @@ export function PreviewFrame(props: {
   maxWidth?: string;
   interactive?: boolean;
   showViews?: boolean;
+  trackDrag?: boolean;
+  trackSelection?: boolean;
 }) {
   return (
     <PreviewErrorBoundary>

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { put, get, del, list } from "@vercel/blob";
+import { put, get, del, list, storageOn } from "@/lib/server/storage";
 import { MAX_PROJECTS, idleProjectIds } from "./limits";
 import { after } from "next/server";
 import type { ForgeNode } from "@/lib/ast/types";
@@ -86,7 +86,7 @@ function load(): Db {
     return { projects: {} };
   }
 }
-const BLOB_ON = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const BLOB_ON = storageOn;
 const seen = new Map<string, number>();
 /** Durable copy: Vercel Blob. The local file is a per-instance cache, so every instance reads the blob first. */
 export async function hydrate(id: string): Promise<void> {

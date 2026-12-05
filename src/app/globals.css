@@ -1,13 +1,139 @@
 @import "tailwindcss";
 
 :root {
-  --forge-bg: #161618;
-  --forge-panel: #1b1b1e;
-  --forge-panel-2: #202024;
-  --forge-border: #232329;
-  --forge-border-strong: #2e2e36;
-  --forge-text: #f2f2f4;
-  --forge-muted: #8b8b96;
+  /* ------------------------------------------------------------------------
+     Tokens. Every surface, border, text level and state reads from this block.
+     Nothing outside it may name a colour, a size or a duration of its own.
+     ------------------------------------------------------------------------ */
+
+  /* Surfaces, darkest first: the canvas is the darkest thing on screen. */
+  --bg-canvas: #0c0f14;
+  --bg-app: #101216;
+  --bg-panel: #171a20;
+  --bg-raised: #1e232b;
+  --bg-hover: #272e39;
+  --border: #2a303a;
+
+  /* Text: three levels, no more. */
+  --text-primary: #e8ebf1;
+  --text-secondary: #a0a8b5;
+  --text-muted: #788292;
+
+  /* The accent means one thing: the current selection and the single primary action. */
+  --accent: #7189f5;
+  --accent-hover: #8298ff;
+
+  /* Semantic colours are their own thing and never decorate. */
+  --success: #45b88a;
+  --danger: #e16e72;
+
+  /* Names the app already uses, pointed at the tokens above. */
+  --bg-0: var(--bg-canvas);
+  --bg-1: var(--bg-app);
+  --bg-2: var(--bg-panel);
+  --bg-3: var(--bg-raised);
+  --bg-4: var(--bg-hover);
+  --bg-5: var(--bg-hover);
+  --line-1: var(--border);
+  --line-2: var(--border);
+  --line-3: var(--border);
+  --fg-1: var(--text-primary);
+  --fg-2: var(--text-secondary);
+  --fg-3: var(--text-muted);
+  --fg-4: var(--text-muted);
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 55%, transparent);
+  --success-soft: color-mix(in srgb, var(--success) 16%, transparent);
+  --danger-soft: color-mix(in srgb, var(--danger) 16%, transparent);
+
+  /* Type: seven steps, 11px is the floor, no all-caps labels. */
+  --text-2xl: 18px;  /* document title */
+  --text-xl: 15px;   /* panel title */
+  --text-lg: 14px;   /* component name */
+  --text-md: 13px;   /* body, labels, values, buttons */
+  --text-sm: 12px;   /* metadata */
+  --text-xs: 11px;   /* caption */
+  --leading-2xl: 24px;
+  --leading-xl: 20px;
+  --leading-lg: 20px;
+  --leading-md: 18px;
+  --leading-sm: 16px;
+  --leading-xs: 14px;
+  --weight-title: 600;
+  --weight-value: 500;
+  --weight-body: 400;
+
+  /* Space, on a 4px grid. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+
+  /* Radii. */
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+
+  /* One elevation scale. */
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --elev-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --elev-3: 0 18px 50px rgba(0, 0, 0, 0.55);
+
+  /* Rows and controls: one height each. */
+  --h-header: 52px;
+  --h-rail-row: 48px;
+  --h-panel-header: 48px;
+  --h-section: 36px;
+  --h-field: 40px;
+  --h-input: 40px;
+  --h-icon-btn: 36px;
+  --h-btn: 40px;
+  --w-card: 120px;
+  --h-card: 92px;
+  --pad-panel: 16px;
+  --gap-section: 24px;
+
+  /* Motion: one spec. Anything that follows the pointer is 0ms. */
+  --motion-hover: 100ms;
+  --motion-press: 80ms;
+  --motion-panel: 180ms;
+  --motion-dropdown: 120ms;
+  --motion-section: 160ms;
+  --motion-selection: 100ms;
+  --motion-insert: 160ms;
+  --motion-group: 180ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --forge-bg: var(--bg-1);
+  --forge-panel: var(--bg-2);
+  --forge-panel-2: var(--bg-3);
+  --forge-border: var(--line-1);
+  --forge-border-strong: var(--line-2);
+  --forge-text: var(--fg-1);
+  --forge-muted: var(--fg-3);
+}
+
+/* One focus treatment, everywhere, including inside popovers and sheets. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Colour changes ease both ways: the transition sits on the resting state, not on :hover, or the
+   return trip snaps. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  transition: background-color var(--motion-hover) var(--motion-ease), border-color var(--motion-hover) var(--motion-ease), color var(--motion-hover) var(--motion-ease);
 }
 
 html,
@@ -19,7 +145,7 @@ body {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2c2c34 transparent;
+  scrollbar-color: var(--line-2) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -28,7 +154,7 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #2c2c34;
+  background: var(--line-2);
   border-radius: 999px;
 }
 
@@ -37,7 +163,8 @@ body {
 }
 
 ::selection {
-  background: #3a3a46;
+  background: var(--line-3);
+  color: var(--fg-1);
 }
 
 input[type="color"] {
@@ -74,36 +201,66 @@ input[type="color"]::-webkit-color-swatch {
 }
 
 
+/* In-canvas text session: the block keeps its own type, the editor only adds a caret. */
+.forge-text-session-host {
+  display: block;
+  min-width: 2ch;
+}
+.forge-text-session {
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  caret-color: var(--accent);
+}
+.forge-text-session p {
+  margin: 0;
+}
+.forge-text-session p + p {
+  margin-top: 0.35em;
+}
+.forge-text-session p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--fg-4);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
 /* SDEX Studio preview: selection and drop affordances */
 .forge-canvas-root [data-forge-id] {
   cursor: default;
+  /* Selection and hover are the only things on a block that animate, and they use the spec's time. */
+  transition: outline-color var(--motion-selection) var(--motion-ease),
+    box-shadow var(--motion-selection) var(--motion-ease),
+    background-color var(--motion-selection) var(--motion-ease);
 }
 
 .forge-canvas-root [data-forge-id]:hover {
-  outline: 1px solid rgba(255, 255, 255, 0.22);
+  outline: 1px solid rgba(255, 255, 255, 0.32);
   outline-offset: -1px;
 }
 
 .forge-canvas-root [data-selected="true"],
 .forge-canvas-root [data-selected="true"]:hover {
-  outline: 1px solid #ffffff !important;
-  outline-offset: -1px;
+  outline: 2px solid var(--accent) !important;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.22) !important;
 }
 
 .forge-canvas-root [data-drop="inside"],
 .forge-canvas-root [data-drop="inside"]:hover,
 .forge-canvas-root [data-drop="true"] {
-  outline: 2px dashed #5eead4 !important;
+  outline: 2px dashed var(--accent) !important;
   outline-offset: -2px;
+  background: rgba(94, 234, 212, 0.1) !important;
 }
-.forge-canvas-root [data-drop="before"],
-.forge-canvas-root [data-drop="before"]:hover {
-  box-shadow: inset 0 4px 0 0 #5eead4, 0 -2px 0 0 #5eead4 !important;
+/* The block in flight: a dashed ring, so a cross-project swap shows both halves before the drop. */
+.forge-canvas-root [data-dragsource="true"] {
+  outline: 2px dashed var(--accent) !important;
+  outline-offset: 2px;
 }
-.forge-canvas-root [data-drop="after"],
-.forge-canvas-root [data-drop="after"]:hover {
-  box-shadow: inset 0 -4px 0 0 #5eead4, 0 2px 0 0 #5eead4 !important;
-}
+
+/* Where a block will land is drawn as one insertion line at the cursor, not as a per-block edge. */
 
 .forge-canvas-root input,
 .forge-canvas-root button {
@@ -137,4 +294,34 @@ html,body{overflow-x:clip}
   outline: 2px solid #5eead4;
   outline-offset: 2px;
   border-radius: 6px;
+}
+
+/* Section labels: the small uppercase line that starts a group inside a panel. */
+.forge-label {
+  font-size: var(--text-sm);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  font-weight: 600;
+}
+
+/* A panel: header, body, and a clear edge. */
+.forge-panel {
+  background: var(--bg-2);
+  border-color: var(--line-2);
+}
+
+/* Values in the properties panel line up as numbers, not as prose. */
+.forge-value {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-lg);
+  color: var(--fg-1);
+}
+
+/* Selection: obvious at a glance, not a hairline to hunt for. */
+.forge-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  background: var(--accent-soft);
 }

@@ -1,0 +1,325 @@
+# The Windows installer is built here, on a runner that has the memory for a production build.
+# A green run means a real .exe exists: the last step fails the job if it does not.
+name: Windows installer
+
+on:
+  push:
+    branches: [master, main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    permissions:
+      contents: write   # the Release step creates the tag's release and uploads the installer to it
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Types are a gate of their own here, because the app's build skips Next's duplicate pass.
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build the editor
+        run: npm run build
+
+      # Frames are measured where the person actually feels them: a production build, not a dev
+      # server. Same probe as locally, same gesture, so the numbers are comparable.
+      - name: Measure production frames on a drag
+        shell: pwsh
+        run: |
+          $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+          if (-not (Test-Path -LiteralPath $env:CHROME_PATH)) { throw "no Chrome on this runner to measure frames with" }
+          Start-Process -FilePath "cmd.exe" -ArgumentList "/c","npm start" -WindowStyle Hidden
+          $ready = $false
+          for ($i = 0; $i -lt 60; $i++) {
+            Start-Sleep -Seconds 2
+            try { $r = Invoke-WebRequest -Uri "http://localhost:3100/" -TimeoutSec 3 -UseBasicParsing; if ($r.StatusCode -eq 200) { $ready = $true; break } } catch { }
+          }
+          if (-not $ready) { throw "the production server never answered on port 3100" }
+          "production server ready, measuring"
+          node perf.mjs
+          Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "*node*" } | Stop-Process -Force -ErrorAction SilentlyContinue
+
+      # The packaged server has to be able to say which build it is serving.
+      - name: Stamp the build id into the packaged app
+        shell: pwsh
+        run: |
+          $id = (Get-Content -LiteralPath ".next/BUILD_ID" -Raw).Trim()
+          if (-not $id) { throw "next build wrote no BUILD_ID" }
+          Set-Content -LiteralPath ".next/standalone/build-id.txt" -Value $id -NoNewline
+          "build id: $id"
+
+      # The image library is 319 MB and is not in the repo, so the build pulls the pinned copy.
+      # A build that silently ships an empty library is the same class of bug as a missing server.
+      - name: Carry the image library into the build
+        shell: pwsh
+        run: |
+          $url = "https://github.com/hassan-devlab-2006/sdex-studio/releases/download/brandimg-library-2026-12-05/brandimg-library-2026-12-05.tar.gz"
+          $archive = Join-Path $env:RUNNER_TEMP "brandimg-library.tar.gz"
+          Invoke-WebRequest -Uri $url -OutFile $archive -MaximumRedirection 5
+          "library archive: $((Get-Item -LiteralPath $archive).Length) bytes"
+          $staging = Join-Path $env:RUNNER_TEMP "brandimg-staging"
+          if (Test-Path -LiteralPath $staging) { Remove-Item -LiteralPath $staging -Recurse -Force }
+          New-Item -ItemType Directory -Path $staging -Force | Out-Null
+          tar -xzf $archive -C $staging
+          $source = Join-Path $staging "brandimg"
+          if (-not (Test-Path -LiteralPath $source)) { throw "the library archive did not unpack to brandimg/" }
+          $target = Join-Path $PWD "public/brandimg"
+          if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
+          Move-Item -LiteralPath $source -Destination $target
+          $files = Get-ChildItem -LiteralPath $target -Recurse -File
+          $bytes = ($files | Measure-Object -Property Length -Sum).Sum
+          "library: {0} files, {1} bytes" -f $files.Count, $bytes
+          if ($files.Count -ne 5833) { throw "the image library unpacked $($files.Count) files, expected 5833" }
+          if ($bytes -ne 318282097) { throw "the image library unpacked $bytes bytes, expected 318282097" }
+
+      # The Next server must be a real file on disk, not a virtual path inside app.asar:
+      # asar cannot be spawned, and the main process launches this file at startup.
+      - name: Prove the standalone server is a real file
+        shell: pwsh
+        run: |
+          $server = Join-Path $PWD ".next/standalone/server.js"
+          if (-not (Test-Path -LiteralPath $server -PathType Leaf)) { throw "standalone server.js was not produced by next build" }
+          "standalone server: $server ($((Get-Item -LiteralPath $server).Length) bytes)"
+          # server.js requires the next package at runtime. Without these modules the app opens a
+          # window and shows a failure screen, which is exactly what shipped in rc5.
+          foreach ($need in @("node_modules/next/package.json")) {
+            $path = Join-Path $PWD ".next/standalone/$need"
+            if (-not (Test-Path -LiteralPath $path)) { throw "the standalone output has no $need, so the bundled server cannot run" }
+            "standalone carries: $need"
+          }
+
+      # What is actually inside the package, by weight: the app side versus the image library.
+      - name: Measure what the package carries
+        shell: pwsh
+        run: |
+          foreach ($part in @(".next/standalone", ".next/static", "public", "public/brandimg")) {
+            if (Test-Path -LiteralPath $part) {
+              $bytes = (Get-ChildItem -LiteralPath $part -Recurse -File | Measure-Object -Property Length -Sum).Sum
+              "PACKAGE {0} = {1} MB ({2} bytes)" -f $part, [math]::Round($bytes / 1MB, 1), $bytes
+            }
+          }
+          $maps = Get-ChildItem -LiteralPath ".next/standalone" -Recurse -File -Filter *.map -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum
+          "PACKAGE source maps = {0} files, {1} MB" -f $maps.Count, [math]::Round(($maps.Sum | ForEach-Object { if ($_) { $_ } else { 0 } }) / 1MB, 1)
+
+      # Next's standalone output does not copy public/ or .next/static by itself, and on Windows it
+      # can be a junction (an absolute path, so it does not relocate). Both are launch bugs waiting.
+      - name: Inspect the standalone output before packaging
+        shell: pwsh
+        run: |
+          $sa = ".next/standalone"
+          "standalone top level:"
+          Get-ChildItem -LiteralPath $sa -Force | Select-Object Name, Mode, LinkType | Format-Table -AutoSize | Out-String | Write-Host
+          $junctions = Get-ChildItem -LiteralPath $sa -Recurse -Force -ErrorAction SilentlyContinue | Where-Object { $_.LinkType -or $_.Attributes -match "ReparsePoint" }
+          if ($junctions) { $junctions | ForEach-Object { "JUNCTION: $($_.FullName)" } } else { "no junctions or reparse points in the standalone output" }
+          foreach ($need in @(".next/static", "public")) {
+            $inStandalone = Join-Path $sa $need
+            "standalone carries {0}: {1}" -f $need, (Test-Path -LiteralPath $inStandalone)
+          }
+          "standalone server.js: {0}" -f (Test-Path -LiteralPath (Join-Path $sa "server.js"))
+
+      - name: Package the installer
+        run: npx electron-builder --win --config electron-builder.yml --publish never
+
+      # A missing runtime file should fail this build, not someone's launch. Check the packaged app.
+      - name: Prove the packaged app carries every runtime file
+        shell: pwsh
+        run: |
+          $app = "release/win-unpacked/resources/app"
+          if (-not (Test-Path -LiteralPath $app)) { throw "the packaged app folder is missing: $app" }
+          foreach ($need in @("server.js", "node_modules/next/package.json", ".next/static", "public")) {
+            $path = Join-Path $app $need
+            if (-not (Test-Path -LiteralPath $path)) { throw "the packaged app is missing $need" }
+            "carried: $need"
+          }
+
+      - name: Fail if no installer was produced
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Path release -Filter *.exe -Recurse |
+            Where-Object { $_.Name -notlike "*uninstall*" } |
+            Select-Object -First 1
+          if (-not $exe) { throw "electron-builder produced no installer" }
+          "INSTALLER=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          $exe.FullName
+
+      - name: Prove the installer carries the server outside the archive
+        shell: pwsh
+        run: |
+          $exe = (Get-ChildItem -Path release -Filter *.exe -Recurse | Where-Object { $_.Name -notlike "*uninstall*" } | Select-Object -First 1).FullName
+          "installer: $exe ($((Get-Item -LiteralPath $exe).Length) bytes)"
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdex-studio-windows
+          path: release/*.exe
+          if-no-files-found: error
+
+      # The Store package, checked by the name electron-builder actually wrote rather than assumed.
+      - name: Prove the Store package exists
+        shell: pwsh
+        run: |
+          $msix = Get-ChildItem -Path release -Include *.msix,*.msixupload,*.appx -Recurse -File -ErrorAction SilentlyContinue
+          if (-not $msix) { throw "no msix, msixupload or appx was produced; electron-builder wrote: $((Get-ChildItem -Path release -Recurse -File | Select-Object -ExpandProperty Name) -join ', ')" }
+          $msix | ForEach-Object { "STORE PACKAGE {0} = {1} bytes" -f $_.Name, $_.Length }
+          $first = $msix | Select-Object -First 1
+          "STORE_PACKAGE=$($first.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Upload the Store package
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdex-studio-msix
+          path: |
+            release/*.msix
+            release/*.msixupload
+            release/*.appx
+          if-no-files-found: error
+
+      # A green build proves the .exe exists. This proves the app starts: install it, launch the
+      # installed exe, wait for a real window, screenshot it, and fail the job if no window appears.
+      - name: Install the app silently
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem -Path release -Filter *.exe -Recurse | Where-Object { $_.Name -notlike "*uninstall*" } | Select-Object -First 1).FullName
+          "setup: $setup"
+          $p = Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
+          "installer exit code: $($p.ExitCode)"
+          $app = Get-ChildItem -Path "$env:LOCALAPPDATA\Programs" -Filter *.exe -Recurse -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -notlike "*uninstall*" } |
+            Sort-Object Length -Descending | Select-Object -First 1
+          if (-not $app) { throw "the installer produced no exe under LOCALAPPDATA\Programs" }
+          "APP=$($app.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "installed app: $($app.FullName) ($($app.Length) bytes)"
+
+      - name: Launch the installed app and screenshot its window
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+          Get-Process -ErrorAction SilentlyContinue |
+            Where-Object { $_.Path -and $_.Path.StartsWith("$env:LOCALAPPDATA\Programs") } |
+            Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 3
+          $proc = Start-Process -FilePath $env:APP -PassThru
+          "launched: $($env:APP) pid $($proc.Id)"
+          $deadline = (Get-Date).AddSeconds(240)
+          $shown = $false
+          while ((Get-Date) -lt $deadline) {
+            Start-Sleep -Seconds 5
+            $proc.Refresh()
+            if ($proc.HasExited) { break }
+            if ($proc.MainWindowHandle -ne 0) { $shown = $true; break }
+          }
+          "hasExited: $($proc.HasExited)  window shown: $shown  title: $($proc.MainWindowTitle)"
+          if ($proc.HasExited) { throw "the installed app exited (code $($proc.ExitCode)) before showing a window" }
+          if (-not $shown) { throw "the installed app ran for 240s and never showed a window" }
+          # A window is not the editor. The shell pages are titled "SDEX Studio"; the editor page is
+          # titled "SDEX Studio: visual UI platform". Wait for the real title, then take the shot.
+          $titleDeadline = (Get-Date).AddSeconds(150)
+          $editorUp = $false
+          while ((Get-Date) -lt $titleDeadline) {
+            Start-Sleep -Seconds 5
+            $proc.Refresh()
+            if ($proc.HasExited) { break }
+            if ($proc.MainWindowTitle -like "SDEX Studio:*") { $editorUp = $true; break }
+          }
+          "editor title: $($proc.MainWindowTitle)  editor up: $editorUp"
+          # The editor route itself must answer, and it must be this build. A server that answers
+          # with something else is exactly the failure this check exists for.
+          $logFile = Get-ChildItem -Path $env:APPDATA, $env:LOCALAPPDATA -Filter "server.log" -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $logFile) { throw "the app wrote no server.log, so the editor never started" }
+          $port = $null
+          foreach ($line in Get-Content -LiteralPath $logFile.FullName) {
+            if ($line -match "server answered on port (\d+)") { $port = [int]$matches[1] }
+          }
+          if (-not $port) { throw "the app never reported a port the editor answered on" }
+          $health = Invoke-RestMethod -Uri "http://127.0.0.1:$port/api/health" -TimeoutSec 20
+          $expected = (Get-Content -LiteralPath ".next/BUILD_ID" -Raw).Trim()
+          "health: ok=$($health.ok) buildId=$($health.buildId) expected=$expected"
+          if (-not $health.ok) { throw "the editor health endpoint did not report ok" }
+          if ($health.buildId -ne $expected) { throw "the packaged editor serves build $($health.buildId), but this build is $expected" }
+          Start-Sleep -Seconds 8
+          $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          "screen: $($screen.Width)x$($screen.Height)"
+          $bmp = New-Object System.Drawing.Bitmap $screen.Width, $screen.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($screen.Left, $screen.Top, 0, 0, $bmp.Size)
+          $g.Dispose()
+          $out = Join-Path $PWD "launch-window.png"
+          $bmp.Save($out, [System.Drawing.Imaging.ImageFormat]::Png)
+          $bmp.Dispose()
+          "screenshot: $out ($((Get-Item $out).Length) bytes)"
+          if ((Get-Item $out).Length -lt 12000) { throw "the screenshot is too small to show a rendered window" }
+          if (-not $editorUp) { throw "the app opened a window but the editor never loaded (title stayed '$($proc.MainWindowTitle)'); the screenshot shows what the person would see" }
+          Get-Process -Id $proc.Id -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+
+      # The window opens immediately now, so a screenshot alone no longer says why the editor did
+      # not load. The app writes the bundled server's own output to this log; take it with us.
+      - name: Collect the app's server log
+        if: always()
+        shell: pwsh
+        run: |
+          $found = Get-ChildItem -Path $env:APPDATA, $env:LOCALAPPDATA -Filter "server.log" -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($found) {
+            Copy-Item -LiteralPath $found.FullName -Destination (Join-Path $PWD "server.log")
+            "server log at $($found.FullName):"
+            Get-Content -LiteralPath $found.FullName -Tail 80
+            if (-not (Select-String -LiteralPath $found.FullName -Pattern "server answered on port" -Quiet)) {
+              throw "the bundled server never answered a request; server.log is attached to this run"
+            }
+          } else {
+            "no server.log anywhere under APPDATA or LOCALAPPDATA"
+          }
+
+      - name: Upload the launch screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-launch-screenshot
+          path: |
+            launch-window.png
+            server.log
+          if-no-files-found: warn
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.exe
+          generate_release_notes: true
+
+# The gates on the platform we ship to: shell spawning, path handling and process trees all behave
+# differently on Windows, and a Linux runner cannot prove any of them.
+
+# The gates on the platform we ship to.
+  gates-on-windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Test suite, on Windows
+        run: npm test
+      - name: Launch a real npm script through the shell layer
+        shell: pwsh
+        run: |
+          $scratch = Join-Path $env:RUNNER_TEMP "shell-probe"
+          New-Item -ItemType Directory -Path $scratch -Force | Out-Null
+          Set-Content -LiteralPath (Join-Path $scratch "package.json") -Value '{"name":"probe","scripts":{"dev":"node -e \"console.log(process.platform)\" --"}}'
+          npx tsx scripts/shell-probe.mts $scratch

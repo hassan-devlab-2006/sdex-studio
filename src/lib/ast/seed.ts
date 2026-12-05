@@ -97,23 +97,6 @@ function statCard(label: string, value: string, delta: string) {
   );
 }
 
-function chartBars() {
-  const heights = ["30px", "46px", "38px", "58px", "51px", "68px", "61px", "82px"];
-  return node(
-    "Row",
-    "Bars",
-    { alignItems: "end", gap: "5px", height: "88px", marginTop: "6px" },
-    heights.map((h, i) =>
-      node("Box", `Bar ${i + 1}`, {
-        flex: "1",
-        height: h,
-        background: i === heights.length - 1 ? "#d9d9e1" : "#24242c",
-        borderRadius: "3px 3px 0px 0px",
-      }),
-    ),
-  );
-}
-
 function tableRow(cells: string[], head = false) {
   return node(
     "Row",
@@ -185,15 +168,15 @@ function dashboardProject(): ForgeProject {
             ]),
           ]),
           node("Stack", "Page heading", { gap: "4px", marginTop: "4px" }, [
-            heading("Welcome back, Ahmed", { fontSize: "17px", fontWeight: "600", color: "#f2f2f4" }, "Welcome heading"),
+            heading("Welcome back", { fontSize: "17px", fontWeight: "600", color: "#f2f2f4" }, "Welcome heading"),
             text("Here's what's happening with your store today.", { fontSize: "10px", color: "#6f6f7a" }, "Welcome subtext"),
           ]),
           node("Row", "Stats and chart", { alignItems: "stretch", gap: "10px", marginTop: "4px" }, [
             node("Grid", "Stats", { flex: "1", gridColumns: "2", gap: "8px" }, [
-              statCard("Total Sales", "$24,780", "+12.5% vs last week"),
-              statCard("Total Users", "8,430", "+8.2% vs last week"),
-              statCard("Total Orders", "1,250", "+14.7% vs last week"),
-              statCard("Revenue", "$48,320", "+11.3% vs last week"),
+              statCard("Total Sales", "—", "No data yet"),
+              statCard("Total Users", "—", "No data yet"),
+              statCard("Total Orders", "—", "No data yet"),
+              statCard("Revenue", "—", "No data yet"),
             ]),
             node(
               "Card",
@@ -204,11 +187,7 @@ function dashboardProject(): ForgeProject {
                   text("Revenue overview", { fontSize: "10px", fontWeight: "550", color: "#dedee5" }, "Chart title"),
                   node("Badge", "Range", { fontSize: "8px", color: "#8a8a95", paddingX: "6px", paddingY: "2px" }, [], { text: "Last 30 days" }),
                 ]),
-                chartBars(),
-                node("Row", "Axis", { justifyContent: "between", marginTop: "4px" }, [
-                  text("Nov 1", { fontSize: "7.5px", color: "#4f4f59" }, "Axis start"),
-                  text("Nov 29", { fontSize: "7.5px", color: "#4f4f59" }, "Axis end"),
-                ]),
+                text("No data yet", { fontSize: "9px", color: "#6b6b76", paddingY: "34px", textAlign: "center" }, "Empty state"),
               ],
             ),
           ]),
@@ -218,9 +197,7 @@ function dashboardProject(): ForgeProject {
             { marginTop: "2px", padding: "6px 11px 4px", gap: "0px", borderRadius: "8px", background: "#0d0d11", borderColor: "#1c1c23" },
             [
               tableRow(["Order", "Customer", "Status", "Total"], true),
-              tableRow(["#4821", "Amina Khalil", "Paid", "$240.00"]),
-              tableRow(["#4820", "Youssef Hassan", "Paid", "$88.00"]),
-              tableRow(["#4819", "Mariam Adel", "Pending", "$412.50"]),
+              text("No orders yet", { fontSize: "9px", color: "#6b6b76", paddingY: "10px" }, "Empty state"),
             ],
           ),
         ]),
@@ -250,7 +227,7 @@ function storeProject(): ForgeProject {
               "Hero heading",
             ),
             text(
-              "Discover premium products with unbeatable prices. Free shipping on every order over $50.",
+              "Discover premium products at a fair price. Free shipping on every order.",
               { fontSize: "11px", color: "#8a8a95", lineHeight: "1.55" },
               "Hero paragraph",
             ),

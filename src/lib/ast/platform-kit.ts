@@ -234,7 +234,7 @@ function appShell(name: string, active: string, userInitials: string, body: Forg
     caps("ACCOUNT"),
     go(mk("Row", "User", { gap: "12px", alignItems: "center", padding: "12px", borderRadius: "12px", borderWidth: "1px", borderColor: "#26262e", background: "#0e0e12" }, [
       mk("Box", "Avatar", { width: "36px", height: "36px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", background: "#f3f3f5" }, [t(userInitials, { fontSize: "13px", fontWeight: "800", color: "#0a0a0c" }, "Initials")]),
-      mk("Stack", "Who", { gap: "1px" }, [t("Alex Morgan", { fontSize: "13px", fontWeight: "700", color: "#f2f2f4" }, "User name"), t("Free plan", { fontSize: "12px", color: "#8a8a93" }, "Plan")]),
+      mk("Stack", "Who", { gap: "1px" }, [t("Your account", { fontSize: "13px", fontWeight: "700", color: "#f2f2f4" }, "User name"), t("Free plan", { fontSize: "12px", color: "#8a8a93" }, "Plan")]),
     ]), "settings"),
   ]);
   return mk("Row", "App " + active, { width: "100%", minHeight: "900px", alignItems: "stretch", gap: "0px", background: "#0a0a0d" }, [side, mk("Stack", "Main", { flex: "1", padding: "36px 40px", gap: "28px" }, body)]);
@@ -302,7 +302,7 @@ function settingsView(name: string, ini: string): ForgeNode {
   return view(appShell(name, "settings", ini, [pageHead("Settings", "Manage your profile and preferences."), mk("Row", "Settings body", { width: "100%", gap: "28px", alignItems: "flex-start" }, [
     mk("Stack", "Tabs", { width: "200px", gap: "4px" }, [tab("Profile", true), tab("Team"), tab("Billing"), tab("Notifications"), tab("Security")]),
     mk("Stack", "Panels", { flex: "1", gap: "20px" }, [
-      surf("Profile card", { gap: "18px", padding: "28px" }, [h("Profile", { fontSize: "18px", fontWeight: "700" }, "Card title"), mk("Row", "Name row", { gap: "16px", width: "100%" }, [field("Full name", "Alex Morgan"), field("Email address", "alex@company.com")]), field("Company", name), mk("Row", "Actions", { gap: "10px" }, [btnP("Save changes"), btnS("Cancel")])]),
+      surf("Profile card", { gap: "18px", padding: "28px" }, [h("Profile", { fontSize: "18px", fontWeight: "700" }, "Card title"), mk("Row", "Name row", { gap: "16px", width: "100%" }, [field("Full name", "Your account"), field("Email address", "")]), field("Company", name), mk("Row", "Actions", { gap: "10px" }, [btnP("Save changes"), btnS("Cancel")])]),
       surf("Notifications card", { gap: "20px", padding: "28px" }, [h("Notifications", { fontSize: "18px", fontWeight: "700" }, "Card title"), toggle("Weekly summary", "A short email every Monday.", true), toggle("Product updates", "New features and improvements.", true), toggle("Security alerts", "Sign-ins from new devices.", false)]),
     ]),
   ])]), "settings");
@@ -465,7 +465,7 @@ export function buildPlatform(p: PlatformParams): ForgeNode {
   const densityKind = p.density ?? look?.density ?? "normal";
   const toneKind: ToneKey = p.tone && TONES[p.tone] ? p.tone : look ? look.tone : (["plain", "playful", "formal", "bold", "editorial", "technical"] as const)[(hs >>> 15) % 6];
   const heroVisual = p.hero_visual ?? look?.heroVisual ?? ((hs >>> 17) % 3 === 0 ? "none" : "window");
-  const ini = name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "AM";
+  const ini = name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "Y";
   const m = new Map<string, string>();
   if (p.tagline) { m.set("Build something people love", p.tagline.slice(0, 120)); m.set("Ship your product faster, together", p.tagline.slice(0, 120)); }
   m.set("Trusted by 12,000 teams", "Free to start"); m.set("Rated 4.9 out of 5 by customers", "Free to start, no card needed");

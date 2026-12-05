@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { writeProject, type ApiProject } from "./server/store";
 import type { ForgeNode } from "./ast/types";
 
@@ -20,7 +21,8 @@ export function screensOf(ast: ForgeNode): string[] {
 /** The read-only share token for a project, minted on first use for projects made before sharing existed. */
 export function shareTokenFor(p: ApiProject): string {
   if (p.share) return p.share;
-  const t = "sdx_sh" + Math.random().toString(36).slice(2, 14) + Math.random().toString(36).slice(2, 12);
+  // A share token is the only credential on /s/<id>: Math.random is predictable, crypto is not.
+  const t = "sdx_sh" + crypto.randomBytes(16).toString("base64url");
   const w = writeProject(p.id, (q) => { q.share = t; });
   return w?.share ?? t;
 }

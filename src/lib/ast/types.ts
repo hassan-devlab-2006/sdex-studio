@@ -9,6 +9,12 @@ export type ForgeNode = {
   props: Record<string, string>;
   style: Styles;
   children: ForgeNode[];
+  /**
+   * On a group: where its children came from. The order of the siblings at the moment of grouping,
+   * so ungrouping can drop each child back into its own slot instead of stacking them at the
+   * group's index. Absent on everything that was not made by grouping.
+   */
+  origin?: { parentId: string; order: string[] };
 };
 
 export type ForgeProject = {
@@ -20,7 +26,6 @@ export type ForgeProject = {
 
 export type Selection = { projectId: string; nodeId: string } | null;
 
-export type DragMode = "copy" | "move" | "swap";
 
 export type Device = "desktop" | "tablet" | "mobile";
 

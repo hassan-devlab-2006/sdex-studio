@@ -18,7 +18,7 @@ const paths: Record<string, ReactNode> = {
   chart: <><path d="M4 19V5M4 19h16" /><path d="M7 15l3.5-4 3 2.5L20 7" /></>,
   table: <><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><path d="M3.5 9.5h17M3.5 14.5h17M9 9.5v10" /></>,
   modal: <><rect x="3.5" y="4.5" width="13" height="10" rx="1.6" /><rect x="8" y="9" width="12.5" height="10" rx="1.6" /></>,
-  tabs: <><path d="M4 6h5M10 6h10M4 12h5M10 12h10M4 18h5M10 18h10" /><path d="M4 3.5v5" strokeWidth="2" /></>,
+  tabs: <><path d="M4 6h5M10 6h10M4 12h5M10 12h10M4 18h5M10 18h10" /><path d="M4 3.5v5" /></>,
   dropdown: <><rect x="3.5" y="7" width="17" height="10" rx="2" /><path d="M14 12h3M15.5 10.5L17 12l-1.5 1.5" /></>,
   stat: <><rect x="3.5" y="5" width="17" height="14" rx="2" /><path d="M7 10h5M7 14h8" /></>,
   chevron: <><path d="M9 6l6 6-6 6" /></>,
@@ -50,9 +50,9 @@ const paths: Record<string, ReactNode> = {
 
 export function Icon({
   name,
-  size = 14,
+  size = 16,
   className = "",
-  strokeWidth = 1.6,
+  strokeWidth = 1.5,
 }: {
   name: string;
   size?: number;

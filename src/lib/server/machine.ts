@@ -1,7 +1,11 @@
 import crypto from "node:crypto";
+import type { Dirent } from "node:fs";
 import fs from "node:fs";
+import fsp from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
-import { put, get } from "@vercel/blob";
+import { describeHost, hostShell, killTree, markReviewed, runShell, safeJoin, startDetached } from "./shell";
+import { put, get, storageOn } from "@/lib/server/storage";
 import { Sandbox } from "@vercel/sandbox";
 
 /**
@@ -38,9 +42,20 @@ export type Machine = {
   steps: Step[];
 };
 
-const BLOB_ON = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const BLOB_ON = storageOn;
 const FILE = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "machines.json");
-const DIR = "/home/ubuntu/work";
+/** A workspace on the deployed app is a Linux sandbox; on a machine of its own it is a folder there. */
+const LOCAL = !process.env.VERCEL;
+const CLOUD_DIR = "/home/ubuntu/work";
+
+/**
+ * Where a local workspace lives. Short on purpose: Windows still caps a path at 260 characters unless
+ * it is opted out of, and node_modules under a long user path hits that.
+ */
+function localDir(id: string): string {
+  const base = process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, "SDEX Studio", "work") : path.join(os.homedir(), ".sdex-studio", "work");
+  return path.join(base, id);
+}
 const MAX_STEPS = 400;
 const OUT_CAP = 24000;
 
@@ -101,7 +116,12 @@ const hash = (s: string) => crypto.createHash("sha256").update(s).digest("hex");
 export const newMachineId = () => `m_${crypto.randomBytes(8).toString("base64url")}`;
 export const newMachineKey = () => `mkey_${crypto.randomBytes(24).toString("base64url")}`;
 
+/** A hard ceiling on machine records. Each one can hold a real sandbox, so this is the storage
+ *  and spend backstop behind the hourly creation budgets in guard.ts. */
+const MAX_MACHINES = Math.max(50, Number(process.env.MAX_MACHINES ?? 2000));
+
 export function createMachineRecord(name: string): { machine: Machine; key: string } {
+  if (Object.keys(load().machines).length >= MAX_MACHINES) throw new Error("workspace store full, try again later");
   const key = newMachineKey();
   const id = newMachineId();
   const now = new Date().toISOString();
@@ -110,7 +130,7 @@ export function createMachineRecord(name: string): { machine: Machine; key: stri
     name: name.trim().slice(0, 80) || "Untitled workspace",
     keyHash: hash(key),
     sandboxName: `sdex-${id.slice(2, 12)}`,
-    dir: DIR,
+    dir: LOCAL ? localDir(id) : CLOUD_DIR,
     createdAt: now,
     updatedAt: now,
     steps: [],
@@ -119,12 +139,19 @@ export function createMachineRecord(name: string): { machine: Machine; key: stri
   return { machine, key };
 }
 
+/** Constant-time comparison of two hashes: === leaks length and prefix timing. */
+function sameHash(a: string, b: string): boolean {
+  const x = Buffer.from(String(a ?? ""), "utf8");
+  const y = Buffer.from(String(b ?? ""), "utf8");
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+
 export function authorizeMachine(id: string, header: string | null, query: string | null): Machine | null {
   const m = getMachine(id);
   if (!m) return null;
   const raw = header?.startsWith("Bearer ") ? header.slice(7).trim() : query?.trim() ?? "";
   if (!raw) return null;
-  return hash(raw) === m.keyHash ? m : null;
+  return sameHash(hash(raw), m.keyHash) ? m : null;
 }
 
 function sbAuth() {
@@ -171,6 +198,15 @@ export type ExecResult = { exitCode: number; stdout: string; stderr: string; ms:
 
 /** Run one real shell command in the workspace. */
 export async function exec(m: Machine, cmd: string, opts: { cwd?: string; timeoutMs?: number } = {}): Promise<ExecResult> {
+  if (LOCAL) {
+    const cwd = opts.cwd ? inside(m.dir, opts.cwd) : m.dir;
+    await fsp.mkdir(cwd, { recursive: true });
+    // Every caller of exec is an authenticated route (install token or workspace key) or a fixed string.
+    const r = await runShell(markReviewed(cmd, "machine.exec"), { cwd, timeoutMs: opts.timeoutMs ?? 120000 });
+    log(m, { kind: "exec", label: cmd.slice(0, 200), cmd, cwd, exitCode: r.exitCode, ms: r.ms, out: (r.stdout + (r.stderr ? `\n[stderr]\n${r.stderr}` : "")).slice(0, 4000) });
+    persistMachine(m);
+    return r;
+  }
   const sb = await machineSandbox(m);
   const cwd = opts.cwd ?? m.dir;
   const started = Date.now();
@@ -183,10 +219,29 @@ export async function exec(m: Machine, cmd: string, opts: { cwd?: string; timeou
   return { exitCode: r.exitCode ?? 0, stdout, stderr, ms };
 }
 
+/**
+ * Resolve a caller-supplied path inside the workspace. Anything that climbs out of m.dir
+ * ("../..") is refused: an environment's agent token is scoped to its own workspace, and the
+ * file tools must not be a way around that.
+ */
+function inside(dir: string, rel: string): string {
+  return safeJoin(dir, rel);
+}
+
 export async function writeFiles(m: Machine, files: { path: string; content: string }[]): Promise<{ written: string[] }> {
-  const sb = await machineSandbox(m);
-  const clean = files.filter((f) => f && typeof f.path === "string" && f.path.trim()).map((f) => ({ path: path.posix.join(m.dir, f.path.replace(/^\/+/, "")), content: String(f.content ?? "") }));
+  const clean = files.filter((f) => f && typeof f.path === "string" && f.path.trim()).map((f) => ({ path: inside(m.dir, f.path), content: String(f.content ?? "") }));
   if (!clean.length) return { written: [] };
+  if (LOCAL) {
+    for (const f of clean) {
+      await fsp.mkdir(path.dirname(f.path), { recursive: true });
+      await fsp.writeFile(f.path, f.content, "utf8");
+    }
+    const names = clean.map((f) => path.relative(m.dir, f.path).split(path.sep).join("/"));
+    log(m, { kind: "write", label: names.join(", ").slice(0, 200), files: names });
+    persistMachine(m);
+    return { written: names };
+  }
+  const sb = await machineSandbox(m);
   for (const f of clean) await sb.fs.writeFile(f.path, f.content, "utf8");
   const names = clean.map((f) => f.path.slice(m.dir.length + 1));
   log(m, { kind: "write", label: names.join(", ").slice(0, 200), files: names });
@@ -195,8 +250,14 @@ export async function writeFiles(m: Machine, files: { path: string; content: str
 }
 
 export async function readFile(m: Machine, rel: string): Promise<{ path: string; content: string }> {
+  const abs = inside(m.dir, rel);
+  if (LOCAL) {
+    const content = await fsp.readFile(abs, "utf8");
+    log(m, { kind: "read", label: rel });
+    persistMachine(m);
+    return { path: rel, content };
+  }
   const sb = await machineSandbox(m);
-  const abs = path.posix.join(m.dir, rel.replace(/^\/+/, ""));
   const content = await sb.fs.readFile(abs, "utf8");
   log(m, { kind: "read", label: rel });
   persistMachine(m);
@@ -204,8 +265,38 @@ export async function readFile(m: Machine, rel: string): Promise<{ path: string;
 }
 
 export async function listFiles(m: Machine, rel = "."): Promise<{ entries: { name: string; type: string; size?: number }[] }> {
+  const abs = inside(m.dir, rel);
+  if (LOCAL) {
+    // Two levels, read by Node rather than by find: Windows has no find with these flags.
+    const entries: { name: string; type: string; size?: number }[] = [];
+    const walk = async (dir: string, depth: number, prefix: string) => {
+      if (entries.length >= 200) return;
+      let rows: Dirent[];
+      try {
+        rows = await fsp.readdir(dir, { withFileTypes: true, encoding: "utf8" });
+      } catch {
+        return;
+      }
+      for (const row of rows) {
+        if (entries.length >= 200) return;
+        if (row.name === "node_modules" || row.name === ".git") continue;
+        const full = path.join(dir, row.name);
+        const name = prefix ? `${prefix}/${row.name}` : row.name;
+        if (row.isDirectory()) {
+          entries.push({ name, type: "dir" });
+          if (depth < 2) await walk(full, depth + 1, name);
+        } else {
+          const size = await fsp.stat(full).then((st) => st.size, () => 0);
+          entries.push({ name, type: "file", size });
+        }
+      }
+    };
+    await walk(abs, 1, "");
+    log(m, { kind: "list", label: rel, files: entries.slice(0, 40).map((e) => e.name) });
+    persistMachine(m);
+    return { entries };
+  }
   const sb = await machineSandbox(m);
-  const abs = path.posix.join(m.dir, rel.replace(/^\/+/, ""));
   const out = await exec(m, `find ${JSON.stringify(abs)} -maxdepth 2 -not -path '*/node_modules*' -not -path '*/.git/*' -printf '%y %s %P\\n' 2>/dev/null | head -200`);
   const entries = out.stdout
     .split("\n")
@@ -219,7 +310,48 @@ export async function listFiles(m: Machine, rel = "."): Promise<{ entries: { nam
 }
 
 /** Start the workspace's own server and return its public URL. */
-export async function serve(m: Machine, port = 3000, cmd?: string): Promise<{ url: string; log: string }> {
+const running = new Map<string, number>();
+
+/** A server on the user's own machine: started once, probed, and killed as a tree when it is replaced. */
+async function serveLocal(m: Machine, port: number, cmd?: string): Promise<{ url: string; log: string; http: number }> {
+  await fsp.mkdir(m.dir, { recursive: true });
+  const previous = running.get(m.id);
+  if (previous) killTree(previous);
+  const logFile = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", `machine-${m.id}.log`);
+  await fsp.mkdir(path.dirname(logFile), { recursive: true });
+  const hasPackage = await fsp.access(path.join(m.dir, "package.json")).then(() => true, () => false);
+  const shell = hostShell();
+  const argv = cmd ? [shell.program, ...shell.args(cmd)] : hasPackage ? ["npm", "run", "dev", "--", "--port", String(port)] : [process.platform === "win32" ? "python" : "python3", "-m", "http.server", String(port)];
+  // PORT as well as --port: a dev server that reads the environment (Next, Vite) takes it, and one
+  // that reads flags takes the argument.
+  const { pid } = startDetached(argv, { cwd: m.dir, logFile, env: { PORT: String(port) } });
+  running.set(m.id, pid);
+  const url = `http://127.0.0.1:${port}`;
+  let http = 0;
+  for (let attempt = 0; attempt < 30; attempt++) {
+    await new Promise((r) => setTimeout(r, 500));
+    http = await probe(url);
+    if (http >= 200 && http < 500) break;
+  }
+  m.previewPort = port;
+  m.previewUrl = url;
+  log(m, { kind: "serve", label: `port ${port} → ${url}`, out: `http ${http}` });
+  persistMachine(m);
+  const tail = await fsp.readFile(logFile, "utf8").then((text) => text.split("\n").slice(-30).join("\n"), () => "");
+  return { url, log: tail, http };
+}
+
+async function probe(url: string): Promise<number> {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(4000), redirect: "manual" });
+    return res.status;
+  } catch {
+    return 0;
+  }
+}
+
+export async function serve(m: Machine, port = 3000, cmd?: string): Promise<{ url: string; log: string; http?: number }> {
+  if (LOCAL) return serveLocal(m, port, cmd);
   const sb = await machineSandbox(m);
   const start = cmd ?? `if [ -f package.json ]; then (npm run dev -- --host 0.0.0.0 --port ${port} > /tmp/server.log 2>&1 &) ; else (python3 -m http.server ${port} > /tmp/server.log 2>&1 &) ; fi`;
   await sb.runCommand({ cmd: "bash", args: ["-lc", `cd ${m.dir} && ${start}`] });
@@ -234,7 +366,19 @@ export async function serve(m: Machine, port = 3000, cmd?: string): Promise<{ ur
   return { url, log: tail.stdout };
 }
 
+/** Teardown: stop the workspace's server and forget its pid. A dev server that outlives its stop holds the port. */
+export function stopMachine(m: Machine): { stopped: boolean } {
+  const pid = running.get(m.id);
+  if (!pid) return { stopped: false };
+  killTree(pid);
+  running.delete(m.id);
+  log(m, { kind: "stop", label: `stopped pid ${pid}` });
+  persistMachine(m);
+  return { stopped: true };
+}
+
 export async function previewFor(m: Machine): Promise<{ url: string | null }> {
+  if (LOCAL) return { url: m.previewUrl ?? null };
   try {
     const sb = await machineSandbox(m);
     const port = m.previewPort ?? 3000;

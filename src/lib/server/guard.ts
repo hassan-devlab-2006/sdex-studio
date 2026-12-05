@@ -39,6 +39,17 @@ export const CREATE_PER_IP_HOUR = 20;
 export const CREATE_GLOBAL_HOUR = 120;
 export const CREATE_WS_PER_IP_HOUR = 10;
 export const CREATE_WS_GLOBAL_HOUR = 40;
+export const SANDBOX_PER_IP_HOUR = 3;
+export const SANDBOX_GLOBAL_HOUR = 12;
+/**
+ * Creating a machine, an environment or a task mints a key and can start a real Vercel
+ * sandbox, which costs money. All three take no credential by design (a fresh agent must be
+ * able to start), so this hourly budget is what stands between one anonymous caller and
+ * unbounded sandbox spend. Deliberately tighter than project creation.
+ */
+export function sandboxCreateBlocked(req: Request): boolean {
+  return limited("create-sandbox", req, SANDBOX_PER_IP_HOUR, 3_600_000) || limitedShared("create-sandbox-global", SANDBOX_GLOBAL_HOUR, 3_600_000);
+}
 /**
  * Creating a project or workspace needs no credential by design, so the hourly budget is the
  * only thing standing between one anonymous caller and the shared store. Per caller, and

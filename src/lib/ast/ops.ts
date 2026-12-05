@@ -85,13 +85,48 @@ export function moveNode(root: ForgeNode, id: string, parentId: string, index?: 
   if (!node) return root;
   if (id === parentId) return root;
   if (findNode(node, parentId)) return root;
+  // Validate the parent before removing anything: insertChild ignores a missing parent, which would drop the node.
+  if (!findNode(root, parentId)) return root;
   const without = removeNode(root, id);
   return insertChild(without, parentId, node, index);
 }
 
+/**
+ * Move several blocks into one parent at once, keeping the order they had in the document.
+ *
+ * The blocks are taken out first and then put back together at the same spot, so dragging a
+ * selection never drops one of them somewhere else by accident, and the caller can commit the
+ * whole move as a single change.
+ */
+export function moveNodes(root: ForgeNode, ids: string[], parentId: string, index?: number): ForgeNode {
+  const wanted = [...new Set(ids)].filter((id) => id && id !== root.id);
+  const found = wanted.map((id) => findNode(root, id)).filter((node): node is ForgeNode => Boolean(node));
+  if (!found.length) return root;
+  // Validate the parent before removing anything, or the whole selection would be lost.
+  if (!findNode(root, parentId)) return root;
+  // A block cannot be moved inside itself, or inside one of the blocks moving with it.
+  if (found.some((node) => node.id === parentId || findNode(node, parentId))) return root;
+  const documentOrder = flatten(root).map(({ node }) => node.id);
+  // A block whose ancestor is also selected travels inside that ancestor; moving it too would duplicate its id.
+  const top = found.filter((node) => !found.some((other) => other.id !== node.id && findNode(other, node.id)));
+  const inOrder = [...top].sort((a, b) => documentOrder.indexOf(a.id) - documentOrder.indexOf(b.id));
+
+  let ast = root;
+  for (const node of inOrder) ast = removeNode(ast, node.id);
+  const at = index === undefined ? (findNode(ast, parentId)?.children.length ?? 0) : index;
+  inOrder.forEach((node, offset) => {
+    ast = insertChild(ast, parentId, node, at + offset);
+  });
+  return ast;
+}
+
 export function cloneWithNewIds(node: ForgeNode): ForgeNode {
+  // A copy is a different set of ids, so a group's record of where its children came from no longer
+  // describes it; the copy ungroups the ordinary way instead of chasing stale ids.
+  const { origin: _origin, ...rest } = node;
+  void _origin;
   return {
-    ...node,
+    ...rest,
     id: uid(node.type.toLowerCase().slice(0, 3)),
     children: node.children.map(cloneWithNewIds),
   };

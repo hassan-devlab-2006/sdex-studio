@@ -47,70 +47,71 @@ export function ExportDialog({ project: live, onClose, docked = false }: { proje
 
   const body = (
     <>
-        <div className="flex h-[52px] flex-none items-center gap-3 border-b border-[#2b2b30] px-4">
-          <Icon name="export" size={15} className="text-[#b9b9c3]" />
+        <div className="flex h-[52px] flex-none items-center gap-3 border-b border-[color:var(--line-1)] px-4">
+          <Icon name="export" size={16} className="text-[color:var(--fg-2)]" />
           <div>
-            <div className="text-[12.5px] font-medium text-[#f2f2f4]">{docked ? "Project code (live)" : "Export project"}</div>
-            <div className="text-[10px] text-[#8a8a96]">
+            <div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{docked ? "Project code (live)" : "Export project"}</div>
+            <div className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
               {project.name} · React + TypeScript + Tailwind
             </div>
           </div>
           <div className="ml-auto flex items-center gap-2">
             <button
               onClick={downloadZip}
-              className="flex h-[30px] items-center gap-1.5 rounded-[6px] border border-[#f3f3f5] bg-[#f3f3f5] px-3 text-[11.5px] font-semibold text-[#18181a] hover:bg-white"
+              className="flex h-[30px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-3 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] hover:bg-white"
             >
-              <Icon name="save" size={12} strokeWidth={1.9} />
+              <Icon name="save" size={14} strokeWidth={1.9} />
               Download .zip
             </button>
             <button
               onClick={onClose}
-              className="flex h-[30px] w-[30px] items-center justify-center rounded-[6px] border border-[#24242c] text-[#8a8a95] hover:text-[#f2f2f4]"
+              className="flex h-[30px] w-[30px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
               aria-label="Close export"
+              title="Close without exporting"
             >
-              <Icon name="close" size={13} />
+              <Icon name="close" size={14} />
             </button>
           </div>
         </div>
 
         <div className="flex min-h-0 flex-1">
-          <div className={`${docked ? "w-[170px]" : "w-[250px]"} flex-none overflow-y-auto border-r border-[#2b2b30] py-2`}>
+          <div className={`${docked ? "w-[170px]" : "w-[250px]"} flex-none overflow-y-auto border-r border-[color:var(--line-1)] py-2`}>
             {files.map((file) => (
               <button
                 key={file.path}
                 onClick={() => setActivePath(file.path)}
-                className={`flex w-full items-center gap-2 px-3 py-2 text-left font-mono text-[10.5px] ${
-                  file.path === activePath ? "bg-[#242429] text-[#f2f2f4]" : "text-[#8a8a95] hover:bg-[#1f1f24]"
+                className={`flex w-full items-center gap-2 px-3 py-2 text-left font-mono text-[length:var(--text-sm)] ${
+                  file.path === activePath ? "bg-[var(--bg-3)] text-[color:var(--fg-1)]" : "text-[color:var(--fg-3)] hover:bg-[var(--bg-panel)]"
                 }`}
               >
-                <span className="text-[8px] text-[#8c8c98]">{file.language.toUpperCase()}</span>
+                <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{file.language.toUpperCase()}</span>
                 <span className="truncate">{file.path}</span>
               </button>
             ))}
           </div>
 
           <div className="flex min-w-0 flex-1 flex-col">
-            <div className="flex h-[38px] flex-none items-center gap-2 border-b border-[#2b2b30] px-4">
-              <span className="font-mono text-[10.5px] text-[#b9b9c3]">{current?.path}</span>
-              <span className="text-[9px] text-[#8c8c98]">{current?.content.split("\n").length} lines</span>
+            <div className="flex h-[38px] flex-none items-center gap-2 border-b border-[color:var(--line-1)] px-4">
+              <span className="font-mono text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{current?.path}</span>
+              <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{current?.content.split("\n").length} lines</span>
               <button
                 onClick={copyFile}
-                className="ml-auto flex h-[24px] items-center gap-1.5 rounded-[5px] border border-[#24242c] px-2 text-[10px] text-[#b9b9c3] hover:text-[#f2f2f4]"
+                className="ml-auto flex h-[24px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
               >
-                <Icon name={copied ? "check" : "copy"} size={11} />
+                <Icon name={copied ? "check" : "copy"} size={14} />
                 {copied ? "Copied" : "Copy"}
               </button>
             </div>
-            <pre className="flex-1 overflow-auto bg-[#161618] p-4 font-mono text-[11px] leading-[1.7] text-[#c9c9d2]">
+            <pre className="flex-1 overflow-auto bg-[var(--bg-1)] p-4 font-mono text-[length:var(--text-sm)] leading-[1.7] text-[color:var(--fg-2)]">
               {current?.content}
             </pre>
           </div>
         </div>
 
-        <div className="flex h-[42px] flex-none items-center gap-2 border-t border-[#2b2b30] px-4 text-[10px] text-[#8e8e9a]">
+        <div className="flex h-[42px] flex-none items-center gap-2 border-t border-[color:var(--line-1)] px-4 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
           Generated from the AST: routed pages, layout, styles and tokens. Single-page sites also split each top-level section into its own file in components/. No runtime dependency on SDEX Studio.
           {!report.ok && (
-            <span className="ml-auto text-[#8a8a95]">{report.issues.length} unsafe value(s) neutralised</span>
+            <span className="ml-auto text-[color:var(--fg-3)]">{report.issues.length} unsafe value(s) neutralised</span>
           )}
         </div>
     </>
@@ -119,7 +120,7 @@ export function ExportDialog({ project: live, onClose, docked = false }: { proje
   if (docked) {
     return (
       <div data-testid="code-viewer" className="pointer-events-none fixed bottom-[58px] right-[58px] top-[58px] z-40 flex w-[min(660px,60vw)]">
-        <div className="pointer-events-auto flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#232329] bg-[#19191b] shadow-[0_40px_120px_rgba(0,0,0,0.7)]">
+        <div className="pointer-events-auto flex h-full w-full flex-col overflow-hidden rounded-xl border border-[color:var(--bg-3)] bg-[var(--bg-2)] shadow-[0_40px_120px_rgba(0,0,0,0.7)]">
           {body}
         </div>
       </div>

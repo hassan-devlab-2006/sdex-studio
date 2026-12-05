@@ -84,7 +84,11 @@ type Theme = { bg: string; side: string; raised: string; text: string; sec: stri
 
 function wt(c: string, size: number, color: string, extra: Styles = {}, name?: string) {
   const pill = ("paddingX" in extra || "paddingY" in extra) && !("flex" in extra) && !("alignSelf" in extra);
-  return t(c, { fontSize: `${size}px`, color, lineHeight: "1.45", fontFamily: SANS, ...(pill ? { alignSelf: "center", height: "28px", lineHeight: `${parseInt(String((extra as Record<string, unknown>).height ?? "28"))}px`, paddingTop: "0px", paddingBottom: "0px", textAlign: "center", whiteSpace: "nowrap" } : {}), ...(pill ? Object.fromEntries(Object.entries(extra).filter(([k]) => k !== "paddingY")) : extra) }, name ?? (c.slice(0, 22) || "Text"));
+  // A pill is one line in a 28px box, so it can only fix that height when nothing is added above
+  // or below the line. With vertical padding of its own the box is left to the content: a fixed
+  // height plus padding is how a label ends up painted outside its own box.
+  const ownVPad = "paddingTop" in extra || "paddingBottom" in extra;
+  return t(c, { fontSize: `${size}px`, color, lineHeight: "1.45", fontFamily: SANS, ...(pill && !ownVPad ? { alignSelf: "center", height: "28px", lineHeight: `${parseInt(String((extra as Record<string, unknown>).height ?? "28"))}px`, paddingTop: "0px", paddingBottom: "0px", textAlign: "center", whiteSpace: "nowrap" } : {}), ...(pill ? Object.fromEntries(Object.entries(extra).filter(([k]) => k !== "paddingY")) : extra) }, name ?? (c.slice(0, 22) || "Text"));
 }
 function mono(c: string, size: number, color: string, extra: Styles = {}) {
   return t(c.replace(/ /g, "\u00a0"), { fontSize: `${size}px`, color, fontFamily: MONO, lineHeight: "1.6", whiteSpace: "pre", ...extra }, c.trim().slice(0, 18) || "Code line");
@@ -128,16 +132,16 @@ function claudeSidebar(th: Theme, active: string) {
     sideRow(th, "Chats", { act: { go: "list" }, icon: "message" }),
     sideRow(th, "Projects", { act: { go: "projects" }, icon: "folder" }),
     sideRow(th, "Artifacts", { act: { go: "artifacts" }, icon: "layout" }),
-    wt("Products", 11.5, th.mute, { paddingTop: "12px", paddingX: "9px", paddingBottom: "4px", fontWeight: "500" }),
+    wt("Products", 11.5, th.mute, { paddingX: "9px", fontWeight: "500" }),
     sideRow(th, "Code", { act: { go: "code" }, icon: "terminal" }),
     sideRow(th, "Design", { act: { go: "design" }, icon: "pen" }),
-    wt("Recents", 11.5, th.mute, { paddingTop: "12px", paddingX: "9px", paddingBottom: "4px", fontWeight: "500" }),
+    wt("Recents", 11.5, th.mute, { paddingX: "9px", fontWeight: "500" }),
     ...recents.map((r, i) => sideRow(th, r, { active: r === active, act: { go: "chat", set: `rc=${i}` } })),
     A(n("Stack", "Account menu", { marginTop: "auto", gap: "4px" }, [
       A(n("Stack", "Menu", { gap: "1px", padding: "6px", borderRadius: "10px", background: th.raised, borderWidth: "1px", borderColor: th.line }, ["Settings", "Language", "Get help", "Log out"].map((l) => A(wt(l, 12.5, th.sec, { paddingY: "7px", paddingX: "9px", borderRadius: "6px" }), { set: "acct=" }))), { showIf: "acct" }),
       A(    n("Row", "Account", { gap: "9px", paddingY: "10px", paddingX: "8px", alignItems: "center" }, [
-      n("Box", "Avatar", { width: "28px", height: "28px", borderRadius: "999px", background: "#3a3a37", display: "flex", alignItems: "center", justifyContent: "center" }, [wt("AM", 10, th.text)]),
-      n("Stack", "Who", { gap: "0px", flex: "1" }, [wt("Alex Morgan", 12.5, th.text), wt("Max plan", 11, th.mute)]),
+      n("Box", "Avatar", { width: "28px", height: "28px", borderRadius: "999px", background: "#3a3a37", display: "flex", alignItems: "center", justifyContent: "center" }, [wt("Y", 10, th.text)]),
+      n("Stack", "Who", { gap: "0px", flex: "1" }, [wt("Your account", 12.5, th.text), wt("Max plan", 11, th.mute)]),
       ic("chevron-down", 13, th.mute),
     ]), { toggle: "acct" }),
     ]), {}),
@@ -173,7 +177,7 @@ function claudeWebHome(): ForgeNode {
   const wrap = (view: string, title: string, kids: ForgeNode[]) => A(n("Stack", view + " screen", { flex: "1", minWidth: "0px", padding: "56px 0", gap: "18px", alignItems: "flex-start", ...AUTO, width: "100%", maxWidth: "640px" }, [wt(title, 30, th.text, { fontFamily: SERIF, fontWeight: "400" }), ...kids]), { view });
   const listRow = (l: string, i: number) => A(wt(l, 14, th.sec, { width: "100%", paddingY: "12px", borderBottomWidth: "1px", borderColor: th.line }), { go: "chat", set: `rc=${i}` });
   const home = A(n("Stack", "Main", { flex: "1", alignItems: "center", paddingTop: "160px", gap: "30px" }, [
-    n("Row", "Greeting", { gap: "14px", alignItems: "center", ...AUTO }, [mark(th.accent, 34), wt("Good evening, Alex", 38, "#c3c2b7", { fontFamily: SERIF, fontWeight: "300", lineHeight: "1.2" })]),
+    n("Row", "Greeting", { gap: "14px", alignItems: "center", ...AUTO }, [mark(th.accent, 34), wt("Good evening", 38, "#c3c2b7", { fontFamily: SERIF, fontWeight: "300", lineHeight: "1.2" })]),
     composerCard(th, "How can I help you today?", "640px", "cl", true),
     n("Row", "Suggestions", { gap: "8px", ...AUTO }, [chip("Write", "pen", "Help me write "), chip("Learn", "file", "Teach me about "), chip("Code", "code", "Help me with code: "), chip("Life stuff", "smile", "I need advice on "), chip("From Drive", "folder", "Summarize my file ")]),
   ]), { view: "home" });
@@ -319,7 +323,7 @@ function hermesWeb(): ForgeNode {
         n("Stack", "Head text", { gap: "2px" }, [wt("Sessions", 21, th.text, { fontWeight: "600" }), wt("Refreshes every 5 seconds · 7 recent sessions", 12, th.mute)]),
         n("Row", "Head actions", { gap: "8px" }, [wt("Search sessions", 12, th.mute, { paddingY: "6px", paddingX: "12px", borderRadius: "8px", borderWidth: "1px", borderColor: th.line, width: "180px" }), wt("New session", 12, "#0b0f14", { paddingY: "6px", paddingX: "13px", borderRadius: "8px", background: th.accent, fontWeight: "600" })]),
       ]),
-      n("Row", "Stat cards", { gap: "12px" }, [stat("Active sessions", "1", "resumes when subagent finishes"), stat("Messages today", "142", "+38 vs yesterday"), stat("Tokens today", "418k", "ctx 38% on current"), stat("Tool calls", "96", "94 ok · 2 awaiting approval")]),
+      n("Row", "Stat cards", { gap: "12px" }, [stat("Active sessions", "—", "resumes when subagent finishes"), stat("Messages today", "—", "+38 vs yesterday"), stat("Tokens today", "—", "ctx 38% on current"), stat("Tool calls", "—", "94 ok · 2 awaiting approval")]),
       n("Stack", "Sessions table", { borderRadius: "11px", borderWidth: "1px", borderColor: th.line, background: th.side, overflow: "hidden" }, [
         n("Row", "Table head", { paddingY: "9px", paddingX: "14px", gap: "12px", background: th.raised }, [
           n("Box", "Spacer", { width: "7px" }), wt("SESSION", 10.5, th.mute, { width: "150px", letterSpacing: "0.08em" }), wt("FIRST MESSAGE", 10.5, th.mute, { flex: "1", letterSpacing: "0.08em" }), wt("MODEL", 10.5, th.mute, { width: "110px", letterSpacing: "0.08em" }), wt("SIZE", 10.5, th.mute, { width: "64px", letterSpacing: "0.08em" }), wt("UPDATED", 10.5, th.mute, { width: "60px", letterSpacing: "0.08em" }),
@@ -412,7 +416,7 @@ function devinWeb(): ForgeNode {
     n("Row", "App window", { ...AUTO, width: "100%", maxWidth: "1150px", marginTop: "56px", height: "470px", borderRadius: "14px 14px 0 0", borderWidth: "1px", borderColor: line, overflow: "hidden", alignItems: "stretch", boxShadow: "0 20px 60px rgba(0,0,0,0.08)" }, [
       n("Stack", "Rail", { width: "46px", flex: "none", paddingY: "34px", alignItems: "center", gap: "12px", borderRightWidth: "1px", borderColor: line }, [ic("home", 15, mute), n("Box", "active", { width: "28px", height: "28px", borderRadius: "7px", background: "#ececf0", display: "flex", alignItems: "center", justifyContent: "center" }, [ic("terminal", 14, ink)]), ic("settings", 15, mute), ic("clock", 15, mute), ic("search", 15, mute)]),
       n("Stack", "Bots", { width: "230px", flex: "none", padding: "14px 8px", gap: "2px", borderRightWidth: "1px", borderColor: line }, [
-        wt("Bots   +", 12.5, ink, { paddingX: "10px", paddingBottom: "6px", fontWeight: "500" }),
+        wt("Bots   +", 12.5, ink, { paddingX: "10px", fontWeight: "500" }),
         bot("Big Boss", "Everything you asked for, the Dropd…", false, "#9aa3b2"), bot("Security Reviewer", "Added to the PR. Admins can require…", true, "#3b5bdb"), bot("Design Engineer", "The Dropdown bug is fixed: Add Su…", false, "#e8590c"),
         wt("Needs you  2", 11.5, mute, { padding: "14px 10px 4px" }),
         wt("Pull requests  2", 11.5, mute, { padding: "6px 10px" }), wt("⑂ Add enterprise SSO", 12, ink, { padding: "4px 10px" }), wt("⑂ Migrate billing to Stripe", 12, ink, { padding: "4px 10px" }),
@@ -717,9 +721,9 @@ function chatgptWeb(): ForgeNode {
       A(n("Stack", "Images view", { ...AUTO, width: "100%", maxWidth: "800px", paddingTop: "70px", gap: "18px" }, [wt("Images", 32, ink, { ...AUTO, fontWeight: "600" }), wt("Describe an image and ChatGPT will create it. Sign in to generate and save images.", 15, "#666", { ...AUTO }), n("Row", "gallery", { gap: "14px" }, ["#f4d9c6", "#c6d9f4", "#d6f4c6", "#f4c6e1"].map((c, k) => n("Box", "img" + k, { width: "182px", height: "182px", borderRadius: "14px", background: c }))), A(wt("Log in to create images", 14.5, "#fff", { ...AUTO, paddingX: "20px", height: "44px", borderRadius: "999px", background: "#0d0d0d" }), { go: "login" })]), { view: "images" }),
       A(n("Stack", "Help view", { ...AUTO, width: "100%", maxWidth: "700px", paddingTop: "70px", gap: "14px" }, [wt("Help center", 32, ink, { ...AUTO, fontWeight: "600" }), ...["Getting started with ChatGPT", "Managing your account and plan", "Privacy, data controls and safety", "Using voice and image features"].map((l) => A(wt(l, 15, ink, { padding: "16px 18px", borderRadius: "12px", borderWidth: "1px", borderColor: line, background: "#fff", width: "640px" }), { go: "home" }))]), { view: "help" }),
       pricingView("plans", "Upgrade your plan", "Pick the plan that fits how you use ChatGPT.", [
-        { name: "Free", price: "$0", per: "/month", blurb: "See what AI can do.", feats: ["Access to the latest model", "Limited messages and uploads", "Limited image generation", "Limited memory"], cta: "Your current plan" },
-        { name: "Plus", price: "$20", per: "/month", blurb: "Do more with higher limits and deeper tools.", feats: ["More messages and uploads", "Advanced voice and deep research", "Expanded image generation", "Projects and custom GPTs"], cta: "Get Plus", hot: true },
-        { name: "Pro", price: "$200", per: "/month", blurb: "Maximum access for heavy daily work.", feats: ["Unlimited access to top models", "Highest research and agent limits", "Priority access to new features", "Extended context"], cta: "Get Pro" },
+        { name: "Free", price: "Your price", per: "/month", blurb: "See what AI can do.", feats: ["Access to the latest model", "Limited messages and uploads", "Limited image generation", "Limited memory"], cta: "Your current plan" },
+        { name: "Plus", price: "Your price", per: "/month", blurb: "Do more with higher limits and deeper tools.", feats: ["More messages and uploads", "Advanced voice and deep research", "Expanded image generation", "Projects and custom GPTs"], cta: "Get Plus", hot: true },
+        { name: "Pro", price: "Your price", per: "/month", blurb: "Maximum access for heavy daily work.", feats: ["Unlimited access to top models", "Highest research and agent limits", "Priority access to new features", "Extended context"], cta: "Get Pro" },
       ], { ink, mute: "#6b6b6b", line, bg: "#fcfcfc", card: "#fff", accent: "#0d0d0d", accentFg: "#fff" }, "login"),
       loginView("login", "ChatGPT", { ink, mute: "#6b6b6b", line, bg: "#fcfcfc", card: "#fff", accent: "#0d0d0d", accentFg: "#fff" }, "home"),
       A(n("Stack", "Settings modal", { ...AUTO, position: "absolute", top: "120px", right: "60px", width: "300px", padding: "20px", gap: "10px", borderRadius: "16px", background: "#fff", borderWidth: "1px", borderColor: line, boxShadow: "0 12px 40px rgba(0,0,0,0.18)" }, [wt("Settings", 18, ink, { fontWeight: "600" }), wt("General", 14, ink), wt("Personalization", 14, ink), wt("Data controls", 14, ink), A(wt("Close", 13.5, ink, { height: "36px", lineHeight: "36px", borderRadius: "999px", background: "#f1f1f1", textAlign: "center" }), { toggle: "settings" })]), { showIf: "settings" }),
@@ -835,7 +839,7 @@ function deepseekWeb(): ForgeNode {
       wt("Today", 12, "#8b93a3", { padding: "8px 12px" }), hist("Explain transformer attention", true), hist("Python CSV merge script"), hist("Cairo to Hurghada bus times"),
       wt("Yesterday", 12, "#8b93a3", { padding: "12px 12px 8px" }), hist("Summarize the RAG paper"), hist("Fix my SQL window query"), hist("Translate this email to Arabic"),
       wt("Previous 7 days", 12, "#8b93a3", { padding: "12px 12px 8px" }), hist("Regex for IBAN numbers"), hist("Plan a study schedule"),
-      n("Row", "Account", { marginTop: "auto", gap: "10px", padding: "12px 10px", alignItems: "center" }, [wt("AM", 11, "#fff", { width: "30px", height: "30px", lineHeight: "30px", borderRadius: "999px", background: blue, textAlign: "center" }), wt("Alex", 13.5, ink), ic("settings", 15, "#777")]),
+      n("Row", "Account", { marginTop: "auto", gap: "10px", padding: "12px 10px", alignItems: "center" }, [wt("Y", 11, "#fff", { width: "30px", height: "30px", lineHeight: "30px", borderRadius: "999px", background: blue, textAlign: "center" }), wt("You", 13.5, ink), ic("settings", 15, "#777")]),
     ]),
     n("Stack", "Main", { flex: "1" }, [
       n("Row", "Greeting", { ...AUTO, marginTop: "230px", alignItems: "center", gap: "12px" }, [emo("🐋", 38), wt("Hi, I'm DeepSeek.", 32, ink, { fontWeight: "600", letterSpacing: "-0.02em" })]),

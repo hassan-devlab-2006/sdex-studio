@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { list, put, get } from "@vercel/blob";
+import { list, put, get, storageOn } from "@/lib/server/storage";
 import { createMachineRecord, type Machine } from "./machine";
 
 /**
@@ -16,6 +16,12 @@ export type Task = {
   updatedAt: string;
   claimedAt?: string;
   agent?: string;
+  /** Hashed client that posted the task. Only this client may list it. */
+  owner?: string;
+  /** Random token handed to the creator at create. Whoever holds it may claim this task from anywhere. */
+  claimToken?: string;
+  /** Hashed client that claimed it, so a claimer can see what it took. */
+  claimFingerprint?: string;
   machineId: string;
   machineKey: string;
   summary?: string;
@@ -23,12 +29,12 @@ export type Task = {
   previewUrl?: string;
 };
 
-const BLOB_ON = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const BLOB_ON = storageOn;
 const mem = new Map<string, Task>();
 
 export const newTaskId = () => `t_${crypto.randomBytes(6).toString("base64url")}`;
 
-export async function createTask(text: string, name?: string): Promise<Task> {
+export async function createTask(text: string, name?: string, owner?: string): Promise<Task> {
   const { machine, key } = createMachineRecord(name ?? text.slice(0, 40));
   const now = new Date().toISOString();
   const task: Task = {
@@ -37,8 +43,10 @@ export async function createTask(text: string, name?: string): Promise<Task> {
     status: "open",
     createdAt: now,
     updatedAt: now,
+    claimToken: `tclaim_${crypto.randomBytes(18).toString("base64url")}`,
     machineId: machine.id,
     machineKey: key,
+    owner,
   };
   await saveTask(task);
   return task;
@@ -89,20 +97,23 @@ export async function listTasks(): Promise<Task[]> {
 }
 
 /** Claim the oldest open task for an agent. Returns null when there is nothing waiting. */
-export async function claimTask(agent: string): Promise<Task | null> {
+export async function claimTask(agent: string, claimFingerprint?: string, claimToken?: string): Promise<Task | null> {
   const all = await listTasks();
-  const open = all.filter((t) => t.status === "open").sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
+  // Claimable by the client that posted it, or by whoever was handed its claim token.
+  const mine = all.filter((t) => ownedBy(t, claimFingerprint ?? "") || (Boolean(claimToken) && sameKey(claimToken ?? "", t.claimToken ?? "")));
+  const open = mine.filter((t) => t.status === "open").sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
   if (!open) return null;
   open.status = "claimed";
   open.agent = agent.slice(0, 60) || "outside agent";
   open.claimedAt = new Date().toISOString();
+  open.claimFingerprint = claimFingerprint;
   await saveTask(open);
   return open;
 }
 
 /** Numbers for the screens: everything is counted from the task records, nothing is made up. */
-export async function taskStats(): Promise<{ total: number; open: number; claimed: number; done: number; failed: number; medianMs: number | null; steps: number }> {
-  const all = await listTasks();
+export async function taskStats(owner?: string): Promise<{ total: number; open: number; claimed: number; done: number; failed: number; medianMs: number | null; steps: number }> {
+  const all = (await listTasks()).filter((t) => !owner || ownedBy(t, owner) || t.claimFingerprint === owner);
   const done = all.filter((t) => t.status === "done");
   const durations = done.map((t) => Date.parse(t.updatedAt) - Date.parse(t.claimedAt ?? t.createdAt)).filter((n) => n > 0).sort((a, b) => a - b);
   const medianMs = durations.length ? durations[Math.floor(durations.length / 2)] : null;
@@ -119,3 +130,18 @@ export async function taskStats(): Promise<{ total: number; open: number; claime
 }
 
 export type { Machine };
+
+/** True when this client posted the task: the owner may always read it and report on it. */
+export function ownedBy(t: Task, owner: string): boolean {
+  return Boolean(owner) && t.owner === owner;
+}
+
+/**
+ * Constant-time comparison of a presented key with the task's own machine key.
+ * Both sides are hashed first so the buffers are always the same length.
+ */
+export function sameKey(a: string, b: string): boolean {
+  const x = crypto.createHash("sha256").update(String(a ?? "")).digest();
+  const y = crypto.createHash("sha256").update(String(b ?? "")).digest();
+  return crypto.timingSafeEqual(x, y);
+}

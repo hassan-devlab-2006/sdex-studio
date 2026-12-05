@@ -1,6 +1,12 @@
-import puppeteer from 'puppeteer-core';
-const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await b.newPage();await p.setViewport({width:1280,height:900});
-const B=process.env.SDEX_BASE||'https://sdex-studio.vercel.app',id=process.env.SDEX_PROJECT||'',key=process.env.SDEX_KEY||'';
-if(!id||!key){console.error('set SDEX_PROJECT (p_...) and SDEX_KEY (sdex_sk_...) in the environment; never paste keys into source');process.exit(1)}
-await p.goto(`${B}/api/v1/projects/${id}/preview?key=${key}`,{waitUntil:'networkidle2',timeout:60000});
-console.log(p.url(), (await p.title()));await p.screenshot({path:'/downloads/api-composed.png'});await b.close();
+import pptr from 'puppeteer-core';
+const sl = (ms) => new Promise((r) => setTimeout(r, ms));
+const b = await pptr.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1600, height: 900 });
+await p.goto('http://127.0.0.1:3100/', { waitUntil: 'domcontentloaded' });
+await sl(9000);
+await p.type('[data-testid="entry-name"]', 'Hassan');
+await sl(1200);
+await p.screenshot({ path: '/downloads/entry-settled.png' });
+console.log('shot taken');
+await b.close();

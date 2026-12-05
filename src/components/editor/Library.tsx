@@ -16,10 +16,11 @@ import { PRESETS } from "@/lib/ast/library";
 import { PACKS, PACK_FAMILIES, packNode } from "@/lib/ast/mascotPacks";
 import { CHARS2D, CHAR2D_GROUPS, charNode } from "@/lib/ast/characters";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
+import { AssetBrowser } from "./AssetBrowser";
+import { catChips, TEMPLATE_CAT_LABELS, templateItems } from "@/lib/assets/catalog";
 
 const NOOP: PreviewHandlers = {
   selectedId: null,
-  dropTargetId: null,
   onSelect: () => {},
   onNodeDragStart: () => {},
   onNodeDragOver: () => {},
@@ -40,7 +41,7 @@ const SECTIONS: { id: Section; label: string }[] = [
 ];
 
 function SectionHead({ t, n }: { t: string; n: number }) {
-  return <p className="mb-1.5 text-[9.5px] uppercase tracking-[0.12em] text-[#8a8a96]">{t} <span className="text-[#5f5f6a]">{n}</span></p>;
+  return <p className="mb-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{t} <span className="text-[var(--text-muted)]">{n}</span></p>;
 }
 
 function TemplateThumb({ id, width, height, scale = 1 }: { id: string; width: number; height: number; scale?: number }) {
@@ -50,7 +51,7 @@ function TemplateThumb({ id, width, height, scale = 1 }: { id: string; width: nu
     void loadTemplateBuild(id).then((b) => { if (live && b) setNode(b()); });
     return () => { live = false; };
   }, [id]);
-  if (!node) return <div style={{ width, height: Math.round(height * scale) }} className="bg-[#1c1c1f]" />;
+  if (!node) return <div style={{ width, height: Math.round(height * scale) }} className="bg-[var(--bg-2)]" />;
   return <Frame node={node} width={width} height={height} scale={scale} />;
 }
 
@@ -142,29 +143,30 @@ export function Library({
   };
 
   return (
-    <aside aria-label="Library" className="fixed bottom-14 left-[var(--rail-w)] top-14 z-30 flex w-[672px] flex-col border-r border-[#2b2b30] bg-[#101012] shadow-[24px_0_60px_rgba(0,0,0,0.55)]">
-      <div className="flex h-12 flex-none items-center gap-3 border-b border-[#2b2b30] px-4">
-        <span className="text-[12px] font-semibold tracking-[0.08em] text-[#ededf1]">LIBRARY</span>
-        <div className="flex gap-px rounded-[7px] border border-[#2b2b30] bg-[#1d1d21] p-0.5">
+    <aside aria-label="Library" className="fixed bottom-11 left-[var(--rail-w)] top-[72px] z-30 flex w-[672px] flex-col border-r border-[color:var(--line-2)] bg-[var(--bg-2)] shadow-[24px_0_60px_rgba(0,0,0,0.55)]">
+      <div className="flex h-9 flex-none items-center gap-3 border-b border-[color:var(--line-2)] bg-[var(--bg-1)] px-3" data-testid="panel-header">
+        {/* The header names the destination that opened this panel, so Characters does not read Library. */}
+        <span className="forge-label">{initialSection === "mascots" ? "Characters" : "Library"}</span>
+        <div className="flex gap-px rounded-[var(--radius-sm)] bg-[var(--bg-raised)] p-0.5">
           {SECTIONS.map((item) => (
             <button
               key={item.id}
               onClick={() => setSection(item.id)}
-              className={`h-[24px] rounded-[5px] px-2.5 text-[10.5px] ${
+              className={`h-[24px] rounded-[var(--radius-sm)] px-2.5 text-[length:var(--text-sm)] ${
                 section === item.id
-                  ? "bg-[#2a2a30] text-[#ededf1]"
-                  : "text-[#8a8a96] hover:text-[#b9b9c3]"
+                  ? "bg-[var(--bg-4)] text-[color:var(--fg-1)]"
+                  : "text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"
               }`}
             >
               {item.label}
             </button>
           ))}
         </div>
-        <span className="ml-auto text-[10px] text-[#8e8e9a]">into {project.name}</span>
+        <span className="ml-auto text-[length:var(--text-xs)] text-[color:var(--fg-3)]">into {project.name}</span>
         <button
           onClick={onClose}
           aria-label="Close library"
-          className="flex h-[26px] w-[26px] items-center justify-center rounded-[6px] border border-[#24242c] text-[#8a8a95] hover:text-[#f2f2f4]"
+          className="flex h-[26px] w-[26px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
         >
           ✕
         </button>
@@ -177,13 +179,13 @@ export function Library({
               value={allQ}
               onChange={(e) => setAllQ(e.target.value)}
               placeholder="Search every ready piece: sections, elements, characters, icons, templates, fonts"
-              className="h-[34px] w-full rounded-[8px] border border-[#24242c] bg-[#1d1d21] px-3 text-[11.5px] text-[#ededf1] outline-none placeholder:text-[#6f6f7a] focus:border-[#4a4a56]"
+              className="h-[34px] w-full rounded-[var(--radius-md)] border border-[color:var(--bg-3)] bg-[var(--bg-2)] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none placeholder:text-[var(--text-muted)] focus:border-[color:var(--line-3)]"
             />
-            <p className="text-[10px] text-[#8a8a96]">One place for everything ready-made. Select where you want it on the page, then click a piece. Page sections always land on the page itself, right after the section you are in.</p>
+            <p className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">One place for everything ready-made. Select where you want it on the page, then click a piece. Page sections always land on the page itself, right after the section you are in.</p>
             {(() => {
               const q = allQ.trim().toLowerCase();
               const has = (t: string) => !q || t.toLowerCase().includes(q);
-              const chip = "rounded-[7px] border border-[#24242c] bg-[#1d1d21] px-2.5 py-1.5 text-[11px] text-[#d5d5dc] hover:border-[#5a5a66] hover:text-white";
+              const chip = "rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] bg-[var(--bg-2)] px-2.5 py-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-3)] hover:text-white";
               const secs = PRESETS.filter((x) => x.group === "Page sections" && has(x.label));
               const basics = PRESETS.filter((x) => x.group !== "Page sections" && has(x.label + " " + x.group));
               const chars = PACKS.filter((pk) => has(pk.name + " " + pk.kind + " character mascot"));
@@ -196,13 +198,13 @@ export function Library({
                   {basics.length > 0 && <div><SectionHead t="Elements" n={basics.length} /><div className="flex flex-wrap gap-1.5">{basics.map((x) => <button type="button" key={x.id} className={chip} onClick={() => onPreset ? onPreset(x.id) : undefined}>{x.label}</button>)}</div></div>}
                   {chars.length > 0 && <div><SectionHead t="Characters (outfit and animation included)" n={chars.length} /><div className="grid grid-cols-6 gap-1.5">{chars.map((pk) => (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <button type="button" key={pk.id} title={pk.name} {...dragPayload(packNode(pk))} onClick={() => onInsert(packNode(pk), pk.name)} className="overflow-hidden rounded-[8px] border border-[#2b2b30] bg-[#242428] hover:border-[#5a5a66]"><img loading="lazy" decoding="async" src={`/mascots/${pk.id}.png`} alt={pk.name} draggable={false} className="forge-keep block h-[78px] w-full object-contain" /></button>))}</div></div>}
+                    <button type="button" key={pk.id} title={pk.name} {...dragPayload(packNode(pk))} onClick={() => onInsert(packNode(pk), pk.name)} className="overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-raised)] hover:border-[color:var(--line-3)]"><img loading="lazy" decoding="async" src={`/mascots/${pk.id}.png`} alt={pk.name} draggable={false} className="forge-keep block h-[78px] w-full object-contain" /></button>))}</div></div>}
                   {icons.length > 0 && <div><SectionHead t="Icons" n={icons.length} /><div className="grid grid-cols-10 gap-1.5">{icons.map((icon) => (
-                    <button type="button" key={icon.id} title={icon.label} {...dragPayload(iconNode(icon.id))} onClick={() => onInsert(iconNode(icon.id), icon.label)} className="flex h-[38px] items-center justify-center rounded-[7px] border border-[#2b2b30] bg-[#19191c] text-[#c9c9d2] hover:border-[#5a5a66] hover:text-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: icon.inner }} /></button>))}</div></div>}
+                    <button type="button" key={icon.id} title={icon.label} {...dragPayload(iconNode(icon.id))} onClick={() => onInsert(iconNode(icon.id), icon.label)} className="flex h-[38px] items-center justify-center rounded-[var(--radius-sm)] bg-[var(--bg-raised)] text-[color:var(--fg-2)] hover:border-[color:var(--line-3)] hover:text-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: icon.inner }} /></button>))}</div></div>}
                   {tpls.length > 0 && <div><SectionHead t="Templates (open the Templates tab to insert)" n={tpls.length} /><div className="flex flex-wrap gap-1.5">{tpls.map((t) => <button type="button" key={t.id} className={chip} onClick={() => { setSection("templates"); setOpenTemplateId(t.id); }}>{t.name}</button>)}</div></div>}
                   {fonts.length > 0 && <div><SectionHead t="Fonts (open the Fonts tab to apply)" n={fonts.length} /><div className="flex flex-wrap gap-1.5">{fonts.map((f) => <button type="button" key={f.id} style={{ fontFamily: f.stack }} className={chip} onClick={() => onApplyFont(f.stack, f.label)}>{f.label}</button>)}</div></div>}
                   {!q && <button type="button" className={chip} onClick={() => setSection("agents")}>Connect an agent (ChatGPT, Claude, MCP, API key)</button>}
-                  {!secs.length && !basics.length && !chars.length && !icons.length && !tpls.length && !fonts.length && <p className="text-[11px] text-[#8a8a96]">Nothing matches &ldquo;{allQ}&rdquo;.</p>}
+                  {!secs.length && !basics.length && !chars.length && !icons.length && !tpls.length && !fonts.length && <p className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">Nothing matches &ldquo;{allQ}&rdquo;.</p>}
                 </>
               );
             })()}
@@ -211,14 +213,14 @@ export function Library({
 
         {section === "agents" && (
           <div className="flex flex-col gap-3" data-testid="lib-agents">
-            <p className="text-[11px] leading-[1.6] text-[#b9b9c3]">Agents now have their own full-screen workspace: connect ChatGPT, Claude or any agent, pick its mascot and see its connection.</p>
-            <button type="button" onClick={() => window.dispatchEvent(new Event("forge-open-agents"))} className="h-[36px] rounded-[9px] border border-[#3a3a44] bg-[#f3f3f5] text-[12.5px] font-semibold text-[#18181a] hover:bg-white">Open Agents</button>
+            <p className="text-[length:var(--text-sm)] leading-[1.6] text-[color:var(--fg-2)]">Agents now have their own full-screen workspace: connect ChatGPT, Claude or any agent, pick its mascot and see its connection.</p>
+            <button type="button" onClick={() => window.dispatchEvent(new Event("forge-open-agents"))} className="h-[36px] rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--fg-1)] text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)] hover:bg-white">Open Agents</button>
           </div>
         )}
 
         {section === "fonts" && (
           <div>
-            <p className="mb-2 text-[10px] text-[#8a8a96]">
+            <p className="mb-2 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
               Pick a typeface by eye. It applies to the selected element, or to the whole page when nothing is selected.
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -226,21 +228,21 @@ export function Library({
                 <button
                   key={font.id}
                   onClick={() => onApplyFont(font.stack, font.label)}
-                  className="group flex h-[104px] flex-col items-start justify-between rounded-[9px] border border-[#2b2b30] bg-[#19191c] p-3 text-left hover:border-[#33333d] hover:bg-[#1e1e22]"
+                  className="group flex h-[104px] flex-col items-start justify-between rounded-[var(--radius-md)] bg-[var(--bg-raised)] p-3 text-left hover:bg-[var(--bg-hover)] hover:bg-[var(--bg-3)]"
                 >
                   <span className="flex items-baseline gap-2">
-                    <span style={{ fontFamily: font.stack }} className="text-[26px] leading-none text-[#f2f2f4]">
+                    <span style={{ fontFamily: font.stack }} className="text-[26px] leading-none text-[color:var(--fg-1)]">
                       Ag
                     </span>
-                    <span style={{ fontFamily: font.stack }} className="text-[13px] text-[#8a8a95]">
+                    <span style={{ fontFamily: font.stack }} className="text-[length:var(--text-md)] text-[color:var(--fg-3)]">
                       Aa Bb Cc 123
                     </span>
                   </span>
                   <span className="w-full">
-                    <span style={{ fontFamily: font.stack }} className="block truncate text-[12px] text-[#c9c9d2]">
+                    <span style={{ fontFamily: font.stack }} className="block truncate text-[length:var(--text-sm)] text-[color:var(--fg-2)]">
                       The quick brown fox
                     </span>
-                    <span className="mt-1 flex items-center justify-between text-[9.5px] text-[#8e8e9a]">
+                    <span className="mt-1 flex items-center justify-between text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
                       <span>
                         {font.label} · {font.note}
                       </span>
@@ -255,42 +257,42 @@ export function Library({
 
         {section === "mascots" && (
           <div>
-            <p className="mb-2 text-[10px] leading-[1.5] text-[#8a8a96]">
+            <p className="mb-2 text-[length:var(--text-xs)] leading-[1.5] text-[color:var(--fg-3)]">
               Each mascot is 3D, drag-to-rotate, and comes with its outfit and animation built in. Select any element on your page (or a template) and click a character to add it right there, or drag it onto the page. Then edit it in the Character tab.
             </p>
             <div className="mb-4">
-              <p className="mb-1 text-[11px] font-medium text-[#ededf1]">Character set (static and animated)</p>
-              <p className="mb-2 text-[10px] leading-[1.5] text-[#8a8a96]">Click to drop the animated version, or drag it onto the page. Use the PNG button for a still image. Credits are shown under each name.</p>
+              <p className="mb-1 text-[length:var(--text-sm)] font-medium text-[color:var(--fg-1)]">Character set (static and animated)</p>
+              <p className="mb-2 text-[length:var(--text-xs)] leading-[1.5] text-[color:var(--fg-3)]">Click to drop the animated version, or drag it onto the page. Use the PNG button for a still image. Credits are shown under each name.</p>
               {CHAR2D_GROUPS.map((g) => (
                 <div key={g} className="mb-3">
-                  <p className="mb-1 text-[9.5px] uppercase tracking-[0.12em] text-[#8a8a96]">{g}</p>
+                  <p className="mb-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{g}</p>
                   <div className="grid grid-cols-2 gap-2">
                     {CHARS2D.filter((c) => c.group === g).map((c) => (
-                      <div key={c.id} className="overflow-hidden rounded-[9px] border border-[#2b2b30] bg-[#19191c]">
-                        <button type="button" {...dragPayload(charNode(c))} onClick={() => onInsert(charNode(c), c.name)} title={c.credit} className="block w-full hover:bg-[#202024]">
+                      <div key={c.id} className="overflow-hidden rounded-[var(--radius-md)] bg-[var(--bg-raised)]">
+                        <button type="button" {...dragPayload(charNode(c))} onClick={() => onInsert(charNode(c), c.name)} title={c.credit} className="block w-full hover:bg-[var(--bg-3)]">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img loading="lazy" decoding="async" src={c.animated ? `/characters/${c.id}.svg` : `/characters/${c.id}.png`} alt={c.name} draggable={false} className="forge-keep block h-[110px] w-full object-contain bg-[#242428]" />
+                          <img loading="lazy" decoding="async" src={c.animated ? `/characters/${c.id}.svg` : `/characters/${c.id}.png`} alt={c.name} draggable={false} className="forge-keep block h-[110px] w-full object-contain bg-[var(--bg-raised)]" />
                         </button>
-                        <div className="flex items-center justify-between px-2 pt-1.5 text-[10.5px] text-[#c9c9d2]"><span>{c.name}</span>{c.animated && <button type="button" onClick={() => onInsert(charNode(c, false), c.name + " (static)")} className="rounded border border-[#33333d] px-1 text-[9px] text-[#9a9aa6] hover:text-white">PNG</button>}</div>
-                        <p className="px-2 pb-1.5 text-[8.5px] leading-[1.35] text-[#6f6f7a]">{c.credit}</p>
+                        <div className="flex items-center justify-between px-2 pt-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)]"><span>{c.name}</span>{c.animated && <button type="button" onClick={() => onInsert(charNode(c, false), c.name + " (static)")} className="rounded border border-[color:var(--line-2)] px-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)] hover:text-white">PNG</button>}</div>
+                        <p className="px-2 pb-1.5 text-[length:var(--text-xs)] leading-[1.35] text-[var(--text-muted)]">{c.credit}</p>
                       </div>
                     ))}
                   </div>
                 </div>
               ))}
             </div>
-            <p className="mb-1 text-[11px] font-medium text-[#ededf1]">3D mascots</p>
+            <p className="mb-1 text-[length:var(--text-sm)] font-medium text-[color:var(--fg-1)]">3D mascots</p>
             <div className="mb-2 flex flex-wrap gap-1">
               {[{ id: "all", label: "All" }, ...PACK_FAMILIES].map((f) => (
-                <button type="button" key={f.id} onClick={() => setPackFam(f.id)} className={`rounded-full border px-2 py-[3px] text-[10px] ${packFam === f.id ? "border-[#ededf1] bg-[#ededf1] text-[#18181b]" : "border-[#26262e] text-[#b9b9c3] hover:border-[#3a3a46]"}`}>{f.label}</button>
+                <button type="button" key={f.id} onClick={() => setPackFam(f.id)} className={`rounded-full border px-2 py-[3px] text-[length:var(--text-xs)] ${packFam === f.id ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-2)]" : "border-[color:var(--bg-4)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]"}`}>{f.label}</button>
               ))}
             </div>
             <div className="grid grid-cols-2 gap-2">
               {PACKS.filter((pk) => packFam === "all" || pk.kind === packFam).map((pk) => (
-                <button type="button" key={pk.id} {...dragPayload(packNode(pk))} onClick={() => onInsert(packNode(pk), pk.name)} className="group overflow-hidden rounded-[9px] border border-[#2b2b30] bg-[#19191c] text-left hover:border-[#33333d]">
+                <button type="button" key={pk.id} {...dragPayload(packNode(pk))} onClick={() => onInsert(packNode(pk), pk.name)} className="group overflow-hidden rounded-[var(--radius-md)] bg-[var(--bg-raised)] text-left hover:bg-[var(--bg-hover)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img loading="lazy" decoding="async" src={`/mascots/${pk.id}.png`} alt={pk.name} draggable={false} className="forge-keep block h-[150px] w-full object-contain bg-[#242428]" />
-                  <span className="flex items-center justify-between px-2 py-1.5 text-[10.5px] text-[#c9c9d2]"><span>{pk.name}</span><span className="text-[9px] text-[#8e8e9a] opacity-0 group-hover:opacity-100">{pk.props.anim}</span></span>
+                  <img loading="lazy" decoding="async" src={`/mascots/${pk.id}.png`} alt={pk.name} draggable={false} className="forge-keep block h-[150px] w-full object-contain bg-[var(--bg-raised)]" />
+                  <span className="flex items-center justify-between px-2 py-1.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)]"><span>{pk.name}</span><span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)] opacity-0 group-hover:opacity-100">{pk.props.anim}</span></span>
                 </button>
               ))}
             </div>
@@ -299,7 +301,7 @@ export function Library({
 
         {section === "icons" && (
           <div>
-            <p className="mb-2 text-[10px] text-[#8a8a96]">
+            <p className="mb-2 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
               Stroke icons, drawn at any size. Click one to drop it into the selected container, or drag it onto the canvas.
             </p>
             <div className="grid grid-cols-6 gap-1.5">
@@ -309,7 +311,7 @@ export function Library({
                   title={icon.label}
                   {...dragPayload(iconNode(icon.id))}
                   onClick={() => onInsert(iconNode(icon.id), icon.label)}
-                  className="flex h-[76px] flex-col items-center justify-center gap-2 rounded-[8px] border border-[#2b2b30] bg-[#19191c] text-[#c9c9d2] hover:border-[#33333d] hover:bg-[#1e1e22] hover:text-[#f2f2f4]"
+                  className="flex h-[76px] flex-col items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--bg-raised)] text-[color:var(--fg-2)] hover:bg-[var(--bg-hover)] hover:bg-[var(--bg-3)] hover:text-[color:var(--fg-1)]"
                 >
                   <svg
                     width="20"
@@ -322,7 +324,7 @@ export function Library({
                     strokeLinejoin="round"
                     dangerouslySetInnerHTML={{ __html: icon.inner }}
                   />
-                  <span className="text-[9px] text-[#8e8e9a]">{icon.label}</span>
+                  <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{icon.label}</span>
                 </button>
               ))}
             </div>
@@ -331,12 +333,12 @@ export function Library({
 
         {section === "elements" && (
           <div className="flex flex-col gap-4">
-            <p className="text-[10px] text-[#8a8a96]">
+            <p className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
               Every element comes in several styles. Click to insert it into the selection, or drag it where you want it.
             </p>
             {ELEMENT_GROUPS.map((group) => (
               <div key={group.id}>
-                <p className="mb-1.5 text-[9.5px] uppercase tracking-[0.12em] text-[#8a8a96]">{group.name}</p>
+                <p className="mb-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{group.name}</p>
                 <div className="grid grid-cols-2 gap-2">
                   {group.items.map((item) => {
                     const node = item.build();
@@ -345,12 +347,12 @@ export function Library({
                         key={item.id}
                         {...dragPayload(node)}
                         onClick={() => onInsert(node, item.name)}
-                        className="group flex h-[104px] flex-col justify-between overflow-hidden rounded-[9px] border border-[#2b2b30] bg-[#19191c] p-2.5 text-left hover:border-[#33333d] hover:bg-[#1e1e22]"
+                        className="group flex h-[104px] flex-col justify-between overflow-hidden rounded-[var(--radius-md)] bg-[var(--bg-raised)] p-2.5 text-left hover:bg-[var(--bg-hover)] hover:bg-[var(--bg-3)]"
                       >
                         <span className="flex w-full flex-1 items-start justify-center overflow-hidden">
                           <Frame node={node} width={300} height={84} />
                         </span>
-                        <span className="mt-1.5 flex items-center justify-between text-[9.5px] text-[#8a8a96]">
+                        <span className="mt-1.5 flex items-center justify-between text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
                           <span>{item.name}</span>
                           <span className="opacity-0 transition group-hover:opacity-100">Add</span>
                         </span>
@@ -364,88 +366,37 @@ export function Library({
         )}
 
         {section === "templates" && (
-          <div>
-            <div className="mb-2 flex items-center gap-2">
-              <div className="flex flex-1 flex-wrap gap-1">
-                <button
-                  onClick={() => setCategory("all")}
-                  className={`h-[22px] rounded-[5px] border px-2 text-[9.5px] ${
-                    category === "all"
-                      ? "border-[#3d3d48] bg-[#2a2a30] text-[#ededf1]"
-                      : "border-[#2b2b30] text-[#8a8a96] hover:text-[#b9b9c3]"
-                  }`}
-                >
-                  All · {TEMPLATE_CATALOG.length}
-                </button>
-                {CATALOG_CATEGORIES.map((entry) => (
-                  <button
-                    key={entry.id}
-                    onClick={() => setCategory(entry.id)}
-                    className={`h-[22px] rounded-[5px] border px-2 text-[9.5px] ${
-                      category === entry.id
-                        ? "border-[#3d3d48] bg-[#2a2a30] text-[#ededf1]"
-                        : "border-[#2b2b30] text-[#8a8a96] hover:text-[#b9b9c3]"
-                    }`}
-                  >
-                    {entry.label} · {entry.count}
-                  </button>
-                ))}
-              </div>
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search templates"
-                className="h-[22px] w-[132px] rounded-[5px] border border-[#24242c] bg-[#19191c] px-2 text-[9.5px] text-[#d5d5dc] outline-none placeholder:text-[#8e8e9a]"
+          <div className="flex min-h-0 flex-col">
+            <div className="flex h-[560px] min-h-0 flex-col">
+              <AssetBrowser
+                items={templateItems()}
+                kinds={["template"]}
+                cats={catChips(templateItems(), TEMPLATE_CAT_LABELS)}
+                searchPlaceholder="Search templates"
+                emptyTitle="No template matches"
+                emptyBody="Try another word, or clear the search to see them all."
+                onPick={(item) => setOpenTemplateId(item.id.replace("tpl:", ""))}
+                renderThumb={(item) => <TemplateThumb id={item.id.replace("tpl:", "")} width={320} height={186} scale={0.42} />}
               />
-            </div>
-            <p className="mb-2 text-[10px] text-[#8a8a96]">
-              Complete interfaces, every panel populated. Take the whole thing, or open one and lift out a single part.
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              {visibleTemplates.map((template) => {
-                const active = openTemplateId === template.id;
-                return (
-                  <div
-                    key={template.id}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => { if (e.key === "Enter") setOpenTemplateId(template.id); }}
-                    onClick={() => setOpenTemplateId(template.id)}
-                    className={`flex cursor-pointer flex-col overflow-hidden rounded-[9px] border bg-[#19191c] text-left ${
-                      active ? "border-[#4a4a56]" : "border-[#2b2b30] hover:border-[#33333d]"
-                    }`}
-                  >
-                    <span className="block w-full overflow-hidden border-b border-[#2b2b30]">
-                      <TemplateThumb id={template.id} width={320} height={186} scale={0.42} />
-                    </span>
-                    <span className="flex items-center justify-between px-2.5 py-2">
-                      <span className="text-[10.5px] text-[#d5d5dc]">{template.name}</span>
-                      <span className="text-[9px] uppercase tracking-[0.1em] text-[#8e8e9a]">
-                        {template.archetype}
-                      </span>
-                    </span>
-                  </div>
-                );
-              })}
             </div>
 
             {openTemplate && templateRoot && (
-              <div className="mt-3 rounded-[10px] border border-[#24242c] bg-[#19191c]">
-                <div className="flex items-center gap-2 border-b border-[#2b2b30] px-3 py-2">
-                  <span className="text-[11px] text-[#ededf1]">{openTemplate.name}</span>
-                  <span className="truncate text-[9.5px] text-[#8e8e9a]">{openTemplate.blurb}</span>
+              <div className="mt-3 rounded-[var(--radius-md)] border border-[color:var(--bg-3)] bg-[var(--bg-2)]">
+                <div className="flex items-center gap-2 border-b border-[color:var(--line-1)] px-3 py-2">
+                  <span className="text-[length:var(--text-sm)] text-[color:var(--fg-1)]">{openTemplate.name}</span>
+                  <span className="truncate text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{openTemplate.blurb}</span>
                   <button
                     onClick={() => onInsert(templateRoot, openTemplate.name)}
-                    className="ml-auto flex h-[24px] flex-none items-center gap-1 rounded-[5px] border border-[#f3f3f5] bg-[#f3f3f5] px-2.5 text-[10px] font-semibold text-[#18181a] hover:bg-white"
+                    className="ml-auto flex h-[24px] flex-none items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-2.5 text-[length:var(--text-xs)] font-semibold text-[color:var(--bg-0)] hover:bg-white"
                   >
                     Add whole template
                   </button>
                 </div>
                 <div className="p-3">
-                  <div className="w-full overflow-hidden rounded-[8px] border border-[#2b2b30]">
+                  <div className="w-full overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)]">
                     <Frame node={templateRoot} width={616} height={208} scale={0.6} />
                   </div>
-                  <p className="mb-1.5 mt-3 text-[9.5px] uppercase tracking-[0.12em] text-[#8a8a96]">
+                  <p className="mb-1.5 mt-3 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
                     Parts · click one to move it into {project.name}
                   </p>
                   <div className="max-h-[300px] overflow-auto pr-1">
@@ -456,12 +407,12 @@ export function Library({
                           title={`${part.trail} · ${part.node.type}`}
                           {...dragPayload(part.node)}
                           onClick={() => onInsert(part.node, part.node.name)}
-                          className="group flex flex-col overflow-hidden rounded-[7px] border border-[#2b2b30] bg-[#101012] text-left hover:border-[#3d3d48]"
+                          className="group flex flex-col overflow-hidden rounded-[var(--radius-sm)] bg-[var(--bg-0)] text-left hover:border-[#3d3d48]"
                         >
-                          <span className="block w-full overflow-hidden border-b border-[#242429]">
+                          <span className="block w-full overflow-hidden border-b border-[color:var(--bg-3)]">
                             <Frame node={part.node} width={198} height={84} scale={0.5} />
                           </span>
-                          <span className="flex items-center justify-between px-1.5 py-1 text-[8.5px] text-[#8a8a96]">
+                          <span className="flex items-center justify-between px-1.5 py-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
                             <span className="truncate">{part.node.name}</span>
                             <span className="opacity-0 transition group-hover:opacity-100">Add</span>
                           </span>

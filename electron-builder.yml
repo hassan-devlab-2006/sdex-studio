@@ -1,0 +1,52 @@
+appId: studio.sdex.app
+productName: SDEX Studio
+copyright: SDEX Studio
+directories:
+  output: release
+  buildResources: build
+files:
+  - electron/**/*
+  - package.json
+extraResources:
+  - from: .next/standalone
+    to: app
+  # electron-builder's file filter always drops a node_modules folder sitting at the root of the
+  # copied source (filter.js: relative === "node_modules" returns false), so the standalone tree
+  # arrived without Next's own modules and server.js died on "Cannot find module 'next'".
+  # Copying that folder as its own source makes it a child of the copy, not the root, so it lands.
+  - from: .next/standalone/node_modules
+    to: app/node_modules
+  - from: .next/static
+    to: app/.next/static
+  - from: public
+    to: app/public
+asar: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    # The Microsoft Store path. electron-builder grew this target in 27.0.0-alpha, which is why the
+    # builder is pinned to that exact version; 26.18.x has no msix code at all.
+    - target: msix
+      arch:
+        - x64
+# Partner Center hands these out for the reserved name. Until that is done, the package builds for
+# local testing, where publisher is not used.
+msix:
+  identityName: studio.sdex.app
+  applicationId: SDEXStudio
+  displayName: SDEX Studio
+  publisherDisplayName: SDEX Studio
+  publisher: CN=SDEX Studio
+  languages:
+    - en-US
+  capabilities:
+    - runFullTrust
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: SDEX Studio

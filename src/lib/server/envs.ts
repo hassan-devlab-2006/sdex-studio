@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { put, get } from "@vercel/blob";
+import { put, get, storageOn } from "@/lib/server/storage";
 import { createMachineRecord, hydrateMachine, getMachine, type Machine } from "./machine";
 
 /**
@@ -60,7 +60,7 @@ export type Env = {
   projectUrl?: string;
 };
 
-const BLOB_ON = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const BLOB_ON = storageOn;
 const mem = new Map<string, Env>();
 const MAX_EVENTS = 900;
 const MAX_TURNS = 200;
@@ -137,14 +137,21 @@ export function push(e: Env, ev: Omit<Ev, "seq" | "t">): Ev {
 }
 
 /** Owner key or an attached agent token. */
+/** Constant-time comparison of two hashes: === leaks length and prefix timing. */
+function sameHash(a: string, b: string): boolean {
+  const x = Buffer.from(String(a ?? ""), "utf8");
+  const y = Buffer.from(String(b ?? ""), "utf8");
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+
 export async function authorizeEnv(id: string, bearer: string | null, query: string | null): Promise<{ env: Env; as: "owner" } | { env: Env; as: Agent } | null> {
   const env = await getEnv(id);
   if (!env) return null;
   const raw = bearer?.startsWith("Bearer ") ? bearer.slice(7).trim() : (query ?? "").trim();
   if (!raw) return null;
-  if (hash(raw) === env.keyHash) return { env, as: "owner" };
+  if (sameHash(hash(raw), env.keyHash)) return { env, as: "owner" };
   const h = hash(raw);
-  const agent = env.agents.find((a) => a.tokenHash === h);
+  const agent = env.agents.find((a) => sameHash(a.tokenHash, h));
   if (agent) {
     agent.lastSeenAt = new Date().toISOString();
     return { env, as: agent };

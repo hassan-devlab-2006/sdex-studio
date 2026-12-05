@@ -6,7 +6,7 @@ import { getSessionId, projectsKey } from "@/lib/session";
 import { PetIcon, STATUS_EVENT, type AgentStatus } from "./LiveAgentBadge";
 
 const noticeKey = () => `forge.${getSessionId()}.notice.${NOTICE_VERSION}`;
-const TONE: Record<string, string> = { real: "#22c55e", simulated: "#e6c36a", "display-only": "#e6c36a", "not-connected": "#8b8b96" };
+const TONE: Record<string, string> = { real: "var(--success)", simulated: "#e6c36a", "display-only": "#e6c36a", "not-connected": "var(--fg-3)" };
 const LABEL: Record<string, string> = { real: "Real", simulated: "Simulated", "display-only": "Display only", "not-connected": "Not connected" };
 
 /** Top bar status: tells users and anyone watching whether an agent is connected. */
@@ -17,10 +17,13 @@ export function AgentStatusPill({ onOpen }: { onOpen: () => void }) {
     window.addEventListener(STATUS_EVENT, on);
     return () => window.removeEventListener(STATUS_EVENT, on);
   }, []);
-  const color = st.live ? "#22c55e" : st.connected ? "#86efac" : "#8b8b96";
-  const text = st.live ? "Live Agent working" : st.connected ? "Agent connected" : "No agent connected";
+  // With nothing connected the editor says nothing about an agent: building by hand is the product,
+  // and a permanent "not connected" badge is the editor nagging for a model nobody asked for.
+  if (!st.connected && !st.live) return null;
+  const color = "var(--success)";
+  const text = st.live ? "Live Agent working" : "Agent connected";
   return (
-    <button type="button" onClick={onOpen} title="No AI model is connected until you add your own agent key. Click for details." data-testid="agent-status" className="flex h-[28px] items-center gap-1.5 rounded-full border border-[#24242b] bg-[#1c1c1f] px-2.5 text-[11px] text-[#c9c9d2] hover:border-[#3a3a46]">
+    <button type="button" onClick={onOpen} title="No AI model is connected until you add your own agent key. Click for details." data-testid="agent-status" className="flex h-[28px] items-center gap-1.5 rounded-full bg-[var(--bg-raised)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-hover)]">
       {st.connected || st.live ? <PetIcon state={st.live ? "work" : "idle"} /> : <span className="h-[7px] w-[7px] rounded-full" style={{ background: color }} />}
       {text}
     </button>
@@ -37,7 +40,7 @@ function Modal({ children, onClose, wide, label }: { children: React.ReactNode; 
   }, [onClose]);
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-6" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose?.(); }}>
-      <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label} className={`flex max-h-[88vh] w-full flex-col overflow-hidden rounded-[14px] border border-[#26262e] bg-[#19191c] text-[#e6e6ec] shadow-[0_30px_90px_rgba(0,0,0,.65)] outline-none ${wide ? "max-w-[860px]" : "max-w-[520px]"}`}>
+      <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label} className={`flex max-h-[88vh] w-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--bg-4)] bg-[var(--bg-2)] text-[color:var(--fg-1)] shadow-[0_30px_90px_rgba(0,0,0,.65)] outline-none ${wide ? "max-w-[860px]" : "max-w-[520px]"}`}>
         {children}
       </div>
     </div>
@@ -46,11 +49,11 @@ function Modal({ children, onClose, wide, label }: { children: React.ReactNode; 
 
 function CapRows() {
   return (
-    <div className="divide-y divide-[#25252a] rounded-[10px] border border-[#2b2b30]">
+    <div className="divide-y divide-[var(--bg-raised)] rounded-[var(--radius-md)] border border-[color:var(--line-1)]">
       {CAPABILITIES.map((c) => (
         <div key={c.id} className="flex items-start gap-3 px-3 py-2">
-          <span className="mt-[2px] w-[92px] flex-none text-[10.5px] font-semibold uppercase tracking-[0.06em]" style={{ color: TONE[c.status] }}>{LABEL[c.status]}</span>
-          <p className="text-[12px] leading-[1.5] text-[#b9b9c3]">{c.summary}</p>
+          <span className="mt-[2px] w-[92px] flex-none text-[length:var(--text-sm)] font-semibold" style={{ color: TONE[c.status] }}>{LABEL[c.status]}</span>
+          <p className="text-[length:var(--text-sm)] leading-[1.5] text-[color:var(--fg-2)]">{c.summary}</p>
         </div>
       ))}
     </div>
@@ -74,50 +77,21 @@ export function NoticeGate({ onGuide }: { onGuide: () => void }) {
     <Modal label="Welcome to SDEX Studio">
       <div className="overflow-y-auto p-6">
         <h2 className="text-[19px] font-semibold tracking-[-0.01em]">Welcome to SDEX Studio</h2>
-        <p className="mt-1.5 text-[12.5px] leading-[1.55] text-[#9a9aa6]">Build screens by dragging and swapping, with no code on screen. Here is the quick start.</p>
+        <p className="mt-1.5 text-[length:var(--text-md)] leading-[1.55] text-[color:var(--fg-3)]">Build screens by dragging and swapping, with no code on screen. Here is the quick start.</p>
         <ol className="mt-4 space-y-3">
           {steps.map(([t, d], i) => (
             <li key={t} className="flex gap-3">
-              <span className="mt-[1px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full border border-[#34343d] text-[11px] text-[#c9c9d2]">{i + 1}</span>
-              <span className="text-[12.5px] leading-[1.5] text-[#9a9aa6]"><b className="font-medium text-[#f2f2f4]">{t}.</b> {d}</span>
+              <span className="mt-[1px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full border border-[var(--bg-hover)] text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{i + 1}</span>
+              <span className="text-[length:var(--text-md)] leading-[1.5] text-[color:var(--fg-3)]"><b className="font-medium text-[color:var(--fg-1)]">{t}.</b> {d}</span>
             </li>
           ))}
         </ol>
         <div className="mt-6 flex items-center gap-3">
-          <button type="button" onClick={accept} autoFocus className="h-9 rounded-[8px] bg-[#ededf1] px-5 text-[12.5px] font-semibold text-[#18181b] hover:bg-white">Start building</button>
-          <button type="button" onClick={() => { accept(); onGuide(); }} className="h-9 rounded-[8px] border border-[#26262e] px-4 text-[12.5px] text-[#c9c9d2] hover:border-[#3a3a46]">Read the full guide</button>
+          <button type="button" onClick={accept} autoFocus className="h-9 rounded-[var(--radius-md)] bg-[var(--fg-1)] px-5 text-[length:var(--text-md)] font-semibold text-[color:var(--bg-2)] hover:bg-white">Start building</button>
+          <button type="button" onClick={() => { accept(); onGuide(); }} className="h-9 rounded-[var(--radius-md)] border border-[color:var(--bg-4)] px-4 text-[length:var(--text-md)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]">Read the full guide</button>
         </div>
       </div>
     </Modal>
-  );
-}
-
-/** One small, dismissible hint shown right after the welcome. Docked in the bottom bar, never over the canvas. */
-export function FirstRunCoach({ inline = false }: { inline?: boolean } = {}) {
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const show = () => { try { if (!window.localStorage.getItem(coachKey())) setOpen(true); } catch { /* ignore */ } };
-    try { if (window.localStorage.getItem(noticeKey())) show(); } catch { /* ignore */ }
-    window.addEventListener("forge:welcome-done", show);
-    return () => window.removeEventListener("forge:welcome-done", show);
-  }, []);
-  if (!open) return null;
-  const close = () => { try { window.localStorage.setItem(coachKey(), "1"); } catch { /* ignore */ } setOpen(false); };
-  if (inline) {
-    return (
-      <span data-testid="first-run-coach" className="flex min-w-0 items-center gap-2 rounded-[6px] border border-[#24242c] bg-[#17171a] py-1 pl-2 pr-1">
-        <span className="truncate text-[10.5px] text-[#8e8e9a]">
-          <b className="font-medium text-[#b9b9c3]">Try a swap:</b> drag an element onto another in the other preview.
-        </span>
-        <button type="button" onClick={close} className="flex-none rounded-[4px] px-1.5 text-[10px] text-[#9a9aa6] hover:text-[#f2f2f4]">Got it</button>
-      </span>
-    );
-  }
-  return (
-    <div data-testid="first-run-coach-float" className="fixed bottom-3 left-1/2 z-40 flex w-max max-w-[94vw] -translate-x-1/2 items-center gap-3 rounded-full border border-[#2a2a33] bg-[#202024] py-1.5 pl-4 pr-1.5 shadow-[0_10px_30px_rgba(0,0,0,.5)]">
-      <span className="text-[12px] text-[#b9b9c3]"><b className="font-medium text-[#f2f2f4]">Try a swap:</b> drag an element from the top preview onto one in the bottom preview. Click an element to edit its text.</span>
-      <button type="button" onClick={close} className="h-[26px] rounded-full bg-[#ededf1] px-3.5 text-[11.5px] font-semibold text-[#18181b] hover:bg-white">Got it</button>
-    </div>
   );
 }
 
@@ -128,9 +102,9 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
   const body = useRef<HTMLDivElement>(null);
   const refs = useRef<(HTMLElement | null)[]>([]);
   const go = (i: number) => { setSec(i); refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "start" }); };
-  const h = "text-[16px] font-semibold tracking-[-0.01em] text-[#f2f2f4]";
-  const p = "mt-2 text-[13px] leading-[1.65] text-[#b9b9c3]";
-  const card = "rounded-[10px] border border-[#2b2b30] bg-[#1d1d21] p-3.5";
+  const h = "text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em] text-[color:var(--fg-1)]";
+  const p = "mt-2 text-[length:var(--text-md)] leading-[1.65] text-[color:var(--fg-2)]";
+  const card = "rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-3.5";
   const audiences: [string, string][] = [
     ["Developers", "Compose a UI visually, then export real React, TypeScript and Tailwind files. Start from a template that already matches a product you know, change what you need, and run the result in your own repo."],
     ["Companies with agents", "Point your own agents at a project through MCP or REST. They create and update screens in the same tree your team sees, and your team can edit the result by hand."],
@@ -141,17 +115,17 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
   ];
   return (
     <Modal label="SDEX Studio guide" onClose={onClose} wide>
-      <div className="flex items-center justify-between border-b border-[#25252a] px-6 py-3.5">
+      <div className="flex items-center justify-between border-b border-[var(--bg-raised)] px-6 py-3.5">
         <div>
           <h2 className="text-[17px] font-semibold tracking-[-0.01em]">SDEX Studio guide</h2>
-          <p className="text-[11.5px] text-[#8b8b96]">What it is, who it is for, and what is real today.</p>
+          <p className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">What it is, who it is for, and what is real today.</p>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close guide" className="h-8 rounded-[7px] border border-[#26262e] px-3 text-[12px] text-[#c9c9d2] hover:border-[#3a3a46]">Close</button>
+        <button type="button" onClick={onClose} aria-label="Close guide" className="h-8 rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]">Close</button>
       </div>
       <div className="flex min-h-0 flex-1">
-        <nav aria-label="Guide sections" className="w-[190px] flex-none border-r border-[#25252a] p-3">
+        <nav aria-label="Guide sections" className="w-[190px] flex-none border-r border-[var(--bg-raised)] p-3">
           {SECTIONS.map((s, i) => (
-            <button type="button" key={s} onClick={() => go(i)} className={`mb-0.5 block w-full rounded-[7px] px-2.5 py-1.5 text-left text-[12px] ${sec === i ? "bg-[#25252a] text-[#f2f2f4]" : "text-[#9a9aa6] hover:text-[#e6e6ec]"}`}>{i + 1}. {s}</button>
+            <button type="button" key={s} onClick={() => go(i)} className={`mb-0.5 block w-full rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-[length:var(--text-sm)] ${sec === i ? "bg-[var(--bg-raised)] text-[color:var(--fg-1)]" : "text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"}`}>{i + 1}. {s}</button>
           ))}
         </nav>
         <div ref={body} className="min-w-0 flex-1 space-y-9 overflow-y-auto px-7 py-6">
@@ -160,7 +134,7 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
             <p className={p}>SDEX Studio is an agent-first visual UI builder. You build interfaces by dragging, swapping and editing real elements. Behind the canvas is a plain JSON tree, so people and AI agents work on the same thing, and every project exports as real React, TypeScript and Tailwind code.</p>
             <div className="mt-3 grid grid-cols-2 gap-2.5">
               {[["Visual first", "Compose without writing code. Code appears only when you export."], ["One tree for people and agents", "The editor, the REST API and MCP all read and write the same project."], ["Real exports", "Multi-screen projects export as Next.js apps with real routes and links."], ["Fast starts", "60 templates recreate the look of real products, ready to edit."]].map(([t, d]) => (
-                <div key={t} className={card}><div className="text-[12.5px] font-semibold text-[#f2f2f4]">{t}</div><p className="mt-1 text-[12px] leading-[1.5] text-[#9a9aa6]">{d}</p></div>
+                <div key={t} className={card}><div className="text-[length:var(--text-md)] font-semibold text-[color:var(--fg-1)]">{t}</div><p className="mt-1 text-[length:var(--text-sm)] leading-[1.5] text-[color:var(--fg-3)]">{d}</p></div>
               ))}
             </div>
             <p className={p}>The value: you skip the blank page and the hand-off. A layout that takes a day to rebuild in code takes minutes here, and an agent can do the repetitive parts while you direct.</p>
@@ -169,17 +143,17 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
           <section ref={(el) => { refs.current[1] = el; }}>
             <h3 className={h}>Who it is for</h3>
             <div className="mt-3 grid grid-cols-2 gap-2.5">
-              {audiences.map(([t, d]) => (<div key={t} className={card}><div className="text-[12.5px] font-semibold text-[#f2f2f4]">{t}</div><p className="mt-1 text-[12px] leading-[1.5] text-[#9a9aa6]">{d}</p></div>))}
+              {audiences.map(([t, d]) => (<div key={t} className={card}><div className="text-[length:var(--text-md)] font-semibold text-[color:var(--fg-1)]">{t}</div><p className="mt-1 text-[length:var(--text-sm)] leading-[1.5] text-[color:var(--fg-3)]">{d}</p></div>))}
             </div>
           </section>
 
           <section ref={(el) => { refs.current[2] = el; }}>
             <h3 className={h}>Agents and models are welcome</h3>
-            <p className={p}>SDEX Studio is built to work with agents and models, including yours. Open a project, choose <b className="text-[#e6e6ec]">API + MCP</b> and create a key. Each key belongs to one project, is stored only as a hash, and is shown once. Connect any agent or model that speaks MCP or REST with that key.</p>
+            <p className={p}>SDEX Studio is built to work with agents and models, including yours. Open a project, choose <b className="text-[color:var(--fg-1)]">API + MCP</b> and create a key. Each key belongs to one project, is stored only as a hash, and is shown once. Connect any agent or model that speaks MCP or REST with that key.</p>
             <ul className={`${p} list-disc space-y-1 pl-5`}>
-              <li>MCP at <code className="rounded bg-[#232328] px-1 text-[#d5d5dc]">/api/mcp?project=ID</code>. Tools: describe_capabilities, list_components, get_project, add_node, update_node, remove_node, replace_project, export_code.</li>
-              <li>REST under <code className="rounded bg-[#232328] px-1 text-[#d5d5dc]">/api/v1</code>, including a public <code className="rounded bg-[#232328] px-1 text-[#d5d5dc]">/api/v1/capabilities</code> that tells an agent what is real and what is simulated before it starts.</li>
-              <li>While an agent writes, a green <b className="text-[#bbf7d0]">Live Agent</b> badge appears on the element it is working on, follows it, and disappears when the agent is idle.</li>
+              <li>MCP at <code className="rounded bg-[var(--bg-3)] px-1 text-[color:var(--fg-2)]">/api/mcp?project=ID</code>. Tools: describe_capabilities, list_components, get_project, add_node, update_node, remove_node, replace_project, export_code.</li>
+              <li>REST under <code className="rounded bg-[var(--bg-3)] px-1 text-[color:var(--fg-2)]">/api/v1</code>, including a public <code className="rounded bg-[var(--bg-3)] px-1 text-[color:var(--fg-2)]">/api/v1/capabilities</code> that tells an agent what is real and what is simulated before it starts.</li>
+              <li>While an agent writes, a green <b className="text-[var(--success)]">Live Agent</b> badge appears on the element it is working on, follows it, and disappears when the agent is idle.</li>
               <li>SDEX Studio does not ship a model. The status chip in the top bar reads <i>No agent connected</i> until you connect your own.</li>
             </ul>
           </section>
@@ -193,11 +167,11 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
           <section ref={(el) => { refs.current[4] = el; }}>
             <h3 className={h}>How it works</h3>
             <ul className={`${p} list-disc space-y-1.5 pl-5`}>
-              <li><b className="text-[#e6e6ec]">Sessions.</b> Each browser session has its own projects, stored in that browser. Another visitor never sees yours. API projects live on this server under their own key.</li>
-              <li><b className="text-[#e6e6ec]">Editing.</b> Select to edit in the right panel. Drag an element onto another to swap by default; copy and move are available. Two stacked previews let you drag between projects.</li>
-              <li><b className="text-[#e6e6ec]">Export.</b> Open Export for React, TypeScript and Tailwind files. Projects with several screens export as a Next.js app with real routes.</li>
-              <li><b className="text-[#e6e6ec]">Characters.</b> Add a 3D character, drag to rotate it 360 degrees, change its type, expression, colors and animation.</li>
-              <li><b className="text-[#e6e6ec]">Live Agent badge.</b> A pulsing green marker shows where an API or MCP agent is writing right now.</li>
+              <li><b className="text-[color:var(--fg-1)]">Sessions.</b> Each browser session has its own projects, stored in that browser. Another visitor never sees yours. API projects live on this server under their own key.</li>
+              <li><b className="text-[color:var(--fg-1)]">Editing.</b> Select to edit in the right panel. Drag an element onto another to swap by default; copy and move are available. Two stacked previews let you drag between projects.</li>
+              <li><b className="text-[color:var(--fg-1)]">Export.</b> Open Export for React, TypeScript and Tailwind files. Projects with several screens export as a Next.js app with real routes.</li>
+              <li><b className="text-[color:var(--fg-1)]">Characters.</b> Add a 3D character, drag to rotate it 360 degrees, change its type, expression, colors and animation.</li>
+              <li><b className="text-[color:var(--fg-1)]">Live Agent badge.</b> A pulsing green marker shows where an API or MCP agent is writing right now.</li>
             </ul>
           </section>
         </div>
@@ -208,16 +182,16 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
 
 /** Small, real settings: replay the welcome, or reset the starting projects. */
 export function SettingsPanel({ onClose }: { onClose: () => void }) {
-  const row = "flex items-center justify-between gap-4 rounded-[10px] border border-[#2b2b30] bg-[#1d1d21] p-3.5";
-  const btn = "h-[30px] shrink-0 rounded-[7px] border border-[#2a2a33] px-3 text-[11.5px] text-[#d5d5dc] hover:border-[#3a3a46]";
+  const row = "flex items-center justify-between gap-4 rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-3.5";
+  const btn = "h-[30px] shrink-0 rounded-[var(--radius-sm)] border border-[var(--border)] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]";
   return (
     <Modal label="Settings" onClose={onClose}>
       <div className="p-6">
         <div className="flex items-center justify-between"><h2 className="text-[17px] font-semibold tracking-[-0.01em]">Settings</h2><button type="button" onClick={onClose} className={btn}>Close</button></div>
         <div className="mt-4 space-y-2.5">
-          <div className={row}><div><div className="text-[12.5px] font-medium text-[#f2f2f4]">Show the welcome again</div><div className="mt-0.5 text-[11.5px] text-[#92929e]">Replays the quick start and the first-swap hint.</div></div>
+          <div className={row}><div><div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">Show the welcome again</div><div className="mt-0.5 text-[length:var(--text-sm)] text-[color:var(--fg-3)]">Replays the quick start and the first-swap hint.</div></div>
             <button type="button" className={btn} onClick={() => { try { window.localStorage.removeItem(noticeKey()); window.localStorage.removeItem(coachKey()); } catch { /* ignore */ } window.location.reload(); }}>Show</button></div>
-          <div className={row}><div><div className="text-[12.5px] font-medium text-[#f2f2f4]">Reset starting projects</div><div className="mt-0.5 text-[11.5px] text-[#92929e]">Brings back the two starting projects. Your unsaved edits in this browser are removed.</div></div>
+          <div className={row}><div><div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">Reset starting projects</div><div className="mt-0.5 text-[length:var(--text-sm)] text-[color:var(--fg-3)]">Brings back the two starting projects. Your unsaved edits in this browser are removed.</div></div>
             <button type="button" className={btn} onClick={() => { try { window.localStorage.removeItem(projectsKey()); } catch { /* ignore */ } window.location.reload(); }}>Reset</button></div>
         </div>
       </div>
