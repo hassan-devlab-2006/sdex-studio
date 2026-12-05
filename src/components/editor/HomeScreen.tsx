@@ -7,6 +7,7 @@ import { ELEMENTS } from "@/lib/ast/registry";
 import { ICONS } from "@/lib/ast/icons";
 import { FONTS } from "@/lib/ast/fonts";
 import { ELEMENT_GROUPS } from "@/lib/ast/element-styles";
+import { Icon } from "./Icon";
 import { TEMPLATE_CATALOG, CATALOG_CATEGORIES } from "@/lib/ast/templates/catalog";
 import { loadTemplateBuild } from "@/lib/ast/templates/loaders";
 import { PACKS, packNode } from "@/lib/ast/mascotPacks";
@@ -230,10 +231,13 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
         <div className="mb-4"><h1 className="text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em]">{TABS.find((t) => t.id === tab)?.label}</h1><p className="mt-0.5 max-w-[760px] text-[length:var(--text-md)] leading-relaxed text-[color:var(--fg-3)]">{TABS.find((t) => t.id === tab)?.blurb}{tab === "project" ? " Press and hold a project to select several and delete them." : ""}</p></div>
         {feed.length === 0 ? (
           q.trim() ? <p className="mt-24 text-center text-[length:var(--text-md)] text-[color:var(--fg-3)]">Nothing matches &ldquo;{q}&rdquo;. Try a different word.</p> : tab === "project" ? (
-            <div data-testid="empty-projects" className="mx-auto mt-8 max-w-[360px] text-center">
-              <p className="text-[length:var(--text-xl)] font-medium text-[#e4e4ea]">No projects yet</p>
-              <p className="mt-1.5 text-[length:var(--text-md)] leading-relaxed text-[color:var(--fg-3)]">Your projects live in this browser and only you see them. Start from a real-product template to make your first one.</p>
-              <button type="button" onClick={() => setTab("template")} className="mt-4 h-[38px] rounded-[var(--radius-md)] bg-[var(--fg-1)] px-4 text-[length:var(--text-md)] font-medium text-[color:var(--bg-0)] hover:bg-white">Browse templates</button>
+            <div data-testid="empty-projects" className="mx-auto mt-16 max-w-[420px] rounded-[var(--radius-lg)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-8 py-10 text-center">
+              <span className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-3)]">
+                <Icon name="components" size={22} />
+              </span>
+              <p className="text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em] text-[color:var(--fg-1)]">No projects yet</p>
+              <p className="mt-2 text-[length:var(--text-lg)] leading-relaxed text-[color:var(--fg-3)]">Projects live on this machine and only you open them. Start from a real product interface, then drag any part of it into another project.</p>
+              <button type="button" onClick={() => setTab("template")} className="mt-5 h-9 rounded-[var(--radius-md)] bg-[var(--fg-1)] px-4 text-[length:var(--text-lg)] font-semibold text-[color:var(--bg-0)] hover:bg-white">Browse templates</button>
             </div>
           ) : null
         ) : tsections.length ? (
