@@ -142,9 +142,9 @@ export function AssetBrowser({
                 {renderThumb && (
                   <span className="pointer-events-none block w-full overflow-hidden border-b border-[color:var(--line-2)] bg-[var(--bg-2)]">{renderThumb(item)}</span>
                 )}
-                <span className="flex items-baseline justify-between gap-2 px-3 py-2.5">
-                  <span className="truncate text-[length:var(--text-lg)] font-medium text-[color:var(--fg-1)]">{item.title}</span>
-                  <span className="flex-none text-[length:var(--text-xs)] uppercase tracking-[0.1em] text-[color:var(--fg-3)]">{item.meta}</span>
+                <span className="flex min-w-0 flex-col gap-0.5 px-3 py-2.5">
+                  <span className="truncate text-[length:var(--text-lg)] font-medium text-[color:var(--fg-1)]" title={item.title}>{item.title}</span>
+                  {item.meta && <span className="truncate text-[length:var(--text-sm)] text-[color:var(--fg-3)]" title={item.meta}>{item.meta}</span>}
                 </span>
               </button>
             ))}

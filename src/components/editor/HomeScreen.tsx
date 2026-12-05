@@ -17,6 +17,8 @@ import { AgentStatusPill } from "./Transparency";
 import { Logo } from "./Logo";
 import { BrandCard } from "./PhoneGate";
 import { ThemeToggle } from "./ThemeToggle";
+import { AssetBrowser } from "./AssetBrowser";
+import { catChips, TEMPLATE_CAT_LABELS, type AssetItem, type AssetKind } from "@/lib/assets/catalog";
 
 export type StartItem =
   | { kind: "template"; name: string; node: ForgeNode }
@@ -138,6 +140,23 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
     return by;
   }, [projects, onOpen, onStart]);
 
+  // The library tabs render the shared AssetBrowser, so the home feed, the library panel and the
+  // canvas picker all search, filter and draw cards the same way. Projects stay out of it: they
+  // are the person's documents, not catalogue items, and they carry selection of their own.
+  const { assets, thumbs } = useMemo(() => {
+    const thumbs = new Map<string, React.ReactNode>();
+    const assets: AssetItem[] = [];
+    for (const k of ["template", "mascot", "element", "icon", "font"] as const) {
+      for (const c of cards[k]) {
+        const id = c.key.slice(1);
+        thumbs.set(id, c.thumb);
+        assets.push({ id, kind: (k === "mascot" ? "character" : k) as AssetKind, title: c.title, meta: c.sub, cat: c.cat, pick: c.run });
+      }
+    }
+    return { assets, thumbs };
+  }, [cards]);
+  const tabKind: AssetKind = tab === "mascot" ? "character" : (tab as AssetKind);
+
   const needle = q.trim().toLowerCase();
   const feed = useMemo(() => {
     const norm = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
@@ -188,9 +207,11 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
         <div className={`items-center gap-2 ${nar ? "hidden" : "flex w-[228px]"}`}>
           <Logo />
         </div>
-        <div className={`flex h-[36px] items-center rounded-full ${nar ? "min-w-0 flex-1" : "mx-auto w-[520px]"} border border-[color:var(--line-1)] bg-[var(--bg-2)] px-4`}>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${TABS.find((t) => t.id === tab)?.label.toLowerCase()}`} className="w-full bg-transparent text-[length:var(--text-md)] text-[color:var(--fg-2)] outline-none placeholder:text-[color:var(--fg-3)]" />
-        </div>
+        {tab === "project" && (
+          <div className={`flex h-[36px] items-center rounded-full ${nar ? "min-w-0 flex-1" : "mx-auto w-[520px]"} border border-[color:var(--line-1)] bg-[var(--bg-2)] px-4`}>
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search projects" className="w-full bg-transparent text-[length:var(--text-md)] text-[color:var(--fg-2)] outline-none placeholder:text-[color:var(--fg-3)]" />
+          </div>
+        )}
         <div className={`flex items-center justify-end gap-3 whitespace-nowrap ${nar ? "" : "w-[320px]"}`}>
           {!nar && <ThemeToggle />}
           {!nar && <AgentStatusPill onOpen={onGuide} />}
@@ -203,16 +224,6 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
           <button type="button" key={t.id} onClick={() => setTab(t.id)} aria-current={tab === t.id ? "page" : undefined} className={`-mb-px flex h-[44px] flex-none items-center gap-2 border-b-2 px-4 text-[length:var(--text-md)] ${tab === t.id ? "border-[color:var(--accent)] font-medium text-[color:var(--fg-1)]" : "border-transparent text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"}`}>{t.label}<span className="rounded-full bg-[#222226] px-1.5 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{cards[t.id].length}</span></button>
         ))}
       </nav>
-      {tab === "template" && tchips.length > 1 && (
-        <nav aria-label="Template categories" className="flex flex-none items-center gap-1.5 overflow-x-auto border-b border-[color:var(--line-1)] bg-[var(--bg-1)] px-5 py-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {[{ id: "all", label: "All", count: cards.template.length }, ...tchips].map((c) => (
-            <button type="button" key={c.id} onClick={() => setTcat(c.id)} aria-current={tcat === c.id ? "page" : undefined}
-              className={`flex h-[30px] flex-none items-center gap-1.5 rounded-full border px-3 text-[length:var(--text-sm)] ${tcat === c.id ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] font-medium text-[color:var(--bg-0)]" : "border-[color:var(--line-1)] text-[color:var(--fg-2)] hover:border-[#3d3d48] hover:text-[color:var(--fg-1)]"}`}>
-              {c.label}<span className={tcat === c.id ? "text-[color:var(--fg-4)]" : "text-[color:var(--fg-3)]"}>{c.count}</span>
-            </button>
-          ))}
-        </nav>
-      )}
       {selecting && tab === "project" && (
         <div data-testid="sel-bar" className="flex flex-none items-center gap-3 border-b border-[color:var(--line-1)] bg-[var(--bg-2)] px-5 py-2 text-[length:var(--text-md)]">
           <span className="font-medium">{sel.length} selected</span>
@@ -221,73 +232,86 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
           <button type="button" data-testid="sel-delete" aria-label="Delete selected" onClick={() => { if (window.confirm(`Move ${sel.length} project${sel.length === 1 ? "" : "s"} to Trash? You can restore from the Trash in the menu.`)) { onDeleteMany?.(sel); setSel([]); } }} className="ml-auto flex h-[32px] items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--danger)] px-3 text-[length:var(--text-md)] font-semibold text-white hover:bg-[var(--danger)]">✕ Delete</button>
         </div>
       )}
-      <div key={tab} className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
-        {tab === "project" && (
-          <div className="mb-4" data-testid="home-brand">
-            <BrandCard height={250} />
-            <p className="mx-auto mt-2.5 max-w-[340px] text-center text-[length:var(--text-sm)] leading-relaxed text-[color:var(--fg-3)]">Build web interfaces visually, drop in 3D characters, and export real React code. Connect ChatGPT or Claude to build for you.</p>
-          </div>
-        )}
-        <div className="mb-4"><h1 className="text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em]">{TABS.find((t) => t.id === tab)?.label}</h1><p className="mt-0.5 max-w-[760px] text-[length:var(--text-md)] leading-relaxed text-[color:var(--fg-3)]">{TABS.find((t) => t.id === tab)?.blurb}{tab === "project" ? " Press and hold a project to select several and delete them." : ""}</p></div>
-        {feed.length === 0 ? (
-          q.trim() ? <p className="mt-24 text-center text-[length:var(--text-md)] text-[color:var(--fg-3)]">Nothing matches &ldquo;{q}&rdquo;. Try a different word.</p> : tab === "project" ? (
-            <div data-testid="empty-projects" className="mx-auto mt-16 max-w-[420px] rounded-[var(--radius-lg)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-8 py-10 text-center">
-              <span className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-3)]">
-                <Icon name="components" size={22} />
-              </span>
-              <p className="text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em] text-[color:var(--fg-1)]">No projects yet</p>
-              <p className="mt-2 text-[length:var(--text-lg)] leading-relaxed text-[color:var(--fg-3)]">Projects live on this machine and only you open them. Start from a real product interface, then drag any part of it into another project.</p>
-              <button type="button" onClick={() => setTab("template")} className="mt-5 h-9 rounded-[var(--radius-md)] bg-[var(--fg-1)] px-4 text-[length:var(--text-lg)] font-semibold text-[color:var(--bg-0)] hover:bg-white">Browse templates</button>
+      <div key={tab} className="flex min-h-0 flex-1 flex-col">
+        <div className="flex-none px-5 pt-5">
+          {tab === "project" && (
+            <div className="mb-4" data-testid="home-brand">
+              <BrandCard height={250} />
+              <p className="mx-auto mt-2.5 max-w-[340px] text-center text-[length:var(--text-sm)] leading-relaxed text-[color:var(--fg-3)]">Build web interfaces visually, drop in 3D characters, and export real React code. Everything stays on this machine: your projects, your files, your code.</p>
             </div>
-          ) : null
-        ) : tsections.length ? (
-          <div className="space-y-8">
-            {tsections.map((sec) => (
-              <section key={sec.id} aria-label={sec.label}>
-                <h2 className="mb-3 flex items-baseline gap-2 text-[length:var(--text-xl)] font-semibold text-[color:var(--fg-1)]">{sec.label}<span className="text-[length:var(--text-sm)] font-normal text-[color:var(--fg-3)]">{sec.items.length}</span></h2>
-                <div className="grid gap-x-4 gap-y-6" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))" }}>{sec.items.map(renderCard)}</div>
-              </section>
-            ))}
-          </div>
-        ) : (
-          <div className="grid gap-x-4 gap-y-6" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))" }}>
-            {feed.map(renderCard)}
-          </div>
-        )}
-        {tab === "project" && onAdopt && (
-          <div data-testid="adopt-agent-project" className="mb-5 rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="min-w-0 flex-1">
-                <div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">An agent built a project for you?</div>
-                <div className="mt-0.5 text-[length:var(--text-sm)] leading-snug text-[color:var(--fg-3)]">Paste the connection code it gave you (projectId.key) and the project opens here, ready to edit.</div>
-              </div>
-              {!adoptOpen && (
-                <button type="button" onClick={() => { setAdoptOpen(true); setAdoptErr(null); }} className="h-[32px] flex-none rounded-[var(--radius-md)] border border-[color:var(--line-2)] px-3 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:bg-[#232327]">Open with a code</button>
-              )}
-            </div>
-            {adoptOpen && (
-              <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                <input
-                  value={adoptCode}
-                  onChange={(e) => { setAdoptCode(e.target.value); setAdoptErr(null); }}
-                  onKeyDown={(e) => { if (e.key === "Enter") void adopt(); }}
-                  placeholder="p_xxxxxxxxxxxx.sdex_sk_xxxxxxxxxxxxxxxx"
-                  aria-label="Connection code"
-                  spellCheck={false}
-                  className="h-[34px] min-w-0 flex-1 rounded-[var(--radius-md)] border border-[#33333a] bg-[#131315] px-2.5 font-mono text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none placeholder:text-[#5f5f6a] focus:border-[color:var(--accent)]"
-                />
-                <button type="button" onClick={() => void adopt()} disabled={adoptBusy || !adoptCode.trim()} className="h-[34px] flex-none rounded-[var(--radius-md)] bg-[var(--fg-1)] px-3 text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)] hover:bg-white disabled:opacity-40">{adoptBusy ? "Opening..." : "Open project"}</button>
-                <button type="button" onClick={() => { setAdoptOpen(false); setAdoptErr(null); }} className="h-[34px] flex-none rounded-[var(--radius-md)] px-2 text-[length:var(--text-md)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]">Cancel</button>
+          )}
+          <div className="mb-4"><h1 className="text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em]">{TABS.find((t) => t.id === tab)?.label}</h1><p className="mt-0.5 max-w-[760px] text-[length:var(--text-md)] leading-relaxed text-[color:var(--fg-3)]">{TABS.find((t) => t.id === tab)?.blurb}{tab === "project" ? " Press and hold a project to select several and delete them." : ""}</p></div>
+        </div>
+        {tab === "project" ? (
+          <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-6">
+            {feed.length === 0 ? (
+              q.trim() ? <p className="mt-24 text-center text-[length:var(--text-md)] text-[color:var(--fg-3)]">Nothing matches &ldquo;{q}&rdquo;. Try a different word.</p> : (
+                <div data-testid="empty-projects" className="mx-auto mt-16 max-w-[420px] rounded-[var(--radius-lg)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-8 py-10 text-center">
+                  <span className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-3)]">
+                    <Icon name="components" size={22} />
+                  </span>
+                  <p className="text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em] text-[color:var(--fg-1)]">No projects yet</p>
+                  <p className="mt-2 text-[length:var(--text-lg)] leading-relaxed text-[color:var(--fg-3)]">Projects live on this machine and only you open them. Start from a real product interface, then drag any part of it into another project.</p>
+                  <button type="button" onClick={() => setTab("template")} className="mt-5 h-9 rounded-[var(--radius-md)] bg-[var(--fg-1)] px-4 text-[length:var(--text-lg)] font-semibold text-[color:var(--bg-0)] hover:bg-white">Browse templates</button>
+                </div>
+              )
+            ) : (
+              <div className="grid gap-x-4 gap-y-6" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))" }}>
+                {feed.map(renderCard)}
               </div>
             )}
-            {adoptErr && <p className="mt-2 text-[length:var(--text-sm)] text-[#f2a0a4]">{adoptErr}</p>}
+            {onAdopt && (
+              <div data-testid="adopt-agent-project" className="mb-5 mt-6 rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">An agent built a project for you?</div>
+                    <div className="mt-0.5 text-[length:var(--text-sm)] leading-snug text-[color:var(--fg-3)]">Paste the connection code it gave you (projectId.key) and the project opens here, ready to edit.</div>
+                  </div>
+                  {!adoptOpen && (
+                    <button type="button" onClick={() => { setAdoptOpen(true); setAdoptErr(null); }} className="h-[32px] flex-none rounded-[var(--radius-md)] border border-[color:var(--line-2)] px-3 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:bg-[#232327]">Open with a code</button>
+                  )}
+                </div>
+                {adoptOpen && (
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                    <input
+                      value={adoptCode}
+                      onChange={(e) => { setAdoptCode(e.target.value); setAdoptErr(null); }}
+                      onKeyDown={(e) => { if (e.key === "Enter") void adopt(); }}
+                      placeholder="p_xxxxxxxxxxxx.sdex_sk_xxxxxxxxxxxxxxxx"
+                      aria-label="Connection code"
+                      spellCheck={false}
+                      className="h-[34px] min-w-0 flex-1 rounded-[var(--radius-md)] border border-[#33333a] bg-[#131315] px-2.5 font-mono text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none placeholder:text-[#5f5f6a] focus:border-[color:var(--accent)]"
+                    />
+                    <button type="button" onClick={() => void adopt()} disabled={adoptBusy || !adoptCode.trim()} className="h-[34px] flex-none rounded-[var(--radius-md)] bg-[var(--fg-1)] px-3 text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)] hover:bg-white disabled:opacity-40">{adoptBusy ? "Opening..." : "Open project"}</button>
+                    <button type="button" onClick={() => { setAdoptOpen(false); setAdoptErr(null); }} className="h-[34px] flex-none rounded-[var(--radius-md)] px-2 text-[length:var(--text-md)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]">Cancel</button>
+                  </div>
+                )}
+                {adoptErr && <p className="mt-2 text-[length:var(--text-sm)] text-[#f2a0a4]">{adoptErr}</p>}
+              </div>
+            )}
+            {q === "" && (
+              <div data-testid="how-it-works" className="mb-5 grid gap-2 sm:grid-cols-3">
+                {[["1", "Pick a design", "Open one of your projects, or start from any real-product template in Templates."], ["2", "Tap anything to change it", "Click any text, image or button in the preview to edit its words, color and font."], ["3", "Save and export", "Press Save when you like it. Export gives you the finished code."]].map(([n, t, d]) => (
+                  <div key={n} className="flex gap-3 rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-3"><span className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-[var(--bg-4)] text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-2)]">{n}</span><div><div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{t}</div><div className="mt-0.5 text-[length:var(--text-sm)] leading-snug text-[color:var(--fg-3)]">{d}</div></div></div>
+                ))}
+              </div>
+            )}
           </div>
-        )}
-        {(tab === "project" || tab === "template") && q === "" && (
-          <div data-testid="how-it-works" className="mb-5 grid gap-2 sm:grid-cols-3">
-            {[["1", "Pick a design", "Open one of your projects, or start from any real-product template in Templates."], ["2", "Tap anything to change it", "Click any text, image or button in the preview to edit its words, color and font."], ["3", "Save and export", "Press Save when you like it. Export gives you the finished code."]].map(([n, t, d]) => (
-              <div key={n} className="flex gap-3 rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-3"><span className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-[var(--bg-4)] text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-2)]">{n}</span><div><div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{t}</div><div className="mt-0.5 text-[length:var(--text-sm)] leading-snug text-[color:var(--fg-3)]">{d}</div></div></div>
-            ))}
+        ) : (
+          <div className="flex min-h-0 flex-1 flex-col border-t border-[color:var(--line-1)]">
+            <AssetBrowser
+              key={tab}
+              items={assets}
+              kinds={[tabKind]}
+              initialKind={tabKind}
+              cats={tab === "template" ? catChips(assets.filter((a) => a.kind === "template"), TEMPLATE_CAT_LABELS) : undefined}
+              variant="page"
+              renderThumb={(it) => thumbs.get(it.id)}
+              onPick={(it) => it.pick?.(it)}
+              searchPlaceholder={`Search ${(TABS.find((t) => t.id === tab)?.label ?? "").toLowerCase()}`}
+              emptyTitle="Nothing matches"
+              emptyBody="Try another word, or clear the search to see them all."
+            />
           </div>
         )}
       </div>
