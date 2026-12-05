@@ -197,6 +197,8 @@ export function BottomBar({
   saveError,
   savedAt,
   savedWhere,
+  autosave,
+  onToggleAutosave,
   onVersions,
 }: {
   device: Device;
@@ -211,6 +213,8 @@ export function BottomBar({
   saveError?: string | null;
   savedAt?: number | null;
   savedWhere?: "server" | "cache" | "file" | null;
+  autosave?: boolean;
+  onToggleAutosave?: () => void;
   onVersions: () => void;
 }) {
   return (
@@ -238,6 +242,21 @@ export function BottomBar({
                     ? "Saved in this browser"
                     : "All changes saved"}
       </span>
+      {onToggleAutosave && (
+        <button
+          type="button"
+          onClick={onToggleAutosave}
+          data-testid="autosave-toggle"
+          aria-pressed={autosave}
+          title={autosave ? "Autosave is on: changes save themselves a second after you stop" : "Autosave is off: changes stay unsaved until you press Save"}
+          className={`flex h-6 items-center gap-1.5 rounded-full border px-2 text-[length:var(--text-sm)] ${autosave ? "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]" : "border-[color:var(--line-2)] bg-transparent text-[color:var(--text-muted)] hover:text-[color:var(--fg-2)]"}`}
+        >
+          <span className={`relative h-[10px] w-[18px] rounded-full ${autosave ? "bg-[var(--accent)]" : "bg-[var(--bg-raised)]"}`}>
+            <span className={`absolute top-[1px] h-[8px] w-[8px] rounded-full bg-[var(--text-primary)] ${autosave ? "left-[9px]" : "left-[1px]"}`} />
+          </span>
+          Autosave
+        </button>
+      )}
       <span className="h-[14px] w-px bg-[var(--line-2)]" />
       <div className="flex gap-px rounded-[var(--radius-sm)] bg-[var(--bg-raised)] p-0.5">
         {(["desktop", "tablet", "mobile"] as Device[]).map((item) => (

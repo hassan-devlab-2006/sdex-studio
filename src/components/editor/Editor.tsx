@@ -200,6 +200,23 @@ export default function Editor() {
   const [savedWhere, setSavedWhere] = useState<SaveWhere | null>(null);
   const dirtyRef = useRef(dirty);
   dirtyRef.current = dirty;
+  const savingRef = useRef(false);
+  /** Autosave: on unless the person turns it off, and never while a save is already running. */
+  const [autosave, setAutosave] = useState(true);
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("sdex.autosave") === "0") setAutosave(false);
+    } catch { /* ignore */ }
+  }, []);
+  const toggleAutosave = () =>
+    setAutosave((on) => {
+      const next = !on;
+      try {
+        window.localStorage.setItem("sdex.autosave", next ? "1" : "0");
+      } catch { /* ignore */ }
+      if (next && dirtyRef.current) flash("Autosave on");
+      return next;
+    });
   const [railCollapsed, setRailCollapsed] = useState(false);
   const [fitScale, setFitScale] = useState(1);
   const [leftW, setLeftW] = useState(248);
@@ -350,6 +367,21 @@ export default function Editor() {
   }, []);
 
   const autosaveTimer = useRef<number | null>(null);
+  /**
+   * Autosave: a change saves itself once the person stops typing, about a second later. It is off
+   * while a save is in flight, and it parks after a failure until the next change (or Retry), so a
+   * broken server is reported once instead of being hammered every second.
+   */
+  useEffect(() => {
+    if (!autosave || !dirty || savingRef.current) return;
+    if (saveState === "failed" || saveState === "saving") return;
+    const t = window.setTimeout(() => {
+      void saveProject(true);
+    }, 1200);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autosave, dirty, projects, activeProjectId, openIds, home, saveState]);
+
   useEffect(() => {
     if (!dirty) return;
     const h = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
@@ -1304,22 +1336,26 @@ export default function Editor() {
     flash(`Ungrouped ${result.childIds.length} blocks`);
   }
 
-  async function saveProject() {
+  async function saveProject(quiet = false) {
+    if (savingRef.current) return false;
+    savingRef.current = true;
     setSaveState("saving");
     setSaveError(null);
     const result = await saveProjects(projects, { activeProjectId, openIds, home });
+    savingRef.current = false;
     if (!result.ok) {
       setSaveState("failed");
       setSaveError(result.error ?? "the save did not complete");
       setDirty(true);
-      flash(`Not saved: ${result.error ?? "the save did not complete"}`);
+      // A conflict is not a transient failure: autosave stays parked until the next edit or a reload.
+      if (!quiet || result.conflict) flash(`Not saved: ${result.error ?? "the save did not complete"}`);
       return false;
     }
     setSaveState("saved");
     setDirty(false);
     setSavedAt(result.at ?? Date.now());
     setSavedWhere(result.where ?? null);
-    flash(result.where === "server" ? "Saved to the server" : "Saved");
+    if (!quiet) flash(result.where === "server" ? "Saved to the server" : "Saved");
     return true;
   }
 
@@ -1655,6 +1691,8 @@ export default function Editor() {
         saveError={saveError}
         savedAt={savedAt}
         savedWhere={savedWhere}
+        autosave={autosave}
+        onToggleAutosave={toggleAutosave}
         onVersions={() => {
           const next = !versionsOpen;
           closePanels();

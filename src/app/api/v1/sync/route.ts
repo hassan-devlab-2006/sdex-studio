@@ -53,6 +53,11 @@ export async function PUT(req: Request) {
   if (!projects) return NextResponse.json({ error: "projects missing or rejected" }, { status: 422 });
 
   const existing = await readSession(id);
+  // Refuse a write built on an older revision: a stale tab must never replace newer work silently.
+  const baseRev = typeof body.rev === "number" ? body.rev : null;
+  if (existing && baseRev !== null && existing.rev !== baseRev) {
+    return NextResponse.json({ error: "a newer save exists on the server", currentRev: existing.rev }, { status: 409 });
+  }
   const now = new Date().toISOString();
   let session: Session = existing ?? {
     id,

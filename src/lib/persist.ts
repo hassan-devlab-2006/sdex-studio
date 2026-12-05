@@ -24,7 +24,16 @@ export type UiState = { activeProjectId: string; openIds: string[]; home: boolea
 
 export type SaveWhere = "server" | "cache" | "file";
 
-export type SaveResult = { ok: boolean; error?: string; at?: number; bytes?: number; where?: SaveWhere };
+export type SaveResult = { ok: boolean; error?: string; at?: number; bytes?: number; where?: SaveWhere; conflict?: boolean };
+
+/**
+ * The revision this browser last saw from the server. Every save sends it, and the server refuses
+ * a write built on an older one, so a stale tab can never silently replace newer work.
+ */
+let knownRev: number | null = null;
+export function serverRev(): number | null {
+  return knownRev;
+}
 
 export type VersionMeta = { id: string; projectId: string; name: string; at: number };
 
@@ -127,6 +136,7 @@ export async function loadProjects(): Promise<{ projects: ForgeProject[]; ui: Ui
   }
   // The server record wins: the browser cache is only ever a copy of it.
   const server = await readServer();
+  if (server) knownRev = server.rev;
   if (server && Array.isArray(server.projects) && server.projects.length) {
     cacheProjects(server.projects, server.ui ?? { activeProjectId: server.projects[0].id, openIds: [server.projects[0].id], home: false });
     return { projects: server.projects, ui: server.ui, versions: server.versions ?? [], where: "server" };
@@ -148,7 +158,7 @@ export async function loadProjects(): Promise<{ projects: ForgeProject[]; ui: Ui
   }
 }
 
-type SaveOutcome = { ok: boolean; error?: string; rev?: number; updatedAt?: string; versions?: VersionMeta[] };
+type SaveOutcome = { ok: boolean; error?: string; rev?: number; updatedAt?: string; versions?: VersionMeta[]; conflict?: boolean };
 
 async function writeServer(projects: ForgeProject[], ui: UiState, version?: { projectId: string; name: string; ast: unknown }): Promise<SaveOutcome> {
   const id = sessionId();
@@ -157,10 +167,16 @@ async function writeServer(projects: ForgeProject[], ui: UiState, version?: { pr
     const r = await fetch("/api/v1/sync", {
       method: "PUT",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ session: id, projects, ui, version }),
+      body: JSON.stringify({ session: id, projects, ui, version, rev: knownRev }),
     });
-    const body = (await r.json().catch(() => ({}))) as { error?: string; rev?: number; updatedAt?: string; versions?: VersionMeta[] };
+    const body = (await r.json().catch(() => ({}))) as { error?: string; rev?: number; updatedAt?: string; versions?: VersionMeta[]; currentRev?: number };
+    if (r.status === 409) {
+      // Someone else's save got there first. Say so; never write over it.
+      if (typeof body.currentRev === "number") knownRev = body.currentRev;
+      return { ok: false, conflict: true, error: "this work was changed in another tab or window: reload to see that version" };
+    }
     if (!r.ok) return { ok: false, error: body.error ?? `the server answered ${r.status}` };
+    if (typeof body.rev === "number") knownRev = body.rev;
     return { ok: true, rev: body.rev, updatedAt: body.updatedAt, versions: body.versions };
   } catch {
     return { ok: false, error: "the server could not be reached" };
@@ -192,6 +208,7 @@ export async function saveProjects(projects: ForgeProject[], ui: UiState): Promi
   if (!server.ok) {
     // Honest failure: the cache may hold it, but the work is not on the server, so it is not saved.
     const cached = cacheProjects(projects, ui);
+    if (server.conflict) return { ok: false, conflict: true, error: server.error };
     return { ok: false, error: cached.ok ? `not on the server: ${server.error ?? "the save did not complete"}` : `not saved anywhere: ${server.error ?? "the server did not answer"}` };
   }
   cacheProjects(projects, ui);
