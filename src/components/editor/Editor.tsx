@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { projectsKey } from "@/lib/session";
-import { loadProjects, saveProjects, saveVersion as persistVersion, loadVersions, type SaveState, type SaveWhere } from "@/lib/persist";
+import { loadProjects, saveProjects, saveVersion as persistVersion, loadVersions, sessionMeta, serverRev, type SaveState, type SaveWhere } from "@/lib/persist";
 import { dedupeProjectIds, newProjectId } from "@/lib/projects";
 import type { Device, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
 import { uid } from "@/lib/ast/types";
@@ -337,28 +337,57 @@ export default function Editor() {
    * Read it once on mount and adopt it, so the same browser on another day, or after a reload,
    * opens the work that was actually saved rather than whatever the cache last held.
    */
+  /** Put a server record on screen: projects, open tabs, active project and the versions it holds. */
+  function adopt(loaded: NonNullable<Awaited<ReturnType<typeof loadProjects>>>) {
+    const clean = dedupeProjectIds(loaded.projects.filter((p) => p && p.ast && typeof p.ast === "object").map((p) => sanitizeProject({ ...p, name: String(p.name ?? "Project").slice(0, 80) })));
+    const next = clean.projects;
+    if (!next.length) return false;
+    setProjects(next);
+    const open = (loaded.ui?.openIds?.length ? loaded.ui.openIds : next.slice(0, 2).map((p) => p.id)).filter((id) => next.some((p) => p.id === id)).slice(0, 2);
+    setOpenIds(open.length ? open : [next[0].id]);
+    setActiveProjectId(loaded.ui?.activeProjectId && next.some((p) => p.id === loaded.ui!.activeProjectId) ? loaded.ui!.activeProjectId : next[0].id);
+    if (loaded.ui && loaded.ui.home === false) setHome(false);
+    setVersions(
+      (loaded.versions ?? [])
+        .filter((v) => (v as { ast?: unknown }).ast)
+        .map((v) => ({ id: v.id, projectId: v.projectId, name: v.name, at: v.at, ast: (v as unknown as { ast: ForgeNode }).ast })),
+    );
+    setSavedWhere("server");
+    setSaveState("saved");
+    setDirty(false);
+    return true;
+  }
+
+  /**
+   * A record claimed by an agent can change while this tab is open. Every few seconds, when there is
+   * nothing unsaved here, take the newer revision so the person sees what the agent did.
+   */
+  useEffect(() => {
+    let stop = false;
+    const t = window.setInterval(async () => {
+      if (stop || dirtyRef.current || savingRef.current) return;
+      const meta = await sessionMeta();
+      if (!meta || stop || dirtyRef.current) return;
+      const known = serverRev();
+      if (known === null || meta.rev <= known) return;
+      const loaded = await loadProjects();
+      if (stop || !loaded || loaded.where !== "server" || dirtyRef.current) return;
+      if (adopt(loaded)) flash("Pulled the agent's change");
+    }, 5000);
+    return () => {
+      stop = true;
+      window.clearInterval(t);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     (async () => {
       const loaded = await loadProjects();
       if (cancelled || !loaded || loaded.where !== "server") return;
       if (dirtyRef.current) return;
-      const clean = dedupeProjectIds(loaded.projects.filter((p) => p && p.ast && typeof p.ast === "object").map((p) => sanitizeProject({ ...p, name: String(p.name ?? "Project").slice(0, 80) })));
-      const next = clean.projects;
-      if (!next.length) return;
-      setProjects(next);
-      const open = (loaded.ui?.openIds?.length ? loaded.ui.openIds : next.slice(0, 2).map((p) => p.id)).filter((id) => next.some((p) => p.id === id)).slice(0, 2);
-      setOpenIds(open.length ? open : [next[0].id]);
-      setActiveProjectId(loaded.ui?.activeProjectId && next.some((p) => p.id === loaded.ui!.activeProjectId) ? loaded.ui!.activeProjectId : next[0].id);
-      if (loaded.ui && loaded.ui.home === false) setHome(false);
-      setVersions(
-        (loaded.versions ?? [])
-          .filter((v) => (v as { ast?: unknown }).ast)
-          .map((v) => ({ id: v.id, projectId: v.projectId, name: v.name, at: v.at, ast: (v as unknown as { ast: ForgeNode }).ast })),
-      );
-      setSavedWhere("server");
-      setSaveState("saved");
-      setDirty(false);
+      adopt(loaded);
     })();
     return () => {
       cancelled = true;

@@ -38,6 +38,7 @@ import { machineTools, runMachineTool } from "@/lib/server/machineMcp";
 import { claimTask, createTask, getTask, listTasks, ownedBy, sameKey, saveTask, taskStats, type TaskStep } from "@/lib/server/tasks";
 import { getMachine, hydrateMachine } from "@/lib/server/machine";
 import { runOp, viewOutline } from "@/lib/server/api";
+import { readClaim, readSession, writeSession } from "@/lib/server/sessions";
 (TOOLS as unknown[]).push(...opTools());
 const TARGET = { projectId: { type: "string", description: "Optional. Id of a project made with create_project. Use with projectKey to work on it instead of the connected project." }, projectKey: { type: "string", description: "Optional. Key returned by create_project." } };
 TOOLS.forEach((t) => { if (!["describe_capabilities", "read_docs", "list_components"].includes(t.name)) (t.inputSchema as { properties: Record<string, unknown> }).properties = { ...(t.inputSchema as { properties: Record<string, unknown> }).properties, ...TARGET }; });
@@ -72,7 +73,8 @@ const WS_TOOLS = [
 // shortened, paginated or truncated tool list still get the whole start-to-finish path first.
 const FIRST_TOOLS = ["describe_capabilities", "read_docs", "list_components", "library_index", "list_templates", "list_template_sections", "pull_part", "create_project", "start_platform", "build_platform", "compose_page", "compose", "get_project", "render_preview", "export_code"];
 const orderedTools = (extra: unknown[]) => {
-  const all = [...TOOLS, ...extra] as { name: string }[];
+  const seen = new Set<string>();
+  const all = ([...TOOLS, ...extra] as { name: string }[]).filter((t) => (seen.has(t.name) ? false : (seen.add(t.name), true)));
   const head = FIRST_TOOLS.map((n) => all.find((t) => t.name === n)).filter(Boolean) as { name: string }[];
   return [...head, ...all.filter((t) => !FIRST_TOOLS.includes(t.name))];
 };
@@ -89,10 +91,8 @@ const LIB_TOOLS = [
 (TOOLS as unknown[]).push(...LIB_TOOLS);
 (TOOLS as unknown[]).push(...machineTools());
 (TOOLS as unknown[]).push(
-  { name: "task_create", description: "Post a task in words for an outside agent to do. Returns the task id and a real workspace (machineId + machineKey) it will work in. The task waits until an agent claims it.", inputSchema: { type: "object", properties: { task: { type: "string" }, name: { type: "string" } }, required: ["task"] } },
-  { name: "task_claim", description: "Claim the oldest waiting task. Returns the task text, its workspace credentials and the machine tools to use. Returns null when nothing is waiting.", inputSchema: { type: "object", properties: { agent: { type: "string", description: "Who is claiming, for example codex or claude." } } } },
-  { name: "task_report", description: "Report what you did on a claimed task: status (done or failed), a summary, and optionally the steps. If you omit steps, the platform reports the real transcript from the workspace. Pass the machineKey you got from task_claim.", inputSchema: { type: "object", properties: { taskId: { type: "string" }, machineKey: { type: "string", description: "The machineKey from task_claim." }, status: { type: "string", enum: ["done", "failed"] }, summary: { type: "string" }, steps: { type: "array", items: { type: "object" } } }, required: ["taskId"] } },
-  { name: "task_list", description: "Every task with its real status, who claimed it, and how many steps it recorded. Also returns the counts the product screens show.", inputSchema: { type: "object", properties: {} } },
+  { name: "session_read", description: "Read the work sitting in the person's own editor: the projects open there with node counts, which one is active, and their saved versions. Works when the person has connected their editor to this project (one paste, in the editor's Agents screen). Call it before writing so you edit what is actually there.", inputSchema: { type: "object", properties: { ...TARGET } } },
+  { name: "session_write", description: "Write into the person's editor: replace one of their projects' whole tree, or add a new project to their editor. It appears in their editor within a few seconds. Pass rev from session_read so you never overwrite an edit they made after you read. Pass sessionProjectId to pick the project, or name to add a new one.", inputSchema: { type: "object", properties: { ...TARGET, sessionProjectId: { type: "string", description: "Id of the project in the person's editor to replace (from session_read)." }, name: { type: "string", description: "Name for the project. Required when adding a new one." }, ast: { type: "object", description: "The full tree to write." }, rev: { type: "number", description: "The revision you read. The write is refused if the editor has moved on." } }, required: ["ast"] } },
 );
 (TOOLS as unknown[]).push({
   name: "lint",
@@ -534,6 +534,36 @@ export async function POST(req: Request) {
   switch (msg.params?.name) {
     case "describe_capabilities": return rpc(msg.id, text(capabilitiesDoc()));
     case "list_components": return rpc(msg.id, text(describeComponents()));
+    case "session_read": {
+      const sid = await readClaim(p.id);
+      if (!sid) return rpc(msg.id, text("no editor session is claimed by this project yet: the person connects their editor to this project first (Agents screen, connect the editor)", true));
+      const record = await readSession(sid);
+      if (!record) return rpc(msg.id, text("the claimed session has no saved work yet: the person saves once in the editor", true));
+      return rpc(msg.id, text({ session: sid, rev: record.rev, updatedAt: record.updatedAt, claimedBy: record.claimedBy ?? null, projects: record.projects.map((pr) => ({ id: pr.id, name: pr.name, nodes: countNodes(pr.ast) })), active: record.ui?.activeProjectId ?? null, versions: record.versions.map((v) => ({ name: v.name, projectId: v.projectId, at: v.at })) }));
+    }
+    case "session_write": {
+      const sid = await readClaim(p.id);
+      if (!sid) return rpc(msg.id, text("no editor session is claimed by this project yet: the person connects their editor to this project first (Agents screen, connect the editor)", true));
+      const record = await readSession(sid);
+      if (!record) return rpc(msg.id, text("the claimed session has no saved work yet: the person saves once in the editor", true));
+      const baseRev = typeof a.rev === "number" ? a.rev : null;
+      if (baseRev !== null && record.rev !== baseRev) return rpc(msg.id, text(`stale: the person's editor is at revision ${record.rev}. Call session_read and write again so their newer edit is not lost.`, true));
+      const issues = validateNode(a.ast);
+      if (issues.length) return rpc(msg.id, text(`invalid ast: ${issues[0].path} ${issues[0].problem}`, true));
+      const safe = sanitizeNode(withIds(a.ast) as never);
+      if (!safe) return rpc(msg.id, text("ast rejected", true));
+      const wanted = typeof a.sessionProjectId === "string" ? a.sessionProjectId : "";
+      const byName = typeof a.name === "string" ? record.projects.find((pr) => pr.name === a.name) : undefined;
+      const targetId = wanted && record.projects.some((pr) => pr.id === wanted) ? wanted : byName?.id;
+      const name = (typeof a.name === "string" && a.name.trim() ? a.name.trim() : "Project").slice(0, 80);
+      const projects = targetId
+        ? record.projects.map((pr) => (pr.id === targetId ? { ...pr, ast: safe, name: typeof a.name === "string" && a.name.trim() ? name : pr.name } : pr))
+        : [...record.projects, { id: `proj_${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`, name, ast: safe }];
+      const now = new Date().toISOString();
+      const wrote = await writeSession({ ...record, projects, rev: record.rev + 1, updatedAt: now });
+      if (!wrote.ok) return rpc(msg.id, text(wrote.error ?? "the write was refused", true));
+      return rpc(msg.id, text({ ok: true, rev: record.rev + 1, projectId: targetId ?? projects[projects.length - 1].id, nodes: countNodes(safe), note: "It lands in the person's editor within a few seconds." }));
+    }
     case "get_project": return rpc(msg.id, text(a.outline ? viewOutline(p) : view(p)));
     case "add_node": return pack(addNode(p, a.parentId as string | undefined, a.node, a.index as number | undefined));
     case "update_node": return pack(patchNode(p, String(a.nodeId ?? ""), { name: a.name as string, props: a.props as Record<string, string>, style: a.style as Record<string, string> }));

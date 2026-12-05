@@ -33,10 +33,22 @@ Nothing about a session is tied to a browser beyond the id, so a key can adopt o
 3. From then on the record can be read and written with that key as well as with the session id, so
    an agent can read the person's actual work and the person keeps editing the same thing.
 
-`claimedBy` is reserved on the record and not yet set by any route: the claim route is the piece
-still to build. Everything the claim needs is already in place — the record is addressed by id
-alone, the id is stable, and the versions live inside it, so a claim is a field write and not a
-migration.
+The claim route is built: `POST /api/v1/sync/claim { session, projectId, key }`. It checks the key
+against the project, sets `claimedBy` on the record to that project id, and writes
+`claims/<projectId>.json` so the record can be found from the key alone. Nothing moves: the record
+keeps its id, its projects and its versions, and only gains an owner.
+
+The editor does this by itself when a project key exists (Agents screen, connect an agent), and
+says so on screen: "The agent can read and write the work in this editor."
+
+With a claim in place, an agent can reach the person's own work:
+
+- `GET /api/v1/sync?project=<projectId>` with `Authorization: Bearer <key>` reads the record.
+- `PUT /api/v1/sync?project=<projectId>` with the same key writes it, and takes the same revision
+  guard as the browser, so a write built on an older revision is refused with 409.
+- MCP tools `session_read` and `session_write` do the same thing with `projectId` and `projectKey`.
+- The editor polls the record's revision every five seconds and takes a newer one when it has
+  nothing unsaved, so an agent's write shows up in the canvas instead of behind a conflict.
 
 ## Why not a login
 

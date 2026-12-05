@@ -223,6 +223,34 @@ export async function saveVersion(projects: ForgeProject[], ui: UiState, project
   return { ok: r.ok, error: r.error, versions: r.versions };
 }
 
+/** The cheap check: has the record moved since this browser last saw it? */
+export async function sessionMeta(): Promise<{ rev: number; updatedAt: string; claimedBy?: string | null; projects: { id: string; name: string }[] } | null> {
+  const id = sessionId();
+  if (!id) return null;
+  try {
+    const r = await fetch(`/api/v1/sync?session=${encodeURIComponent(id)}&meta=1`, { cache: "no-store" });
+    if (!r.ok) return null;
+    const body = (await r.json()) as { session?: { rev: number; updatedAt: string; claimedBy?: string | null; projects: { id: string; name: string }[] } };
+    return body.session ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Adopt a key for this editor's record: an outside agent can then read and write the same work. */
+export async function claimSession(projectId: string, key: string): Promise<{ ok: boolean; error?: string }> {
+  const id = sessionId();
+  if (!id) return { ok: false, error: "this browser has no session id" };
+  try {
+    const r = await fetch("/api/v1/sync/claim", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ session: id, projectId, key }) });
+    const body = (await r.json().catch(() => ({}))) as { error?: string };
+    if (!r.ok) return { ok: false, error: body.error ?? `the server answered ${r.status}` };
+    return { ok: true };
+  } catch {
+    return { ok: false, error: "the server could not be reached" };
+  }
+}
+
 /** The versions the server holds for this session, newest first. */
 export async function loadVersions(): Promise<VersionMeta[]> {
   const server = await readServer();

@@ -29,11 +29,15 @@ export type Session = {
   updatedAt: string;
   /** Newest first, capped per project so one busy project cannot grow the record without bound. */
   versions: SessionVersion[];
-  /** Set when an API key adopts this session. The record does not move; only its owner changes. */
+  /**
+   * The project that adopted this session, by id. A key that authorizes that project can then read
+   * and write the record. The record itself does not move: only its owner changes.
+   */
   claimedBy?: string;
 };
 
 const DIR = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "sessions");
+const CLAIM_DIR = path.join(process.env.VERCEL ? "/tmp" : process.cwd(), ".forge-data", "claims");
 const BLOB_ON = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 const MAX_VERSIONS_PER_PROJECT = 20;
 const MAX_BYTES = 6_000_000;
@@ -111,4 +115,45 @@ export function withVersion(session: Session, version: SessionVersion): Session 
 
 export function newVersionId() {
   return `v_${crypto.randomBytes(8).toString("hex")}`;
+}
+
+
+/** claims/<projectId>.json says which session that project owns. One project owns at most one session. */
+export async function readClaim(projectId: string): Promise<string | null> {
+  const pathname = `claims/${projectId}.json`;
+  if (BLOB_ON) {
+    try {
+      const r = await get(pathname, { access: "private", useCache: false });
+      if (r && r.statusCode === 200) {
+        const body = JSON.parse(await new Response(r.stream).text()) as { session?: string };
+        return body.session ?? null;
+      }
+      return null;
+    } catch { /* fall through to the local copy */ }
+  }
+  try {
+    const body = JSON.parse(fs.readFileSync(path.join(CLAIM_DIR, `${projectId}.json`), "utf8")) as { session?: string };
+    return body.session ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function writeClaim(projectId: string, sessionId: string): Promise<{ ok: boolean; error?: string }> {
+  const body = JSON.stringify({ session: sessionId, at: new Date().toISOString() });
+  if (BLOB_ON) {
+    try {
+      await put(`claims/${projectId}.json`, body, { access: "private", allowOverwrite: true, addRandomSuffix: false, contentType: "application/json" });
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, error: error instanceof Error ? error.message : "the store refused the claim" };
+    }
+  }
+  try {
+    fs.mkdirSync(CLAIM_DIR, { recursive: true });
+    fs.writeFileSync(path.join(CLAIM_DIR, `${projectId}.json`), body);
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : "the store refused the claim" };
+  }
 }

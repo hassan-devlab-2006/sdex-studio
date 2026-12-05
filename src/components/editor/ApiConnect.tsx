@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ForgeNode, ForgeProject } from "@/lib/ast/types";
 import { getSessionId } from "@/lib/session";
+import { claimSession } from "@/lib/persist";
 import { ACTIVITY_EVENT, STATUS_EVENT } from "./LiveAgentBadge";
 
 type Conn = { id: string; rev: number; syncToken: string };
@@ -43,6 +44,18 @@ export function ApiConnect({ project, onPull }: { project: ForgeProject; onPull:
   const latest = useRef(project);
   latest.current = project;
   const lastPushed = useRef<string>("");
+  const [shared, setShared] = useState<null | { ok: boolean; text: string }>(null);
+  const claimed = useRef(false);
+  // Once this project's key exists, it also owns this editor's session, so the agent sees the same work.
+  useEffect(() => {
+    const c = conn;
+    if (!c || claimed.current) return;
+    claimed.current = true;
+    void (async () => {
+      const r = await claimSession(c.id, c.syncToken);
+      setShared(r.ok ? { ok: true, text: "The agent can read and write the work in this editor." } : { ok: false, text: `This editor is not shared with the agent yet: ${r.error ?? "the claim did not complete"}` });
+    })();
+  }, [conn]);
 
   async function connect() {
     const r = await fetch("/api/v1/projects", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: project.name, ast: project.ast }) });
@@ -112,6 +125,7 @@ export function ApiConnect({ project, onPull }: { project: ForgeProject; onPull:
         </div>
       )}
       {conn && !key && <p className="mt-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Your key was shown once when you created it. Revoke and create a new one if you lost it.</p>}
+      {shared && <p data-testid="editor-share" data-ok={shared.ok ? "1" : "0"} className={`mt-1 text-[length:var(--text-xs)] ${shared.ok ? "text-[var(--success)]" : "text-[color:var(--fg-3)]"}`}>{shared.text}</p>}
       {msg && <p className="mt-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{msg}</p>}
     </div>
   );
