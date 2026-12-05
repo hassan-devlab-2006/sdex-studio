@@ -110,7 +110,10 @@ export async function POST(req: Request) {
             method: "POST",
             headers: { "content-type": "application/json", authorization: `Bearer ${saved.key}` },
             body: JSON.stringify({
-              model: saved.model,
+              // Their docs retire agnes-2.5-flash on 30 November 2026 and name agnes-3.0-flash as the
+              // successor, so a key saved against the old name moves to the new one instead of
+              // building on a model the provider has retired.
+              model: saved.provider === "agnes" && saved.model === "agnes-2.5-flash" ? "agnes-3.0-flash" : saved.model,
               messages: [
                 { role: "system", content: system },
                 ...recent.map((m) =>

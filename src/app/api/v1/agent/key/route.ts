@@ -21,7 +21,7 @@ const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
 const AGNES = "https://apihub.agnes-ai.com/v1";
 const MODELS: Record<AgentProvider, string> = {
   gemini: process.env.GEMINI_MODEL ?? "gemini-2.5-flash",
-  agnes: process.env.AGNES_MODEL ?? "agnes-2.5-flash",
+  agnes: process.env.AGNES_MODEL ?? "agnes-3.0-flash",
 };
 
 type Check = { ok: true } | { ok: false; status: number; message: string };

@@ -150,6 +150,11 @@ export const READ_TOOLS: ToolDef[] = [
     parameters: obj({ query: { type: "string" }, scope: { type: "string", enum: ["page", "project"] } }, ["query"]),
   },
   {
+    name: "list_sections",
+    description: "The ready-made sections add_section can place, with the id to pass and what it contains.",
+    parameters: { type: "object", properties: {} },
+  },
+  {
     name: "get_component_usage",
     description: "How many of each block type the page uses, so you can keep the page consistent.",
     parameters: obj({}),
@@ -176,6 +181,14 @@ export function runRead(name: string, args: Record<string, unknown>, ctx: ToolCo
           revision: rev,
         },
       };
+    case "list_sections": {
+      const { PRESETS } = require("@/lib/ast/library") as typeof import("@/lib/ast/library");
+      return {
+        ok: true,
+        revision: rev,
+        result: { sections: PRESETS.map((p) => ({ id: p.id, label: p.label, group: p.group })), revision: rev },
+      };
+    }
     case "inspect_page":
     case "get_page_outline": {
       const withText = args.with_text !== false;

@@ -7,6 +7,7 @@
  */
 
 import type { ForgeNode } from "@/lib/ast/types";
+import { PRESETS, buildPreset } from "@/lib/ast/library";
 import { findNode, parentOf, type ToolContext, type ToolDef, type ToolResult } from "./tools";
 
 const obj = (properties: Record<string, unknown>, required: string[] = []) => ({ type: "object", properties, required });
@@ -47,6 +48,12 @@ export const WRITE_TOOLS: ToolDef[] = [
     name: "duplicate_elements",
     description: "Copy blocks, with their children, right after themselves. New ids are returned.",
     parameters: obj({ node_ids: { type: "array", items: { type: "string" } } }, ["node_ids"]),
+  },
+  {
+    name: "add_section",
+    description:
+      "Add a ready-made section to the page: navbar, hero, features, pricing, testimonials, faq, cta, footer, contact form, gallery, stats, team, newsletter, logo cloud, login card, product card. Pass the preset id (for example sec-hero) or its label (Hero). Sections land at the top level of the page unless you give a parent id.",
+    parameters: obj({ preset: { type: "string" }, parent_id: { type: "string" }, index: { type: "number" }, view: { type: "string" } }, ["preset"]),
   },
   {
     name: "create_page",
@@ -218,6 +225,26 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
         return next;
       });
       return done.ok ? { ok: true, revision: rev + 1, result: { moved: ids, into: parentId } } : { ok: false, error: done.error, revision: rev };
+    }
+    case "add_section": {
+      const wanted = typeof args.preset === "string" ? args.preset.trim().toLowerCase() : "";
+      const preset = PRESETS.find((p) => p.id.toLowerCase() === wanted) ?? PRESETS.find((p) => p.label.toLowerCase() === wanted);
+      if (!preset) return { ok: false, error: `no section called ${args.preset}`, revision: rev };
+      const built = buildPreset(preset.id);
+      if (!built) return { ok: false, error: `${preset.label} could not be built`, revision: rev };
+      const view = typeof args.view === "string" ? args.view.trim() : "";
+      const node: ForgeNode = { ...built, id: uid(), props: view ? { ...built.props, view } : built.props };
+      const parentId = typeof args.parent_id === "string" && args.parent_id ? args.parent_id : ctx.activeProject.ast.id;
+      let placed = false;
+      const done = ctx.commit(`Added ${preset.label}`, (ast) => {
+        const next = insertAt(ast, parentId, [node], typeof args.index === "number" ? args.index : undefined);
+        if (!next) return { error: `no parent with id ${parentId}` };
+        placed = true;
+        return next;
+      });
+      return done.ok && placed
+        ? { ok: true, revision: rev + 1, result: { id: node.id, section: preset.label, parent: parentId, ...(view ? { view } : {}) } }
+        : { ok: false, error: done.ok ? "the section was not added" : done.error, revision: rev };
     }
     case "create_page": {
       const name = typeof args.name === "string" ? args.name.trim() : "";
