@@ -4,7 +4,7 @@ import fs from "node:fs";
 import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { describeHost, hostShell, killTree, runShell, safeJoin, startDetached } from "./shell";
+import { describeHost, hostShell, killTree, markReviewed, runShell, safeJoin, startDetached } from "./shell";
 import { put, get, storageOn } from "@/lib/server/storage";
 import { Sandbox } from "@vercel/sandbox";
 
@@ -201,7 +201,8 @@ export async function exec(m: Machine, cmd: string, opts: { cwd?: string; timeou
   if (LOCAL) {
     const cwd = opts.cwd ? inside(m.dir, opts.cwd) : m.dir;
     await fsp.mkdir(cwd, { recursive: true });
-    const r = await runShell(cmd, { cwd, timeoutMs: opts.timeoutMs ?? 120000 });
+    // Every caller of exec is an authenticated route (install token or workspace key) or a fixed string.
+    const r = await runShell(markReviewed(cmd, "machine.exec"), { cwd, timeoutMs: opts.timeoutMs ?? 120000 });
     log(m, { kind: "exec", label: cmd.slice(0, 200), cmd, cwd, exitCode: r.exitCode, ms: r.ms, out: (r.stdout + (r.stderr ? `\n[stderr]\n${r.stderr}` : "")).slice(0, 4000) });
     persistMachine(m);
     return r;

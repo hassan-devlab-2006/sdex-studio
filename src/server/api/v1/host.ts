@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import os from "node:os";
-import { describeHost, runShell } from "@/lib/server/shell";
+import { describeHost, markReviewed, runShell } from "@/lib/server/shell";
 import { installToken } from "@/lib/server/install";
 import { CORS } from "@/lib/server/oauth";
 
@@ -33,7 +33,7 @@ export async function GET(req: Request) {
   const command = process.platform === "win32" ? "ver" : "uname -srm; hostname";
   const started = Date.now();
   try {
-    const r = await runShell(command, { cwd: os.homedir(), timeoutMs: 8000 });
+    const r = await runShell(markReviewed(command, "host.check: fixed string"), { cwd: os.homedir(), timeoutMs: 8000 });
     const output = (r.stdout || r.stderr || "").trim().split("\n").slice(0, 3).join(" · ").slice(0, 300);
     return NextResponse.json(
       { local, os: host.os, shell: host.shell, hostname, command, output, exitCode: r.exitCode, ms: Date.now() - started },
