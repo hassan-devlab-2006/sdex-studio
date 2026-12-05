@@ -6,6 +6,7 @@ const { app, BrowserWindow, ipcMain, shell } = require("electron");
 const path = require("node:path");
 const fs = require("node:fs/promises");
 const http = require("node:http");
+const fsSync = require("node:fs");
 const { spawn } = require("node:child_process");
 
 const isDev = !app.isPackaged;
@@ -14,6 +15,25 @@ const PORT = Number(process.env.FORGE_PORT || 4317);
 
 let win = null;
 let server = null;
+
+/**
+ * The window used to stay hidden until the editor server answered, so a server that never came up
+ * left an invisible running process with nothing on screen. The window now opens immediately and
+ * says what is happening, and the server's own output goes to a log we can read afterwards.
+ */
+const serverLog = () => path.join(app.getPath("userData"), "server.log");
+function logLine(text) {
+  try {
+    fsSync.mkdirSync(path.dirname(serverLog()), { recursive: true });
+    fsSync.appendFileSync(serverLog(), `[${new Date().toISOString()}] ${text}\n`);
+  } catch { /* a log that cannot be written must never stop the app */ }
+}
+
+function splashUrl(title, body) {
+  const safe = String(body).replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
+  const html = `<!doctype html><meta charset="utf-8"><title>SDEX Studio</title><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0B0B0D;color:#F4F4F7;font:13px/1.6 ui-sans-serif,system-ui,-apple-system,sans-serif"><div style="max-width:520px;padding:32px"><h1 style="font-size:15px;font-weight:600;margin:0 0 8px">${title}</h1><p style="margin:0;color:#8F8F9C;word-break:break-word">${safe}</p></div></body>`;
+  return `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
+}
 
 // Projects live where the person can find them: Documents\SDEX Projects. Settings and caches
 // belong in APPDATA, export staging in LOCALAPPDATA; neither is the project folder.
@@ -130,11 +150,18 @@ function waitForServer(url, timeoutMs = 30000) {
 
 async function startBundledServer() {
   const entry = path.join(process.resourcesPath, "app", "server.js");
+  logLine(`starting the editor server: ${entry}`);
+  if (!fsSync.existsSync(entry)) throw new Error(`the editor server is missing from the package at ${entry}`);
   server = spawn(process.execPath, [entry], {
     env: { ...process.env, PORT: String(PORT), HOSTNAME: "127.0.0.1", ELECTRON_RUN_AS_NODE: "1", NODE_ENV: "production" },
-    stdio: "ignore",
+    stdio: ["ignore", "pipe", "pipe"],
   });
-  await waitForServer(`http://127.0.0.1:${PORT}/`);
+  server.stdout.on("data", (chunk) => logLine(`server out: ${String(chunk).trimEnd()}`));
+  server.stderr.on("data", (chunk) => logLine(`server err: ${String(chunk).trimEnd()}`));
+  server.on("error", (error) => logLine(`server failed to spawn: ${error && error.message}`));
+  server.on("exit", (code, signal) => logLine(`server exited: code ${code} signal ${signal}`));
+  await waitForServer(`http://127.0.0.1:${PORT}/`, 90000);
+  logLine(`server answered on port ${PORT}`);
   return `http://127.0.0.1:${PORT}/`;
 }
 
@@ -164,8 +191,15 @@ async function createWindow() {
     return { action: "deny" };
   });
 
-  const url = isDev ? DEV_URL : await startBundledServer();
-  await win.loadURL(url);
+  await win.loadURL(splashUrl("Starting SDEX Studio", "The window is up. The editor server starts behind it."));
+  try {
+    const url = isDev ? DEV_URL : await startBundledServer();
+    await win.loadURL(url);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    logLine(`the editor did not start: ${message}`);
+    await win.loadURL(splashUrl("The editor did not start", `${message}. The log is at ${serverLog()}`));
+  }
 }
 
 ipcMain.handle("forge:window", (event, action) => {

@@ -118,12 +118,29 @@ jobs:
           if ((Get-Item $out).Length -lt 20000) { throw "the screenshot is too small to show a rendered window" }
           Get-Process -Id $proc.Id -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
+      # The window opens immediately now, so a screenshot alone no longer says why the editor did
+      # not load. The app writes the bundled server's own output to this log; take it with us.
+      - name: Collect the app's server log
+        if: always()
+        shell: pwsh
+        run: |
+          $src = Join-Path $env:APPDATA "SDEX Studio\server.log"
+          if (Test-Path -LiteralPath $src) {
+            Copy-Item -LiteralPath $src -Destination (Join-Path $PWD "server.log")
+            "server log:"
+            Get-Content -LiteralPath $src -Tail 60
+          } else {
+            "no server log at $src"
+          }
+
       - name: Upload the launch screenshot
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: windows-launch-screenshot
-          path: launch-window.png
+          path: |
+            launch-window.png
+            server.log
           if-no-files-found: warn
 
       - name: Release
