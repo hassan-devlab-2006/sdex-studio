@@ -18,6 +18,7 @@ import { memo, useRef } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { FONTS } from "@/lib/ast/fonts";
+import { normalizeLength } from "@/lib/editor/length";
 import { Icon } from "../Icon";
 
 export type Option = { value: string; label: string; icon?: string };
@@ -85,6 +86,9 @@ function LengthInput({
 }) {
   const { n, unit } = parseLength(value);
   const shown = n === null ? value : String(n);
+  // A typed number gets its unit before it reaches the document: "100" in Size is 100px, not an
+  // invalid declaration the browser drops.
+  const typed = (raw: string) => onChange(normalizeLength(raw, unit || defaultUnit));
   const commit = (next: number) => {
     let v = next;
     if (min !== undefined) v = Math.max(min, v);
@@ -99,7 +103,7 @@ function LengthInput({
         inputMode="decimal"
         value={shown}
         placeholder={placeholder}
-        onChange={(event) => onChange(event.target.value)}
+        onChange={(event) => typed(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === "ArrowUp" || event.key === "ArrowDown") {
             event.preventDefault();

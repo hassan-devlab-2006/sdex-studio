@@ -9,6 +9,7 @@ import { countNodes, findNode, moveNode, moveNodes } from "../src/lib/ast/ops";
 import { groupNodes, ungroupNode } from "../src/lib/ast/group";
 import { hashSecret, checkSecret } from "../src/lib/server/store";
 import { planSwap } from "../src/lib/ast/swap";
+import { normalizeLength } from "../src/lib/editor/length";
 import { RunLog, toParts, toThreadMessage, type RunEvent } from "../src/lib/agent/dispatcher";
 import { abandonedClones, classifyCloneFailure, looksLikeProject, packageManagerFor, reduce, type ImportState } from "../src/lib/import/state";
 import type { ForgeNode, ForgeProject } from "../src/lib/ast/types";
@@ -723,6 +724,24 @@ await t("adopting a palette is a no-op on the same palette, and leaves no trace 
   });
   assert.equal(countNodes(back), countNodes(piece), "a palette change never adds or drops nodes");
   assert.equal(themeOf(creamProject).accent, CREAM.accent);
+});
+
+await t("a length typed into the panel is written with its unit, so Size actually sizes the text", () => {
+  // "100" reached the document as the font-size "100", which is not a small font: it is an invalid
+  // declaration the browser drops, and the heading fell back to the inherited 16px.
+  assert.equal(normalizeLength("100"), "100px");
+  assert.equal(normalizeLength(" 24 "), "24px");
+  assert.equal(normalizeLength("1.5"), "1.5px");
+  assert.equal(normalizeLength("-4"), "-4px");
+  assert.equal(normalizeLength("50%"), "50%");
+  assert.equal(normalizeLength("1.5rem"), "1.5rem");
+  assert.equal(normalizeLength("auto"), "auto");
+  assert.equal(normalizeLength(""), "");
+  // A decimal still being typed keeps its dot, or typing "1.5" would become "15".
+  assert.equal(normalizeLength("1."), "1.");
+  // A unitless control (line height) gets no unit at all.
+  assert.equal(normalizeLength("1.5", ""), "1.5");
+  assert.equal(normalizeLength("1.", ""), "1.");
 });
 
 console.log(`\n${passed} checks passed`);
