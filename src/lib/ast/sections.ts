@@ -50,7 +50,8 @@ export type Copy = {
   heads?: Record<string, string>;
 };
 
-export type Ctx = { d: Design; brand: string; copy: Copy; images: string[]; nav: string[] };
+export type Ctx = { d: Design; brand: string; copy: Copy; photos: Photo[]; nav: string[] };
+export type Photo = { src: string; caption: string };
 
 let seq = 0;
 const id = (tag: string) => `sec_${tag}_${(seq += 1)}`;
@@ -152,15 +153,16 @@ export const SECTIONS = {
   },
 
   heroSplit(ctx: Ctx): ForgeNode {
-    const { d, copy, images } = ctx;
+    const { d, copy, photos } = ctx;
+    const media = photos[0] ? [picture(photos[0].src, d, "440px")] : [];
     return section(
       "Hero split",
       d,
       [
         wrap(d, [
           row(d, [
-            col(d, [eyebrow(copy.eyebrow, d), heading(copy.headline, d, "56px", "h1"), body(copy.sub, d, "18px"), row(d, [button(copy.cta, d), button(copy.cta2, d, "ghost")], "12px", "Actions")], "48%", "20px", "Hero copy"),
-            col(d, [picture(images[0], d, "440px")], "48%", "16px", "Hero media"),
+            col(d, [eyebrow(copy.eyebrow, d), heading(copy.headline, d, "56px", "h1"), body(copy.sub, d, "18px"), row(d, [button(copy.cta, d), button(copy.cta2, d, "ghost")], "12px", "Actions")], media.length ? "48%" : "100%", "20px", "Hero copy"),
+            ...(media.length ? [col(d, media, "48%", "16px", "Hero media")] : []),
           ], "4%"),
         ]),
       ],
@@ -170,14 +172,14 @@ export const SECTIONS = {
   },
 
   heroCentered(ctx: Ctx): ForgeNode {
-    const { d, copy, images } = ctx;
+    const { d, copy, photos } = ctx;
     return section(
       "Hero centered",
       d,
       [
         wrap(d, [
           col(d, [eyebrow(copy.eyebrow, d), heading(copy.headline, d, "60px", "h1"), body(copy.sub, d, "19px")], "760px", "20px", "Hero copy"),
-          picture(images[0], d, "420px"),
+          ...(photos[0] ? [picture(photos[0].src, d, "420px")] : []),
         ], "36px"),
       ],
       d.bg,
@@ -186,18 +188,18 @@ export const SECTIONS = {
   },
 
   heroBand(ctx: Ctx): ForgeNode {
-    const { d, copy, images } = ctx;
+    const { d, copy, photos } = ctx;
     return section(
       "Hero band",
       d,
       [
         wrap(d, [
           row(d, [
-            col(d, [eyebrow(copy.eyebrow, d), heading(copy.headline, d, "52px", "h1"), body(copy.sub, d, "18px"), row(d, [button(copy.cta, d)], "12px", "Actions")], "52%", "18px", "Hero copy"),
-            col(d, [picture(images[1] ?? images[0], d, "360px")], "44%", "16px", "Hero media"),
+            col(d, [eyebrow(copy.eyebrow, d), heading(copy.headline, d, "52px", "h1"), body(copy.sub, d, "18px"), row(d, [button(copy.cta, d)], "12px", "Actions")], photos[1] ? "52%" : "100%", "18px", "Hero copy"),
+            ...(photos[1] ? [col(d, [picture(photos[1].src, d, "360px")], "44%", "16px", "Hero media")] : []),
           ], "4%"),
+          ...(photos[2] ? [wrap(d, [picture(photos[2].src, d, "300px")])] : []),
         ]),
-        wrap(d, [picture(images[2] ?? images[0], d, "300px")]),
       ],
       d.alt,
       "72px",
@@ -249,17 +251,18 @@ export const SECTIONS = {
   },
 
   splits(ctx: Ctx): ForgeNode {
-    const { d, copy, images } = ctx;
-    const pair = (item: Item, src: string, flip: boolean) => {
-      const media = col(d, [picture(src, d, "340px")], "46%", "16px", "Media");
-      const text = col(d, [heading(item.title, d, "32px"), body(item.body, d), row(d, [button(copy.cta2, d, "ghost")], "12px", "Actions")], "46%", "16px", "Copy");
-      return row(d, flip ? [media, text] : [text, media], "8%", "Split");
+    const { d, copy, photos } = ctx;
+    const pair = (item: Item, src: string | undefined, flip: boolean) => {
+      const media = src ? [col(d, [picture(src, d, "340px")], "46%", "16px", "Media")] : [];
+      const text = col(d, [heading(item.title, d, "32px"), body(item.body, d), row(d, [button(copy.cta2, d, "ghost")], "12px", "Actions")], media.length ? "46%" : "100%", "16px", "Copy");
+      return row(d, flip && media.length ? [media[0], text] : [text, ...media], "8%", "Split");
     };
-    return section("Splits", d, [wrap(d, [pair(copy.items[1] ?? copy.items[0], images[3] ?? images[0], false), pair(copy.items[2] ?? copy.items[0], images[4] ?? images[0], true)], "72px")], d.alt);
+    return section("Splits", d, [wrap(d, [pair(copy.items[1] ?? copy.items[0], photos[1]?.src, false), pair(copy.items[2] ?? copy.items[0], photos[2]?.src, true)], "72px")], d.alt);
   },
 
   gallery(ctx: Ctx): ForgeNode {
-    const { d, copy, images } = ctx;
+    const { d, copy, photos } = ctx;
+    const tiles = photos.slice(0, 3);
     return section(
       "Gallery",
       d,
@@ -268,8 +271,8 @@ export const SECTIONS = {
           row(d, [col(d, [eyebrow(copy.eyebrow, d), heading(copy.heads?.gallery ?? "Selected work", d, "38px")], "70%", "12px", "Section head")], "0", "Head row"),
           row(
             d,
-            images.slice(1, 4).map((src, i) =>
-              col(d, [picture(src, d, "320px"), t(copy.items[i + 1]?.title ?? "", { fontFamily: d.body, fontSize: "15px", fontWeight: "600", color: d.text }), body(copy.items[i + 1]?.body ?? "", d, "14px")], "31%", "10px", "Tile"),
+            tiles.map((photo) =>
+              col(d, [picture(photo.src, d, "320px"), t(photo.caption, { fontFamily: d.body, fontSize: "15px", fontWeight: "600", color: d.text, lineHeight: "1.4" })], "31%", "10px", "Tile"),
             ),
             "3.5%",
           ),
@@ -380,7 +383,8 @@ export const SECTIONS = {
   },
 
   articles(ctx: Ctx): ForgeNode {
-    const { d, copy, images } = ctx;
+    const { d, copy, photos } = ctx;
+    const entries = (photos.slice(3).length ? photos.slice(3) : photos).slice(0, 3);
     return section(
       "Articles",
       d,
@@ -389,8 +393,8 @@ export const SECTIONS = {
           col(d, [eyebrow(copy.eyebrow, d), heading(copy.heads?.articles ?? "Latest", d, "38px")], "640px", "12px", "Section head"),
           row(
             d,
-            copy.items.slice(1, 4).map((item, i) =>
-              col(d, [picture(images[i + 3] ?? images[i + 1] ?? images[0], d, "220px"), t(item.title, { fontFamily: d.display, fontSize: "19px", fontWeight: "600", color: d.text, lineHeight: "1.3" }), body(item.body, d, "14px")], "31%", "12px", "Entry"),
+            entries.map((photo) =>
+              col(d, [picture(photo.src, d, "220px"), t(photo.caption, { fontFamily: d.display, fontSize: "19px", fontWeight: "600", color: d.text, lineHeight: "1.3" })], "31%", "12px", "Entry"),
             ),
             "3.5%",
           ),

@@ -89,6 +89,56 @@ const IMAGE_POOL: Record<Archetype, string[]> = {
   ],
 };
 
+/**
+ * Clean photography only: every frame below was looked at, and any picture with a visible logo,
+ * wordmark or product branding is not here. The caption is written from what is in the frame, so a
+ * caption can never sit under the wrong picture.
+ */
+const PHOTOS: Record<Archetype, { src: string; caption: string }[]> = {
+  restaurant: [
+    { src: "/brandimg/abou_el_sid/02-tehina.webp", caption: "Hummus with olive oil and paprika, bread from the oven" },
+    { src: "/brandimg/abou_el_sid/01-abou-el-sid-salad.webp", caption: "Tomato and herb salad, dressed at the pass" },
+    { src: "/brandimg/abou_el_sid/04-bessara.webp", caption: "Vine leaves stuffed with rice and herbs" },
+    { src: "/brandimg/zaatar_w_zeit/003.webp", caption: "Shakshuka, eggs baked in tomato and pepper" },
+    { src: "/brandimg/pho_cafe/01-pho-cafe-ph.webp", caption: "A bowl of broth, herbs and rice noodles" },
+    { src: "/brandimg/abou_el_sid/03-baba-ghanoug.webp", caption: "Baba ghanoush, aubergine smoked over the flame" },
+  ],
+  portfolio: [
+    { src: "/brandimg/pentagram/01-seeing-red-overdrawn-antalya.webp", caption: "Exhibition wall, two visitors reading the panels" },
+    { src: "/brandimg/ogilvy/01-quarter-half.webp", caption: "Editorial spread, two columns and a full-bleed image" },
+    { src: "/brandimg/ogilvy/04-caution-hot-collab.webp", caption: "Campaign poster, one object on a red field" },
+    { src: "/brandimg/criterion/barry-lyndon.webp", caption: "Film still, candlelight and a wide frame" },
+    { src: "/brandimg/criterion/lost-highway.webp", caption: "Film still, a hallway in low light" },
+    { src: "/brandimg/criterion/trainspotting.webp", caption: "Film still, two figures on a street" },
+  ],
+  shop: [
+    { src: "/brandimg/boohoo/dre01-v-neck-satin-maxi-slip-dress.webp", caption: "Satin slip dress, bias cut, in ochre" },
+    { src: "/brandimg/boohoo/dre02-lace-cape-detail-mini-dress.webp", caption: "Lace mini dress with a cape sleeve" },
+    { src: "/brandimg/boohoo/dre03-burnout-ruffle-strap-slip-dress.webp", caption: "Burnout slip dress with ruffle straps" },
+    { src: "/brandimg/boohoo/dre04-chiffon-godet-hem-mini-dress.webp", caption: "Chiffon dress with a godet hem" },
+  ],
+  travel: [
+    { src: "/brandimg/eurostar/amsterdam-2.webp", caption: "Canal houses at dusk, ten minutes from the door" },
+    { src: "/brandimg/eurostar/amsterdam-3.webp", caption: "The old harbour, walked in an afternoon" },
+    { src: "/brandimg/hostelworld/generator_amsterdam-1.webp", caption: "The street the house sits on" },
+    { src: "/brandimg/hostelworld/astor_victoria-1.webp", caption: "Bunk room, made up with linen and a reading light" },
+  ],
+  gym: [
+    { src: "/brandimg/puregym/01-strength.webp", caption: "The strength floor, before the evening session" },
+    { src: "/brandimg/orangetheory/02-strength.webp", caption: "Coached strength work, eight to a session" },
+    { src: "/brandimg/crunch/01-group-fitness-classes.webp", caption: "Group conditioning on the rowers" },
+    { src: "/brandimg/puregym/04-step.webp", caption: "Steps, bands and a coach watching form" },
+  ],
+  agency: [
+    { src: "/brandimg/ogilvy/01-quarter-half.webp", caption: "Editorial system for a quarterly" },
+    { src: "/brandimg/pentagram/01-seeing-red-overdrawn-antalya.webp", caption: "Exhibition graphics, installed" },
+    { src: "/brandimg/ogilvy/04-caution-hot-collab.webp", caption: "Campaign poster, one object on a red field" },
+    { src: "/brandimg/criterion/barry-lyndon.webp", caption: "Film still, used in a launch film" },
+  ],
+  docs: [],
+  product: [],
+};
+
 const PALETTES: Omit<Design, "display" | "body" | "radius" | "gap">[] = [
   { bg: "#fbf9f6", surface: "#ffffff", alt: "#f4efe8", text: "#1d1a17", muted: "#6b635b", border: "#e5ddd2", accent: "#b4441f", accentText: "#fffaf5", dark: false },
   { bg: "#0e0f12", surface: "#16181d", alt: "#1f2229", text: "#f4f5f7", muted: "#9aa0aa", border: "#2a2e36", accent: "#8b96ff", accentText: "#0b0c10", dark: true },
@@ -423,9 +473,11 @@ export function composeSite(input: SiteInput): { ast: ForgeNode; report: SiteRep
   const subject = input.description?.trim() || `${archetype} project`;
   const d = designFor(seed);
   const copy: Copy = { ...copyFor(archetype, brand, subject), heads: HEADS[archetype] };
-  const ctx: Ctx = { d, brand, copy, images: IMAGE_POOL[archetype], nav: copy.columns[0].links.concat(["Contact"]).slice(0, 4) };
+  const photos = PHOTOS[archetype];
+  const ctx: Ctx = { d, brand, copy, photos, nav: copy.columns[0].links.concat(["Contact"]).slice(0, 4) };
 
-  const children = COMPOSITION[archetype].map((name) => SECTIONS[name](ctx));
+  const ordered = COMPOSITION[archetype].filter((name) => photos.length > 0 || (name !== "gallery" && name !== "articles"));
+  const children = ordered.map((name) => SECTIONS[name](ctx));
   const ast: ForgeNode = {
     id: "page_root",
     type: "Page",

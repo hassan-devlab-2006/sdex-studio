@@ -56,7 +56,7 @@ for (const subject of SUBJECTS) {
 writeFileSync("/downloads/gen/report.json", JSON.stringify(rows, null, 1));
 console.log(JSON.stringify(rows.map(({ design, ...r }) => r), null, 1));
 if (rows.some((r) => r.h1InDom !== 1)) throw new Error("a build does not render exactly one h1");
-if (rows.some((r) => r.imageRefs < 3)) throw new Error("a build renders fewer than three images");
+if (rows.some((r) => !["docs", "product"].includes(r.archetype) && r.imageRefs < 3)) throw new Error("a build renders fewer than three images");
 if (rows.some((r) => r.repeated.length)) throw new Error("a build repeats a section type more than twice");
 if (rows.some((r) => r.worstOverlap > 0.2)) throw new Error("a build shares more than a fifth of its strings with one template");
 const designs = new Set(rows.map((r) => JSON.stringify(r.design)));
