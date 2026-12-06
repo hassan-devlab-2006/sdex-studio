@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { installSecretSync } from "./install";
-import { storageOn } from "./storage";
+import { storageOn, put } from "./storage";
 
 /** Stateless OAuth 2.1 helpers (authorization code + PKCE, DCR). Tokens are HMAC-signed JSON, nothing is stored. */
 const configured = process.env.OAUTH_SECRET ?? process.env.BLOB_READ_WRITE_TOKEN;
@@ -68,7 +68,7 @@ export async function consumeCodeOnce(code: string): Promise<boolean> {
   if (!BLOB_ON) return true;
   const marker = `oauth-used/${crypto.createHash("sha256").update(code).digest("hex").slice(0, 40)}`;
   try {
-    const { put } = await import("@vercel/blob");
+    // The storage interface, not the provider directly: a create-once write is a put with allowOverwrite false.
     await put(marker, "1", { access: "private", allowOverwrite: false, addRandomSuffix: false, contentType: "text/plain" });
     return true;
   } catch (e) {
