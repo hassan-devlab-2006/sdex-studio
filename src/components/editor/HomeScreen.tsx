@@ -292,7 +292,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
       )}
       <div key={tab} className="flex min-h-0 flex-1 flex-col">
         <div className="flex-none px-5 pt-5">
-          {tab === "project" && (
+          {tab === "project" && projects.length > 0 && (
             <div className="mb-4" data-testid="home-brand">
               <BrandCard height={250} />
               <p className="mx-auto mt-2.5 max-w-[340px] text-center text-[length:var(--text-sm)] leading-relaxed text-[color:var(--fg-3)]">Build web interfaces visually, drop in 3D characters, and export real React code. Everything stays on this machine: your projects, your files, your code.</p>
@@ -310,7 +310,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
           <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-6">
             {feed.length === 0 ? (
               q.trim() ? <p className="mt-24 text-center text-[length:var(--text-md)] text-[color:var(--fg-3)]">Nothing matches &ldquo;{q}&rdquo;. Try a different word.</p> : (
-                <div data-testid="empty-projects" className="mx-auto mt-16 max-w-[420px] rounded-[var(--radius-lg)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-8 py-10 text-center">
+                <div data-testid="empty-projects" className="mx-auto mt-2 max-w-[420px] rounded-[var(--radius-lg)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-8 py-10 text-center">
                   <span className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-3)]">
                     <Icon name="components" size={22} />
                   </span>
