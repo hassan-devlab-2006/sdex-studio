@@ -1,6 +1,7 @@
 import { renderHtml } from "@/lib/render-html";
 import { applyPlatform } from "@/lib/server/api";
 import { composeSite } from "@/lib/ast/compose-sections";
+import { put as blobPut, get as blobGet, list as blobList } from "@/lib/server/storage";
 import { listMembers, writeProject, createProject, createWorkspace, authorize, hydrate, getProject, addMember, trashProject, restoreProject, snapshot, newId, newKey, hashSecret, type ApiProject, flushProject } from "@/lib/server/store";
 import { accountOf, accountProjects, duplicateProject } from "@/lib/server/account";
 import { put } from "@/lib/server/storage";
@@ -76,6 +77,7 @@ const WS_TOOLS = [...REV_TOOLS];
  * belongs to and to nothing outside it.
  */
 const ACCOUNT_TOOLS = [
+  { name: "blob_report", description: "Diagnostic only: total storage size, the largest objects, and a write/read probe with the raw error text. Used to find out why storage stopped accepting writes.", inputSchema: { type: "object", properties: {} } },
   { name: "list_projects", description: "List every project in this account, newest first, with node counts. This connection reaches the whole account, like the owner, and nothing outside it. Then pass projectId and projectKey on later calls to work on one.", inputSchema: { type: "object", properties: {} } },
   { name: "list_trash", description: "List the projects in this account that were deleted and can be restored.", inputSchema: { type: "object", properties: {} } },
   { name: "delete_project", description: "Move a project to the trash, the editor's delete. Nothing is erased: restore_project brings it back.", inputSchema: { type: "object", properties: idProp, required: ["projectId"] } },
@@ -689,13 +691,57 @@ export async function POST(req: Request) {
       if (!wrote.ok) return rpc(msg.id, text(wrote.error ?? "the write was refused", true));
       return rpc(msg.id, text({ ok: true, rev: record.rev + 1, projectId: targetId ?? projects[projects.length - 1].id, nodes: countNodes(safe), note: "It lands in the person's editor within a few seconds." }));
     }
+    case "blob_report": {
+      const report: Record<string, unknown> = {};
+      const key = `diag/probe-${Date.now()}.json`;
+      try {
+        const r = await blobPut(key, JSON.stringify({ t: Date.now() }), { access: "private", allowOverwrite: true, addRandomSuffix: false, contentType: "application/json" });
+        report.put = { ok: true, url: (r as { url?: string }).url ?? null, pathname: (r as { pathname?: string }).pathname ?? null };
+      } catch (e) {
+        const err = e as { name?: string; message?: string; status?: number; statusCode?: number; code?: string; cause?: unknown };
+        report.put = { ok: false, name: err.name ?? null, message: err.message ?? String(e), status: err.status ?? err.statusCode ?? null, code: err.code ?? null, cause: err.cause ? String(err.cause) : null };
+      }
+      try {
+        const g = await blobGet(key, { access: "private", useCache: false });
+        report.get = { statusCode: g?.statusCode ?? null, hasStream: Boolean(g?.stream), blob: g?.blob ?? null };
+      } catch (e) {
+        const err = e as { name?: string; message?: string; status?: number };
+        report.get = { ok: false, name: err.name ?? null, message: err.message ?? String(e), status: err.status ?? null };
+      }
+      try {
+        const all: { pathname: string; size: number; uploadedAt?: string }[] = [];
+        let cursor: string | undefined;
+        for (let i = 0; i < 60; i++) {
+          const page = (await blobList({ cursor, prefix: "" })) as { blobs?: { pathname: string; size?: number; uploadedAt?: string }[]; hasMore?: boolean; cursor?: string };
+          for (const b of page.blobs ?? []) all.push({ pathname: b.pathname, size: b.size ?? 0, uploadedAt: b.uploadedAt });
+          if (!page.hasMore || !page.cursor) break;
+          cursor = page.cursor;
+        }
+        const byPrefix: Record<string, { count: number; bytes: number }> = {};
+        for (const b of all) {
+          const k = b.pathname.split("/")[0] || "(root)";
+          byPrefix[k] = byPrefix[k] ?? { count: 0, bytes: 0 };
+          byPrefix[k].count += 1;
+          byPrefix[k].bytes += b.size;
+        }
+        report.objects = all.length;
+        report.bytes = all.reduce((n, b) => n + b.size, 0);
+        report.mb = Number((report.bytes as number / (1024 * 1024)).toFixed(2));
+        report.byPrefix = byPrefix;
+        report.largest = all.sort((a, b) => b.size - a.size).slice(0, 20);
+        report.projects = all.filter((b) => b.pathname.startsWith("projects/")).map((b) => ({ path: b.pathname, bytes: b.size, uploadedAt: b.uploadedAt }));
+      } catch (e) {
+        report.list = { ok: false, message: (e as Error).message ?? String(e) };
+      }
+      return rpc(msg.id, text(report));
+    }
     case "import_repo": {
       if (agentLimited(clientFingerprint(req))) return deny(req, msg.id, 429, "too many requests, try later");
       const url = String(a.url ?? "").trim();
       if (!url) return rpc(msg.id, text("url required: a repository clone URL", true));
       const r = await importRepo(url, typeof a.branch === "string" && a.branch ? a.branch : undefined, p.id);
       if (!r.ok) return rpc(msg.id, text({ imported: false, failure: r.failure, message: r.message, retryable: r.retryable }, true));
-      return rpc(msg.id, text({ imported: true, name: r.name, dir: r.dir, fileCount: r.files.length, files: r.files.slice(0, 200), framework: r.framework, packageManager: r.packageManager, devCommand: r.devCommand, truncated: r.truncated, durable: r.durable ?? false, durableFiles: r.durableFiles ?? 0, how: "Read a file with import_read {dir, file}. This is the editor's Import dialog for a repository: the files land in this server, and nothing is written into a project until you build it." }));
+      return rpc(msg.id, text({ imported: true, name: r.name, dir: r.dir, fileCount: r.files.length, files: r.files.slice(0, 200), framework: r.framework, packageManager: r.packageManager, devCommand: r.devCommand, truncated: r.truncated, durable: r.durable ?? false, durableFiles: r.durableFiles ?? 0, durableError: r.durableError ?? null, how: "Read a file with import_read {dir, file}. This is the editor's Import dialog for a repository: the files land in this server, and nothing is written into a project until you build it." }));
     }
     case "import_read": {
       const read = await readImportedFileFrom(String(a.dir ?? ""), String(a.file ?? ""), p.id);

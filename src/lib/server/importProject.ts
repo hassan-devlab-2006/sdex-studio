@@ -41,6 +41,7 @@ export type ImportResult =
       /** True when the readable text of the clone was saved to durable storage and survives a cold start. */
       durable?: boolean;
       durableFiles?: number;
+      durableError?: string;
     }
   | { ok: false; failure: ImportFailure; message: string; retryable: boolean };
 
@@ -175,7 +176,7 @@ export async function importMeta(id: string): Promise<ImportMeta | null> {
  * would find nothing. Binary files, files over the read ceiling, anything on the deny list and anything past
  * the bundle budget are left out; the returned counts say what was kept.
  */
-export async function persistImport(id: string, dir: string, files: string[], owner: string): Promise<{ ok: boolean; kept: number; skipped: number }> {
+export async function persistImport(id: string, dir: string, files: string[], owner: string): Promise<{ ok: boolean; kept: number; skipped: number; error?: string }> {
   if (!IMPORT_ID.test(id) || !owner) return { ok: false, kept: 0, skipped: files.length };
   const bundle: Record<string, string> = {};
   let bytes = 0;
@@ -207,9 +208,9 @@ export async function persistImport(id: string, dir: string, files: string[], ow
     await put(bundleKey(id), JSON.stringify({ id, files: bundle }), { access: "private", allowOverwrite: true, addRandomSuffix: false, contentType: "application/json" });
     await put(metaKey(id), JSON.stringify(meta), { access: "private", allowOverwrite: true, addRandomSuffix: false, contentType: "application/json" });
     return { ok: true, kept: meta.kept, skipped };
-  } catch {
+  } catch (e) {
     await del(bundleKey(id)).catch(() => {});
-    return { ok: false, kept: 0, skipped: files.length };
+    return { ok: false, kept: 0, skipped: files.length, error: (e as Error)?.message ?? String(e) };
   }
 }
 
@@ -337,6 +338,7 @@ export async function importRepo(url: string, branch?: string, owner = process.p
     truncated: files.length >= MAX_FILES,
     durable: saved.ok,
     durableFiles: saved.kept,
+    durableError: saved.error,
   };
 }
 
