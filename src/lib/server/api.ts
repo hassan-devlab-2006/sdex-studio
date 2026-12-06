@@ -189,8 +189,8 @@ export function exportFiles(p: ApiProject) {
 
 import { restyleToBase, rethemeTo, roles } from "./restyle";
 import { buildPlatform, tintBlock, applyFont, applyRadius, FONT_SETS, PALETTES, type PlatformParams } from "@/lib/ast/platform-kit";
-/** Replace the project with a complete multi-screen platform built from the kit. */
-export function applyPlatform(p: ApiProject, raw: unknown): Result {
+/** Replace the project with a complete site. When the caller passes a prepared subject site, that is the page; otherwise the kit platform is built as before. */
+export function applyPlatform(p: ApiProject, raw: unknown, prepared?: { ast: ForgeNode } | null): Result {
   const a = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : undefined);
   const list = <T,>(v: unknown, f: (x: Record<string, unknown>) => T | null, n: number): T[] | undefined => Array.isArray(v) ? v.slice(0, n).map((x) => (x && typeof x === "object" ? f(x as Record<string, unknown>) : null)).filter((x): x is T => x !== null) : undefined;
@@ -221,7 +221,7 @@ export function applyPlatform(p: ApiProject, raw: unknown): Result {
     testimonials: list(a.testimonials, (x) => (str(x.name, 30) && str(x.role, 30) && str(x.quote, 140) ? { name: str(x.name, 30)!, role: str(x.role, 30)!, quote: str(x.quote, 140)! } : null), 3),
     plans: list(a.plans, (x) => (str(x.name, 20) && str(x.price, 12) ? { name: str(x.name, 20)!, price: str(x.price, 12)!, per: str(x.per, 30), features: Array.isArray(x.features) ? x.features.slice(0, 3).map((f) => String(f).slice(0, 40)) : [] } : null), 3),
   };
-  const built = buildPlatform(params);
+  const built = prepared ? prepared.ast : buildPlatform(params);
   const res = replaceAst(p, built);
   // Record the palette the platform was built with as the project's theme. Without this the built
   // styles carry hexes the theme does not know, so set_theme reported success and repainted nothing.
@@ -238,6 +238,22 @@ export function applyPlatform(p: ApiProject, raw: unknown): Result {
     writeProject(p.id, (x) => {
       const prev = { ...DEFAULT_THEME, ...(x.theme ?? {}) } as ForgeTheme;
       x.theme = { canvas: pal.bg, surface: pal.surface, surfaceAlt: pal.alt, border: pal.border, text: pal.text, muted: pal.muted, accent, accentText: pal.mode === "dark" ? "#0a0a0d" : "#ffffff", font: prev.font, radius: prev.radius } as unknown as Record<string, string>;
+    });
+  }
+  // A generated site carries its own colours, so the theme is read off the page it just painted.
+  // Without this the project theme keeps defaults and set_theme has nothing to repaint.
+  if (res.ok && !pal && prepared) {
+    const seen = collectColors(built, 32).map((c) => c.toUpperCase());
+    const neutral = (h: string) => {
+      const r = parseInt(h.slice(1, 3), 16);
+      const g = parseInt(h.slice(3, 5), 16);
+      const b = parseInt(h.slice(5, 7), 16);
+      return Math.max(r, g, b) - Math.min(r, g, b) < 18;
+    };
+    const accent = seen.find((c) => /^#[0-9A-F]{6}$/.test(c) && !neutral(c)) ?? "#5b5bd6";
+    writeProject(p.id, (x) => {
+      const prev = { ...DEFAULT_THEME, ...(x.theme ?? {}) } as ForgeTheme;
+      x.theme = { ...prev, accent, accentText: "#ffffff" } as unknown as Record<string, string>;
     });
   }
   return res;

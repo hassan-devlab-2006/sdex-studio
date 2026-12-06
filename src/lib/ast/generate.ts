@@ -357,18 +357,10 @@ function retargetImages(root: ForgeNode, images: string[]): number {
 function paintImages(root: ForgeNode, images: string[]): number {
   const cells = images.slice(0, 3).map((src, i) => ({
     id: nid("img"),
-    type: "Box",
+    type: "Image",
     name: `Photo ${i + 1}`,
-    props: {},
-    style: {
-      flex: "1",
-      height: "320px",
-      borderRadius: "14px",
-      backgroundImage: `url(${src})`,
-      backgroundSize: "cover",
-      backgroundPosition: "center",
-      backgroundRepeat: "no-repeat",
-    },
+    props: { src, alt: "" },
+    style: { flex: "1", width: "100%", height: "320px", objectFit: "cover", borderRadius: "14px" },
     children: [],
   }));
   const band: ForgeNode = {
@@ -384,15 +376,30 @@ function paintImages(root: ForgeNode, images: string[]): number {
   return cells.length;
 }
 
-/** Text nodes carrying a font size, largest first: catalogue templates style copy, they do not use headings. */
-function byFontSize(root: ForgeNode): { node: ForgeNode; size: number }[] {
+/** Walks only what the home view shows: a template's other screens ("done", "cart", "mobile") are
+ * not the page we are writing, and their copy must never be picked as the hero. */
+function walkVisible(node: ForgeNode, fn: (n: ForgeNode) => void) {
+  const view = String(node.props.view ?? "").trim();
+  if (view && !view.split("|").map((v) => v.trim()).includes("home")) return;
+  if (String(node.style.display ?? "") === "none") return;
+  fn(node);
+  for (const child of node.children) walkVisible(child, fn);
+}
+
+/** Visible Text nodes in document order, with their font size. */
+function visibleTexts(root: ForgeNode): { node: ForgeNode; size: number }[] {
   const out: { node: ForgeNode; size: number }[] = [];
-  walk(root, (node) => {
+  walkVisible(root, (node) => {
     if (node.type !== "Text") return;
     const size = parseFloat(String(node.style.fontSize ?? "0")) || 0;
     if (size > 0 && String(node.props.text ?? "").trim()) out.push({ node, size });
   });
-  return out.sort((a, b) => b.size - a.size);
+  return out;
+}
+
+/** Text nodes carrying a font size, largest first: catalogue templates style copy, they do not use headings. */
+function byFontSize(root: ForgeNode): { node: ForgeNode; size: number }[] {
+  return visibleTexts(root).sort((a, b) => b.size - a.size);
 }
 
 /** Promotes a styled Text into a real heading node so the page carries an h1 the browser can see. */
@@ -440,24 +447,41 @@ export async function generateSite(input: GenerateInput): Promise<{ ast: ForgeNo
   }
   if (!ast || !chosen) return null;
 
-  // Copy. Catalogue templates are interface screens: the biggest type on the page is the hero, the
-  // next sizes are section titles. The hero becomes the page's only h1.
-  const sized = byFontSize(ast);
+  // The template still carries the brand it was captured from ("Microsoft", "YO!", "Figma"). Scrub
+  // that name out of the copy first, or the page ships somebody else's product under our headline.
+  const sourceTokens = chosen.name
+    .replace(/\([^)]*\)/g, " ")
+    .split(/[^A-Za-z0-9&']+/)
+    .filter((w) => w.length > 2 && !/^(web|app|home|menu|site|page|the|and|new|conversation|dashboard)$/i.test(w));
+  if (sourceTokens.length) {
+    const rx = new RegExp(`\\b(${sourceTokens.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "gi");
+    walk(ast, (node) => {
+      for (const [k, v] of Object.entries(node.props)) {
+        if (typeof v === "string" && v.match(rx)) node.props[k] = v.replace(rx, brand);
+      }
+    });
+  }
+
+  // Copy. Catalogue templates are interface screens: the first large type the home view shows is the
+  // hero, the next sizes are section titles. The hero becomes the page's only h1.
+  const ordered = visibleTexts(ast);
   const headline = profile.headline(brand, subject);
-  const hero = sized[0]?.node;
-  const heroSize = sized[0]?.size ?? 0;
+  const heroEntry = ordered.find((t) => t.size >= 26 && String(t.node.props.text ?? "").length >= 8) ?? byFontSize(ast)[0];
+  const hero = heroEntry?.node;
+  const heroIndex = hero ? ordered.findIndex((t) => t.node === hero) : -1;
   if (hero) toHeading(hero, "h1", headline);
 
+  const after = heroIndex >= 0 ? ordered.slice(heroIndex + 1) : ordered;
   let subSet = false;
-  for (const { node, size } of sized.slice(1)) {
+  for (const { node, size } of after) {
     if (subSet) break;
-    if (size > heroSize * 0.5 || String(node.props.text ?? "").length < 20) continue;
+    if (size < 13 || size > 24 || String(node.props.text ?? "").length < 40) continue;
     setText(node, profile.sub(brand, subject));
     subSet = true;
   }
 
   // Section titles: the mid-size copy between the hero and body text.
-  const sectionNodes = sized.filter(({ node, size }) => node !== hero && size >= 24 && size <= 40).map(({ node }) => node);
+  const sectionNodes = after.filter(({ node, size }) => node !== hero && size >= 24 && size <= 44).map(({ node }) => node);
   sectionNodes.slice(0, profile.sections.length).forEach((node, i) => {
     node.props.level = "h2";
     setText(node, profile.sections[i]);
@@ -471,10 +495,12 @@ export async function generateSite(input: GenerateInput): Promise<{ ast: ForgeNo
     if (first) {
       setText(first, brand);
       brandSet = true;
+      // The rest of the nav is the captured site's own menu ("Features", "Plans and Pricing").
+      const labels = node.children.filter((c) => c.type === "Text" && String(c.props.text ?? "").trim().length > 0);
+      labels.slice(1, 1 + profile.nav.length).forEach((c, i) => setText(c, profile.nav[i]));
     }
   });
-  let ctaSet = false;
-  walk(ast, (node) => {
+  let ctaSet = false;  walk(ast, (node) => {
     if (ctaSet || node.type !== "Box") return;
     const hasFill = Boolean(node.style.backgroundColor) && Boolean(node.style.borderRadius);
     if (!hasFill) return;
@@ -521,4 +547,14 @@ export async function generateSite(input: GenerateInput): Promise<{ ast: ForgeNo
     dropped,
   };
   return { ast, report };
+}
+
+export type PreparedSite = { ast: ForgeNode; report: GenerateReport };
+
+/**
+ * Loads and shapes the site before the caller replaces the project, so the write path itself stays
+ * synchronous: the template loader is the only async part and it is done by the time this resolves.
+ */
+export async function prepareSite(input: GenerateInput): Promise<PreparedSite | null> {
+  return generateSite(input);
 }
