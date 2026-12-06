@@ -1,6 +1,6 @@
 "use client";
 
-import type { SwapReport } from "@/lib/ast/swap";
+import { migrationSentence, plural, type MigrationMode, type MigrationSide } from "@/lib/editor/migration";
 
 /**
  * The migration report: what a cross-project swap will do, shown before anything is saved.
@@ -9,9 +9,7 @@ import type { SwapReport } from "@/lib/ast/swap";
  * carries, what the migration changes to fit its new home, and what cannot come across. The change
  * is only written when the person confirms; cancelling leaves both projects exactly as they were.
  */
-export type MigrationSide = { project: string; part: string; report: SwapReport };
-
-const plural = (n: number, one: string, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+export type { MigrationSide };
 
 export function MigrationReport({
   a,
@@ -22,18 +20,13 @@ export function MigrationReport({
 }: {
   a: MigrationSide;
   b?: MigrationSide;
-  mode?: "swap" | "move" | "copy";
+  mode?: MigrationMode;
   onApply: () => void;
   onCancel: () => void;
 }) {
   // "2 blocks" is plural, so the sentence has to agree with what is actually travelling.
   const many = /^\d+ blocks$/.test(a.part);
-  const sentence =
-    mode === "swap" && b
-      ? `${a.part} in ${a.project} changes places with ${b.part} in ${b.project}.`
-      : mode === "copy"
-        ? `${a.part} ${many ? "are copied" : "is copied"} into ${a.project}. ${many ? "The originals stay" : "The original stays"} where ${many ? "they are" : "it is"}.`
-        : `${a.part} ${many ? "move" : "moves"} into ${a.project}.`;
+  const sentence = migrationSentence(a, b, mode);
   const sides = b ? [a, b] : [a];
   const totalMissing = sides.reduce((n, s) => n + s.report.cannotCarry.length, 0);
   const totalChanges = sides.reduce((n, s) => n + s.report.tokens.matched.length + s.report.fonts.length, 0);

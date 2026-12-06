@@ -36,7 +36,8 @@ import { FORGE_BUILD } from "@/lib/build";
 import { DEFAULT_THEME, adoptPart, retokenProject, themeOf, type ForgeTheme } from "@/lib/ast/theme";
 import { editSelection } from "@/lib/editor/mutations";
 import { carriedLine, combineReports, planSwap, swapInTree, reportLine, type SwapReport } from "@/lib/ast/swap";
-import { MigrationReport, type MigrationSide } from "./MigrationReport";
+import { MigrationReport } from "./MigrationReport";
+import type { MigrationSide } from "@/lib/editor/migration";
 import { ControlsPanel } from "./ControlsPanel";
 import { AgentChat } from "./AgentChat";
 import { useCrew } from "./AgentCrew";
@@ -856,7 +857,7 @@ export default function Editor() {
         if (crossProject && plans.length) {
           setPendingMigration({
             mode: copying ? "copy" : "move",
-            sides: [{ project: targetProject.name, part: `${inserted.length} blocks`, report: combineReports(plans) }],
+            sides: [{ project: targetProject.name, from: donor.name, part: `${inserted.length} blocks`, report: combineReports(plans) }],
             apply: write,
           });
           return;
@@ -897,9 +898,11 @@ export default function Editor() {
         dragStore.end();
         setPendingMigration({
           mode: "swap",
+          // Each side names the project the part is in now and the one it lands in: the sentence at
+          // the top reads both, and naming a part with its destination says the opposite.
           sides: [
-            { project: targetProject.name, part: sn.name, report: intoTarget.report },
-            { project: sp.name, part: targetNode.name, report: intoSource.report },
+            { project: targetProject.name, from: sp.name, part: sn.name, report: intoTarget.report },
+            { project: sp.name, from: targetProject.name, part: targetNode.name, report: intoSource.report },
           ],
           apply: () => {
             const next = projects.map((project) =>
@@ -1005,7 +1008,7 @@ export default function Editor() {
     if (carryReport && !sameProject && !presetId) {
       setPendingMigration({
         mode: moving ? "move" : "copy",
-        sides: [{ project: targetProject.name, part: inserted.name, report: carryReport }],
+        sides: [{ project: targetProject.name, from: (projects.find((p) => p.id === source?.projectId) ?? targetProject).name, part: inserted.name, report: carryReport }],
         apply: write,
       });
       return;

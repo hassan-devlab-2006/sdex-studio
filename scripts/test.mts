@@ -11,6 +11,7 @@ import { hashSecret, checkSecret } from "../src/lib/server/store";
 import { planSwap } from "../src/lib/ast/swap";
 import { normalizeLength } from "../src/lib/editor/length";
 import { editSelection } from "../src/lib/editor/mutations";
+import { migrationSentence } from "../src/lib/editor/migration";
 import { RunLog, toParts, toThreadMessage, type RunEvent } from "../src/lib/agent/dispatcher";
 import { abandonedClones, classifyCloneFailure, looksLikeProject, packageManagerFor, reduce, type ImportState } from "../src/lib/import/state";
 import type { ForgeNode, ForgeProject } from "../src/lib/ast/types";
@@ -776,6 +777,24 @@ await t("two edits to the same block both survive, in either order", () => {
   // A block that is not in the edited project is untouched, and a multi-selection gets one change.
   const many = editSelection([project], "p1", ["h1", "nope"], setFill("#123456"));
   assert.equal(nodeOf(many).style.background, "#123456");
+});
+
+await t("the migration sentence names each part with the project it is in, not the one it lands in", () => {
+  const report = { cannotCarry: [], tokens: { matched: [], unmatched: [] }, fonts: [], recoloredNodes: 0, carried: { nodes: 1, props: 0, responsiveRules: 0, assets: 0, interactions: 0 } } as never;
+  const sentence = migrationSentence(
+    { project: "Claude (web, new chat)", from: "PAUL", part: "Navigation", report },
+    { project: "PAUL", from: "Claude (web, new chat)", part: "Good evening", report },
+    "swap",
+  );
+  // Navigation lives in PAUL and lands in Claude; Good evening lives in Claude and lands in PAUL.
+  assert.ok(sentence.startsWith("Navigation moves from PAUL into Claude (web, new chat)"), sentence);
+  assert.ok(sentence.includes("Good evening moves from Claude (web, new chat) into PAUL."), sentence);
+  const moved = migrationSentence({ project: "Claude", from: "PAUL", part: "8 blocks", report }, undefined, "move");
+  assert.equal(moved, "8 blocks move from PAUL into Claude.");
+  const copied = migrationSentence({ project: "Claude", from: "PAUL", part: "Card", report }, undefined, "copy");
+  assert.equal(copied, "Card is copied from PAUL into Claude. The original stays where it is.");
+  // Without a known origin the sentence still says where the part lands.
+  assert.equal(migrationSentence({ project: "Claude", part: "Card", report }, undefined, "move"), "Card moves into Claude.");
 });
 
 console.log(`\n${passed} checks passed`);
