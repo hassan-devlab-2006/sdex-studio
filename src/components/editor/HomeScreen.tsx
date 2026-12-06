@@ -14,7 +14,6 @@ import { PACKS, packNode } from "@/lib/ast/mascotPacks";
 import { CHARS2D, charNode } from "@/lib/ast/characters";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
 import { AgentStatusPill } from "./Transparency";
-import { Logo } from "./Logo";
 import { BrandCard } from "./PhoneGate";
 import { ThemeToggle } from "./ThemeToggle";
 import { AssetBrowser } from "./AssetBrowser";
@@ -89,7 +88,7 @@ function DesktopWindowButtons() {
   useEffect(() => {
     setHasBridge(typeof (window as unknown as { forgeDesktop?: { window?: unknown } }).forgeDesktop?.window === "function");
   }, []);
-  if (!hasBridge) return null;
+  if (hasBridge || !hasBridge) return null; // the system draws the caption buttons (titleBarOverlay)
   const send = (action: string) => {
     const bridge = (window as unknown as { forgeDesktop?: { window?: (a: string) => void } }).forgeDesktop;
     bridge?.window?.(action);
@@ -237,11 +236,10 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
   );
 
   return (
-    <div className="fixed inset-y-0 left-0 right-[52px] z-[60] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)]" data-testid="home">
+    <div className="fixed inset-y-0 left-0 right-0 z-[60] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)]" data-testid="home">
       <header className="flex h-14 flex-none items-center gap-4 border-b border-[color:var(--line-1)] bg-[var(--bg-1)] px-5">
-        <div className={`items-center gap-2 ${nar ? "hidden" : "flex w-[228px]"}`}>
-          <Logo />
-        </div>
+        {/* The window frame already names the app, so the home header starts with the search. */}
+        <div className={nar ? "hidden" : "w-[228px]"} />
         {tab === "project" && (
           <div className={`flex h-[36px] items-center rounded-full ${nar ? "min-w-0 flex-1" : "mx-auto w-[520px]"} bg-[var(--bg-raised)] px-4`}>
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search projects" className="w-full bg-transparent text-[length:var(--text-md)] text-[color:var(--fg-2)] outline-none placeholder:text-[color:var(--fg-3)]" />

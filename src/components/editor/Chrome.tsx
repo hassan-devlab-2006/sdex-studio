@@ -1,5 +1,6 @@
 "use client";
 
+import { Slot } from "../shell/Slot";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
@@ -23,7 +24,9 @@ export function TopBar({
   agentOpen,
   onImport,
   userName,
+  home,
 }: {
+  home?: boolean;
   onImport?: () => void;
   userName?: string;
   onAgent?: () => void;
@@ -39,25 +42,11 @@ export function TopBar({
   onExport: () => void;
   onGuide?: () => void;
 }) {
-  /**
-   * A packaged window has real window controls and a browser tab does not, so the tooltip says which
-   * this is. Read after mount: branching on `typeof window` during render made the server and client
-   * disagree about these titles, which is a hydration error and shows up as a red badge.
-   */
-  const [hasWindowBridge, setHasWindowBridge] = useState(false);
-  useEffect(() => {
-    setHasWindowBridge(typeof (window as unknown as { forgeDesktop?: { window?: unknown } }).forgeDesktop?.window === "function");
-  }, []);
-  return (
-    <header
-      className="flex flex-none items-center gap-3 border-b border-[color:var(--border)] bg-[var(--bg-app)] px-3"
-      style={{ height: "var(--h-header)" }}
-    >
-      {/* One title bar. The product name appears once, in the wordmark. */}
-      <button type="button" onClick={onHome} title="SDEX Studio" aria-label="SDEX Studio home" className="flex items-center gap-2 text-left">
-        <Logo />
-      </button>
-      <span className="h-[14px] w-px bg-[var(--line-2)]" />
+  const inner = (
+    <div className="flex min-w-0 flex-1 items-center gap-2" style={{ WebkitAppRegion: "no-drag" } as React.CSSProperties}>
+    
+      <button type="button" onClick={onHome} title="Home: all projects and templates" aria-label="Home" data-testid="title-home" className="flex h-[24px] items-center rounded-[var(--radius-sm)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-hover)]">Home</button>
+      <span className="text-[color:var(--fg-4)]">/</span>
       <span className="truncate text-[length:var(--text-md)] text-[color:var(--fg-3)]" data-testid="title-project">{projectName}</span>
       {onImport && (
         <Tooltip label="Bring in a folder or a repository">
@@ -73,7 +62,7 @@ export function TopBar({
       )}
       <div className="ml-auto flex items-center gap-2">
         {onGuide && !compact && (
-          <Tooltip label="Guide"><button type="button" onClick={onGuide} data-testid="guide-btn" aria-label="Guide" className="flex h-[36px] w-[36px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-hover)] hover:text-[color:var(--fg-1)]"><Icon name="help" size={16} /></button></Tooltip>
+          <Tooltip label="Guide"><button type="button" onClick={onGuide} data-testid="guide-btn" aria-label="Guide" className="flex h-[24px] w-[28px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-hover)] hover:text-[color:var(--fg-1)]"><Icon name="help" size={16} /></button></Tooltip>
         )}
         {!compact && <ThemeToggle />}
         {!compact && <div className="h-[16px] w-px bg-[var(--line-2)]" />}
@@ -90,6 +79,7 @@ export function TopBar({
               {onSettings && <MenuItem onSelect={onSettings}>Settings</MenuItem>}
               {onPricing && <MenuItem onSelect={onPricing}>Plans</MenuItem>}
               {onGuide && <MenuItem onSelect={onGuide}>Guide</MenuItem>}
+              <MenuItem onSelect={() => window.dispatchEvent(new CustomEvent("sdex-open-menu", { detail: "trash" }))}>Trash</MenuItem>
               <MenuSeparator />
               <MenuItem onSelect={() => { (document.querySelector('[data-testid="theme-toggle"]') as HTMLButtonElement | null)?.click(); }}>Switch light / dark</MenuItem>
               <MenuItem onSelect={onExport}>Export project</MenuItem>
@@ -104,7 +94,7 @@ export function TopBar({
             onClick={onAgent}
             aria-pressed={agentOpen}
             title={agentOpen ? "Close the agent pane" : "Open the agent pane: ask for a change in words"}
-            className={`flex h-[36px] items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 text-[length:var(--text-md)] font-medium ${agentOpen ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-0)]" : "border-[color:var(--border)] bg-[var(--bg-raised)] text-[color:var(--text-primary)] hover:bg-[var(--bg-hover)]"}`}
+            className={`flex h-[24px] items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 text-[length:var(--text-md)] font-medium ${agentOpen ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-0)]" : "border-[color:var(--border)] bg-[var(--bg-raised)] text-[color:var(--text-primary)] hover:bg-[var(--bg-hover)]"}`}
           >
             <Icon name="agents" size={14} />
             Agent
@@ -112,31 +102,17 @@ export function TopBar({
         )}
         <button
           onClick={onExport}
-          className="flex h-[36px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--border)] bg-[var(--bg-raised)] px-3 text-[length:var(--text-md)] font-medium text-[color:var(--text-primary)] hover:bg-[var(--bg-hover)]"
+          className="flex h-[24px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--border)] bg-[var(--bg-raised)] px-3 text-[length:var(--text-md)] font-medium text-[color:var(--text-primary)] hover:bg-[var(--bg-hover)]"
         >Export</button>
-        <div className="ml-1 flex items-center gap-1">
-          {/* Only a packaged window has a window to control. In a browser these three did nothing. */}
-          {hasWindowBridge && [["minimize", "Minimize"], ["maximize", "Maximize"], ["close", "Close"]].map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              data-testid={`win-${id}`}
-              aria-label={label}
-              title={label}
-              onClick={() => {
-                const bridge = (window as unknown as { forgeDesktop?: { window?: (a: string) => void } }).forgeDesktop;
-                if (bridge?.window) bridge.window(id);
-              }}
-              className={`flex h-[36px] w-[36px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] ${id === "close" ? "hover:bg-[var(--danger)] hover:text-white" : "hover:bg-[var(--bg-hover)] hover:text-[color:var(--fg-1)]"}`}
-            >
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
-                {id === "minimize" ? <path d="M2 5h6" /> : id === "maximize" ? <rect x="2" y="2" width="6" height="6" rx="1" /> : <path d="M2.5 2.5l5 5M7.5 2.5l-5 5" />}
-              </svg>
-            </button>
-          ))}
-        </div>
       </div>
-    </header>
+    </div>
+  );
+  // On the home screen there is no project, so the title bar shows only the app mark and menus.
+  if (home) return null;
+  return (
+    <Slot id="frame-title" fallback={(k) => <header className="flex flex-none items-center gap-3 border-b border-[color:var(--border)] bg-[var(--bg-app)] px-3" style={{ height: "var(--h-header)" }}>{k}</header>}>
+      {inner}
+    </Slot>
   );
 }
 
@@ -252,7 +228,8 @@ export function BottomBar({
   onVersions: () => void;
 }) {
   return (
-    <footer className="flex h-11 flex-none items-center gap-3 border-t border-[color:var(--line-2)] bg-[var(--bg-1)] px-3">
+    <Slot id="frame-status" fallback={(k) => <footer className="flex h-11 flex-none items-center gap-3 border-t border-[color:var(--line-2)] bg-[var(--bg-1)] px-3">{k}</footer>}>
+    <div className="flex min-w-0 flex-1 items-center gap-3">
       {/* Status bar: what state this document is in, always visible, never a guess. */}
       <span
         className={`flex items-center gap-1.5 text-[length:var(--text-sm)] ${saveState === "failed" ? "text-[color:var(--danger)]" : "text-[color:var(--fg-3)]"}`}
@@ -355,6 +332,7 @@ export function BottomBar({
           {saveState === "saving" ? "Saving..." : saveState === "failed" ? "Retry save" : dirty ? "Save changes" : "Saved"}
         </button>
       </div>
-    </footer>
+    </div>
+    </Slot>
   );
 }

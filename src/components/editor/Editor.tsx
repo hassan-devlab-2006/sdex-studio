@@ -237,7 +237,7 @@ export default function Editor() {
       const r = Number(window.localStorage.getItem("sdex.right.w"));
       if (l >= 220 && l <= 520) setLeftW(l);
       // The properties column stays the narrower of the two side panels: a stored wider value is clamped.
-      if (r >= 260) setRightW(Math.min(340, Math.max(260, r)));
+      if (r >= 260) setRightW(Math.min(520, Math.max(260, r)));
     } catch { /* ignore */ }
   }, []);
   const resizePanel = (side: "left" | "right") => (event: React.PointerEvent) => {
@@ -247,7 +247,7 @@ export default function Editor() {
     let latest = startW;
     const move = (ev: PointerEvent) => {
       const delta = side === "left" ? ev.clientX - startX : startX - ev.clientX;
-      latest = Math.round(Math.min(side === "left" ? 520 : 340, Math.max(side === "left" ? 220 : 260, startW + delta)));
+      latest = Math.round(Math.min(520, Math.max(side === "left" ? 220 : 260, startW + delta)));
       if (side === "left") setLeftW(latest); else setRightW(latest);
     };
     const up = () => {
@@ -1511,8 +1511,8 @@ export default function Editor() {
   return (
     <TooltipProvider>
       <EditorApiProvider api={api}>
-    <div className={`flex h-screen flex-col overflow-x-clip bg-[var(--bg-0)] text-[color:var(--fg-1)] ${mobile ? "" : "pr-[52px]"}`}>
-      <TopBar compact={mobile} projectName={activeProject.name} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} onAgent={home ? undefined : () => setChatOpen((v) => !v)} agentOpen={chatOpen} onImport={() => setImportOpen(true)} userName={userName} />
+    <div className={`flex h-full flex-col overflow-x-clip bg-[var(--bg-0)] text-[color:var(--fg-1)] `}>
+      <TopBar home={home} compact={mobile} projectName={activeProject.name} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} onAgent={home ? undefined : () => setChatOpen((v) => !v)} agentOpen={chatOpen} onImport={() => setImportOpen(true)} userName={userName} />
       {home && <HomeScreen onDeleteMany={deleteProjects} key={homeTab} initialTab={homeTab} projects={visibleProjects} onOpen={(id) => { openProject(id); setSelection(null); setHome(false); }} onStart={startWith} onGuide={() => setGuideOpen(true)} onPricing={() => setPricingOpen(true)} onAdopt={adoptProject} />}
       {home && pickFor && (
         <div data-testid="pick-banner" dir="rtl" className="fixed inset-x-0 bottom-4 z-[65] mx-auto flex w-max max-w-[94vw] items-center gap-3 rounded-full border border-[color:var(--line-2)] bg-[var(--bg-3)] px-4 py-2 text-[length:var(--text-md)] text-[color:var(--fg-1)] shadow-[0_18px_50px_rgba(0,0,0,0.7)]">
@@ -1831,7 +1831,7 @@ export default function Editor() {
       )}
       {mobile ? (
         <MobileBar sheet={sheet} onSheet={(v) => setSheet(v)} saveState={saveState} dirty={dirty} onSave={saveProject} onPreview={() => setPreviewOpen(true)} onHome={() => requestHome("project")} />
-      ) : (
+      ) : home ? null : (
       <BottomBar
         device={device}
         onDeviceChange={setDevice}

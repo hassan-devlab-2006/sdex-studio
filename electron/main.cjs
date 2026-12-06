@@ -415,6 +415,8 @@ async function createWindow() {
     // The app draws its own title bar, menu bar and window buttons.
     frame: false,
     titleBarStyle: "hidden",
+    // Real Windows caption buttons, drawn by the system over the app's own 32px title bar.
+    titleBarOverlay: { color: "#101216", symbolColor: "#a0a8b5", height: 32 },
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
       contextIsolation: true,

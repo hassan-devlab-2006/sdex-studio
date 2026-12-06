@@ -78,7 +78,7 @@ export function PricingScreen({ onClose }: { onClose: () => void }) {
     else onClose();
   };
   return (
-    <div ref={ref} tabIndex={-1} role="dialog" aria-label="Pricing" data-testid="pricing" className="fixed inset-y-0 left-[var(--rail-w)] right-[52px] z-[130] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)] outline-none">
+    <div ref={ref} tabIndex={-1} role="dialog" aria-label="Pricing" data-testid="pricing" className="fixed inset-y-0 left-[var(--rail-w)] right-0 z-[130] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)] outline-none">
       <header className="flex h-14 flex-none items-center justify-between border-b border-[color:var(--line-1)] bg-[var(--bg-1)] px-5">
         <div className="flex items-center gap-2"><Logo /></div>
         <div className="flex items-center gap-2">
