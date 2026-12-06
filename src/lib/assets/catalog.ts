@@ -67,8 +67,8 @@ export function searchAssets(items: AssetItem[], query: string, kind?: AssetKind
 }
 
 /** Every template, as an item. The one place the template list becomes browsable items. */
-export function templateItems(pick?: (item: AssetItem) => void): AssetItem[] {
-  return TEMPLATE_CATALOG.map((t) => ({
+export function templateItems(pick?: (item: AssetItem) => void, list: { id: string; name: string; category: string; categoryLabel: string }[] = TEMPLATE_CATALOG): AssetItem[] {
+  return list.map((t) => ({
     id: `tpl:${t.id}`,
     kind: "template" as const,
     title: t.name,

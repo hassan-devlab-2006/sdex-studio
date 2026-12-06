@@ -3,16 +3,21 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import { Unzip, UnzipInflate } from "fflate";
+import { ZipFile } from "./zipread";
 import { dataRoot } from "./dataDir";
 
 /**
  * The template pack: the catalogue and its images, fetched on demand instead of shipped.
  *
  * The app carries the parts library and nothing heavy. The first time someone asks for templates,
- * this downloads the pack from the public release, part by part, and unpacks it into the app's own
- * storage. Parts are kept as they arrive, so a dropped line costs one part rather than the whole
- * download, and the joined zip is checked against the manifest's sha256 before anything is unpacked.
+ * this downloads the pack from the public release, part by part, and joins it into one zip. Parts are
+ * kept as they arrive, so a dropped line costs one part rather than the whole download, and the joined
+ * zip is checked against the manifest's sha256 before anything is read out of it.
+ *
+ * The pack is never extracted. Six thousand entries take minutes to write and a person watching a
+ * button is not going to wait for it: the zip stays on disk and an entry is read when something asks
+ * for it, one small read and an inflate, cached after the first time. That is what makes the install
+ * finish when the bytes have arrived rather than when the disk has caught up.
  *
  * Release: https://github.com/hassan-devlab-2006/sdex-studio/releases/tag/templates-v1
  * Built by scripts/build-pack.mts.
@@ -31,6 +36,8 @@ export type PackManifest = {
   parts: { name: string; bytes: number; sha256: string }[];
 };
 
+export type PackPhase = "idle" | "manifest" | "parts" | "joining" | "verifying" | "done" | "failed";
+
 export type PackStatus = {
   installed: boolean;
   version: number | null;
@@ -38,7 +45,7 @@ export type PackStatus = {
   images: number;
   bytes: number;
   running: boolean;
-  phase: "idle" | "manifest" | "parts" | "joining" | "unpacking" | "done" | "failed";
+  phase: PackPhase;
   part: number;
   parts: number;
   bytesDone: number;
@@ -48,9 +55,9 @@ export type PackStatus = {
 
 const root = () => path.join(dataRoot(), "pack");
 const partsDir = () => path.join(root(), "parts");
+const zipFile = () => path.join(root(), "pack.zip");
 const indexFile = () => path.join(root(), "index.json");
-const templatesDir = () => path.join(root(), "templates");
-const imagesDir = () => path.join(root(), "images");
+const cacheDir = () => path.join(root(), "cache");
 
 const state: PackStatus = {
   installed: false,
@@ -85,7 +92,7 @@ export function packStatus(): PackStatus {
 
 export type PackIndex = {
   version: number;
-  built: string;
+  built?: string;
   templates: { id: string; name: string; category: string; categoryLabel: string; archetype: string; file: string; bytes: number }[];
   images?: number;
   bytes?: number;
@@ -99,12 +106,54 @@ export function readIndex(): PackIndex | null {
   }
 }
 
+let open: ZipFile | null = null;
+
+/** The pack zip, opened once and kept: the central directory is 6,000 entries and never changes. */
+function zip(): ZipFile | null {
+  if (open) return open;
+  if (!fs.existsSync(zipFile())) return null;
+  try {
+    open = ZipFile.open(zipFile());
+    return open;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * One entry on disk, so the second request for a photo costs a file read.
+ *
+ * Everything in the pack is small: a template's AST, a photo. The cache is the app's own copy of the
+ * entries that have actually been looked at, which is a few megabytes after a working day.
+ */
+function materialize(entryName: string): string | null {
+  const archive = zip();
+  if (!archive) return null;
+  const entry = archive.entry(entryName);
+  if (!entry || entry.size === 0) return null;
+  const target = path.join(cacheDir(), entryName);
+  try {
+    if (fs.existsSync(target) && fs.statSync(target).size === entry.size) return target;
+  } catch {
+    /* a half-written cache file is no worse than none */
+  }
+  try {
+    const bytes = archive.read(entryName);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    const temp = `${target}.${process.pid}.tmp`;
+    fs.writeFileSync(temp, bytes);
+    fs.renameSync(temp, target);
+    return target;
+  } catch {
+    return null;
+  }
+}
+
 export function packTemplateFile(id: string): string | null {
   const index = readIndex();
   const entry = index?.templates.find((t) => t.id === id);
   if (!entry) return null;
-  const file = path.join(root(), entry.file);
-  return fs.existsSync(file) ? file : null;
+  return materialize(entry.file);
 }
 
 /** A pack image, by the path a template uses: "/brandimg/cafe_amazon/01-item.webp". */
@@ -112,8 +161,7 @@ export function packImageFile(url: string): string | null {
   if (!url.startsWith("/brandimg/")) return null;
   const rel = url.slice("/brandimg/".length);
   if (rel.includes("..")) return null;
-  const file = path.join(imagesDir(), rel);
-  return fs.existsSync(file) ? file : null;
+  return materialize(`images/${rel}`);
 }
 
 const sha = async (file: string): Promise<string> => {
@@ -126,88 +174,6 @@ async function fetchTo(url: string, file: string): Promise<void> {
   const res = await fetch(url);
   if (!res.ok || !res.body) throw new Error(`${res.status} ${res.statusText} for ${url}`);
   await pipeline(Readable.fromWeb(res.body as Parameters<typeof Readable.fromWeb>[0]), fs.createWriteStream(file));
-}
-
-/**
- * Unpacks the joined zip into the pack directory, one entry at a time.
- *
- * fflate's streaming Unzip hands each entry's bytes over in chunks and says when an entry ends with
- * the third argument, so each file goes to disk as it arrives and 600 MB never sits in memory. The
- * read stream pauses while a write is behind, so a big entry cannot pile up in the heap either.
- */
-async function unpack(zipFile: string): Promise<number> {
-  let files = 0;
-  let skipped = 0;
-  const writing: Promise<void>[] = [];
-  const rootDir = path.resolve(root());
-  await new Promise<void>((resolve, reject) => {
-    let failed = false;
-    const fail = (error: unknown) => {
-      if (failed) return;
-      failed = true;
-      reject(error instanceof Error ? error : new Error(String(error)));
-    };
-    const unzip = new Unzip((entry) => {
-      if (entry.name.endsWith("/")) return;
-      const target = path.resolve(rootDir, entry.name);
-      if (!target.startsWith(rootDir + path.sep)) return;
-      // Already here at the right size: a run that was cut off mid-unpack picks up where it stopped
-      // instead of writing the same 600 MB again.
-      if (entry.originalSize !== undefined && fs.existsSync(target) && fs.statSync(target).size === entry.originalSize) {
-        skipped += 1;
-        entry.ondata = () => {};
-        try {
-          entry.start();
-        } catch {
-          /* nothing to read: the file is already on disk */
-        }
-        return;
-      }
-      fs.mkdirSync(path.dirname(target), { recursive: true });
-      // Opened on the entry's first byte, not when the entry is announced: a zip announces every
-      // entry up front, and one open stream per entry is thousands of file descriptors at once.
-      let out: fs.WriteStream | null = null;
-      const open = () => (out ??= fs.createWriteStream(target, { highWaterMark: 1 << 20 }));
-      entry.ondata = (err, chunk, final) => {
-        if (err) {
-          out?.destroy();
-          fail(err);
-          return;
-        }
-        if (chunk && chunk.length && !open().write(chunk)) {
-          src.pause();
-          out!.once("drain", () => src.resume());
-        }
-        if (final) {
-          files += 1;
-          const stream = open();
-          writing.push(new Promise<void>((done, bad) => stream.end(() => done()).on("error", bad)));
-        }
-      };
-      // fflate only routes an entry's bytes once the entry is started; without this the handler is
-      // told about every file and no file ever receives a byte.
-      try {
-        entry.start();
-      } catch (error) {
-        fail(error);
-      }
-    });
-    unzip.register(UnzipInflate);
-    const src = fs.createReadStream(zipFile, { highWaterMark: 1 << 20 });
-    src.on("data", (chunk) => unzip.push(chunk as Uint8Array));
-    src.on("error", fail);
-    src.on("end", () => {
-      try {
-        unzip.push(new Uint8Array(0), true);
-      } catch (error) {
-        fail(error);
-        return;
-      }
-      Promise.all(writing).then(() => resolve(), fail);
-    });
-  });
-  if (skipped) console.log(`[pack] unpacked ${files} files, ${skipped} already on disk`);
-  return files + skipped;
 }
 
 let running: Promise<void> | null = null;
@@ -225,35 +191,52 @@ export function startPackDownload(): PackStatus {
       state.parts = manifest.parts.length;
       state.bytesTotal = manifest.zipBytes;
       state.phase = "parts";
+      let done = 0;
       for (const [i, part] of manifest.parts.entries()) {
         const file = path.join(partsDir(), part.name);
         const have = fs.existsSync(file) && fs.statSync(file).size === part.bytes;
         if (!have) await fetchTo(`${BASE}/${part.name}`, file);
+        done += part.bytes;
         state.part = i + 1;
-        state.bytesDone = manifest.parts.slice(0, i + 1).reduce((n, p) => n + p.bytes, 0);
+        state.bytesDone = done;
       }
       state.phase = "joining";
-      const joined = path.join(root(), "pack.zip");
+      const joined = zipFile();
       const out = fs.createWriteStream(joined);
       // The parts are written one after another into one stream, with backpressure, so joining costs a
       // chunk of memory rather than a second copy of the pack.
       for (const part of manifest.parts) {
-        for await (const chunk of fs.createReadStream(path.join(partsDir(), part.name))) {
-          if (!out.write(chunk)) await new Promise<void>((done) => out.once("drain", () => done()));
+        for await (const chunk of fs.createReadStream(path.join(partsDir(), part.name), { highWaterMark: 1 << 20 })) {
+          if (!out.write(chunk)) await new Promise<void>((drain) => out.once("drain", () => drain()));
         }
       }
       await new Promise<void>((resolve, reject) => {
         out.end(() => resolve());
         out.on("error", reject);
       });
+      state.phase = "verifying";
       const got = await sha(joined);
       if (got !== manifest.zipSha256) throw new Error(`the joined pack does not match its manifest (${got.slice(0, 12)} vs ${manifest.zipSha256.slice(0, 12)})`);
-      state.phase = "unpacking";
-      await unpack(joined);
+      open = null;
+      const archive = zip();
+      if (!archive) throw new Error("the pack arrived but cannot be opened");
+      if (!archive.has("index.json")) throw new Error("the pack carries no index.json");
+      // The index is the only thing written out of the zip. It is what the tabs read, and its presence
+      // is what "installed" means, so the install is done the moment it lands.
+      fs.writeFileSync(indexFile(), archive.read("index.json"));
       const index = readIndex();
-      if (!index) throw new Error("the pack unpacked but carries no index.json");
-      fs.rmSync(joined, { force: true });
-      Object.assign(state, { running: false, phase: "done", installed: true, version: index.version, templates: index.templates.length, images: index.images ?? 0, bytes: index.bytes ?? manifest.zipBytes });
+      if (!index) throw new Error("the pack's index.json could not be read back");
+      // The parts are the same bytes as the zip; keeping both would be 1.2 GB on someone's disk.
+      fs.rmSync(partsDir(), { recursive: true, force: true });
+      Object.assign(state, {
+        running: false,
+        phase: "done",
+        installed: true,
+        version: index.version,
+        templates: index.templates.length,
+        images: index.images ?? 0,
+        bytes: index.bytes ?? manifest.zipBytes,
+      });
     } catch (error) {
       Object.assign(state, { running: false, phase: "failed", error: String((error as Error).message).slice(0, 300) });
     } finally {

@@ -18,8 +18,13 @@ extraResources:
     to: app/node_modules
   - from: .next/static
     to: app/.next/static
+  # The image library is not packaged any more: the app downloads the pack and reads photos out of it
+  # on demand, so 626 MB of photos would be dead weight in the installer.
   - from: public
     to: app/public
+    filter:
+      - "**/*"
+      - "!brandimg/**"
 asar: true
 win:
   # There is no code signing certificate yet, and electron-builder 27 refuses to write app-update.yml

@@ -23,7 +23,7 @@ type PackStatus = {
   images: number;
   bytes: number;
   running: boolean;
-  phase: "idle" | "manifest" | "parts" | "joining" | "unpacking" | "done" | "failed";
+  phase: "idle" | "manifest" | "parts" | "joining" | "verifying" | "done" | "failed";
   part: number;
   parts: number;
   bytesDone: number;
@@ -39,8 +39,8 @@ function progressText(s: PackStatus): string {
     const pct = s.bytesTotal > 0 ? Math.floor((s.bytesDone / s.bytesTotal) * 100) : 0;
     return `Templates ${s.part}/${s.parts} · ${pct}%`;
   }
-  if (s.phase === "joining") return "Templates: checking";
-  if (s.phase === "unpacking") return "Templates: unpacking";
+  if (s.phase === "joining") return "Templates: joining";
+  if (s.phase === "verifying") return "Templates: checking";
   return "Templates";
 }
 

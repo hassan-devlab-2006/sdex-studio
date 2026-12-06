@@ -44,11 +44,34 @@ function SectionHead({ t, n }: { t: string; n: number }) {
   return <p className="mb-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{t} <span className="text-[var(--text-muted)]">{n}</span></p>;
 }
 
+/** Whether the pack is installed, so the pack is where templates come from. Set by the list read. */
+let packInstalled = false;
+
+/**
+ * One template's AST. The pack answers when it is installed; a checkout without it still has the
+ * builders compiled in, which is what the editor used before the pack existed.
+ */
+async function loadTemplateAst(id: string): Promise<ForgeNode | null> {
+  if (packInstalled) {
+    try {
+      const res = await fetch(`/api/v1/pack/templates?id=${encodeURIComponent(id)}`, { cache: "no-store" });
+      if (res.ok) {
+        const body = (await res.json()) as { ast?: ForgeNode | null };
+        if (body.ast) return body.ast;
+      }
+    } catch {
+      /* fall through to the compiled builder */
+    }
+  }
+  const build = await loadTemplateBuild(id);
+  return build ? build() : null;
+}
+
 function TemplateThumb({ id, width, height, scale = 1 }: { id: string; width: number; height: number; scale?: number }) {
   const [node, setNode] = useState<ForgeNode | null>(null);
   useEffect(() => {
     let live = true;
-    void loadTemplateBuild(id).then((b) => { if (live && b) setNode(b()); });
+    void loadTemplateAst(id).then((n) => { if (live && n) setNode(n); });
     return () => { live = false; };
   }, [id]);
   if (!node) return <div style={{ width, height: Math.round(height * scale) }} className="bg-[var(--bg-2)]" />;
@@ -108,7 +131,35 @@ export function Library({
   onClose: () => void;
 }) {
   const [section, setSection] = useState<Section>(initialSection ?? "all");
+  const [catalog, setCatalog] = useState<CatalogTemplate[]>(TEMPLATE_CATALOG);
   const [openTemplateId, setOpenTemplateId] = useState<string | null>(TEMPLATE_CATALOG[0].id);
+
+  // The pack is the catalogue once it is installed: the tabs read its index, so they fill the moment
+  // the install finishes rather than when some extraction has caught up. Until then the compiled list
+  // is what there is, which is what a checkout without the pack shows.
+  useEffect(() => {
+    let live = true;
+    const read = async () => {
+      try {
+        const res = await fetch("/api/v1/pack/templates", { cache: "no-store" });
+        if (!res.ok) return;
+        const body = (await res.json()) as { installed?: boolean; templates?: { id: string; name: string; category: string; categoryLabel: string; archetype: string }[] };
+        if (!live || !body.installed || !body.templates?.length) return;
+        packInstalled = true;
+        setCatalog(body.templates.map((t) => ({ ...t, blurb: "", src: "" })) as unknown as CatalogTemplate[]);
+        setOpenTemplateId((current) => (current && body.templates!.some((t) => t.id === current) ? current : body.templates![0]!.id));
+      } catch {
+        /* no pack, no change */
+      }
+    };
+    void read();
+    const onInstalled = () => void read();
+    window.addEventListener("sdex-pack-installed", onInstalled);
+    return () => {
+      live = false;
+      window.removeEventListener("sdex-pack-installed", onInstalled);
+    };
+  }, []);
   const [category, setCategory] = useState<string>("all");
   const [query, setQuery] = useState("");
   const [allQ, setAllQ] = useState("");
@@ -123,20 +174,20 @@ export function Library({
     const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9 ]/g, "");
     const nn = norm(needle);
     const rank = (name: string) => { const m = norm(name); return !nn ? 3 : m === nn ? 0 : m.startsWith(nn) && m.length - nn.length <= 1 ? 1 : m.startsWith(nn) ? 2 : 3; };
-    return TEMPLATE_CATALOG.filter((template) => {
+    return catalog.filter((template) => {
       const inCategory = category === "all" || template.category === category;
       const matches = !needle || `${template.name} ${template.blurb}`.toLowerCase().includes(needle) || norm(template.name).includes(nn);
       return inCategory && matches;
     }).map((t, i) => ({ t, i, r: rank(t.name) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.t).slice(0, 60);
-  }, [category, query]);
+  }, [category, query, catalog]);
 
   const openTemplate: CatalogTemplate | null =
-    TEMPLATE_CATALOG.find((t) => t.id === openTemplateId) ?? null;
+    catalog.find((t) => t.id === openTemplateId) ?? null;
   const [templateRoot, setTemplateRoot] = useState<ForgeNode | null>(null);
   useEffect(() => {
     let live = true;
     setTemplateRoot(null);
-    if (openTemplate) void loadTemplateBuild(openTemplate.id).then((b) => { if (live && b) setTemplateRoot(b()); });
+    if (openTemplate) void loadTemplateAst(openTemplate.id).then((n) => { if (live && n) setTemplateRoot(n); });
     return () => { live = false; };
   }, [openTemplate]);
   const parts = useMemo(() => (templateRoot ? templateParts(templateRoot) : []), [templateRoot]);
@@ -201,7 +252,7 @@ export function Library({
               const basics = PRESETS.filter((x) => x.group !== "Page sections" && has(x.label + " " + x.group));
               const chars = PACKS.filter((pk) => has(pk.name + " " + pk.kind + " character mascot"));
               const icons = ICONS.filter((i) => has(i.label + " icon"));
-              const tpls = TEMPLATE_CATALOG.filter((t) => has(t.name + " " + t.category + " template"));
+              const tpls = catalog.filter((t) => has(t.name + " " + t.category + " template"));
               const fonts = FONTS.filter((f) => has(f.label + " font"));
               return (
                 <>
@@ -409,9 +460,9 @@ export function Library({
           <div className="flex min-h-0 flex-col">
             <div className="flex h-[560px] min-h-0 flex-col">
               <AssetBrowser
-                items={templateItems()}
+                items={templateItems(undefined, catalog)}
                 kinds={["template"]}
-                cats={catChips(templateItems(), TEMPLATE_CAT_LABELS)}
+                cats={catChips(templateItems(undefined, catalog), TEMPLATE_CAT_LABELS)}
                 searchPlaceholder="Search templates"
                 emptyTitle="No template matches"
                 emptyBody="Try another word, or clear the search to see them all."
