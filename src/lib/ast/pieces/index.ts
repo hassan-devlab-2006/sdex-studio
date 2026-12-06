@@ -1,13 +1,15 @@
 import type { ForgeNode } from "../types";
-import { GENERATED_KINDS, GENERATED_PIECES } from "./pieces.gen";
+import { GENERATED_KINDS, PIECE_TOTAL, type GeneratedPiece } from "./gen";
 
 /**
  * The parts library, built from the real templates rather than drawn by hand.
  *
- * Every piece is a sub-tree lifted unchanged from one of the catalogue's templates: the chat
- * shell from the template that has a chat, the nav from the one that has that nav. `from` names
- * the template it came from and `trail` the path inside it, so a piece can always be traced back.
- * The trees themselves live in pieces.gen.ts, produced by scripts/build-pieces.mts.
+ * Every piece is a sub-tree lifted unchanged from one of the catalogue's templates: the chat shell
+ * from the template that has a chat, the nav from the one that has that nav. `from` names the
+ * template it came from and `trail` the path inside it, so a piece can always be traced back.
+ *
+ * Pieces live one module per kind under ./gen and load on demand: the panel shows every kind and its
+ * count immediately, and only pays for the pieces of the kind you open.
  */
 export type PieceVariant = {
   id: string;
@@ -20,49 +22,65 @@ export type PieceVariant = {
   build: () => ForgeNode;
 };
 
-export type PieceKind = { id: string; name: string; blurb: string; variants: PieceVariant[] };
+export type KindMeta = { id: string; name: string; blurb: string; count: number };
 
-/** One panel, kinds in the order a person builds a screen in. */
-export const PIECE_KINDS: PieceKind[] = GENERATED_KINDS.map((kind) => ({
-  id: kind.id,
-  name: kind.name,
-  blurb: kind.blurb,
-  variants: GENERATED_PIECES.filter((piece) => piece.kind === kind.id).map((piece) => ({
-    id: piece.id,
-    name: piece.name,
-    from: piece.from,
-    trail: piece.trail,
-    nodes: piece.nodes,
-    build: () => JSON.parse(piece.tree) as ForgeNode,
-  })),
-}));
+export type PieceKind = KindMeta & { variants: PieceVariant[] };
 
-export const PIECE_COUNT = GENERATED_PIECES.length;
+/** Every kind with its count, in the order a person builds a screen in. No pieces loaded. */
+export const PIECE_KINDS: KindMeta[] = GENERATED_KINDS.map(({ id, name, blurb, count }) => ({ id, name, blurb, count }));
+
+export const PIECE_COUNT = PIECE_TOTAL;
 
 export const PIECE_KIND_COUNT = PIECE_KINDS.length;
 
-export function kindById(kindId: string): PieceKind | undefined {
+const toVariant = (piece: GeneratedPiece): PieceVariant => ({
+  id: piece.id,
+  name: piece.name,
+  from: piece.from,
+  trail: piece.trail,
+  nodes: piece.nodes,
+  build: () => JSON.parse(piece.tree) as ForgeNode,
+});
+
+const loaded = new Map<string, Promise<PieceKind>>();
+
+export type PartsLoader = (kindId: string) => Promise<GeneratedPiece[]>;
+
+/** The browser fetches a kind's file from the app it is already running in; tests read it from disk. */
+let loader: PartsLoader = async (kindId) => {
+  const response = await fetch(`/parts/${kindId}.json`);
+  if (!response.ok) throw new Error(`parts/${kindId}: ${response.status}`);
+  return (await response.json()) as GeneratedPiece[];
+};
+
+export function configurePartsLoader(next: PartsLoader): void {
+  loader = next;
+  loaded.clear();
+}
+
+/** Load one kind's pieces, once. */
+export function loadKind(kindId: string): Promise<PieceKind> {
+  const hit = loaded.get(kindId);
+  if (hit) return hit;
+  const meta = PIECE_KINDS.find((kind) => kind.id === kindId);
+  if (!meta) return Promise.reject(new Error(`no kind ${kindId}`));
+  const promise = loader(kindId).then((pieces) => ({ ...meta, variants: pieces.map(toVariant) }));
+  loaded.set(kindId, promise);
+  return promise;
+}
+
+/** Every kind with its pieces: for tests, the audit and the render sheets. */
+export async function loadAllKinds(): Promise<PieceKind[]> {
+  return Promise.all(PIECE_KINDS.map((kind) => loadKind(kind.id)));
+}
+
+export function kindMeta(kindId: string): KindMeta | undefined {
   return PIECE_KINDS.find((kind) => kind.id === kindId);
 }
 
-/** Every variant in the library, flattened, for search and for tests. */
-export function allPieces(): { kind: PieceKind; variant: PieceVariant }[] {
-  return PIECE_KINDS.flatMap((kind) => kind.variants.map((variant) => ({ kind, variant })));
-}
-
-export function pieceById(id: string): { kind: PieceKind; variant: PieceVariant } | undefined {
-  return allPieces().find((entry) => entry.variant.id === id);
-}
-
-/** Case-insensitive search over kind names, piece names and the template a piece came from. */
-export function searchPieces(query: string): PieceKind[] {
+/** Search kinds by name and blurb. Piece names are searched once a kind is open. */
+export function searchKinds(query: string): KindMeta[] {
   const needle = query.trim().toLowerCase();
   if (!needle) return PIECE_KINDS;
-  return PIECE_KINDS.map((kind) => {
-    if (kind.name.toLowerCase().includes(needle)) return kind;
-    const variants = kind.variants.filter((variant) =>
-      variant.name.toLowerCase().includes(needle) || variant.from.toLowerCase().includes(needle),
-    );
-    return variants.length ? { ...kind, variants } : null;
-  }).filter((kind): kind is PieceKind => Boolean(kind));
+  return PIECE_KINDS.filter((kind) => `${kind.name} ${kind.blurb}`.toLowerCase().includes(needle));
 }

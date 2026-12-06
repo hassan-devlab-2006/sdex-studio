@@ -8,7 +8,8 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import puppeteer from "puppeteer-core";
-import { PIECE_KINDS } from "../src/lib/ast/pieces/index";
+import { PIECE_COUNT, configurePartsLoader, loadAllKinds } from "../src/lib/ast/pieces/index";
+import { readFileSync } from "node:fs";
 import { renderHtml } from "../src/lib/render-html";
 import { adoptInto, type ForgeTheme } from "../src/lib/ast/theme";
 import type { ForgeNode } from "../src/lib/ast/types";
@@ -16,6 +17,8 @@ import type { ForgeNode } from "../src/lib/ast/types";
 const OUT = process.argv[2] ?? "/downloads/pieces";
 const CHROME = process.env.CHROME ?? "/usr/bin/google-chrome";
 
+configurePartsLoader(async (kindId) => JSON.parse(readFileSync(`public/parts/${kindId}.json`, "utf8")));
+const PIECE_KINDS = await loadAllKinds();
 const DARK: ForgeTheme = {
   canvas: "#0a0a0d", surface: "#101014", surfaceAlt: "#1b1b21", border: "#26262e",
   text: "#f2f2f4", muted: "#8a8a93", accent: "#f3f3f5", accentText: "#0a0a0c",
@@ -76,7 +79,7 @@ const shot = async (html: string, file: string, width: number) => {
   }
 };
 
-const total = PIECE_KINDS.reduce((n, k) => n + k.variants.length, 0);
+const total = PIECE_COUNT;
 
 const run = async () => {
   mkdirSync(OUT, { recursive: true });
@@ -97,10 +100,10 @@ const run = async () => {
   );
   const sheet2 = page("Siblings, kind by kind", `${coreTiles.length} pieces across chat, settings, sidebars, tables and dashboards`, coreTiles.map(tileHtml).join(""));
   writeFileSync(`${OUT}/sheet-2-variants.html`, sheet2);
-  await shot(sheet2, `${OUT}/sheet-2-variants.png`, 1400);
+  await shot(sheet2, `${OUT}/sheet-2-variants.png`, 1400).catch((error) => console.warn("sheet 2 skipped:", String(error).slice(0, 120)));
 
   // 3 — palette adoption: the same piece in the dark project and in a cream one.
-  const adoptKinds = ["chat", "settings", "sidebar", "headers", "tables", "dashboards", "pricing", "modals"];
+  const adoptKinds = ["chat", "settings", "sidebar", "pricing"];
   const adoptTiles: Tile[] = PIECE_KINDS.filter((kind) => adoptKinds.includes(kind.id)).flatMap((kind) => {
     const variant = kind.variants[Math.min(1, kind.variants.length - 1)];
     const built = variant.build();
@@ -111,7 +114,7 @@ const run = async () => {
   });
   const sheet3 = page("The same pieces in two projects", "Each pair: the piece as authored (dark) and the same piece after it adopts a cream project's palette", adoptTiles.map(tileHtml).join(""));
   writeFileSync(`${OUT}/sheet-3-adopt.html`, sheet3);
-  await shot(sheet3, `${OUT}/sheet-3-adopt.png`, 1400);
+  await shot(sheet3, `${OUT}/sheet-3-adopt.png`, 1400).catch((error) => console.warn("sheet 3 skipped:", String(error).slice(0, 120)));
 
   console.log(`wrote sheets to ${OUT}`);
 };

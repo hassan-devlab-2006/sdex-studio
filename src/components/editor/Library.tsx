@@ -6,7 +6,7 @@ import { uid } from "@/lib/ast/types";
 import { ELEMENTS } from "@/lib/ast/registry";
 import { ICONS } from "@/lib/ast/icons";
 import { FONTS } from "@/lib/ast/fonts";
-import { PIECE_COUNT, PIECE_KINDS, searchPieces } from "@/lib/ast/pieces/index";
+import { PIECE_COUNT, PIECE_KINDS, loadKind, searchKinds, type PieceVariant } from "@/lib/ast/pieces/index";
 import { deletePart, extractProjectParts, loadSavedParts, savePart, savedPartNode, type SavedPart } from "@/lib/ast/pieces/userParts";
 import { templateParts } from "@/lib/ast/templates";
 import { CATALOG_CATEGORIES, TEMPLATE_CATALOG, type CatalogTemplate } from "@/lib/ast/templates/catalog";
@@ -188,7 +188,14 @@ export function Library({
     return [...groups.entries()];
   }, [savedParts]);
 
-  const visibleKinds = useMemo(() => searchPieces(partQuery), [partQuery]);
+  const visibleKinds = useMemo(() => searchKinds(partQuery), [partQuery]);
+  const [loadedVariants, setLoadedVariants] = useState<Record<string, PieceVariant[]>>({});
+  useEffect(() => {
+    if (section !== "elements" || source !== "templates" || !openKind || loadedVariants[openKind]) return;
+    let live = true;
+    void loadKind(openKind).then((kind) => { if (live) setLoadedVariants((current) => ({ ...current, [kind.id]: kind.variants })); });
+    return () => { live = false; };
+  }, [section, source, openKind, loadedVariants]);
 
   const visibleTemplates = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -446,14 +453,14 @@ export function Library({
                       <div key={kind.id} className="overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)]">
                         <button onClick={() => setOpenKind(open ? null : kind.id)} aria-expanded={open} className="flex w-full items-center gap-2 px-2.5 py-2 text-left hover:bg-[var(--bg-3)]">
                           <span className="text-[length:var(--text-sm)] text-[color:var(--fg-1)]">{kind.name}</span>
-                          <span className="text-[length:var(--text-xs)] text-[color:var(--text-muted)]">{kind.variants.length}</span>
+                          <span className="text-[length:var(--text-xs)] text-[color:var(--text-muted)]">{kind.count}</span>
                           <span className="ml-auto text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{open ? "Hide" : "Show"}</span>
                         </button>
                         {open && (
                           <div className="border-t border-[color:var(--line-1)] px-2 pb-2 pt-2">
                             <p className="mb-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{kind.blurb}</p>
                             <div className="grid grid-cols-2 gap-1.5">
-                              {kind.variants.map((variant) => {
+                              {(loadedVariants[kind.id] ?? []).map((variant) => {
                                 const node = variant.build();
                                 return (
                                   <button key={variant.id} {...dragPayload(node)} onClick={() => onInsert(node, variant.name)} className="group flex flex-col overflow-hidden rounded-[var(--radius-sm)] bg-[var(--bg-raised)] text-left hover:bg-[var(--bg-3)]">
@@ -465,6 +472,9 @@ export function Library({
                                   </button>
                                 );
                               })}
+                              {!loadedVariants[kind.id] && (
+                                <p className="col-span-2 py-3 text-center text-[length:var(--text-xs)] text-[color:var(--text-muted)]">Loading {kind.count} pieces…</p>
+                              )}
                             </div>
                           </div>
                         )}

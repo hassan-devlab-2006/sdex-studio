@@ -2,7 +2,8 @@
  * Audit the piece library: counts per kind, and every piece built, validated, sanitised and
  * re-themed. Run with: npx tsx scripts/piece-audit.mts
  */
-import { PIECE_KINDS, PIECE_COUNT, PIECE_KIND_COUNT } from "../src/lib/ast/pieces/index";
+import { PIECE_COUNT, PIECE_KIND_COUNT, configurePartsLoader, loadAllKinds } from "../src/lib/ast/pieces/index";
+import { readFileSync } from "node:fs";
 import { validateNode, sanitizeNode } from "../src/lib/ast/validate";
 import { ELEMENTS } from "../src/lib/ast/registry";
 import { ICON_MAP } from "../src/lib/ast/icons";
@@ -23,6 +24,8 @@ const STYLE_KEYS = new Set([
 ]);
 
 const problems: string[] = [];
+configurePartsLoader(async (kindId) => JSON.parse(readFileSync(`public/parts/${kindId}.json`, "utf8")));
+const PIECE_KINDS = await loadAllKinds();
 const report: { kind: string; pieces: number; nodes: number; largest: string }[] = [];
 
 const walk = (node: ForgeNode, fn: (n: ForgeNode) => void) => {

@@ -21,7 +21,11 @@ import { deletePart, extractProjectParts, loadSavedParts, savePart, savedPartNod
 import { RunLog, toParts, toThreadMessage, type RunEvent } from "../src/lib/agent/dispatcher";
 import { abandonedClones, classifyCloneFailure, looksLikeProject, packageManagerFor, reduce, type ImportState } from "../src/lib/import/state";
 import type { ForgeNode, ForgeProject } from "../src/lib/ast/types";
-import { PIECE_KINDS, PIECE_COUNT, allPieces, searchPieces } from "../src/lib/ast/pieces/index";
+import { PIECE_KINDS, PIECE_COUNT, configurePartsLoader, loadAllKinds, searchKinds, type PieceKind } from "../src/lib/ast/pieces/index";
+import { readFileSync } from "node:fs";
+configurePartsLoader(async (kindId) => JSON.parse(readFileSync(`public/parts/${kindId}.json`, "utf8")));
+const ALL_KINDS: PieceKind[] = await loadAllKinds();
+const allPieces = () => ALL_KINDS.flatMap((kind) => kind.variants.map((variant) => ({ kind, variant })));
 import { adoptInto, adoptPart, DEFAULT_THEME, themeOf, type ForgeTheme } from "../src/lib/ast/theme";
 import { renderHtml } from "../src/lib/render-html";
 import { detectFramework } from "../src/lib/import/framework";
@@ -685,10 +689,10 @@ const walkStyles = (node: ForgeNode, visit: (n: ForgeNode, key: string, value: s
 await t("the library is several hundred pieces, several to a kind", () => {
   assert.ok(PIECE_COUNT >= 300, `only ${PIECE_COUNT} pieces`);
   assert.equal(PIECE_KINDS.length, 26);
-  const total = PIECE_KINDS.reduce((n, kind) => n + kind.variants.length, 0);
+  const total = ALL_KINDS.reduce((n, kind) => n + kind.variants.length, 0);
   assert.equal(total, PIECE_COUNT);
   assert.equal(allPieces().length, PIECE_COUNT);
-  for (const kind of PIECE_KINDS) {
+  for (const kind of ALL_KINDS) {
     assert.ok(kind.variants.length >= 2, `${kind.name} has ${kind.variants.length}`);
     assert.ok(kind.name.trim().length > 2 && kind.blurb.trim().length > 8, `${kind.id} needs a plain-word name and blurb`);
   }
@@ -697,8 +701,8 @@ await t("the library is several hundred pieces, several to a kind", () => {
 await t("piece ids are unique, and search finds a piece by what it is", () => {
   const ids = allPieces().map((piece) => piece.variant.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.ok((searchPieces("pricing")[0]?.variants.length ?? 0) >= 10);
-  assert.ok(searchPieces("claude").length > 0, "a brand in the catalogue finds the pieces cut from it");
+  assert.equal(searchKinds("pricing").length, 1);
+  assert.ok((ALL_KINDS.find((kind) => kind.id === "pricing")?.variants.length ?? 0) >= 10);
 });
 
 await t("every piece is a real sub-tree of a real template", () => {

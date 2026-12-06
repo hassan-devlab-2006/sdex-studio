@@ -40,68 +40,75 @@ const countOf = (node: ForgeNode, types: string[]) => {
 };
 
 export const KIND_RULES: KindRule[] = [
-  { id: "chat", name: "Chat shells", blurb: "Whole conversations lifted from the chat templates: header, thread and composer.", cap: 16,
+  { id: "chat", name: "Chat shells", blurb: "Whole conversations lifted from the chat templates: header, thread and composer.", cap: 100000,
     names: /^(conversation|thread|chat|chat shell|chat panel|chat body)$/, reject: /header|input|composer|empty|bubble|icon|row/, min: 10 },
-  { id: "composer", name: "Chat composers", blurb: "The message box, with its attachments, model chip and send button.", cap: 12,
+  { id: "composer", name: "Chat composers", blurb: "The message box, with its attachments, model chip and send button.", cap: 100000,
     names: /^(composer|composer wrap|composer bar|chat input|message input|reply box|prompt box|ask box)$/, min: 3, max: 30 },
-  { id: "settings", name: "Settings panels", blurb: "Settings screens and dialogs from the tools that ship one.", cap: 8,
+  { id: "settings", name: "Settings panels", blurb: "Settings screens and dialogs from the tools that ship one.", cap: 100000,
     names: /^(settings|preferences|settings panel|settings view|settings screen|settings modal|run settings)$/, reject: /row|icon|link|item/, min: 5 },
-  { id: "sidebar", name: "Sidebar panels", blurb: "Full side rails with their wordmark, groups and account menu.", cap: 16,
+  { id: "sidebar", name: "Sidebar panels", blurb: "Full side rails with their wordmark, groups and account menu.", cap: 100000,
     names: /^(sidebar|side panel|icon rail|rail|left panel|nav rail)$/, min: 8 },
-  { id: "sidebar-items", name: "Sidebar items", blurb: "One row of a side rail: icon, label and its trailing slot.", cap: 12,
+  { id: "sidebar-items", name: "Sidebar items", blurb: "One row of a side rail: icon, label and its trailing slot.", cap: 100000,
     names: /^(new chat|chats|projects|artifacts|code|design|recents|home|search|library|history|inbox|tasks|files|notes|dashboard)$/, min: 2, max: 8,
     structural: (node, trail) => /sidebar|rail|nav/i.test(trail) && has(node, ["Icon"]) },
-  { id: "headers", name: "Headers", blurb: "Page, app and chat headers with their actions.", cap: 16,
+  { id: "headers", name: "Headers", blurb: "Page, app and chat headers with their actions.", cap: 100000,
     names: /^(top navigation|navbar|nav bar|app header|page header|header|top bar|app bar|chat header|site header)$/, reject: /table|column|hero|section/, min: 3 },
-  { id: "toolbars", name: "Toolbars and action rows", blurb: "Rows of tools, chips and actions from the editor-style templates.", cap: 10,
+  { id: "toolbars", name: "Toolbars and action rows", blurb: "Rows of tools, chips and actions from the editor-style templates.", cap: 100000,
     reject: /header|nav|footer|sidebar|menu|breadcrumb|top bar/, min: 4, max: 20,
     structural: (node) => countOf(node, ["Icon"]) >= 3 && (node.type === "Row" || node.type === "Stack") },
-  { id: "nav", name: "Navigation", blurb: "Nav bars, link rows, menus and breadcrumbs.", cap: 20,
+  { id: "nav", name: "Navigation", blurb: "Nav bars, link rows, menus and breadcrumbs.", cap: 100000,
     names: /^(navigation|nav links|links|main menu|menu|breadcrumb|footer nav|footer links|footer columns)$/, reject: /account|settings|user/, min: 3 },
-  { id: "footers", name: "Footers", blurb: "Footers from the marketing templates, with their link columns.", cap: 12,
+  { id: "footers", name: "Footers", blurb: "Footers from the marketing templates, with their link columns.", cap: 100000,
     names: /^footer$/, min: 4 },
-  { id: "forms", name: "Forms", blurb: "Checkout, contact and sign-up forms, fields and all.", cap: 16,
+  { id: "forms", name: "Forms", blurb: "Checkout, contact and sign-up forms, fields and all.", cap: 100000,
     reject: /login|sign ?in|sign ?up|auth|locked|builder|header|footer|nav|search/, min: 6, max: 45,
     structural: (node) => countOf(node, ["Input"]) >= 2 && node.children.filter((c) => countOf(c, ["Input"]) >= 1).length >= 2 },
-  { id: "fields", name: "Fields", blurb: "One labelled field, exactly as the source template draws it.", cap: 20,
+  { id: "fields", name: "Fields", blurb: "One labelled field, exactly as the source template draws it.", cap: 100000,
     names: /^(full name|email address|password|phone number|street address|postal code|message|subject|name|email|company)$/, min: 2, max: 5,
     structural: (node) => has(node, ["Input"]) },
-  { id: "tables", name: "Tables and lists", blurb: "Data tables and row lists with their headers and statuses.", cap: 20,
+  { id: "tables", name: "Tables and lists", blurb: "Data tables and row lists with their headers and statuses.", cap: 100000,
     names: /^(table|data table|rows|order lines|cart lines|transactions|invoices|sessions table|keys table|list)$/, min: 4 },
-  { id: "cards", name: "Cards", blurb: "Cards and tiles from every corner of the catalogue.", cap: 16,
+  { id: "cards", name: "Cards", blurb: "Cards and tiles from every corner of the catalogue.", cap: 100000,
     names: /(card|tile)$/, reject: /stat|pricing|plan|sign-?up|locked/, min: 4 },
-  { id: "pricing", name: "Pricing", blurb: "Plan tables and pricing sections, prices and toggles intact.", cap: 16,
+  { id: "pricing", name: "Pricing", blurb: "Plan tables and pricing sections, prices and toggles intact.", cap: 100000,
     names: /^(plans|pricing|pricing view|pricing screen|pricing table|plan cards|tiers|pricing cards)$/, min: 5 },
-  { id: "empty", name: "Empty states", blurb: "The empty screens real products show before there is anything to see.", cap: 20,
+  { id: "empty", name: "Empty states", blurb: "The empty screens real products show before there is anything to see.", cap: 100000,
     names: /^(empty|empty state|nothing.*|your (cart|bag) is empty.*|no (projects?|results?|items?|sessions?|notifications?|messages?|files?|products?|data|orders?|matches?|activity|chats?|posts?|comments?)( yet)?.*)$/, min: 3, max: 16 },
-  { id: "onboarding", name: "Onboarding", blurb: "Welcome steps, checklists and first-run panels.", cap: 8,
+  { id: "onboarding", name: "Onboarding", blurb: "Welcome steps, checklists and first-run panels.", cap: 100000,
     names: /^(welcome|onboarding|get started|getting started|setup|steps?|tour|checklist|first run|getting set up|quick start)$/, min: 3 },
-  { id: "notifications", name: "Notifications", blurb: "Banners, alerts and toasts as the templates draw them.", cap: 10,
+  { id: "notifications", name: "Notifications", blurb: "Banners, alerts and toasts as the templates draw them.", cap: 100000,
     names: /(toast|notification|banner|alert|announcement|snackbar|notice)$/, reject: /browser/, min: 2, max: 20 },
-  { id: "modals", name: "Modals and drawers", blurb: "Dialogs, sheets and bottom bars that sit over a screen.", cap: 10,
+  { id: "modals", name: "Modals and drawers", blurb: "Dialogs, sheets and bottom bars that sit over a screen.", cap: 100000,
     names: /^(modal|dialog|drawer|sheet|popover|overlay|cart bar|bottom bar|settings modal|lightbox)$/, min: 2, max: 50 },
-  { id: "tabs", name: "Tabs", blurb: "Tab bars and segmented controls.", cap: 12,
+  { id: "tabs", name: "Tabs", blurb: "Tab bars and segmented controls.", cap: 100000,
     names: /^(tabs?|category tabs|department tabs|segmented|segmented control)$/, min: 2, max: 18 },
-  { id: "filters", name: "Filters", blurb: "Filter bars and facet panels from search and listing screens.", cap: 16,
+  { id: "filters", name: "Filters", blurb: "Filter bars and facet panels from search and listing screens.", cap: 100000,
     names: /^(filters|filter bar|filter panel|facets|sort|refine)$/, min: 2, max: 24 },
-  { id: "dashboards", name: "Dashboards and stats", blurb: "Stat rows, KPI cards and dashboard panels.", cap: 16,
+  { id: "dashboards", name: "Dashboards and stats", blurb: "Stat rows, KPI cards and dashboard panels.", cap: 100000,
     names: /^(dashboard|overview|kpi|stats|metrics|analytics|stat cards|chart|charts|sparkline)$/, min: 3 },
-  { id: "media", name: "Media and galleries", blurb: "Image grids, carousels and galleries.", cap: 16,
+  { id: "media", name: "Media and galleries", blurb: "Image grids, carousels and galleries.", cap: 100000,
     names: /^(gallery|photos|images|media|carousel|thumbnails|image grid|hero image|art)$/, min: 3, structural: (node) => has(node, ["Image"]) },
-  { id: "comments", name: "Comments and activity", blurb: "Comment rows, review cards and activity feeds.", cap: 8,
+  { id: "comments", name: "Comments and activity", blurb: "Comment rows, review cards and activity feeds.", cap: 100000,
     names: /^(comments?|reviews?|activity|feed|notes|timeline|history|replies|thread messages|messages)$/, min: 2, max: 40 },
-  { id: "search", name: "Search", blurb: "Search fields, suggestion lists and command menus.", cap: 12,
+  { id: "search", name: "Search", blurb: "Search fields, suggestion lists and command menus.", cap: 100000,
     names: /^(search|search bar|search box|command|omnibar|suggestions|command menu)$/, min: 2, max: 24 },
-  { id: "profile", name: "Profile and account", blurb: "Account menus, profile cards and avatar blocks.", cap: 16,
+  { id: "profile", name: "Profile and account", blurb: "Account menus, profile cards and avatar blocks.", cap: 100000,
     names: /^(profile|account|avatar|user menu|account menu|profile card)$/, min: 2 },
-  { id: "auth", name: "Sign-in screens", blurb: "Login and sign-up screens from the AI tools and the brands.", cap: 16,
+  { id: "auth", name: "Sign-in screens", blurb: "Login and sign-up screens from the AI tools and the brands.", cap: 100000,
     names: /^(login view|login screen|sign in view|signin view|signup view|sign up view|auth card|login card|login form|sign-?in form|auth screen)$/, min: 4 },
 ];
 
-/** Shape-and-text fingerprint: ids and colours dropped, so clones of one design count once. */
+/**
+ * Shape-and-style fingerprint: ids and text dropped, structure and the styling a person would see
+ * kept. Two templates that lay a card out the same way in the same colours are one design; the same
+ * card in a different palette or with different proportions is a second one.
+ */
 export function fingerprint(node: ForgeNode): string {
-  const text = String(node.props.text ?? node.props.placeholder ?? node.props.alt ?? "");
-  return `${node.type}:${node.name.replace(/\d+/g, "#").toLowerCase().slice(0, 24)}:${text.slice(0, 24)}(${node.children.map(fingerprint).join(",")})`;
+  const style = node.style ?? {};
+  const look = [style.background, style.borderColor, style.borderRadius, style.fontSize, style.padding, style.width]
+    .map((value) => String(value ?? "").slice(0, 14))
+    .join("|");
+  return `${node.type}:${node.name.replace(/\d+/g, "#").toLowerCase().slice(0, 24)}:${look}(${node.children.map(fingerprint).join(",")})`;
 }
 
 /** Templates ship locked states ("LOCKED Sign-in form") whose text is placeholder copy; those are not designs. */
@@ -155,7 +162,7 @@ export function reid(node: ForgeNode, prefix: string): ForgeNode {
 }
 
 /** Everything a document can give, per kind, deduped by design. */
-export function candidatesFrom(root: ForgeNode, from: string, brand = from, depthLimit = 4): Map<string, Candidate[]> {
+export function candidatesFrom(root: ForgeNode, from: string, brand = from, depthLimit = 5): Map<string, Candidate[]> {
   const out = new Map<string, Candidate[]>(KIND_RULES.map((rule) => [rule.id, []]));
   const prints = new Set<string>();
   const walk = (node: ForgeNode, depth: number, trail: string) => {
