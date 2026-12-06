@@ -206,7 +206,11 @@ export function writeProject(id: string, mutate: (p: ApiProject) => void): ApiPr
   const db = load();
   const p = db.projects[id];
   if (!p) return null;
+  const before = p.ast;
   mutate(p);
+  // Every write that changes the tree leaves one step to go back to, whichever op made it, so undo
+  // behaves like the editor's: add_piece, update_node and the rest are undoable, not just deletes.
+  if (p.ast !== before) remember(p, before);
   p.redo = [];
   p.rev += 1;
   p.updatedAt = new Date().toISOString();
@@ -256,13 +260,19 @@ export function redoProject(id: string): { rev: number; ast: ForgeNode } | null 
 }
 
 const MAX_HISTORY = 8;
+/** Push one earlier tree onto the history, at most once per revision. Skips very large trees so the record stays small. */
+function remember(p: ApiProject, ast: ForgeNode) {
+  const h = p.history ?? [];
+  if (h.length && h[h.length - 1].rev === p.rev) return;
+  if (JSON.stringify(ast).length > 350_000) return;
+  p.history = [...h, { rev: p.rev, at: new Date().toISOString(), ast }].slice(-MAX_HISTORY);
+}
 /** Keep the tree as it was before a destructive edit. Skips very large trees so the stored record stays small. */
 export function snapshot(id: string) {
   const db = load();
   const p = db.projects[id];
   if (!p) return;
-  if (JSON.stringify(p.ast).length > 350_000) return;
-  p.history = [...(p.history ?? []), { rev: p.rev, at: new Date().toISOString(), ast: p.ast }].slice(-MAX_HISTORY);
+  remember(p, p.ast);
   save(db, false);
 }
 /** Soft delete. The record stays in the store and can be restored. */

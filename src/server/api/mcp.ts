@@ -430,7 +430,15 @@ export async function POST(req: Request) {
     const a0 = msg.params?.arguments ?? {};
     if (typeof a0.projectId === "string" && typeof a0.projectKey === "string") {
       await hydrate(a0.projectId);
-      sessionP = authorize(a0.projectId, `Bearer ${a0.projectKey}`);
+      // An account key reaches every project in its account. When the key is the account's, open the
+      // account session so trash, restore and duplicate can name the project they act on instead of
+      // being that project themselves (which made delete refuse and restore unreachable).
+      const named = getProject(a0.projectId);
+      if (named?.ws) {
+        const acctSession = authorize(named.ws, `Bearer ${String(a0.projectKey)}`);
+        if (acctSession) sessionP = acctSession;
+      }
+      if (!sessionP) sessionP = authorize(a0.projectId, `Bearer ${a0.projectKey}`);
       if (!sessionP) return rpc(msg.id, text("projectId/projectKey not valid", true));
       // The key rides in the arguments here, so authReq never saw a credential: apply the per-key caps by hand.
       if (agentLimited(String(a0.projectKey))) return deny(req, msg.id, 429, "too many requests for this key");
