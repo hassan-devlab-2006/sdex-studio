@@ -4,27 +4,31 @@ copyright: SDEX Studio
 directories:
   output: release
   buildResources: build
-files:
-  - electron/**/*
-  - package.json
-extraResources:
-  - from: .next/standalone
-    to: app
-  # electron-builder's file filter always drops a node_modules folder sitting at the root of the
-  # copied source (filter.js: relative === "node_modules" returns false), so the standalone tree
-  # arrived without Next's own modules and server.js died on "Cannot find module 'next'".
-  # Copying that folder as its own source makes it a child of the copy, not the root, so it lands.
-  - from: .next/standalone/node_modules
-    to: app/node_modules
-  - from: .next/static
-    to: app/.next/static
-  # The image library is not packaged any more: the app downloads the pack and reads photos out of it
-  # on demand, so 626 MB of photos would be dead weight in the installer.
-  - from: public
-    to: app/public
-    filter:
-      - "**/*"
-      - "!brandimg/**"
+# electron-builder 27 moved files and extraResources under fileOptions; left at the root they were
+# read differently by the msix target, which copied public/ whole and shipped the 613 MB photo library
+# the pack now downloads. Everything that decides what goes into the package lives here.
+fileOptions:
+  files:
+    - electron/**/*
+    - package.json
+  extraResources:
+    - from: .next/standalone
+      to: app
+    # electron-builder's file filter always drops a node_modules folder sitting at the root of the
+    # copied source (filter.js: relative === "node_modules" returns false), so the standalone tree
+    # arrived without Next's own modules and server.js died on "Cannot find module 'next'".
+    # Copying that folder as its own source makes it a child of the copy, not the root, so it lands.
+    - from: .next/standalone/node_modules
+      to: app/node_modules
+    - from: .next/static
+      to: app/.next/static
+    # The image library is not packaged any more: the app downloads the pack and reads photos out of it
+    # on demand, so 626 MB of photos would be dead weight in the installer.
+    - from: public
+      to: app/public
+      filter:
+        - "**/*"
+        - "!**/brandimg/**"
 asar: true
 win:
   # There is no code signing certificate yet, and electron-builder 27 refuses to write app-update.yml
