@@ -1,7 +1,7 @@
 import { renderHtml } from "@/lib/render-html";
 import { applyPlatform } from "@/lib/server/api";
 import { composeSite } from "@/lib/ast/compose-sections";
-import { listMembers, writeProject, createProject, createWorkspace, authorize, hydrate, getProject, addMember, trashProject, restoreProject, snapshot, newId, newKey, hashSecret, type ApiProject } from "@/lib/server/store";
+import { listMembers, writeProject, createProject, createWorkspace, authorize, hydrate, getProject, addMember, trashProject, restoreProject, snapshot, newId, newKey, hashSecret, type ApiProject, flushProject } from "@/lib/server/store";
 import { accountOf, accountProjects, duplicateProject } from "@/lib/server/account";
 import { put } from "@/lib/server/storage";
 import { sniffImage, type ImageExt } from "@/lib/server/imagecheck";
@@ -811,7 +811,13 @@ export async function POST(req: Request) {
     case "lint": { const v = verifyProject(p.ast, p.name); return rpc(msg.id, text(v)); }
     case "read_docs": return rpc(msg.id, text(AGENT_DOCS));
     case "compose": case "rebrand": case "retheme": case "find_nodes": case "patch_node": case "delete_node": case "set_texts": case "fill_rows": case "set_nav": case "list_blocks": case "add_block": case "library_index": case "list_templates": case "pull_part": case "use_template": case "list_template_sections": case "add_template_section": case "move_node": case "reorder_node": case "duplicate_node": case "swap_nodes": case "recolor": case "replace_text": case "set_chart_data": case "set_table_rows": case "set_gradient": case "set_color": case "set_effect": case "list_icons": case "list_colors": case "list_texts": case "apply_ops": case "set_font": case "set_radius": case "style_all": case "list_piece_kinds": case "list_pieces": case "add_piece": case "list_characters": case "add_character": case "list_fonts": case "get_theme": case "set_theme": case "group_nodes": case "ungroup_node": case "undo": case "redo": { const r = await runOp(p, tool, a); return r.ok ? rpc(msg.id, text(r.data)) : rpc(msg.id, text(r.error, true)); }
-    case "build_platform": { const prep = composeSite({ name: typeof a.name === "string" ? a.name : p.name, description: typeof a.description === "string" ? a.description : undefined, industry: typeof a.industry === "string" ? a.industry : undefined, archetype: typeof a.archetype === "string" ? a.archetype : undefined }); const r = applyPlatform(p, a, prep); return r.ok ? rpc(msg.id, text({ id: (r.data as {id:string}).id, rev: (r.data as {rev:number}).rev, nodes: (r.data as {nodes:number}).nodes, screens: prep ? prep.report.pages.map((x) => x.id) : ["home", "pricing", "signin", "signup", "dashboard", "projects", "settings"], pages: prep?.report.pages, links: prep?.report.links, archetype: prep?.report.archetype, brand: prep?.report.brand, images: prep?.report.images, h1: prep?.report.h1, previewUrl: shareUrl(origin(req), p), next: "Call render_preview {screen} to look at each screen, then update_node to adjust copy or styles. previewUrl is the read-only link to hand to the person who asked for the build." })) : rpc(msg.id, text(r.error, true)); }
+    case "build_platform": {
+      const prep = composeSite({ name: typeof a.name === "string" ? a.name : p.name, description: typeof a.description === "string" ? a.description : undefined, industry: typeof a.industry === "string" ? a.industry : undefined, archetype: typeof a.archetype === "string" ? a.archetype : undefined }); const r = applyPlatform(p, a, prep);
+      if (!r.ok) return rpc(msg.id, text(r.error, true));
+      // The link below is handed to a person: the record behind it has to be readable from any instance first.
+      await flushProject(p.id);
+      return rpc(msg.id, text({ id: (r.data as {id:string}).id, rev: (r.data as {rev:number}).rev, nodes: (r.data as {nodes:number}).nodes, screens: prep ? prep.report.pages.map((x) => x.id) : ["home", "pricing", "signin", "signup", "dashboard", "projects", "settings"], pages: prep?.report.pages, links: prep?.report.links, archetype: prep?.report.archetype, brand: prep?.report.brand, images: prep?.report.images, h1: prep?.report.h1, previewUrl: shareUrl(origin(req), p), next: "Call render_preview {screen} to look at each screen, then update_node to adjust copy or styles. previewUrl is the read-only link to hand to the person who asked for the build." }));
+    }
     case "render_preview": return rpc(msg.id, text(renderHtml(p.ast, p.name, typeof a.screen === "string" ? a.screen : undefined)));
     case "export_code": return rpc(msg.id, text(exportFiles(p)));
     default: return rpcErr(msg.id, -32602, "unknown tool");

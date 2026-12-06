@@ -191,8 +191,18 @@ export async function createProject(id: string, name: string, ast: ForgeNode, ow
   markCreated(owner);
   // Verify-after-create: re-read from disk and authorize with the minted key. A key that cannot read its own project is never handed out.
   if (!authorize(id, `Bearer ${key}`)) { const db2 = load(); delete db2.projects[id]; save(db2, false); throw new Error("create verification failed, try again"); }
+  // The durable write has to land before the key and the share link are handed out. persist() schedules it for
+  // after the response, so a share link could be answered by another instance that has no record of the
+  // project and answer "not available". Awaiting the chain makes the record readable everywhere first.
+  await chain.get(id);
   return { project, key, syncToken };
 }
+/** Wait until this project's pending durable write has landed, so a link handed out now reads anywhere. */
+export async function flushProject(id: string): Promise<void> {
+  const job = chain.get(id);
+  if (job) await job;
+}
+
 export function getProject(id: string): ApiProject | null {
   return load().projects[id] ?? null;
 }
