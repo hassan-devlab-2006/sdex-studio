@@ -45,7 +45,7 @@ const PHOTOS: Record<Archetype, { src: string; caption: string }[]> = {
   ],
   portfolio: [
     { src: "/brandimg/pentagram/01-seeing-red-overdrawn-antalya.webp", caption: "Exhibition wall, two visitors reading the panels" },
-    { src: "/brandimg/ogilvy/01-quarter-half.webp", caption: "Editorial spread, two columns and a full-bleed image" },
+    { src: "/brandimg/ogilvy/01-quarter-half.webp", caption: "Shop window, two woven chairs and a red ladder" },
     { src: "/brandimg/ogilvy/04-caution-hot-collab.webp", caption: "Campaign still life, a single chilli on white" },
     { src: "/brandimg/criterion/barry-lyndon.webp", caption: "Film still, candlelight and a wide frame" },
     { src: "/brandimg/criterion/lost-highway.webp", caption: "Film still, a face in close-up" },
@@ -70,7 +70,7 @@ const PHOTOS: Record<Archetype, { src: string; caption: string }[]> = {
     { src: "/brandimg/puregym/04-step.webp", caption: "Steps, bands and a coach watching form" },
   ],
   agency: [
-    { src: "/brandimg/ogilvy/01-quarter-half.webp", caption: "Editorial system for a quarterly" },
+    { src: "/brandimg/ogilvy/01-quarter-half.webp", caption: "Retail display, woven seating on a tiled floor" },
     { src: "/brandimg/pentagram/01-seeing-red-overdrawn-antalya.webp", caption: "Exhibition graphics, installed" },
     { src: "/brandimg/ogilvy/04-caution-hot-collab.webp", caption: "Campaign poster, one object on a red field" },
     { src: "/brandimg/criterion/barry-lyndon.webp", caption: "Film still, used in a launch film" },
