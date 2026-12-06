@@ -168,11 +168,10 @@ export function TopBar({
     </div>
   );
 
+  // The project is named once, in the chip on the left. The centre carries the page only.
   const centre = (
     <div className="flex items-center gap-1.5 text-[11.5px] text-[#7a7a7a]">
-      <span className="max-w-[160px] truncate">{projectName}</span>
-      <span aria-hidden className="text-[#4a4a4a]">·</span>
-      <span className="max-w-[160px] truncate text-[#a8a8a8]" data-testid="title-page">{pageLabel ?? "Page"}</span>
+      <span className="max-w-[220px] truncate text-[#a8a8a8]" data-testid="title-page">{pageLabel ?? "Page"}</span>
     </div>
   );
 
