@@ -4,17 +4,20 @@ import { useEffect, useState } from "react";
 import { ImportedFiles } from "./ImportedFiles";
 import { sessionId } from "@/lib/persist";
 import { IMPORT_FAILURES, type ImportFailure, type ImportState } from "@/lib/import/state";
+import { parseTemplateFile, type TemplateFile } from "@/lib/ast/templates/from-file";
 
 /**
- * One entry point, two ways in: a folder that is already on the machine, or a repository URL.
- * Both land in the same state machine, and a failure offers only the recovery it is allowed.
+ * One entry point, three ways in: a folder that is already on the machine, a repository URL, or a
+ * template file this app wrote when it downloaded one. The first two land in the same state machine,
+ * and a failure offers only the recovery it is allowed; a template file is read here and opens as a
+ * project, because that is what it is.
  */
 
-type Props = { onClose: () => void; onImported: (name: string, dir: string, files: string[]) => void };
+type Props = { onClose: () => void; onImported: (name: string, dir: string, files: string[]) => void; onTemplate?: (template: TemplateFile) => void };
 
 type Loaded = { name: string; dir: string; files: string[] };
 
-export function ImportDialog({ onClose, onImported }: Props) {
+export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
   const [path, setPath] = useState("");
   const [url, setUrl] = useState("");
   const [branch, setBranch] = useState("");
@@ -23,6 +26,17 @@ export function ImportDialog({ onClose, onImported }: Props) {
   const [browsing, setBrowsing] = useState<Loaded | null>(null);
   const [lastFiles, setLastFiles] = useState<string[]>([]);
   const [earlier, setEarlier] = useState<Loaded[]>([]);
+  const [templateError, setTemplateError] = useState("");
+
+  async function readTemplate(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file || !onTemplate) return;
+    setTemplateError("");
+    const parsed = parseTemplateFile(await file.text());
+    if ("error" in parsed) { setTemplateError(parsed.error); return; }
+    onTemplate(parsed);
+  }
 
   useEffect(() => {
     const query = new URLSearchParams({ session: sessionId(), list: "1" });
@@ -86,6 +100,20 @@ export function ImportDialog({ onClose, onImported }: Props) {
           <input data-testid="import-branch" value={branch} onChange={(e) => setBranch(e.target.value)} placeholder="branch" className="h-[32px] w-[110px] rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-1)]" />
           <button type="button" disabled={busy || !url.trim()} onClick={() => run("repo")} className="h-[32px] rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-3 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] disabled:opacity-40">Clone</button>
         </div>
+
+        <label className="mb-1 block text-[length:var(--text-xs)] text-[color:var(--fg-3)]" htmlFor="import-template">A template you downloaded</label>
+        <input
+          id="import-template"
+          data-testid="import-template"
+          type="file"
+          accept="application/json,.json"
+          onChange={readTemplate}
+          className="mb-1 block w-full text-[length:var(--text-sm)] text-[color:var(--fg-2)] file:mr-2 file:h-[30px] file:rounded-[var(--radius-sm)] file:border file:border-[color:var(--line-2)] file:bg-[var(--bg-2)] file:px-2.5 file:text-[length:var(--text-sm)] file:text-[color:var(--fg-1)]"
+        />
+        {templateError && (
+          <p className="mb-3 text-[length:var(--text-xs)] text-[color:var(--fg-2)]" data-testid="import-template-error">{templateError}</p>
+        )}
+        {!templateError && <p className="mb-3 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">The .json beside the zip a template downloads as. It opens here as a new project.</p>}
 
         {busy && (
           <p className="mt-3 text-[length:var(--text-xs)] text-[color:var(--fg-2)]" data-testid="import-busy">

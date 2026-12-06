@@ -1822,6 +1822,7 @@ export default function Editor() {
       {importOpen && (
         <ImportDialog
           onClose={() => setImportOpen(false)}
+          onTemplate={(template) => { setImportOpen(false); startWith({ kind: "template", name: template.name, node: template.node }); }}
           onImported={(name, dir, files) => {
             setImportOpen(false);
             flash(`${name} imported · ${files.length} files`);
