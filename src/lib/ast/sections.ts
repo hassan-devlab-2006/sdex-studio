@@ -38,6 +38,13 @@ export type Copy = {
   sub: string;
   cta: string;
   cta2: string;
+  /** Where the two calls to action go. A button that navigates is a link; one that does not is a dead end. */
+  ctaTo?: string;
+  cta2To?: string;
+  /** An interior page opens on its own title and its own sentence, never on the home page's headline. */
+  pageTitle?: string;
+  pageSub?: string;
+  pageBody?: string;
   items: Item[];
   quotes: Quote[];
   faq: Faq[];
@@ -46,11 +53,13 @@ export type Copy = {
   contact: string[];
   code: string[];
   legal: string;
-  columns: { title: string; links: string[] }[];
   heads?: Record<string, string>;
 };
 
-export type Ctx = { d: Design; brand: string; copy: Copy; photos: Photo[]; nav: string[] };
+/** One page of the site: the screen id the links point at, and the label the nav shows. */
+export type PageLink = { id: string; label: string };
+
+export type Ctx = { d: Design; brand: string; copy: Copy; photos: Photo[]; pages: PageLink[] };
 export type Photo = { src: string; caption: string };
 
 let seq = 0;
@@ -89,6 +98,12 @@ const body = (text: string, d: Design, size = "17px") =>
 
 const eyebrow = (text: string, d: Design) =>
   t(text.toUpperCase(), { fontFamily: d.body, fontSize: "12px", fontWeight: "600", letterSpacing: "0.12em", color: d.accent });
+
+/** props.go is what the renderer turns into a real link to that screen, in the editor and in a shared page. */
+const go = (n: ForgeNode, to?: string): ForgeNode => {
+  if (to) n.props = { ...n.props, go: to };
+  return n;
+};
 
 const button = (label: string, d: Design, kind: "solid" | "ghost" = "solid") =>
   el(
@@ -138,16 +153,17 @@ const card = (d: Design, children: ForgeNode[], pad = "28px") =>
 
 export const SECTIONS = {
   nav(ctx: Ctx): ForgeNode {
-    const { d, brand, nav } = ctx;
+    const { d, brand, copy, pages } = ctx;
     return el(
       "Row",
       "Nav",
       { display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: "24px", width: "100%", maxWidth: "1120px", margin: "0 auto", padding: "20px 32px" },
       {},
       [
-        t(brand, { fontFamily: d.display, fontSize: "20px", fontWeight: "600", color: d.text, letterSpacing: "-0.01em" }, "Brand"),
-        row(d, nav.filter((v, i, a) => a.indexOf(v) === i).map((label) => t(label, { fontFamily: d.body, fontSize: "15px", color: d.muted })), "28px", "Links"),
-        button(ctx.copy.cta, d, "solid"),
+        // A two word wordmark must stay on one line: without this the brand column squeezes and wraps.
+        t(brand, { fontFamily: d.display, fontSize: "20px", fontWeight: "600", color: d.text, letterSpacing: "-0.01em", whiteSpace: "nowrap" }, "Brand"),
+        row(d, pages.map((p) => go(t(p.label, { fontFamily: d.body, fontSize: "15px", color: d.muted }, p.label), p.id)), "28px", "Links"),
+        go(button(copy.cta, d, "solid"), copy.ctaTo ?? pages[0]?.id),
       ],
     );
   },
@@ -161,7 +177,7 @@ export const SECTIONS = {
       [
         wrap(d, [
           row(d, [
-            col(d, [eyebrow(copy.eyebrow, d), heading(copy.headline, d, "56px", "h1"), body(copy.sub, d, "18px"), row(d, [button(copy.cta, d), button(copy.cta2, d, "ghost")], "12px", "Actions")], media.length ? "48%" : "100%", "20px", "Hero copy"),
+            col(d, [eyebrow(copy.eyebrow, d), heading(copy.headline, d, "56px", "h1"), body(copy.sub, d, "18px"), row(d, [go(button(copy.cta, d), copy.ctaTo), go(button(copy.cta2, d, "ghost"), copy.cta2To)], "12px", "Actions")], media.length ? "48%" : "100%", "20px", "Hero copy"),
             ...(media.length ? [col(d, media, "48%", "16px", "Hero media")] : []),
           ], "4%"),
         ]),
@@ -186,7 +202,7 @@ export const SECTIONS = {
               eyebrow(copy.eyebrow, d),
               heading(copy.headline, d, "60px", "h1"),
               body(copy.sub, d, "19px"),
-              ...(has ? [] : [row(d, [button(copy.cta, d), button(copy.cta2, d, "ghost")], "12px", "Actions")]),
+              row(d, [go(button(copy.cta, d), copy.ctaTo), go(button(copy.cta2, d, "ghost"), copy.cta2To)], "12px", "Actions"),
             ],
             "760px",
             "20px",
@@ -196,7 +212,7 @@ export const SECTIONS = {
         ], has ? "36px" : "8px"),
       ],
       d.bg,
-      has ? "80px" : "64px",
+      has ? "80px" : "52px",
     );
   },
 
@@ -208,10 +224,9 @@ export const SECTIONS = {
       [
         wrap(d, [
           row(d, [
-            col(d, [eyebrow(copy.eyebrow, d), heading(copy.headline, d, "52px", "h1"), body(copy.sub, d, "18px"), row(d, [button(copy.cta, d)], "12px", "Actions")], photos[1] ? "52%" : "100%", "18px", "Hero copy"),
+            col(d, [eyebrow(copy.eyebrow, d), heading(copy.headline, d, "52px", "h1"), body(copy.sub, d, "18px"), row(d, [go(button(copy.cta, d), copy.ctaTo), go(button(copy.cta2, d, "ghost"), copy.cta2To)], "12px", "Actions")], photos[1] ? "52%" : "100%", "18px", "Hero copy"),
             ...(photos[1] ? [col(d, [picture(photos[1].src, d, "360px")], "44%", "16px", "Hero media")] : []),
           ], "4%"),
-          ...(photos[2] ? [wrap(d, [picture(photos[2].src, d, "300px")])] : []),
         ]),
       ],
       d.alt,
@@ -267,10 +282,10 @@ export const SECTIONS = {
     const { d, copy, photos } = ctx;
     const pair = (item: Item, src: string | undefined, flip: boolean) => {
       const media = src ? [col(d, [picture(src, d, "340px")], "46%", "16px", "Media")] : [];
-      const text = col(d, [heading(item.title, d, "32px"), body(item.body, d), row(d, [button(copy.cta2, d, "ghost")], "12px", "Actions")], media.length ? "46%" : "100%", "16px", "Copy");
+      const text = col(d, [heading(item.title, d, "32px"), body(item.body, d), row(d, [go(button(copy.cta2, d, "ghost"), copy.cta2To)], "12px", "Actions")], media.length ? "46%" : "100%", "16px", "Copy");
       return row(d, flip && media.length ? [media[0], text] : [text, ...media], "8%", "Split");
     };
-    return section("Splits", d, [wrap(d, [pair(copy.items[1] ?? copy.items[0], photos[1]?.src, false), pair(copy.items[2] ?? copy.items[0], photos[2]?.src, true)], "72px")], d.alt);
+    return section("Splits", d, [wrap(d, [pair(copy.items[1] ?? copy.items[0], photos[0]?.src, false), pair(copy.items[2] ?? copy.items[0], photos[1]?.src, true)], "72px")], d.alt);
   },
 
   gallery(ctx: Ctx): ForgeNode {
@@ -352,7 +367,7 @@ export const SECTIONS = {
                 t(tier.name, { fontFamily: d.display, fontSize: "22px", fontWeight: "600", color: d.text }),
                 t(tier.note, { fontFamily: d.body, fontSize: "15px", color: d.muted }),
                 ...tier.features.map((f) => t(f, { fontFamily: d.body, fontSize: "15px", color: d.text, lineHeight: "1.5" })),
-                button(copy.cta, d, i === 1 ? "solid" : "ghost"),
+                go(button(copy.cta, d, i === 1 ? "solid" : "ghost"), copy.ctaTo),
               ]),
             ),
             "3.5%",
@@ -388,7 +403,7 @@ export const SECTIONS = {
       [
         wrap(d, [
           col(d, [heading(copy.heads?.cta ?? copy.headline, d, "40px", "h2"), t(copy.heads?.ctaSub ?? copy.sub, { fontFamily: d.body, fontSize: "17px", lineHeight: "1.6", color: d.accentText, opacity: "0.9" })], "640px", "16px", "CTA copy"),
-          row(d, [button(copy.cta, d), button(copy.cta2, d, "ghost")], "12px", "Actions"),
+          row(d, [go(button(copy.cta, d), copy.ctaTo), go(button(copy.cta2, d, "ghost"), copy.cta2To)], "12px", "Actions"),
         ], "24px"),
       ],
       d.accent,
@@ -397,7 +412,7 @@ export const SECTIONS = {
 
   articles(ctx: Ctx): ForgeNode {
     const { d, copy, photos } = ctx;
-    const entries = (photos.slice(3).length ? photos.slice(3) : photos).slice(0, 3);
+    const entries = photos.slice(0, 3);
     return section(
       "Articles",
       d,
@@ -442,7 +457,7 @@ export const SECTIONS = {
       d,
       [
         wrap(d, [
-          col(d, [eyebrow(copy.eyebrow, d), heading(copy.heads?.code ?? "Quickstart", d, "34px"), body(copy.sub, d, "16px")], "100%", "12px", "Section head"),
+          col(d, [eyebrow(copy.eyebrow, d), heading(copy.heads?.code ?? "Quickstart", d, "34px"), body(copy.pageBody || copy.sub, d, "16px")], "100%", "12px", "Section head"),
           el(
             "Box",
             "Code block",
@@ -457,23 +472,138 @@ export const SECTIONS = {
   },
 
   footer(ctx: Ctx): ForgeNode {
-    const { d, brand, copy } = ctx;
+    const { d, brand, copy, pages } = ctx;
+    // Only pages that exist become links. A footer column of words that look like links and go nowhere
+    // is the same broken promise as a nav item that does nothing, so the other columns are plain text.
+    const columns: ForgeNode[] = [
+      col(
+        d,
+        [
+          t("PAGES", { fontFamily: d.body, fontSize: "12px", fontWeight: "600", letterSpacing: "0.1em", color: d.muted }),
+          ...pages.map((p) => go(t(p.label, { fontFamily: d.body, fontSize: "14px", color: d.text, lineHeight: "1.9" }, p.label), p.id)),
+        ],
+        "22%",
+        "6px",
+        "Column",
+      ),
+    ];
+    if (copy.contact.length) {
+      columns.push(
+        col(
+          d,
+          [
+            t("CONTACT", { fontFamily: d.body, fontSize: "12px", fontWeight: "600", letterSpacing: "0.1em", color: d.muted }),
+            ...copy.contact.map((line) => t(line, { fontFamily: d.body, fontSize: "14px", color: d.muted, lineHeight: "1.9" })),
+          ],
+          "30%",
+          "6px",
+          "Column",
+        ),
+      );
+    }
     return section(
       "Footer",
       d,
       [
         wrap(d, [
-          row(d, [
-            col(d, [t(brand, { fontFamily: d.display, fontSize: "20px", fontWeight: "600", color: d.text })], "28%", "8px", "Brand"),
-            ...copy.columns.slice(0, 3).map((column) =>
-              col(d, [t(column.title.toUpperCase(), { fontFamily: d.body, fontSize: "12px", fontWeight: "600", letterSpacing: "0.1em", color: d.muted }), ...column.links.map((link) => t(link, { fontFamily: d.body, fontSize: "14px", color: d.text, lineHeight: "1.9" }))], "20%", "6px", "Column"),
-            ),
-          ], "4%"),
+          row(d, [col(d, [t(brand, { fontFamily: d.display, fontSize: "20px", fontWeight: "600", color: d.text })], "28%", "8px", "Brand"), ...columns], "4%"),
           t(copy.legal, { fontFamily: d.body, fontSize: "13px", color: d.muted }),
         ], "36px"),
       ],
       d.surface,
       "56px",
+    );
+  },
+
+  /** An interior page opens on its own h1, so every page has exactly one and none repeats the home headline. */
+  pageHead(ctx: Ctx): ForgeNode {
+    const { d, copy } = ctx;
+    return section(
+      "Page head",
+      d,
+      [
+        wrap(d, [
+          col(d, [eyebrow(copy.eyebrow, d), heading(copy.pageTitle ?? copy.headline, d, "54px", "h1"), body(copy.pageSub ?? copy.sub, d, "19px")], "820px", "18px", "Page copy"),
+        ], "8px"),
+      ],
+      d.bg,
+      "64px",
+    );
+  },
+
+  /** The long form of the story: real paragraphs beside one photograph, for an about page. */
+  story(ctx: Ctx): ForgeNode {
+    const { d, copy, photos } = ctx;
+    const paras = (copy.pageBody ?? copy.sub).split("\n\n").filter((p) => p.trim());
+    const media = photos[0]
+      ? [col(d, [picture(photos[0].src, d, "400px"), t(photos[0].caption, { fontFamily: d.body, fontSize: "14px", color: d.muted, lineHeight: "1.5" })], "42%", "10px", "Media")]
+      : [];
+    return section(
+      "Story",
+      d,
+      [
+        wrap(d, [
+          row(d, [
+            col(d, [heading(copy.heads?.story ?? "The story", d, "34px"), ...paras.map((p) => body(p, d, "17px"))], media.length ? "52%" : "760px", "16px", "Story copy"),
+            ...media,
+          ], "6%"),
+        ], "20px"),
+      ],
+      d.alt,
+    );
+  },
+
+  /** A dated changelog: the date is the row's own column, so the entries read as a history. */
+  entries(ctx: Ctx): ForgeNode {
+    const { d, copy } = ctx;
+    return section(
+      "Changelog",
+      d,
+      [
+        wrap(d, [
+          col(d, [eyebrow(copy.eyebrow, d), heading(copy.heads?.entries ?? "Changelog", d, "38px")], "640px", "12px", "Section head"),
+          ...copy.items.slice(0, 5).map((item) =>
+            el(
+              "Row",
+              "Entry",
+              { display: "flex", flexDirection: "row", alignItems: "flex-start", gap: "28px", width: "100%", padding: "22px 0", borderBottomWidth: "1px", borderColor: d.border, borderStyle: "solid" },
+              {},
+              [
+                t(item.meta ?? "", { fontFamily: d.body, fontSize: "12.5px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: d.muted, width: "150px" }),
+                col(d, [t(item.title, { fontFamily: d.display, fontSize: "20px", fontWeight: "600", color: d.text }), body(item.body, d, "15px")], "72%", "6px", "Entry copy"),
+              ],
+            ),
+          ),
+        ], "8px"),
+      ],
+      d.bg,
+    );
+  },
+
+  /** A reference list: the signature on the left in monospace, the description on the right. */
+  endpoints(ctx: Ctx): ForgeNode {
+    const { d, copy } = ctx;
+    return section(
+      "Endpoints",
+      d,
+      [
+        wrap(d, [
+          col(d, [eyebrow(copy.eyebrow, d), heading(copy.heads?.endpoints ?? "Reference", d, "38px")], "640px", "12px", "Section head"),
+          ...copy.items.slice(0, 6).map((item) =>
+            el(
+              "Row",
+              "Endpoint",
+              { display: "flex", flexDirection: "row", alignItems: "flex-start", gap: "28px", width: "100%", padding: "20px 0", borderBottomWidth: "1px", borderColor: d.border, borderStyle: "solid" },
+              {},
+              [
+                t(item.title, { fontFamily: "'Menlo', 'Consolas', monospace", fontSize: "13.5px", fontWeight: "600", color: d.text, width: "40%", lineHeight: "1.6" }),
+                col(d, [body(item.body, d, "15px"), ...(item.meta ? [t(item.meta, { fontFamily: d.body, fontSize: "13px", color: d.muted })] : [])], "56%", "4px", "Endpoint copy"),
+              ],
+            ),
+          ),
+        ], "8px"),
+      ],
+      d.alt,
     );
   },
 } as const;
