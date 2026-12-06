@@ -187,7 +187,7 @@ export function Studio() {
   useEffect(() => {
     if (!conn) return;
     void pull();
-    // No timer: a pane at rest must cost nothing. Pull when the person comes back to the tab; the finished-turn
+    // A pane at rest must cost nothing. Pull when the person comes back to the tab; the finished-turn
     // effect below refreshes after real work.
     const onVisible = () => { if (document.visibilityState === "visible") void pull(); };
     window.addEventListener("focus", onVisible);
@@ -197,6 +197,41 @@ export function Studio() {
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [conn, pull]);
+
+  /**
+   * Adaptive polling: a 2s pull runs only while a turn is actually running AND the tab is visible.
+   * A ten minute run watched end to end is ~300 reads. A finished run or a hidden tab stops the timer,
+   * so at rest this pane costs zero.
+   */
+  const runningTurnId = (room?.turns ?? []).find((t) => t.status === "running")?.id ?? null;
+  useEffect(() => {
+    if (!conn || !runningTurnId) return;
+    let timer: ReturnType<typeof setInterval> | null = null;
+    const stopTimer = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+    const start = () => {
+      if (timer || document.visibilityState !== "visible") return;
+      timer = setInterval(() => { void pull(); }, 2000);
+    };
+    const onVis = () => {
+      if (document.visibilityState === "visible") {
+        void pull();
+        start();
+      } else {
+        stopTimer();
+      }
+    };
+    start();
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      stopTimer();
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [conn, pull, runningTurnId]);
 
   // After each finished turn, refresh the file list: the workspace really changed.
   const doneCount = room?.stats.done ?? 0;

@@ -407,13 +407,20 @@ export default function Editor() {
   }
 
   /**
-   * A record claimed by an agent can change while this tab is open. Every few seconds, when there is
-   * nothing unsaved here, take the newer revision so the person sees what the agent did.
+   * A record claimed by an agent can change while this tab is open. Take the newer revision so the person
+   * sees what the agent did — but only while something is actually happening.
+   *
+   * Cost rule: at rest this costs nothing. A check runs when the person comes back to the tab, and a 2s
+   * timer runs only inside a burst window opened by real input (typing, clicking, focusing) and closed
+   * 60s after the last one. A hidden tab never checks and never keeps a timer.
    */
   useEffect(() => {
     let stop = false;
-    // No timer: an open tab at rest must cost nothing. The check runs when the person comes back to the tab
-    // (focus, or visible again), which is the moment a stale view would otherwise be seen.
+    let timer: ReturnType<typeof setInterval> | null = null;
+    let burstUntil = 0;
+    const BURST_MS = 60_000;
+    const INTERVAL_MS = 2_000;
+
     const check = async () => {
       if (stop || dirtyRef.current || savingRef.current) return;
       const meta = await sessionMeta();
@@ -424,13 +431,51 @@ export default function Editor() {
       if (stop || !loaded || loaded.where !== "server" || dirtyRef.current) return;
       if (adopt(loaded)) flash("Pulled the agent's change");
     };
-    const onVisible = () => { if (document.visibilityState === "visible") void check(); };
+
+    const stopTimer = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+    const startTimer = () => {
+      if (stop || timer || document.visibilityState !== "visible") return;
+      timer = setInterval(() => {
+        // The burst window can expire while the timer is alive: close it and go back to zero.
+        if (stop || Date.now() > burstUntil || document.visibilityState !== "visible") {
+          stopTimer();
+          return;
+        }
+        void check();
+      }, INTERVAL_MS);
+    };
+    const onInput = () => {
+      burstUntil = Date.now() + BURST_MS;
+      startTimer();
+    };
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") {
+        stopTimer();
+        return;
+      }
+      // Coming back to the tab is the moment a stale view would otherwise be seen.
+      void check();
+      if (Date.now() < burstUntil) startTimer();
+    };
+
     window.addEventListener("focus", onVisible);
     document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("keydown", onInput, true);
+    window.addEventListener("pointerdown", onInput, true);
+    window.addEventListener("input", onInput, true);
     return () => {
       stop = true;
+      stopTimer();
       window.removeEventListener("focus", onVisible);
       document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("keydown", onInput, true);
+      window.removeEventListener("pointerdown", onInput, true);
+      window.removeEventListener("input", onInput, true);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
