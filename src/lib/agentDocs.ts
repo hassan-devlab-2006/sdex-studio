@@ -23,7 +23,7 @@ The same commands exist in the visual editor, so a person can open the project a
 - Base URL: the origin you are reading this on.
 - Auth: one API key per project, format sdex_sk_..., sent as "Authorization: Bearer <key>". Only a hash is stored. The key is shown once, when it is created.
 - Starting a NEW project: over MCP call create_project {name, ast?}. It returns projectId and projectKey (shown once). Then pass projectId and projectKey as extra arguments on add_node, update_node, remove_node, replace_project, get_project, rename_project and export_code to build it. The connected project is never touched, so never use replace_project on an existing project just to start fresh. Over REST use POST /api/v1/projects.
-- ACCOUNT connection (code starting w_): one key, full control of the owner's whole account (every project, create, edit, delete to trash, restore) and nothing outside it. Tools: list_projects, create_project (inside the account), delete_project (moves to trash, never erased), restore_project, list_trash; every project tool then needs projectId. Every replace_project and remove_node saves the earlier version first: list_revisions and restore_revision bring it back. REST: POST /api/v1/workspaces, GET/POST /api/v1/workspaces/{id}/projects, DELETE or POST /api/v1/workspaces/{id}/projects/{pid} (trash / restore), GET .../trash. DELETE /api/v1/projects/{id} is also a soft delete.
+- ACCOUNT: every connection has one, whether its key starts sdex_sk_ (a project) or sdex_wk_ (a workspace). A project key made in the editor's Agents panel belongs to that person's account, so the account tools work with it: list_projects, list_trash, delete_project (to trash, never erased), restore_project, duplicate_project, share_project. A project you create while connected stays in the account. A key made with POST /api/v1/projects that no editor account adopted has an account of exactly one project, and list_projects says so. Every replace_project and remove_node saves the earlier version first: list_revisions and restore_revision bring it back. REST: POST /api/v1/workspaces, GET/POST /api/v1/workspaces/{id}/projects, DELETE or POST /api/v1/workspaces/{id}/projects/{pid} (trash / restore), GET .../trash. DELETE /api/v1/projects/{id} is also a soft delete.
 - Where the key comes from: the user opens a project in the editor, opens the Connect an agent panel and presses Create API key. Or you create one yourself: POST /api/v1/projects with {"name": "...", "ast": <page tree>} (no auth needed). The reply has id, key and syncToken.
 - Claude and ChatGPT connectors: use the Server URL <origin>/api/mcp. They sign in with OAuth 2.1 (discovery at /.well-known/oauth-protected-resource, dynamic client registration, PKCE). On the sign-in page paste the Connection code, which is <projectId>.<key>. Clients that cannot sign in may send the key as a Bearer header or as ?key=<key> (treat such a URL as a secret).
 - Rate limit: 20 failed auths per minute per client, then HTTP 429.
@@ -57,7 +57,7 @@ A node is {id, type, name, props, style, children}.
 - DELETE /api/v1/projects/{id}/nodes/{nodeId}. Remove a node and its subtree.
 - POST /api/v1/projects/{id}/kit  {name, tagline?, description?, accent?, mode?, features?, stats?, plans?, testimonials?, logos?, projects?}. Replace the project with a complete 7-screen platform (same as MCP build_platform). Use it first.
 - GET /api/v1/projects/{id}/preview?screen=home. Static HTML of one screen to open or screenshot. Use it after every meaningful change.
-- POST /api/v1/projects/{id}/ops  {op, ...args}. Run an editor action. ops: list_blocks, add_block, list_templates, use_template, list_template_sections, add_template_section, move_node, reorder_node, duplicate_node, swap_nodes, recolor, replace_text, list_icons, list_colors, set_font, set_radius, style_all. Each is explained in section 5.
+- POST /api/v1/projects/{id}/ops  {op, ...args}. Run an editor action. Every editor action is here: list_blocks, add_block, list_templates, use_template, list_template_sections, add_template_section, list_piece_kinds, list_pieces, add_piece, list_characters, add_character, list_fonts, list_icons, move_node, reorder_node, duplicate_node, swap_nodes, group_nodes, ungroup_node, recolor, replace_text, set_color, set_gradient, set_effect, set_chart_data, set_table_rows, get_theme, set_theme, set_font, set_radius, style_all, undo, redo. Each is explained in section 5.
 - GET /api/v1/projects/{id}/activity. Log of agent writes.
 - GET /api/v1/projects/{id}/export. {files:[{path, content}]} of a Next.js + Tailwind project (app/page.tsx and more).
 Errors: 401 bad or missing key, 404 unknown project, 400/422 invalid tree (read the issues), 429 too many failed attempts.
@@ -77,6 +77,11 @@ Errors: 401 bad or missing key, 404 unknown project, 400/422 invalid tree (read 
 - list_revisions / restore_revision {rev}. The undo: earlier versions are saved before big changes. Use when a change went wrong.
 - build_platform {name, ...}. Builds a complete 7-screen platform in one call. Use it right after create_project.
 - render_preview {screen?}. Static HTML of a screen so you can see it. Use after each change that matters.
+- The account: list_projects, list_trash, delete_project {projectId}, restore_project {projectId}, duplicate_project {projectId, name?}, share_project {projectId, rotate?}. The person's Projects panel, with the same key.
+- The parts library: list_piece_kinds, list_pieces {kind, query?, limit?, offset?}, add_piece {pieceId} or {kind, name}. 4,119 real pieces in 26 kinds, the same library the editor's Parts tab shows.
+- Characters: list_characters, add_character {id}. Fonts: list_fonts, then set_font with an id or a CSS stack.
+- Theme: get_theme, set_theme {canvas, surface, surfaceAlt, border, text, muted, accent, accentText, font, radius}. This is the theme panel: it re-bakes every style from the old tokens to the new ones.
+- Images: upload_image {data (base64 or data: URL), mimeType}. Returns a URL to use as props.src. Grouping: group_nodes {nodeIds}, ungroup_node {nodeId}. Undo: undo, redo.
 Editor actions as commands (each one: what it does. Use it: when):
 ${opsMarkdown()}
 
@@ -96,7 +101,7 @@ Credits: Dots styles are inspired by OpenAI Dots (design belongs to OpenAI). Cla
 Example: {"type":"Image","name":"Dots Blue","props":{"src":"/characters/dots-blue.svg","alt":"Dots Blue character"},"style":{"width":"200px","height":"200px","background":"transparent","borderWidth":"0px"}}
 
 ## 7. Theme and look
-Projects have 8 theme colors: canvas, surface, surfaceAlt, border, text, muted, accent, accentText. Set them in the editor (Theme tab, six ready palettes). Over the API, set background/color/borderColor styles directly. Keep contrast readable (light text on dark canvas, or the reverse).
+Projects have 8 theme colors: canvas, surface, surfaceAlt, border, text, muted, accent, accentText, plus font and radius. A person sets them in the Theme panel; an agent calls set_theme with the same tokens, which re-bakes every style the old tokens produced, so one call moves the whole design and keeps contrast. get_theme reads the tokens the project is on. recolor {from, to} is still there for a single stray hex, and set_color / set_gradient / set_effect for one element.
 
 ## 8. Icons
 Icon nodes use props.name from the built-in SVG icon set (for example star, chart, lock, layers). Prefer Icon nodes over emoji, which render as empty boxes on many devices.

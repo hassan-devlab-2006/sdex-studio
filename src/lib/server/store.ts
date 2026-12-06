@@ -26,6 +26,10 @@ export type ApiProject = {
   trashedAt?: string;
   /** Last snapshots taken before destructive edits, so they can be restored. */
   history?: Hist[];
+  /** Trees an undo replaced, so redo can put them back. Cleared by any new edit. */
+  redo?: Hist[];
+  /** The project theme tokens, when the editor has recorded them. */
+  theme?: Record<string, string>;
   /** Read-only share token: /s/<id>?t=<share> renders the built site with no key and no sign-in. */
   share?: string;
 };
@@ -203,6 +207,7 @@ export function writeProject(id: string, mutate: (p: ApiProject) => void): ApiPr
   const p = db.projects[id];
   if (!p) return null;
   mutate(p);
+  p.redo = [];
   p.rev += 1;
   p.updatedAt = new Date().toISOString();
   save(db, true, id);
@@ -219,6 +224,35 @@ export function deleteProject(id: string) {
   const db = load();
   delete db.projects[id];
   save(db, true, id);
+}
+
+/** Undo: put the newest snapshot back, and keep the tree it replaced so redo can return it. */
+export function undoProject(id: string): { rev: number; ast: ForgeNode } | null {
+  const db = load();
+  const p = db.projects[id];
+  if (!p) return null;
+  const last = (p.history ?? []).pop();
+  if (!last) return null;
+  p.redo = [...(p.redo ?? []), { rev: p.rev, at: new Date().toISOString(), ast: p.ast }].slice(-MAX_HISTORY);
+  p.ast = last.ast;
+  p.rev += 1;
+  p.updatedAt = new Date().toISOString();
+  save(db, true, id);
+  return { rev: p.rev, ast: p.ast };
+}
+/** Redo: put back the tree the last undo replaced. */
+export function redoProject(id: string): { rev: number; ast: ForgeNode } | null {
+  const db = load();
+  const p = db.projects[id];
+  if (!p) return null;
+  const next = (p.redo ?? []).pop();
+  if (!next) return null;
+  p.history = [...(p.history ?? []), { rev: p.rev, at: new Date().toISOString(), ast: p.ast }].slice(-MAX_HISTORY);
+  p.ast = next.ast;
+  p.rev += 1;
+  p.updatedAt = new Date().toISOString();
+  save(db, true, id);
+  return { rev: p.rev, ast: p.ast };
 }
 
 const MAX_HISTORY = 8;

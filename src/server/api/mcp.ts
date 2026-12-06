@@ -1,6 +1,9 @@
 import { renderHtml } from "@/lib/render-html";
 import { applyPlatform } from "@/lib/server/api";
-import { listMembers, writeProject, createProject, authorize, hydrate, getProject, addMember, trashProject, restoreProject, snapshot, newId, type ApiProject } from "@/lib/server/store";
+import { listMembers, writeProject, createProject, createWorkspace, authorize, hydrate, getProject, addMember, trashProject, restoreProject, snapshot, newId, newKey, type ApiProject } from "@/lib/server/store";
+import { accountOf, accountProjects, duplicateProject } from "@/lib/server/account";
+import { put } from "@/lib/server/storage";
+import { sniffImage, type ImageExt } from "@/lib/server/imagecheck";
 import { sanitizeNode, validateNode } from "@/lib/ast/validate";
 import { readJson, authReq, createBlocked, agentLimited, clientFingerprint, sandboxCreateBlocked } from "@/lib/server/guard";
 import { origin, CORS } from "@/lib/server/oauth";
@@ -62,16 +65,26 @@ const REV_TOOLS = [
   { name: "list_revisions", description: "List saved earlier versions of the project (kept before every replace_project and remove_node).", inputSchema: { type: "object", properties: { ...TARGET } } },
   { name: "restore_revision", description: "Put a saved earlier version back (the current tree is saved first, so this is undoable).", inputSchema: { type: "object", properties: { rev: { type: "number" }, ...TARGET }, required: ["rev"] } },
 ];
-const WS_TOOLS = [
-  ...REV_TOOLS,
-  { name: "list_projects", description: "List every project in this account. This connection controls the whole account, like the owner, and nothing outside it.", inputSchema: { type: "object", properties: {} } },
-  { name: "delete_project", description: "Move a project to the trash. Nothing is erased: restore_project brings it back.", inputSchema: { type: "object", properties: idProp, required: ["projectId"] } },
+const WS_TOOLS = [...REV_TOOLS];
+
+/**
+ * The account tools. A person's Projects panel has these: their list, a trash, duplicate, rename,
+ * delete, restore, and a share link. Every connection gets them, scoped to the account its key
+ * belongs to and to nothing outside it.
+ */
+const ACCOUNT_TOOLS = [
+  { name: "list_projects", description: "List every project in this account, newest first, with node counts. This connection reaches the whole account, like the owner, and nothing outside it. Then pass projectId and projectKey on later calls to work on one.", inputSchema: { type: "object", properties: {} } },
+  { name: "list_trash", description: "List the projects in this account that were deleted and can be restored.", inputSchema: { type: "object", properties: {} } },
+  { name: "delete_project", description: "Move a project to the trash, the editor's delete. Nothing is erased: restore_project brings it back.", inputSchema: { type: "object", properties: idProp, required: ["projectId"] } },
   { name: "restore_project", description: "Restore a project from the trash.", inputSchema: { type: "object", properties: idProp, required: ["projectId"] } },
-  { name: "list_trash", description: "List deleted projects in this account that can be restored.", inputSchema: { type: "object", properties: {} } },
+  { name: "duplicate_project", description: "Copy a project's whole tree into a new project in this account, the editor's Duplicate. Returns the new projectId and its key.", inputSchema: { type: "object", properties: { ...idProp, name: { type: "string", description: "Name for the copy. Defaults to '<name> copy'." } } } },
+  { name: "share_project", description: "The read-only link to a project: it opens the built site with no key and no sign-in. Pass rotate:true to retire the current link and mint a new one.", inputSchema: { type: "object", properties: { ...idProp, rotate: { type: "boolean", description: "Mint a new link and retire the old one." } } } },
+  { name: "upload_image", description: "Store an image and get back a URL to use as an Image node's props.src. Send data as base64 (or a data: URL) and the mimeType: image/png, image/jpeg, image/webp or image/gif, under 4 MB. This is the editor's own upload, so the file is served back from the same place.", inputSchema: { type: "object", properties: { data: { type: "string", description: "Base64 bytes, or a data: URL." }, mimeType: { type: "string", description: "image/png, image/jpeg, image/webp or image/gif." } }, required: ["data"] } },
 ];
+(TOOLS as unknown[]).push(...ACCOUNT_TOOLS);
 // The path from nothing to a built project, in the order an agent needs it. Clients that show a
 // shortened, paginated or truncated tool list still get the whole start-to-finish path first.
-const FIRST_TOOLS = ["describe_capabilities", "read_docs", "list_components", "library_index", "list_templates", "list_template_sections", "pull_part", "create_project", "start_platform", "build_platform", "compose_page", "compose", "get_project", "render_preview", "export_code"];
+const FIRST_TOOLS = ["describe_capabilities", "read_docs", "list_components", "list_projects", "library_index", "list_piece_kinds", "list_pieces", "list_templates", "list_template_sections", "pull_part", "create_project", "start_platform", "build_platform", "compose_page", "compose", "get_project", "render_preview", "export_code"];
 const orderedTools = (extra: unknown[]) => {
   const seen = new Set<string>();
   const all = ([...TOOLS, ...extra] as { name: string }[]).filter((t) => (seen.has(t.name) ? false : (seen.add(t.name), true)));
@@ -100,6 +113,14 @@ const LIB_TOOLS = [
   inputSchema: { type: "object", properties: { ...TARGET } },
 });
 const rpc = (id: unknown, result: unknown) => NextResponse.json({ jsonrpc: "2.0", id, result }, { headers: CORS });
+/** A project created by an agent that holds no key yet still needs an account, or it could never list itself again. */
+async function newAccountFor(project: ApiProject, fingerprint: string): Promise<{ accountId?: string; accountKey?: string }> {
+  try {
+    const made = await createWorkspace(fingerprint);
+    if (addMember(made.workspace.id, project.id)) return { accountId: made.workspace.id, accountKey: made.key };
+  } catch { /* it stays a standalone project; list_projects says so */ }
+  return {};
+}
 const rpcErr = (id: unknown, code: number, message: string) => NextResponse.json({ jsonrpc: "2.0", id, error: { code, message } });
 const text = (value: unknown, isError = false) => ({ content: [{ type: "text", text: typeof value === "string" ? value : JSON.stringify(value) }], isError });
 
@@ -427,7 +448,8 @@ export async function POST(req: Request) {
       if (!safe) return rpc(msg.id, text("ast rejected", true));
       let np: ApiProject, key: string;
       try { ({ project: np, key } = await createProject(newId("p"), String(a0.name ?? "New project").trim().slice(0, 80) || "New project", safe, clientFingerprint(req))); } catch (e) { return rpc(msg.id, text(`could not create project: ${(e as Error).message}`, true)); }
-      return rpc(msg.id, text({ projectId: np.id, projectKey: key, connectionCode: `${np.id}.${key}`, rev: np.rev, previewUrl: shareUrl(origin(req), np), how: "Pass projectId and projectKey as extra arguments on add_node, update_node, remove_node, replace_project, get_project, rename_project and export_code to work on this new project, or reconnect with ?project=<id> and the Bearer key. Store the key now, it is shown once. previewUrl is the read-only link to hand to the person who asked for the build: it opens the built site with no key and no sign-in, and shows the shareable screens." }));
+      const acct0 = await newAccountFor(np, clientFingerprint(req));
+      return rpc(msg.id, text({ projectId: np.id, projectKey: key, ...acct0, connectionCode: `${np.id}.${key}`, rev: np.rev, previewUrl: shareUrl(origin(req), np), how: "Pass projectId and projectKey as extra arguments on add_node, update_node, remove_node, replace_project, get_project, rename_project and export_code to work on this new project, or reconnect with ?project=<id> and the Bearer key. Store the key now, it is shown once. previewUrl is the read-only link to hand to the person who asked for the build: it opens the built site with no key and no sign-in, and shows the shareable screens." }));
     }
     // A fresh agent may also go straight to a built platform: create the project and build it in
     // the same call, then hand back the projectId and projectKey. Nothing existing is touched.
@@ -447,16 +469,22 @@ export async function POST(req: Request) {
       const d1 = built.data as { rev?: number; nodes?: number; screens?: unknown; pages?: string[]; finished?: { linksAdded: number; badgesHidden: number; pages?: number; errors?: string[] } };
       const finalTree = getProject(np1.id)?.ast;
       const verification = msg.params.name === "compose_page" && finalTree ? verifyProject(finalTree, String(a1.brand ?? name1)) : undefined;
-      return rpc(msg.id, text({ projectId: np1.id, projectKey: key1, rev: d1.rev ?? np1.rev, nodes: d1.nodes, screens: d1.pages ?? d1.screens ?? ["home"], previewUrl: shareUrl(origin(req), np1), ...(verification ? { verification } : {}), ...(d1.finished ? { finished: d1.finished } : {}), how: "Pass projectId and projectKey as extra arguments on update_node, get_project, render_preview, export_code and the other project tools. Store the key now: it is shown once. previewUrl is the read-only link to hand to the person who asked for the build: it opens the built site with no key and no sign-in." }));
+      const acct1 = await newAccountFor(np1, clientFingerprint(req));
+      return rpc(msg.id, text({ projectId: np1.id, projectKey: key1, ...acct1, rev: d1.rev ?? np1.rev, nodes: d1.nodes, screens: d1.pages ?? d1.screens ?? ["home"], previewUrl: shareUrl(origin(req), np1), ...(verification ? { verification } : {}), ...(d1.finished ? { finished: d1.finished } : {}), how: "Pass projectId and projectKey as extra arguments on update_node, get_project, render_preview, export_code and the other project tools. Store the key now: it is shown once. previewUrl is the read-only link to hand to the person who asked for the build: it opens the built site with no key and no sign-in." }));
     }
     // The library catalogue is public: it is the same data the Templates tab shows anyone, and a fresh
     // agent has to be able to see the templates and their parts before it holds a key of its own.
-    if (msg.method === "tools/call" && (msg.params?.name === "library_index" || msg.params?.name === "list_templates" || msg.params?.name === "list_template_sections")) {
+    if (msg.method === "tools/call" && (msg.params?.name === "library_index" || msg.params?.name === "list_templates" || msg.params?.name === "list_template_sections" || msg.params?.name === "list_piece_kinds" || msg.params?.name === "list_pieces" || msg.params?.name === "list_fonts" || msg.params?.name === "list_characters")) {
       if (agentLimited(clientFingerprint(req))) return deny(req, msg.id, 429, "too many requests, try later");
       const a2 = msg.params.arguments ?? {};
       const str2 = (k: string) => (typeof a2[k] === "string" ? String(a2[k]) : "");
       if (msg.params.name === "library_index") return rpc(msg.id, text(libraryIndex()));
       if (msg.params.name === "list_templates") return rpc(msg.id, text(listTemplates(str2("query"), str2("category"), { limit: typeof a2.limit === "number" ? a2.limit : undefined, offset: typeof a2.offset === "number" ? a2.offset : undefined, sections: a2.sections === true })));
+      if (["list_piece_kinds", "list_pieces", "list_fonts", "list_characters"].includes(String(msg.params.name))) {
+        // The content library is public, like the template catalogue: a fresh agent must be able to look before it holds a key.
+        const r = await runOp({ id: "", name: "", ast: { id: "root", type: "Page", name: "x", props: {}, style: {}, children: [] } as never, key: { salt: "", hash: "" }, sync: { salt: "", hash: "" }, rev: 0, updatedAt: "", createdAt: "" }, String(msg.params.name), a2 as Record<string, unknown>);
+        return r.ok ? rpc(msg.id, text(r.data)) : rpc(msg.id, text(r.error, true));
+      }
       const sections = await publicTemplateSections(str2("templateId"));
       if (!sections) return rpc(msg.id, text("unknown templateId: call list_templates", true));
       return rpc(msg.id, text(sections));
@@ -488,23 +516,6 @@ export async function POST(req: Request) {
     const t = getProject(pid);
     return t && t.ws === sessionP.id && t.kind !== "workspace" ? t : null;
   };
-  if (isWs && tool === "list_projects") {
-    const rows = [];
-    for (const m of members) { const t = await inWs(m); if (t && !t.trashedAt) rows.push({ projectId: t.id, name: t.name, rev: t.rev, nodes: countNodes(t.ast), updatedAt: t.updatedAt }); }
-    return rpc(msg.id, text(rows));
-  }
-  if (isWs && tool === "list_trash") {
-    const rows = [];
-    for (const m of members) { const t = await inWs(m); if (t && t.trashedAt) rows.push({ projectId: t.id, name: t.name, deletedAt: t.trashedAt, nodes: countNodes(t.ast) }); }
-    return rpc(msg.id, text(rows));
-  }
-  if (isWs && (tool === "delete_project" || tool === "restore_project")) {
-    const t = await inWs(String(a.projectId ?? ""));
-    if (!t) return rpc(msg.id, text("project not found in this account", true));
-    if (tool === "delete_project") { trashProject(t.id); return rpc(msg.id, text({ projectId: t.id, trashed: true, note: "Restore it any time with restore_project." })); }
-    restoreProject(t.id);
-    return rpc(msg.id, text({ projectId: t.id, restored: true }));
-  }
   if (isWs && tool === "create_project") {
     if (createBlocked(req)) return rpc(msg.id, text("too many projects created, try later", true));
     const raw = a.ast ?? { id: "root", type: "Page", name: "Blank page", props: {}, style: { width: "100%", minHeight: "100%", background: "var(--bg-canvas)", color: "var(--text-primary)" }, children: [] };
@@ -517,11 +528,15 @@ export async function POST(req: Request) {
     if (!addMember(sessionP.id, np.id)) return rpc(msg.id, text("could not attach project to workspace", true));
     return rpc(msg.id, text({ projectId: np.id, rev: np.rev, previewUrl: shareUrl(origin(req), np), how: "Pass projectId on every project tool (get_project, add_node, update_node, remove_node, replace_project, rename_project, export_code). previewUrl is the read-only link to hand to the person who asked for the build." }));
   }
-  if (isWs && !DOC_TOOLS.includes(tool)) {
+  const ACCOUNT_NAMES = ["list_projects", "list_trash", "delete_project", "restore_project", "duplicate_project", "share_project", "upload_image"];
+  if (isWs && !DOC_TOOLS.includes(tool) && !ACCOUNT_NAMES.includes(tool)) {
     const t = await inWs(String(a.projectId ?? ""));
     if (!t) return rpc(msg.id, text("projectId required and must be a project in this account. Call list_projects.", true));
     if (t.trashedAt) return rpc(msg.id, text("this project is in the trash: restore_project first", true));
     p = t;
+  } else if (!isWs && ACCOUNT_NAMES.includes(tool) && !(a.projectId && a.projectKey)) {
+    // Account tools run on the connection itself when no other project is named.
+    p = sessionP;
   } else if (!isWs && a.projectId && a.projectKey) {
     // A project made with create_project can be driven by passing its projectId and projectKey on any tool call.
     const pid = String(a.projectId);
@@ -532,6 +547,76 @@ export async function POST(req: Request) {
     p = t;
   }
   const pack = (r: { ok: true; data: unknown } | { ok: false; error: string }) => rpc(msg.id, r.ok ? text(r.data) : text(r.error, true));
+
+  // ---- The account: the person's Projects panel, reached with the same key ----
+  if (ACCOUNT_NAMES.includes(tool)) {
+    const acct = accountOf(p);
+    const inAccount = async (pid: string): Promise<ApiProject | null> => {
+      if (!pid) return null;
+      await hydrate(pid);
+      const t = getProject(pid);
+      if (!t || t.kind === "workspace") return null;
+      if (acct && t.ws === acct) return t;
+      if (!acct && t.id === p.id) return t;
+      return null;
+    };
+    if (tool === "list_projects" || tool === "list_trash") {
+      const rows = await accountProjects(p, { trash: tool === "list_trash" });
+      return rpc(msg.id, text({
+        account: acct || null,
+        count: rows.length,
+        projects: rows,
+        note: acct
+          ? "Every project in this account. Pass projectId and projectKey on later calls to work on one. A project you create while connected stays in this account."
+          : "This key is one project and is not attached to an editor account, so the list is just this project. Create the connection from the editor's Agents panel to get the person's whole list.",
+      }));
+    }
+    if (tool === "delete_project" || tool === "restore_project") {
+      const t = await inAccount(String(a.projectId ?? ""));
+      if (!t) return rpc(msg.id, text("projectId must be a project in this account. Call list_projects.", true));
+      if (tool === "delete_project") {
+        if (t.id === p.id) return rpc(msg.id, text("refusing to trash the project this key belongs to: name another project, or trash it from the editor", true));
+        trashProject(t.id);
+        return rpc(msg.id, text({ projectId: t.id, trashed: true, note: "Restore it any time with restore_project." }));
+      }
+      restoreProject(t.id);
+      return rpc(msg.id, text({ projectId: t.id, restored: true }));
+    }
+    if (tool === "duplicate_project") {
+      const src = a.projectId ? await inAccount(String(a.projectId)) : p.kind === "workspace" ? null : p;
+      if (!src) return rpc(msg.id, text("projectId must be a project in this account. Call list_projects.", true));
+      try {
+        const { project: copy, key } = await duplicateProject(src, typeof a.name === "string" ? a.name : undefined, clientFingerprint(req));
+        return rpc(msg.id, text({ projectId: copy.id, projectKey: key, name: copy.name, rev: copy.rev, nodes: countNodes(copy.ast), how: "Pass projectId and projectKey on later calls to work on the copy." }));
+      } catch (e) {
+        return rpc(msg.id, text(`could not duplicate: ${(e as Error).message}`, true));
+      }
+    }
+    if (tool === "share_project") {
+      const t = a.projectId ? await inAccount(String(a.projectId)) : p.kind === "workspace" ? null : p;
+      if (!t) return rpc(msg.id, text("projectId must be a project in this account. Call list_projects.", true));
+      if (a.rotate === true) writeProject(t.id, (x) => { x.share = newKey("sdx_sh"); });
+      const cur = getProject(t.id) ?? t;
+      return rpc(msg.id, text({ projectId: cur.id, url: shareUrl(origin(req), cur), rotated: a.rotate === true, note: "Read-only: it opens the built site with no key and no sign-in." }));
+    }
+    // upload_image: the same store the editor's upload writes to, so the URL works in the editor and in the export.
+    const raw = String(a.data ?? "");
+    const m = /^data:([^;]+);base64,(.*)$/s.exec(raw);
+    const mime = (m?.[1] ?? String(a.mimeType ?? "")).split(";")[0].trim().toLowerCase();
+    const b64 = (m ? m[2] : raw).replace(/\s+/g, "");
+    const ext = ({ "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" } as Record<string, ImageExt>)[mime];
+    if (!ext) return rpc(msg.id, text("data must be base64 or a data: URL, with mimeType image/png, image/jpeg, image/webp or image/gif", true));
+    let buf: Buffer;
+    try { buf = Buffer.from(b64, "base64"); } catch { return rpc(msg.id, text("data is not valid base64", true)); }
+    if (!buf.length) return rpc(msg.id, text("data is empty", true));
+    if (buf.length > 4 * 1024 * 1024) return rpc(msg.id, text("image must be under 4 MB", true));
+    if (!sniffImage(ext, buf)) return rpc(msg.id, text("those bytes are not a real image of that type", true));
+    const id = `${newKey("img").slice(4, 28)}.${ext}`;
+    try { await put(`uploads/${id}`, buf, { access: "private", allowOverwrite: false, addRandomSuffix: false, contentType: mime }); }
+    catch { return rpc(msg.id, text("storage unavailable, try again", true)); }
+    return rpc(msg.id, text({ url: `${origin(req)}/api/img/${id}`, bytes: buf.length, mimeType: mime, how: "Set it as an Image node's props.src with update_node, or as props.src on a new Image node." }));
+  }
+
   switch (msg.params?.name) {
     case "describe_capabilities": return rpc(msg.id, text(capabilitiesDoc()));
     case "list_components": return rpc(msg.id, text(describeComponents()));
@@ -580,6 +665,9 @@ export async function POST(req: Request) {
       if (!safe) return rpc(msg.id, text("ast rejected", true));
       let np: ApiProject, key: string;
       try { ({ project: np, key } = await createProject(newId("p"), String(a.name ?? "New project").trim().slice(0, 80) || "New project", safe, clientFingerprint(req))); } catch (e) { return rpc(msg.id, text(`could not create project: ${(e as Error).message}`, true)); }
+      // It belongs to the account it was created in, so list_projects finds it later.
+      const acctNew = accountOf(p);
+      if (acctNew && acctNew !== np.id) addMember(acctNew, np.id);
       return rpc(msg.id, text({ projectId: np.id, projectKey: key, connectionCode: `${np.id}.${key}`, rev: np.rev, previewUrl: shareUrl(origin(req), np), how: "Pass projectId and projectKey as extra arguments on add_node, update_node, remove_node, replace_project, get_project, rename_project and export_code to work on this new project. The existing project is not touched. Store the key now, it is shown once. previewUrl is the read-only link to hand over." }));
     }
     case "list_revisions": return rpc(msg.id, text((p.history ?? []).map((h) => ({ rev: h.rev, savedAt: h.at, nodes: countNodes(h.ast) }))));
@@ -592,7 +680,7 @@ export async function POST(req: Request) {
     }
     case "lint": { const v = verifyProject(p.ast, p.name); return rpc(msg.id, text(v)); }
     case "read_docs": return rpc(msg.id, text(AGENT_DOCS));
-    case "compose": case "rebrand": case "retheme": case "find_nodes": case "patch_node": case "delete_node": case "set_texts": case "fill_rows": case "set_nav": case "list_blocks": case "add_block": case "library_index": case "list_templates": case "pull_part": case "use_template": case "list_template_sections": case "add_template_section": case "move_node": case "reorder_node": case "duplicate_node": case "swap_nodes": case "recolor": case "replace_text": case "set_chart_data": case "set_table_rows": case "set_gradient": case "set_color": case "set_effect": case "list_icons": case "list_colors": case "list_texts": case "apply_ops": case "set_font": case "set_radius": case "style_all": { const r = await runOp(p, tool, a); return r.ok ? rpc(msg.id, text(r.data)) : rpc(msg.id, text(r.error, true)); }
+    case "compose": case "rebrand": case "retheme": case "find_nodes": case "patch_node": case "delete_node": case "set_texts": case "fill_rows": case "set_nav": case "list_blocks": case "add_block": case "library_index": case "list_templates": case "pull_part": case "use_template": case "list_template_sections": case "add_template_section": case "move_node": case "reorder_node": case "duplicate_node": case "swap_nodes": case "recolor": case "replace_text": case "set_chart_data": case "set_table_rows": case "set_gradient": case "set_color": case "set_effect": case "list_icons": case "list_colors": case "list_texts": case "apply_ops": case "set_font": case "set_radius": case "style_all": case "list_piece_kinds": case "list_pieces": case "add_piece": case "list_characters": case "add_character": case "list_fonts": case "get_theme": case "set_theme": case "group_nodes": case "ungroup_node": case "undo": case "redo": { const r = await runOp(p, tool, a); return r.ok ? rpc(msg.id, text(r.data)) : rpc(msg.id, text(r.error, true)); }
     case "build_platform": { const r = applyPlatform(p, a); return r.ok ? rpc(msg.id, text({ id: (r.data as {id:string}).id, rev: (r.data as {rev:number}).rev, nodes: (r.data as {nodes:number}).nodes, screens: ["home", "pricing", "signin", "signup", "dashboard", "projects", "settings"], previewUrl: shareUrl(origin(req), p), next: "Call render_preview {screen} to look at each screen, then update_node to adjust copy or styles. previewUrl is the read-only link to hand to the person who asked for the build." })) : rpc(msg.id, text(r.error, true)); }
     case "render_preview": return rpc(msg.id, text(renderHtml(p.ast, p.name, typeof a.screen === "string" ? a.screen : undefined)));
     case "export_code": return rpc(msg.id, text(exportFiles(p)));

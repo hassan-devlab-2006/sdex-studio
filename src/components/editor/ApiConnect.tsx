@@ -3,11 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import type { ForgeNode, ForgeProject } from "@/lib/ast/types";
 import { getSessionId } from "@/lib/session";
+import { themeOf } from "@/lib/ast/theme";
 import { claimSession } from "@/lib/persist";
 import { ACTIVITY_EVENT, STATUS_EVENT } from "./LiveAgentBadge";
 
 type Conn = { id: string; rev: number; syncToken: string };
 const connKey = (pid: string) => `forge.${getSessionId()}.api.${pid}`;
+const accountKey = () => `forge.${getSessionId()}.api.account`;
+const readAccount = (): { id: string; key: string } | null => {
+  try { return JSON.parse(window.localStorage.getItem(accountKey()) ?? "null"); } catch { return null; }
+};
 export const readConn = (pid: string): Conn | null => {
   try { return JSON.parse(window.localStorage.getItem(connKey(pid)) ?? "null"); } catch { return null; }
 };
@@ -58,9 +63,15 @@ export function ApiConnect({ project, onPull }: { project: ForgeProject; onPull:
   }, [conn]);
 
   async function connect() {
-    const r = await fetch("/api/v1/projects", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: project.name, ast: project.ast }) });
+    const acct = readAccount();
+    const r = await fetch("/api/v1/projects", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: project.name, ast: project.ast, theme: themeOf(project), ...(acct ? { workspaceId: acct.id, workspaceKey: acct.key } : {}) }),
+    });
     const j = await r.json();
     if (!r.ok) { setMsg(j.error ?? "Could not connect"); return; }
+    if (j.account?.id && j.account?.key) window.localStorage.setItem(accountKey(), JSON.stringify(j.account));
     const c = { id: j.id as string, rev: j.rev, syncToken: j.syncToken };
     window.localStorage.setItem(connKey(project.id), JSON.stringify(c));
     lastPushed.current = JSON.stringify(project.ast);

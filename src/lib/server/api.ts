@@ -226,6 +226,13 @@ export function applyPlatform(p: ApiProject, raw: unknown): Result {
 
 import { moveNode, cloneWithNewIds, recolorAll, replaceTextAll, moveSibling, findParent, collectColors, buildChartBars, buildTableChildren, shadeHex, hexA, gradientCss } from "@/lib/ast/ops";
 import { PRESETS } from "@/lib/ast/library";
+import { FONTS } from "@/lib/ast/fonts";
+import { CHARS2D, charNode } from "@/lib/ast/characters";
+import { PACKS, PLUSH, packNode, plushNode } from "@/lib/ast/mascotPacks";
+import { DEFAULT_THEME, adoptPart, retoken, type ForgeTheme } from "@/lib/ast/theme";
+import { groupNodes, ungroupNode } from "@/lib/ast/group";
+import { pieceKinds, listPieces, buildPiece } from "./piecesServer";
+import { redoProject, undoProject } from "./store";
 import { TEMPLATE_CATALOG } from "@/lib/ast/templates/catalog";
 import { buildCatalogTemplate } from "@/lib/ast/templates/loaders";
 import { ICONS } from "@/lib/ast/icons";
@@ -663,8 +670,20 @@ export async function runOp(p: ApiProject, op: string, raw: Record<string, unkno
       return { ok: true, data: collectColors(n, 24) };
     }
     case "set_font": {
-      const f = s("font"); if (!(f in FONT_SETS)) return fail(400, "font must be one of " + Object.keys(FONT_SETS).join(", "));
-      snapshot(p.id); return done(writeProject(p.id, (x) => { x.ast = applyFont(x.ast, f); x.ast.props = { ...x.ast.props, kitFont: f }; }));
+      const f = s("font");
+      if (f in FONT_SETS) {
+        snapshot(p.id); return done(writeProject(p.id, (x) => { x.ast = applyFont(x.ast, f); x.ast.props = { ...x.ast.props, kitFont: f }; }));
+      }
+      // A library font (by id) or a full CSS stack, the same thing the Library's font list applies.
+      const lib = FONTS.find((x) => x.id === f || x.label.toLowerCase() === f.toLowerCase());
+      const stack = lib?.stack ?? (/,/.test(f) ? f : "");
+      if (!stack) return fail(400, `font must be a set (${Object.keys(FONT_SETS).join(", ")}), a library font id from list_fonts, or a CSS font stack`);
+      snapshot(p.id);
+      return done(writeProject(p.id, (x) => {
+        const go2 = (n: ForgeNode): ForgeNode => ({ ...n, style: n.type === "Page" || n.type === "Heading" || n.style.fontFamily ? { ...n.style, fontFamily: stack } : n.style, children: n.children.map(go2) });
+        x.ast = go2(x.ast);
+        x.ast.props = { ...x.ast.props, kitFont: lib?.id ?? stack };
+      }), { font: stack });
     }
     case "set_radius": {
       const r = s("radius"); if (!["sharp", "soft", "round"].includes(r)) return fail(400, "radius must be sharp, soft or round");
@@ -681,6 +700,91 @@ export async function runOp(p: ApiProject, op: string, raw: Record<string, unkno
       let count = 0; snapshot(p.id);
       const next = writeProject(p.id, (x) => { const go2 = (n: ForgeNode): ForgeNode => { const hit = n.type !== "Page" && (!type || n.type === type) && (!nm || n.name.toLowerCase().includes(nm)); if (hit) count++; return { ...n, style: hit ? { ...n.style, ...clean } : n.style, children: n.children.map(go2) }; }; x.ast = go2(x.ast); });
       return done(next, { changed: count });
+    }
+    case "list_piece_kinds": return { ok: true, data: pieceKinds() };
+    case "list_pieces": {
+      const d = await listPieces(s("kind"), s("query"), typeof a.limit === "number" ? a.limit : 60, typeof a.offset === "number" ? a.offset : 0);
+      return "error" in d ? fail(404, String((d as { error?: string }).error ?? "unknown kind")) : { ok: true, data: d };
+    }
+    case "add_piece": {
+      // The same insert the editor does when a person clicks a piece: new ids, adopted into this project's theme.
+      const picked = await buildPiece({ ...a, index: a.pieceIndex ?? undefined } as Record<string, unknown>);
+      if (!picked.ok) return fail(404, picked.error);
+      let incoming = cloneWithNewIds(picked.tree);
+      if (incoming.type === "Page") incoming = { ...incoming, type: "Section", name: `${incoming.name} section`, style: { ...incoming.style, minHeight: "100%", width: "100%", flex: "1" } };
+      incoming = adoptPart(incoming, { id: p.id, name: p.name, ast: p.ast, theme: (p.theme ?? DEFAULT_THEME) as ForgeTheme } as never);
+      const r = addNode(p, s("parentId") || undefined, incoming, typeof a.index === "number" ? a.index : undefined);
+      return r.ok ? { ok: true, data: { ...(r.data as Record<string, unknown>), piece: picked.piece.id, name: picked.piece.name, from: picked.piece.from } } : r;
+    }
+    case "list_characters": {
+      const q = s("query").toLowerCase();
+      const hit = (x: string) => !q || x.toLowerCase().includes(q);
+      return { ok: true, data: {
+        characters: CHARS2D.filter((c) => hit(c.name) || hit(c.group)).map((c) => ({ id: c.id, name: c.name, group: c.group, credit: c.credit, animated: c.animated })),
+        packs: PACKS.filter((x) => hit(x.name) || hit(x.family) || hit(x.kind)).map((x) => ({ id: x.id, name: x.name, kind: x.kind, family: x.family })),
+        plush: PLUSH.filter((x) => hit(x.name)).map((x) => ({ id: x.id, name: x.name })),
+        how: "add_character {id} places one. ids come from this list.",
+      } };
+    }
+    case "add_character": {
+      const id = s("id");
+      const c = CHARS2D.find((x) => x.id === id);
+      const pk = PACKS.find((x) => x.id === id);
+      const pl = PLUSH.find((x) => x.id === id);
+      if (!c && !pk && !pl) return fail(404, `no character "${id}": call list_characters`);
+      const node = c ? charNode(c, a.animated !== false) : pk ? packNode(pk) : plushNode(pl!);
+      return addNode(p, s("parentId") || undefined, node, typeof a.index === "number" ? a.index : undefined);
+    }
+    case "list_fonts": return { ok: true, data: { fonts: FONTS.map((f) => ({ id: f.id, label: f.label, stack: f.stack, note: f.note })), sets: Object.keys(FONT_SETS), how: "set_font {font} takes a font id from here, one of the sets, or a full CSS font stack." } };
+    case "get_theme": {
+      const theme = { ...DEFAULT_THEME, ...(p.theme ?? {}) } as ForgeTheme;
+      return { ok: true, data: { theme, how: "set_theme {canvas, surface, surfaceAlt, border, text, muted, accent, accentText, font, radius} repaints the project to those tokens, exactly like the theme panel." } };
+    }
+    case "set_theme": {
+      const from = { ...DEFAULT_THEME, ...(p.theme ?? {}) } as ForgeTheme;
+      const to = { ...from } as ForgeTheme;
+      const keys: (keyof ForgeTheme)[] = ["canvas", "surface", "surfaceAlt", "border", "text", "muted", "accent", "accentText", "font", "radius"];
+      let changed = 0;
+      for (const k of keys) {
+        const v = typeof a[k] === "string" ? (a[k] as string).trim() : "";
+        if (!v) continue;
+        if (k !== "font" && k !== "radius" && !/^#[0-9a-fA-F]{6}$/.test(v)) return fail(400, `${k} must be a hex colour like #101014`);
+        if (k === "radius" && !/^\d+(\.\d+)?(px|rem)$/.test(v)) return fail(400, "radius must be a length like 10px");
+        (to as Record<string, string>)[k] = v;
+        changed += 1;
+      }
+      if (!changed) return fail(400, "give at least one token: canvas, surface, surfaceAlt, border, text, muted, accent, accentText, font or radius");
+      snapshot(p.id);
+      const next = writeProject(p.id, (x) => {
+        x.ast = retoken(x.ast, from, to);
+        x.ast = { ...x.ast, style: { ...x.ast.style, fontFamily: to.font } };
+        x.theme = to as unknown as Record<string, string>;
+      });
+      return done(next, { theme: to, changed });
+    }
+    case "group_nodes": {
+      const ids = Array.isArray(a.nodeIds) ? (a.nodeIds as unknown[]).map(String) : s("nodeId") ? [s("nodeId")] : [];
+      if (!ids.length) return fail(400, "nodeIds is required: the blocks to wrap in one container");
+      const r = groupNodes(p.ast, ids, () => uid("grp"));
+      if ("error" in r) return fail(422, r.error);
+      snapshot(p.id);
+      return done(writeProject(p.id, (x) => { x.ast = r.ast; }), { groupId: r.groupId, grouped: r.count });
+    }
+    case "ungroup_node": {
+      const id = s("nodeId");
+      if (!id) return fail(400, "nodeId is required");
+      const r = ungroupNode(p.ast, id);
+      if ("error" in r) return fail(422, r.error);
+      snapshot(p.id);
+      return done(writeProject(p.id, (x) => { x.ast = r.ast; }), { children: r.childIds });
+    }
+    case "undo": {
+      const r = undoProject(p.id);
+      return r ? { ok: true, data: { rev: r.rev, nodes: countNodes(r.ast), note: "the last edit was put back" } } : fail(409, "nothing to undo: this project has no saved earlier step");
+    }
+    case "redo": {
+      const r = redoProject(p.id);
+      return r ? { ok: true, data: { rev: r.rev, nodes: countNodes(r.ast) } } : fail(409, "nothing to redo");
     }
     default: return fail(400, `unknown op ${op}`);
   }
