@@ -693,13 +693,13 @@ export async function POST(req: Request) {
       if (agentLimited(clientFingerprint(req))) return deny(req, msg.id, 429, "too many requests, try later");
       const url = String(a.url ?? "").trim();
       if (!url) return rpc(msg.id, text("url required: a repository clone URL", true));
-      const r = await importRepo(url, typeof a.branch === "string" && a.branch ? a.branch : undefined);
+      const r = await importRepo(url, typeof a.branch === "string" && a.branch ? a.branch : undefined, p.id);
       if (!r.ok) return rpc(msg.id, text({ imported: false, failure: r.failure, message: r.message, retryable: r.retryable }, true));
       return rpc(msg.id, text({ imported: true, name: r.name, dir: r.dir, fileCount: r.files.length, files: r.files.slice(0, 200), framework: r.framework, packageManager: r.packageManager, devCommand: r.devCommand, truncated: r.truncated, durable: r.durable ?? false, durableFiles: r.durableFiles ?? 0, how: "Read a file with import_read {dir, file}. This is the editor's Import dialog for a repository: the files land in this server, and nothing is written into a project until you build it." }));
     }
     case "import_read": {
-      const read = await readImportedFileFrom(String(a.dir ?? ""), String(a.file ?? ""));
-      if (read === null) return rpc(msg.id, text("that file is not readable: pass the dir import_repo returned and a path from its file list, and keep it under 400 KB", true));
+      const read = await readImportedFileFrom(String(a.dir ?? ""), String(a.file ?? ""), p.id);
+      if (read === null) return rpc(msg.id, text("that file is not readable: pass the dir import_repo returned and a path from its file list, keep it under 400 KB, and use the same project that ran import_repo", true));
       return rpc(msg.id, text({ dir: String(a.dir), file: String(a.file), bytes: Buffer.byteLength(read.text), from: read.from, text: read.text }));
     }
     case "import_template": {
