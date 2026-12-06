@@ -6,7 +6,7 @@ import { uid } from "@/lib/ast/types";
 import { ELEMENTS } from "@/lib/ast/registry";
 import { ICONS } from "@/lib/ast/icons";
 import { FONTS } from "@/lib/ast/fonts";
-import { ELEMENT_GROUPS } from "@/lib/ast/element-styles";
+import { PIECE_COUNT, PIECE_KINDS, searchPieces } from "@/lib/ast/pieces/index";
 import { templateParts } from "@/lib/ast/templates";
 import { CATALOG_CATEGORIES, TEMPLATE_CATALOG, type CatalogTemplate } from "@/lib/ast/templates/catalog";
 import { loadTemplateBuild } from "@/lib/ast/templates/loaders";
@@ -34,7 +34,7 @@ const SECTIONS: { id: Section; label: string }[] = [
   { id: "all", label: "Everything" },
   { id: "fonts", label: "Fonts" },
   { id: "icons", label: "Icons" },
-  { id: "elements", label: "UI elements" },
+  { id: "elements", label: "Parts" },
   { id: "templates", label: "Templates" },
   { id: "mascots", label: "Characters" },
   { id: "agents", label: "Agents" },
@@ -73,6 +73,13 @@ function Frame({ node, width, height, scale = 1 }: { node: ForgeNode; width: num
   );
 }
 
+/** A piece at its own width, scaled to fit a 288px tile: the top of the piece, in proportion. */
+function PieceThumb({ node }: { node: ForgeNode }) {
+  const width = Number.parseFloat(String(node.style.width ?? "")) || 320;
+  const scale = Math.min(1, 288 / width);
+  return <Frame node={node} width={288} height={120} scale={scale} />;
+}
+
 function dragPayload(node: ForgeNode) {
   return {
     draggable: true,
@@ -106,6 +113,10 @@ export function Library({
   const [query, setQuery] = useState("");
   const [allQ, setAllQ] = useState("");
   const [packFam, setPackFam] = useState<string>("all");
+  const [openKind, setOpenKind] = useState<string | null>(PIECE_KINDS[0]?.id ?? null);
+  const [partQuery, setPartQuery] = useState("");
+
+  const visibleKinds = useMemo(() => searchPieces(partQuery), [partQuery]);
 
   const visibleTemplates = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -332,36 +343,65 @@ export function Library({
         )}
 
         {section === "elements" && (
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3">
             <p className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
-              Every element comes in several styles. Click to insert it into the selection, or drag it where you want it.
+              {PIECE_COUNT} pieces in {PIECE_KINDS.length} kinds. Open a kind to see its variants, then click a piece to insert it or drag it onto the canvas.
             </p>
-            {ELEMENT_GROUPS.map((group) => (
-              <div key={group.id}>
-                <p className="mb-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{group.name}</p>
-                <div className="grid grid-cols-2 gap-2">
-                  {group.items.map((item) => {
-                    const node = item.build();
-                    return (
-                      <button
-                        key={item.id}
-                        {...dragPayload(node)}
-                        onClick={() => onInsert(node, item.name)}
-                        className="group flex h-[104px] flex-col justify-between overflow-hidden rounded-[var(--radius-md)] bg-[var(--bg-raised)] p-2.5 text-left hover:bg-[var(--bg-hover)] hover:bg-[var(--bg-3)]"
-                      >
-                        <span className="flex w-full flex-1 items-start justify-center overflow-hidden">
-                          <Frame node={node} width={300} height={84} />
-                        </span>
-                        <span className="mt-1.5 flex items-center justify-between text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
-                          <span>{item.name}</span>
-                          <span className="opacity-0 transition group-hover:opacity-100">Add</span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
+            <input
+              value={partQuery}
+              onChange={(event) => setPartQuery(event.target.value)}
+              placeholder="Search pieces"
+              className="h-[30px] w-full rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-0)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-1)] placeholder:text-[color:var(--text-muted)] focus:border-[color:var(--fg-3)] focus:outline-none"
+            />
+            <div className="flex flex-col gap-1.5">
+              {visibleKinds.map((kind) => {
+                const open = openKind === kind.id;
+                return (
+                  <div key={kind.id} className="overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)]">
+                    <button
+                      onClick={() => setOpenKind(open ? null : kind.id)}
+                      aria-expanded={open}
+                      className="flex w-full items-center gap-2 px-2.5 py-2 text-left hover:bg-[var(--bg-3)]"
+                    >
+                      <span className="text-[length:var(--text-sm)] text-[color:var(--fg-1)]">{kind.name}</span>
+                      <span className="text-[length:var(--text-xs)] text-[color:var(--text-muted)]">{kind.variants.length}</span>
+                      <span className="ml-auto text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{open ? "Hide" : "Show"}</span>
+                    </button>
+                    {open && (
+                      <div className="border-t border-[color:var(--line-1)] px-2 pb-2 pt-2">
+                        <p className="mb-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{kind.blurb}</p>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {kind.variants.map((variant) => {
+                            const node = variant.build();
+                            return (
+                              <button
+                                key={variant.id}
+                                {...dragPayload(node)}
+                                onClick={() => onInsert(node, variant.name)}
+                                className="group flex flex-col overflow-hidden rounded-[var(--radius-sm)] bg-[var(--bg-raised)] text-left hover:bg-[var(--bg-3)]"
+                              >
+                                <span className="flex w-full items-start justify-center overflow-hidden bg-[var(--bg-0)]">
+                                  <PieceThumb node={node} />
+                                </span>
+                                <span className="flex items-center justify-between px-1.5 py-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
+                                  <span className="truncate">{variant.name}</span>
+                                  <span className="opacity-0 transition group-hover:opacity-100">Add</span>
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              {visibleKinds.length === 0 && (
+                <p className="rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-3 py-4 text-center text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
+                  No piece matches “{partQuery}”. Try a word like chat, table or pricing.
+                </p>
+              )}
+            </div>
           </div>
         )}
 

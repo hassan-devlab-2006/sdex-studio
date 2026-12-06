@@ -33,7 +33,7 @@ import {
 } from "@/lib/ast/ops";
 import { buildPreset } from "@/lib/ast/library";
 import { FORGE_BUILD } from "@/lib/build";
-import { DEFAULT_THEME, retheme, retokenProject, themeOf, type ForgeTheme } from "@/lib/ast/theme";
+import { DEFAULT_THEME, adoptPart, retokenProject, themeOf, type ForgeTheme } from "@/lib/ast/theme";
 import { carriedLine, combineReports, planSwap, swapInTree, reportLine, type SwapReport } from "@/lib/ast/swap";
 import { MigrationReport, type MigrationSide } from "./MigrationReport";
 import { ControlsPanel } from "./ControlsPanel";
@@ -666,7 +666,7 @@ export default function Editor() {
     const project = activeProject;
     const built = buildPreset(presetId);
     if (!built) return;
-    const preset = retheme(built, themeOf(project));
+    const preset = adoptPart(built, project);
     const anchor = sel();
     const target =
       anchor && anchor.projectId === project.id ? findNode(project.ast, anchor.nodeId) : null;
@@ -717,7 +717,7 @@ export default function Editor() {
         style: { ...incoming.style, minHeight: "100%", width: "100%", flex: "1" },
       };
     }
-    if (!wholeTemplate) incoming = retheme(incoming, themeOf(project));
+    if (!wholeTemplate) incoming = adoptPart(incoming, project);
     const anchor = sel();
     const target =
       !wholeTemplate && anchor && anchor.projectId === project.id
@@ -947,7 +947,7 @@ export default function Editor() {
         incoming = plan.node;
         carryReport = plan.report;
       }
-    } else if (fromElsewhere) incoming = retheme(incoming, themeOf(targetProject));
+    } else if (fromElsewhere) incoming = adoptPart(incoming, targetProject);
     if (source && (source.nodeId === nodeId || findNode(incoming, nodeId))) return;
 
     const inserted = incoming;

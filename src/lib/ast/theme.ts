@@ -131,6 +131,122 @@ export function retheme(node: ForgeNode, theme: ForgeTheme, parentLuminance?: nu
   };
 }
 
+/**
+ * The role a colour plays in a theme: an exact token, else the nearest token within hand-editing
+ * drift. Exact matching first matters: a theme's text and accent can sit a shade apart, and a
+ * first-match-wins scan would call an accent background "text" and paint it wrong.
+ */
+export function tokenRole(value: string, theme: ForgeTheme): keyof ForgeTheme | null {
+  if (!isPlainColor(value)) return null;
+  const roles: (keyof ForgeTheme)[] = ["canvas", "surface", "surfaceAlt", "border", "text", "muted", "accent", "accentText"];
+  let best: keyof ForgeTheme | null = null;
+  let bestDistance = Number.POSITIVE_INFINITY;
+  for (const role of roles) {
+    const token = theme[role];
+    if (!isPlainColor(token)) continue;
+    const a = hexToRgb(value);
+    const b = hexToRgb(token);
+    if (!a || !b) continue;
+    const distance = Math.max(...a.map((channel, index) => Math.abs(channel - b[index])));
+    if (distance === 0) return role;
+    if (distance <= NEAR_TOLERANCE && distance < bestDistance) {
+      best = role;
+      bestDistance = distance;
+    }
+  }
+  return best;
+}
+
+export type AdoptSummary = {
+  /** Style values repainted onto the target palette. */
+  changed: number;
+  /** How many of those were resolved by token role rather than by brightness. */
+  byRole: number;
+  /** Colours the source palette did not contain, painted by the brightness fallback. */
+  byBrightness: number;
+};
+
+/**
+ * Adopt a target project's palette: every colour that plays a role in the source theme takes the
+ * same role in the target, so a selected row stays selected, a muted label stays muted and an
+ * accent-filled button stays filled. Colours that were never tokens fall back to the brightness
+ * mapping. This is the engine operation insert and drag both call; it returns a new subtree.
+ */
+export function adoptInto(
+  node: ForgeNode,
+  source: ForgeTheme,
+  target: ForgeTheme,
+  summary: AdoptSummary = { changed: 0, byRole: 0, byBrightness: 0 },
+  parentLuminance?: number,
+): ForgeNode {
+  const style: Record<string, string> = { ...node.style };
+  let sourceLuminance = parentLuminance;
+
+  const paint = (role: keyof ForgeTheme | null, fallback: () => string): string => {
+    if (role && isPlainColor(target[role])) {
+      summary.changed += 1;
+      summary.byRole += 1;
+      return target[role];
+    }
+    summary.changed += 1;
+    summary.byBrightness += 1;
+    return fallback();
+  };
+
+  if (style.background) {
+    const background = style.background;
+    if (isGradient(background)) {
+      style.background = `linear-gradient(150deg, ${target.surfaceAlt} 0%, ${target.surface} 100%)`;
+      sourceLuminance = relativeLuminance(target.surface) ?? 0.005;
+    } else if (isPlainColor(background)) {
+      const lum = relativeLuminance(background) ?? 0;
+      sourceLuminance = lum;
+      const asAccent = lum > 0.5 && ACCENT_LEAVES.has(node.type);
+      style.background = paint(tokenRole(background, source), () =>
+        asAccent ? target.accent : lum > 0.5 ? target.surface : lum < 0.02 ? target.canvas : target.surface,
+      );
+    }
+  }
+
+  const onAccent = style.background === target.accent;
+  const base = sourceLuminance ?? (relativeLuminance(target.surface) ?? 0.005);
+
+  if (style.color && isPlainColor(style.color)) {
+    const lum = relativeLuminance(style.color) ?? 0;
+    const strong = contrast(lum, base) > TEXT_CONTRAST;
+    style.color = paint(tokenRole(style.color, source), () =>
+      onAccent ? (strong ? target.accentText : target.muted) : strong ? target.text : target.muted,
+    );
+  }
+  if (style.borderColor && isPlainColor(style.borderColor)) {
+    style.borderColor = paint(tokenRole(style.borderColor, source), () => target.border);
+  }
+  if (style.boxShadow) {
+    style.boxShadow = style.boxShadow.replace(/#[0-9a-fA-F]{3,8}/g, "rgba(0,0,0,0.45)");
+  }
+  if (style.fontFamily || parentLuminance === undefined) {
+    style.fontFamily = target.font;
+  }
+
+  return {
+    ...node,
+    style,
+    children: node.children.map((child) => adoptInto(child, source, target, summary, sourceLuminance)),
+  };
+}
+
+/** True when two themes paint the same, so adopting one for the other is a no-op. */
+export function sameTheme(a: ForgeTheme, b: ForgeTheme): boolean {
+  return (Object.keys(DEFAULT_THEME) as (keyof ForgeTheme)[]).every((key) => a[key] === b[key]);
+}
+
+/** The insert and drag path: a part takes on the palette of the project it lands in. */
+export function adoptPart(node: ForgeNode, project: ForgeProject, source: ForgeTheme = DEFAULT_THEME): ForgeNode {
+  const target = themeOf(project);
+  if (sameTheme(source, target)) return node;
+  return adoptInto(node, source, target);
+}
+
 const NEAR_TOLERANCE = 8;
 
 /** True when two colors are the same token with rounding or hand-editing drift. */

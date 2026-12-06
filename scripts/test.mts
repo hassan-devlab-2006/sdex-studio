@@ -11,7 +11,10 @@ import { hashSecret, checkSecret } from "../src/lib/server/store";
 import { planSwap } from "../src/lib/ast/swap";
 import { RunLog, toParts, toThreadMessage, type RunEvent } from "../src/lib/agent/dispatcher";
 import { abandonedClones, classifyCloneFailure, looksLikeProject, packageManagerFor, reduce, type ImportState } from "../src/lib/import/state";
-import type { ForgeNode } from "../src/lib/ast/types";
+import type { ForgeNode, ForgeProject } from "../src/lib/ast/types";
+import { PIECE_KINDS, PIECE_COUNT, allPieces, searchPieces } from "../src/lib/ast/pieces/index";
+import { adoptInto, adoptPart, DEFAULT_THEME, themeOf, type ForgeTheme } from "../src/lib/ast/theme";
+import { renderHtml } from "../src/lib/render-html";
 import { detectFramework } from "../src/lib/import/framework";
 import { resolveProgram, safeJoin } from "../src/lib/server/shell";
 import { runWrite } from "../src/lib/agent/writeTools";
@@ -624,6 +627,102 @@ await t("a preset dropped onto a dark page is re-inked for that page, not for an
   assert.ok(darkRatio >= 4.5, `features heading ${onDark} on a dark page is ${darkRatio.toFixed(2)}:1`);
   assert.ok(contrastRatio(onWhite!, pageSurface(whitePage)) >= 4.5, `features heading ${onWhite} on a white page`);
   assert.notEqual(onDark, onWhite, "the page decides the ink");
+});
+
+const CREAM: ForgeTheme = {
+  canvas: "#fffcf8", surface: "#ffffff", surfaceAlt: "#f4efe6", border: "#e6ddcf",
+  text: "#1f1f1e", muted: "#6b6459", accent: "#1f1f1e", accentText: "#fffcf8",
+  font: "Inter, system-ui, sans-serif", radius: "10px",
+};
+const creamProject = { id: "p-cream", name: "Cream", theme: CREAM, ast: { id: "root", type: "Page", name: "Page", props: {}, style: {}, children: [] } } as unknown as ForgeProject;
+const darkProject = { id: "p-dark", name: "Dark", ast: { id: "root", type: "Page", name: "Page", props: {}, style: {}, children: [] } } as unknown as ForgeProject;
+
+const walkStyles = (node: ForgeNode, visit: (n: ForgeNode, key: string, value: string) => void) => {
+  for (const [key, value] of Object.entries(node.style)) if (typeof value === "string") visit(node, key, value);
+  for (const child of node.children) walkStyles(child, visit);
+};
+
+await t("the library is 300 pieces, several to a kind", () => {
+  assert.equal(PIECE_COUNT, 300);
+  assert.equal(PIECE_KINDS.length, 30);
+  const total = PIECE_KINDS.reduce((n, kind) => n + kind.variants.length, 0);
+  assert.equal(total, 300);
+  assert.equal(allPieces().length, 300);
+  for (const kind of PIECE_KINDS) {
+    assert.ok(kind.variants.length >= 4, `${kind.name} has ${kind.variants.length}`);
+    assert.ok(kind.name.trim().length > 2 && kind.blurb.trim().length > 8, `${kind.id} needs a plain-word name and blurb`);
+  }
+});
+
+await t("piece ids are unique, and search finds a piece by what it is", () => {
+  const ids = allPieces().map((piece) => piece.variant.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok((searchPieces("pricing")[0]?.variants.length ?? 0) >= 10);
+  assert.ok(searchPieces("toast").some((kind) => kind.id === "notifications"));
+});
+
+await t("every piece builds a valid tree that renders to real HTML", () => {
+  for (const piece of allPieces()) {
+    const node = piece.variant.build();
+    assert.deepEqual(validateNode(node), [], `${piece.variant.id} invalid: ${JSON.stringify(validateNode(node))}`);
+    const cleaned = sanitizeNode(node);
+    assert.equal(countNodes(cleaned), countNodes(node), `${piece.variant.id} lost nodes in sanitise`);
+    const html = renderHtml(node, piece.variant.name);
+    const body = html.slice(html.indexOf("<body>") + 6, html.lastIndexOf("</body>")).trim();
+    assert.ok(body.length > 40, `${piece.variant.id} rendered nothing`);
+    assert.ok(!/undefined|NaN|\[object Object\]/.test(body), `${piece.variant.id} rendered a hole`);
+    const innerIds: string[] = [];
+    const collect = (n: ForgeNode) => { innerIds.push(n.id); n.children.forEach(collect); };
+    collect(node);
+    assert.equal(new Set(innerIds).size, innerIds.length, `${piece.variant.id} repeats a node id`);
+  }
+});
+
+await t("a piece dropped into a cream project leaves no dark token behind", () => {
+  const darkTokens = [DEFAULT_THEME.surface, DEFAULT_THEME.surfaceAlt, DEFAULT_THEME.border, DEFAULT_THEME.text, DEFAULT_THEME.muted];
+  for (const piece of allPieces()) {
+    const adopted = adoptPart(piece.variant.build(), creamProject);
+    walkStyles(adopted, (node, key, value) => {
+      if (!/^(background|color|borderColor|borderTopColor|borderBottomColor|fill)$/.test(key)) return;
+      assert.ok(!darkTokens.includes(value.toLowerCase()), `${piece.variant.id} kept ${value} on ${node.name}.${key}`);
+    });
+  }
+});
+
+await t("adopting a palette keeps each colour's role, not just its brightness", () => {
+  const tree: ForgeNode = {
+    id: "a", type: "Box", name: "Root", props: {}, style: { background: DEFAULT_THEME.surfaceAlt },
+    children: [
+      { id: "b", type: "Button", name: "Primary", props: {}, style: { background: DEFAULT_THEME.accent, color: DEFAULT_THEME.accentText }, children: [] },
+      { id: "c", type: "Text", name: "Label", props: {}, style: { color: DEFAULT_THEME.muted }, children: [] },
+      { id: "d", type: "Box", name: "Divider", props: {}, style: { borderTopWidth: "1px", borderColor: DEFAULT_THEME.border }, children: [] },
+    ],
+  };
+  const summary = { changed: 0, byRole: 0, byBrightness: 0 };
+  const adopted = adoptInto(tree, DEFAULT_THEME, CREAM, summary);
+  assert.equal(adopted.style.background, CREAM.surfaceAlt, "a raised panel stays a raised panel");
+  assert.equal(adopted.children[0].style.background, CREAM.accent, "an accent fill stays an accent fill");
+  assert.equal(adopted.children[0].style.color, CREAM.accentText);
+  assert.equal(adopted.children[1].style.color, CREAM.muted, "a muted label stays muted");
+  assert.equal(adopted.children[2].style.borderColor, CREAM.border);
+  assert.equal(summary.byBrightness, 0, "every colour in the tree was a token");
+  assert.ok(summary.byRole >= 5);
+});
+
+await t("adopting a palette is a no-op on the same palette, and leaves no trace of the old one", () => {
+  const piece = allPieces()[0].variant.build();
+  assert.equal(adoptPart(piece, darkProject), piece, "the default project gets the piece untouched");
+  const cream = adoptPart(piece, creamProject);
+  const again = adoptInto(cream, CREAM, CREAM);
+  assert.equal(JSON.stringify(again), JSON.stringify(cream), "adopting the same palette twice changes nothing");
+  const back = adoptInto(cream, CREAM, DEFAULT_THEME);
+  const creamTokens = [CREAM.canvas, CREAM.surface, CREAM.surfaceAlt, CREAM.border, CREAM.muted];
+  walkStyles(back, (node, key, value) => {
+    if (!/^(background|color|borderColor)$/.test(key)) return;
+    assert.ok(!creamTokens.includes(value.toLowerCase()), `${node.name}.${key} kept ${value} from the cream project`);
+  });
+  assert.equal(countNodes(back), countNodes(piece), "a palette change never adds or drops nodes");
+  assert.equal(themeOf(creamProject).accent, CREAM.accent);
 });
 
 console.log(`\n${passed} checks passed`);
