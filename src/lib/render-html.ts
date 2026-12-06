@@ -82,7 +82,7 @@ export function renderHtml(rootIn: ForgeNode, title = "Preview", screen?: string
   const fonts = collectFonts(root);
   const faces = fonts.map((f) => fontFaceCss(f)).filter(Boolean).join("\n");
   const links = fonts.filter((f) => !fontFaceCss(f) && onGoogleFonts(f)).map((f) => `<link rel="stylesheet" href="${esc(googleFontsHref(f))}">`).join("");
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>${links}<style>${faces}*,*::before,*::after{box-sizing:border-box}html,body{margin:0}body{font-family:Inter,system-ui,sans-serif;background:${firstColor(root.style.background ?? root.style.backgroundColor) ?? "#ffffff"};min-height:100vh}h1,h2,h3,h4,h5,h6,p{margin:0}button,input{font:inherit}
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>${links}<style>${faces}*,*::before,*::after{box-sizing:border-box}html,body{margin:0}body{font-family:Inter,system-ui,sans-serif;background:${firstColor(root.style.background ?? root.style.backgroundColor) ?? "#ffffff"};min-height:100vh}h1,h2,h3,h4,h5,h6,p{margin:0}button,input{font:inherit}button{border:0;background:none;color:inherit}
 /* Responsive rules a real site needs; they key off structure, not brand, so any composed page gets them. */
 img{max-width:100%;height:auto}
 .forge-burger{display:none}

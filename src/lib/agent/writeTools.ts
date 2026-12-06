@@ -330,7 +330,7 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
             type: "Section",
             name,
             props: { view: name },
-            style: { display: "flex", flexDirection: "column", gap: "24px", padding: "48px 24px", width: "100%" },
+            style: { display: "flex", flexDirection: "column", gap: "0px", padding: "0px", width: "100%" },
             children: [],
           };
           next = { ...next, children: [...next.children, screen] };
@@ -359,7 +359,7 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
         type: "Section",
         name,
         props: { view: name },
-        style: { display: "flex", flexDirection: "column", gap: "24px", padding: "48px 24px", width: "100%" },
+        style: { display: "flex", flexDirection: "column", gap: "0px", padding: "0px", width: "100%" },
         children: [],
       };
       let made = false;

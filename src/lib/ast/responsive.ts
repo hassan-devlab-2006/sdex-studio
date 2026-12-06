@@ -32,13 +32,21 @@ export function gridHook(node: ForgeNode): Record<string, string> {
   return Number.isFinite(n) && n >= 2 ? { "data-forge-grid": String(n) } : {};
 }
 
+/** A fixed-size leaf (avatar, dot, logo mark) keeps its size when the row it sits in stacks. */
+export function fixedHook(node: ForgeNode): Record<string, string> {
+  // A leaf, or a box that only holds a leaf: a badge, an avatar, a logo mark.
+  if (node.children.some((c) => c.children.length > 0)) return {};
+  return /^\d+px$/.test(String(node.style.width ?? "")) ? { "data-forge-fixed": "1" } : {};
+}
+
 export function responsiveHooks(node: ForgeNode): Record<string, string> {
-  return { ...stackHook(node), ...gridHook(node) };
+  return { ...stackHook(node), ...gridHook(node), ...fixedHook(node) };
 }
 
 const RULES = `
 [data-forge-cols]:not([data-forge-nav]){flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important}
-[data-forge-cols]:not([data-forge-nav])>*{width:100%!important;max-width:100%!important;min-width:0!important}
+[data-forge-cols]:not([data-forge-nav])>*:not([data-forge-fixed]){width:100%!important;max-width:100%!important;min-width:0!important}
+[data-forge-fixed]{flex:none!important}
 [data-forge-grid]{grid-template-columns:1fr!important}
 [data-forge-grid]>*{min-width:0!important;max-width:100%!important}
 [data-forge-type="Image"] img,[data-forge-type="Image"]{max-width:100%!important}
