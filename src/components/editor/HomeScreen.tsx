@@ -121,7 +121,7 @@ function DesktopWindowButtons() {
 export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onDeleteMany, onAdopt, downloadMode, onDownloadTemplate, onExitDownload, firstRun, onTemplates, onImport, onBlank }: { onDeleteMany?: (ids: string[]) => void; initialTab?: Kind; projects: ForgeProject[]; onOpen: (id: string) => void; onStart: (item: StartItem) => void; onGuide: () => void; onPricing?: () => void; onAdopt?: (code: string) => Promise<string | null>; downloadMode?: boolean; onDownloadTemplate?: (item: { kind: "template"; name: string; node: ForgeNode }) => void; onExitDownload?: () => void; firstRun?: boolean; onTemplates?: () => void; onImport?: () => void; onBlank?: () => void }) {
   // A first run opens on the parts, not on an empty project list: the 4,119 pieces are the only
   // thing here that is ready to use before the person has made anything.
-  const [tab, setTab] = useState<Kind>(() => (firstRun ? "parts" : initialTab ?? "project"));
+  const [tab, setTab] = useState<Kind>(() => (initialTab ?? (firstRun ? "parts" : "project")));
   const [tcat, setTcat] = useState<string>("all");
   const [q, setQ] = useState("");
   const [nar, setNar] = useState(false);

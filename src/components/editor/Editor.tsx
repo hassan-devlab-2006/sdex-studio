@@ -170,7 +170,9 @@ export default function Editor() {
   useEffect(() => { if (mobile) setDevice("desktop"); }, [mobile]);
   // The name the entry screen took, shown in the account menu instead of a placeholder.
   useEffect(() => { setUserName(readProfile()?.name ?? ""); }, []);
-  const [homeTab, setHomeTab] = useState<"project" | "template">("project");
+  // No tab until somebody asks for one: a first run opens on the parts by itself, and an explicit
+  // request (Download, Templates, the chip menu) has to win over that default.
+  const [homeTab, setHomeTab] = useState<"project" | "template" | undefined>(undefined);
   // The top bar's Download button opens the same template gallery in a mode that saves the picked
   // template to the device instead of starting a project from it.
   const [downloadMode, setDownloadMode] = useState(false);
@@ -1554,7 +1556,7 @@ export default function Editor() {
       {home && (
         <HomeScreen
           onDeleteMany={deleteProjects}
-          key={homeTab}
+          key={homeTab ?? "auto"}
           initialTab={homeTab}
           firstRun={projects.length === 0}
           projects={visibleProjects}
