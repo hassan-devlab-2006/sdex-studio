@@ -84,7 +84,7 @@ export function TopBar({
       <MenuTrigger asChild>
         <button
           type="button"
-          className="flex h-[28px] min-w-0 items-center gap-1.5 rounded-[7px] bg-[#1a1a1a] pl-2.5 pr-2 text-[12px] font-medium text-[#f2f2f4] hover:bg-[#242424] data-[state=open]:bg-[#242424]"
+          className="flex h-[28px] min-w-0 items-center gap-1.5 rounded-[8px] border border-white/10 bg-white/[0.04] pl-2.5 pr-2 text-[12.5px] font-medium text-[#f2f2f4] transition-colors hover:border-white/16 hover:bg-white/[0.07] data-[state=open]:bg-white/[0.07]"
         >
           <span data-testid="title-project" className="max-w-[170px] truncate">{home ? "All projects" : projectName}</span>
           <ChevronDown size={14} strokeWidth={1.5} className="flex-none text-[#8a8a8a]" />
@@ -110,27 +110,26 @@ export function TopBar({
     </Menu>
   );
 
-  // On the home screen there is no project to edit, so the bar keeps the chip and the account and
-  // drops the tools that need a document.
+  // On the home screen there is no project to edit, so the bar keeps the workspace, the account and
+  // the two pages a person actually needs from here. The sections themselves are drawn by the home
+  // screen into its own slot, so the whole app has one row of chrome above the work.
   if (home) {
     return (
       <>
         <Slot id="frame-title" fallback={(k) => <header className="flex flex-none items-center gap-3 border-b border-[color:var(--border)] bg-[var(--bg-app)] px-3" style={{ height: "var(--h-header)" }}>{k}</header>}>
-          <div className="flex items-center gap-2">{chip}</div>
+          <div className="hidden items-center gap-2 sm:flex">{chip}</div>
         </Slot>
-        <Slot id="frame-center" fallback={() => <></>}>
-          <div className="text-[11.5px] text-[#7a7a7a]">Everything on this machine</div>
-        </Slot>
+        <Slot id="frame-center" fallback={() => <></>}><></></Slot>
         <Slot id="frame-actions" fallback={(k) => <>{k}</>}>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             {onGuide && (
-              <button type="button" data-testid="guide-btn" onClick={onGuide} className="flex h-[28px] items-center rounded-[7px] px-2.5 text-[12px] text-[#c8c8c8] hover:bg-[#1e1e1e] hover:text-white">Guide</button>
+              <button type="button" data-testid="guide-btn" onClick={onGuide} className="flex h-[28px] items-center rounded-[8px] px-2.5 text-[12.5px] text-[#b6bec9] transition-colors hover:bg-white/[0.06] hover:text-white">Guide</button>
             )}
             {onPricing && (
-              <button type="button" data-testid="home-pricing" onClick={onPricing} className="flex h-[28px] items-center rounded-[7px] px-2.5 text-[12px] text-[#c8c8c8] hover:bg-[#1e1e1e] hover:text-white">Pricing</button>
+              <button type="button" data-testid="home-pricing" onClick={onPricing} className="hidden h-[28px] items-center rounded-[8px] px-2.5 text-[12.5px] text-[#b6bec9] transition-colors hover:bg-white/[0.06] hover:text-white sm:flex">Pricing</button>
             )}
-            <span className="flex h-[22px] w-[22px] items-center justify-center rounded-[6px] bg-[#2a2a2a] text-[10px] font-semibold text-[#d0d0d0]">
-              {(userName || "G").slice(0, 1).toUpperCase()}
+            <span className="ml-1 flex h-[26px] w-[26px] items-center justify-center rounded-full border border-white/12 bg-[linear-gradient(150deg,#3b4152,#171a22)] text-[10.5px] font-semibold text-[#e6e9f0]">
+              {(userName || "H").slice(0, 1).toUpperCase()}
             </span>
           </div>
         </Slot>

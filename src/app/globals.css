@@ -325,3 +325,38 @@ html,body{overflow-x:clip}
   outline-offset: 1px;
   background: var(--accent-soft);
 }
+
+/* ---------------------------------------------------------------------------
+   Home surface. The catalogue screens read from a deeper, layered palette than
+   the editor: a near-black canvas, panels that sit above it, and hairlines that
+   catch a highlight on their top edge so a card reads as a surface, not a box.
+   Scoped to the home so nothing in the editor moves.
+   --------------------------------------------------------------------------- */
+.home-v2 {
+  --bg-0: #08090c;
+  --bg-1: #0b0d12;
+  --bg-2: #10131a;
+  --bg-3: #161a22;
+  --bg-4: #1e2430;
+  --bg-raised: #12161d;
+  --line-1: rgba(255, 255, 255, 0.07);
+  --line-2: rgba(255, 255, 255, 0.1);
+  --line-3: rgba(255, 255, 255, 0.17);
+  --fg-1: #f3f5f9;
+  --fg-2: #b6bec9;
+  --fg-3: #8b94a3;
+  --fg-4: #6a7280;
+  --accent: #7c8cff;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  /* The display sizes a catalogue screen needs. The editor keeps its own scale. */
+  --text-display: 46px;
+  --text-h1: 26px;
+  --text-h2: 19px;
+  --text-card: 13.5px;
+  --text-body: 13px;
+  --text-meta: 12px;
+  background:
+    radial-gradient(120% 80% at 50% -20%, rgba(124, 140, 255, 0.07), transparent 60%),
+    var(--bg-0);
+}

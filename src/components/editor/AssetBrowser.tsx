@@ -63,8 +63,8 @@ export function AssetBrowser({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="asset-browser">
-      <div className={`flex flex-none items-center gap-2 border-b border-[color:var(--line-1)] ${gutter} py-2`}>
-        <div className={`flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-2 focus-within:border-[color:var(--accent-line)] ${variant === "page" ? "max-w-[340px]" : ""}`}>
+      <div className={`flex flex-none items-center gap-2 ${gutter} pb-3 pt-1`}>
+        <div className={`flex min-w-0 flex-1 items-center gap-1.5 border border-[color:var(--line-2)] bg-[var(--bg-2)] px-3 focus-within:border-[color:var(--accent-line)] ${variant === "page" ? "h-[36px] max-w-[300px] rounded-[9px]" : "h-7 rounded-[var(--radius-sm)] bg-[var(--bg-3)] px-2"}`}>
           <Icon name="search" size={14} className="text-[color:var(--fg-3)]" />
           <input
             value={query}
@@ -92,7 +92,7 @@ export function AssetBrowser({
               data-testid={`asset-kind-${k}`}
               aria-pressed={active}
               onClick={() => { setKind(k); setCat("all"); }}
-              className={`flex h-6 flex-none items-center gap-1.5 rounded-full border px-2.5 text-[length:var(--text-sm)] ${active ? "border-[color:var(--text-primary)] bg-[var(--text-primary)] text-[color:var(--bg-canvas)]" : "border-[color:var(--line-2)] text-[color:var(--fg-3)] hover:border-[color:var(--line-3)] hover:text-[color:var(--fg-2)]"}`}
+              className={`flex h-[26px] flex-none items-center gap-1.5 rounded-[8px] border px-2.5 text-[12px] ${active ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] font-medium text-[color:var(--bg-canvas)]" : "border-[color:var(--line-2)] text-[color:var(--fg-2)] hover:border-[color:var(--line-3)] hover:text-[color:var(--fg-1)]"}`}
             >
               {k === "all" ? "Everything" : KIND_LABEL[k]}
               <span className={active ? "text-[color:var(--bg-canvas)]" : "text-[color:var(--fg-4)]"}>{n}</span>
@@ -128,7 +128,7 @@ export function AssetBrowser({
             <p className="mt-1 text-[length:var(--text-md)] leading-relaxed text-[color:var(--fg-3)]">{emptyBody}</p>
           </div>
         ) : (
-          <div className={variant === "page" ? "grid gap-3" : "grid grid-cols-2 gap-2"} style={variant === "page" ? { gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))" } : undefined}>
+          <div className={variant === "page" ? "grid gap-x-4 gap-y-5" : "grid grid-cols-2 gap-2"} style={variant === "page" ? { gridTemplateColumns: "repeat(auto-fill, minmax(262px, 1fr))" } : undefined}>
             {shown.map((item) => (
               <button
                 key={item.id}
@@ -143,17 +143,17 @@ export function AssetBrowser({
                   e.dataTransfer.setData(item.drag.mime, typeof item.drag.payload === "string" ? item.drag.payload : JSON.stringify(item.drag.payload));
                   e.dataTransfer.setData("text/plain", "forge");
                 }}
-                className={`group relative flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--line-2)] bg-[var(--bg-3)] text-left transition-[border-color,box-shadow,transform] duration-[var(--motion-hover)] hover:-translate-y-[1px] hover:border-[color:var(--line-3)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.4)] ${draggable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer"}`}
+                className={`group relative flex flex-col overflow-hidden rounded-[12px] border border-[color:var(--line-1)] bg-[var(--bg-2)] text-left shadow-[inset_0_1px_0_rgba(255,255,255,.035)] transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-[2px] hover:border-[color:var(--line-3)] hover:shadow-[0_18px_36px_-16px_rgba(0,0,0,1)] ${draggable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer"}`}
               >
                 {pill && (
                   <span className="pointer-events-none absolute right-2 top-2 z-10 rounded-full border border-[color:var(--line-3)] bg-[color:var(--bg-0)]/85 px-2 py-[2px] text-[length:var(--text-xs)] font-medium text-[color:var(--fg-1)] backdrop-blur">{pill}</span>
                 )}
                 {renderThumb && (
-                  <span className="pointer-events-none block w-full overflow-hidden border-b border-[color:var(--line-2)] bg-[var(--bg-2)]">{renderThumb(item)}</span>
+                  <span className="pointer-events-none block w-full overflow-hidden border-b border-[color:var(--line-1)] bg-[var(--bg-2)]">{renderThumb(item)}</span>
                 )}
                 <span className="flex min-w-0 flex-col gap-0.5 px-3 py-2.5">
-                  <span className="truncate text-[length:var(--text-lg)] font-medium text-[color:var(--fg-1)]" title={item.title}>{item.title}</span>
-                  {item.meta && <span className="truncate text-[length:var(--text-sm)] text-[color:var(--fg-3)]" title={item.meta}>{item.meta}</span>}
+                  <span className="truncate text-[13.5px] font-medium text-[color:var(--fg-1)]" title={item.title}>{item.title}</span>
+                  {item.meta && <span className="truncate text-[11.5px] text-[color:var(--fg-4)]" title={item.meta}>{item.meta}</span>}
                 </span>
               </button>
             ))}

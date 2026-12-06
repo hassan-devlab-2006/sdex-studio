@@ -12,76 +12,30 @@ import { TEMPLATE_CATALOG } from "@/lib/ast/templates/catalog";
 import { loadTemplateBuild } from "@/lib/ast/templates/loaders";
 import { PACKS, packNode } from "@/lib/ast/mascotPacks";
 import { CHARS2D, charNode } from "@/lib/ast/characters";
-import { PreviewFrame, type PreviewHandlers } from "./Preview";
 import { AgentStatusPill } from "./Transparency";
 import { ThemeToggle } from "./ThemeToggle";
 import { AssetBrowser } from "./AssetBrowser";
 import { catChips, TEMPLATE_CAT_LABELS, type AssetItem, type AssetKind } from "@/lib/assets/catalog";
 import { PIECE_COUNT } from "@/lib/ast/pieces";
 import { PartsBrowser } from "./PartsBrowser";
+import { Slot } from "../shell/Slot";
+import { readProfile } from "@/lib/profile";
+import { Fit, Frame, Lazy, TemplateThumb, TemplateTile } from "./home/frames";
+import { Hero, spreadTemplates, type HeroVariant } from "./home/Hero";
+
+export { Lazy, Frame, TemplateThumb } from "./home/frames";
 
 export type StartItem =
   | { kind: "template"; name: string; node: ForgeNode }
   | { kind: "piece"; name: string; node: ForgeNode }
   | { kind: "font"; name: string; stack: string };
 
-const NOOP: PreviewHandlers = { selectedId: null, onSelect: () => {}, onNodeDragStart: () => {}, onNodeDragOver: () => {}, onNodeDrop: () => {}, onDragEnd: () => {} };
-
-/** Renders its child only once it scrolls near the screen, so a feed of 100+ cards stays light. */
-export function Lazy({ children, h }: { children: () => React.ReactNode; h: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setOn(true); io.disconnect(); } }, { rootMargin: "300px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return <div ref={ref} style={{ height: h }} className="w-full overflow-hidden">{on ? children() : null}</div>;
-}
-
-export function TemplateThumb({ id, width, height, scale }: { id: string; width: number; height: number; scale: number }) {
-  const [node, setNode] = useState<ForgeNode | null>(null);
-  useEffect(() => {
-    let live = true;
-    void loadTemplateBuild(id).then((b) => { if (live && b) setNode(b()); });
-    return () => { live = false; };
-  }, [id]);
-  if (!node) return <div style={{ width, height }} className="bg-[var(--bg-raised)]" />;
-  return <Frame node={node} width={width} height={height} scale={scale} />;
-}
-
-export function Frame({ node, width, height, scale }: { node: ForgeNode; width: number; height: number; scale: number }) {
-  // One fixed, legible scale for every card. The page keeps its own width and is anchored at its
-  // top-left corner, so the crop always starts at the page's left edge and only the right can be cut.
-  const box = useMemo<ForgeNode>(
-    () => ({ ...node, style: { ...node.style, flex: "none", margin: "0", alignSelf: "flex-start" } }),
-    [node],
-  );
-  return (
-    <div className="pointer-events-none relative overflow-hidden" style={{ width, height }}>
-      <div style={{ width: width / scale, height: height / scale, overflow: "hidden", transform: `scale(${scale})`, transformOrigin: "top left" }}>
-        <div style={{ width: "max-content", minWidth: width / scale, minHeight: height / scale }}>
-          <PreviewFrame node={box} handlers={NOOP} />
-        </div>
-      </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0" style={{ height: 22, background: "linear-gradient(to bottom, rgba(25,25,28,0), rgba(25,25,28,.9))" }} />
-    </div>
-  );
-}
-
 type Kind = "project" | "parts" | "template" | "mascot" | "element" | "icon" | "font";
 /** The four doors on the home. Characters, UI elements, icons and fonts share one Library tab. */
 type Tab = "project" | "parts" | "template" | "library";
-type Card = { key: string; kind: Kind; title: string; sub: string; action: string; thumb: React.ReactNode; run: () => void; cat?: string };
+type Card = { key: string; kind: Kind; title: string; sub: string; action: string; thumb: React.ReactNode; run: () => void; cat?: string; hasBody?: boolean };
 const KIND_LABEL: Record<Kind, string> = { project: "Project", parts: "Part", template: "Template", mascot: "Mascot", element: "UI element", icon: "Icon", font: "Font" };
-const TABS: { id: Tab; label: string }[] = [
-  { id: "project", label: "Projects" },
-  { id: "parts", label: "Parts" },
-  { id: "template", label: "Templates" },
-  { id: "library", label: "Library" },
-];
+
 const TAB_TITLE: Record<Tab, string> = { project: "Projects", parts: `${PIECE_COUNT.toLocaleString()} parts`, template: "Templates", library: "Library" };
 const TAB_BLURB: Record<Tab, string> = {
   project: "Everything you make stays on this machine.",
@@ -89,14 +43,19 @@ const TAB_BLURB: Record<Tab, string> = {
   template: "Ready-made product interfaces. Pick one to begin a new project.",
   library: "Characters, UI elements, icons and fonts, all ready to start a project with.",
 };
-const T_H = 170;
+const T_H = 176;
 
-/** The one-line section head every catalogue tab wears, so the content starts in the same place. */
-function SectionHead({ title, blurb }: { title: string; blurb: string }) {
+/**
+ * The one-line section head every catalogue tab wears, so the content starts in the same place.
+ */
+function SectionHead({ title, blurb, right }: { title: string; blurb: string; right?: React.ReactNode }) {
   return (
-    <div className="flex flex-none flex-wrap items-baseline gap-x-3 gap-y-1 px-6 pb-4 pt-5">
-      <h1 className="text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em] text-[color:var(--fg-1)]">{title}</h1>
-      <p className="text-[length:var(--text-sm)] leading-relaxed text-[color:var(--fg-3)]">{blurb}</p>
+    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-6 pb-5 pt-8 lg:px-10">
+      <div className="min-w-0">
+        <h1 className="text-[26px] font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--fg-1)]">{title}</h1>
+        <p className="mt-1.5 max-w-[720px] text-[13px] leading-[1.55] text-[var(--fg-3)]">{blurb}</p>
+      </div>
+      {right}
     </div>
   );
 }
@@ -136,6 +95,19 @@ function DesktopWindowButtons() {
   );
 }
 
+/** One template, as a card that fills its column. */
+function TemplateCard({ id, name, categoryLabel, onPick, ratio = 0.64 }: { id: string; name: string; categoryLabel: string; onPick: () => void; ratio?: number }) {
+  return (
+    <button type="button" onClick={onPick} data-testid="template-card" className="group min-w-0 text-left">
+      <span className="block overflow-hidden rounded-[12px] border border-[var(--line-1)] bg-[var(--bg-2)] shadow-[0_1px_0_rgba(255,255,255,.04)_inset,0_10px_26px_-14px_rgba(0,0,0,.9)] transition-[transform,border-color,box-shadow] duration-150 group-hover:-translate-y-[2px] group-hover:border-[color:var(--line-3)] group-hover:shadow-[0_1px_0_rgba(255,255,255,.06)_inset,0_18px_36px_-16px_rgba(0,0,0,1)]">
+        <TemplateTile id={id} ratio={ratio} />
+      </span>
+      <span className="mt-2.5 block truncate text-[13.5px] font-medium text-[var(--fg-1)]">{name}</span>
+      <span className="mt-0.5 block truncate text-[11.5px] text-[var(--fg-4)]">{categoryLabel}</span>
+    </button>
+  );
+}
+
 export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onDeleteMany, onAdopt, downloadMode, onDownloadTemplate, onExitDownload, firstRun, onTemplates, onImport, onBlank }: { onDeleteMany?: (ids: string[]) => void; initialTab?: Kind; projects: ForgeProject[]; onOpen: (id: string) => void; onStart: (item: StartItem) => void; onGuide: () => void; onPricing?: () => void; onAdopt?: (code: string) => Promise<string | null>; downloadMode?: boolean; onDownloadTemplate?: (item: { kind: "template"; name: string; node: ForgeNode }) => void; onExitDownload?: () => void; firstRun?: boolean; onTemplates?: () => void; onImport?: () => void; onBlank?: () => void }) {
   // A first run opens on the parts, not on an empty project list: the 4,119 pieces are the only
   // thing here that is ready to use before the person has made anything.
@@ -147,6 +119,13 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
   const [q, setQ] = useState("");
   const [nar, setNar] = useState(false);
   useEffect(() => { const r = () => setNar(window.innerWidth < 900); r(); window.addEventListener("resize", r); return () => window.removeEventListener("resize", r); }, []);
+  // Which hero is drawn. The shipped one is `fan`; `?hero=stage` or `?hero=wall` swaps it for a render.
+  const [hero, setHero] = useState<HeroVariant>("fan");
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get("hero");
+    if (asked === "stage" || asked === "wall" || asked === "fan") setHero(asked);
+  }, []);
+  const [who] = useState(() => (typeof window === "undefined" ? "" : readProfile()?.name ?? ""));
   const [sel, setSel] = useState<string[]>([]);
   const [adoptOpen, setAdoptOpen] = useState(false);
   const [adoptCode, setAdoptCode] = useState("");
@@ -166,7 +145,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
     const iconNode = (name: string): ForgeNode => ({ id: uid("icon"), type: "Icon", name: `${name} icon`, props: { ...(ELEMENTS.Icon.defaults.props ?? {}), name }, style: { ...(ELEMENTS.Icon.defaults.style ?? {}) }, children: [] });
     const by: Record<Kind, Card[]> = { project: [], parts: [], template: [], mascot: [], element: [], icon: [], font: [] };
     for (const p of projects) {
-      by.project.push({ key: "p" + p.id, kind: "project", title: p.name, sub: "Open and keep editing", action: "Open",
+      by.project.push({ key: "p" + p.id, kind: "project", title: p.name, sub: "Open and keep editing", action: "Open", hasBody: (p.ast?.children?.length ?? 0) > 0,
         thumb: <Lazy h={T_H}>{() => <Frame node={p.ast} width={300} height={T_H} scale={0.3} />}</Lazy>, run: () => onOpen(p.id) });
     }
     // In download mode a template card saves the company's interface to the device instead of
@@ -235,171 +214,251 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
     return list;
   }, [cards, needle]);
 
-  const renderCard = (c: Card) => (
-                <div key={c.key} role="button" tabIndex={0} data-testid={c.kind === "project" ? "proj-card" : undefined}
-                  onClick={() => { if (c.kind === "project") { const id = c.key.slice(1); if (pressRef.current.fired) { pressRef.current.fired = false; return; } if (selecting) { toggle(id); return; } } c.run(); }}
-                  onPointerDown={() => { if (c.kind !== "project") return; const id = c.key.slice(1); pressRef.current.fired = false; window.clearTimeout(pressRef.current.t); pressRef.current.t = window.setTimeout(() => { pressRef.current.fired = true; toggle(id); }, 480); }}
-                  onPointerUp={() => window.clearTimeout(pressRef.current.t)} onPointerLeave={() => window.clearTimeout(pressRef.current.t)} onPointerCancel={() => window.clearTimeout(pressRef.current.t)}
-                  onContextMenu={(e) => { if (c.kind === "project") e.preventDefault(); }}
-                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.run(); } }} className="group relative cursor-pointer select-none text-left outline-none focus-visible:ring-1 focus-visible:ring-[var(--fg-4)] rounded-[var(--radius-lg)]">
-                  {c.kind === "project" && (
-                    <button type="button" aria-label="Select project" data-testid="proj-check" onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); toggle(c.key.slice(1)); }}
-                      className={`absolute left-2 top-2 z-10 flex h-[24px] w-[24px] items-center justify-center rounded-full border text-[length:var(--text-md)] transition ${sel.includes(c.key.slice(1)) ? "border-[color:var(--accent)] bg-[var(--accent)] text-[color:var(--bg-0)] opacity-100" : `border-[color:var(--fg-4)] bg-[var(--bg-2)]/80 text-transparent ${selecting ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}`}>✓</button>
-                  )}
-                  <div className="overflow-hidden rounded-[var(--radius-lg)] bg-[var(--bg-raised)] transition group-hover:border-[color:var(--line-3)]"><div className="pointer-events-none">{c.thumb}</div></div>
-                  <div className="mt-2 flex items-start justify-between gap-2 px-0.5">
-                    <div className="min-w-0">
-                      <div className="truncate text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{c.title}</div>
-                      <div className="truncate text-[length:var(--text-sm)] text-[color:var(--fg-3)]">{KIND_LABEL[c.kind]} · {c.sub}</div>
-                    </div>
-                    <span className="mt-0.5 flex-none rounded-full border border-[color:var(--line-1)] px-2 py-[2px] text-[length:var(--text-xs)] text-[color:var(--fg-2)] opacity-0 transition group-hover:opacity-100">{c.action}</span>
-                  </div>
-                </div>
+  const counts = {
+    project: projects.length,
+    parts: PIECE_COUNT,
+    template: TEMPLATE_CATALOG.length,
+    library: cards.mascot.length + cards.element.length + cards.icon.length + cards.font.length,
+  };
+  const TABS: { id: Tab; label: string; count: number }[] = [
+    { id: "project", label: "Projects", count: counts.project },
+    { id: "parts", label: "Parts", count: counts.parts },
+    { id: "template", label: "Templates", count: counts.template },
+    { id: "library", label: "Library", count: counts.library },
+  ];
+
+  /* The four sections, as one segmented row. On a desktop window this lives in the title bar, so
+     the home has a single line of chrome above the work instead of two. */
+  const tabNav = (
+    <nav aria-label="Sections" className="flex min-w-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {TABS.map((t) => {
+        const active = tab === t.id;
+        return (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setTab(t.id)}
+            aria-current={active ? "page" : undefined}
+            data-testid={`home-tab-${t.id}`}
+            className={`flex h-[30px] flex-none items-center gap-2 rounded-[8px] px-2.5 text-[13px] font-medium transition-colors duration-[var(--motion-hover)] ${active ? "bg-white/[0.075] text-[var(--fg-1)] shadow-[inset_0_1px_0_rgba(255,255,255,.07)]" : "text-[var(--fg-2)] hover:bg-white/[0.04] hover:text-[var(--fg-1)]"}`}
+          >
+            {t.label}
+            <span className={`text-[11.5px] tabular-nums ${active ? "text-[var(--fg-2)]" : "text-[var(--fg-4)]"}`}>{t.count.toLocaleString()}</span>
+          </button>
+        );
+      })}
+    </nav>
   );
 
-  const adoptForm = (compact?: boolean) => (
-    <div className={compact ? "mx-auto mt-3 flex w-full max-w-[420px] flex-col gap-2 text-left" : "mt-2.5 flex flex-wrap items-center gap-2"}>
-      <input
-        value={adoptCode}
-        onChange={(e) => { setAdoptCode(e.target.value); setAdoptErr(null); }}
-        onKeyDown={(e) => { if (e.key === "Enter") void adopt(); }}
-        placeholder="p_xxxxxxxxxxxx.sdex_sk_xxxxxxxxxxxxxxxx"
-        aria-label="Connection code"
-        spellCheck={false}
-        className="h-[34px] min-w-0 flex-1 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-raised)] px-2.5 font-mono text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none placeholder:text-[color:var(--fg-4)] focus:border-[color:var(--accent-line)]"
-      />
-      <div className="flex items-center gap-2">
-        <button type="button" onClick={() => void adopt()} disabled={adoptBusy || !adoptCode.trim()} className="h-[34px] flex-none rounded-[var(--radius-md)] bg-[var(--fg-1)] px-3 text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)] hover:bg-white disabled:opacity-40">{adoptBusy ? "Opening..." : "Open project"}</button>
-        <button type="button" onClick={() => { setAdoptOpen(false); setAdoptErr(null); }} className="h-[34px] flex-none rounded-[var(--radius-md)] px-2 text-[length:var(--text-md)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]">Cancel</button>
-      </div>
-      {adoptErr && <p className="text-[length:var(--text-sm)] text-[#f2a0a4]">{adoptErr}</p>}
+  const barActions = (
+    <div className="flex flex-none items-center gap-1.5">
+      {onTemplates && (
+        <button type="button" data-testid="home-templates" onClick={onTemplates} title="Ready-made templates: download one, or start a project from one"
+          className="flex h-[30px] items-center gap-1.5 rounded-[8px] border border-[var(--line-2)] bg-white/[0.03] px-2.5 text-[12.5px] text-[var(--fg-2)] transition-colors hover:border-[color:var(--line-3)] hover:bg-white/[0.06] hover:text-[var(--fg-1)]">
+          <Icon name="down" size={13} />
+          {nar ? null : "Download templates"}
+        </button>
+      )}
+      {onImport && (
+        <button type="button" data-testid="home-add-own" onClick={onImport} title="Bring in your own project: a folder, a repository, or a template file you downloaded"
+          className="flex h-[30px] items-center gap-1.5 rounded-[8px] border border-[var(--line-2)] bg-white/[0.03] px-2.5 text-[12.5px] text-[var(--fg-2)] transition-colors hover:border-[color:var(--line-3)] hover:bg-white/[0.06] hover:text-[var(--fg-1)]">
+          <Icon name="plus" size={13} />
+          {nar ? null : "Add your own"}
+        </button>
+      )}
+      {!nar && <ThemeToggle />}
+      {!nar && <AgentStatusPill onOpen={onGuide} />}
+      <DesktopWindowButtons />
     </div>
   );
 
-  return (
-    <div className="fixed inset-y-0 left-0 right-0 z-[60] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)]" data-testid="home">
-      {/* One bar. The four doors on the left, the two ways to bring work in on the right. The window
-          frame above already carries the app name, the account and the guide, so nothing here repeats it. */}
-      <header className="flex h-[52px] flex-none items-center gap-2 border-b border-[color:var(--line-1)] px-4">
-        <nav aria-label="Sections" className="flex min-w-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id)}
-              aria-current={tab === t.id ? "page" : undefined}
-              className={`h-[30px] flex-none rounded-full px-3 text-[length:var(--text-md)] transition-colors duration-[var(--motion-hover)] ${tab === t.id ? "bg-[var(--bg-3)] font-medium text-[color:var(--fg-1)]" : "text-[color:var(--fg-3)] hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]"}`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </nav>
-        <div className="ml-auto flex flex-none items-center gap-1">
-          {onTemplates && (
-            <button type="button" data-testid="home-templates" onClick={onTemplates} title="Ready-made templates: download one, or start a project from one"
-              className="flex h-[30px] items-center gap-1.5 rounded-full px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-3)] transition-colors hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-1)]">
-              <Icon name="down" size={14} />
-              {nar ? null : "Download templates"}
-            </button>
+  const adoptForm = (compact?: boolean) => (
+    <div className={compact ? "mx-auto mt-4 flex w-full max-w-[460px] flex-col gap-2 text-left" : "mt-2.5 flex flex-wrap items-center gap-2"}>
+      <div className="flex items-center gap-2">
+        <input
+          value={adoptCode}
+          onChange={(e) => { setAdoptCode(e.target.value); setAdoptErr(null); }}
+          onKeyDown={(e) => { if (e.key === "Enter") void adopt(); }}
+          placeholder="p_xxxxxxxxxxxx.sdex_sk_xxxxxxxxxxxxxxxx"
+          aria-label="Connection code"
+          spellCheck={false}
+          className="h-[36px] min-w-0 flex-1 rounded-[9px] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-2.5 font-mono text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none placeholder:text-[color:var(--fg-4)] focus:border-[color:var(--accent-line)]"
+        />
+        <button type="button" onClick={() => void adopt()} disabled={adoptBusy || !adoptCode.trim()} className="h-[36px] flex-none rounded-[9px] bg-[var(--fg-1)] px-3.5 text-[12.5px] font-semibold text-[#0a0c10] hover:bg-white disabled:opacity-40">{adoptBusy ? "Opening..." : "Open project"}</button>
+        <button type="button" onClick={() => { setAdoptOpen(false); setAdoptErr(null); }} className="h-[36px] flex-none rounded-[9px] px-2 text-[12.5px] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]">Cancel</button>
+      </div>
+      {adoptErr && <p className="text-[12.5px] text-[#f2a0a4]">{adoptErr}</p>}
+    </div>
+  );
+
+  const adoptLink = onAdopt ? (
+    <div data-testid="adopt-agent-project">
+      {!adoptOpen ? (
+        <button type="button" onClick={() => { setAdoptOpen(true); setAdoptErr(null); }} className="text-[12.5px] text-[var(--fg-4)] underline-offset-[3px] transition-colors hover:text-[var(--fg-2)] hover:underline">
+          Have a connection code from an agent?
+        </button>
+      ) : (
+        <div className="w-full max-w-[520px]">{adoptForm()}</div>
+      )}
+    </div>
+  ) : null;
+
+  const renderCard = (c: Card) => {
+    const id = c.key.slice(1);
+    const checked = sel.includes(id);
+    return (
+      <div key={c.key} role="button" tabIndex={0} data-testid={c.kind === "project" ? "proj-card" : undefined}
+        onClick={() => { if (c.kind === "project") { if (pressRef.current.fired) { pressRef.current.fired = false; return; } if (selecting) { toggle(id); return; } } c.run(); }}
+        onPointerDown={() => { if (c.kind !== "project") return; pressRef.current.fired = false; window.clearTimeout(pressRef.current.t); pressRef.current.t = window.setTimeout(() => { pressRef.current.fired = true; toggle(id); }, 480); }}
+        onPointerUp={() => window.clearTimeout(pressRef.current.t)} onPointerLeave={() => window.clearTimeout(pressRef.current.t)} onPointerCancel={() => window.clearTimeout(pressRef.current.t)}
+        onContextMenu={(e) => { if (c.kind === "project") e.preventDefault(); }}
+        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.run(); } }}
+        className="group relative cursor-pointer select-none text-left outline-none focus-visible:ring-1 focus-visible:ring-[var(--fg-4)]">
+        {c.kind === "project" && (
+          <button type="button" aria-label="Select project" data-testid="proj-check" onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); toggle(id); }}
+            className={`absolute left-2.5 top-2.5 z-10 flex h-[22px] w-[22px] items-center justify-center rounded-full border text-[11px] transition ${checked ? "border-[color:var(--accent)] bg-[var(--accent)] text-[#0a0c10] opacity-100" : `border-white/40 bg-black/50 text-transparent backdrop-blur ${selecting ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}`}>✓</button>
+        )}
+        <div className={`relative overflow-hidden rounded-[12px] border bg-[var(--bg-2)] shadow-[0_1px_0_rgba(255,255,255,.04)_inset,0_10px_26px_-14px_rgba(0,0,0,.9)] transition-[transform,border-color] duration-150 group-hover:-translate-y-[2px] group-hover:border-[color:var(--line-3)] ${checked ? "border-[color:var(--accent)]" : "border-[var(--line-1)]"}`}>
+          <div className="pointer-events-none">{c.thumb}</div>
+          {c.kind === "project" && !c.hasBody && (
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[linear-gradient(180deg,rgba(255,255,255,.03),transparent)] text-[var(--fg-4)]">
+              <Icon name="page" size={20} />
+              <span className="text-[11.5px]">Empty page</span>
+            </div>
           )}
-          {onImport && (
-            <button type="button" data-testid="home-add-own" onClick={onImport} title="Bring in your own project: a folder, a repository, or a template file you downloaded"
-              className="flex h-[30px] items-center gap-1.5 rounded-full px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-3)] transition-colors hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-1)]">
-              <Icon name="plus" size={14} />
-              {nar ? null : "Add your own"}
-            </button>
-          )}
-          {!nar && <ThemeToggle />}
-          {!nar && <AgentStatusPill onOpen={onGuide} />}
-          <DesktopWindowButtons />
         </div>
-      </header>
+        <div className="mt-2.5 flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <div className="truncate text-[13.5px] font-medium text-[var(--fg-1)]">{c.title}</div>
+            <div className="mt-0.5 truncate text-[11.5px] text-[var(--fg-4)]">{c.kind === "project" ? c.sub : `${KIND_LABEL[c.kind]} · ${c.sub}`}</div>
+          </div>
+          <span className="mt-0.5 flex-none rounded-full border border-[color:var(--line-2)] px-2 py-[2px] text-[11px] text-[var(--fg-2)] opacity-0 transition group-hover:opacity-100">{c.action}</span>
+        </div>
+      </div>
+    );
+  };
+
+  const heroPicks = useMemo(() => spreadTemplates(TEMPLATE_CATALOG, 6), []);
+
+  const templateStrip = (title: string, blurb: string, n: number) => (
+    <section className="mx-auto w-full max-w-[1400px] px-6 pb-2 pt-9 lg:px-10">
+      <div className="flex items-end justify-between gap-4 pb-4">
+        <div className="min-w-0">
+          <h2 className="text-[19px] font-semibold leading-tight tracking-[-0.02em] text-[var(--fg-1)]">{title}</h2>
+          <p className="mt-1 text-[12.5px] text-[var(--fg-3)]">{blurb}</p>
+        </div>
+        <button type="button" onClick={() => setTab("template")} className="flex flex-none items-center gap-1 text-[12.5px] text-[var(--fg-2)] transition-colors hover:text-[var(--fg-1)]">
+          See all {TEMPLATE_CATALOG.length}
+          <Icon name="chevron" size={13} />
+        </button>
+      </div>
+      <div className={`grid gap-4 ${n >= 6 ? "grid-cols-2 lg:grid-cols-6" : "grid-cols-2 lg:grid-cols-5"}`}>
+        {heroPicks.slice(0, n).map((t) => (
+          <TemplateCard key={t.id} id={t.id} name={t.name} categoryLabel={t.categoryLabel}
+            onPick={() => { void loadTemplateBuild(t.id).then((b) => { if (b) onStart({ kind: "template", name: t.name, node: b() }); }); }} />
+        ))}
+      </div>
+    </section>
+  );
+
+  return (
+    <div className="home-v2 fixed inset-y-0 left-0 right-0 z-[60] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)]" data-testid="home" data-hero={hero}>
+      {/* One line of chrome. The sections live in the window bar on a desktop window; on a narrow
+          one they wrap under it, because there is no room beside the brand. */}
+      {nar ? (
+        <div className="flex h-[52px] flex-none items-center gap-2 border-b border-[var(--line-1)] px-3">
+          <div className="min-w-0 flex-1">{tabNav}</div>
+          <div className="ml-auto flex flex-none items-center gap-1">{barActions}</div>
+        </div>
+      ) : (
+        <Slot id="frame-tabs" fallback={(k) => <div className="flex h-[52px] flex-none items-center border-b border-[var(--line-1)] px-3">{k}</div>}>
+          <div className="flex min-w-0 items-center gap-2">
+            {tabNav}
+            <div className="ml-1 flex items-center">{barActions}</div>
+          </div>
+        </Slot>
+      )}
       {selecting && tab === "project" && (
-        <div data-testid="sel-bar" className="flex flex-none items-center gap-3 border-b border-[color:var(--line-1)] bg-[var(--bg-2)] px-6 py-2 text-[length:var(--text-md)]">
+        <div data-testid="sel-bar" className="flex flex-none items-center gap-3 border-b border-[color:var(--line-1)] bg-[var(--bg-2)] px-6 py-2 text-[12.5px] lg:px-10">
           <span className="font-medium">{sel.length} selected</span>
           <button type="button" onClick={() => setSel(projects.map((p) => p.id))} className="text-[color:var(--fg-2)] underline-offset-2 hover:underline">Select all</button>
           <button type="button" onClick={() => setSel([])} className="text-[color:var(--fg-2)] underline-offset-2 hover:underline">Cancel</button>
-          <button type="button" data-testid="sel-delete" aria-label="Delete selected" onClick={() => { if (window.confirm(`Move ${sel.length} project${sel.length === 1 ? "" : "s"} to Trash? You can restore from the Trash in the menu.`)) { onDeleteMany?.(sel); setSel([]); } }} className="ml-auto flex h-[32px] items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--danger)] px-3 text-[length:var(--text-md)] font-semibold text-white hover:bg-[var(--danger)]">✕ Delete</button>
+          <button type="button" data-testid="sel-delete" aria-label="Delete selected" onClick={() => { if (window.confirm(`Move ${sel.length} project${sel.length === 1 ? "" : "s"} to Trash? You can restore from the Trash in the menu.`)) { onDeleteMany?.(sel); setSel([]); } }} className="ml-auto flex h-[30px] items-center gap-1.5 rounded-[8px] bg-[var(--danger)] px-3 text-[12.5px] font-semibold text-white hover:brightness-110">✕ Delete</button>
         </div>
       )}
       <div key={tab} className="flex min-h-0 flex-1 flex-col">
         {tab === "project" ? (
           projects.length === 0 && !q.trim() ? (
-            /* A new person's Projects tab is the whole screen, not a card in it: one question, one
-               primary action, one dashed slot where the first project will appear. */
-            <div data-testid="empty-projects" className="relative flex min-h-0 flex-1 items-center justify-center overflow-y-auto px-6 py-10">
-              <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(46% 42% at 50% 36%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 72%)" }} />
-              <div className="relative w-full max-w-[600px] text-center">
-                <h1 className="text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] text-[color:var(--fg-1)]">Nothing here yet.</h1>
-                <p className="mx-auto mt-4 max-w-[440px] text-[15px] leading-[1.65] text-[color:var(--fg-3)]">
-                  Start from one of the <span className="text-[color:var(--fg-2)]">{PIECE_COUNT.toLocaleString()} parts</span> cut from real product interfaces, or bring in a project you already have.
-                </p>
-                <div className="mt-9 flex flex-col items-center gap-3">
-                  <button type="button" onClick={() => setTab("parts")} className="group flex h-[44px] items-center gap-2 rounded-full bg-[var(--fg-1)] pl-6 pr-5 text-[length:var(--text-lg)] font-semibold text-[color:var(--bg-0)] transition-colors hover:bg-white">
-                    Start from a part
-                    <Icon name="chevron" size={15} className="transition-transform duration-150 group-hover:translate-x-0.5" />
-                  </button>
-                  {onBlank && (
-                    <button type="button" data-testid="empty-blank" onClick={onBlank} className="mt-2 flex h-[78px] w-full max-w-[380px] flex-col items-center justify-center gap-1 rounded-[var(--radius-lg)] border border-dashed border-[color:var(--line-2)] text-[color:var(--fg-3)] transition-colors hover:border-[color:var(--fg-4)] hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-1)]">
-                      <Icon name="plus" size={16} />
-                      <span className="text-[length:var(--text-md)]">New blank project</span>
-                    </button>
-                  )}
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <Hero
+                variant={hero}
+                templates={TEMPLATE_CATALOG}
+                stats={{ templates: TEMPLATE_CATALOG.length, parts: PIECE_COUNT, characters: cards.mascot.length }}
+                onTemplates={() => setTab("template")}
+                onParts={() => setTab("parts")}
+                onBlank={onBlank}
+                onImport={onImport}
+                onDownload={onTemplates}
+                adopt={adoptLink}
+              />
+              {templateStrip("Start from a template", "Real product interfaces. Open one and change anything in it.", 6)}
+              <div className="mx-auto w-full max-w-[1400px] px-6 pb-10 pt-8 lg:px-10">
+                <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[var(--line-1)] pt-6 text-[12.5px] text-[var(--fg-3)]">
+                  <span><span className="mr-1.5 text-[15px] font-semibold tabular-nums text-[var(--fg-1)]">{PIECE_COUNT.toLocaleString()}</span> parts, cut from the templates</span>
+                  <span><span className="mr-1.5 text-[15px] font-semibold tabular-nums text-[var(--fg-1)]">{cards.mascot.length}</span> characters</span>
+                  <span><span className="mr-1.5 text-[15px] font-semibold tabular-nums text-[var(--fg-1)]">{cards.icon.length + cards.font.length}</span> icons and fonts</span>
+                  <button type="button" onClick={() => setTab("parts")} className="ml-auto flex items-center gap-1 text-[var(--fg-2)] transition-colors hover:text-[var(--fg-1)]">Browse the parts<Icon name="chevron" size={13} /></button>
                 </div>
-                <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[length:var(--text-md)] text-[color:var(--fg-3)]">
-                  <button type="button" onClick={() => setTab("template")} className="transition-colors hover:text-[color:var(--fg-1)]">Start from a template</button>
-                  {onImport && (
-                    <>
-                      <span aria-hidden className="text-[color:var(--fg-4)]">·</span>
-                      <button type="button" data-testid="empty-add-own" onClick={onImport} className="transition-colors hover:text-[color:var(--fg-1)]">Add your own</button>
-                    </>
-                  )}
-                </div>
-                {onAdopt && (
-                  <div data-testid="adopt-agent-project" className="mt-8">
-                    {!adoptOpen ? (
-                      <button type="button" onClick={() => { setAdoptOpen(true); setAdoptErr(null); }} className="text-[length:var(--text-sm)] text-[color:var(--fg-4)] transition-colors hover:text-[color:var(--fg-2)]">Have a connection code from an agent?</button>
-                    ) : adoptForm(true)}
-                  </div>
-                )}
               </div>
             </div>
           ) : (
-            <div className="flex min-h-0 flex-1 flex-col">
-              <div className="flex flex-none items-end gap-4 px-6 pb-4 pt-5">
-                <div className="min-w-0">
-                  <h1 className="text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em] text-[color:var(--fg-1)]">Projects</h1>
-                  <p className="mt-1 text-[length:var(--text-sm)] text-[color:var(--fg-3)]">{projects.length} on this machine. Press and hold one to select several.</p>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <div className="mx-auto w-full max-w-[1400px] px-6 lg:px-10">
+                <div className="flex flex-wrap items-end justify-between gap-4 pb-6 pt-9">
+                  <div className="min-w-0">
+                    <h1 className="text-[26px] font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--fg-1)]">{who ? `Welcome back, ${who}` : "Projects"}</h1>
+                    <p className="mt-1.5 text-[13px] text-[var(--fg-3)]">
+                      {projects.length} project{projects.length === 1 ? "" : "s"} on this machine. Press and hold one to select several.
+                    </p>
+                  </div>
+                  <div className="flex w-full flex-none items-center gap-2 sm:w-auto">
+                    <div className="flex h-[36px] min-w-0 flex-1 items-center gap-2 rounded-[9px] sm:w-[240px] sm:flex-none border border-[var(--line-2)] bg-[var(--bg-2)] px-3 focus-within:border-[color:var(--accent-line)]">
+                      <Icon name="search" size={14} className="flex-none text-[color:var(--fg-3)]" />
+                      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search projects" aria-label="Search projects" className="w-full bg-transparent text-[13px] text-[color:var(--fg-1)] outline-none placeholder:text-[color:var(--fg-4)]" />
+                    </div>
+                    {onBlank && (
+                      <button type="button" data-testid="home-new-project" onClick={onBlank} className="flex h-[36px] items-center gap-1.5 rounded-[9px] bg-[var(--fg-1)] px-3.5 text-[12.5px] font-semibold text-[#0a0c10] shadow-[0_1px_0_rgba(255,255,255,.6)_inset] hover:bg-white">
+                        <Icon name="plus" size={14} />
+                        New project
+                      </button>
+                    )}
+                  </div>
                 </div>
-                <div className="ml-auto flex h-[34px] w-[260px] flex-none items-center gap-2 rounded-full bg-[var(--bg-raised)] px-3">
-                  <Icon name="search" size={14} className="flex-none text-[color:var(--fg-3)]" />
-                  <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search projects" aria-label="Search projects" className="w-full bg-transparent text-[length:var(--text-md)] text-[color:var(--fg-1)] outline-none placeholder:text-[color:var(--fg-3)]" />
-                </div>
-              </div>
-              <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8">
                 {feed.length === 0 ? (
-                  <p className="mt-24 text-center text-[length:var(--text-md)] text-[color:var(--fg-3)]">Nothing matches &ldquo;{q}&rdquo;. Try a different word.</p>
+                  <p className="mt-20 text-center text-[13px] text-[color:var(--fg-3)]">Nothing matches &ldquo;{q}&rdquo;. Try a different word.</p>
                 ) : (
-                  <div className="grid gap-x-4 gap-y-6" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))" }}>
+                  <div className="grid items-start gap-x-5 gap-y-7" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))" }}>
                     {/* The slot a new project goes in, drawn where the first card will land. */}
                     {!q.trim() && onBlank && (
                       <button type="button" data-testid="grid-new-project" onClick={onBlank}
-                        className="group flex min-h-[224px] flex-col items-center justify-center gap-2 rounded-[var(--radius-lg)] border border-dashed border-[color:var(--line-2)] text-[color:var(--fg-3)] transition-colors hover:border-[color:var(--fg-4)] hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-1)]">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--line-2)]"><Icon name="plus" size={16} /></span>
-                        <span className="text-[length:var(--text-md)]">New project</span>
+                        className="group flex min-h-[196px] flex-col items-center justify-center gap-2.5 rounded-[12px] border border-dashed border-[var(--line-2)] text-[var(--fg-3)] transition-colors hover:border-[color:var(--fg-3)] hover:bg-white/[0.025] hover:text-[var(--fg-1)]">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line-2)] bg-white/[0.03] transition-colors group-hover:border-[color:var(--line-3)]"><Icon name="plus" size={15} /></span>
+                        <span className="text-[12.5px]">New project</span>
                       </button>
                     )}
                     {feed.map(renderCard)}
                   </div>
                 )}
                 {onAdopt && (
-                  <div data-testid="adopt-agent-project" className="mt-8 flex flex-wrap items-center gap-3 border-t border-[color:var(--line-1)] pt-4">
-                    <span className="text-[length:var(--text-md)] text-[color:var(--fg-2)]">An agent built a project for you?</span>
+                  <div data-testid="adopt-agent-project" className="mt-9 flex flex-wrap items-center gap-3 border-t border-[color:var(--line-1)] pt-5">
+                    <span className="text-[12.5px] text-[var(--fg-2)]">An agent built a project for you?</span>
                     {!adoptOpen ? (
-                      <button type="button" onClick={() => { setAdoptOpen(true); setAdoptErr(null); }} className="text-[length:var(--text-md)] text-[color:var(--fg-3)] underline-offset-2 hover:text-[color:var(--fg-1)] hover:underline">Paste its connection code</button>
+                      <button type="button" onClick={() => { setAdoptOpen(true); setAdoptErr(null); }} className="text-[12.5px] text-[var(--fg-3)] underline-offset-2 hover:text-[var(--fg-1)] hover:underline">Paste its connection code</button>
                     ) : adoptForm()}
                   </div>
                 )}
+                {templateStrip("Start from a template", "Real product interfaces. Open one and change anything in it.", 5)}
+                <div className="h-10" />
               </div>
             </div>
           )
@@ -412,9 +471,9 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
           <div className="flex min-h-0 flex-1 flex-col">
             <SectionHead title={TAB_TITLE[tab]} blurb={TAB_BLURB[tab]} />
             {downloadMode && tab === "template" && (
-              <div data-testid="download-banner" className="mx-6 mb-3 flex flex-wrap items-center gap-3 rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-3 py-2 text-[length:var(--text-md)] text-[color:var(--fg-2)]">
+              <div data-testid="download-banner" className="mx-6 mb-3 flex flex-wrap items-center gap-3 rounded-[10px] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-3.5 py-2.5 text-[12.5px] text-[color:var(--fg-2)] lg:mx-10">
                 <span>Download mode: pick a template and its code saves to your device as a .zip.</span>
-                {onExitDownload && <button type="button" data-testid="download-done" onClick={onExitDownload} className="ml-auto h-[26px] flex-none rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-3)]">Done</button>}
+                {onExitDownload && <button type="button" data-testid="download-done" onClick={onExitDownload} className="ml-auto h-[26px] flex-none rounded-[7px] border border-[color:var(--line-2)] px-2.5 text-[11.5px] text-[color:var(--fg-2)] hover:bg-[var(--bg-3)]">Done</button>}
               </div>
             )}
             <AssetBrowser
@@ -424,7 +483,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
               initialKind={tab === "library" ? "all" : tabKind}
               cats={tab === "template" ? catChips(assets.filter((a) => a.kind === "template"), TEMPLATE_CAT_LABELS) : undefined}
               variant="page"
-              gutter="px-6"
+              gutter="px-6 lg:px-10"
               renderThumb={(it) => thumbs.get(it.id)}
               onPick={(it) => it.pick?.(it)}
               pill={downloadMode && tab === "template" ? "Download" : undefined}

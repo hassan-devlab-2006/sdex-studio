@@ -101,20 +101,20 @@ export function PartsBrowser({ onStart }: { onStart: (item: { kind: "piece"; nam
   if (!openKindId) {
     return (
       <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8">
-        <div className="grid gap-2.5" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(232px, 1fr))" }} data-testid="parts-kinds">
+        <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(244px, 1fr))" }} data-testid="parts-kinds">
           {PIECE_KINDS.map((kind) => (
             <button
               key={kind.id}
               type="button"
               data-testid={`parts-kind-${kind.id}`}
               onClick={() => { setOpenKindId(kind.id); setQ(""); setShown(PAGE); setError(""); }}
-              className="group flex flex-col items-start gap-1 rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-3.5 py-3 text-left transition-colors hover:border-[color:var(--line-2)] hover:bg-[var(--bg-raised)]"
+              className="group flex flex-col items-start gap-1.5 rounded-[12px] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-4 py-4 text-left shadow-[inset_0_1px_0_rgba(255,255,255,.035)] transition-[border-color,transform,background-color] duration-150 hover:-translate-y-[1px] hover:border-[color:var(--line-3)] hover:bg-[var(--bg-3)]"
             >
               <span className="flex w-full items-baseline gap-2">
-                <span className="truncate text-[length:var(--text-lg)] font-medium text-[color:var(--fg-1)]">{kind.name}</span>
-                <span className="ml-auto flex-none text-[length:var(--text-xs)] tabular-nums text-[color:var(--fg-3)]">{kind.count}</span>
+                <span className="truncate text-[14px] font-semibold tracking-[-0.01em] text-[color:var(--fg-1)]">{kind.name}</span>
+                <span className="ml-auto flex-none text-[12.5px] tabular-nums text-[color:var(--fg-3)]">{kind.count}</span>
               </span>
-              <span className="line-clamp-2 text-[length:var(--text-sm)] leading-snug text-[color:var(--fg-3)]">{kind.blurb}</span>
+              <span className="line-clamp-2 text-[12px] leading-[1.5] text-[color:var(--fg-3)]">{kind.blurb}</span>
             </button>
           ))}
         </div>

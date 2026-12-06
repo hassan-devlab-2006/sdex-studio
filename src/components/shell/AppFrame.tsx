@@ -16,8 +16,8 @@ import {
  */
 
 const FONT = '"Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif';
-const TOP_H = 46;
-const STATUS_H = 26;
+const TOP_H = 48;
+const STATUS_H = 24;
 
 const DRAG = { WebkitAppRegion: "drag" } as React.CSSProperties;
 const NO_DRAG = { WebkitAppRegion: "no-drag" } as React.CSSProperties;
@@ -39,8 +39,13 @@ function AppMenu() {
           data-testid="app-menu"
           aria-label="Application menu"
           title="Menu"
-          className="flex h-[24px] w-[24px] flex-none items-center justify-center rounded-[6px] bg-[#f2f2f4] text-[11px] font-bold leading-none text-[#0a0a0a] hover:bg-white"
-        >S</button>
+          className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-[7px] border border-white/12 bg-[linear-gradient(150deg,#3b4152,#171a22)] shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_1px_2px_rgba(0,0,0,.6)] transition-colors hover:brightness-110"
+        >
+          <svg width="14" height="14" viewBox="0 0 200 200" aria-hidden="true">
+            <path d="M150 40 L62 160" stroke="#c9cdd8" strokeWidth="26" strokeLinecap="butt" fill="none" transform="translate(7 5)" opacity=".55" />
+            <path d="M50 36 L140 160" stroke="#ffffff" strokeWidth="22" strokeLinecap="butt" fill="none" />
+          </svg>
+        </button>
       </MenuTrigger>
       <MenuPopover>
         <MenuList>
@@ -80,13 +85,17 @@ export function AppFrame({ children }: { children: React.ReactNode; name?: strin
     >
       {/* Top bar. On Windows the system buttons sit in the right 138px (titleBarOverlay), so that stays empty. */}
       <div
-        style={{ ...DRAG, height: TOP_H, paddingRight: desktop ? 138 : 10, background: "#0a0a0a", borderBottom: "1px solid #222" }}
+        style={{ ...DRAG, height: TOP_H, paddingRight: desktop ? 138 : 10, background: "#0a0c10", borderBottom: "1px solid rgba(255,255,255,.07)" }}
         className="relative z-[100] flex flex-none select-none items-center gap-2 pl-2.5"
         data-testid="titlebar"
       >
         <AppMenu />
+        <span className="hidden flex-none select-none text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#f3f5f9] sm:inline" aria-hidden>SDEX<span className="ml-1 font-normal text-[#8b94a3]">Studio</span></span>
+        <span aria-hidden className="mx-1 hidden h-[16px] w-px flex-none bg-white/10 sm:block" />
         {/* Editor: project chip, insert tools. */}
         <div id="frame-title" style={NO_DRAG} className="flex min-w-0 items-center gap-1.5" />
+        {/* Home: the four sections, so the screen has one line of chrome, not two. */}
+        <div id="frame-tabs" style={NO_DRAG} className="flex min-w-0 items-center gap-1.5" />
         {/* Editor: the quiet "project · page" breadcrumb, centred in the bar. */}
         <div id="frame-center" style={NO_DRAG} className="pointer-events-none absolute left-1/2 top-0 flex h-full -translate-x-1/2 items-center" />
         {/* Editor: account chips, play, the secondary action and the solid one. */}
@@ -101,8 +110,8 @@ export function AppFrame({ children }: { children: React.ReactNode; name?: strin
       {/* Status strip. It has no Framer equivalent, but save state, autosave, device and versions live
           here and the editor's own tests read them, so it stays and stays quiet. */}
       <div
-        style={{ height: STATUS_H, background: "#0a0a0a", borderTop: "1px solid #1c1c1c" }}
-        className="flex flex-none select-none items-center px-2.5 text-[11px] text-[color:var(--fg-3)]"
+        style={{ height: STATUS_H, background: "#0a0c10", borderTop: "1px solid rgba(255,255,255,.05)" }}
+        className="flex flex-none select-none items-center px-2.5 text-[11px] text-[#6a7280]"
         data-testid="statusbar"
       >
         <div id="frame-status" className="flex min-w-0 flex-1 items-center gap-3 empty:before:content-['Ready._Everything_stays_on_this_machine']" />
