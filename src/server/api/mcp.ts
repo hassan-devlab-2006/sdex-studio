@@ -729,6 +729,8 @@ export async function POST(req: Request) {
         report.mb = Number((report.bytes as number / (1024 * 1024)).toFixed(2));
         report.byPrefix = byPrefix;
         report.largest = all.sort((a, b) => b.size - a.size).slice(0, 20);
+        report.newest = [...all].sort((a, b) => String(b.uploadedAt ?? "").localeCompare(String(a.uploadedAt ?? ""))).slice(0, 12);
+        report.imports = all.filter((b) => b.pathname.startsWith("imports/")).map((b) => ({ path: b.pathname, bytes: b.size, uploadedAt: b.uploadedAt }));
         report.projects = all.filter((b) => b.pathname.startsWith("projects/")).map((b) => ({ path: b.pathname, bytes: b.size, uploadedAt: b.uploadedAt }));
       } catch (e) {
         report.list = { ok: false, message: (e as Error).message ?? String(e) };
