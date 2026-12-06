@@ -34,6 +34,7 @@ import {
 import { buildPreset } from "@/lib/ast/library";
 import { FORGE_BUILD } from "@/lib/build";
 import { DEFAULT_THEME, adoptPart, retokenProject, themeOf, type ForgeTheme } from "@/lib/ast/theme";
+import { editSelection } from "@/lib/editor/mutations";
 import { carriedLine, combineReports, planSwap, swapInTree, reportLine, type SwapReport } from "@/lib/ast/swap";
 import { MigrationReport, type MigrationSide } from "./MigrationReport";
 import { ControlsPanel } from "./ControlsPanel";
@@ -110,6 +111,12 @@ export default function Editor() {
   // The tree the last commit wrote, readable before React re-renders. Two agent intents can land in
   // one turn, and the second must build on the first instead of on the tree from before it.
   const liveProjects = useRef<ForgeProject[]>(projects);
+  /**
+   * The document as the last commit wrote it. A handler can be older than the tree it edits - the
+   * properties panel redraws when the selection changes, not when the document does - so an edit
+   * reads this, never the render it was made in.
+   */
+  const live = () => liveProjects.current;
   /**
    * Selection is not this component's state. A click on a block is the most repeated action in the
    * editor, and while the selection lived here every click re-rendered the shell, both previews and
@@ -505,18 +512,14 @@ export default function Editor() {
   function withSelection(mutate: (project: ForgeProject, nodeId: string) => ForgeNode) {
     // With nothing selected the page itself is the target, so page-wide settings stay reachable.
     const anchor = sel();
-    const target = anchor ?? { projectId: activeProjectId, nodeId: activeProject.ast.id };
+    const live = liveProjects.current;
+    const target = anchor ?? { projectId: activeProjectId, nodeId: (live.find((p) => p.id === activeProjectId) ?? live[0]).ast.id };
     // A shift-clicked set edits together, in one undo step: the panel shows their shared value and
     // every one of them receives the change.
     const ids = anchor ? selectionStore.idsFor(anchor.projectId) : [target.nodeId];
-    commit(
-      projects.map((project) => {
-        if (project.id !== target.projectId) return project;
-        let ast = project.ast;
-        for (const id of ids) ast = mutate({ ...project, ast }, id);
-        return { ...project, ast };
-      }),
-    );
+    // The edit lands on the tree the last commit wrote, never on the one this handler's render saw:
+    // the panel redraws when the selection changes, so its callbacks outlive the document they close over.
+    commit(editSelection(live, target.projectId, ids, mutate));
   }
 
   function setStyle(key: string, value: string) {
@@ -559,23 +562,23 @@ export default function Editor() {
     const selectedNode = selectedNodeNow();
     const anchor = sel();
     if (!anchor || !selectedNode) return;
-    const project = projects.find((p) => p.id === anchor.projectId);
+    const project = live().find((p) => p.id === anchor.projectId);
     const parent = project ? findParent(project.ast, selectedNode.id) : null;
     if (!project || !parent || parent.type === "Page") return;
-    commit(projects.map((p) => (p.id === project.id ? { ...p, ast: moveSibling(p.ast, parent.id, direction) } : p)));
+    commit(live().map((p) => (p.id === project.id ? { ...p, ast: moveSibling(p.ast, parent.id, direction) } : p)));
   }
 
   function deleteSelected() {
     const anchor = sel();
     if (!anchor) return;
-    const project = projects.find((p) => p.id === anchor.projectId);
+    const project = live().find((p) => p.id === anchor.projectId);
     if (!project) return;
     const multi = multiNow();
     const ids = (multi.length > 1 ? multi : [anchor.nodeId]).filter((id) => id !== project.ast.id);
     if (!ids.length) return;
     let ast = project.ast;
     for (const id of ids) ast = removeNode(ast, id);
-    commit(projects.map((p) => (p.id === project.id ? { ...p, ast } : p)));
+    commit(live().map((p) => (p.id === project.id ? { ...p, ast } : p)));
     selectionStore.clear();
     flash(ids.length > 1 ? `Removed ${ids.length} blocks` : "Removed");
   }
@@ -584,7 +587,7 @@ export default function Editor() {
     const selectedNode = selectedNodeNow();
     const anchor = sel();
     if (!anchor || !selectedNode || selectedNode.type === "Page") return;
-    const pr = projects.find((x) => x.id === anchor.projectId);
+    const pr = live().find((x) => x.id === anchor.projectId);
     const par = pr ? findParent(pr.ast, selectedNode.id) : null;
     const el = document.querySelector(`[data-forge-id="${selectedNode.id}"]`) as HTMLElement | null;
     const r = el?.getBoundingClientRect();
@@ -603,17 +606,17 @@ export default function Editor() {
   async function placeImage(file: File) {
     if (!ghost) return; const url = await uploadImage(file); if (!url) return;
     const node = { ...ghost.node, props: { ...ghost.node.props, src: url } };
-    commit(projects.map((p) => (p.id === ghost.projectId ? { ...p, ast: insertChild(p.ast, ghost.parentId, node, ghost.index) } : p)));
+    commit(live().map((p) => (p.id === ghost.projectId ? { ...p, ast: insertChild(p.ast, ghost.parentId, node, ghost.index) } : p)));
     setSelection({ projectId: ghost.projectId, nodeId: node.id }); setGhost(null);
   }
   function addBack() {
     if (!ghost) return;
     if (ghost.node.type === "Text" || ghost.node.type === "Heading") {
       const node = { ...ghost.node, props: { ...ghost.node.props, text: "Type here" } };
-      commit(projects.map((p) => (p.id === ghost.projectId ? { ...p, ast: insertChild(p.ast, ghost.parentId, node, ghost.index) } : p)));
+      commit(live().map((p) => (p.id === ghost.projectId ? { ...p, ast: insertChild(p.ast, ghost.parentId, node, ghost.index) } : p)));
       setSelection({ projectId: ghost.projectId, nodeId: node.id }); setQeOpen(true); setGhost(null); return;
     }
-    commit(projects.map((p) => (p.id === ghost.projectId ? { ...p, ast: insertChild(p.ast, ghost.parentId, ghost.node, ghost.index) } : p)));
+    commit(live().map((p) => (p.id === ghost.projectId ? { ...p, ast: insertChild(p.ast, ghost.parentId, ghost.node, ghost.index) } : p)));
     setSelection({ projectId: ghost.projectId, nodeId: ghost.node.id });
     setGhost(null);
   }
@@ -631,7 +634,7 @@ export default function Editor() {
 
   /** Drag-to-reorder from the layer tree: land the node at an index inside its own parent. */
   function reorderNode(nodeId: string, parentId: string, index: number) {
-    commit(projects.map((p) => (p.id === activeProjectId ? { ...p, ast: moveNode(p.ast, nodeId, parentId, index) } : p)));
+    commit(live().map((p) => (p.id === activeProjectId ? { ...p, ast: moveNode(p.ast, nodeId, parentId, index) } : p)));
   }
 
   /**
@@ -644,7 +647,7 @@ export default function Editor() {
     if (!parent) return;
     const above = parent.children.slice(0, index).filter((child) => ids.includes(child.id)).length;
     const at = Math.max(0, index - above);
-    commit(projects.map((p) => (p.id === project.id ? { ...p, ast: moveNodes(p.ast, ids, parentId, at) } : p)));
+    commit(live().map((p) => (p.id === project.id ? { ...p, ast: moveNodes(p.ast, ids, parentId, at) } : p)));
   }
 
   /**
@@ -663,7 +666,7 @@ export default function Editor() {
   }
 
   function insertPreset(presetId: string) {
-    const project = activeProject;
+    const project = live().find((p) => p.id === activeProjectId) ?? live()[0]!;
     const built = buildPreset(presetId);
     if (!built) return;
     const preset = adoptPart(built, project);
@@ -680,13 +683,13 @@ export default function Editor() {
     } else {
       ast = parent ? insertChild(project.ast, parent.id, preset) : insertChild(project.ast, project.ast.id, preset);
     }
-    commit(projects.map((p) => (p.id === project.id ? { ...p, ast } : p)));
+    commit(live().map((p) => (p.id === project.id ? { ...p, ast } : p)));
     setSelection({ projectId: project.id, nodeId: preset.id });
     flash(`${preset.name} added`);
   }
 
   function applyCharacterPatch(projectId: string, nodeId: string | null, patch: { props: Record<string, string> }, label: string) {
-    const project = projects.find((p) => p.id === projectId);
+    const project = live().find((p) => p.id === projectId);
     if (!project) return;
     const chars: string[] = [];
     const walk = (n: ForgeNode) => { if (n.type === "Character") chars.push(n.id); n.children.forEach(walk); };
@@ -698,7 +701,7 @@ export default function Editor() {
     const props = { ...patch.props };
     const node = findNode(project.ast, targetId);
     if (node && node.props.kind === "plush") delete props.bodyColor;
-    commit(projects.map((p) => (p.id === projectId ? { ...p, ast: updateNode(p.ast, targetId, (n) => ({ ...n, props: { ...n.props, ...props } })) } : p)));
+    commit(live().map((p) => (p.id === projectId ? { ...p, ast: updateNode(p.ast, targetId, (n) => ({ ...n, props: { ...n.props, ...props } })) } : p)));
     setSelection({ projectId, nodeId: targetId });
     setActiveProjectId(projectId);
     dragStore.end();
@@ -706,7 +709,7 @@ export default function Editor() {
   }
 
   function insertLibraryNode(source: ForgeNode, label: string) {
-    const project = activeProject;
+    const project = live().find((p) => p.id === activeProjectId) ?? live()[0];
     let incoming = cloneWithNewIds(source);
     const wholeTemplate = source.type === "Page";
     if (incoming.type === "Page") {
@@ -732,7 +735,7 @@ export default function Editor() {
       : parent
         ? insertChild(project.ast, parent.id, incoming)
         : insertChild(project.ast, project.ast.id, incoming);
-    commit(projects.map((p) => (p.id === project.id ? { ...p, ast } : p)));
+    commit(live().map((p) => (p.id === project.id ? { ...p, ast } : p)));
     setSelection({ projectId: project.id, nodeId: incoming.id });
     flash(`${label} added to ${project.name}`);
   }
@@ -746,7 +749,7 @@ export default function Editor() {
       ...node,
       style: { ...node.style, fontFamily: stack },
     }));
-    commit(projects.map((p) => (p.id === project.id ? { ...p, ast } : p)));
+    commit(live().map((p) => (p.id === project.id ? { ...p, ast } : p)));
     flash(`${label} applied`);
   }
 
@@ -1181,20 +1184,20 @@ export default function Editor() {
   }
 
   function createProject() {
-    const project = blankSkeleton(`Untitled ${projects.length + 1}`, projects.length + 1);
+    const project = blankSkeleton(`Untitled ${live().length + 1}`, live().length + 1);
     const page = project.ast;
-    commit([...projects, project]);
+    commit([...live(), project]);
     openProject(project.id);
     setSelection({ projectId: project.id, nodeId: page.id });
     flash("Project created");
   }
 
   function renameProject(id: string, name: string) {
-    commit(projects.map((project) => (project.id === id ? { ...project, name } : project)));
+    commit(live().map((project) => (project.id === id ? { ...project, name } : project)));
   }
 
   function duplicateProject(id: string) {
-    const source = projects.find((project) => project.id === id);
+    const source = live().find((project) => project.id === id);
     if (!source) return;
     const copy: ForgeProject = {
       ...source,
@@ -1202,14 +1205,14 @@ export default function Editor() {
       name: `${source.name} copy`,
       ast: cloneWithNewIds(source.ast),
     };
-    commit([...projects, copy]);
+    commit([...live(), copy]);
     flash(`${copy.name} created`);
   }
 
   function deleteProject(id: string) {
-    if (projects.length < 2) return;
-    toTrash(projects.filter((project) => project.id === id));
-    const next = projects.filter((project) => project.id !== id);
+    if (live().length < 2) return;
+    toTrash(live().filter((project) => project.id === id));
+    const next = live().filter((project) => project.id !== id);
     commit(next);
     if (activeProjectId === id) setActiveProjectId(next[0].id);
     if (sel()?.projectId === id) selectionStore.clear();
@@ -1217,8 +1220,8 @@ export default function Editor() {
   }
 
   function deleteProjects(ids: string[]) {
-    toTrash(projects.filter((x) => ids.includes(x.id)));
-    let next = projects.filter((x) => !ids.includes(x.id));
+    toTrash(live().filter((x) => ids.includes(x.id)));
+    let next = live().filter((x) => !ids.includes(x.id));
     if (next.length === 0) next = [blankSkeleton("Untitled 1", 1)];
     commit(next);
     setOpenIds((prev) => { const k = prev.filter((x) => next.some((n) => n.id === x)); return k.length ? k : next.slice(0, 2).map((n) => n.id); });
@@ -1229,26 +1232,27 @@ export default function Editor() {
   }
 
   function recolor(from: string, to: string) {
-    commit(projects.map((p) => (p.id === activeProject.id ? { ...p, ast: recolorAll(p.ast, from, to) } : p)));
+    commit(live().map((p) => (p.id === activeProjectId ? { ...p, ast: recolorAll(p.ast, from, to) } : p)));
   }
   function replaceText(find: string, rep: string): number {
-    const r = replaceTextAll(activeProject.ast, find, rep);
-    if (r.count > 0) { commit(projects.map((p) => (p.id === activeProject.id ? { ...p, ast: r.ast } : p))); flash(`Replaced ${r.count} place${r.count === 1 ? "" : "s"}`); }
+    const project = live().find((p) => p.id === activeProjectId) ?? live()[0];
+    const r = replaceTextAll(project.ast, find, rep);
+    if (r.count > 0) { commit(live().map((p) => (p.id === project.id ? { ...p, ast: r.ast } : p))); flash(`Replaced ${r.count} place${r.count === 1 ? "" : "s"}`); }
     return r.count;
   }
   function setPalette(pal: Partial<ForgeTheme>) {
-    const project = activeProject;
+    const project = live().find((p) => p.id === activeProjectId) ?? live()[0];
     const from = themeOf(project);
     const to = { ...from, ...pal };
-    commit(projects.map((p) => (p.id === project.id ? retokenProject(p, from, to) : p)));
+    commit(live().map((p) => (p.id === project.id ? retokenProject(p, from, to) : p)));
     flash("Palette applied");
   }
 
   function setTheme(key: keyof ForgeTheme, value: string) {
-    const project = activeProject;
+    const project = live().find((p) => p.id === activeProjectId) ?? live()[0];
     const from = themeOf(project);
     const to = { ...from, [key]: value };
-    commit(projects.map((p) => (p.id === project.id ? retokenProject(p, from, to) : p)));
+    commit(live().map((p) => (p.id === project.id ? retokenProject(p, from, to) : p)));
     flash("Theme updated");
   }
 
@@ -1281,13 +1285,13 @@ export default function Editor() {
     sessionRef.current = null;
     editStore.set(null);
     setEditSession(null);
-    const project = projects.find((p) => p.id === session.projectId);
+    const project = live().find((p) => p.id === session.projectId);
     const node = project ? findNode(project.ast, session.nodeId) : null;
     if (!project || !node) return;
     const before = node.props.text ?? "";
     if (session.text === before) return;
     commit(
-      projects.map((p) =>
+      live().map((p) =>
         p.id === session.projectId
           ? { ...p, ast: updateNode(p.ast, session.nodeId, (n) => ({ ...n, props: { ...n.props, text: session.text } })) }
           : p,
@@ -1406,13 +1410,13 @@ export default function Editor() {
   function groupSelected() {
     const anchor = sel();
     if (!anchor) return;
-    const project = projects.find((p) => p.id === anchor.projectId);
+    const project = live().find((p) => p.id === anchor.projectId);
     if (!project) return;
     const multi = multiNow();
     const ids = multi.length > 1 ? multi : [anchor.nodeId];
     const result = groupNodes(project.ast, ids, () => uid("grp"));
     if ("error" in result) { flash(result.error); return; }
-    commit(projects.map((p) => (p.id === project.id ? { ...p, ast: result.ast } : p)));
+    commit(live().map((p) => (p.id === project.id ? { ...p, ast: result.ast } : p)));
     selectionStore.select(project.id, result.groupId);
     flash(`Grouped ${result.count} blocks`);
   }
@@ -1421,11 +1425,11 @@ export default function Editor() {
   function ungroupSelected() {
     const anchor = sel();
     if (!anchor) return;
-    const project = projects.find((p) => p.id === anchor.projectId);
+    const project = live().find((p) => p.id === anchor.projectId);
     if (!project) return;
     const result = ungroupNode(project.ast, anchor.nodeId);
     if ("error" in result) { flash(result.error); return; }
-    commit(projects.map((p) => (p.id === project.id ? { ...p, ast: result.ast } : p)));
+    commit(live().map((p) => (p.id === project.id ? { ...p, ast: result.ast } : p)));
     selectionStore.selectMany(project.id, result.childIds);
     flash(`Ungrouped ${result.childIds.length} blocks`);
   }

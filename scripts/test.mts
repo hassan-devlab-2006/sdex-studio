@@ -5,11 +5,12 @@ import { PAGE_SURFACE, contrastRatio, firstColor } from "../src/lib/ast/contrast
 import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
 import { sanitizeNode, validateNode, safeImageSrc } from "../src/lib/ast/validate";
 import { generateProjectFiles } from "../src/lib/codegen/react";
-import { countNodes, findNode, moveNode, moveNodes } from "../src/lib/ast/ops";
+import { countNodes, findNode, moveNode, moveNodes, updateNode } from "../src/lib/ast/ops";
 import { groupNodes, ungroupNode } from "../src/lib/ast/group";
 import { hashSecret, checkSecret } from "../src/lib/server/store";
 import { planSwap } from "../src/lib/ast/swap";
 import { normalizeLength } from "../src/lib/editor/length";
+import { editSelection } from "../src/lib/editor/mutations";
 import { RunLog, toParts, toThreadMessage, type RunEvent } from "../src/lib/agent/dispatcher";
 import { abandonedClones, classifyCloneFailure, looksLikeProject, packageManagerFor, reduce, type ImportState } from "../src/lib/import/state";
 import type { ForgeNode, ForgeProject } from "../src/lib/ast/types";
@@ -742,6 +743,39 @@ await t("a length typed into the panel is written with its unit, so Size actuall
   // A unitless control (line height) gets no unit at all.
   assert.equal(normalizeLength("1.5", ""), "1.5");
   assert.equal(normalizeLength("1.", ""), "1.");
+});
+
+await t("two edits to the same block both survive, in either order", () => {
+  // The properties panel redraws when the selection changes, not when the document does, so its
+  // callbacks are older than the tree they edit. Writing back the tree from the render they were
+  // made in kept only the most recent change: type the text, change the fill, and the words came back.
+  const page: ForgeNode = { id: "page", type: "Page", name: "Page", props: {}, style: {}, children: [
+    { id: "h1", type: "Heading", name: "Heading", props: { text: "PAUL" }, style: { fontSize: "52px" }, children: [] },
+  ] };
+  const project = { id: "p1", name: "PAUL", ast: page } as never;
+  const setText = (text: string) => (proj: { ast: ForgeNode }, id: string) =>
+    updateNode(proj.ast, id, (n) => ({ ...n, props: { ...n.props, text } }));
+  const setFill = (background: string) => (proj: { ast: ForgeNode }, id: string) =>
+    updateNode(proj.ast, id, (n) => ({ ...n, style: { ...n.style, background } }));
+  const nodeOf = (projects: { ast: ForgeNode }[]) => findNode(projects[0].ast, "h1")!;
+
+  const textThenFill = editSelection(editSelection([project], "p1", ["h1"], setText("PAUL BAKERY")), "p1", ["h1"], setFill("#123456"));
+  assert.equal(nodeOf(textThenFill).props.text, "PAUL BAKERY", "the text written first survived the fill written second");
+  assert.equal(nodeOf(textThenFill).style.background, "#123456");
+  assert.equal(nodeOf(textThenFill).style.fontSize, "52px", "an edit to one property leaves the others alone");
+
+  const fillThenText = editSelection(editSelection([project], "p1", ["h1"], setFill("#123456")), "p1", ["h1"], setText("PAUL BAKERY"));
+  assert.equal(nodeOf(fillThenText).style.background, "#123456", "the fill written first survived the text written second");
+  assert.equal(nodeOf(fillThenText).props.text, "PAUL BAKERY");
+
+  // The tree handed in is never mutated: undo holds the same objects.
+  assert.equal(nodeOf([project]).props.text, "PAUL");
+  assert.equal(nodeOf([project]).style.background, undefined);
+  // An edit that matches nothing leaves the project object itself, so React can skip the redraw.
+  assert.equal(editSelection([project], "p1", ["nope"], setText("x"))[0], project);
+  // A block that is not in the edited project is untouched, and a multi-selection gets one change.
+  const many = editSelection([project], "p1", ["h1", "nope"], setFill("#123456"));
+  assert.equal(nodeOf(many).style.background, "#123456");
 });
 
 console.log(`\n${passed} checks passed`);
