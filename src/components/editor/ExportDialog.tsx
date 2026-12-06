@@ -2,6 +2,7 @@
 
 import { useDeferredValue, useMemo, useState } from "react";
 import { getExportFiles } from "@/lib/codegen/export-cache";
+import { downloadProjectZip } from "@/lib/codegen/download-zip";
 import { validateProject } from "@/lib/ast/validate";
 import type { ForgeProject } from "@/lib/ast/types";
 import { Icon } from "./Icon";
@@ -24,25 +25,7 @@ export function ExportDialog({ project: live, onClose, docked = false }: { proje
   }
 
   async function downloadZip() {
-    const { default: JSZip } = await import("jszip");
-    const zip = new JSZip();
-    for (const file of files) zip.file(file.path, file.content);
-    // Ship the emoji, mascot, brand logo and brand photo images the code points at, so the export shows them when run on its own.
-    const assets = new Set<string>();
-    for (const file of files) for (const m of file.content.matchAll(/\/(?:emoji|mascots|brandlogos|brandimg)\/[\w./-]+\.(?:svg|png|jpe?g|webp|gif)/g)) assets.add(m[0]);
-    await Promise.all([...assets].map(async (a) => {
-      try {
-        const res = await fetch(a);
-        if (res.ok) zip.file(`public${a}`, await res.arrayBuffer());
-      } catch { /* a missing asset only loses that image */ }
-    }));
-    const blob = await zip.generateAsync({ type: "blob" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `${project.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.zip`;
-    anchor.click();
-    URL.revokeObjectURL(url);
+    await downloadProjectZip(project);
   }
 
   const body = (

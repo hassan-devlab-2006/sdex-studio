@@ -53,7 +53,8 @@ import { Library } from "./Library";
 import { sanitizeProject } from "@/lib/ast/validate";
 import { ProjectsPanel } from "./ProjectsPanel";
 import { VersionsPanel, type ForgeVersion } from "./VersionsPanel";
-import { BottomBar, Rail, TopBar } from "./Chrome";
+import { BottomBar, TopBar } from "./Chrome";
+import { downloadProjectZip } from "@/lib/codegen/download-zip";
 import { Icon } from "./Icon";
 import { QuickEdit } from "./QuickEdit";
 import { SelectionBar } from "./SelectionBar";
@@ -169,8 +170,11 @@ export default function Editor() {
   // The name the entry screen took, shown in the account menu instead of a placeholder.
   useEffect(() => { setUserName(readProfile()?.name ?? ""); }, []);
   const [homeTab, setHomeTab] = useState<"project" | "template">("project");
+  // The top bar's Download button opens the same template gallery in a mode that saves the picked
+  // template to the device instead of starting a project from it.
+  const [downloadMode, setDownloadMode] = useState(false);
   const [libOpen, setLibOpen] = useState(true);
-  useEffect(() => { try { if (window.localStorage.getItem("sdex.library.open") === "0") setLibOpen(false); if (window.localStorage.getItem("sdex.rail.collapsed") === "1") setRailCollapsed(true); } catch { /* ignore */ } }, []);
+  useEffect(() => { try { if (window.localStorage.getItem("sdex.library.open") === "0") setLibOpen(false); } catch { /* ignore */ } }, []);
   const toggleLib = () => setLibOpen((v) => { const n = !v; try { window.localStorage.setItem("sdex.library.open", n ? "1" : "0"); } catch { /* ignore */ } return n; });
   const [activeProjectId, setActiveProjectId] = useState<string>("proj_dashboard");
 
@@ -181,8 +185,6 @@ export default function Editor() {
   const [zoom, setZoom] = useState(1);
   const [exportOpen, setExportOpen] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
-  // The top-left Download button opens the same gallery, but a pick saves the template instead of opening it.
-  const [downloadMode, setDownloadMode] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [userName, setUserName] = useState("");
   const [libSection, setLibSection] = useState<"mascots" | "agents" | undefined>(undefined);
@@ -238,7 +240,6 @@ export default function Editor() {
       if (next && dirtyRef.current) flash("Autosave on");
       return next;
     });
-  const [railCollapsed, setRailCollapsed] = useState(false);
   const [fitScale, setFitScale] = useState(1);
   const [leftW, setLeftW] = useState(248);
   const [rightW, setRightW] = useState(300);
@@ -1088,7 +1089,8 @@ export default function Editor() {
     setHome(true);
   }
 
-  function requestHome(tab: "project" | "template") {
+  function requestHome(tab: "project" | "template", download = false) {
+    setDownloadMode(download);
     if (!dirty || home) { setHomeTab(tab); goHome(); return; }
     setLeaveAsk(tab);
   }
@@ -1183,6 +1185,26 @@ export default function Editor() {
     setSelection(null);
     setHome(false);
     flash(`${item.name} is ready in a new project`);
+  }
+
+  function downloadTemplate(item: { kind: "template"; name: string; node: ForgeNode }) {
+    const project: ForgeProject = { id: newProjectId(projects.map((p) => p.id)), name: item.name, ast: item.node };
+    // The zip is the code. The json is the same template as a tree, so it can come back into the app later.
+    const tree = JSON.stringify({ format: "sdex-studio/template", version: 1, name: item.name, tree: item.node }, null, 2);
+    const slug = item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "template";
+    void downloadProjectZip(project)
+      .then(() => {
+        const url = URL.createObjectURL(new Blob([tree], { type: "application/json" }));
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = `${slug}.json`;
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        flash(`${item.name}.zip and .json saved to your device`);
+      })
+      .catch(() => flash("That template could not be downloaded"));
   }
 
   function makeBlank(name: string): ForgeProject {
@@ -1497,6 +1519,7 @@ export default function Editor() {
     replaceSelectedImage: (file: File) => void replaceSelectedImage(file),
     handlersFor,
     resizePanel,
+    toggleAgent: () => setChatOpen((v) => !v),
   };
   const api = useMemo(() => new Proxy({} as EditorApi, { get: (_target, key) => (apiRef.current as EditorApi)[key as keyof EditorApi] }), []);
 
@@ -1522,8 +1545,8 @@ export default function Editor() {
     <TooltipProvider>
       <EditorApiProvider api={api}>
     <div className={`flex h-full flex-col overflow-x-clip bg-[var(--bg-0)] text-[color:var(--fg-1)] `}>
-      <TopBar home={home} compact={mobile} projectName={activeProject.name} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} onAgent={home ? undefined : () => setChatOpen((v) => !v)} agentOpen={chatOpen} onImport={() => setImportOpen(true)} onDownload={() => { setDownloadMode(true); requestHome("template"); }} userName={userName} />
-      {home && <HomeScreen downloadMode={downloadMode} onDownloaded={() => setDownloadMode(false)} onDeleteMany={deleteProjects} key={homeTab} initialTab={homeTab} projects={visibleProjects} onOpen={(id) => { openProject(id); setSelection(null); setHome(false); }} onStart={startWith} onGuide={() => setGuideOpen(true)} onPricing={() => setPricingOpen(true)} onAdopt={adoptProject} />}
+      <TopBar home={home} compact={mobile} onDownload={() => requestHome("template", true)} onOpenLibrary={() => { const next = !libraryOpen || libSection !== undefined; closePanels(); setLibSection(undefined); setLibraryOpen(next); }} onOpenCharacters={() => { const next = !libraryOpen || libSection !== "mascots"; closePanels(); setLibSection("mascots"); setLibraryOpen(next); }} onAgents={() => { closePanels(); setAgentsOpen(true); }} projectName={activeProject.name} pageLabel={String(activeProject.ast.props.view ?? activeProject.ast.props.view0 ?? "") || "Home"} onAddFrame={() => insertPreset("section")} onOpenInsert={() => setLibOpen((v) => !v)} onInsertText={() => insertPreset("text")} onInsertShape={() => insertPreset("card")} onPreview={() => setPreviewOpen(true)} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} onAgent={home ? undefined : () => setChatOpen((v) => !v)} agentOpen={chatOpen} onImport={() => setImportOpen(true)} userName={userName} />
+      {home && <HomeScreen onDeleteMany={deleteProjects} key={homeTab} initialTab={homeTab} projects={visibleProjects} onOpen={(id) => { openProject(id); setSelection(null); setHome(false); }} onStart={startWith} downloadMode={downloadMode} onDownloadTemplate={downloadTemplate} onExitDownload={() => setDownloadMode(false)} onGuide={() => setGuideOpen(true)} onPricing={() => setPricingOpen(true)} onAdopt={adoptProject} />}
       {home && pickFor && (
         <div data-testid="pick-banner" dir="rtl" className="fixed inset-x-0 bottom-4 z-[65] mx-auto flex w-max max-w-[94vw] items-center gap-3 rounded-full border border-[color:var(--line-2)] bg-[var(--bg-3)] px-4 py-2 text-[length:var(--text-md)] text-[color:var(--fg-1)] shadow-[0_18px_50px_rgba(0,0,0,0.7)]">
           <span>اختر قالبًا، وسيوضع في المعاينة ثم ترجع تلقائيًا للمحرر</span>
@@ -1541,43 +1564,7 @@ export default function Editor() {
       <LiveAgentBadge />
       {!mobile && <CrewBar projectId={activeProject.id} />}
       <AgentSync projects={projects} onPull={pullFromApi} />
-      <div className="relative flex min-h-0 flex-1" style={{ ["--rail-w" as string]: railCollapsed ? "60px" : "76px" } as React.CSSProperties}>
-        {!mobile && <Rail
-          collapsed={railCollapsed}
-          onToggle={() => setRailCollapsed((v) => { try { window.localStorage.setItem("sdex.rail.collapsed", v ? "0" : "1"); } catch { /* ignore */ } return !v; })}
-          active={
-            agentsOpen ? "agents"
-            : settingsOpen ? "settings"
-            : pricingOpen ? "card"
-            : projectsOpen ? "projects"
-            : libraryOpen ? (libSection === "mascots" ? "user" : "library")
-            : ""
-          }
-          onOpenLibrary={() => {
-            const next = !libraryOpen || libSection !== undefined;
-            closePanels();
-            setLibSection(undefined);
-            setLibraryOpen(next);
-          }}
-          onOpenCharacters={() => {
-            const next = !libraryOpen || libSection !== "mascots";
-            closePanels();
-            setLibSection("mascots");
-            setLibraryOpen(next);
-          }}
-          onProjects={() => {
-            const next = !projectsOpen;
-            closePanels();
-            setProjectsOpen(next);
-          }}
-          onAgents={() => {
-            closePanels();
-            setAgentsOpen(true);
-          }}
-          onSettings={() => { closePanels(); setSettingsOpen(true); }}
-          onPricing={() => { closePanels(); setPricingOpen(true); }}
-          onHelp={() => setGuideOpen(true)}
-        />}
+      <div className="relative flex min-h-0 flex-1">
         {leaveAsk && (
           <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60" role="dialog" aria-label="Save changes?" data-testid="leave-dialog">
             <div className="w-[380px] rounded-[var(--radius-lg)] border border-[var(--bg-hover)] bg-[var(--bg-2)] p-5 shadow-2xl">
@@ -1686,6 +1673,8 @@ export default function Editor() {
           projects={mobile ? [activeProject] : openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x)).length ? openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x)) : projects.slice(0, 2)}
           activeProjectId={activeProjectId}
           onAddFirstSection={() => setLibraryOpen(true)}
+          onAddFrame={() => insertPreset("section")}
+          hidden={home}
           onSelectProject={openProject}
           allProjects={projects}
           onReplaceSlot={(oldId, newId) => {
@@ -1769,13 +1758,13 @@ export default function Editor() {
             agentName={crew[0]?.name ?? "Agent"}
             agentKind={crew[0] ? (crew[0].kind === "claude" ? "Anthropic" : crew[0].kind === "chatgpt" ? "OpenAI" : "Any agent") : "Not connected"}
             rightInset={rightW}
-            context={{ projectId: activeProject.id, projectName: activeProject.name, page: String(activeProject.ast.props.view0 ?? "") || "Home" }}
+            context={{ projectId: activeProject.id, projectName: activeProject.name, page: String(activeProject.ast.props.view ?? activeProject.ast.props.view0 ?? "") || "Home" }}
             toolContext={() => {
               const sel = selectionStore.get();
               return {
                 projects,
                 activeProject,
-                page: String(activeProject.ast.props.view0 ?? "") || "Home",
+                page: String(activeProject.ast.props.view ?? activeProject.ast.props.view0 ?? "") || "Home",
                 selection: sel?.selection ? [sel.selection.nodeId, ...sel.multi] : [],
                 revision: history.past.length + history.future.length,
                 // An agent intent goes through the same commit as a button press: one history entry,

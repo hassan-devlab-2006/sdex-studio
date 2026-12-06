@@ -17,6 +17,7 @@ import { PACKS, PACK_FAMILIES, packNode, SKINS } from "@/lib/ast/mascotPacks";
 import { CHARS2D, CHAR2D_GROUPS, charNode } from "@/lib/ast/characters";
 import { ANIMS } from "@/lib/ast/character";
 import type { ForgeNode } from "@/lib/ast/types";
+import { Hand, MessageSquare, MousePointer2, Plus, Redo2, SquareDashed, Sun, Undo2 } from "lucide-react";
 
 /** Templates are laid out for a full-width page. In a narrower frame they are scaled down to fit instead of clipping. */
 const DESIGN_WIDTH = 1200;
@@ -201,6 +202,8 @@ export function Canvas({
   onDeviceChange,
   zoom,
   onZoomChange,
+  onAddFrame,
+  hidden,
   handlersFor,
   onFrameDrop,
   compact,
@@ -243,6 +246,9 @@ export function Canvas({
   onDeviceChange: (device: Device) => void;
   zoom: number;
   onZoomChange: (zoom: number) => void;
+  onAddFrame?: () => void;
+  /** The home screen is over the canvas: its floating dock would show through it. */
+  hidden?: boolean;
   handlersFor: (projectId: string) => PreviewHandlers;
   onFrameDrop: (projectId: string, dataTransfer: DataTransfer) => void;
   onRenameProject: (id: string, name: string) => void;
@@ -404,9 +410,8 @@ export function Canvas({
           backgroundSize: "28px 28px",
         }}
       />
-      <div className={`relative h-[42px] flex-none items-center gap-3 overflow-x-auto whitespace-nowrap border-b border-[color:var(--line-1)] bg-[var(--bg-1)] px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${compact ? "hidden" : "flex"}`}>
-        {/* Undo and redo live with the editing actions, and say their shortcut on the button. */}
-        <div className="flex items-center gap-1">
+      <div className={`relative h-[42px] flex-none items-center gap-3 overflow-x-auto whitespace-nowrap border-b border-[#1a1a1a] bg-[#0d0d0d] px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${compact ? "hidden" : "flex"}`}>
+        <div className="ml-auto flex items-center gap-1">
           <button
             type="button"
             data-testid="tb-undo"
@@ -414,12 +419,8 @@ export function Canvas({
             disabled={!canUndo}
             aria-label="Undo"
             title="Undo (Ctrl+Z)"
-            className="flex h-[26px] items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)] hover:text-[color:var(--fg-1)] disabled:opacity-35"
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5" /><path d="M4 12h9a6 6 0 0 1 0 12h-1" /></svg>
-            Undo
-            <span className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">⌘Z</span>
-          </button>
+            className="flex h-[26px] w-[26px] items-center justify-center rounded-[7px] text-[#8a8a8a] hover:bg-[#1e1e1e] hover:text-white disabled:opacity-30"
+          ><Undo2 size={15} strokeWidth={1.5} /></button>
           <button
             type="button"
             data-testid="tb-redo"
@@ -427,29 +428,20 @@ export function Canvas({
             disabled={!canRedo}
             aria-label="Redo"
             title="Redo (Ctrl+Shift+Z)"
-            className="flex h-[26px] items-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)] hover:text-[color:var(--fg-1)] disabled:opacity-35"
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 7 5 5-5 5" /><path d="M20 12h-9a6 6 0 0 0 0 12h1" /></svg>
-            Redo
-            <span className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">⇧⌘Z</span>
-          </button>
-        </div>
-        <span aria-hidden className="h-[16px] w-px flex-none bg-[var(--line-2)]" />
-        <button
-          onClick={() => setLive((v) => !v)}
-          className={`h-[26px] rounded-[var(--radius-sm)] border px-2.5 text-[length:var(--text-sm)] ${live ? "border-[color:var(--line-2)] bg-[var(--fg-1)] text-[color:var(--bg-2)]" : "border-[color:var(--line-1)] bg-[var(--bg-2)] text-[color:var(--fg-2)]"}`}
-        >
-          {live ? "Try it: on" : "Try it"}
-        </button>
-
-
-        <div className="ml-auto flex items-center gap-2">
+            className="flex h-[26px] w-[26px] items-center justify-center rounded-[7px] text-[#8a8a8a] hover:bg-[#1e1e1e] hover:text-white disabled:opacity-30"
+          ><Redo2 size={15} strokeWidth={1.5} /></button>
+          <span aria-hidden className="mx-1 h-[16px] w-px flex-none bg-[#242424]" />
+          <button
+            type="button"
+            data-testid="try-toggle"
+            title="Try: clicks inside the preview work like the real site (nothing is selected). Switch off to select and edit parts."
+            onClick={() => setLive((v) => !v)}
+            className={`flex h-[26px] items-center gap-1.5 rounded-[7px] px-2 text-[11.5px] ${live ? "bg-[#242424] text-white" : "text-[#8a8a8a] hover:bg-[#1e1e1e] hover:text-white"}`}
+          ><MousePointer2 size={14} strokeWidth={1.5} />{live ? "Trying" : "Try it"}</button>
           {!compact && selectionActions}
           {!compact && toolbarExtra}
-          {/* Only while a drag is in flight: the gesture carries the intent, so this line says what
-              this drop will do and the toolbar holds nothing permanent. */}
           {dragging && (
-            <span data-testid="drop-hint" className="rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-2 py-1 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">
+            <span data-testid="drop-hint" className="rounded-[6px] border border-[#2a2a2a] bg-[#161616] px-2 py-1 text-[11.5px] text-[#c8c8c8]">
               {intentLine}
             </span>
           )}
@@ -459,6 +451,34 @@ export function Canvas({
       {/* Two previews is the working set: they split the height. More than two scroll, because three
           squeezed previews are not readable. */}
       <div className={`relative flex min-h-0 flex-1 flex-col gap-4 px-4 pt-3 ${compact ? "pb-32" : "pb-3"} ${projects.length > 2 ? "overflow-y-auto" : "overflow-hidden"}`} onClick={() => onSelectProject(activeProjectId)}>
+        {/* The floating dock: what the pointer does, and how much of the page is on screen. */}
+        {!compact && !hidden && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-4 z-[60] flex justify-center">
+            <div className="pointer-events-auto flex h-[38px] items-center gap-0.5 rounded-[10px] border border-[#2a2a2a] bg-[#141414]/95 px-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.55)] backdrop-blur">
+              {([
+                [MousePointer2, "Select", true],
+                [Hand, "Pan", false],
+                [MessageSquare, "Comment", false],
+                [Sun, "Appearance", false],
+              ] as const).map(([Glyph, label, on]) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-label={label}
+                  title={label}
+                  className={`flex h-[28px] w-[28px] items-center justify-center rounded-[7px] ${on ? "bg-[#262626] text-white" : "text-[#8a8a8a] hover:bg-[#1e1e1e] hover:text-white"}`}
+                ><Glyph size={16} strokeWidth={1.5} /></button>
+              ))}
+              <span aria-hidden className="mx-1 h-[18px] w-px bg-[#2a2a2a]" />
+              <div data-testid="canvas-zoom" className="flex items-center gap-1 text-[11.5px] text-[#c8c8c8]">
+                <button type="button" onClick={() => onZoomChange(Math.max(0.25, Math.round((zoom - 0.1) * 10) / 10))} aria-label="Zoom out" className="flex h-[24px] w-[20px] items-center justify-center rounded-[5px] text-[#8a8a8a] hover:bg-[#1e1e1e] hover:text-white">−</button>
+                <span className="w-[42px] text-center font-mono" title="Zoom: how large the preview is drawn">{Math.round(zoom * 100)}%</span>
+                <button type="button" onClick={() => onZoomChange(Math.min(1.5, Math.round((zoom + 0.1) * 10) / 10))} aria-label="Zoom in" className="flex h-[24px] w-[20px] items-center justify-center rounded-[5px] text-[#8a8a8a] hover:bg-[#1e1e1e] hover:text-white">+</button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {projects.map((project, index) => {
           const active = project.id === activeProjectId;
           return (

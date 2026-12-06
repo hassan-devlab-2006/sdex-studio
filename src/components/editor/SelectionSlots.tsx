@@ -49,6 +49,8 @@ export type EditorApi = {
   replaceSelectedImage: (file: File) => void;
   handlersFor: (projectId: string) => PreviewHandlers;
   resizePanel: (side: "left" | "right") => (event: React.PointerEvent) => void;
+  /** Opens or closes the agent pane: the Agent tab beside Style in the right rail. */
+  toggleAgent: () => void;
 };
 
 const EditorApiContext = createContext<EditorApi | null>(null);
@@ -107,7 +109,8 @@ export function RightPanelSlot() {
         node={node ?? api.activeProject.ast}
         nodes={nodes}
         selectionLabel={node ? undefined : "page"}
-        documentLabel={`${api.activeProject.name} / ${String(api.activeProject.ast.props.view0 ?? "") || "Home"}`}
+        documentLabel={`${api.activeProject.name} / ${String(api.activeProject.ast.props.view ?? "") || "Home"}`}
+        pageName={String(api.activeProject.ast.props.view ?? "") || "Home"}
         onStyle={api.setStyle}
         onProp={api.setProp}
         onName={api.setName}
@@ -117,6 +120,7 @@ export function RightPanelSlot() {
         onGroup={api.groupSelected}
         canGroup={multi.length > 1}
         editing={!!api.editSession && !!node && api.editSession.nodeId === node.id}
+        onAgent={api.toggleAgent}
       />
       {node && !api.home && !api.previewOpen && node.type !== "Page" && (
         <SelectionActionBar

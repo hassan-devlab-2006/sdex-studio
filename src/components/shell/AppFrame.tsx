@@ -2,68 +2,63 @@
 
 import { useEffect, useState } from "react";
 import {
-  FluentProvider, webDarkTheme, webLightTheme, Menu, MenuTrigger, MenuPopover, MenuList, MenuItem, MenuDivider,
-  MenuItemLink, Button,
+  FluentProvider, webDarkTheme, webLightTheme, Menu, MenuTrigger, MenuPopover, MenuList, MenuItem,
+  MenuDivider, MenuItemLink,
 } from "@fluentui/react-components";
 
 /**
- * The window around the editor: a Windows title bar (app name, menu bar, command search, the system
- * window buttons on the right) and a status bar. Fluent UI v9 draws the menus and buttons; the rest
- * is layout. The editor itself is untouched and fills the space between.
+ * The window around the editor: one 46px bar across the top and a thin status strip at the bottom.
  *
- * Menu items send the same shortcuts the editor already listens for, so File > Save is Ctrl+S.
+ * The bar is the frame's, not the editor's: the mark and the window buttons belong to the window, and
+ * everything between them is a slot the editor fills (its project chip and insert tools on the left,
+ * the breadcrumb in the middle, the account and publish controls on the right). Keeping the slots
+ * means the editor still works on its own, and a different editor could fill the same bar.
  */
 
 const FONT = '"Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif';
-const TITLE_H = 32;
-const STATUS_H = 32;
+const TOP_H = 46;
+const STATUS_H = 26;
+
+const DRAG = { WebkitAppRegion: "drag" } as React.CSSProperties;
+const NO_DRAG = { WebkitAppRegion: "no-drag" } as React.CSSProperties;
 
 function press(key: string, opts: { shift?: boolean } = {}) {
   window.dispatchEvent(new KeyboardEvent("keydown", { key, ctrlKey: true, shiftKey: !!opts.shift, bubbles: true, cancelable: true }));
 }
 
-const DRAG = { WebkitAppRegion: "drag" } as React.CSSProperties;
-const NO_DRAG = { WebkitAppRegion: "no-drag" } as React.CSSProperties;
-
-function MenuBar() {
+/** The mark opens the menu bar the old frame carried in full. Nothing is lost, it just folds away. */
+function AppMenu() {
   const item = (label: string, shortcut: string, run: () => void) => (
-    <MenuItem secondaryContent={shortcut} onClick={run}>{label}</MenuItem>
-  );
-  const top = (label: string, children: React.ReactNode) => (
-    <Menu>
-      <MenuTrigger disableButtonEnhancement>
-        <Button appearance="subtle" size="small" style={{ minWidth: 0, height: 26, padding: "0 10px", fontWeight: 400, fontSize: 12 }}>{label}</Button>
-      </MenuTrigger>
-      <MenuPopover><MenuList>{children}</MenuList></MenuPopover>
-    </Menu>
+    <MenuItem key={label} secondaryContent={shortcut} onClick={run}>{label}</MenuItem>
   );
   return (
-    <div style={NO_DRAG} className="flex items-center">
-      {top("File", <>
-        {item("Save", "Ctrl+S", () => press("s"))}
-        <MenuDivider />
-        {item("Duplicate selection", "Ctrl+D", () => press("d"))}
-      </>)}
-      {top("Edit", <>
-        {item("Undo", "Ctrl+Z", () => press("z"))}
-        {item("Redo", "Ctrl+Shift+Z", () => press("z", { shift: true }))}
-        <MenuDivider />
-        {item("Group selection", "Ctrl+G", () => press("g"))}
-        <MenuItem secondaryContent="Del" onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "Delete", bubbles: true }))}>Delete selection</MenuItem>
-      </>)}
-      {top("View", <>
-        <MenuItem onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "0", ctrlKey: true, bubbles: true }))}>Reset zoom</MenuItem>
-      </>)}
-      {top("Help", <>
-        <MenuItemLink href="/guide" target="_blank">Guide</MenuItemLink>
-        <MenuItemLink href="/docs" target="_blank">Agent documentation</MenuItemLink>
-      </>)}
-    </div>
+    <Menu>
+      <MenuTrigger disableButtonEnhancement>
+        <button
+          type="button"
+          data-testid="app-menu"
+          aria-label="Application menu"
+          title="Menu"
+          className="flex h-[24px] w-[24px] flex-none items-center justify-center rounded-[6px] bg-[#f2f2f4] text-[11px] font-bold leading-none text-[#0a0a0a] hover:bg-white"
+        >S</button>
+      </MenuTrigger>
+      <MenuPopover>
+        <MenuList>
+          {item("Save", "Ctrl+S", () => press("s"))}
+          {item("Duplicate selection", "Ctrl+D", () => press("d"))}
+          <MenuDivider />
+          {item("Undo", "Ctrl+Z", () => press("z"))}
+          {item("Redo", "Ctrl+Shift+Z", () => press("z", { shift: true }))}
+          {item("Group selection", "Ctrl+G", () => press("g"))}
+          <MenuItem key="delete" secondaryContent="Del" onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "Delete", bubbles: true }))}>Delete selection</MenuItem>
+          <MenuDivider />
+          <MenuItem key="zoom" onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "0", ctrlKey: true, bubbles: true }))}>Reset zoom</MenuItem>
+          <MenuItemLink key="guide" href="/guide" target="_blank">Guide</MenuItemLink>
+          <MenuItemLink key="docs" href="/docs" target="_blank">Agent documentation</MenuItemLink>
+        </MenuList>
+      </MenuPopover>
+    </Menu>
   );
-}
-
-function Mark() {
-  return <span aria-hidden className="flex h-[18px] w-[18px] items-center justify-center rounded-[4px] bg-[#e8ebf1] text-[11px] font-bold leading-none text-[#0c0f14]">S</span>;
 }
 
 export function AppFrame({ children }: { children: React.ReactNode; name?: string }) {
@@ -81,19 +76,21 @@ export function AppFrame({ children }: { children: React.ReactNode; name?: strin
   return (
     <FluentProvider
       theme={light ? webLightTheme : webDarkTheme}
-      style={{ position: "fixed", inset: 0, display: "flex", flexDirection: "column", fontFamily: FONT, background: "var(--bg-0)", color: "var(--fg-1)" }}
+      style={{ position: "fixed", inset: 0, display: "flex", flexDirection: "column", fontFamily: FONT, background: "#0a0a0a", color: "var(--fg-1)" }}
     >
-      {/* Title bar. On Windows the system buttons sit in the right 138px (titleBarOverlay), so that stays empty. */}
+      {/* Top bar. On Windows the system buttons sit in the right 138px (titleBarOverlay), so that stays empty. */}
       <div
-        style={{ ...DRAG, height: TITLE_H, paddingRight: desktop ? 138 : 8, background: "var(--bg-1)", borderBottom: "1px solid var(--border)" }}
-        className="relative z-[100] flex flex-none select-none items-center gap-2 pl-3"
+        style={{ ...DRAG, height: TOP_H, paddingRight: desktop ? 138 : 10, background: "#0a0a0a", borderBottom: "1px solid #222" }}
+        className="relative z-[100] flex flex-none select-none items-center gap-2 pl-2.5"
         data-testid="titlebar"
       >
-        <Mark />
-        <span className="text-[12px] text-[color:var(--fg-2)]">SDEX Studio</span>
-        <div className="ml-1"><MenuBar /></div>
-        {/* The editor puts its project name, Import, Agent and Export here. */}
-        <div id="frame-title" style={NO_DRAG} className="flex min-w-0 flex-1 items-center gap-2 pl-3" />
+        <AppMenu />
+        {/* Editor: project chip, insert tools. */}
+        <div id="frame-title" style={NO_DRAG} className="flex min-w-0 items-center gap-1.5" />
+        {/* Editor: the quiet "project · page" breadcrumb, centred in the bar. */}
+        <div id="frame-center" style={NO_DRAG} className="pointer-events-none absolute left-1/2 top-0 flex h-full -translate-x-1/2 items-center" />
+        {/* Editor: account chips, play, the secondary action and the solid one. */}
+        <div id="frame-actions" style={NO_DRAG} className="ml-auto flex items-center gap-2" />
       </div>
 
       {/* The editor fills the space between. transform makes its fixed overlays stay inside this box. */}
@@ -101,13 +98,13 @@ export function AppFrame({ children }: { children: React.ReactNode; name?: strin
         {children}
       </div>
 
-      {/* Status bar. */}
+      {/* Status strip. It has no Framer equivalent, but save state, autosave, device and versions live
+          here and the editor's own tests read them, so it stays and stays quiet. */}
       <div
-        style={{ height: STATUS_H, background: "var(--bg-1)", borderTop: "1px solid var(--border)" }}
-        className="flex flex-none select-none items-center px-3 text-[11px] text-[color:var(--fg-3)]"
+        style={{ height: STATUS_H, background: "#0a0a0a", borderTop: "1px solid #1c1c1c" }}
+        className="flex flex-none select-none items-center px-2.5 text-[11px] text-[color:var(--fg-3)]"
         data-testid="statusbar"
       >
-        {/* The editor puts save state, autosave, device, zoom, Versions and Preview here. */}
         <div id="frame-status" className="flex min-w-0 flex-1 items-center gap-3 empty:before:content-['Ready._Everything_stays_on_this_machine']" />
       </div>
     </FluentProvider>

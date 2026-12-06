@@ -24,6 +24,8 @@ export type AssetBrowserProps = {
   searchPlaceholder?: string;
   emptyTitle?: string;
   emptyBody?: string;
+  /** A pill on every card, for a surface where picking one always does the same thing. */
+  pill?: string;
   /** Turn an item into a drag source, when the surface lets you drag it onto the canvas. */
   draggable?: boolean;
   variant?: "panel" | "page";
@@ -41,6 +43,7 @@ export function AssetBrowser({
   emptyBody = "Try a different word, or a different kind.",
   draggable = false,
   variant = "panel",
+  pill,
 }: AssetBrowserProps) {
   const [kind, setKind] = useState<AssetKind | "all">(initialKind);
   const [cat, setCat] = useState("all");
@@ -137,8 +140,11 @@ export function AssetBrowser({
                   e.dataTransfer.setData(item.drag.mime, typeof item.drag.payload === "string" ? item.drag.payload : JSON.stringify(item.drag.payload));
                   e.dataTransfer.setData("text/plain", "forge");
                 }}
-                className={`group flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--line-2)] bg-[var(--bg-3)] text-left transition-[border-color,box-shadow,transform] duration-[var(--motion-hover)] hover:-translate-y-[1px] hover:border-[color:var(--line-3)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.4)] ${draggable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer"}`}
+                className={`group relative flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--line-2)] bg-[var(--bg-3)] text-left transition-[border-color,box-shadow,transform] duration-[var(--motion-hover)] hover:-translate-y-[1px] hover:border-[color:var(--line-3)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.4)] ${draggable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer"}`}
               >
+                {pill && (
+                  <span className="pointer-events-none absolute right-2 top-2 z-10 rounded-full border border-[color:var(--line-3)] bg-[color:var(--bg-0)]/85 px-2 py-[2px] text-[length:var(--text-xs)] font-medium text-[color:var(--fg-1)] backdrop-blur">{pill}</span>
+                )}
                 {renderThumb && (
                   <span className="pointer-events-none block w-full overflow-hidden border-b border-[color:var(--line-2)] bg-[var(--bg-2)]">{renderThumb(item)}</span>
                 )}

@@ -8,10 +8,14 @@ import { AgentStatusPill } from "./Transparency";
 import type { Device } from "@/lib/ast/types";
 import { Icon } from "./Icon";
 import { PackButton } from "./PackButton";
+import {
+  ChevronDown, Download, Frame, Play, Sparkles, Square, SquarePlus, Type, Upload, type LucideIcon,
+} from "lucide-react";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger, Tooltip } from "../ui/primitives";
 
 export function TopBar({
   projectName,
+  pageLabel,
   onExport,
   onGuide,
   onHome,
@@ -24,13 +28,20 @@ export function TopBar({
   onAgent,
   agentOpen,
   onImport,
+  onAddFrame,
+  onOpenInsert,
+  onInsertText,
+  onInsertShape,
+  onPreview,
   onDownload,
+  onOpenLibrary,
+  onOpenCharacters,
+  onAgents,
   userName,
   home,
 }: {
   home?: boolean;
   onImport?: () => void;
-  onDownload?: () => void;
   userName?: string;
   onAgent?: () => void;
   agentOpen?: boolean;
@@ -40,95 +51,186 @@ export function TopBar({
   projectCount?: number;
   compact?: boolean;
   projectName: string;
+  pageLabel?: string;
   onHome?: () => void;
   onTemplates?: () => void;
   onExport: () => void;
   onGuide?: () => void;
+  onAddFrame?: () => void;
+  onOpenInsert?: () => void;
+  onInsertText?: () => void;
+  onInsertShape?: () => void;
+  onPreview?: () => void;
+  onDownload?: () => void;
+  onOpenLibrary?: () => void;
+  onOpenCharacters?: () => void;
+  onAgents?: () => void;
 }) {
-  const inner = (
-    <div className="flex min-w-0 flex-1 items-center gap-2" style={{ WebkitAppRegion: "no-drag" } as React.CSSProperties}>
-    
-      <button type="button" onClick={onHome} title="Home: all projects and templates" aria-label="Home" data-testid="title-home" className="flex h-[24px] items-center rounded-[var(--radius-sm)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-hover)]">Home</button>
-      <span className="text-[color:var(--fg-4)]">/</span>
-      <span className="truncate text-[length:var(--text-md)] text-[color:var(--fg-3)]" data-testid="title-project">{projectName}</span>
-      {onDownload && (
-        <Tooltip label="Save a company template to this device">
-          <button
-            type="button"
-            onClick={onDownload}
-            data-testid="download-template"
-            className="ml-1 flex h-[28px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-2 text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-2)] hover:bg-[var(--bg-hover)] hover:text-[color:var(--fg-1)]"
-          >
-            <Icon name="save" size={13} /> Download
-          </button>
-        </Tooltip>
-      )}
-      {onImport && (
-        <Tooltip label="Bring in a folder or a repository">
-          <button
-            type="button"
-            onClick={onImport}
-            data-testid="import-project"
-            className="ml-1 flex h-[28px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-2 text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-2)] hover:bg-[var(--bg-hover)] hover:text-[color:var(--fg-1)]"
-          >
-            <Icon name="export" size={13} /> Import
-          </button>
-        </Tooltip>
-      )}
-      <PackButton />
-      <div className="ml-auto flex items-center gap-2">
-        {onGuide && !compact && (
-          <Tooltip label="Guide"><button type="button" onClick={onGuide} data-testid="guide-btn" aria-label="Guide" className="flex h-[24px] w-[28px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-hover)] hover:text-[color:var(--fg-1)]"><Icon name="help" size={16} /></button></Tooltip>
-        )}
-        {!compact && <ThemeToggle />}
-        {!compact && <div className="h-[16px] w-px bg-[var(--line-2)]" />}
-        {!compact && (
-          <Menu>
-            <MenuTrigger asChild>
-              <button type="button" data-testid="account-menu" aria-label="Account menu" className="flex items-center gap-2 rounded-[var(--radius-sm)] px-1.5 py-0.5 hover:bg-[var(--bg-hover)] data-[state=open]:bg-[var(--bg-hover)]">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[color:var(--line-2)] bg-[var(--bg-raised)] text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-2)]">G</span>
-                <span className="text-[length:var(--text-md)] text-[color:var(--fg-2)]">{userName || "Guest"}</span>
-              </button>
-            </MenuTrigger>
-            <MenuContent>
-              {onProjects && <MenuItem onSelect={onProjects}>My projects{typeof projectCount === "number" ? ` (${projectCount})` : ""}</MenuItem>}
-              {onSettings && <MenuItem onSelect={onSettings}>Settings</MenuItem>}
-              {onPricing && <MenuItem onSelect={onPricing}>Plans</MenuItem>}
-              {onGuide && <MenuItem onSelect={onGuide}>Guide</MenuItem>}
-              <MenuItem onSelect={() => window.dispatchEvent(new CustomEvent("sdex-open-menu", { detail: "trash" }))}>Trash</MenuItem>
-              <MenuSeparator />
-              <MenuItem onSelect={() => { (document.querySelector('[data-testid="theme-toggle"]') as HTMLButtonElement | null)?.click(); }}>Switch light / dark</MenuItem>
-              <MenuItem onSelect={onExport}>Export project</MenuItem>
-            </MenuContent>
-          </Menu>
-        )}
-        {/* The one way into the agent, and it says what it is. Nothing inside the canvas opens the pane. */}
-        {onAgent && !compact && (
-          <button
-            type="button"
-            data-testid="agent-toggle"
-            onClick={onAgent}
-            aria-pressed={agentOpen}
-            title={agentOpen ? "Close the agent pane" : "Open the agent pane: ask for a change in words"}
-            className={`flex h-[24px] items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 text-[length:var(--text-md)] font-medium ${agentOpen ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-0)]" : "border-[color:var(--border)] bg-[var(--bg-raised)] text-[color:var(--text-primary)] hover:bg-[var(--bg-hover)]"}`}
-          >
-            <Icon name="agents" size={14} />
-            Agent
-          </button>
-        )}
+  const icon = (Icon: LucideIcon, label: string, onClick?: () => void, testid?: string) => (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      data-testid={testid}
+      className="flex h-[28px] w-[28px] flex-none items-center justify-center rounded-[7px] text-[#8a8a8a] transition-colors duration-100 hover:bg-[#1e1e1e] hover:text-white"
+    >
+      <Icon size={16} strokeWidth={1.5} />
+    </button>
+  );
+
+  const chip = (
+    <Menu>
+      <MenuTrigger asChild>
         <button
-          onClick={onExport}
-          className="flex h-[24px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--border)] bg-[var(--bg-raised)] px-3 text-[length:var(--text-md)] font-medium text-[color:var(--text-primary)] hover:bg-[var(--bg-hover)]"
-        >Export</button>
-      </div>
+          type="button"
+          className="flex h-[28px] min-w-0 items-center gap-1.5 rounded-[7px] bg-[#1a1a1a] pl-2.5 pr-2 text-[12px] font-medium text-[#f2f2f4] hover:bg-[#242424] data-[state=open]:bg-[#242424]"
+        >
+          <span data-testid="title-project" className="max-w-[170px] truncate">{home ? "All projects" : projectName}</span>
+          <ChevronDown size={14} strokeWidth={1.5} className="flex-none text-[#8a8a8a]" />
+        </button>
+      </MenuTrigger>
+      <MenuContent>
+        {onHome && <MenuItem data-testid="title-home" onSelect={onHome}>Home</MenuItem>}
+        {onProjects && <MenuItem onSelect={onProjects}>My projects{typeof projectCount === "number" ? ` (${projectCount})` : ""}</MenuItem>}
+        {onTemplates && <MenuItem onSelect={onTemplates}>Templates</MenuItem>}
+        <MenuSeparator />
+        {onOpenLibrary && <MenuItem data-testid="menu-library" onSelect={onOpenLibrary}>Library</MenuItem>}
+        {onOpenCharacters && <MenuItem data-testid="menu-characters" onSelect={onOpenCharacters}>Characters</MenuItem>}
+        {onAgents && <MenuItem data-testid="menu-agents" onSelect={onAgents}>Agents</MenuItem>}
+        <MenuSeparator />
+        {onImport && <MenuItem onSelect={onImport}>Bring in a folder or repository</MenuItem>}
+        <MenuItem onSelect={onExport}>Export project</MenuItem>
+        <MenuSeparator />
+        {onSettings && <MenuItem onSelect={onSettings}>Settings</MenuItem>}
+        {onPricing && <MenuItem onSelect={onPricing}>Pricing</MenuItem>}
+        {onGuide && <MenuItem data-testid="guide-btn" onSelect={onGuide}>Guide</MenuItem>}
+        <MenuItem onSelect={() => window.dispatchEvent(new CustomEvent("sdex-open-menu", { detail: "trash" }))}>Trash</MenuItem>
+      </MenuContent>
+    </Menu>
+  );
+
+  // On the home screen there is no project to edit, so the bar keeps the chip and the account and
+  // drops the tools that need a document.
+  if (home) {
+    return (
+      <>
+        <Slot id="frame-title" fallback={(k) => <header className="flex flex-none items-center gap-3 border-b border-[color:var(--border)] bg-[var(--bg-app)] px-3" style={{ height: "var(--h-header)" }}>{k}</header>}>
+          <div className="flex items-center gap-2">{chip}</div>
+        </Slot>
+        <Slot id="frame-center" fallback={() => <></>}>
+          <div className="text-[11.5px] text-[#7a7a7a]">Everything on this machine</div>
+        </Slot>
+        <Slot id="frame-actions" fallback={(k) => <>{k}</>}>
+          <div className="flex items-center gap-2">
+            {onGuide && (
+              <button type="button" data-testid="guide-btn" onClick={onGuide} className="flex h-[28px] items-center rounded-[7px] px-2.5 text-[12px] text-[#c8c8c8] hover:bg-[#1e1e1e] hover:text-white">Guide</button>
+            )}
+            {onPricing && (
+              <button type="button" data-testid="home-pricing" onClick={onPricing} className="flex h-[28px] items-center rounded-[7px] px-2.5 text-[12px] text-[#c8c8c8] hover:bg-[#1e1e1e] hover:text-white">Pricing</button>
+            )}
+            <span className="flex h-[22px] w-[22px] items-center justify-center rounded-[6px] bg-[#2a2a2a] text-[10px] font-semibold text-[#d0d0d0]">
+              {(userName || "G").slice(0, 1).toUpperCase()}
+            </span>
+          </div>
+        </Slot>
+      </>
+    );
+  }
+
+  const left = (
+    <div className="flex min-w-0 items-center gap-1.5" style={{ WebkitAppRegion: "no-drag" } as React.CSSProperties}>
+      {chip}
+      <span aria-hidden className="mx-1 h-[18px] w-px flex-none bg-[#242424]" />
+      {icon(Frame, "Add a frame", onAddFrame, "insert-frame")}
+      {icon(SquarePlus, "Insert a part", onOpenInsert, "insert-open")}
+      {icon(Type, "Add text", onInsertText, "insert-text")}
+      {icon(Square, "Add a shape", onInsertShape, "insert-shape")}
+      <span aria-hidden className="mx-1 h-[18px] w-px flex-none bg-[#242424]" />
+      {onImport && (
+        <button
+          type="button"
+          onClick={onImport}
+          data-testid="import-project"
+          title="Bring in a folder or a repository"
+          className="flex h-[28px] flex-none items-center gap-1.5 rounded-[7px] px-2 text-[12px] text-[#c8c8c8] transition-colors hover:bg-[#1e1e1e] hover:text-white"
+        ><Upload size={15} strokeWidth={1.5} />Import</button>
+      )}
+      {onDownload && (
+        <button
+          type="button"
+          onClick={onDownload}
+          data-testid="download-project"
+          title="Download this project's code as a .zip"
+          className="flex h-[28px] flex-none items-center gap-1.5 rounded-[7px] px-2 text-[12px] text-[#c8c8c8] transition-colors hover:bg-[#1e1e1e] hover:text-white"
+        ><Download size={15} strokeWidth={1.5} />Download</button>
+      )}
     </div>
   );
-  // On the home screen there is no project, so the title bar shows only the app mark and menus.
-  if (home) return null;
+
+  const centre = (
+    <div className="flex items-center gap-1.5 text-[11.5px] text-[#7a7a7a]">
+      <span className="max-w-[160px] truncate">{projectName}</span>
+      <span aria-hidden className="text-[#4a4a4a]">·</span>
+      <span className="max-w-[160px] truncate text-[#a8a8a8]" data-testid="title-page">{pageLabel ?? "Page"}</span>
+    </div>
+  );
+
+  const right = (
+    <div className="flex items-center gap-2">
+      <PackButton />
+      <Menu>
+        <MenuTrigger asChild>
+          <button
+            type="button"
+            data-testid="account-menu"
+            aria-label="Account menu"
+            className="flex h-[28px] items-center gap-1 rounded-[7px] px-1 hover:bg-[#1e1e1e]"
+          >
+            <span className="flex h-[22px] w-[22px] items-center justify-center rounded-[6px] bg-[#2a2a2a] text-[10px] font-semibold text-[#d0d0d0]">
+              {(userName || "G").slice(0, 1).toUpperCase()}
+            </span>
+            <span className="flex h-[22px] w-[22px] items-center justify-center rounded-[6px] bg-[#1f1f1f] text-[10px] font-semibold text-[#8a8a8a]">+</span>
+          </button>
+        </MenuTrigger>
+        <MenuContent>
+          {onProjects && <MenuItem onSelect={onProjects}>My projects{typeof projectCount === "number" ? ` (${projectCount})` : ""}</MenuItem>}
+          {onSettings && <MenuItem onSelect={onSettings}>Settings</MenuItem>}
+          {onPricing && <MenuItem onSelect={onPricing}>Pricing</MenuItem>}
+          <MenuItem onSelect={() => { (document.querySelector('[data-testid="theme-toggle"]') as HTMLButtonElement | null)?.click(); }}>Switch light / dark</MenuItem>
+        </MenuContent>
+      </Menu>
+      {onPreview && icon(Play, "Preview the site", onPreview, "preview-btn")}
+      {onAgent && (
+        <button
+          type="button"
+          data-testid="agent-toggle"
+          onClick={onAgent}
+          aria-pressed={agentOpen}
+          title={agentOpen ? "Close the agent pane" : "Open the agent pane: ask for a change in words"}
+          className={`flex h-[28px] items-center gap-1.5 rounded-[7px] border px-2.5 text-[12px] font-medium ${agentOpen ? "border-[#3a3a3a] bg-[#242424] text-white" : "border-[#2c2c2c] bg-transparent text-[#d0d0d0] hover:bg-[#1e1e1e] hover:text-white"}`}
+        >
+          <Sparkles size={14} strokeWidth={1.5} />
+          Agent
+        </button>
+      )}
+      <button
+        type="button"
+        onClick={onExport}
+        data-testid="publish-btn"
+        className="flex h-[28px] items-center rounded-[7px] bg-[var(--accent)] px-3 text-[12px] font-semibold text-white hover:brightness-110"
+      >Publish</button>
+    </div>
+  );
+
   return (
-    <Slot id="frame-title" fallback={(k) => <header className="flex flex-none items-center gap-3 border-b border-[color:var(--border)] bg-[var(--bg-app)] px-3" style={{ height: "var(--h-header)" }}>{k}</header>}>
-      {inner}
-    </Slot>
+    <>
+      <Slot id="frame-title" fallback={(k) => <header className="flex flex-none items-center gap-3 border-b border-[color:var(--border)] bg-[var(--bg-app)] px-3" style={{ height: "var(--h-header)" }}>{k}</header>}>
+        {left}
+      </Slot>
+      <Slot id="frame-center" fallback={() => <>{centre}</>}>{centre}</Slot>
+      <Slot id="frame-actions" fallback={(k) => <>{k}</>}>{right}</Slot>
+    </>
   );
 }
 
@@ -304,36 +406,16 @@ export function BottomBar({
       </div>
 
       <div className="flex flex-none items-center gap-2">
-        {/* Zoom is a viewport control, so it sits at the canvas end of the bar with the other
-            canvas actions, not under the left panel. */}
-        <div data-testid="canvas-zoom" className="flex items-center gap-2 font-mono text-[length:var(--text-sm)] text-[var(--text-secondary)]">
-          <button
-            onClick={() => onZoomChange(Math.max(0.5, Math.round((zoom - 0.1) * 10) / 10))}
-            aria-label="Zoom out"
-            className="flex h-[24px] w-[24px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--line-1)] text-[length:var(--text-sm)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
-          >
-            −
-          </button>
-          <span className="w-[42px] text-center" title="Zoom: how large the preview is drawn">{Math.round((effectiveScale ?? zoom) * 100)}%</span>
-          <button
-            onClick={() => onZoomChange(Math.min(1.5, Math.round((zoom + 0.1) * 10) / 10))}
-            aria-label="Zoom in"
-            className="flex h-[24px] w-[24px] items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--line-1)] text-[length:var(--text-sm)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
-          >
-            +
-          </button>
-        </div>
-        <span aria-hidden className="h-[16px] w-px bg-[var(--line-2)]" />
         <button
           onClick={onVersions}
-          className="flex h-7 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
+          className="flex h-[20px] items-center gap-1.5 rounded-[5px] border border-[#242424] bg-[#161616] px-2 text-[11px] text-[#b0b0b0] hover:text-white"
         >
           <Icon name="layers" size={14} />
           Versions
         </button>
         <button
           onClick={onPreview}
-          className="flex h-7 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
+          className="flex h-[20px] items-center gap-1.5 rounded-[5px] border border-[#242424] bg-[#161616] px-2 text-[11px] text-[#b0b0b0] hover:text-white"
         >
           <Icon name="preview" size={14} />
           Preview
@@ -342,7 +424,7 @@ export function BottomBar({
           onClick={onSave}
           data-testid="save-btn"
           title="Save this project now (Ctrl+S)"
-          className={`flex h-7 items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 text-[length:var(--text-sm)] ${!dirty && saveState === "saved" ? "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]" : "border-[color:var(--accent)] bg-[var(--accent)] font-semibold text-[color:var(--text-primary)] hover:bg-[var(--accent-hover)]"}`}
+          className={`flex h-[20px] items-center gap-1.5 rounded-[5px] border px-2 text-[11px] ${!dirty && saveState === "saved" ? "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]" : "border-[color:var(--accent)] bg-[var(--accent)] font-semibold text-[color:var(--text-primary)] hover:bg-[var(--accent-hover)]"}`}
         >
           <Icon name={saveState === "saving" ? "save" : saveState === "failed" ? "save" : dirty ? "save" : "check"} size={14} />
           {saveState === "saving" ? "Saving..." : saveState === "failed" ? "Retry save" : dirty ? "Save changes" : "Saved"}

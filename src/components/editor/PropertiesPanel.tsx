@@ -16,6 +16,10 @@ import type { ForgeNode } from "@/lib/ast/types";
 import { ELEMENTS } from "@/lib/ast/registry";
 import { AutoField, Row, type FieldSpec } from "./fields/AutoField";
 import { Icon } from "./Icon";
+import {
+  AlignCenterVertical, AlignEndVertical, AlignHorizontalJustifyCenter, AlignStartVertical,
+  AlignVerticalJustifyCenter, ChevronDown, ChevronRight, Plus, TextAlignCenter, TextAlignEnd, TextAlignStart,
+} from "lucide-react";
 
 /* Field descriptors are built once, outside the component, so a row's identity never changes. */
 
@@ -209,20 +213,20 @@ const Section = memo(function Section({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <section className="border-b border-[color:var(--line-1)]/70 last:border-b-0">
+    <section className="border-b border-[#1a1a1a] last:border-b-0">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="group/head sticky top-0 z-[1] flex h-[27px] w-full items-center gap-1.5 bg-[var(--bg-2)]/95 px-3 text-left backdrop-blur-sm"
+        className="group/head sticky top-0 z-[1] flex h-[30px] w-full items-center gap-1.5 bg-[#0f0f0f]/95 px-3 text-left backdrop-blur-sm"
       >
-        <Icon name={open ? "down" : "chevron"} size={9} className="flex-none text-[color:var(--fg-4)] group-hover/head:text-[color:var(--fg-3)]" />
-        <span className="text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-3)]">{title}</span>
-        {count !== undefined && count > 0 && (
-          <span className="ml-auto font-mono text-[length:var(--text-xs)] text-[color:var(--fg-4)]">{count}</span>
-        )}
+        {open
+          ? <ChevronDown size={12} strokeWidth={1.5} className="flex-none text-[#6a6a6a] group-hover/head:text-white" />
+          : <ChevronRight size={12} strokeWidth={1.5} className="flex-none text-[#6a6a6a] group-hover/head:text-white" />}
+        <span className="text-[11.5px] font-medium text-[#d0d0d0]">{title}</span>
+        <span aria-hidden title={count !== undefined ? `${count} settings` : undefined} className="ml-auto flex h-[18px] w-[18px] items-center justify-center rounded-[5px] text-[#6a6a6a] group-hover/head:bg-[#242424] group-hover/head:text-white"><Plus size={12} strokeWidth={1.5} /></span>
       </button>
-      {open && <div className="px-3 pb-2.5 pt-0.5">{children}</div>}
+      {open && <div className="px-3 pb-2.5 pt-1">{children}</div>}
     </section>
   );
 });
@@ -273,6 +277,8 @@ export function PropertiesPanel({
   selectionLabel,
   editing,
   documentLabel,
+  onAgent,
+  pageName,
 }: {
   width?: number;
   onResizeStart?: (event: React.PointerEvent) => void;
@@ -291,6 +297,10 @@ export function PropertiesPanel({
   editing?: boolean;
   /** Which document these settings belong to: project and page, so a count is never ambiguous. */
   documentLabel?: string;
+  /** The Agent tab next to Style opens the agent pane; the two are one rail in Framer. */
+  onAgent?: () => void;
+  /** What this document calls its page, when the page node itself has no name of its own. */
+  pageName?: string;
 }) {
   const list = useMemo(() => (nodes && nodes.length > 0 ? nodes : node ? [node] : []), [nodes, node]);
   const many = list.length > 1;
@@ -325,11 +335,22 @@ export function PropertiesPanel({
       className="relative flex min-w-0 flex-col border-l border-[color:var(--line-2)] bg-[var(--bg-2)]"
       style={{ width }}
     >
-      <div className="flex-none border-b border-[color:var(--line-2)] bg-[var(--bg-1)]" data-testid="panel-header">
-        <div className="flex h-9 items-center gap-2 px-3">
-          <span className="forge-label">Properties</span>
-          <span data-testid="panel-count" className="ml-auto rounded-full bg-[var(--bg-3)] px-1.5 py-[1px] font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
-            {selectionLabel ?? (many ? `${list.length} blocks` : node ? node.type.toLowerCase() : "page")}
+      <div className="flex-none border-b border-[#1c1c1c]" data-testid="panel-header">
+        <div className="flex h-[44px] items-center gap-1 px-2">
+          <button
+            type="button"
+            data-testid="rail-tab-agent"
+            onClick={onAgent}
+            className="h-[26px] rounded-[7px] px-2.5 text-[12px] font-medium text-[#8a8a8a] transition-colors hover:bg-[#1a1a1a] hover:text-white"
+          >Agent</button>
+          <button
+            type="button"
+            data-testid="rail-tab-style"
+            aria-pressed
+            className="h-[26px] rounded-[7px] bg-[#242424] px-2.5 text-[12px] font-medium text-white"
+          >Style</button>
+          <span data-testid="panel-count" className="ml-auto rounded-[5px] bg-[#161616] px-1.5 py-[1px] font-mono text-[10px] text-[#8a8a8a]">
+            {selectionLabel ?? (many ? `${list.length}` : node ? node.type.toLowerCase() : "page")}
           </span>
         </div>
         {/* The document the settings belong to, next to the count, so "2 blocks" is never ambiguous. */}
@@ -351,6 +372,28 @@ export function PropertiesPanel({
           <div className="truncate text-[length:var(--text-xs)] leading-tight text-[color:var(--fg-4)]">{meta}</div>
         </div>
 
+      </div>
+
+      <div className="flex flex-none items-center gap-0.5 border-b border-[#1a1a1a] px-2 py-1.5" data-testid="align-row">
+        {([
+          [TextAlignStart, "Align text left", { textAlign: "left" }],
+          [TextAlignCenter, "Align text centre", { textAlign: "center" }],
+          [TextAlignEnd, "Align text right", { textAlign: "right" }],
+          [AlignStartVertical, "Align to top", { alignItems: "flex-start" }],
+          [AlignCenterVertical, "Align to middle", { alignItems: "center" }],
+          [AlignEndVertical, "Align to bottom", { alignItems: "flex-end" }],
+          [AlignHorizontalJustifyCenter, "Distribute horizontally", { justifyContent: "space-between" }],
+          [AlignVerticalJustifyCenter, "Distribute vertically", { justifyContent: "space-between" }],
+        ] as const).map(([Glyph, label, patch]) => (
+          <button
+            key={label}
+            type="button"
+            aria-label={label}
+            title={label}
+            onClick={() => Object.entries(patch).forEach(([k, v]) => onStyle(k, v as string))}
+            className="flex h-[26px] flex-1 items-center justify-center rounded-[6px] text-[#8a8a8a] transition-colors hover:bg-[#1e1e1e] hover:text-white"
+          ><Glyph size={15} strokeWidth={1.5} /></button>
+        ))}
       </div>
 
       <div className="flex-none border-b border-[color:var(--line-1)] px-2 py-1.5">
@@ -389,9 +432,10 @@ export function PropertiesPanel({
         {!editing && isPage && (
           <>
             <Section title="Page" defaultOpen>
-              <AutoField spec={{ kind: "text", key: "view0", label: "Name" }} value={propOf("view0").value} onChange={onProp} />
-              <AutoField spec={S.background} value={styleOf("background").value} onChange={onStyle} />
-              <AutoField spec={S.width} value={styleOf("width").value} onChange={onStyle} />
+              <AutoField spec={{ kind: "text", key: "view", label: "Name" }} value={propOf("view").value || pageName || ""} onChange={onProp} />
+              {/* A page paints nothing and fills its frame, so those are the values it shows. */}
+              <AutoField spec={S.background} value={styleOf("background").value || "transparent"} onChange={onStyle} />
+              <AutoField spec={S.width} value={styleOf("width").value || "100%"} onChange={onStyle} />
             </Section>
             <p className="px-3 pb-3 pt-1 text-[length:var(--text-xs)] leading-snug text-[color:var(--fg-4)]">
               Nothing is selected, so these are the page&rsquo;s own settings. Pick a block on the canvas to change that block.
@@ -406,13 +450,13 @@ export function PropertiesPanel({
         )}
 
         {!editing && !isPage && (
-          <Section title="Appearance" count={appearanceFields.length}>
+          <Section title="Styles" count={appearanceFields.length}>
             <FieldList id="appearance" specs={appearanceFields} read={styleOf} onChange={onStyle} />
           </Section>
         )}
 
         {!editing && !isPage && (
-          <Section title="Size and position" defaultOpen={false}>
+          <Section title="Position" defaultOpen>
             {SIZE_FIELDS.map((spec) => {
               const { value, mixed } = styleOf(spec.key);
               return <AutoField key={spec.key} spec={spec} value={value} mixed={mixed} onChange={onStyle} />;

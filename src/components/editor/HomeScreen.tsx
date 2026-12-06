@@ -18,7 +18,6 @@ import { BrandCard } from "./PhoneGate";
 import { ThemeToggle } from "./ThemeToggle";
 import { AssetBrowser } from "./AssetBrowser";
 import { catChips, TEMPLATE_CAT_LABELS, type AssetItem, type AssetKind } from "@/lib/assets/catalog";
-import { downloadTemplate } from "@/lib/codegen/download";
 
 export type StartItem =
   | { kind: "template"; name: string; node: ForgeNode }
@@ -115,7 +114,7 @@ function DesktopWindowButtons() {
   );
 }
 
-export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, initialTab, onDeleteMany, onAdopt, downloadMode, onDownloaded }: { onDeleteMany?: (ids: string[]) => void; initialTab?: Kind; projects: ForgeProject[]; onOpen: (id: string) => void; onStart: (item: StartItem) => void; onGuide: () => void; onPricing: () => void; onAdopt?: (code: string) => Promise<string | null>; downloadMode?: boolean; onDownloaded?: () => void }) {
+export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onDeleteMany, onAdopt, downloadMode, onDownloadTemplate, onExitDownload }: { onDeleteMany?: (ids: string[]) => void; initialTab?: Kind; projects: ForgeProject[]; onOpen: (id: string) => void; onStart: (item: StartItem) => void; onGuide: () => void; onPricing?: () => void; onAdopt?: (code: string) => Promise<string | null>; downloadMode?: boolean; onDownloadTemplate?: (item: { kind: "template"; name: string; node: ForgeNode }) => void; onExitDownload?: () => void }) {
   const [tab, setTab] = useState<Kind>(initialTab ?? "project");
   const [tcat, setTcat] = useState<string>("all");
   const [q, setQ] = useState("");
@@ -143,13 +142,13 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
       by.project.push({ key: "p" + p.id, kind: "project", title: p.name, sub: "Open and keep editing", action: "Open",
         thumb: <Lazy h={T_H}>{() => <Frame node={p.ast} width={300} height={T_H} scale={0.3} />}</Lazy>, run: () => onOpen(p.id) });
     }
+    // In download mode a template card saves the company's interface to the device instead of
+    // starting a project from it, so the gallery is the same gallery either way.
+    const save = downloadMode && !!onDownloadTemplate;
     for (const t of TEMPLATE_CATALOG) {
-      by.template.push({ key: "t" + t.id, kind: "template", title: t.name, sub: t.categoryLabel, action: downloadMode ? "Download to this device" : "Start from this", cat: t.category as string,
+      by.template.push({ key: "t" + t.id, kind: "template", title: t.name, sub: t.categoryLabel, action: save ? "Download" : "Start from this", cat: t.category as string,
         thumb: <Lazy h={T_H}>{() => <TemplateThumb id={t.id} width={300} height={T_H} scale={0.3} />}</Lazy>,
-        run: () => {
-          if (downloadMode) { void downloadTemplate(t.id).then((done) => { if (done) onDownloaded?.(); }); return; }
-          void loadTemplateBuild(t.id).then((b) => { if (b) onStart({ kind: "template", name: t.name, node: b() }); });
-        } });
+        run: () => { void loadTemplateBuild(t.id).then((b) => { if (!b) return; const node = b(); if (save) onDownloadTemplate({ kind: "template", name: t.name, node }); else onStart({ kind: "template", name: t.name, node }); }); } });
     }
     for (const c of CHARS2D) {
       by.mascot.push({ key: "c" + c.id, kind: "mascot", title: c.name, sub: c.credit, action: "Use in a new project",
@@ -176,7 +175,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
         run: () => onStart({ kind: "font", name: f.label, stack: f.stack }) });
     }
     return by;
-  }, [projects, onOpen, onStart, downloadMode, onDownloaded]);
+  }, [projects, onOpen, onStart, downloadMode, onDownloadTemplate]);
 
   // The library tabs render the shared AssetBrowser, so the home feed, the library panel and the
   // canvas picker all search, filter and draw cards the same way. Projects stay out of it: they
@@ -249,11 +248,9 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search projects" className="w-full bg-transparent text-[length:var(--text-md)] text-[color:var(--fg-2)] outline-none placeholder:text-[color:var(--fg-3)]" />
           </div>
         )}
-        <div className={`flex items-center justify-end gap-3 whitespace-nowrap ${nar ? "" : "w-[320px]"}`}>
+        <div className={`ml-auto flex items-center justify-end gap-3 whitespace-nowrap ${nar ? "" : "w-[320px]"}`}>
           {!nar && <ThemeToggle />}
           {!nar && <AgentStatusPill onOpen={onGuide} />}
-          <button type="button" onClick={onPricing} className="h-[28px] rounded-[var(--radius-sm)] border border-[color:var(--line-1)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]">Pricing</button>
-          {!nar && <button type="button" onClick={onGuide} className="h-[28px] rounded-[var(--radius-sm)] border border-[color:var(--line-1)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]">Guide</button>}
           <DesktopWindowButtons />
         </div>
       </header>
@@ -276,6 +273,12 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
             <div className="mb-4" data-testid="home-brand">
               <BrandCard height={250} />
               <p className="mx-auto mt-2.5 max-w-[340px] text-center text-[length:var(--text-sm)] leading-relaxed text-[color:var(--fg-3)]">Build web interfaces visually, drop in 3D characters, and export real React code. Everything stays on this machine: your projects, your files, your code.</p>
+            </div>
+          )}
+          {downloadMode && tab === "template" && (
+            <div data-testid="download-banner" className="mb-4 flex flex-wrap items-center gap-3 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-raised)] px-3 py-2 text-[length:var(--text-md)] text-[color:var(--fg-2)]">
+              <span>Download mode: pick a template and its code saves to your device as a .zip.</span>
+              {onExitDownload && <button type="button" data-testid="download-done" onClick={onExitDownload} className="ml-auto h-[26px] flex-none rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-2)]">Done</button>}
             </div>
           )}
           <div className="mb-4"><h1 className="text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em]">{TABS.find((t) => t.id === tab)?.label}</h1><p className="mt-0.5 max-w-[760px] text-[length:var(--text-md)] leading-relaxed text-[color:var(--fg-3)]">{TABS.find((t) => t.id === tab)?.blurb}{tab === "project" ? " Press and hold a project to select several and delete them." : ""}</p></div>
@@ -337,14 +340,6 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
           </div>
         ) : (
           <div className="flex min-h-0 flex-1 flex-col border-t border-[color:var(--line-1)]">
-            {downloadMode && (
-              <div data-testid="download-banner" className="flex flex-none items-center gap-3 border-b border-[color:var(--line-2)] bg-[var(--bg-raised)] px-4 py-2">
-                <span className="text-[length:var(--text-sm)] text-[color:var(--fg-1)]">
-                  Download mode: pick a company template and two files land on this device, the React project zip and the template&apos;s own JSON.
-                </span>
-                <button type="button" onClick={() => onDownloaded?.()} className="ml-auto flex-none rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-2 py-0.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:bg-[var(--bg-hover)]">Leave</button>
-              </div>
-            )}
             <AssetBrowser
               key={tab}
               items={assets}
@@ -354,6 +349,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
               variant="page"
               renderThumb={(it) => thumbs.get(it.id)}
               onPick={(it) => it.pick?.(it)}
+              pill={downloadMode && tab === "template" ? "Download" : undefined}
               searchPlaceholder={`Search ${(TABS.find((t) => t.id === tab)?.label ?? "").toLowerCase()}`}
               emptyTitle="Nothing matches"
               emptyBody="Try another word, or clear the search to see them all."

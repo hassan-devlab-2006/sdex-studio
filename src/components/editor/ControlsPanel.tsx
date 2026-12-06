@@ -9,6 +9,7 @@ import { ELEMENTS } from "@/lib/ast/registry";
 import { FONTS } from "@/lib/ast/fonts";
 import { THEME_COLOR_FIELDS, type ForgeTheme } from "@/lib/ast/theme";
 import { Icon } from "./Icon";
+import { FileText, Folder, Palette, Search } from "lucide-react";
 import { collectColors } from "@/lib/ast/ops";
 
 const GROUPS = ["Page sections", "Basic Elements", "Layout", "Advanced"] as const;
@@ -82,7 +83,8 @@ const ProjectColors = memo(
 );
 
 export function ControlsPanel({
-  width = 280,
+  activePageId,
+  width = 285,
   onResizeStart,
   projects,
   activeProjectId,
@@ -117,6 +119,7 @@ export function ControlsPanel({
   /** A tree row leaving the panel: the canvas needs the drag before it can accept the drop. */
   onTreeDragStart: (nodeId: string) => void;
   onTreeDragEnd: () => void;
+  activePageId?: string;
 }) {
   const [findText, setFindText] = useState("");
   const [repText, setRepText] = useState("");
@@ -124,7 +127,7 @@ export function ControlsPanel({
   const [query, setQuery] = useState("");
   const [closedGroups, setClosedGroups] = useState<Set<string>>(new Set());
   const [themeOpen, setThemeOpen] = useState(false);
-  const [tab, setTab] = useState<"insert" | "layers">("insert");
+  const [tab, setTab] = useState<"insert" | "layers" | "pages">("layers");
   const [replaceOpen, setReplaceOpen] = useState(false);
 
   const activeProject = projects.find((p) => p.id === activeProjectId) ?? projects[0];
@@ -181,13 +184,8 @@ export function ControlsPanel({
 
   return (
     <aside aria-label="Project controls" className="relative flex min-w-0 flex-col border-r border-[color:var(--line-2)] bg-[var(--bg-2)]" style={{ width }}>
-      <div className="flex h-9 flex-none items-center gap-2 border-b border-[color:var(--line-2)] bg-[var(--bg-1)] px-3" data-testid="panel-header">
-        <span className="forge-label">Build</span>
-        <span className="rounded-full bg-[var(--bg-3)] px-1.5 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{needle ? `${treeMatches} on page` : activeProject.ast.children.length + " sections"}</span>
-      </div>
-
-      <div className="mx-2.5 mt-2.5 mb-1.5 flex h-[34px] items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--bg-raised)] px-2">
-        <div className="h-[20px] w-[20px] rounded-[var(--radius-sm)] border border-[#33333c] bg-gradient-to-br from-[var(--line-1)] to-[#212126]" />
+      <div className="mx-2 mt-2 flex h-[30px] items-center gap-2 rounded-[7px] bg-[#161616] px-2">
+        <Folder size={14} strokeWidth={1.5} className="flex-none text-[#8a8a8a]" />
         <select
           aria-label="Active project"
           value={activeProject.id}
@@ -202,13 +200,36 @@ export function ControlsPanel({
         </select>
       </div>
 
-      <div className="px-2.5 pb-2 pt-1">
-        <div className="flex h-[30px] items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--bg-raised)] px-2">
-          <Icon name="search" size={14} className="text-[color:var(--fg-3)]" />
+      <div className="flex h-[44px] flex-none items-center gap-1 border-b border-[#1c1c1c] px-2" data-testid="panel-header">
+        {([["pages", "Pages"], ["layers", "Layers"], ["insert", "Parts"]] as const).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            data-testid={`rail-tab-${id}`}
+            onClick={() => { setThemeOpen(false); setTab(id); }}
+            aria-pressed={!themeOpen && tab === id}
+            className={`h-[26px] rounded-[7px] px-2.5 text-[12px] font-medium transition-colors ${
+              !themeOpen && tab === id ? "bg-[#242424] text-white" : "text-[#8a8a8a] hover:bg-[#1a1a1a] hover:text-white"
+            }`}
+          >{label}</button>
+        ))}
+        <button
+          type="button"
+          onClick={() => setThemeOpen((v) => !v)}
+          aria-pressed={themeOpen}
+          title="Theme tokens"
+          aria-label="Theme tokens"
+          className={`ml-auto flex h-[26px] w-[26px] items-center justify-center rounded-[7px] ${themeOpen ? "bg-[#242424] text-white" : "text-[#8a8a8a] hover:bg-[#1a1a1a] hover:text-white"}`}
+        ><Palette size={15} strokeWidth={1.5} /></button>
+      </div>
+
+      <div className="px-2 pb-1 pt-1.5">
+        <div className="flex h-[28px] items-center gap-2 rounded-[7px] bg-[#161616] px-2">
+          <Search size={14} strokeWidth={1.5} className="flex-none text-[#7a7a7a]" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={themeOpen ? "Search theme tokens" : "Search pieces and layers"}
+            placeholder={themeOpen ? "Search theme tokens" : "Search"}
             aria-label="Search pieces and layers"
             className="w-full bg-transparent text-[length:var(--text-sm)] text-[color:var(--fg-2)] outline-none placeholder:text-[var(--text-secondary)]"
           />
@@ -218,35 +239,31 @@ export function ControlsPanel({
         </div>
       </div>
 
-      <div className="flex items-center gap-1.5 px-2.5 pb-2">
-        <div className="flex flex-1 gap-px rounded-[var(--radius-sm)] bg-[var(--bg-raised)] p-0.5">
-          {(["insert", "layers"] as const).map((id) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => { setThemeOpen(false); setTab(id); }}
-              aria-pressed={!themeOpen && tab === id}
-              className={`h-[24px] flex-1 rounded-[var(--radius-sm)] text-[length:var(--text-sm)] capitalize ${
-                !themeOpen && tab === id ? "bg-[var(--bg-4)] text-[color:var(--fg-1)]" : "text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"
-              }`}
-            >
-              {id}
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => setThemeOpen((v) => !v)}
-          aria-pressed={themeOpen}
-          className={`h-[26px] rounded-[var(--radius-sm)] border px-2 text-[length:var(--text-sm)] ${
-            themeOpen ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-2)]" : "border-[color:var(--line-1)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
-          }`}
-        >
-          Theme
-        </button>
-      </div>
-
       <div className="min-h-0 flex-1 overflow-y-auto px-2.5 pb-4">
+        {!themeOpen && tab === "pages" && (
+          <div className="mt-1" data-testid="rail-pages">
+            {activeProject.ast.children.filter((n) => n.type === "Section").map((n) => {
+              const label = String(n.props.view ?? n.name);
+              const here = n.id === activePageId;
+              return (
+                <button
+                  key={n.id}
+                  type="button"
+                  onClick={() => onSelectNodes([n.id])}
+                  className={`mb-0.5 flex h-[30px] w-full items-center gap-2 rounded-[7px] px-2 text-left text-[12px] ${here ? "bg-[#242424] text-white" : "text-[#b0b0b0] hover:bg-[#1a1a1a] hover:text-white"}`}
+                >
+                  <FileText size={14} strokeWidth={1.5} className="flex-none text-[#7a7a7a]" />
+                  <span className="min-w-0 flex-1 truncate">{label}</span>
+                  <span className="font-mono text-[10px] text-[#5a5a5a]">{n.children.length}</span>
+                </button>
+              );
+            })}
+            {activeProject.ast.children.filter((n) => n.type === "Section").length === 0 && (
+              <p className="px-2 py-3 text-[11.5px] leading-[1.5] text-[#6a6a6a]">No pages yet. Add a frame from the top bar.</p>
+            )}
+          </div>
+        )}
+
         {!themeOpen && tab === "insert" && pieces.length > 0 && (
           <div className="mt-4 border-t border-[color:var(--bg-4)] pt-2">
             {pieces.map(({ group, items }) => {
@@ -382,23 +399,6 @@ export function ControlsPanel({
 
           {(
             <div>
-              <SectionTitle right="6">Ready palettes</SectionTitle>
-              <div className="mt-1.5 grid grid-cols-3 gap-1.5" data-testid="palettes">
-                {([
-                  ["Nile", { canvas: "#152428", surface: "#0e2329", surfaceAlt: "#14313a", border: "#1f4650", text: "#f4f1ea", muted: "#8fb0b5", accent: "#f0b429", accentText: "#282011" }],
-                  ["Midnight", { canvas: "var(--bg-panel)", surface: "#141430", surfaceAlt: "#1c1c40", border: "#2c2c5a", text: "#eeeefc", muted: "#9a9ac8", accent: "#8b7cff", accentText: "var(--bg-panel)" }],
-                  ["Sand", { canvas: "#f7f3ea", surface: "var(--text-primary)", surfaceAlt: "#efe8d8", border: "#ddd2ba", text: "#2a2418", muted: "#7a6f58", accent: "#c2410c", accentText: "var(--text-primary)" }],
-                  ["Forest", { canvas: "#18221c", surface: "#202f28", surfaceAlt: "#183024", border: "#244634", text: "#ecf5ee", muted: "#8fb09a", accent: "#4ade80", accentText: "#052e16" }],
-                  ["Rose", { canvas: "#24171d", surface: "#321e28", surfaceAlt: "#341726", border: "#52233b", text: "#fdeef4", muted: "#c493a8", accent: "#fb7185", accentText: "#2a0a14" }],
-                  ["Mono", { canvas: "var(--bg-2)", surface: "var(--bg-3)", surfaceAlt: "#29292f", border: "var(--bg-4)", text: "var(--fg-1)", muted: "#8a8a93", accent: "var(--fg-1)", accentText: "var(--bg-0)" }],
-                ] as [string, Partial<ForgeTheme>][]).filter(([name]) => !needle || name.toLowerCase().includes(needle)).map(([name, pal]) => (
-                  <button type="button" key={name} onClick={() => onPalette?.(pal)} title={`Apply the ${name} palette`} className="flex h-[40px] flex-col items-stretch justify-center gap-1 rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] bg-[var(--bg-2)] px-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:border-[color:var(--line-3)]">
-                    <span className="flex h-[10px] overflow-hidden rounded-[3px]"><i style={{ background: pal.canvas, flex: 1 }} /><i style={{ background: pal.surfaceAlt, flex: 1 }} /><i style={{ background: pal.accent, flex: 1 }} /><i style={{ background: pal.text, flex: 1 }} /></span>
-                    {name}
-                  </button>
-                ))}
-              </div>
-
               <SectionTitle right={`${themeFields.length}`}>Design styles</SectionTitle>
               <ThemeSwatches theme={theme} fields={themeFields} onChange={onThemeChange} />
 
