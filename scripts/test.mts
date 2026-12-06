@@ -594,7 +594,9 @@ await t("every page section's headings can be read on the surface they sit on", 
 
 await t("a heading on a white section is dark, and the same heading on a dark one is light", () => {
   const features = buildPreset("sec-features")!;
-  const hero = buildPreset("sec-hero")!;
+  // The hero no longer paints a band of its own: it is a page-width band on the page's surface, so
+  // the second surface this check needs is the call-to-action panel, which paints the accent.
+  const panel = buildPreset("sec-cta")!;
   const heading = (n: ForgeNode): ForgeNode | null => {
     if (n.type === "Heading") return n;
     for (const c of n.children) {
@@ -604,9 +606,9 @@ await t("a heading on a white section is dark, and the same heading on a dark on
     return null;
   };
   const onWhite = firstColor(heading(features)!.style.color) ?? "";
-  const onDark = firstColor(heading(hero)!.style.color) ?? "";
+  const onDark = firstColor(heading(panel)!.style.color) ?? "";
   assert.ok(contrastRatio(onWhite, PAGE_SURFACE) >= 4.5, `features heading ${onWhite} on white`);
-  assert.ok(contrastRatio(onDark, firstColor(hero.style.background) ?? "#0a0a0d") >= 4.5, `hero heading ${onDark} on the hero gradient`);
+  assert.ok(contrastRatio(onDark, firstColor(panel.style.background) ?? PAGE_SURFACE) >= 4.5, `panel heading ${onDark} on the accent panel`);
   assert.notEqual(onWhite, onDark, "the surface decides the ink, not a constant");
 });
 
