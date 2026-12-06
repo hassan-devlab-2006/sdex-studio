@@ -36,6 +36,12 @@ export function shareUrl(originBase: string, p: ApiProject, screen?: string): st
 /** Readable names for a project's screens, in tree order: the same names list_template_sections shows,
  *  never internal view ids like item-0. Repeated item screens are dropped: item-0 is the one a visitor reaches. */
 export function screenLabels(ast: ForgeNode): { view: string; label: string }[] {
+  // A generated site states its pages in the nav: each nav link carries the page id it opens and the
+  // label a visitor reads. Section nodes carry a view too, but their names are section names ("Hero
+  // split", "Page head"), which is not something to offer as a page. The nav wins whenever it has
+  // links that resolve to real screens; older projects fall back to the tree below.
+  const pages = navPages(ast);
+  if (pages.length) return pages;
   const pretty = (name: string) => {
     const t = String(name || "").replace(/\s*screen$/i, "").trim();
     return t ? t.charAt(0).toUpperCase() + t.slice(1) : "Screen";
@@ -53,6 +59,27 @@ export function screenLabels(ast: ForgeNode): { view: string; label: string }[] 
   let list = [...seen.entries()].map(([view, label]) => ({ view, label }));
   if (start) list = [{ view: start, label: seen.get(start) ?? pretty(start) }, ...list.filter((x) => x.view !== start)];
   return list.filter((x) => !/^item-\d+$/.test(x.view));
+}
+
+/** The pages a site's nav links to, in nav order, labelled with the text on the link. */
+function navPages(ast: ForgeNode): { view: string; label: string }[] {
+  const screens = screensOf(ast);
+  const found: { view: string; label: string }[] = [];
+  const walk = (n: ForgeNode) => {
+    for (const c of n.children) {
+      if (/^links$/i.test(c.name)) {
+        for (const l of c.children) {
+          const view = String(l.props.go ?? "").split("|")[0].trim();
+          if (!view || !screens.includes(view) || found.some((f) => f.view === view)) continue;
+          found.push({ view, label: String(l.props.text ?? "").trim() || view });
+        }
+        continue;
+      }
+      walk(c);
+    }
+  };
+  walk(ast);
+  return found;
 }
 
 /** A small, unobtrusive preview bar so every screen of the built site is reachable from the link.
