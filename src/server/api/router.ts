@@ -56,6 +56,7 @@ import * as m43 from "./v1/ws/[id]/serve";
 import * as m44 from "./v1/ws/[id]/stop";
 import * as m45 from "./v1/ws";
 import * as m46 from "./v1/host";
+import * as m47 from "./v1/pack";
 
 type Route = {
   pattern: string;
@@ -84,6 +85,7 @@ const ROUTES: Route[] = [
   { pattern: "v1/env", params: [], module: m17 },
   { pattern: "v1/health", params: [], module: m18 },
   { pattern: "v1/host", params: [], module: m46 },
+  { pattern: "v1/pack", params: [], module: m47 },
   { pattern: "v1/import", params: [], module: m19 },
   { pattern: "v1/projects/:id/activity", params: ["id"], module: m20 },
   { pattern: "v1/projects/:id/export", params: ["id"], module: m21 },

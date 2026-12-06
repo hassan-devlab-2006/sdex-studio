@@ -7,6 +7,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { AgentStatusPill } from "./Transparency";
 import type { Device } from "@/lib/ast/types";
 import { Icon } from "./Icon";
+import { PackButton } from "./PackButton";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger, Tooltip } from "../ui/primitives";
 
 export function TopBar({
@@ -60,6 +61,7 @@ export function TopBar({
           </button>
         </Tooltip>
       )}
+      <PackButton />
       <div className="ml-auto flex items-center gap-2">
         {onGuide && !compact && (
           <Tooltip label="Guide"><button type="button" onClick={onGuide} data-testid="guide-btn" aria-label="Guide" className="flex h-[24px] w-[28px] items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-hover)] hover:text-[color:var(--fg-1)]"><Icon name="help" size={16} /></button></Tooltip>
