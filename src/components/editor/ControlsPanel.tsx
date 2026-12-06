@@ -4,6 +4,7 @@ import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRe
 import { selectionStore, useSelectionIds } from "@/lib/editor/selectionStore";
 import { Tree, type NodeRendererProps } from "react-arborist";
 import type { ForgeProject, ForgeNode, Selection } from "@/lib/ast/types";
+import { NO_PROJECT } from "@/lib/projects";
 import { PRESETS } from "@/lib/ast/library";
 import { ELEMENTS } from "@/lib/ast/registry";
 import { FONTS } from "@/lib/ast/fonts";
@@ -129,7 +130,7 @@ export function ControlsPanel({
   const [tab, setTab] = useState<"insert" | "layers" | "pages">("layers");
   const [replaceOpen, setReplaceOpen] = useState(false);
 
-  const activeProject = projects.find((p) => p.id === activeProjectId) ?? projects[0];
+  const activeProject = projects.find((p) => p.id === activeProjectId) ?? projects[0] ?? NO_PROJECT;
   const needle = query.trim().toLowerCase();
   /**
    * The tree filters on a needle that settles, not on every keystroke: filtering and rebuilding a

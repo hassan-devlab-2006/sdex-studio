@@ -4,11 +4,10 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { projectsKey } from "@/lib/session";
 import { loadProjects, saveProjects, saveVersion as persistVersion, loadVersions, sessionMeta, serverRev, type SaveState, type SaveWhere } from "@/lib/persist";
-import { dedupeProjectIds, newProjectId } from "@/lib/projects";
+import { NO_PROJECT, dedupeProjectIds, newProjectId } from "@/lib/projects";
 import type { Device, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
 import { uid } from "@/lib/ast/types";
 import { groupNodes, isGroupNode, ungroupNode } from "@/lib/ast/group";
-import { seedProjects } from "@/lib/ast/seed";
 import { TEMPLATE_CATALOG } from "@/lib/ast/templates/catalog";
 import { loadTemplateBuild } from "@/lib/ast/templates/loaders";
 import { getExportFiles } from "@/lib/codegen/export-cache";
@@ -110,7 +109,9 @@ function blankSkeleton(name: string, _n: number, existing: Iterable<string> = []
 }
 
 export default function Editor() {
-  const [projects, setProjects] = useState<ForgeProject[]>(() => seedProjects());
+  // A first run starts with no projects at all. The two demo projects this used to seed (a SaaS
+  // dashboard and a store) were never the person's work, and every new install opened with them.
+  const [projects, setProjects] = useState<ForgeProject[]>([]);
   // The tree the last commit wrote, readable before React re-renders. Two agent intents can land in
   // one turn, and the second must build on the first instead of on the tree from before it.
   const liveProjects = useRef<ForgeProject[]>(projects);
@@ -134,7 +135,7 @@ export default function Editor() {
   const sel = () => selectionStore.get().selection;
   const multiNow = () => selectionStore.get().multi;
   const [home, setHome] = useState(true);
-  const [openIds, setOpenIds] = useState<string[]>(() => seedProjects().slice(0, 2).map((x) => x.id));
+  const [openIds, setOpenIds] = useState<string[]>([]);
   const [guideOpen, setGuideOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [agentsOpen, setAgentsOpen] = useState(false);
@@ -176,7 +177,7 @@ export default function Editor() {
   const [libOpen, setLibOpen] = useState(true);
   useEffect(() => { try { if (window.localStorage.getItem("sdex.library.open") === "0") setLibOpen(false); } catch { /* ignore */ } }, []);
   const toggleLib = () => setLibOpen((v) => { const n = !v; try { window.localStorage.setItem("sdex.library.open", n ? "1" : "0"); } catch { /* ignore */ } return n; });
-  const [activeProjectId, setActiveProjectId] = useState<string>("proj_dashboard");
+  const [activeProjectId, setActiveProjectId] = useState<string>("");
 
   // The tool context is built once per render, but a run can create a project and then edit it in
   // the same turn, so the commit path reads the open project from a ref instead of a closure.
@@ -289,7 +290,7 @@ export default function Editor() {
     return projects.filter((p) => !pr.has(p.id) || pr.get(p.id) !== JSON.stringify(p.ast) + p.name);
   }, [projects]);
 
-  const activeProject = projects.find((p) => p.id === activeProjectId) ?? projects[0];
+  const activeProject = projects.find((p) => p.id === activeProjectId) ?? projects[0] ?? NO_PROJECT;
   /** Whoever the person put in the crew is who the chat talks to; with an empty crew it is a plain agent. */
   const crew = useCrew(activeProjectId);
   useEffect(() => {
@@ -363,7 +364,7 @@ export default function Editor() {
     }
     if (next !== projects) { setProjects(next); setOpenIds(next.slice(0, 2).map((x) => x.id)); }
     // Restore the project the user was actually working on, not just the first in the list.
-    let active = next[0].id;
+    let active = next[0]?.id ?? "";
     try {
       const ui = JSON.parse(window.localStorage.getItem(`${projectsKey()}.ui`) ?? "{}") as { activeProjectId?: string; openIds?: string[]; home?: boolean };
       if (ui.activeProjectId && next.some((x) => x.id === ui.activeProjectId)) active = ui.activeProjectId;
@@ -371,7 +372,7 @@ export default function Editor() {
         const keep = ui.openIds.filter((id) => next.some((x) => x.id === id)).slice(0, 2);
         if (keep.length) setOpenIds(keep);
       }
-      if (ui.home === false) setHome(false);
+      if (ui.home === false && next.length) setHome(false);
     } catch { /* ignore corrupt ui state */ }
     setActiveProjectId(active);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -447,7 +448,7 @@ export default function Editor() {
    * broken server is reported once instead of being hammered every second.
    */
   useEffect(() => {
-    if (!autosave || !dirty || savingRef.current) return;
+    if (!autosave || !dirty || savingRef.current || !projects.length) return;
     if (saveState === "failed" || saveState === "saving") return;
     const t = window.setTimeout(() => {
       void saveProject(true);
@@ -1096,7 +1097,7 @@ export default function Editor() {
   }
 
   function discardChanges() {
-    let next: ForgeProject[] = seedProjects();
+    let next: ForgeProject[] = [];
     try {
       const stored = window.localStorage.getItem(projectsKey());
       if (stored) {
@@ -1162,8 +1163,9 @@ export default function Editor() {
       project = { id: newProjectId(projects.map((p) => p.id)), name: item.name, ast: item.node };
     } else {
       const base = makeBlank(`${item.name}`);
-      const section = base.ast.children[0];
-      if (item.kind === "piece") section.children = [...section.children, item.node];
+      // A new project has no starter section any more, so the piece the person picked is the first
+      // block of the page itself. Reading children[0] here threw and the click did nothing.
+      if (item.kind === "piece") base.ast = { ...base.ast, children: [item.node] };
       else { base.ast.style = { ...base.ast.style, fontFamily: item.stack }; base.theme = { ...theme, font: item.stack }; }
       project = base;
     }
@@ -1249,11 +1251,13 @@ export default function Editor() {
 
   function deleteProjects(ids: string[]) {
     toTrash(live().filter((x) => ids.includes(x.id)));
-    let next = live().filter((x) => !ids.includes(x.id));
-    if (next.length === 0) next = [blankSkeleton("Untitled 1", 1)];
+    const next = live().filter((x) => !ids.includes(x.id));
     commit(next);
-    setOpenIds((prev) => { const k = prev.filter((x) => next.some((n) => n.id === x)); return k.length ? k : next.slice(0, 2).map((n) => n.id); });
-    if (!next.some((x) => x.id === activeProjectId)) setActiveProjectId(next[0].id);
+    setOpenIds((prev) => prev.filter((x) => next.some((n) => n.id === x)));
+    if (!next.some((x) => x.id === activeProjectId)) setActiveProjectId(next[0]?.id ?? "");
+    // Deleting the last project is allowed: the library goes back to empty and the person lands on
+    // the home, which is where a first run starts too.
+    if (!next.length) { setDirty(false); goHome(); }
     const anchor = sel();
     if (anchor && !next.some((x) => x.id === anchor.projectId)) selectionStore.clear();
     flash(`${ids.length} project${ids.length === 1 ? "" : "s"} moved to Trash`);
@@ -1464,6 +1468,7 @@ export default function Editor() {
 
   async function saveProject(quiet = false) {
     if (savingRef.current) return false;
+    if (!projects.length) return true;
     savingRef.current = true;
     setSaveState("saving");
     setSaveError(null);
@@ -1546,7 +1551,26 @@ export default function Editor() {
       <EditorApiProvider api={api}>
     <div className={`flex h-full flex-col overflow-x-clip bg-[var(--bg-0)] text-[color:var(--fg-1)] `}>
       <TopBar home={home} compact={mobile} onDownload={() => requestHome("template", true)} onOpenLibrary={() => { const next = !libraryOpen || libSection !== undefined; closePanels(); setLibSection(undefined); setLibraryOpen(next); }} onOpenCharacters={() => { const next = !libraryOpen || libSection !== "mascots"; closePanels(); setLibSection("mascots"); setLibraryOpen(next); }} onAgents={() => { closePanels(); setAgentsOpen(true); }} projectName={activeProject.name} pageLabel={String(activeProject.ast.props.view ?? activeProject.ast.props.view0 ?? "") || "Home"} onAddFrame={() => insertPreset("section")} onOpenInsert={() => setLibOpen((v) => !v)} onInsertText={() => insertPreset("text")} onInsertShape={() => insertPreset("card")} onPreview={() => setPreviewOpen(true)} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} onAgent={home ? undefined : () => setChatOpen((v) => !v)} agentOpen={chatOpen} onImport={() => setImportOpen(true)} userName={userName} />
-      {home && <HomeScreen onDeleteMany={deleteProjects} key={homeTab} initialTab={homeTab} projects={visibleProjects} onOpen={(id) => { openProject(id); setSelection(null); setHome(false); }} onStart={startWith} downloadMode={downloadMode} onDownloadTemplate={downloadTemplate} onExitDownload={() => setDownloadMode(false)} onGuide={() => setGuideOpen(true)} onPricing={() => setPricingOpen(true)} onAdopt={adoptProject} />}
+      {home && (
+        <HomeScreen
+          onDeleteMany={deleteProjects}
+          key={homeTab}
+          initialTab={homeTab}
+          firstRun={projects.length === 0}
+          projects={visibleProjects}
+          onOpen={(id) => { openProject(id); setSelection(null); setHome(false); }}
+          onStart={startWith}
+          downloadMode={downloadMode}
+          onDownloadTemplate={downloadTemplate}
+          onExitDownload={() => setDownloadMode(false)}
+          onGuide={() => setGuideOpen(true)}
+          onPricing={() => setPricingOpen(true)}
+          onAdopt={adoptProject}
+          onTemplates={() => requestHome("template", true)}
+          onImport={() => setImportOpen(true)}
+          onBlank={() => { createProject(); setHome(false); }}
+        />
+      )}
       {home && pickFor && (
         <div data-testid="pick-banner" dir="rtl" className="fixed inset-x-0 bottom-4 z-[65] mx-auto flex w-max max-w-[94vw] items-center gap-3 rounded-full border border-[color:var(--line-2)] bg-[var(--bg-3)] px-4 py-2 text-[length:var(--text-md)] text-[color:var(--fg-1)] shadow-[0_18px_50px_rgba(0,0,0,0.7)]">
           <span>اختر قالبًا، وسيوضع في المعاينة ثم ترجع تلقائيًا للمحرر</span>

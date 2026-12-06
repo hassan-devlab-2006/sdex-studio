@@ -68,7 +68,7 @@ export function NoticeGate({ onGuide }: { onGuide: () => void }) {
   if (!open) return null;
   const accept = () => { try { window.localStorage.setItem(noticeKey(), new Date().toISOString()); } catch { /* private mode: it shows again next load */ } setOpen(false); window.dispatchEvent(new Event("forge:welcome-done")); };
   const steps: [string, string][] = [
-    ["Pick or open a project", "The home feed shows your projects and every template, mascot, element, icon and font. Click any card to open it. The SDEX Studio logo takes you back."],
+    ["Start from a part, or bring your own", "The home opens on Parts: 4,119 pieces cut from real product interfaces. Click one and it starts a project with that piece on the canvas. Ready-made templates are one small button on the side, and Add your own takes a folder, a repository or a file you already have."],
     ["Click any part to edit it", "A small popup appears on the part: rename it, change its text, color and font, or move it. Move one element, or the whole group it sits in. You can also drag one element onto the other to swap them."],
     ["Save when you want to", "Nothing is saved automatically. Press Save changes (or Ctrl+S). If you leave with unsaved changes, it asks you first."],
     ["Export when you are happy", "Export gives you real React, TypeScript and Tailwind files."],

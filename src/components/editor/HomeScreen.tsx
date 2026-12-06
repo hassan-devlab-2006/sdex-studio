@@ -18,6 +18,8 @@ import { BrandCard } from "./PhoneGate";
 import { ThemeToggle } from "./ThemeToggle";
 import { AssetBrowser } from "./AssetBrowser";
 import { catChips, TEMPLATE_CAT_LABELS, type AssetItem, type AssetKind } from "@/lib/assets/catalog";
+import { PIECE_COUNT } from "@/lib/ast/pieces";
+import { PartsBrowser } from "./PartsBrowser";
 
 export type StartItem =
   | { kind: "template"; name: string; node: ForgeNode }
@@ -70,11 +72,13 @@ export function Frame({ node, width, height, scale }: { node: ForgeNode; width: 
   );
 }
 
-type Kind = "project" | "template" | "mascot" | "element" | "icon" | "font";
+type Kind = "project" | "parts" | "template" | "mascot" | "element" | "icon" | "font";
 type Card = { key: string; kind: Kind; title: string; sub: string; action: string; thumb: React.ReactNode; run: () => void; cat?: string };
-const KIND_LABEL: Record<Kind, string> = { project: "Project", template: "Template", mascot: "Mascot", element: "UI element", icon: "Icon", font: "Font" };
+const KIND_LABEL: Record<Kind, string> = { project: "Project", parts: "Part", template: "Template", mascot: "Mascot", element: "UI element", icon: "Icon", font: "Font" };
 const TABS: { id: Kind; label: string; blurb: string }[] = [
-  { id: "project", label: "Projects", blurb: "All your projects are here, the ones you made and saved. Open one to keep editing." }, { id: "template", label: "Templates", blurb: "Real product web UIs to start from. Pick one to begin a new project." }, { id: "mascot", label: "Mascots", blurb: "3D characters, dressed and ready. Rotate them in the editor." },
+  { id: "project", label: "Projects", blurb: "All your projects are here, the ones you made and saved. Open one to keep editing." },
+  { id: "parts", label: "Parts", blurb: "Pieces cut from real product interfaces. Open a kind, click a piece, and it starts a project with that piece on the canvas." },
+  { id: "template", label: "Templates", blurb: "Real product web UIs to start from. Pick one to begin a new project." }, { id: "mascot", label: "Mascots", blurb: "3D characters, dressed and ready. Rotate them in the editor." },
   { id: "element", label: "UI elements", blurb: "Buttons, cards, inputs and more. Add one to a new project." }, { id: "icon", label: "Icons", blurb: "Clean line icons. Start a project with one." }, { id: "font", label: "Fonts", blurb: "Fonts that apply to a whole project." },
 ];
 const T_H = 170;
@@ -114,8 +118,10 @@ function DesktopWindowButtons() {
   );
 }
 
-export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onDeleteMany, onAdopt, downloadMode, onDownloadTemplate, onExitDownload }: { onDeleteMany?: (ids: string[]) => void; initialTab?: Kind; projects: ForgeProject[]; onOpen: (id: string) => void; onStart: (item: StartItem) => void; onGuide: () => void; onPricing?: () => void; onAdopt?: (code: string) => Promise<string | null>; downloadMode?: boolean; onDownloadTemplate?: (item: { kind: "template"; name: string; node: ForgeNode }) => void; onExitDownload?: () => void }) {
-  const [tab, setTab] = useState<Kind>(initialTab ?? "project");
+export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onDeleteMany, onAdopt, downloadMode, onDownloadTemplate, onExitDownload, firstRun, onTemplates, onImport, onBlank }: { onDeleteMany?: (ids: string[]) => void; initialTab?: Kind; projects: ForgeProject[]; onOpen: (id: string) => void; onStart: (item: StartItem) => void; onGuide: () => void; onPricing?: () => void; onAdopt?: (code: string) => Promise<string | null>; downloadMode?: boolean; onDownloadTemplate?: (item: { kind: "template"; name: string; node: ForgeNode }) => void; onExitDownload?: () => void; firstRun?: boolean; onTemplates?: () => void; onImport?: () => void; onBlank?: () => void }) {
+  // A first run opens on the parts, not on an empty project list: the 4,119 pieces are the only
+  // thing here that is ready to use before the person has made anything.
+  const [tab, setTab] = useState<Kind>(() => (firstRun ? "parts" : initialTab ?? "project"));
   const [tcat, setTcat] = useState<string>("all");
   const [q, setQ] = useState("");
   const [nar, setNar] = useState(false);
@@ -137,7 +143,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
 
   const cards = useMemo(() => {
     const iconNode = (name: string): ForgeNode => ({ id: uid("icon"), type: "Icon", name: `${name} icon`, props: { ...(ELEMENTS.Icon.defaults.props ?? {}), name }, style: { ...(ELEMENTS.Icon.defaults.style ?? {}) }, children: [] });
-    const by: Record<Kind, Card[]> = { project: [], template: [], mascot: [], element: [], icon: [], font: [] };
+    const by: Record<Kind, Card[]> = { project: [], parts: [], template: [], mascot: [], element: [], icon: [], font: [] };
     for (const p of projects) {
       by.project.push({ key: "p" + p.id, kind: "project", title: p.name, sub: "Open and keep editing", action: "Open",
         thumb: <Lazy h={T_H}>{() => <Frame node={p.ast} width={300} height={T_H} scale={0.3} />}</Lazy>, run: () => onOpen(p.id) });
@@ -248,7 +254,24 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search projects" className="w-full bg-transparent text-[length:var(--text-md)] text-[color:var(--fg-2)] outline-none placeholder:text-[color:var(--fg-3)]" />
           </div>
         )}
-        <div className={`ml-auto flex items-center justify-end gap-3 whitespace-nowrap ${nar ? "" : "w-[320px]"}`}>
+        <div className={`ml-auto flex items-center justify-end gap-2 whitespace-nowrap ${nar ? "" : "w-[470px]"}`}>
+          {/* Two small doors out of the library, on the side where they are always in reach: ready-made
+              templates for someone who wants one, and the person's own folder, repository or file for
+              someone who does not. Neither is a step in front of the other. */}
+          {onTemplates && (
+            <button type="button" data-testid="home-templates" onClick={onTemplates} title="Ready-made templates: download one, or start a project from one"
+              className="flex h-[30px] items-center gap-1.5 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-raised)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-3)] hover:text-[color:var(--fg-1)]">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16" /></svg>
+              Templates
+            </button>
+          )}
+          {onImport && (
+            <button type="button" data-testid="home-add-own" onClick={onImport} title="Bring in your own project: a folder, a repository, or a template file you downloaded"
+              className="flex h-[30px] items-center gap-1.5 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-raised)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-3)] hover:text-[color:var(--fg-1)]">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21V9M7 13l5-5 5 5M4 3h16" /></svg>
+              Add your own
+            </button>
+          )}
           {!nar && <ThemeToggle />}
           {!nar && <AgentStatusPill onOpen={onGuide} />}
           <DesktopWindowButtons />
@@ -256,7 +279,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
       </header>
       <nav aria-label="Sections" className="flex flex-none items-center gap-1 overflow-x-auto border-b border-[color:var(--line-1)] bg-[var(--bg-1)] px-5">
         {TABS.map((t) => (
-          <button type="button" key={t.id} onClick={() => setTab(t.id)} aria-current={tab === t.id ? "page" : undefined} className={`-mb-px flex h-[44px] flex-none items-center gap-2 border-b-2 px-4 text-[length:var(--text-md)] ${tab === t.id ? "border-[color:var(--text-primary)] font-medium text-[color:var(--fg-1)]" : "border-transparent text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"}`}>{t.label}<span className="rounded-full bg-[#222226] px-1.5 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{cards[t.id].length}</span></button>
+          <button type="button" key={t.id} onClick={() => setTab(t.id)} aria-current={tab === t.id ? "page" : undefined} className={`-mb-px flex h-[44px] flex-none items-center gap-2 border-b-2 px-4 text-[length:var(--text-md)] ${tab === t.id ? "border-[color:var(--text-primary)] font-medium text-[color:var(--fg-1)]" : "border-transparent text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"}`}>{t.label}<span className="rounded-full bg-[#222226] px-1.5 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{t.id === "parts" ? PIECE_COUNT.toLocaleString() : cards[t.id].length}</span></button>
         ))}
       </nav>
       {selecting && tab === "project" && (
@@ -292,8 +315,17 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
                     <Icon name="components" size={22} />
                   </span>
                   <p className="text-[length:var(--text-2xl)] font-semibold tracking-[-0.01em] text-[color:var(--fg-1)]">No projects yet</p>
-                  <p className="mt-2 text-[length:var(--text-lg)] leading-relaxed text-[color:var(--fg-3)]">Projects live on this machine and only you open them. Start from a real product interface, then drag any part of it into another project.</p>
-                  <button type="button" onClick={() => setTab("template")} className="mt-5 h-9 rounded-[var(--radius-md)] bg-[var(--fg-1)] px-4 text-[length:var(--text-lg)] font-semibold text-[color:var(--bg-0)] hover:bg-white">Browse templates</button>
+                  <p className="mt-2 text-[length:var(--text-lg)] leading-relaxed text-[color:var(--fg-3)]">Projects live on this machine and only you open them. Bring in your own, or start from a part or a template. Nothing is here until you make it.</p>
+                  <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                    {onImport && (
+                      <button type="button" data-testid="empty-add-own" onClick={onImport} className="h-9 rounded-[var(--radius-md)] bg-[var(--fg-1)] px-4 text-[length:var(--text-lg)] font-semibold text-[color:var(--bg-0)] hover:bg-white">Add your own project</button>
+                    )}
+                    <button type="button" onClick={() => setTab("parts")} className="h-9 rounded-[var(--radius-md)] border border-[color:var(--line-2)] px-4 text-[length:var(--text-lg)] font-medium text-[color:var(--fg-1)] hover:bg-[var(--bg-3)]">Start from a part</button>
+                    <button type="button" onClick={() => setTab("template")} className="h-9 rounded-[var(--radius-md)] border border-[color:var(--line-2)] px-4 text-[length:var(--text-lg)] font-medium text-[color:var(--fg-1)] hover:bg-[var(--bg-3)]">Start from a template</button>
+                  </div>
+                  {onBlank && (
+                    <button type="button" data-testid="empty-blank" onClick={onBlank} className="mt-3 text-[length:var(--text-md)] text-[color:var(--fg-3)] underline-offset-2 hover:text-[color:var(--fg-1)] hover:underline">Or open an empty project</button>
+                  )}
                 </div>
               )
             ) : (
@@ -337,6 +369,10 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
                 ))}
               </div>
             )}
+          </div>
+        ) : tab === "parts" ? (
+          <div className="flex min-h-0 flex-1 flex-col border-t border-[color:var(--line-1)]">
+            <PartsBrowser onStart={onStart} />
           </div>
         ) : (
           <div className="flex min-h-0 flex-1 flex-col border-t border-[color:var(--line-1)]">

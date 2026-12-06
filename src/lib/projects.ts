@@ -1,4 +1,5 @@
 import type { ForgeProject } from "@/lib/ast/types";
+import { DEFAULT_THEME } from "@/lib/ast/theme";
 
 /**
  * Project identity. A project id is what a save lands on, so it has to be unique for real:
@@ -63,3 +64,24 @@ export function remapIds(ids: string[], renamed: Rename[]): string[] {
   }
   return out;
 }
+
+/**
+ * The stand-in a shell reads when there is no project yet.
+ *
+ * A first run has no projects, and the editor's props are built from one. This is that prop: an
+ * empty page with a name, never added to the library, never counted, never saved. Any component that
+ * reads `activeProject` can take it and draw an empty state instead of crashing.
+ */
+export const NO_PROJECT: ForgeProject = {
+  id: "no_project",
+  name: "",
+  ast: {
+    id: "no_project_page",
+    type: "Page",
+    name: "Page",
+    props: { view: "home", view0: "home" },
+    style: { width: "100%", minHeight: "100vh", display: "flex", flexDirection: "column" },
+    children: [],
+  },
+  theme: DEFAULT_THEME,
+};

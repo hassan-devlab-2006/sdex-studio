@@ -450,7 +450,7 @@ export function Canvas({
 
       {/* Two previews is the working set: they split the height. More than two scroll, because three
           squeezed previews are not readable. */}
-      <div className={`relative flex min-h-0 flex-1 flex-col gap-4 px-4 pt-3 ${compact ? "pb-32" : "pb-3"} ${projects.length > 2 ? "overflow-y-auto" : "overflow-hidden"}`} onClick={() => onSelectProject(activeProjectId)}>
+      <div className={`relative flex min-h-0 flex-1 flex-col gap-4 px-4 pt-3 ${compact ? "pb-32" : "pb-3"} ${projects.length > 2 ? "overflow-y-auto" : "overflow-hidden overflow-x-clip"}`} onClick={() => onSelectProject(activeProjectId)}>
         {/* The floating dock: what the pointer does, and how much of the page is on screen. */}
         {!compact && !hidden && (
           <div className="pointer-events-none absolute inset-x-0 bottom-4 z-[60] flex justify-center">
