@@ -161,6 +161,14 @@ const HEADS: Record<Archetype, Record<string, string>> = {
 };
 
 /** Copy per archetype. Every string is written for the subject's own world, not a template's. */
+/** "a" or "an" in front of a phrase that has no article of its own. */
+const an = (s: string): string => `${/^[aeiou]/i.test(s) ? "an" : "a"} ${s}`;
+const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+/** A description that already opens with an article gives it up, so the template's own article is the only one. */
+const bareSubject = (s: string): string => s.replace(/^(a|an|the)\s+/i, "").trim();
+/** The same word twice in a row ("is a a", "the the") is never intended: collapse it in every string. */
+export const collapseRepeats = (s: string): string => s.replace(/\b([A-Za-z']+)(\s+\1\b)+/gi, "$1");
+
 function copyFor(id: Archetype, brand: string, subject: string): Copy {
   const shared = {
     eyebrow: brand,
@@ -171,7 +179,7 @@ function copyFor(id: Archetype, brand: string, subject: string): Copy {
       return {
         ...shared,
         headline: `${brand} cooks with the season, over live fire`,
-        sub: `${brand} is a ${subject}. The menu follows the market, the room seats forty, and the counter is for walk-ins.`,
+        sub: `${brand} is ${an(subject)}. The menu follows the market, the room seats forty, and the counter is for walk-ins.`,
         cta: "Book a table",
         cta2: "See the menu",
         ctaTo: "contact",
@@ -198,7 +206,7 @@ function copyFor(id: Archetype, brand: string, subject: string): Copy {
       return {
         ...shared,
         headline: `${brand} designs identities that hold up at any size`,
-        sub: `Selected projects from ${brand}, a ${subject}: brand systems, editorial layouts, and the odd piece of packaging.`,
+        sub: `Selected projects from ${brand}, ${an(subject)}: brand systems, editorial layouts, and the odd piece of packaging.`,
         cta: "See the work",
         cta2: "Read the case study",
         ctaTo: "work",
@@ -224,7 +232,7 @@ function copyFor(id: Archetype, brand: string, subject: string): Copy {
       return {
         ...shared,
         headline: `${brand} documentation: install, ship, then forget about it`,
-        sub: `Everything for ${brand}, a ${subject}: a five minute quickstart, the full reference, and a changelog we keep current.`,
+        sub: `Everything for ${brand}, ${an(subject)}: a five minute quickstart, the full reference, and a changelog we keep current.`,
         cta: "Read the quickstart",
         cta2: "API reference",
         ctaTo: "quickstart",
@@ -257,7 +265,7 @@ function copyFor(id: Archetype, brand: string, subject: string): Copy {
       return {
         ...shared,
         headline: `${brand}: made in small runs, kept for years`,
-        sub: `A ${subject} from ${brand}. Cut and finished in one workshop, restocked rather than replaced.`,
+        sub: `${cap(an(subject))} from ${brand}. Cut and finished in one workshop, restocked rather than replaced.`,
         cta: "Shop the collection",
         cta2: "Sizing and care",
         ctaTo: "shop",
@@ -283,7 +291,7 @@ function copyFor(id: Archetype, brand: string, subject: string): Copy {
       return {
         ...shared,
         headline: `${brand} builds the brand, then the thing that ships it`,
-        sub: `${brand} is a ${subject}: strategists, writers and engineers who take a launch from positioning to the page it lives on.`,
+        sub: `${brand} is ${an(subject)}: strategists, writers and engineers who take a launch from positioning to the page it lives on.`,
         cta: "Start a project",
         cta2: "See the work",
         ctaTo: "contact",
@@ -309,7 +317,7 @@ function copyFor(id: Archetype, brand: string, subject: string): Copy {
       return {
         ...shared,
         headline: `${brand} puts you a short walk from the water`,
-        sub: `${brand} runs ${subject} stays with a real kitchen, a late checkout, and someone who answers the phone.`,
+        sub: `${brand} is ${an(subject)}, with a real kitchen, a late checkout, and someone who answers the phone.`,
         cta: "Check dates",
         cta2: "See the rooms",
         ctaTo: "contact",
@@ -335,7 +343,7 @@ function copyFor(id: Archetype, brand: string, subject: string): Copy {
       return {
         ...shared,
         headline: `${brand} trains small groups, on a plan that changes monthly`,
-        sub: `${brand} is a ${subject} with coached sessions of eight, a written programme, and a coach who knows your name by week two.`,
+        sub: `${brand} is ${an(subject)} with coached sessions of eight, a written programme, and a coach who knows your name by week two.`,
         cta: "Book a first class",
         cta2: "See the timetable",
         ctaTo: "contact",
@@ -366,7 +374,7 @@ function copyFor(id: Archetype, brand: string, subject: string): Copy {
       return {
         ...shared,
         headline: `${brand} does one job, and does it without a manual`,
-        sub: `${brand} is a ${subject} that opens straight into the work: no setup wizard, no seat maths, no migration project.`,
+        sub: `${brand} is ${an(subject)} that opens straight into the work: no setup wizard, no seat maths, no migration project.`,
         cta: "Start free",
         cta2: "See it work",
         ctaTo: "pricing",
@@ -736,7 +744,7 @@ export function composeSite(input: SiteInput): { ast: ForgeNode; report: SiteRep
   const archetype = classify(input);
   const seed = `${input.name} ${input.description ?? ""}`;
   const brand = brandName(archetype, input.name);
-  const subject = input.description?.trim() || `${archetype} project`;
+  const subject = bareSubject(input.description?.trim() || `${archetype} project`);
   const d = designFor(seed);
   // The archetype's own section headings belong to the base copy; without them every section falls back
   // to its generic heading ("Selected work" on a restaurant page).
@@ -783,6 +791,15 @@ export function composeSite(input: SiteInput): { ast: ForgeNode; report: SiteRep
     style: { display: "flex", flexDirection: "column", alignItems: "stretch", width: "100%", minHeight: "100%", background: d.bg, color: d.text, fontFamily: d.body },
     children,
   };
+
+  const tidy = (n: ForgeNode) => {
+    for (const k of ["text", "alt"] as const) {
+      const v = n.props[k];
+      if (typeof v === "string") n.props[k] = collapseRepeats(v);
+    }
+    n.children.forEach(tidy);
+  };
+  tidy(ast);
 
   let h1 = 0;
   let images = 0;
