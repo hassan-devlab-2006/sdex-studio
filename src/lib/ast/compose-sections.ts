@@ -165,7 +165,16 @@ const HEADS: Record<Archetype, Record<string, string>> = {
 const an = (s: string): string => `${/^[aeiou]/i.test(s) ? "an" : "a"} ${s}`;
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 /** A description that already opens with an article gives it up, so the template's own article is the only one. */
-const bareSubject = (s: string): string => s.replace(/^(a|an|the)\s+/i, "").trim();
+const bareSubject = (s: string, archetype?: Archetype): string => {
+  let out = s.trim().replace(/^(a|an|the)\s+/i, "");
+  // A description often names the artefact ("portfolio of a designer", "documentation for an API",
+  // "website for a bakery"). The copy already knows what kind of page it is, so the subject is the thing
+  // the page is about: the designer, the API, the bakery.
+  out = out.replace(/^(?:personal\s+|online\s+)?(?:website|web\s?site|site|landing\s+page|homepage|web\s+page)\s+(?:for|of)\s+/i, "");
+  if (archetype === "portfolio") out = out.replace(/^(?:online\s+|personal\s+)?(?:portfolio|work)(?:\s+(?:site|website))?\s+(?:of|for)\s+/i, "");
+  if (archetype === "docs") out = out.replace(/^(?:(?:developer|api|product|technical)\s+)?(?:documentation|docs|reference|guide|handbook)(?:\s+(?:site|website))?\s+(?:of|for)\s+/i, "");
+  return out.replace(/^(a|an|the)\s+/i, "").trim();
+};
 /** The same word twice in a row ("is a a", "the the") is never intended: collapse it in every string. */
 export const collapseRepeats = (s: string): string => s.replace(/\b([A-Za-z']+)(\s+\1\b)+/gi, "$1");
 
@@ -206,7 +215,7 @@ function copyFor(id: Archetype, brand: string, subject: string): Copy {
       return {
         ...shared,
         headline: `${brand} designs identities that hold up at any size`,
-        sub: `Selected projects from ${brand}, ${an(subject)}: brand systems, editorial layouts, and the odd piece of packaging.`,
+        sub: `${brand} is ${an(subject)}. Selected projects: brand systems, editorial layouts, and the odd piece of packaging.`,
         cta: "See the work",
         cta2: "Read the case study",
         ctaTo: "work",
@@ -596,6 +605,11 @@ const PAGE_COPY: Record<Archetype, Record<string, PageOverride>> = {
       sub: "A webhook delivery API in one request: an event in, a signed delivery out, and a log that says what happened to it.",
       body: "One POST, one signature, one delivery. Everything below is the same call, seen from three angles.",
       heads: { code: "The whole call", endpoints: "What you can call", faq: "Before you start" },
+      items: [
+        { title: "POST /v1/events", body: "Accept an event and queue it for delivery. Idempotent on the id you send.", meta: "Writes an event" },
+        { title: "GET /v1/deliveries/:id", body: "The status of one delivery: attempts, response codes and the last body returned.", meta: "Reads one delivery" },
+        { title: "POST /v1/deliveries/:id/replay", body: "Send the same payload again, to the same endpoint, with a fresh signature.", meta: "Replays a delivery" },
+      ],
     },
     quickstart: {
       title: "Quickstart",
@@ -744,7 +758,7 @@ export function composeSite(input: SiteInput): { ast: ForgeNode; report: SiteRep
   const archetype = classify(input);
   const seed = `${input.name} ${input.description ?? ""}`;
   const brand = brandName(archetype, input.name);
-  const subject = bareSubject(input.description?.trim() || `${archetype} project`);
+  const subject = bareSubject(input.description?.trim() || `${archetype} project`, archetype);
   const d = designFor(seed);
   // The archetype's own section headings belong to the base copy; without them every section falls back
   // to its generic heading ("Selected work" on a restaurant page).

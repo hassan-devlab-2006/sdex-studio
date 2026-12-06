@@ -131,6 +131,27 @@ const button = (label: string, d: Design, kind: "solid" | "ghost" = "solid") =>
     [t(label, { fontFamily: d.body, fontSize: "15px", fontWeight: "600", color: kind === "solid" ? d.accentText : d.text })],
   );
 
+/** Buttons for a band that is filled with the accent colour: the accent itself cannot be the button fill there. */
+const bandButton = (label: string, d: Design, kind: "solid" | "ghost" = "solid") =>
+  el(
+    "Box",
+    "Button",
+    {
+      display: "flex",
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "14px 22px",
+      borderRadius: `${d.radius}px`,
+      background: kind === "solid" ? d.accentText : "transparent",
+      borderColor: d.accentText,
+      borderWidth: "1px",
+      borderStyle: "solid",
+    },
+    {},
+    [t(label, { fontFamily: d.body, fontSize: "15px", fontWeight: "600", color: kind === "solid" ? d.accent : d.accentText })],
+  );
+
 const picture = (src: string, d: Design, height: string, width = "100%") =>
   el("Image", "Image", { width, height, objectFit: "cover", objectPosition: "center top", borderRadius: `${d.radius}px`, background: d.alt, overflow: "hidden" }, { src, alt: "" });
 
@@ -410,8 +431,8 @@ export const SECTIONS = {
       d,
       [
         wrap(d, [
-          col(d, [heading(copy.heads?.cta ?? copy.headline, d, "40px", "h2"), t(copy.heads?.ctaSub ?? copy.sub, { fontFamily: d.body, fontSize: "17px", lineHeight: "1.6", color: d.accentText, opacity: "0.9" })], "640px", "16px", "CTA copy"),
-          row(d, [go(button(copy.cta, d), copy.ctaTo), go(button(copy.cta2, d, "ghost"), copy.cta2To)], "12px", "Actions"),
+          col(d, [(() => { const h = heading(copy.heads?.cta ?? copy.headline, d, "40px", "h2"); h.style = { ...h.style, color: d.accentText }; return h; })(), t(copy.heads?.ctaSub ?? copy.sub, { fontFamily: d.body, fontSize: "17px", lineHeight: "1.6", color: d.accentText, opacity: "0.9" })], "640px", "16px", "CTA copy"),
+          row(d, [go(bandButton(copy.cta, d), copy.ctaTo), go(bandButton(copy.cta2, d, "ghost"), copy.cta2To)], "12px", "Actions"),
         ], "24px"),
       ],
       d.accent,

@@ -1,6 +1,6 @@
 import pptr from "puppeteer-core";
 const MODE = process.argv[2] ?? "local";
-const LIVE = { restaurant: "https://sdex-studio.vercel.app/s/p_RbQjXanEl7gH?t=sdx_sh_9fDqTIxK7bwUshLIEZXtfL8ltjprp4fz", portfolio: "https://sdex-studio.vercel.app/s/p_ky1fmgS487eY?t=sdx_sh_XfuRobbuxM9KwPDhjhimO4KxbHhxDeYV", docs: "https://sdex-studio.vercel.app/s/p_P6HCF56uQf6S?t=sdx_sh_XELt0HGwulBKjs1d0WMEDtkqc8ljCVwa" };
+const LIVE = { restaurant: "https://sdex-studio.vercel.app/s/p_KCwQQ8mtdndq?t=sdx_sh_xI21r2xk6OF9bx6qnNNGQeg8wkeLTAjs", portfolio: "https://sdex-studio.vercel.app/s/p_0HZNzyT2R1bJ?t=sdx_sh_VCRMbLOW3BHcTDKt2y2MxfFgiBrUpSzW", docs: "https://sdex-studio.vercel.app/s/p_CoyiBgV2Pgou?t=sdx_sh_oL4m04Bqgk6yrHfTruEWnQTDsA13hFU5" };
 const base = (s, pg) => MODE === "live" ? `${LIVE[s]}&screen=${pg}` : `http://localhost:8899/gen/${s}-${pg}.html`;
 const SITES = { restaurant: "home", portfolio: "home", docs: "home" };
 const b = await pptr.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
