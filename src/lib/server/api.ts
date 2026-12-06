@@ -227,7 +227,12 @@ export function applyPlatform(p: ApiProject, raw: unknown): Result {
   // styles carry hexes the theme does not know, so set_theme reported success and repainted nothing.
   const pal = PALETTES[String((built.props as Record<string, unknown>).kitPalette ?? "")];
   if (res.ok && pal) {
-    const accent = /^#[0-9a-fA-F]{6}$/.test(params.accent ?? "") ? params.accent! : pal.accent;
+    // The accent the page actually paints, not the one that was asked for: a donor template can keep
+    // its own accent hex, and then a theme token holding the requested colour matches nothing and
+    // set_theme repaints nothing. Take the first colour in the tree that is not a palette structure.
+    const structural = new Set([pal.bg, pal.surface, pal.alt, pal.border, pal.text, pal.soft, pal.muted, "#FFFFFF", "#0A0A0C", "#000000"].map((c) => c.toUpperCase()));
+    const painted = collectColors(built, 24).map((c) => c.toUpperCase()).find((c) => !structural.has(c));
+    const accent = painted ?? (/^#[0-9a-fA-F]{6}$/.test(params.accent ?? "") ? params.accent!.toUpperCase() : pal.accent);
     writeProject(p.id, (x) => {
       const prev = { ...DEFAULT_THEME, ...(x.theme ?? {}) } as ForgeTheme;
       x.theme = { canvas: pal.bg, surface: pal.surface, surfaceAlt: pal.alt, border: pal.border, text: pal.text, muted: pal.muted, accent, accentText: pal.mode === "dark" ? "#0a0a0d" : "#ffffff", font: prev.font, radius: prev.radius } as unknown as Record<string, string>;
