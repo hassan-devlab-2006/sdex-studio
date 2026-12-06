@@ -695,7 +695,7 @@ export async function POST(req: Request) {
       if (!url) return rpc(msg.id, text("url required: a repository clone URL", true));
       const r = await importRepo(url, typeof a.branch === "string" && a.branch ? a.branch : undefined);
       if (!r.ok) return rpc(msg.id, text({ imported: false, failure: r.failure, message: r.message, retryable: r.retryable }, true));
-      return rpc(msg.id, text({ imported: true, name: r.name, dir: r.dir, fileCount: r.files.length, files: r.files.slice(0, 200), framework: r.framework, packageManager: r.packageManager, devCommand: r.devCommand, truncated: r.truncated, how: "Read a file with import_read {dir, file}. This is the editor's Import dialog for a repository: the files land in this server, and nothing is written into a project until you build it." }));
+      return rpc(msg.id, text({ imported: true, name: r.name, dir: r.dir, fileCount: r.files.length, files: r.files.slice(0, 200), framework: r.framework, packageManager: r.packageManager, devCommand: r.devCommand, truncated: r.truncated, durable: r.durable ?? false, durableFiles: r.durableFiles ?? 0, how: "Read a file with import_read {dir, file}. This is the editor's Import dialog for a repository: the files land in this server, and nothing is written into a project until you build it." }));
     }
     case "import_read": {
       const body = await readImportedFileById(String(a.dir ?? ""), String(a.file ?? ""));

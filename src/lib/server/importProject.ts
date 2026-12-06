@@ -7,6 +7,7 @@ import { frameworks } from "@vercel/frameworks";
 import { classifyCloneFailure, looksLikeProject, packageManagerFor, type ImportFailure, type ImportSource } from "@/lib/import/state";
 import { detectFramework, type PackageFacts } from "@/lib/import/framework";
 import { dataRoot } from "./dataDir";
+import { get, put } from "./storage";
 
 /**
  * Bringing a project in from outside the editor.
@@ -37,6 +38,9 @@ export type ImportResult =
       framework: string | null;
       devCommand: string | null;
       truncated: boolean;
+      /** True when the readable text of the clone was saved to durable storage and survives a cold start. */
+      durable?: boolean;
+      durableFiles?: number;
     }
   | { ok: false; failure: ImportFailure; message: string; retryable: boolean };
 
@@ -118,6 +122,65 @@ export async function importFolder(dir: string): Promise<ImportResult> {
   };
 }
 
+/* ------------------------ durability: a clone must outlive the instance that made it ------------------------ */
+
+const BUNDLE_MAX_BYTES = 24 * 1024 * 1024;
+const FILE_MAX_BYTES = 400_000; // the same ceiling import_read applies to a single file
+const IMPORT_ID = /^imp_[a-z0-9]+$/;
+const bundleKey = (id: string) => `imports/${id}/bundle.json`;
+
+/**
+ * Copy the readable text of a clone into durable storage. On Vercel the clone itself lives in /tmp, which a
+ * cold start empties, so a later import_read on another instance would find nothing. Binary files, files over
+ * the read ceiling and anything past the bundle budget are left out; the returned count says how many files
+ * were kept so the caller can say what is and is not durable.
+ */
+export async function persistImport(id: string, dir: string, files: string[]): Promise<{ ok: boolean; kept: number; skipped: number }> {
+  if (!IMPORT_ID.test(id)) return { ok: false, kept: 0, skipped: files.length };
+  const bundle: Record<string, string> = {};
+  let bytes = 0;
+  let skipped = 0;
+  for (const rel of files) {
+    try {
+      const abs = path.join(dir, rel);
+      const stat = await fs.stat(abs);
+      if (!stat.isFile() || stat.size > FILE_MAX_BYTES || bytes + stat.size > BUNDLE_MAX_BYTES) { skipped += 1; continue; }
+      const buf = await fs.readFile(abs);
+      if (buf.subarray(0, 8000).includes(0)) { skipped += 1; continue; }
+      bundle[rel] = buf.toString("utf8");
+      bytes += stat.size;
+    } catch {
+      skipped += 1;
+    }
+  }
+  try {
+    await put(bundleKey(id), JSON.stringify({ id, savedAt: new Date().toISOString(), files: bundle }), { access: "private", allowOverwrite: true, addRandomSuffix: false, contentType: "application/json" });
+    return { ok: true, kept: Object.keys(bundle).length, skipped };
+  } catch {
+    return { ok: false, kept: 0, skipped: files.length };
+  }
+}
+
+/** Put a persisted clone back on this instance's disk. Returns false when no durable copy exists. */
+export async function rehydrateImport(id: string, dir: string): Promise<boolean> {
+  if (!IMPORT_ID.test(id)) return false;
+  try {
+    const r = await get(bundleKey(id), { access: "private", useCache: false });
+    if (!r || r.statusCode !== 200 || !r.stream) return false;
+    const body = JSON.parse(await new Response(r.stream).text()) as { files?: Record<string, string> };
+    const root = path.resolve(dir);
+    for (const [rel, text] of Object.entries(body.files ?? {})) {
+      const abs = path.resolve(root, rel);
+      if (!abs.startsWith(root + path.sep)) continue; // a stored path can never write outside the clone
+      await fs.mkdir(path.dirname(abs), { recursive: true });
+      await fs.writeFile(abs, text);
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** A repository: clone into our own store, journalled first so an interrupted clone is removable. */
 export async function importRepo(url: string, branch?: string, owner = process.pid.toString()): Promise<ImportResult> {
   if (!/^(https?:\/\/|git@)/.test(url)) {
@@ -160,6 +223,7 @@ export async function importRepo(url: string, branch?: string, owner = process.p
     return { ok: false, failure: "not-a-project", message: "The repository has no package.json or index file at its root.", retryable: false };
   }
   const found = detectFramework(files, await readPackage(target));
+  const saved = await persistImport(id, target, files);
   await writeJournal((await readJournal()).map((r) => (r.id === id ? { ...r, phase: "done" } : r)));
   const name = url.replace(/\.git$/, "").split("/").filter(Boolean).pop() ?? "Imported project";
   return {
@@ -172,6 +236,8 @@ export async function importRepo(url: string, branch?: string, owner = process.p
     framework: found.name,
     devCommand: found.devCommand,
     truncated: files.length >= MAX_FILES,
+    durable: saved.ok,
+    durableFiles: saved.kept,
   };
 }
 
@@ -182,6 +248,13 @@ export async function readImportedFileById(dir: string, file: string): Promise<s
   const root = path.resolve(IMPORTS);
   const resolved = path.resolve(dir);
   if (!resolved.startsWith(root + path.sep)) return null;
+  const first = await readImportedFile(resolved, file);
+  if (first !== null) return first;
+  // Not on this instance's disk: it may be a clone another instance made, or one a cold start emptied.
+  const id = path.relative(root, resolved).split(path.sep)[0];
+  const exists = await fs.stat(path.join(root, id)).then(() => true, () => false);
+  if (exists && !(await fs.readdir(path.join(root, id)).then((e) => e.length === 0, () => true))) return null; // clone is here, the file just is not readable
+  if (!(await rehydrateImport(id, path.join(root, id)))) return null;
   return readImportedFile(resolved, file);
 }
 
