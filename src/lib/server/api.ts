@@ -221,7 +221,19 @@ export function applyPlatform(p: ApiProject, raw: unknown): Result {
     testimonials: list(a.testimonials, (x) => (str(x.name, 30) && str(x.role, 30) && str(x.quote, 140) ? { name: str(x.name, 30)!, role: str(x.role, 30)!, quote: str(x.quote, 140)! } : null), 3),
     plans: list(a.plans, (x) => (str(x.name, 20) && str(x.price, 12) ? { name: str(x.name, 20)!, price: str(x.price, 12)!, per: str(x.per, 30), features: Array.isArray(x.features) ? x.features.slice(0, 3).map((f) => String(f).slice(0, 40)) : [] } : null), 3),
   };
-  return replaceAst(p, buildPlatform(params));
+  const built = buildPlatform(params);
+  const res = replaceAst(p, built);
+  // Record the palette the platform was built with as the project's theme. Without this the built
+  // styles carry hexes the theme does not know, so set_theme reported success and repainted nothing.
+  const pal = PALETTES[String((built.props as Record<string, unknown>).kitPalette ?? "")];
+  if (res.ok && pal) {
+    const accent = /^#[0-9a-fA-F]{6}$/.test(params.accent ?? "") ? params.accent! : pal.accent;
+    writeProject(p.id, (x) => {
+      const prev = { ...DEFAULT_THEME, ...(x.theme ?? {}) } as ForgeTheme;
+      x.theme = { canvas: pal.bg, surface: pal.surface, surfaceAlt: pal.alt, border: pal.border, text: pal.text, muted: pal.muted, accent, accentText: pal.mode === "dark" ? "#0a0a0d" : "#ffffff", font: prev.font, radius: prev.radius } as unknown as Record<string, string>;
+    });
+  }
+  return res;
 }
 
 import { moveNode, cloneWithNewIds, recolorAll, replaceTextAll, moveSibling, findParent, collectColors, buildChartBars, buildTableChildren, shadeHex, hexA, gradientCss } from "@/lib/ast/ops";
@@ -718,12 +730,17 @@ export async function runOp(p: ApiProject, op: string, raw: Record<string, unkno
     }
     case "list_characters": {
       const q = s("query").toLowerCase();
-      const hit = (x: string) => !q || x.toLowerCase().includes(q);
+      const any = (x: string) => !q || x.toLowerCase().includes(q);
+      // A word the list has no name for ("cat") used to answer with three empty arrays and no way
+      // forward. Fall back to the whole list and say so, so add_character is always reachable.
+      const matched = !q || CHARS2D.some((c) => any(c.name) || any(c.group)) || PACKS.some((x) => any(x.name) || any(x.family)) || PLUSH.some((x) => any(x.name));
+      const hit = matched ? any : (_x: string) => true;
       return { ok: true, data: {
         characters: CHARS2D.filter((c) => hit(c.name) || hit(c.group)).map((c) => ({ id: c.id, name: c.name, group: c.group, credit: c.credit, animated: c.animated })),
         packs: PACKS.filter((x) => hit(x.name) || hit(x.family) || hit(x.kind)).map((x) => ({ id: x.id, name: x.name, kind: x.kind, family: x.family })),
         plush: PLUSH.filter((x) => hit(x.name)).map((x) => ({ id: x.id, name: x.name })),
         how: "add_character {id} places one. ids come from this list.",
+        ...(matched ? {} : { note: `nothing matched "${q}": this is the whole list` }),
       } };
     }
     case "add_character": {

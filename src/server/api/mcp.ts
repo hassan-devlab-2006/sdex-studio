@@ -534,8 +534,11 @@ export async function POST(req: Request) {
     if (!t) return rpc(msg.id, text("projectId required and must be a project in this account. Call list_projects.", true));
     if (t.trashedAt) return rpc(msg.id, text("this project is in the trash: restore_project first", true));
     p = t;
-  } else if (!isWs && ACCOUNT_NAMES.includes(tool) && !(a.projectId && a.projectKey)) {
-    // Account tools run on the connection itself when no other project is named.
+  } else if (!isWs && ACCOUNT_NAMES.includes(tool)) {
+    // Account tools always run on the connection itself: the target project is resolved below against
+    // the account, so the account's own key can trash, restore, duplicate or share any project in it.
+    // Authorizing the target with the connection's key is what used to reject a project the agent
+    // could already see in list_projects.
     p = sessionP;
   } else if (!isWs && a.projectId && a.projectKey) {
     // A project made with create_project can be driven by passing its projectId and projectKey on any tool call.
