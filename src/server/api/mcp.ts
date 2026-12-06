@@ -43,7 +43,7 @@ import { claimTask, createTask, getTask, listTasks, ownedBy, sameKey, saveTask, 
 import { getMachine, hydrateMachine } from "@/lib/server/machine";
 import { runOp, viewOutline } from "@/lib/server/api";
 import { readClaim, readSession, writeSession, withVersion, newVersionId } from "@/lib/server/sessions";
-import { importRepo, readImportedFileById } from "@/lib/server/importProject";
+import { importRepo, readImportedFileById, readImportedFileFrom } from "@/lib/server/importProject";
 import { parseTemplateFile } from "@/lib/ast/templates/from-file";
 (TOOLS as unknown[]).push(...opTools());
 const TARGET = { projectId: { type: "string", description: "Optional. Id of a project made with create_project. Use with projectKey to work on it instead of the connected project." }, projectKey: { type: "string", description: "Optional. Key returned by create_project." } };
@@ -698,9 +698,9 @@ export async function POST(req: Request) {
       return rpc(msg.id, text({ imported: true, name: r.name, dir: r.dir, fileCount: r.files.length, files: r.files.slice(0, 200), framework: r.framework, packageManager: r.packageManager, devCommand: r.devCommand, truncated: r.truncated, durable: r.durable ?? false, durableFiles: r.durableFiles ?? 0, how: "Read a file with import_read {dir, file}. This is the editor's Import dialog for a repository: the files land in this server, and nothing is written into a project until you build it." }));
     }
     case "import_read": {
-      const body = await readImportedFileById(String(a.dir ?? ""), String(a.file ?? ""));
-      if (body === null) return rpc(msg.id, text("that file is not readable: pass the dir import_repo returned and a path from its file list, and keep it under 400 KB", true));
-      return rpc(msg.id, text({ dir: String(a.dir), file: String(a.file), bytes: Buffer.byteLength(body), text: body }));
+      const read = await readImportedFileFrom(String(a.dir ?? ""), String(a.file ?? ""));
+      if (read === null) return rpc(msg.id, text("that file is not readable: pass the dir import_repo returned and a path from its file list, and keep it under 400 KB", true));
+      return rpc(msg.id, text({ dir: String(a.dir), file: String(a.file), bytes: Buffer.byteLength(read.text), from: read.from, text: read.text }));
     }
     case "import_template": {
       const raw = String(a.data ?? "").trim();

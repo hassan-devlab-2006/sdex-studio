@@ -244,18 +244,27 @@ export async function importRepo(url: string, branch?: string, owner = process.p
 /** Read one file of an imported project, so the code view has something real to show. */
 /** Read a file from an import this server made. Refuses a dir outside the imports root, so the
  *  same read cannot be pointed at an arbitrary path on the machine. */
-export async function readImportedFileById(dir: string, file: string): Promise<string | null> {
+export type ImportedRead = { text: string; from: "disk" | "blob" };
+
+/** The same read, saying where the bytes came from, so a caller can tell a local clone from a rehydrated one. */
+export async function readImportedFileFrom(dir: string, file: string): Promise<ImportedRead | null> {
   const root = path.resolve(IMPORTS);
   const resolved = path.resolve(dir);
   if (!resolved.startsWith(root + path.sep)) return null;
   const first = await readImportedFile(resolved, file);
-  if (first !== null) return first;
+  if (first !== null) return { text: first, from: "disk" };
   // Not on this instance's disk: it may be a clone another instance made, or one a cold start emptied.
   const id = path.relative(root, resolved).split(path.sep)[0];
   const exists = await fs.stat(path.join(root, id)).then(() => true, () => false);
   if (exists && !(await fs.readdir(path.join(root, id)).then((e) => e.length === 0, () => true))) return null; // clone is here, the file just is not readable
   if (!(await rehydrateImport(id, path.join(root, id)))) return null;
-  return readImportedFile(resolved, file);
+  const text = await readImportedFile(resolved, file);
+  return text === null ? null : { text, from: "blob" };
+}
+
+export async function readImportedFileById(dir: string, file: string): Promise<string | null> {
+  const read = await readImportedFileFrom(dir, file);
+  return read?.text ?? null;
 }
 
 export async function readImportedFile(dir: string, file: string): Promise<string | null> {
