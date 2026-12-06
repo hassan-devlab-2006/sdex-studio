@@ -106,10 +106,10 @@ const PHOTOS: Record<Archetype, { src: string; caption: string }[]> = {
   portfolio: [
     { src: "/brandimg/pentagram/01-seeing-red-overdrawn-antalya.webp", caption: "Exhibition wall, two visitors reading the panels" },
     { src: "/brandimg/ogilvy/01-quarter-half.webp", caption: "Editorial spread, two columns and a full-bleed image" },
-    { src: "/brandimg/ogilvy/04-caution-hot-collab.webp", caption: "Campaign poster, one object on a red field" },
+    { src: "/brandimg/ogilvy/04-caution-hot-collab.webp", caption: "Campaign still life, a single chilli on white" },
     { src: "/brandimg/criterion/barry-lyndon.webp", caption: "Film still, candlelight and a wide frame" },
-    { src: "/brandimg/criterion/lost-highway.webp", caption: "Film still, a hallway in low light" },
-    { src: "/brandimg/criterion/trainspotting.webp", caption: "Film still, two figures on a street" },
+    { src: "/brandimg/criterion/lost-highway.webp", caption: "Film still, a face in close-up" },
+    { src: "/brandimg/criterion/trainspotting.webp", caption: "Film still, a figure on a stairwell" },
   ],
   shop: [
     { src: "/brandimg/boohoo/dre01-v-neck-satin-maxi-slip-dress.webp", caption: "Satin slip dress, bias cut, in ochre" },
