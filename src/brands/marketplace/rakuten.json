@@ -55,7 +55,7 @@
             ]
           ],
           "url": "https://item.rakuten.co.jp/edifier-2022/w820nbplus/",
-          "image": "/brandimg/rakuten/ヘッド01-edifier-w820nb-plus-gen2.jpg"
+          "image": "/brandimg/rakuten/ヘッド01-edifier-w820nb-plus-gen2.webp"
         },
         {
           "name": "Anker Soundcore Q30i ワイヤレスヘッドホン",
@@ -69,7 +69,7 @@
             ]
           ],
           "url": "https://item.rakuten.co.jp/anker/a3028n/",
-          "image": "/brandimg/rakuten/ヘッド02-anker-soundcore-q30i.jpg"
+          "image": "/brandimg/rakuten/ヘッド02-anker-soundcore-q30i.webp"
         },
         {
           "name": "ワイヤレスヘッドホン Bluetooth 5.4 折りたたみ マイク付き",
@@ -83,7 +83,7 @@
             ]
           ],
           "url": "https://item.rakuten.co.jp/yanhaitech/1zf80089-a/",
-          "image": "/brandimg/rakuten/ヘッド03-bluetooth-5-4.jpg"
+          "image": "/brandimg/rakuten/ヘッド03-bluetooth-5-4.webp"
         },
         {
           "name": "OneOdio Pro 10 オーバーイヤー ヘッドホン",
@@ -97,7 +97,7 @@
             ]
           ],
           "url": "https://item.rakuten.co.jp/oneodio/pro10-new/",
-          "image": "/brandimg/rakuten/ヘッド04-oneodio-pro-10.jpg"
+          "image": "/brandimg/rakuten/ヘッド04-oneodio-pro-10.webp"
         }
       ],
       "icon": "headphones"
@@ -117,7 +117,7 @@
             ]
           ],
           "url": "https://item.rakuten.co.jp/elephant-sports/nb-e/",
-          "image": "/brandimg/rakuten/スニー01-w373.jpg"
+          "image": "/brandimg/rakuten/スニー01-w373.webp"
         },
         {
           "name": "ニューバランス M413 スニーカー メンズ",
@@ -131,7 +131,7 @@
             ]
           ],
           "url": "https://item.rakuten.co.jp/foot-time/nb-m413/",
-          "image": "/brandimg/rakuten/スニー02-m413.jpg"
+          "image": "/brandimg/rakuten/スニー02-m413.webp"
         },
         {
           "name": "プーマ V コート バルク ローカット スニーカー",
@@ -145,7 +145,7 @@
             ]
           ],
           "url": "https://item.rakuten.co.jp/elephant-sports/389907/",
-          "image": "/brandimg/rakuten/スニー03-v.jpg"
+          "image": "/brandimg/rakuten/スニー03-v.webp"
         },
         {
           "name": "ニューバランス CT30 スニーカー ホワイト",
@@ -159,7 +159,7 @@
             ]
           ],
           "url": "https://item.rakuten.co.jp/alpen/4021645232/",
-          "image": "/brandimg/rakuten/スニー04-ct30.jpg"
+          "image": "/brandimg/rakuten/スニー04-ct30.webp"
         }
       ],
       "icon": "tag"
@@ -173,7 +173,7 @@
           "desc": "",
           "v": true,
           "url": "https://item.rakuten.co.jp/yamada-denki/2821537017/",
-          "image": "/brandimg/rakuten/ゲーム01-switch.jpg"
+          "image": "/brandimg/rakuten/ゲーム01-switch.webp"
         },
         {
           "name": "世界のアソビ大全51 (Switch)",
@@ -181,7 +181,7 @@
           "desc": "",
           "v": true,
           "url": "https://item.rakuten.co.jp/jism/4902370545784-54-46585-n/",
-          "image": "/brandimg/rakuten/ゲーム02-51-switch.jpg"
+          "image": "/brandimg/rakuten/ゲーム02-51-switch.webp"
         },
         {
           "name": "やわらかあたま塾 いっしょにあたまのストレッチ (Switch)",
@@ -189,7 +189,7 @@
           "desc": "",
           "v": true,
           "url": "https://item.rakuten.co.jp/book/16876987/",
-          "image": "/brandimg/rakuten/ゲーム03-switch.jpg"
+          "image": "/brandimg/rakuten/ゲーム03-switch.webp"
         },
         {
           "name": "あつまれ どうぶつの森 (Switch)",
@@ -197,7 +197,7 @@
           "desc": "",
           "v": true,
           "url": "https://item.rakuten.co.jp/lcs-live/10006618/",
-          "image": "/brandimg/rakuten/ゲーム04-switch.jpg"
+          "image": "/brandimg/rakuten/ゲーム04-switch.webp"
         }
       ],
       "icon": "play"
