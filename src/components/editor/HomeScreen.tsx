@@ -18,6 +18,7 @@ import { BrandCard } from "./PhoneGate";
 import { ThemeToggle } from "./ThemeToggle";
 import { AssetBrowser } from "./AssetBrowser";
 import { catChips, TEMPLATE_CAT_LABELS, type AssetItem, type AssetKind } from "@/lib/assets/catalog";
+import { downloadTemplate } from "@/lib/codegen/download";
 
 export type StartItem =
   | { kind: "template"; name: string; node: ForgeNode }
@@ -114,7 +115,7 @@ function DesktopWindowButtons() {
   );
 }
 
-export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, initialTab, onDeleteMany, onAdopt }: { onDeleteMany?: (ids: string[]) => void; initialTab?: Kind; projects: ForgeProject[]; onOpen: (id: string) => void; onStart: (item: StartItem) => void; onGuide: () => void; onPricing: () => void; onAdopt?: (code: string) => Promise<string | null> }) {
+export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, initialTab, onDeleteMany, onAdopt, downloadMode, onDownloaded }: { onDeleteMany?: (ids: string[]) => void; initialTab?: Kind; projects: ForgeProject[]; onOpen: (id: string) => void; onStart: (item: StartItem) => void; onGuide: () => void; onPricing: () => void; onAdopt?: (code: string) => Promise<string | null>; downloadMode?: boolean; onDownloaded?: () => void }) {
   const [tab, setTab] = useState<Kind>(initialTab ?? "project");
   const [tcat, setTcat] = useState<string>("all");
   const [q, setQ] = useState("");
@@ -143,9 +144,12 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
         thumb: <Lazy h={T_H}>{() => <Frame node={p.ast} width={300} height={T_H} scale={0.3} />}</Lazy>, run: () => onOpen(p.id) });
     }
     for (const t of TEMPLATE_CATALOG) {
-      by.template.push({ key: "t" + t.id, kind: "template", title: t.name, sub: t.categoryLabel, action: "Start from this", cat: t.category as string,
+      by.template.push({ key: "t" + t.id, kind: "template", title: t.name, sub: t.categoryLabel, action: downloadMode ? "Download to this device" : "Start from this", cat: t.category as string,
         thumb: <Lazy h={T_H}>{() => <TemplateThumb id={t.id} width={300} height={T_H} scale={0.3} />}</Lazy>,
-        run: () => { void loadTemplateBuild(t.id).then((b) => { if (b) onStart({ kind: "template", name: t.name, node: b() }); }); } });
+        run: () => {
+          if (downloadMode) { void downloadTemplate(t.id).then((done) => { if (done) onDownloaded?.(); }); return; }
+          void loadTemplateBuild(t.id).then((b) => { if (b) onStart({ kind: "template", name: t.name, node: b() }); });
+        } });
     }
     for (const c of CHARS2D) {
       by.mascot.push({ key: "c" + c.id, kind: "mascot", title: c.name, sub: c.credit, action: "Use in a new project",
@@ -172,7 +176,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
         run: () => onStart({ kind: "font", name: f.label, stack: f.stack }) });
     }
     return by;
-  }, [projects, onOpen, onStart]);
+  }, [projects, onOpen, onStart, downloadMode, onDownloaded]);
 
   // The library tabs render the shared AssetBrowser, so the home feed, the library panel and the
   // canvas picker all search, filter and draw cards the same way. Projects stay out of it: they
@@ -333,6 +337,14 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, onPricing, init
           </div>
         ) : (
           <div className="flex min-h-0 flex-1 flex-col border-t border-[color:var(--line-1)]">
+            {downloadMode && (
+              <div data-testid="download-banner" className="flex flex-none items-center gap-3 border-b border-[color:var(--line-2)] bg-[var(--bg-raised)] px-4 py-2">
+                <span className="text-[length:var(--text-sm)] text-[color:var(--fg-1)]">
+                  Download mode: pick a company template and two files land on this device, the React project zip and the template&apos;s own JSON.
+                </span>
+                <button type="button" onClick={() => onDownloaded?.()} className="ml-auto flex-none rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-2 py-0.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:bg-[var(--bg-hover)]">Leave</button>
+              </div>
+            )}
             <AssetBrowser
               key={tab}
               items={assets}

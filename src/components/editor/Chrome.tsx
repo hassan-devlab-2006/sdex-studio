@@ -24,11 +24,13 @@ export function TopBar({
   onAgent,
   agentOpen,
   onImport,
+  onDownload,
   userName,
   home,
 }: {
   home?: boolean;
   onImport?: () => void;
+  onDownload?: () => void;
   userName?: string;
   onAgent?: () => void;
   agentOpen?: boolean;
@@ -49,6 +51,18 @@ export function TopBar({
       <button type="button" onClick={onHome} title="Home: all projects and templates" aria-label="Home" data-testid="title-home" className="flex h-[24px] items-center rounded-[var(--radius-sm)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-hover)]">Home</button>
       <span className="text-[color:var(--fg-4)]">/</span>
       <span className="truncate text-[length:var(--text-md)] text-[color:var(--fg-3)]" data-testid="title-project">{projectName}</span>
+      {onDownload && (
+        <Tooltip label="Save a company template to this device">
+          <button
+            type="button"
+            onClick={onDownload}
+            data-testid="download-template"
+            className="ml-1 flex h-[28px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-2 text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-2)] hover:bg-[var(--bg-hover)] hover:text-[color:var(--fg-1)]"
+          >
+            <Icon name="save" size={13} /> Download
+          </button>
+        </Tooltip>
+      )}
       {onImport && (
         <Tooltip label="Bring in a folder or a repository">
           <button
