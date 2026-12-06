@@ -173,17 +173,30 @@ export const SECTIONS = {
 
   heroCentered(ctx: Ctx): ForgeNode {
     const { d, copy, photos } = ctx;
+    // Without a photograph the hero closes on its own buttons instead of leaving a hole under the type.
+    const has = Boolean(photos[0]);
     return section(
       "Hero centered",
       d,
       [
         wrap(d, [
-          col(d, [eyebrow(copy.eyebrow, d), heading(copy.headline, d, "60px", "h1"), body(copy.sub, d, "19px")], "760px", "20px", "Hero copy"),
-          ...(photos[0] ? [picture(photos[0].src, d, "420px")] : []),
-        ], "36px"),
+          col(
+            d,
+            [
+              eyebrow(copy.eyebrow, d),
+              heading(copy.headline, d, "60px", "h1"),
+              body(copy.sub, d, "19px"),
+              ...(has ? [] : [row(d, [button(copy.cta, d), button(copy.cta2, d, "ghost")], "12px", "Actions")]),
+            ],
+            "760px",
+            "20px",
+            "Hero copy",
+          ),
+          ...(has ? [picture(photos[0].src, d, "420px")] : []),
+        ], has ? "36px" : "8px"),
       ],
       d.bg,
-      "80px",
+      has ? "80px" : "64px",
     );
   },
 

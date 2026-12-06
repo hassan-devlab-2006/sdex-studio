@@ -97,7 +97,7 @@ const IMAGE_POOL: Record<Archetype, string[]> = {
 const PHOTOS: Record<Archetype, { src: string; caption: string }[]> = {
   restaurant: [
     { src: "/brandimg/abou_el_sid/02-tehina.webp", caption: "Hummus with olive oil and paprika, bread from the oven" },
-    { src: "/brandimg/abou_el_sid/01-abou-el-sid-salad.webp", caption: "Tomato and herb salad, dressed at the pass" },
+    { src: "/brandimg/zaatar_w_zeit/001.webp", caption: "Labneh with olives, olive oil and thyme" },
     { src: "/brandimg/abou_el_sid/04-bessara.webp", caption: "Vine leaves stuffed with rice and herbs" },
     { src: "/brandimg/zaatar_w_zeit/003.webp", caption: "Shakshuka, eggs baked in tomato and pepper" },
     { src: "/brandimg/pho_cafe/01-pho-cafe-ph.webp", caption: "A bowl of broth, herbs and rice noodles" },
@@ -198,12 +198,13 @@ const BRANDS: Record<Archetype, string[]> = {
 };
 
 const brandName = (archetype: Archetype, subject: string): string => {
-  const words = subject.replace(/[^\p{L}\p{N} &'-]+/gu, " ").split(/\s+/).filter((w) => w.length > 2);
-  const pool = BRANDS[archetype];
-  if (words.length && hash(subject) % 3 === 0) {
-    const head = words[0].replace(/^./, (c) => c.toUpperCase());
-    return `${head} ${pick(subject + "tail", ["& Co", "Studio", "House", "Works"])}`;
+  // The name the project was created with is the brand. The pool is only a fallback for a name that
+  // cannot be used, because a project called Relay must come out as Relay every time.
+  const given = subject.replace(/\s+/g, " ").trim();
+  if (given && given.length <= 40 && /[\p{L}\p{N}]/u.test(given)) {
+    return given === given.toLowerCase() ? given.replace(/(^|\s)(\p{L})/gu, (_m, sp, ch) => sp + ch.toUpperCase()) : given;
   }
+  const pool = BRANDS[archetype];
   return pool[hash(subject + archetype) % pool.length];
 };
 
