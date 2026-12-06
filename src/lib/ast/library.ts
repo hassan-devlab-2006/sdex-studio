@@ -1,5 +1,5 @@
 import type { ForgeNode, Styles } from "./types";
-import { PAGE_SURFACE, contrastRatio, firstColor } from "./contrast";
+import { PAGE_SURFACE, contrastRatio, firstColor, surfaceOver } from "./contrast";
 import { uid } from "./types";
 import { ELEMENTS } from "./registry";
 import { POLISH } from "./polish";
@@ -484,7 +484,7 @@ export function pageSurface(ast: ForgeNode): string {
  * from the page that is really there, at the moment of insertion.
  */
 export function reink(node: ForgeNode, surface: string): ForgeNode {
-  const own = firstColor(node.style.background ?? node.style.backgroundColor);
+  const own = surfaceOver(node.style.background ?? node.style.backgroundColor, surface);
   const here = own ?? surface;
   const painted = node.style.color;
   const isInk = painted === undefined || painted === "inherit" || painted === DARK_INK || painted === LIGHT_INK || painted === POLISH[node.type]?.style?.color;

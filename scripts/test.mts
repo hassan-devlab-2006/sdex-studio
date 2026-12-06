@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { TEMPLATE_CATALOG } from "../src/lib/ast/templates/catalog";
 import { PRESETS, buildPreset, pageSurface, reink } from "../src/lib/ast/library";
-import { PAGE_SURFACE, contrastRatio, firstColor } from "../src/lib/ast/contrast";
+import { PAGE_SURFACE, contrastRatio, firstColor, surfaceOver } from "../src/lib/ast/contrast";
 import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
 import { sanitizeNode, validateNode, safeImageSrc } from "../src/lib/ast/validate";
 import { generateProjectFiles } from "../src/lib/codegen/react";
@@ -575,7 +575,7 @@ await t("every page section's headings can be read on the surface they sit on", 
     const walk = (n: ForgeNode, ink: string, bg: string) => {
       const own = n.style.color;
       const color = own && own !== "inherit" ? own : ink;
-      const surface = firstColor(n.style.background ?? n.style.backgroundColor);
+      const surface = surfaceOver(n.style.background ?? n.style.backgroundColor, bg);
       const background = surface ?? bg;
       if (n.type === "Heading") {
         checked += 1;
@@ -587,7 +587,7 @@ await t("every page section's headings can be read on the surface they sit on", 
       }
       n.children.forEach((c) => walk(c, color, background));
     };
-    walk(node, node.style.color ?? "#111114", firstColor(node.style.background) ?? PAGE_SURFACE);
+    walk(node, node.style.color ?? "#111114", surfaceOver(node.style.background, PAGE_SURFACE) ?? PAGE_SURFACE);
   }
   assert.ok(checked >= 10, `checked ${checked} headings`);
 });
@@ -634,6 +634,35 @@ await t("a preset dropped onto a dark page is re-inked for that page, not for an
   assert.ok(darkRatio >= 4.5, `features heading ${onDark} on a dark page is ${darkRatio.toFixed(2)}:1`);
   assert.ok(contrastRatio(onWhite!, pageSurface(whitePage)) >= 4.5, `features heading ${onWhite} on a white page`);
   assert.notEqual(onDark, onWhite, "the page decides the ink");
+});
+
+await t("the hero inherits the page's surface instead of painting a band of its own", () => {
+  // The hero used to paint its own gradient, and every word in it was chosen against that band. It is
+  // now a band of the page: if it starts painting a surface again, its words are chosen against one
+  // surface and read on another, which is how the ink bug got in twice. So: no surface of its own, and
+  // every word in it readable on the surface it is actually painted on, light page or dark page.
+  const hero = buildPreset("sec-hero")!;
+  const darkPage: ForgeNode = { id: "root", type: "Page", name: "Dark page", props: {}, style: { background: "#0a0a0d" }, children: [] };
+  const whitePage: ForgeNode = { ...darkPage, id: "root2", name: "White page", style: {} };
+  for (const [page, label] of [[darkPage, "a dark page"], [whitePage, "a white page"]] as const) {
+    const pageInk = surfaceOver(page.style.background, PAGE_SURFACE) ?? PAGE_SURFACE;
+    const own = surfaceOver(hero.style.background ?? hero.style.backgroundColor, pageInk);
+    assert.equal(own, null, `on ${label} the hero paints ${own} of its own instead of inheriting the page`);
+    let checked = 0;
+    const walk = (n: ForgeNode, inherited: string) => {
+      const surface = surfaceOver(n.style.background ?? n.style.backgroundColor, inherited) ?? inherited;
+      if (n.type === "Heading" || n.type === "Text") {
+        checked += 1;
+        const ink = firstColor(n.style.color);
+        assert.ok(ink, `${label}: hero text "${String(n.props.text ?? n.name).slice(0, 40)}" has no colour of its own`);
+        const ratio = contrastRatio(ink!, surface);
+        assert.ok(ratio >= 4.5, `${label}: hero text "${String(n.props.text ?? n.name).slice(0, 40)}" is ${ink} on ${surface}, ${ratio.toFixed(2)}:1`);
+      }
+      n.children.forEach((c) => walk(c, surface));
+    };
+    walk(reink(buildPreset("sec-hero")!, pageInk), pageInk);
+    assert.ok(checked >= 3, `${label}: the hero carries ${checked} pieces of text`);
+  }
 });
 
 const CREAM: ForgeTheme = {
