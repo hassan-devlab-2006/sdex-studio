@@ -105,6 +105,12 @@ const go = (n: ForgeNode, to?: string): ForgeNode => {
   return n;
 };
 
+const navCta = (d: Design, copy: Copy, fallback?: string): ForgeNode => {
+  const b = button(copy.cta, d, "solid");
+  b.style = { ...b.style, whiteSpace: "nowrap", flexShrink: "0" };
+  return go(b, copy.ctaTo ?? fallback);
+};
+
 const button = (label: string, d: Design, kind: "solid" | "ghost" = "solid") =>
   el(
     "Box",
@@ -163,7 +169,9 @@ export const SECTIONS = {
         // A two word wordmark must stay on one line: without this the brand column squeezes and wraps.
         t(brand, { fontFamily: d.display, fontSize: "20px", fontWeight: "600", color: d.text, letterSpacing: "-0.01em", whiteSpace: "nowrap" }, "Brand"),
         row(d, pages.map((p) => go(t(p.label, { fontFamily: d.body, fontSize: "15px", color: d.muted }, p.label), p.id)), "28px", "Links"),
-        go(button(copy.cta, d, "solid"), copy.ctaTo ?? pages[0]?.id),
+        // The nav action is one line at every width: as a flex child it was being squeezed and broke
+        // "Book a table" across two lines in the corner of every page.
+        navCta(d, copy, pages[0]?.id),
       ],
     );
   },
