@@ -290,10 +290,14 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
       // One hero to a page. A second one is the same pitch twice, which is what a four-page run
       // produced when it built Home and then added a hero to it again.
       if (preset.id.startsWith("sec-hero") && view) {
-        const screen = resolveScreen(ctx.activeProject.ast, view);
-        const page = screen ? findNode(ctx.activeProject.ast, screen) : null;
-        const hero = (page?.children ?? []).find((c) => /^hero/i.test(c.name) || /^hero/i.test(String(c.props?.view ?? "")));
-        if (hero) return { ok: false, error: `the ${view} page already has a hero. A page gets one: change the one that is there instead of adding a second.`, revision: rev };
+        // Sections are grouped by a view name, not by a page id, so the page is found by walking the
+        // tree for the view rather than by looking up a node whose id happens to match the name.
+        const hasHero = (n: ForgeNode, inside: boolean): boolean => {
+          const mine = String(n.props?.view ?? "").split("|").map((x) => x.trim()).includes(view);
+          if ((inside || mine) && /^hero/i.test(n.name)) return true;
+          return n.children.some((c) => hasHero(c, inside || mine));
+        };
+        if (hasHero(ctx.activeProject.ast, false)) return { ok: false, error: `the ${view} page already has a hero. A page gets one: change the one that is there instead of adding a second.`, revision: rev };
       }
       const node: ForgeNode = { ...built, id: uid(), props: view ? { ...built.props, view } : built.props };
       const parentId = typeof args.parent_id === "string" && args.parent_id ? args.parent_id : ctx.activeProject.ast.id;
