@@ -331,7 +331,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
               <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(46% 42% at 50% 36%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 72%)" }} />
               <div className="relative w-full max-w-[600px] text-center">
                 <h1 className="text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] text-[color:var(--fg-1)]">Nothing here yet.</h1>
-                <p className="mx-auto mt-4 max-w-[430px] text-[length:var(--text-lg)] leading-[1.65] text-[color:var(--fg-3)]">
+                <p className="mx-auto mt-4 max-w-[440px] text-[15px] leading-[1.65] text-[color:var(--fg-3)]">
                   Start from one of the <span className="text-[color:var(--fg-2)]">{PIECE_COUNT.toLocaleString()} parts</span> cut from real product interfaces, or bring in a project you already have.
                 </p>
                 <div className="mt-9 flex flex-col items-center gap-3">
@@ -398,13 +398,6 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
                     {!adoptOpen ? (
                       <button type="button" onClick={() => { setAdoptOpen(true); setAdoptErr(null); }} className="text-[length:var(--text-md)] text-[color:var(--fg-3)] underline-offset-2 hover:text-[color:var(--fg-1)] hover:underline">Paste its connection code</button>
                     ) : adoptForm()}
-                  </div>
-                )}
-                {q === "" && (
-                  <div data-testid="how-it-works" className="mt-6 grid gap-2 sm:grid-cols-3">
-                    {[["1", "Pick a design", "Open one of your projects, or start from any real-product template in Templates."], ["2", "Tap anything to change it", "Click any text, image or button in the preview to edit its words, color and font."], ["3", "Save and export", "Press Save when you like it. Export gives you the finished code."]].map(([n, t, d]) => (
-                      <div key={n} className="flex gap-3 rounded-[var(--radius-md)] bg-[var(--bg-raised)] p-3"><span className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-[var(--bg-4)] text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-2)]">{n}</span><div><div className="text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)]">{t}</div><div className="mt-0.5 text-[length:var(--text-sm)] leading-snug text-[color:var(--fg-3)]">{d}</div></div></div>
-                    ))}
                   </div>
                 )}
               </div>

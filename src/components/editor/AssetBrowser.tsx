@@ -64,7 +64,7 @@ export function AssetBrowser({
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="asset-browser">
       <div className={`flex flex-none items-center gap-2 border-b border-[color:var(--line-1)] ${gutter} py-2`}>
-        <div className="flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-2 focus-within:border-[color:var(--accent-line)]">
+        <div className={`flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-2 focus-within:border-[color:var(--accent-line)] ${variant === "page" ? "max-w-[340px]" : ""}`}>
           <Icon name="search" size={14} className="text-[color:var(--fg-3)]" />
           <input
             value={query}
