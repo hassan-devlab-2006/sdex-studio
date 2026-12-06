@@ -24,6 +24,8 @@ export type ApiProject = {
   kind?: "workspace";
   /** Soft delete: set when deleted, cleared on restore. Nothing is ever purged. */
   trashedAt?: string;
+  /** Named checkpoints the person saves in the Versions panel, or an agent saves with save_version. */
+  versions?: { id: string; name: string; at: number; ast: ForgeNode }[];
   /** Last snapshots taken before destructive edits, so they can be restored. */
   history?: Hist[];
   /** Trees an undo replaced, so redo can put them back. Cleared by any new edit. */

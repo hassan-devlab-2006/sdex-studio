@@ -176,6 +176,15 @@ export async function importRepo(url: string, branch?: string, owner = process.p
 }
 
 /** Read one file of an imported project, so the code view has something real to show. */
+/** Read a file from an import this server made. Refuses a dir outside the imports root, so the
+ *  same read cannot be pointed at an arbitrary path on the machine. */
+export async function readImportedFileById(dir: string, file: string): Promise<string | null> {
+  const root = path.resolve(IMPORTS);
+  const resolved = path.resolve(dir);
+  if (!resolved.startsWith(root + path.sep)) return null;
+  return readImportedFile(resolved, file);
+}
+
 export async function readImportedFile(dir: string, file: string): Promise<string | null> {
   const resolved = path.resolve(dir, file);
   if (!resolved.startsWith(path.resolve(dir))) return null;

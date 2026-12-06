@@ -1,6 +1,6 @@
 import { renderHtml } from "@/lib/render-html";
 import { applyPlatform } from "@/lib/server/api";
-import { listMembers, writeProject, createProject, createWorkspace, authorize, hydrate, getProject, addMember, trashProject, restoreProject, snapshot, newId, newKey, type ApiProject } from "@/lib/server/store";
+import { listMembers, writeProject, createProject, createWorkspace, authorize, hydrate, getProject, addMember, trashProject, restoreProject, snapshot, newId, newKey, hashSecret, type ApiProject } from "@/lib/server/store";
 import { accountOf, accountProjects, duplicateProject } from "@/lib/server/account";
 import { put } from "@/lib/server/storage";
 import { sniffImage, type ImageExt } from "@/lib/server/imagecheck";
@@ -41,7 +41,9 @@ import { machineTools, runMachineTool } from "@/lib/server/machineMcp";
 import { claimTask, createTask, getTask, listTasks, ownedBy, sameKey, saveTask, taskStats, type TaskStep } from "@/lib/server/tasks";
 import { getMachine, hydrateMachine } from "@/lib/server/machine";
 import { runOp, viewOutline } from "@/lib/server/api";
-import { readClaim, readSession, writeSession } from "@/lib/server/sessions";
+import { readClaim, readSession, writeSession, withVersion, newVersionId } from "@/lib/server/sessions";
+import { importRepo, readImportedFileById } from "@/lib/server/importProject";
+import { parseTemplateFile } from "@/lib/ast/templates/from-file";
 (TOOLS as unknown[]).push(...opTools());
 const TARGET = { projectId: { type: "string", description: "Optional. Id of a project made with create_project. Use with projectKey to work on it instead of the connected project." }, projectKey: { type: "string", description: "Optional. Key returned by create_project." } };
 TOOLS.forEach((t) => { if (!["describe_capabilities", "read_docs", "list_components"].includes(t.name)) (t.inputSchema as { properties: Record<string, unknown> }).properties = { ...(t.inputSchema as { properties: Record<string, unknown> }).properties, ...TARGET }; });
@@ -79,9 +81,26 @@ const ACCOUNT_TOOLS = [
   { name: "restore_project", description: "Restore a project from the trash.", inputSchema: { type: "object", properties: idProp, required: ["projectId"] } },
   { name: "duplicate_project", description: "Copy a project's whole tree into a new project in this account, the editor's Duplicate. Returns the new projectId and its key.", inputSchema: { type: "object", properties: { ...idProp, name: { type: "string", description: "Name for the copy. Defaults to '<name> copy'." } } } },
   { name: "share_project", description: "The read-only link to a project: it opens the built site with no key and no sign-in. Pass rotate:true to retire the current link and mint a new one.", inputSchema: { type: "object", properties: { ...idProp, rotate: { type: "boolean", description: "Mint a new link and retire the old one." } } } },
+  { name: "create_key", description: "Mint an agent key for a project that already exists in this account, the Agents panel's Create API key. Use it when you are acting on someone else's project and hold only the account key. The key is shown once and any earlier key for that project stops working.", inputSchema: { type: "object", properties: idProp, required: ["projectId"] } },
   { name: "upload_image", description: "Store an image and get back a URL to use as an Image node's props.src. Send data as base64 (or a data: URL) and the mimeType: image/png, image/jpeg, image/webp or image/gif, under 4 MB. This is the editor's own upload, so the file is served back from the same place.", inputSchema: { type: "object", properties: { data: { type: "string", description: "Base64 bytes, or a data: URL." }, mimeType: { type: "string", description: "image/png, image/jpeg, image/webp or image/gif." } }, required: ["data"] } },
 ];
 (TOOLS as unknown[]).push(...ACCOUNT_TOOLS);
+
+/**
+ * Bringing a project in, and the checkpoints a person names. Both are editor screens: the Import
+ * dialog (a repository URL, a .sdex template file) and the Versions panel (Save version, Restore).
+ */
+const IMPORT_TOOLS = [
+  { name: "import_repo", description: "Import a project from a repository URL, the Import dialog's repository source: it clones the repository into this server and returns the file list, the framework its own config names and the package manager it was written with. Read a file with import_read. A folder on the person's own machine is not reachable from here, and that is the one source left out.", inputSchema: { type: "object", properties: { url: { type: "string", description: "https:// or git@ clone URL." }, branch: { type: "string", description: "Branch to clone. Defaults to the repository's default branch." } }, required: ["url"] } },
+  { name: "import_read", description: "Read one file from a repository you imported with import_repo: pass the dir it returned and a path from its file list. Files over 400 KB are refused.", inputSchema: { type: "object", properties: { dir: { type: "string", description: "The dir import_repo returned." }, file: { type: "string", description: "A path from that import's file list." } }, required: ["dir", "file"] } },
+  { name: "import_template", description: "Open a .sdex template file: the JSON the gallery's Download writes, format sdex-studio/template. Send the file's own text as data. By default it becomes a new project in this account and you get its projectId and key, which is what the import dialog does; pass replace:true to put its tree into the connected project instead, with the previous tree saved first.", inputSchema: { type: "object", properties: { data: { type: "string", description: "The template file's text, or base64 of it." }, name: { type: "string", description: "Name for the new project. Defaults to the name in the file." }, replace: { type: "boolean", description: "Put the tree into the connected project instead of creating a new one." } }, required: ["data"] } },
+];
+const VERSION_TOOLS = [
+  { name: "save_version", description: "Save a named version of the project, the Versions panel's Save version. It is kept on the project, and it also lands in the person's Versions panel when their editor is connected to this project.", inputSchema: { type: "object", properties: { name: { type: "string", description: "A name for the checkpoint." } }, required: ["name"] } },
+  { name: "list_versions", description: "List the named versions of this project, newest first, with id, name, when and node count, plus any saved in the person's editor session when one is connected. These are the named checkpoints; list_revisions is the automatic history.", inputSchema: { type: "object", properties: {} } },
+  { name: "restore_version", description: "Put a named version back into the project, the Versions panel's Restore. Pass its versionId (or its name). The tree before the restore is saved, so undo puts it back.", inputSchema: { type: "object", properties: { versionId: { type: "string", description: "From list_versions." }, name: { type: "string", description: "Or the version's name." } } } },
+];
+(TOOLS as unknown[]).push(...IMPORT_TOOLS, ...VERSION_TOOLS);
 // The path from nothing to a built project, in the order an agent needs it. Clients that show a
 // shortened, paginated or truncated tool list still get the whole start-to-finish path first.
 const FIRST_TOOLS = ["describe_capabilities", "read_docs", "list_components", "list_projects", "library_index", "list_piece_kinds", "list_pieces", "list_templates", "list_template_sections", "pull_part", "create_project", "start_platform", "build_platform", "compose_page", "compose", "get_project", "render_preview", "export_code"];
@@ -536,7 +555,7 @@ export async function POST(req: Request) {
     if (!addMember(sessionP.id, np.id)) return rpc(msg.id, text("could not attach project to workspace", true));
     return rpc(msg.id, text({ projectId: np.id, rev: np.rev, previewUrl: shareUrl(origin(req), np), how: "Pass projectId on every project tool (get_project, add_node, update_node, remove_node, replace_project, rename_project, export_code). previewUrl is the read-only link to hand to the person who asked for the build." }));
   }
-  const ACCOUNT_NAMES = ["list_projects", "list_trash", "delete_project", "restore_project", "duplicate_project", "share_project", "upload_image"];
+  const ACCOUNT_NAMES = ["list_projects", "list_trash", "delete_project", "restore_project", "duplicate_project", "share_project", "upload_image", "create_key"];
   if (isWs && !DOC_TOOLS.includes(tool) && !ACCOUNT_NAMES.includes(tool)) {
     const t = await inWs(String(a.projectId ?? ""));
     if (!t) return rpc(msg.id, text("projectId required and must be a project in this account. Call list_projects.", true));
@@ -610,6 +629,14 @@ export async function POST(req: Request) {
       const cur = getProject(t.id) ?? t;
       return rpc(msg.id, text({ projectId: cur.id, url: shareUrl(origin(req), cur), rotated: a.rotate === true, note: "Read-only: it opens the built site with no key and no sign-in." }));
     }
+    if (tool === "create_key") {
+      const t = await inAccount(String(a.projectId ?? ""));
+      if (!t) return rpc(msg.id, text("projectId must be a project in this account. Call list_projects.", true));
+      const fresh = newKey("sdex_sk");
+      const w = writeProject(t.id, (q) => { q.key = hashSecret(fresh); });
+      if (!w) return rpc(msg.id, text("not found", true));
+      return rpc(msg.id, text({ projectId: t.id, projectKey: fresh, note: t.id === p.id ? "This replaces the key this call used: keep the new one, it is shown once." : "A key for that project, shown once. Any earlier key for it stops working." }));
+    }
     // upload_image: the same store the editor's upload writes to, so the URL works in the editor and in the export.
     const raw = String(a.data ?? "");
     const m = /^data:([^;]+);base64,(.*)$/s.exec(raw);
@@ -660,6 +687,97 @@ export async function POST(req: Request) {
       const wrote = await writeSession({ ...record, projects, rev: record.rev + 1, updatedAt: now });
       if (!wrote.ok) return rpc(msg.id, text(wrote.error ?? "the write was refused", true));
       return rpc(msg.id, text({ ok: true, rev: record.rev + 1, projectId: targetId ?? projects[projects.length - 1].id, nodes: countNodes(safe), note: "It lands in the person's editor within a few seconds." }));
+    }
+    case "import_repo": {
+      if (agentLimited(clientFingerprint(req))) return deny(req, msg.id, 429, "too many requests, try later");
+      const url = String(a.url ?? "").trim();
+      if (!url) return rpc(msg.id, text("url required: a repository clone URL", true));
+      const r = await importRepo(url, typeof a.branch === "string" && a.branch ? a.branch : undefined);
+      if (!r.ok) return rpc(msg.id, text({ imported: false, failure: r.failure, message: r.message, retryable: r.retryable }, true));
+      return rpc(msg.id, text({ imported: true, name: r.name, dir: r.dir, fileCount: r.files.length, files: r.files.slice(0, 200), framework: r.framework, packageManager: r.packageManager, devCommand: r.devCommand, truncated: r.truncated, how: "Read a file with import_read {dir, file}. This is the editor's Import dialog for a repository: the files land in this server, and nothing is written into a project until you build it." }));
+    }
+    case "import_read": {
+      const body = await readImportedFileById(String(a.dir ?? ""), String(a.file ?? ""));
+      if (body === null) return rpc(msg.id, text("that file is not readable: pass the dir import_repo returned and a path from its file list, and keep it under 400 KB", true));
+      return rpc(msg.id, text({ dir: String(a.dir), file: String(a.file), bytes: Buffer.byteLength(body), text: body }));
+    }
+    case "import_template": {
+      const raw = String(a.data ?? "").trim();
+      if (!raw) return rpc(msg.id, text("data required: the template file's text", true));
+      const asText = raw.startsWith("{") ? raw : Buffer.from(raw.replace(/^data:[^,]*,/, ""), "base64").toString("utf8");
+      const parsed = parseTemplateFile(asText);
+      if ("error" in parsed) return rpc(msg.id, text(parsed.error, true));
+      if (a.replace === true) {
+        snapshot(p.id);
+        const w = writeProject(p.id, (q) => { q.ast = parsed.node; });
+        if (!w) return rpc(msg.id, text("not found", true));
+        return rpc(msg.id, text({ replaced: true, projectId: w.id, rev: w.rev, nodes: countNodes(w.ast), note: "The tree before the import is saved, so undo puts it back." }));
+      }
+      if (createBlocked(req)) return rpc(msg.id, text("too many projects created, try later", true));
+      const issues = validateNode(parsed.node);
+      if (issues.length) return rpc(msg.id, text(`that template's tree is not valid here: ${issues[0].path} ${issues[0].problem}`, true));
+      const safe = sanitizeNode(withIds(parsed.node) as never);
+      if (!safe) return rpc(msg.id, text("ast rejected", true));
+      let np: ApiProject, key: string;
+      const nm = (typeof a.name === "string" && a.name.trim() ? a.name.trim() : parsed.name).slice(0, 80) || "Imported template";
+      try { ({ project: np, key } = await createProject(newId("p"), nm, safe, clientFingerprint(req))); }
+      catch (e) { return rpc(msg.id, text(`could not create the project: ${(e as Error).message}`, true)); }
+      const acctT = accountOf(p);
+      if (acctT && acctT !== np.id) addMember(acctT, np.id);
+      return rpc(msg.id, text({ projectId: np.id, projectKey: key, name: np.name, nodes: countNodes(np.ast), previewUrl: shareUrl(origin(req), np), note: "Opened as a new project in this account, like the import dialog does. Pass projectId and projectKey on later calls." }));
+    }
+    case "save_version": {
+      const nm = String(a.name ?? "").trim().slice(0, 80);
+      if (!nm) return rpc(msg.id, text("name required", true));
+      const row = { id: newVersionId(), name: nm, at: Date.now(), ast: p.ast };
+      const w = writeProject(p.id, (q) => { q.versions = [row, ...(q.versions ?? [])].slice(0, 20); });
+      if (!w) return rpc(msg.id, text("not found", true));
+      const sid = await readClaim(p.id);
+      const record = sid ? await readSession(sid) : null;
+      let inEditor = false;
+      if (record) {
+        const target = record.ui?.activeProjectId ?? record.projects[0]?.id ?? p.id;
+        const wrote = await writeSession(withVersion(record, { id: row.id, projectId: target, name: nm, at: row.at, ast: p.ast }));
+        inEditor = wrote.ok;
+      }
+      return rpc(msg.id, text({ saved: row.id, name: nm, at: row.at, nodes: countNodes(row.ast), kept: (w.versions ?? []).length, inEditor, note: inEditor ? "It is in the person's Versions panel too." : "Kept on the project. The person's Versions panel shows it once their editor is connected to this project." }));
+    }
+    case "list_versions": {
+      const want = String(a.versionId ?? "");
+      const byName = String(a.name ?? "");
+      const mine = (p.versions ?? []).map((v) => ({ id: v.id, name: v.name, at: v.at, nodes: countNodes(v.ast), where: "project" }));
+      const sid = await readClaim(p.id);
+      const record = sid ? await readSession(sid) : null;
+      const theirs = (record?.versions ?? []).filter((v) => !mine.some((m) => m.id === v.id)).map((v) => ({ id: v.id, name: v.name, at: v.at, nodes: countNodes(v.ast), where: "editor" }));
+      const all = [...mine, ...theirs].sort((x, y) => y.at - x.at);
+      const hit = want || byName ? all.filter((v) => (want ? v.id === want : v.name === byName)) : all;
+      return rpc(msg.id, text({ count: hit.length, versions: hit, editorSession: sid ?? null, note: "restore_version {versionId} puts one back. list_revisions is the automatic history; these are the named checkpoints." }));
+    }
+    case "restore_version": {
+      const want = String(a.versionId ?? "");
+      const byName = String(a.name ?? "");
+      if (!want && !byName) return rpc(msg.id, text("versionId or name required: call list_versions", true));
+      const mine = (p.versions ?? []).find((v) => (want ? v.id === want : v.name === byName));
+      let ast = mine?.ast;
+      let fromEditor = false;
+      const sid = ast ? null : await readClaim(p.id);
+      const record = sid ? await readSession(sid) : null;
+      if (!ast) {
+        const hit = (record?.versions ?? []).find((v) => (want ? v.id === want : v.name === byName));
+        if (hit) { ast = hit.ast; fromEditor = true; }
+      }
+      if (!ast) return rpc(msg.id, text("version not found: call list_versions", true));
+      snapshot(p.id);
+      const w = writeProject(p.id, (q) => { q.ast = ast as never; });
+      if (!w) return rpc(msg.id, text("not found", true));
+      let inEditor = false;
+      if (fromEditor && record) {
+        const target = record.ui?.activeProjectId ?? record.projects[0]?.id;
+        const projects = record.projects.map((pr) => (pr.id === target ? { ...pr, ast: ast as never } : pr));
+        const wrote = await writeSession({ ...record, projects, rev: record.rev + 1, updatedAt: new Date().toISOString() });
+        inEditor = wrote.ok;
+      }
+      return rpc(msg.id, text({ restored: want || byName, rev: w.rev, nodes: countNodes(w.ast), fromEditor, inEditor, note: "The tree before the restore is saved, so undo puts it back." }));
     }
     case "get_project": return rpc(msg.id, text(a.outline ? viewOutline(p) : view(p)));
     case "add_node": return pack(addNode(p, a.parentId as string | undefined, a.node, a.index as number | undefined));
