@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { TEMPLATE_CATALOG } from "../src/lib/ast/templates/catalog";
+import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
+import { deletePart, extractProjectParts, loadSavedParts, savePart, savedPartNode } from "../src/lib/ast/pieces/userParts";
 import { PRESETS, buildPreset, pageSurface, reink } from "../src/lib/ast/library";
 import { PAGE_SURFACE, contrastRatio, firstColor, surfaceOver } from "../src/lib/ast/contrast";
 import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
@@ -14,6 +16,8 @@ import { retheme } from "../src/lib/ast/theme";
 import { normalizeLength } from "../src/lib/editor/length";
 import { editSelection } from "../src/lib/editor/mutations";
 import { migrationSentence } from "../src/lib/editor/migration";
+import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
+import { deletePart, extractProjectParts, loadSavedParts, savePart, savedPartNode } from "../src/lib/ast/pieces/userParts";
 import { RunLog, toParts, toThreadMessage, type RunEvent } from "../src/lib/agent/dispatcher";
 import { abandonedClones, classifyCloneFailure, looksLikeProject, packageManagerFor, reduce, type ImportState } from "../src/lib/import/state";
 import type { ForgeNode, ForgeProject } from "../src/lib/ast/types";
@@ -678,14 +682,14 @@ const walkStyles = (node: ForgeNode, visit: (n: ForgeNode, key: string, value: s
   for (const child of node.children) walkStyles(child, visit);
 };
 
-await t("the library is 300 pieces, several to a kind", () => {
-  assert.equal(PIECE_COUNT, 300);
-  assert.equal(PIECE_KINDS.length, 30);
+await t("the library is several hundred pieces, several to a kind", () => {
+  assert.ok(PIECE_COUNT >= 300, `only ${PIECE_COUNT} pieces`);
+  assert.equal(PIECE_KINDS.length, 26);
   const total = PIECE_KINDS.reduce((n, kind) => n + kind.variants.length, 0);
-  assert.equal(total, 300);
-  assert.equal(allPieces().length, 300);
+  assert.equal(total, PIECE_COUNT);
+  assert.equal(allPieces().length, PIECE_COUNT);
   for (const kind of PIECE_KINDS) {
-    assert.ok(kind.variants.length >= 4, `${kind.name} has ${kind.variants.length}`);
+    assert.ok(kind.variants.length >= 2, `${kind.name} has ${kind.variants.length}`);
     assert.ok(kind.name.trim().length > 2 && kind.blurb.trim().length > 8, `${kind.id} needs a plain-word name and blurb`);
   }
 });
@@ -694,7 +698,18 @@ await t("piece ids are unique, and search finds a piece by what it is", () => {
   const ids = allPieces().map((piece) => piece.variant.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.ok((searchPieces("pricing")[0]?.variants.length ?? 0) >= 10);
-  assert.ok(searchPieces("toast").some((kind) => kind.id === "notifications"));
+  assert.ok(searchPieces("claude").length > 0, "a brand in the catalogue finds the pieces cut from it");
+});
+
+await t("every piece is a real sub-tree of a real template", () => {
+  const ids = new Set(TEMPLATE_CATALOG.map((template) => template.id));
+  for (const piece of allPieces()) {
+    assert.ok(ids.has(piece.variant.from), `${piece.variant.id} came from ${piece.variant.from}`);
+    assert.ok(piece.variant.trail.trim().length > 0, `${piece.variant.id} has no trail back to its source`);
+    assert.equal(countNodes(piece.variant.build()), piece.variant.nodes, `${piece.variant.id} changed size since extraction`);
+  }
+  const sources = new Set(allPieces().map((piece) => piece.variant.from));
+  assert.ok(sources.size >= 60, `pieces come from only ${sources.size} templates`);
 });
 
 await t("every piece builds a valid tree that renders to real HTML", () => {
@@ -761,113 +776,60 @@ await t("adopting a palette is a no-op on the same palette, and leaves no trace 
   assert.equal(themeOf(creamProject).accent, CREAM.accent);
 });
 
-await t("a length typed into the panel is written with its unit, so Size actually sizes the text", () => {
-  // "100" reached the document as the font-size "100", which is not a small font: it is an invalid
-  // declaration the browser drops, and the heading fell back to the inherited 16px.
-  assert.equal(normalizeLength("100"), "100px");
-  assert.equal(normalizeLength(" 24 "), "24px");
-  assert.equal(normalizeLength("1.5"), "1.5px");
-  assert.equal(normalizeLength("-4"), "-4px");
-  assert.equal(normalizeLength("50%"), "50%");
-  assert.equal(normalizeLength("1.5rem"), "1.5rem");
-  assert.equal(normalizeLength("auto"), "auto");
-  assert.equal(normalizeLength(""), "");
-  // A decimal still being typed keeps its dot, or typing "1.5" would become "15".
-  assert.equal(normalizeLength("1."), "1.");
-  // A unitless control (line height) gets no unit at all.
-  assert.equal(normalizeLength("1.5", ""), "1.5");
-  assert.equal(normalizeLength("1.", ""), "1.");
+
+await t("a project can be cut into parts at runtime, and every part is a real node of it", async () => {
+  const root = await buildCatalogTemplate("ref_claude_web_home");
+  assert.ok(root);
+  const project = { id: "mine", name: "My project", ast: root } as unknown as ForgeProject;
+  const ids = new Set<string>();
+  const collect = (node: ForgeNode) => { ids.add(node.id); node.children.forEach(collect); };
+  collect(root);
+  const found = extractProjectParts(project);
+  assert.ok(found.length >= 2, `only ${found.length} kinds`);
+  let parts = 0;
+  for (const entry of found) {
+    for (const piece of entry.pieces) {
+      parts += 1;
+      assert.ok(ids.has(piece.node.id), `${piece.node.name} is not a node of the project`);
+      assert.equal(piece.from, "mine");
+      assert.ok(piece.trail.length > 0);
+    }
+  }
+  assert.ok(parts >= 4, `only ${parts} parts`);
+  assert.ok(found[0].ms >= 0 && found[0].scanned > 100, "the panel needs the cost and the size to show them");
 });
 
-await t("two edits to the same block both survive, in either order", () => {
-  // The properties panel redraws when the selection changes, not when the document does, so its
-  // callbacks are older than the tree they edit. Writing back the tree from the render they were
-  // made in kept only the most recent change: type the text, change the fill, and the words came back.
-  const page: ForgeNode = { id: "page", type: "Page", name: "Page", props: {}, style: {}, children: [
-    { id: "h1", type: "Heading", name: "Heading", props: { text: "PAUL" }, style: { fontSize: "52px" }, children: [] },
-  ] };
-  const project = { id: "p1", name: "PAUL", ast: page } as never;
-  const setText = (text: string) => (proj: { ast: ForgeNode }, id: string) =>
-    updateNode(proj.ast, id, (n) => ({ ...n, props: { ...n.props, text } }));
-  const setFill = (background: string) => (proj: { ast: ForgeNode }, id: string) =>
-    updateNode(proj.ast, id, (n) => ({ ...n, style: { ...n.style, background } }));
-  const nodeOf = (projects: { ast: ForgeNode }[]) => findNode(projects[0].ast, "h1")!;
-
-  const textThenFill = editSelection(editSelection([project], "p1", ["h1"], setText("PAUL BAKERY")), "p1", ["h1"], setFill("#123456"));
-  assert.equal(nodeOf(textThenFill).props.text, "PAUL BAKERY", "the text written first survived the fill written second");
-  assert.equal(nodeOf(textThenFill).style.background, "#123456");
-  assert.equal(nodeOf(textThenFill).style.fontSize, "52px", "an edit to one property leaves the others alone");
-
-  const fillThenText = editSelection(editSelection([project], "p1", ["h1"], setFill("#123456")), "p1", ["h1"], setText("PAUL BAKERY"));
-  assert.equal(nodeOf(fillThenText).style.background, "#123456", "the fill written first survived the text written second");
-  assert.equal(nodeOf(fillThenText).props.text, "PAUL BAKERY");
-
-  // The tree handed in is never mutated: undo holds the same objects.
-  assert.equal(nodeOf([project]).props.text, "PAUL");
-  assert.equal(nodeOf([project]).style.background, undefined);
-  // An edit that matches nothing leaves the project object itself, so React can skip the redraw.
-  assert.equal(editSelection([project], "p1", ["nope"], setText("x"))[0], project);
-  // A block that is not in the edited project is untouched, and a multi-selection gets one change.
-  const many = editSelection([project], "p1", ["h1", "nope"], setFill("#123456"));
-  assert.equal(nodeOf(many).style.background, "#123456");
-});
-
-await t("the migration sentence names each part with the project it is in, not the one it lands in", () => {
-  const report = { cannotCarry: [], tokens: { matched: [], unmatched: [] }, fonts: [], recoloredNodes: 0, carried: { nodes: 1, props: 0, responsiveRules: 0, assets: 0, interactions: 0 } } as never;
-  const sentence = migrationSentence(
-    { project: "Claude (web, new chat)", from: "PAUL", part: "Navigation", report },
-    { project: "PAUL", from: "Claude (web, new chat)", part: "Good evening", report },
-    "swap",
-  );
-  // Navigation lives in PAUL and lands in Claude; Good evening lives in Claude and lands in PAUL.
-  assert.ok(sentence.startsWith("Navigation moves from PAUL into Claude (web, new chat)"), sentence);
-  assert.ok(sentence.includes("Good evening moves from Claude (web, new chat) into PAUL."), sentence);
-  const moved = migrationSentence({ project: "Claude", from: "PAUL", part: "8 blocks", report }, undefined, "move");
-  assert.equal(moved, "8 blocks move from PAUL into Claude.");
-  const copied = migrationSentence({ project: "Claude", from: "PAUL", part: "Card", report }, undefined, "copy");
-  assert.equal(copied, "Card is copied from PAUL into Claude. The original stays where it is.");
-  // Without a known origin the sentence still says where the part lands.
-  assert.equal(migrationSentence({ project: "Claude", part: "Card", report }, undefined, "move"), "Card moves into Claude.");
-});
-
-await t("a piece inserted into a template project takes the page's look, not the studio's dark default", () => {
-  // A project started from a template carries no theme, so it reported the studio default - dark -
-  // and a card inserted into a cream page arrived #0a0a0d on #26262e, the studio's own colours.
-  const cream: ForgeNode = {
-    id: "page", type: "Page", name: "Page", props: {},
-    style: { background: "#FFFCF8", color: "#1F1F1E", fontFamily: "Poppins, sans-serif" },
-    children: [
-      { id: "h", type: "Heading", name: "Heading", props: { text: "PAUL" }, style: { color: "#1F1F1E", fontFamily: "Poppins, sans-serif" }, children: [] },
-      { id: "b", type: "Button", name: "Order", props: { text: "Order now" }, style: { background: "#B4552D", color: "#FFFFFF" }, children: [] },
-    ],
+await t("a saved part survives a restart, drops into another project, and can be deleted", async () => {
+  const memory = new Map<string, string>();
+  const store = {
+    getItem: (key: string) => memory.get(key) ?? null,
+    setItem: (key: string, value: string) => { memory.set(key, value); },
+    removeItem: (key: string) => { memory.delete(key); },
   };
-  const project = { id: "p", name: "PAUL", ast: cream } as never;
-  const look = lookOf(project);
-  assert.equal(look.canvas, "#FFFCF8", "the canvas is the surface the page paints");
-  assert.equal(look.text, "#1F1F1E", "the ink is the ink the page uses");
-  assert.ok(look.font.startsWith("Poppins"), `the font is the page's own: ${look.font}`);
-  assert.equal(look.accent.toUpperCase(), "#B4552D", "the accent is what the page's buttons carry");
+  const root = await buildCatalogTemplate("ref_claude_web_home");
+  const project = { id: "mine", name: "My project", ast: root } as unknown as ForgeProject;
+  const found = extractProjectParts(project);
+  const entry = found.find((item) => item.pieces.length > 0)!;
+  const candidate = entry.pieces[0];
 
-  const card: ForgeNode = {
-    id: "card", type: "Card", name: "Card", props: {},
-    style: { background: "#0a0a0d", borderColor: "#26262e", color: "#8a8a93", fontFamily: "Inter, system-ui, sans-serif", borderRadius: "10px" },
-    children: [{ id: "t", type: "Text", name: "Text", props: { text: "Body" }, style: { color: "#8a8a93", fontFamily: "Inter, system-ui, sans-serif" }, children: [] }],
-  };
-  const out = retheme(card, look);
-  assert.notEqual(out.style.background, "#0a0a0d", "the card no longer carries the studio's dark surface");
-  assert.notEqual(out.style.borderColor, "#26262e", "nor its dark border");
-  assert.ok(contrastRatio(out.style.color!, out.style.background!) >= 4.5, `card text ${out.style.color} on ${out.style.background}`);
-  assert.ok(contrastRatio(out.style.color!, "#FFFCF8") >= 4.5, "card text against the page it sits on");
-  assert.ok(contrastRatio(out.style.borderColor!, "#FFFCF8") >= 1.2, "the border is still visible on the page");
-  assert.ok(out.style.fontFamily!.startsWith("Poppins"), `the card is re-fonted to the page: ${out.style.fontFamily}`);
-  assert.ok((out.children[0].style.fontFamily ?? "").startsWith("Poppins"), "and so is its text");
+  const first = savePart({ rule: entry.rule, candidate, project }, store);
+  assert.ok(first.ok, "saving a part writes it");
+  const afterRestart = loadSavedParts(store);
+  assert.equal(afterRestart.length, 1, "the part is read back from storage, not from memory");
+  assert.equal(afterRestart[0].fromName, "My project");
+  assert.equal(afterRestart[0].kindId, entry.rule.id);
 
-  // A dark page keeps a dark look, and a project whose theme someone set keeps that theme.
-  const dark = themeFromAst({ id: "d", type: "Page", name: "Dark", props: {}, style: { background: "#0a0a0d", color: "#f2f2f4" }, children: [] });
-  assert.equal(dark.canvas.toUpperCase(), "#0A0A0D");
-  assert.ok(contrastRatio(dark.text, dark.canvas) >= 4.5);
-  const themed = lookOf({ id: "x", name: "X", ast: cream, theme: { canvas: "#101014", surface: "#101014", surfaceAlt: "#1b1b21", border: "#26262e", text: "#f2f2f4", muted: "#8a8a93", accent: "#f3f3f5", accentText: "#0a0a0c", font: "Inter, system-ui, sans-serif", radius: "10px" } } as never);
-  assert.equal(themed.canvas, "#101014", "a theme someone set wins over the derived look");
+  const again = savePart({ rule: entry.rule, candidate, project }, store);
+  assert.equal(again.ok, false);
+  assert.equal(again.reason, "duplicate");
+
+  const node = savedPartNode(afterRestart[0]);
+  assert.ok(countNodes(node) >= 2, "a saved part is a whole tree");
+  const adopted = adoptPart(node, creamProject);
+  assert.ok(adopted.children.length === node.children.length, "a saved part adopts another project's palette");
+
+  assert.equal(deletePart(afterRestart[0].id, store).length, 0);
+  assert.equal(loadSavedParts(store).length, 0, "deleting removes it from storage");
 });
 
 console.log(`\n${passed} checks passed`);

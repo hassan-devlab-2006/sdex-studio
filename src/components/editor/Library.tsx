@@ -7,6 +7,7 @@ import { ELEMENTS } from "@/lib/ast/registry";
 import { ICONS } from "@/lib/ast/icons";
 import { FONTS } from "@/lib/ast/fonts";
 import { PIECE_COUNT, PIECE_KINDS, searchPieces } from "@/lib/ast/pieces/index";
+import { deletePart, extractProjectParts, loadSavedParts, savePart, savedPartNode, type SavedPart } from "@/lib/ast/pieces/userParts";
 import { templateParts } from "@/lib/ast/templates";
 import { CATALOG_CATEGORIES, TEMPLATE_CATALOG, type CatalogTemplate } from "@/lib/ast/templates/catalog";
 import { loadTemplateBuild } from "@/lib/ast/templates/loaders";
@@ -115,6 +116,7 @@ function dragPayload(node: ForgeNode) {
 
 export function Library({
   project,
+  projects,
   onInsert,
   onApplyFont,
   onClose,
@@ -126,6 +128,7 @@ export function Library({
   onPull?: (ast: ForgeNode) => void;
   initialSection?: Section;
   project: ForgeProject;
+  projects: ForgeProject[];
   onInsert: (node: ForgeNode, label: string) => void;
   onApplyFont: (stack: string, label: string) => void;
   onClose: () => void;
@@ -166,6 +169,24 @@ export function Library({
   const [packFam, setPackFam] = useState<string>("all");
   const [openKind, setOpenKind] = useState<string | null>(PIECE_KINDS[0]?.id ?? null);
   const [partQuery, setPartQuery] = useState("");
+  const [source, setSource] = useState<"templates" | "projects" | "saved">("templates");
+  const [openProjectId, setOpenProjectId] = useState<string | null>(null);
+  const [savedParts, setSavedParts] = useState<SavedPart[]>([]);
+  const [notice, setNotice] = useState<string>("");
+
+  useEffect(() => { setSavedParts(loadSavedParts()); }, []);
+
+  const openProject = useMemo(() => projects.find((entry) => entry.id === openProjectId) ?? null, [projects, openProjectId]);
+  const projectParts = useMemo(() => (openProject ? extractProjectParts(openProject) : []), [openProject]);
+  const savedByKind = useMemo(() => {
+    const groups = new Map<string, { kindName: string; parts: SavedPart[] }>();
+    for (const part of savedParts) {
+      const group = groups.get(part.kindId) ?? { kindName: part.kindName, parts: [] };
+      group.parts.push(part);
+      groups.set(part.kindId, group);
+    }
+    return [...groups.entries()];
+  }, [savedParts]);
 
   const visibleKinds = useMemo(() => searchPieces(partQuery), [partQuery]);
 
@@ -395,64 +416,175 @@ export function Library({
 
         {section === "elements" && (
           <div className="flex flex-col gap-3">
-            <p className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
-              {PIECE_COUNT} pieces in {PIECE_KINDS.length} kinds. Open a kind to see its variants, then click a piece to insert it or drag it onto the canvas.
-            </p>
-            <input
-              value={partQuery}
-              onChange={(event) => setPartQuery(event.target.value)}
-              placeholder="Search pieces"
-              className="h-[30px] w-full rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-0)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-1)] placeholder:text-[color:var(--text-muted)] focus:border-[color:var(--fg-3)] focus:outline-none"
-            />
-            <div className="flex flex-col gap-1.5">
-              {visibleKinds.map((kind) => {
-                const open = openKind === kind.id;
-                return (
-                  <div key={kind.id} className="overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)]">
-                    <button
-                      onClick={() => setOpenKind(open ? null : kind.id)}
-                      aria-expanded={open}
-                      className="flex w-full items-center gap-2 px-2.5 py-2 text-left hover:bg-[var(--bg-3)]"
-                    >
-                      <span className="text-[length:var(--text-sm)] text-[color:var(--fg-1)]">{kind.name}</span>
-                      <span className="text-[length:var(--text-xs)] text-[color:var(--text-muted)]">{kind.variants.length}</span>
-                      <span className="ml-auto text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{open ? "Hide" : "Show"}</span>
-                    </button>
-                    {open && (
-                      <div className="border-t border-[color:var(--line-1)] px-2 pb-2 pt-2">
-                        <p className="mb-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{kind.blurb}</p>
-                        <div className="grid grid-cols-2 gap-1.5">
-                          {kind.variants.map((variant) => {
-                            const node = variant.build();
-                            return (
-                              <button
-                                key={variant.id}
-                                {...dragPayload(node)}
-                                onClick={() => onInsert(node, variant.name)}
-                                className="group flex flex-col overflow-hidden rounded-[var(--radius-sm)] bg-[var(--bg-raised)] text-left hover:bg-[var(--bg-3)]"
-                              >
-                                <span className="flex w-full items-start justify-center overflow-hidden bg-[var(--bg-0)]">
-                                  <PieceThumb node={node} />
-                                </span>
-                                <span className="flex items-center justify-between px-1.5 py-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
-                                  <span className="truncate">{variant.name}</span>
-                                  <span className="opacity-0 transition group-hover:opacity-100">Add</span>
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-              {visibleKinds.length === 0 && (
-                <p className="rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-3 py-4 text-center text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
-                  No piece matches “{partQuery}”. Try a word like chat, table or pricing.
-                </p>
-              )}
+            <div className="flex gap-1.5">
+              {([["templates", "Templates"], ["projects", "Your projects"], ["saved", savedParts.length ? `Saved ${savedParts.length}` : "Saved"]] as const).map(([id, label]) => (
+                <button
+                  key={id}
+                  onClick={() => setSource(id)}
+                  className={`h-[26px] rounded-[var(--radius-sm)] px-2.5 text-[length:var(--text-xs)] ${source === id ? "bg-[var(--fg-1)] font-semibold text-[color:var(--bg-0)]" : "bg-[var(--bg-raised)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"}`}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
+
+            {source === "templates" && (
+              <>
+                <p className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
+                  {PIECE_COUNT} pieces in {PIECE_KINDS.length} kinds, each cut out of a real template. Open a kind, then click a piece to insert it or drag it onto the canvas.
+                </p>
+                <input
+                  value={partQuery}
+                  onChange={(event) => setPartQuery(event.target.value)}
+                  placeholder="Search pieces, brands or templates"
+                  className="h-[30px] w-full rounded-[var(--radius-sm)] border border-[color:var(--line-1)] bg-[var(--bg-0)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-1)] placeholder:text-[color:var(--text-muted)] focus:border-[color:var(--fg-3)] focus:outline-none"
+                />
+                <div className="flex flex-col gap-1.5">
+                  {visibleKinds.map((kind) => {
+                    const open = openKind === kind.id;
+                    return (
+                      <div key={kind.id} className="overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)]">
+                        <button onClick={() => setOpenKind(open ? null : kind.id)} aria-expanded={open} className="flex w-full items-center gap-2 px-2.5 py-2 text-left hover:bg-[var(--bg-3)]">
+                          <span className="text-[length:var(--text-sm)] text-[color:var(--fg-1)]">{kind.name}</span>
+                          <span className="text-[length:var(--text-xs)] text-[color:var(--text-muted)]">{kind.variants.length}</span>
+                          <span className="ml-auto text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{open ? "Hide" : "Show"}</span>
+                        </button>
+                        {open && (
+                          <div className="border-t border-[color:var(--line-1)] px-2 pb-2 pt-2">
+                            <p className="mb-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{kind.blurb}</p>
+                            <div className="grid grid-cols-2 gap-1.5">
+                              {kind.variants.map((variant) => {
+                                const node = variant.build();
+                                return (
+                                  <button key={variant.id} {...dragPayload(node)} onClick={() => onInsert(node, variant.name)} className="group flex flex-col overflow-hidden rounded-[var(--radius-sm)] bg-[var(--bg-raised)] text-left hover:bg-[var(--bg-3)]">
+                                    <span className="flex w-full items-start justify-center overflow-hidden bg-[var(--bg-0)]"><PieceThumb node={node} /></span>
+                                    <span className="flex items-center justify-between px-1.5 py-1 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
+                                      <span className="truncate">{variant.name}</span>
+                                      <span className="opacity-0 transition group-hover:opacity-100">Add</span>
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                  {visibleKinds.length === 0 && (
+                    <p className="rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-3 py-4 text-center text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
+                      No piece matches “{partQuery}”. Try a word like chat, table or pricing.
+                    </p>
+                  )}
+                </div>
+              </>
+            )}
+
+            {source === "projects" && (
+              <>
+                <p className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
+                  Cut parts out of your own projects, imported ones included. Nothing is uploaded: the walk runs here, in this browser.
+                </p>
+                <div className="flex flex-col gap-1">
+                  {projects.map((entry) => (
+                    <button
+                      key={entry.id}
+                      onClick={() => { setOpenProjectId(entry.id); setNotice(""); }}
+                      className={`flex items-center gap-2 rounded-[var(--radius-sm)] px-2 py-1.5 text-left text-[length:var(--text-sm)] ${openProjectId === entry.id ? "bg-[var(--bg-3)] text-[color:var(--fg-1)]" : "text-[color:var(--fg-2)] hover:bg-[var(--bg-3)]"}`}
+                    >
+                      <span className="truncate">{entry.name}</span>
+                    </button>
+                  ))}
+                </div>
+                {openProject && (
+                  <p className="text-[length:var(--text-xs)] text-[color:var(--text-muted)]">
+                    {projectParts.reduce((total, entry) => total + entry.pieces.length, 0)} parts in {projectParts.length} kinds · {projectParts[0]?.scanned ?? 0} nodes · {Math.round(projectParts[0]?.ms ?? 0)} ms
+                  </p>
+                )}
+                {notice && <p className="text-[length:var(--text-xs)] text-[color:var(--fg-2)]">{notice}</p>}
+                <div className="flex flex-col gap-1.5">
+                  {projectParts.map(({ rule, pieces }) => {
+                    const open = openKind === rule.id;
+                    return (
+                      <div key={rule.id} className="overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)]">
+                        <button onClick={() => setOpenKind(open ? null : rule.id)} aria-expanded={open} className="flex w-full items-center gap-2 px-2.5 py-2 text-left hover:bg-[var(--bg-3)]">
+                          <span className="text-[length:var(--text-sm)] text-[color:var(--fg-1)]">{rule.name}</span>
+                          <span className="text-[length:var(--text-xs)] text-[color:var(--text-muted)]">{pieces.length}</span>
+                          <span className="ml-auto text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{open ? "Hide" : "Show"}</span>
+                        </button>
+                        {open && openProject && (
+                          <div className="flex flex-col gap-1 border-t border-[color:var(--line-1)] px-2 py-2">
+                            {pieces.map((candidate) => (
+                              <div key={candidate.trail} className="flex items-center gap-1.5">
+                                <button
+                                  onClick={() => onInsert(candidate.node, candidate.node.name)}
+                                  className="flex min-w-0 flex-1 items-center gap-2 rounded-[var(--radius-sm)] px-1.5 py-1 text-left text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:bg-[var(--bg-3)]"
+                                  title={candidate.trail}
+                                >
+                                  <span className="truncate">{candidate.node.name}</span>
+                                  <span className="ml-auto flex-none text-[color:var(--text-muted)]">{candidate.nodes}</span>
+                                </button>
+                                <button
+                                  onClick={() => {
+                                    const result = savePart({ rule, candidate, project: openProject });
+                                    setSavedParts(result.parts);
+                                    setNotice(result.ok ? `Saved “${candidate.node.name}” to your parts.` : result.reason === "duplicate" ? "That part is already saved." : result.reason === "full" ? "Saved parts are full. Delete a few first." : "Saving is unavailable here.");
+                                  }}
+                                  className="flex-none rounded-[var(--radius-sm)] border border-[color:var(--line-1)] px-1.5 py-0.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
+                                >
+                                  Save
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                  {openProject && projectParts.length === 0 && (
+                    <p className="rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-3 py-4 text-center text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
+                      Nothing in “{openProject.name}” matched a kind yet. Pages with panels, tables, forms or navs give the most.
+                    </p>
+                  )}
+                </div>
+              </>
+            )}
+
+            {source === "saved" && (
+              <div className="flex flex-col gap-1.5">
+                {savedByKind.length === 0 && (
+                  <p className="rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-3 py-4 text-center text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
+                    Nothing saved yet. Open one of your projects, then Save a part to keep it here.
+                  </p>
+                )}
+                {savedByKind.map(([kindId, group]) => (
+                  <div key={kindId} className="overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)]">
+                    <p className="px-2.5 py-2 text-[length:var(--text-sm)] text-[color:var(--fg-1)]">{group.kindName} <span className="text-[length:var(--text-xs)] text-[color:var(--text-muted)]">{group.parts.length}</span></p>
+                    <div className="flex flex-col gap-1 border-t border-[color:var(--line-1)] px-2 py-2">
+                      {group.parts.map((part) => (
+                        <div key={part.id} className="flex items-center gap-1.5">
+                          <button
+                            onClick={() => onInsert(savedPartNode(part), part.name)}
+                            className="flex min-w-0 flex-1 flex-col rounded-[var(--radius-sm)] px-1.5 py-1 text-left hover:bg-[var(--bg-3)]"
+                            title={`${part.trail} · from ${part.fromName}`}
+                          >
+                            <span className="truncate text-[length:var(--text-xs)] text-[color:var(--fg-2)]">{part.name}</span>
+                            <span className="truncate text-[length:var(--text-xs)] text-[color:var(--text-muted)]">{part.fromName} · {part.nodes} nodes</span>
+                          </button>
+                          <button
+                            onClick={() => setSavedParts(deletePart(part.id))}
+                            title="Delete this saved part"
+                            className="flex-none rounded-[var(--radius-sm)] border border-[color:var(--line-1)] px-1.5 py-0.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 

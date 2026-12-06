@@ -1,73 +1,43 @@
-import { ELEMENT_GROUPS } from "../element-styles";
-import type { PieceKind } from "./primitives";
-import { chatKind } from "./chat";
-import { settingsKind, sidebarItemKind, sidebarKind } from "./panels";
-import { headersKind, searchKind, tabsKind, toolbarsKind } from "./chrome";
-import { authKind, filtersKind, formsKind } from "./forms";
-import { dashboardsKind, pricingKind, tablesKind } from "./data";
-import { emptyKind, modalsKind, notificationsKind, onboardingKind } from "./feedback";
-import { commentsKind, mediaKind, profileKind } from "./people";
+import type { ForgeNode } from "../types";
+import { GENERATED_KINDS, GENERATED_PIECES } from "./pieces.gen";
 
 /**
- * The piece library, as one browsable panel: a kind, then its siblings.
+ * The parts library, built from the real templates rather than drawn by hand.
  *
- * The nine element kinds that shipped first (buttons, cards, inputs, labels, navigation, blocks,
- * fields, feedback, overlays) are the same definitions the palette already used — they are carried
- * across here rather than rewritten, so nothing that worked stops working. Everything else is new
- * and built from the same registered element types, so every piece inserts, takes children, drags
- * and exports with no special case.
+ * Every piece is a sub-tree lifted unchanged from one of the catalogue's templates: the chat
+ * shell from the template that has a chat, the nav from the one that has that nav. `from` names
+ * the template it came from and `trail` the path inside it, so a piece can always be traced back.
+ * The trees themselves live in pieces.gen.ts, produced by scripts/build-pieces.mts.
  */
-
-const ELEMENT_BLURBS: Record<string, string> = {
-  buttons: "Solid, outline, ghost, pill and icon buttons.",
-  cards: "Flat, bordered, stat, media and pricing cards.",
-  inputs: "Text fields, search, textarea and labelled fields.",
-  badges: "Status labels, counts and dots.",
-  navigation: "Bars, breadcrumbs and nav rows.",
-  blocks: "Testimonials, stats and grouped content blocks.",
-  fields: "Checkboxes, toggles, radios, sliders and codes.",
-  feedback: "Banners, progress and loading placeholders.",
-  overlays: "Modal, menu, tooltip and drawer.",
+export type PieceVariant = {
+  id: string;
+  name: string;
+  /** Template id the piece was cut from. */
+  from: string;
+  /** Path inside that template, e.g. "Home screen / Sidebar". */
+  trail: string;
+  nodes: number;
+  build: () => ForgeNode;
 };
 
-/** The original nine kinds, exposed through the same shape as the new ones. */
-const elementKinds: PieceKind[] = ELEMENT_GROUPS.map((group) => ({
-  id: `elements-${group.id}`,
-  name: group.name,
-  blurb: ELEMENT_BLURBS[group.id] ?? `${group.name} in several styles.`,
-  variants: group.items.map((item) => ({ id: item.id, name: item.name, build: item.build })),
-}));
-
-const order = ["buttons", "inputs", "labels", "cards", "fields", "navigation", "blocks", "feedback", "overlays"];
-const sortedElements = [...elementKinds].sort((a, b) => order.indexOf(a.id.replace("elements-", "")) - order.indexOf(b.id.replace("elements-", "")));
+export type PieceKind = { id: string; name: string; blurb: string; variants: PieceVariant[] };
 
 /** One panel, kinds in the order a person builds a screen in. */
-export const PIECE_KINDS: PieceKind[] = [
-  chatKind,
-  settingsKind,
-  sidebarKind,
-  sidebarItemKind,
-  headersKind,
-  toolbarsKind,
-  formsKind,
-  tabsKind,
-  tablesKind,
-  dashboardsKind,
-  searchKind,
-  filtersKind,
-  pricingKind,
-  mediaKind,
-  commentsKind,
-  notificationsKind,
-  modalsKind,
-  emptyKind,
-  onboardingKind,
-  profileKind,
-  authKind,
-  ...sortedElements,
-];
+export const PIECE_KINDS: PieceKind[] = GENERATED_KINDS.map((kind) => ({
+  id: kind.id,
+  name: kind.name,
+  blurb: kind.blurb,
+  variants: GENERATED_PIECES.filter((piece) => piece.kind === kind.id).map((piece) => ({
+    id: piece.id,
+    name: piece.name,
+    from: piece.from,
+    trail: piece.trail,
+    nodes: piece.nodes,
+    build: () => JSON.parse(piece.tree) as ForgeNode,
+  })),
+}));
 
-export const PIECE_COUNT = PIECE_KINDS.reduce((total, kind) => total + kind.variants.length, 0);
+export const PIECE_COUNT = GENERATED_PIECES.length;
 
 export const PIECE_KIND_COUNT = PIECE_KINDS.length;
 
@@ -76,23 +46,23 @@ export function kindById(kindId: string): PieceKind | undefined {
 }
 
 /** Every variant in the library, flattened, for search and for tests. */
-export function allPieces(): { kind: PieceKind; variant: PieceKind["variants"][number] }[] {
+export function allPieces(): { kind: PieceKind; variant: PieceVariant }[] {
   return PIECE_KINDS.flatMap((kind) => kind.variants.map((variant) => ({ kind, variant })));
 }
 
-export function pieceById(id: string): { kind: PieceKind; variant: PieceKind["variants"][number] } | undefined {
+export function pieceById(id: string): { kind: PieceKind; variant: PieceVariant } | undefined {
   return allPieces().find((entry) => entry.variant.id === id);
 }
 
-/** Case-insensitive search over kind names and piece names: the panel's search box uses this. */
+/** Case-insensitive search over kind names, piece names and the template a piece came from. */
 export function searchPieces(query: string): PieceKind[] {
   const needle = query.trim().toLowerCase();
   if (!needle) return PIECE_KINDS;
   return PIECE_KINDS.map((kind) => {
     if (kind.name.toLowerCase().includes(needle)) return kind;
-    const variants = kind.variants.filter((variant) => variant.name.toLowerCase().includes(needle));
+    const variants = kind.variants.filter((variant) =>
+      variant.name.toLowerCase().includes(needle) || variant.from.toLowerCase().includes(needle),
+    );
     return variants.length ? { ...kind, variants } : null;
   }).filter((kind): kind is PieceKind => Boolean(kind));
 }
-
-export type { PieceKind, PieceVariant } from "./primitives";

@@ -1,6 +1,7 @@
 node_modules
 .next
 .vercel
+tsconfig.tsbuildinfo
 *.tsbuildinfo
 # local project store: holds every API project tree and the key/sync hashes
 .forge-data

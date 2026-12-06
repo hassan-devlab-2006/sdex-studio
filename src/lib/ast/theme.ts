@@ -172,15 +172,25 @@ export type AdoptSummary = {
  * accent-filled button stays filled. Colours that were never tokens fall back to the brightness
  * mapping. This is the engine operation insert and drag both call; it returns a new subtree.
  */
+export type AdoptParent = { luminance: number; background?: string };
+
+/** The neighbouring surface in the target palette, for a fill that would otherwise disappear into its parent. */
+function nextSurface(background: string, target: ForgeTheme): string {
+  if (background === target.surface) return target.surfaceAlt;
+  if (background === target.surfaceAlt) return target.surface;
+  if (background === target.canvas) return target.surfaceAlt;
+  return background;
+}
+
 export function adoptInto(
   node: ForgeNode,
   source: ForgeTheme,
   target: ForgeTheme,
   summary: AdoptSummary = { changed: 0, byRole: 0, byBrightness: 0 },
-  parentLuminance?: number,
+  parent?: AdoptParent,
 ): ForgeNode {
   const style: Record<string, string> = { ...node.style };
-  let sourceLuminance = parentLuminance;
+  let sourceLuminance = parent?.luminance;
 
   const paint = (role: keyof ForgeTheme | null, fallback: () => string): string => {
     if (role && isPlainColor(target[role])) {
@@ -202,21 +212,37 @@ export function adoptInto(
       const lum = relativeLuminance(background) ?? 0;
       sourceLuminance = lum;
       const asAccent = lum > 0.5 && ACCENT_LEAVES.has(node.type);
-      style.background = paint(tokenRole(background, source), () =>
+      const resolved = paint(tokenRole(background, source), () =>
         asAccent ? target.accent : lum > 0.5 ? target.surface : lum < 0.02 ? target.canvas : target.surface,
       );
+      // Real templates paint white cards on white screens and near-black panels on near-black
+      // canvases. Kept literally, those fills vanish in the new palette, so a fill that lands on
+      // its own parent's fill steps to the neighbouring surface.
+      const parentBackground = parent?.background;
+      let fill = resolved;
+      if (parentBackground && isPlainColor(parentBackground) && isPlainColor(fill)) {
+        const parentLum = relativeLuminance(parentBackground) ?? 0;
+        if (contrast(relativeLuminance(fill) ?? 0, parentLum) < 1.08) {
+          fill = nextSurface(fill, target);
+          if (isPlainColor(fill) && contrast(relativeLuminance(fill) ?? 0, parentLum) < 1.08) fill = nextSurface(fill, target);
+        }
+      }
+      style.background = fill;
     }
   }
 
+  const background = style.background && isPlainColor(style.background) ? style.background : parent?.background;
   const onAccent = style.background === target.accent;
-  const base = sourceLuminance ?? (relativeLuminance(target.surface) ?? 0.005);
+  const base = sourceLuminance ?? (relativeLuminance(background ?? target.surface) ?? 0.005);
 
   if (style.color && isPlainColor(style.color)) {
     const lum = relativeLuminance(style.color) ?? 0;
     const strong = contrast(lum, base) > TEXT_CONTRAST;
-    style.color = paint(tokenRole(style.color, source), () =>
+    const resolved = paint(tokenRole(style.color, source), () =>
       onAccent ? (strong ? target.accentText : target.muted) : strong ? target.text : target.muted,
     );
+    const bgLum = background && isPlainColor(background) ? relativeLuminance(background) ?? 0 : null;
+    style.color = bgLum !== null && contrast(relativeLuminance(resolved) ?? 0, bgLum) < 3.5 ? target.text : resolved;
   }
   if (style.borderColor && isPlainColor(style.borderColor)) {
     style.borderColor = paint(tokenRole(style.borderColor, source), () => target.border);
@@ -224,14 +250,14 @@ export function adoptInto(
   if (style.boxShadow) {
     style.boxShadow = style.boxShadow.replace(/#[0-9a-fA-F]{3,8}/g, "rgba(0,0,0,0.45)");
   }
-  if (style.fontFamily || parentLuminance === undefined) {
+  if (style.fontFamily || parent === undefined) {
     style.fontFamily = target.font;
   }
 
   return {
     ...node,
     style,
-    children: node.children.map((child) => adoptInto(child, source, target, summary, sourceLuminance)),
+    children: node.children.map((child) => adoptInto(child, source, target, summary, { luminance: sourceLuminance ?? base, background })),
   };
 }
 
