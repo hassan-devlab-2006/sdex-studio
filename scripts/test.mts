@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { TEMPLATE_CATALOG } from "../src/lib/ast/templates/catalog";
-import { PRESETS, buildPreset } from "../src/lib/ast/library";
+import { PRESETS, buildPreset, pageSurface, reink } from "../src/lib/ast/library";
 import { PAGE_SURFACE, contrastRatio, firstColor } from "../src/lib/ast/contrast";
 import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
 import { sanitizeNode, validateNode, safeImageSrc } from "../src/lib/ast/validate";
@@ -600,6 +600,30 @@ await t("a heading on a white section is dark, and the same heading on a dark on
   assert.ok(contrastRatio(onWhite, PAGE_SURFACE) >= 4.5, `features heading ${onWhite} on white`);
   assert.ok(contrastRatio(onDark, firstColor(hero.style.background) ?? "#0a0a0d") >= 4.5, `hero heading ${onDark} on the hero gradient`);
   assert.notEqual(onWhite, onDark, "the surface decides the ink, not a constant");
+});
+
+await t("a preset dropped onto a dark page is re-inked for that page, not for an assumed white one", () => {
+  // buildPreset cannot know the page, so it assumes white. Dropped onto a page that paints its own
+  // dark surface, that assumption is dark-on-dark: the same invisible heading, the other way round.
+  // This is the check that keeps that from coming back a third time.
+  const darkPage: ForgeNode = { id: "root", type: "Page", name: "Dark page", props: {}, style: { background: "#0a0a0d" }, children: [] };
+  const whitePage: ForgeNode = { ...darkPage, id: "root2", name: "White page", style: {} };
+  const headingColor = (n: ForgeNode): string | null => {
+    if (n.type === "Heading") return firstColor(n.style.color) ?? null;
+    for (const c of n.children) {
+      const found = headingColor(c);
+      if (found) return found;
+    }
+    return null;
+  };
+  const onDark = headingColor(reink(buildPreset("sec-features")!, pageSurface(darkPage)));
+  const onWhite = headingColor(reink(buildPreset("sec-features")!, pageSurface(whitePage)));
+  assert.ok(onDark, "the features heading carries a colour");
+  assert.ok(onWhite, "the features heading carries a colour");
+  const darkRatio = contrastRatio(onDark!, pageSurface(darkPage));
+  assert.ok(darkRatio >= 4.5, `features heading ${onDark} on a dark page is ${darkRatio.toFixed(2)}:1`);
+  assert.ok(contrastRatio(onWhite!, pageSurface(whitePage)) >= 4.5, `features heading ${onWhite} on a white page`);
+  assert.notEqual(onDark, onWhite, "the page decides the ink");
 });
 
 console.log(`\n${passed} checks passed`);

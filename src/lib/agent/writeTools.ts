@@ -7,7 +7,7 @@
  */
 
 import type { ForgeNode } from "@/lib/ast/types";
-import { PRESETS, buildPreset } from "@/lib/ast/library";
+import { PRESETS, buildPreset, pageSurface, reink } from "@/lib/ast/library";
 import { findNode, parentOf, resolveScreen, screens, type ToolContext, type ToolDef, type ToolResult } from "./tools";
 import { MAX_PAGES, PAGE_MIN_BLOCKS, PAGE_MIN_SECTIONS, cleanPageNames } from "./plan";
 
@@ -61,7 +61,7 @@ export const WRITE_TOOLS: ToolDef[] = [
     name: "add_section",
     description:
       "Add a ready-made section to a page: navbar, hero, features, pricing, testimonials, faq, cta, footer, contact form, gallery, stats, team, newsletter, logo cloud, login card, product card. Pass the preset id (for example sec-hero) or its label (Hero). Pass view with the page the section belongs to, by name; without it the section lands on the page this run is building. Sections land at the top level of the page unless you give a parent id.",
-    parameters: obj({ preset: { type: "string" }, view: { type: "string" }, parent_id: { type: "string" }, index: { type: "number" } }, ["preset"]),
+    parameters: obj({ preset: { type: "string" }, view: { type: "string" }, parent_id: { type: "string" }, index: { type: "number" }, stats: { type: "array", items: { type: "object", properties: { value: { type: "string" }, label: { type: "string" } }, required: ["value", "label"] } }, prices: { type: "object" } }, ["preset"]),
   },
   {
     name: "plan_pages",
@@ -260,8 +260,16 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
       const wanted = typeof args.preset === "string" ? args.preset.trim().toLowerCase() : "";
       const preset = PRESETS.find((p) => p.id.toLowerCase() === wanted) ?? PRESETS.find((p) => p.label.toLowerCase() === wanted);
       if (!preset) return { ok: false, error: `no section called ${args.preset}`, revision: rev };
-      const built = buildPreset(preset.id);
-      if (!built) return { ok: false, error: `${preset.label} could not be built`, revision: rev };
+      // Numbers on a page are the brief's numbers or there are none. A stats band with invented
+      // figures is a lie about the product, so the tool refuses rather than fills the gap.
+      const askedStats = Array.isArray(args.stats) ? (args.stats as { value?: unknown; label?: unknown }[]).map((v) => ({ value: String(v?.value ?? "").trim(), label: String(v?.label ?? "").trim() })).filter((v) => v.value && v.label) : [];
+      if (preset.id === "sec-stats" && !askedStats.length) {
+        return { ok: false, error: "a stats band shows real numbers, and the brief gave none. Do not add one: build the page from the copy the person actually asked for.", revision: rev };
+      }
+      const askedPrices = args.prices && typeof args.prices === "object" && !Array.isArray(args.prices) ? Object.fromEntries(Object.entries(args.prices as Record<string, unknown>).map(([k, v]) => [k, String(v ?? "").trim()])) : {};
+      const raw = buildPreset(preset.id, { stats: askedStats, prices: askedPrices });
+      if (!raw) return { ok: false, error: `${preset.label} could not be built`, revision: rev };
+      const built = reink(raw, pageSurface(ctx.activeProject.ast));
       // The page this section belongs to. A name is matched against the screens without case, and a
       // name that is no screen is refused: a section whose view names nothing shows on no page at
       // all, which looks exactly like an empty page and is not one. With a plan, the section lands
@@ -278,6 +286,14 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
       } else if (planned) {
         const target = ctx.plan?.target ?? planned[0]!;
         view = resolveScreen(ctx.activeProject.ast, target) ?? target;
+      }
+      // One hero to a page. A second one is the same pitch twice, which is what a four-page run
+      // produced when it built Home and then added a hero to it again.
+      if (preset.id.startsWith("sec-hero") && view) {
+        const screen = resolveScreen(ctx.activeProject.ast, view);
+        const page = screen ? findNode(ctx.activeProject.ast, screen) : null;
+        const hero = (page?.children ?? []).find((c) => /^hero/i.test(c.name) || /^hero/i.test(String(c.props?.view ?? "")));
+        if (hero) return { ok: false, error: `the ${view} page already has a hero. A page gets one: change the one that is there instead of adding a second.`, revision: rev };
       }
       const node: ForgeNode = { ...built, id: uid(), props: view ? { ...built.props, view } : built.props };
       const parentId = typeof args.parent_id === "string" && args.parent_id ? args.parent_id : ctx.activeProject.ast.id;

@@ -1,5 +1,5 @@
 import type { ForgeNode, Styles } from "./types";
-import { contrastRatio, firstColor } from "./contrast";
+import { PAGE_SURFACE, contrastRatio, firstColor } from "./contrast";
 import { uid } from "./types";
 import { ELEMENTS } from "./registry";
 import { POLISH } from "./polish";
@@ -234,15 +234,19 @@ function spotlight(): ForgeNode {
     ]),
   ]);
 }
-function pricing(): ForgeNode {
-  const plan = (n: string, price: string, per: string, feats: string[], hot = false) => surf("Plan " + n, { flex: "1", padding: "32px", gap: "14px", ...(hot ? { borderColor: "#f3f3f5", borderWidth: "2px", boxShadow: "0 24px 60px rgba(0,0,0,0.5)", background: "#1b1b21" } : {}) }, [
+function pricing(prices: Record<string, string> = {}): ForgeNode {
+  // A plan with no price from the brief shows no price row at all. A dash where a number belongs is
+  // worse than a plain card: it reads as a price that failed to load.
+  const plan = (n: string, per: string, feats: string[], hot = false) => surf("Plan " + n, { flex: "1", padding: "32px", gap: "14px", ...(hot ? { borderColor: "#f3f3f5", borderWidth: "2px", boxShadow: "0 24px 60px rgba(0,0,0,0.5)", background: "#1b1b21" } : {}) }, [
     mk("Row", "Plan head", { gap: "10px", alignItems: "center" }, [h(n, { fontSize: "18px", fontWeight: "700" }, "Plan name"), ...(hot ? [eyebrow("Most popular")] : [])]),
-    mk("Row", "Price row", { gap: "6px", alignItems: "flex-end" }, [t(price, { fontSize: "48px", fontWeight: "800", letterSpacing: "-0.03em", lineHeight: "1", color: "#f2f2f4" }, "Price"), t(per, { fontSize: "14px", color: "#8a8a93", marginBottom: "6px" }, "Per")]),
+    ...((prices[n] ?? "").trim()
+      ? [mk("Row", "Price row", { gap: "6px", alignItems: "flex-end" }, [t(prices[n]!.trim(), { fontSize: "48px", fontWeight: "800", letterSpacing: "-0.03em", lineHeight: "1", color: "#f2f2f4" }, "Price"), t(per, { fontSize: "14px", color: "#8a8a93", marginBottom: "6px" }, "Per")])]
+      : [t(per, { fontSize: "14px", color: "#8a8a93" }, "Per")]),
     mk("Divider", "Divider", { marginTop: "4px", marginBottom: "4px" }),
     ...feats.map((x) => checkRow(x)), mk("Box", "Spacer", { height: "6px" }), hot ? btnP("Choose " + n) : btnS("Choose " + n),
   ]);
   return mk("Section", "Pricing", SEC as Styles, [eyebrow("Pricing"), ttl("Simple, honest pricing", "40px", { textAlign: "center" }), lbl("Start free. Upgrade when you need more room.", { textAlign: "center" }, "Intro"),
-    mk("Grid", "Plans", { ...WRAP, gridColumns: "3", gap: "20px", marginTop: "12px", alignItems: "stretch" }, [plan("Free", "—", "forever", ["1 project", "Community help"]), plan("Pro", "—", "per month", ["Unlimited projects", "Priority help", "Export code"], true), plan("Team", "—", "per seat, per month", ["Everything in Pro", "Shared workspace", "Roles and audit log"])])]);
+    mk("Grid", "Plans", { ...WRAP, gridColumns: "3", gap: "20px", marginTop: "12px", alignItems: "stretch" }, [plan("Free", "forever", ["1 project", "Community help"]), plan("Pro", "per month", ["Unlimited projects", "Priority help", "Export code"], true), plan("Team", "per seat, per month", ["Everything in Pro", "Shared workspace", "Roles and audit log"])])]);
 }
 function testimonials(): ForgeNode {
   const q = (who: string, role: string, text: string, ini: string) => surf("Quote " + who, { gap: "18px" }, [
@@ -258,9 +262,11 @@ function testimonials(): ForgeNode {
 function logoCloud(): ForgeNode {
   return mk("Section", "Logo cloud", { ...SEC, padding: "40px 40px", gap: "20px" }, [lbl("Built for", { textAlign: "center", fontSize: "13px", fontWeight: "600", letterSpacing: "0.08em" }, "Caption"), mk("Row", "Logos", { gap: "48px", justifyContent: "center", alignItems: "center" }, ["Startups", "Agencies", "Studios", "Teams", "Creators"].map((x) => t(x, { fontSize: "22px", fontWeight: "800", letterSpacing: "-0.02em", color: "#8a8a93" }, "Logo " + x)))]);
 }
-function stats(): ForgeNode {
+function stats(values: { value: string; label: string }[] = []): ForgeNode {
+  // A stats band shows the numbers the brief actually gave, and nothing else. It used to ship with
+  // four invented ones, which is how a made-up 99.9% uptime ended up on a generated page.
   const s = (v: string, l: string) => mk("Stack", "Stat " + l, { gap: "4px", alignItems: "center", flex: "1" }, [t(v, { fontSize: "48px", fontWeight: "800", letterSpacing: "-0.03em", color: "#f2f2f4" }, "Value"), lbl(l, { fontSize: "14px" }, "Label")]);
-  return mk("Section", "Stats band", { ...SEC, padding: "56px 40px", background: "#101014", borderColor: "#26262e", borderTopWidth: "1px", borderBottomWidth: "1px" }, [mk("Row", "Stats", { ...WRAP, gap: "16px" }, [s("12k+", "Customers"), s("99.9%", "Uptime"), s("4.9/5", "Rating"), s("24/7", "Support")])]);
+  return mk("Section", "Stats band", { ...SEC, padding: "56px 40px", background: "#101014", borderColor: "#26262e", borderTopWidth: "1px", borderBottomWidth: "1px" }, [mk("Row", "Stats", { ...WRAP, gap: "16px" }, values.filter((v) => v.value.trim() && v.label.trim()).map((v) => s(v.value.trim(), v.label.trim())))]);
 }
 function cta(): ForgeNode {
   return mk("Section", "Call to action", { ...SEC, background: "radial-gradient(90% 120% at 50% 0%, #1b1b21 0%, #101014 100%)", borderRadius: "24px", margin: "40px", width: "auto", padding: "72px 40px", textAlign: "center", borderWidth: "1px", borderColor: "#26262e", boxShadow: "0 30px 80px rgba(0,0,0,0.45)" }, [ttl("Ready to start?", "44px", { textAlign: "center" }), lbl("Join today. No credit card needed.", { fontSize: "18px", textAlign: "center" }, "Subtitle"), mk("Row", "Buttons", { gap: "12px" }, [btnP("Get started free"), btnS("Talk to sales")])]);
@@ -364,10 +370,13 @@ export function inkFor(style: Styles): string {
   return contrastRatio(surface, LIGHT_INK) >= contrastRatio(surface, DARK_INK) ? LIGHT_INK : DARK_INK;
 }
 
-export function buildPreset(id: string): ForgeNode | null {
+/** What a caller knows that a bare preset does not: the real prices and the real numbers. */
+export type PresetContent = { prices?: Record<string, string>; stats?: { value: string; label: string }[] };
+
+export function buildPreset(id: string, content: PresetContent = {}): ForgeNode | null {
   const preset = PRESETS.find((p) => p.id === id);
   if (!preset) return null;
-  const node = preset.build();
+  const node = id === "sec-pricing" ? pricing(content.prices) : id === "sec-stats" ? stats(content.stats) : preset.build();
   /**
    * Every surface says what colour its words are, once, from the background it paints, and the words
    * inside inherit it. A heading that carries only the element default is re-inked for the surface
@@ -383,6 +392,32 @@ export function buildPreset(id: string): ForgeNode | null {
   };
   ink(node, LIGHT_INK);
   return node;
+}
+
+/** The background a page paints. A page that paints none is the white page every preset assumes. */
+export function pageSurface(ast: ForgeNode): string {
+  return firstColor(ast.style.background ?? ast.style.backgroundColor) ?? PAGE_SURFACE;
+}
+
+/**
+ * Re-inks a subtree for the surface it actually lands on.
+ *
+ * buildPreset can only assume a white page, because at that moment there is no page. Dropped onto a
+ * page that paints its own dark surface, that assumption turns every heading it seeds into dark ink
+ * on dark, which is the same invisible heading the other way round. This resolves the ink again
+ * from the page that is really there, at the moment of insertion.
+ */
+export function reink(node: ForgeNode, surface: string): ForgeNode {
+  const own = firstColor(node.style.background ?? node.style.backgroundColor);
+  const here = own ?? surface;
+  const painted = node.style.color;
+  const isInk = painted === undefined || painted === "inherit" || painted === DARK_INK || painted === LIGHT_INK || painted === POLISH[node.type]?.style?.color;
+  const color = isInk ? inkFor({ background: here }) : painted;
+  return {
+    ...node,
+    style: color === painted ? node.style : { ...node.style, color },
+    children: node.children.map((c) => reink(c, here)),
+  };
 }
 
 /** Building blocks the whole-platform kit composes from. */
