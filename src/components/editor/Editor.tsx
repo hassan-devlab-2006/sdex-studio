@@ -412,7 +412,9 @@ export default function Editor() {
    */
   useEffect(() => {
     let stop = false;
-    const t = window.setInterval(async () => {
+    // No timer: an open tab at rest must cost nothing. The check runs when the person comes back to the tab
+    // (focus, or visible again), which is the moment a stale view would otherwise be seen.
+    const check = async () => {
       if (stop || dirtyRef.current || savingRef.current) return;
       const meta = await sessionMeta();
       if (!meta || stop || dirtyRef.current) return;
@@ -421,10 +423,14 @@ export default function Editor() {
       const loaded = await loadProjects();
       if (stop || !loaded || loaded.where !== "server" || dirtyRef.current) return;
       if (adopt(loaded)) flash("Pulled the agent's change");
-    }, 5000);
+    };
+    const onVisible = () => { if (document.visibilityState === "visible") void check(); };
+    window.addEventListener("focus", onVisible);
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       stop = true;
-      window.clearInterval(t);
+      window.removeEventListener("focus", onVisible);
+      document.removeEventListener("visibilitychange", onVisible);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

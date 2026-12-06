@@ -187,8 +187,15 @@ export function Studio() {
   useEffect(() => {
     if (!conn) return;
     void pull();
-    const t = setInterval(() => void pull(), 1200);
-    return () => clearInterval(t);
+    // No timer: a pane at rest must cost nothing. Pull when the person comes back to the tab; the finished-turn
+    // effect below refreshes after real work.
+    const onVisible = () => { if (document.visibilityState === "visible") void pull(); };
+    window.addEventListener("focus", onVisible);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.removeEventListener("focus", onVisible);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, [conn, pull]);
 
   // After each finished turn, refresh the file list: the workspace really changed.

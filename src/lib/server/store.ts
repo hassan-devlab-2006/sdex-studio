@@ -51,25 +51,19 @@ export class CreateLimitError extends Error {
   }
 }
 /**
- * Records this client created in the last 24h. Counted from Blob when it is on: the local JSON is a per-instance
- * cache on Vercel, so a quota read from it would reset on every cold start and never see another instance's work.
+ * Records this client created in the last 24h, from one counter key per client. It used to be one blob per
+ * creation, which cost a list on every create and left hundreds of one-byte objects behind.
  */
 async function createdRecently(db: Db, owner: string): Promise<number> {
   const since = Date.now() - DAY_MS;
   if (BLOB_ON) {
     try {
-      let cursor: string | undefined;
-      let n = 0;
-      do {
-        const r = await list({ prefix: `quota/${owner}/`, cursor });
-        for (const b of r.blobs) {
-          const stamp = Number(b.pathname.slice(`quota/${owner}/`.length));
-          if (Number.isFinite(stamp) && stamp > since) n += 1;
-        }
-        cursor = r.hasMore ? r.cursor : undefined;
-      } while (cursor);
-      return n;
-    } catch { /* blob unreachable: fall back to the local view */ }
+      const r = await get(`quota/${owner}.json`, { access: "private", useCache: false });
+      if (r && r.statusCode === 200) {
+        const body = JSON.parse(await new Response(r.stream).text()) as { at?: number[] };
+        return (body.at ?? []).filter((t) => t > since).length;
+      }
+    } catch { /* store unreachable: fall back to the local view */ }
   }
   let n = 0;
   for (const p of Object.values(db.projects)) if (p.owner === owner && Date.parse(p.createdAt) > since) n += 1;
@@ -79,11 +73,18 @@ async function guardCreate(db: Db, owner?: string): Promise<void> {
   if (Object.keys(db.projects).length >= MAX_PROJECTS) throw new CreateLimitError("store-full", "store full, try again later");
   if (owner && (await createdRecently(db, owner)) >= MAX_CREATES_PER_CLIENT) throw new CreateLimitError("client-quota", "too many projects created from this client today, try later");
 }
-/** One tiny durable marker per creation, so the quota counts records this instance never cached. */
-function markCreated(owner?: string): void {
+/** One counter key per client: read, append, write. Two operations per create, and no growing object count. */
+async function markCreated(owner?: string): Promise<void> {
   if (!BLOB_ON || !owner) return;
-  const job = put(`quota/${owner}/${Date.now()}`, "1", { access: "private", allowOverwrite: true, addRandomSuffix: false }).then(() => undefined).catch(() => undefined);
-  try { after(job); } catch { void job; }
+  const since = Date.now() - DAY_MS;
+  const key = `quota/${owner}.json`;
+  let at: number[] = [];
+  try {
+    const r = await get(key, { access: "private", useCache: false });
+    if (r && r.statusCode === 200) at = (JSON.parse(await new Response(r.stream).text()) as { at?: number[] }).at ?? [];
+  } catch { /* start a fresh counter */ }
+  at = [...at.filter((t) => t > since), Date.now()];
+  await put(key, JSON.stringify({ at }), { access: "private", allowOverwrite: true, addRandomSuffix: false, contentType: "application/json" });
 }
 
 function load(): Db {
@@ -95,52 +96,140 @@ function load(): Db {
 }
 const BLOB_ON = storageOn;
 const seen = new Map<string, number>();
-/** Durable copy: Vercel Blob. The local file is a per-instance cache, so every instance reads the blob first. */
-export async function hydrate(id: string): Promise<void> {
+
+/* ---------------------------------- how a project is stored ----------------------------------
+ * Three keys instead of one record, because one record was 450 KB to 1.09 MB and every keystroke rewrote
+ * all of it, undo history included:
+ *   projects/<id>/meta.json  the small, rarely changing part: name, share token, key hashes, owner, workspace
+ *   projects/<id>/ast.json   the tree and its revision
+ *   projects/<id>/hist.json  the undo stack and saved versions
+ * A tree edit writes the tree only. A rename writes meta only. The undo stack is written when it actually
+ * changes, not on every edit. A record written before this layout (projects/<id>.json) is still read.
+ */
+const keysOf = (id: string) => ({
+  meta: `projects/${id}/meta.json`,
+  ast: `projects/${id}/ast.json`,
+  hist: `projects/${id}/hist.json`,
+  legacy: `projects/${id}.json`,
+});
+type MetaDoc = Omit<ApiProject, "ast" | "history" | "versions" | "redo">;
+type AstDoc = { rev: number; ast: ForgeNode };
+type HistDoc = { history?: Hist[]; versions?: ApiProject["versions"]; redo?: Hist[] };
+const WRITE_WINDOW_MS = 1200;
+const json = { access: "private", allowOverwrite: true, addRandomSuffix: false, contentType: "application/json" } as const;
+
+const sigs = new Map<string, { meta: string; ast: string; hist: string }>();
+const dirty = new Set<string>();
+const jobs = new Map<string, Promise<void>>();
+
+/** Write whatever is in memory for this project now, skipping the parts that did not change. */
+async function writeNow(id: string): Promise<void> {
+  const k = keysOf(id);
+  const p = load().projects[id] ?? null;
+  if (!p) {
+    await del(k.meta).catch(() => {});
+    await del(k.ast).catch(() => {});
+    await del(k.hist).catch(() => {});
+    await del(k.legacy).catch(() => {});
+    sigs.delete(id);
+    return;
+  }
+  const meta: MetaDoc = { ...p } as MetaDoc;
+  delete (meta as { ast?: ForgeNode }).ast;
+  delete (meta as { history?: unknown }).history;
+  delete (meta as { versions?: unknown }).versions;
+  delete (meta as { redo?: unknown }).redo;
+  const metaSig = JSON.stringify(meta);
+  const astSig = `${p.rev}:${p.ast?.id ?? ""}`;
+  const histSig = `${p.history?.length ?? 0}:${p.versions?.length ?? 0}:${p.versions?.[p.versions.length - 1]?.at ?? 0}`;
+  const last = sigs.get(id);
+  try {
+    if (!last || last.meta !== metaSig) await put(k.meta, metaSig, json);
+    if (!last || last.ast !== astSig) await put(k.ast, JSON.stringify({ rev: p.rev, ast: p.ast } satisfies AstDoc), json);
+    if (!last || last.hist !== histSig) await put(k.hist, JSON.stringify({ history: p.history, versions: p.versions, redo: p.redo } satisfies HistDoc), json);
+    sigs.set(id, { meta: metaSig, ast: astSig, hist: histSig });
+  } catch { /* the next write retries; a failed write must not break the request */ }
+}
+
+/**
+ * A write is scheduled, not done: at most one per project per WRITE_WINDOW_MS, so a run of forty agent edits
+ * costs one write of the final tree instead of forty writes of a megabyte. A caller that must be readable
+ * everywhere immediately (create, build, a share link) awaits flushProject.
+ */
+function schedule(id: string): void {
+  dirty.add(id);
+  if (jobs.has(id)) return;
+  const job = (async () => {
+    await new Promise((r) => setTimeout(r, WRITE_WINDOW_MS));
+    while (dirty.has(id)) {
+      dirty.delete(id);
+      await writeNow(id);
+    }
+    jobs.delete(id);
+  })();
+  jobs.set(id, job);
+  try { after(job); } catch { void job; }
+}
+
+/** Durable copy. The local file is a per-instance cache, so every instance reads storage first. */
+export async function hydrate(id: string, options: { history?: boolean } = {}): Promise<void> {
   if (!BLOB_ON || !/^[pw]_[A-Za-z0-9_-]{4,40}$/.test(id)) return;
   const now = Date.now();
   if (now - (seen.get(id) ?? 0) < 800) return;
   try {
-    // Let a pending persist land first: fetching mid-put can 404 for a project that exists.
-    if (chain.has(id)) await chain.get(id);
-    const r = await get(`projects/${id}.json`, { access: "private", useCache: false });
-    seen.set(id, now);
+    if (jobs.has(id)) await jobs.get(id);
+    const k = keysOf(id);
     const db = load();
-    // A blob miss deletes the local cache copy only when the record is not fresh: a just-created project whose put failed or lagged must not be wiped.
-    if (!r || r.statusCode !== 200) {
+    const metaRes = await get(k.meta, { access: "private", useCache: false });
+    if (metaRes && metaRes.statusCode === 200) {
+      const meta = JSON.parse(await new Response(metaRes.stream).text()) as MetaDoc;
+      const astRes = await get(k.ast, { access: "private", useCache: false });
+      const astDoc = astRes && astRes.statusCode === 200 ? (JSON.parse(await new Response(astRes.stream).text()) as AstDoc) : null;
+      if (!astDoc) return;
+      const histDoc = options.history
+        ? await get(k.hist, { access: "private", useCache: false }).then((r) => (r && r.statusCode === 200 ? (new Response(r.stream).text().then((t) => JSON.parse(t) as HistDoc)) : null), () => null)
+        : null;
+      seen.set(id, now);
+      db.projects[id] = { ...(meta as ApiProject), ast: astDoc.ast, rev: astDoc.rev, ...(histDoc ?? {}) };
+      sigs.set(id, { meta: JSON.stringify(meta), ast: `${astDoc.rev}:${astDoc.ast?.id ?? ""}`, hist: `${histDoc?.history?.length ?? 0}:${histDoc?.versions?.length ?? 0}:${histDoc?.versions?.[histDoc.versions.length - 1]?.at ?? 0}` });
+      save(db, false);
+      return;
+    }
+    // A record from before the split: one JSON object under projects/<id>.json.
+    const legacy = await get(k.legacy, { access: "private", useCache: false });
+    seen.set(id, now);
+    if (!legacy || legacy.statusCode !== 200) {
       const cur = db.projects[id];
       if (cur && now - Date.parse(cur.updatedAt || cur.createdAt) > 120_000) { delete db.projects[id]; save(db, false); }
       return;
     }
-    const p = JSON.parse(await new Response(r.stream).text()) as ApiProject;
+    const p = JSON.parse(await new Response(legacy.stream).text()) as ApiProject;
     db.projects[id] = p;
     save(db, false);
-  } catch { /* blob unreachable: use the local cache */ }
+  } catch { /* store unreachable: use the local cache */ }
 }
-const chain = new Map<string, Promise<void>>();
 const batching = new Set<string>();
-/** During a batch (compose, apply_ops) only the local copy is written; endBatch does ONE durable write and waits for it, so the reply never returns before the data is readable. */
+/** During a batch (compose, apply_ops) only the local copy is written; endBatch does ONE durable write and waits for it. */
 export function beginBatch(id: string) { batching.add(id); }
 export async function endBatch(id: string) {
   batching.delete(id);
-  const p = load().projects[id] ?? null;
-  persist(id, p);
-  await chain.get(id);
+  persist(id, load().projects[id] ?? null);
+  await flushProject(id);
 }
 function persist(id: string, p: ApiProject | null) {
   if (!BLOB_ON || batching.has(id)) return;
+  void p;
   seen.delete(id);
-  const prev = chain.get(id) ?? Promise.resolve();
-  const body = JSON.stringify(p);
-  const job = prev.then(async () => {
-    try {
-      if (p) await put(`projects/${id}.json`, body, { access: "private", allowOverwrite: true, addRandomSuffix: false, contentType: "application/json" });
-      else await del(`projects/${id}.json`);
-    } catch { /* retried on the next write */ }
-  });
-  chain.set(id, job);
-  try { after(job); } catch { void job; }
+  schedule(id);
 }
+/** Wait until this project's memory state is on durable storage. */
+export async function flushProject(id: string): Promise<void> {
+  if (!BLOB_ON) return;
+  const job = jobs.get(id);
+  if (job) { await job; return; }
+  if (sigs.has(id) || load().projects[id]) await writeNow(id);
+}
+
 /**
  * Free the cap of records that were created and never read or written again. Creating a
  * project needs no credential, so without this the shared cap fills once and every later
@@ -188,21 +277,14 @@ export async function createProject(id: string, name: string, ast: ForgeNode, ow
   const project: ApiProject = { id, name, ast, key: hashSecret(key), sync: hashSecret(syncToken), rev: 1, updatedAt: now, createdAt: now, share: newKey("sdx_sh"), ...(owner ? { owner } : {}) };
   db.projects[id] = project;
   save(db, true, id);
-  markCreated(owner);
+  await markCreated(owner);
   // Verify-after-create: re-read from disk and authorize with the minted key. A key that cannot read its own project is never handed out.
   if (!authorize(id, `Bearer ${key}`)) { const db2 = load(); delete db2.projects[id]; save(db2, false); throw new Error("create verification failed, try again"); }
-  // The durable write has to land before the key and the share link are handed out. persist() schedules it for
-  // after the response, so a share link could be answered by another instance that has no record of the
-  // project and answer "not available". Awaiting the chain makes the record readable everywhere first.
-  await chain.get(id);
+  // The durable write has to land before the key and the share link are handed out: persist() schedules the
+  // write after the response, so a share link answered by another instance would find no record.
+  await flushProject(id);
   return { project, key, syncToken };
 }
-/** Wait until this project's pending durable write has landed, so a link handed out now reads anywhere. */
-export async function flushProject(id: string): Promise<void> {
-  const job = chain.get(id);
-  if (job) await job;
-}
-
 export function getProject(id: string): ApiProject | null {
   return load().projects[id] ?? null;
 }
