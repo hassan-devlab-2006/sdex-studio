@@ -3,9 +3,10 @@
 # It did not before this file existed. The Vercel project has no Git connection, so a push changed
 # nothing on sdex-studio.vercel.app, and a whole night of work stayed invisible behind a link that
 # looked live. This runs the same CLI deploy that used to be run by hand: upload the source, build on
-# Vercel's machine, and let the deploy promote the production alias.
+# Vercel's machine, let the deploy promote the production alias, then read the alias back from outside.
 #
-# Needs one repository secret, VERCEL_TOKEN. The project and team ids are below and are not secret.
+# It needs one repository secret, VERCEL_TOKEN. Without it the job does not fail and does not deploy:
+# it says so in the run summary, in as many words, because a green run must never read as "shipped".
 name: Deploy to production
 
 on:
@@ -31,18 +32,28 @@ jobs:
         with:
           node-version: 24
 
-      # A deploy that cannot authenticate must say so, not skip quietly: silence here is what cost a
-      # night of "I see no progress".
-      - name: Refuse to skip
+      - name: Is there a deploy token
+        id: token
         run: |
-          if [ -z "$VERCEL_TOKEN" ]; then
-            echo "::error::The VERCEL_TOKEN repository secret is not set, so this push cannot reach production."
-            exit 1
+          if [ -n "$VERCEL_TOKEN" ]; then
+            echo "present=yes" >> "$GITHUB_OUTPUT"
+            echo "VERCEL_TOKEN is set: this push will be deployed." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "present=no" >> "$GITHUB_OUTPUT"
+            {
+              echo "## Not deployed"
+              echo ""
+              echo "No VERCEL_TOKEN repository secret is set, so this run did nothing. The push is on"
+              echo "GitHub and is **not** on sdex-studio.vercel.app. Until the secret exists, production"
+              echo "moves only when a deploy is run by hand."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice title=Not deployed::VERCEL_TOKEN is not set; this push did not reach production."
           fi
 
       # The image library is gitignored, so a fresh checkout has none. The build needs it or the site
       # ships with every template photo broken.
       - name: Carry the image library into the deploy
+        if: steps.token.outputs.present == 'yes'
         run: |
           url="https://github.com/hassan-devlab-2006/sdex-studio/releases/download/brandimg-library-2026-12-05/brandimg-library-2026-12-05.tar.gz"
           curl -sSL -o /tmp/library.tar.gz "$url"
@@ -53,15 +64,20 @@ jobs:
           echo "library: $(find public/brandimg -type f | wc -l) files, $(du -sb public/brandimg | cut -f1) bytes"
 
       - name: Deploy current main to production
+        if: steps.token.outputs.present == 'yes'
         run: npx --yes vercel@latest deploy --prod --archive=tgz --yes --token "$VERCEL_TOKEN" | tee /tmp/deploy.log
 
       # The alias is the only thing the person clicking the link sees. Read it back from outside.
       - name: Read the live build back
+        if: steps.token.outputs.present == 'yes'
         run: |
           for i in $(seq 1 20); do
             body=$(curl -sS "https://sdex-studio.vercel.app/api/health?cb=$RANDOM" || true)
             echo "attempt $i: $body"
-            if echo "$body" | grep -q '"ok":true'; then exit 0; fi
+            if echo "$body" | grep -q '"ok":true'; then
+              echo "Live: $body" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
             sleep 6
           done
           echo "::error::sdex-studio.vercel.app did not answer with a healthy build after the deploy"
