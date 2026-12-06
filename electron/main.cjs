@@ -2,7 +2,7 @@
 // The editor is the same Next app; this process gives it a window, a real project file on disk
 // and the native window controls the title bar already draws. It never touches the document:
 // it stores what the editor hands it and reads it back byte for byte.
-const { app, BrowserWindow, clipboard, ipcMain, shell } = require("electron");
+const { app, BrowserWindow, clipboard, ipcMain, screen, shell } = require("electron");
 const path = require("node:path");
 const fs = require("node:fs/promises");
 const http = require("node:http");
@@ -405,11 +405,14 @@ async function resolveEditorUrl() {
 }
 
 async function createWindow() {
+  // A window larger than the display puts its own caption buttons past the right edge of the screen,
+  // which is how a 1440-wide window on a 1024-wide desktop looked like an app with no close button.
+  const work = screen.getPrimaryDisplay().workAreaSize;
   win = new BrowserWindow({
-    width: 1440,
-    height: 900,
-    minWidth: 1100,
-    minHeight: 700,
+    width: Math.min(1440, work.width),
+    height: Math.min(900, work.height),
+    minWidth: Math.min(1100, work.width),
+    minHeight: Math.min(700, work.height),
     show: false,
     backgroundColor: "#0c0c0e",
     // The app draws its own title bar and menu bar. The window keeps its frame, because Windows only
