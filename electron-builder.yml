@@ -11,6 +11,11 @@ fileOptions:
   files:
     - electron/**/*
     - package.json
+    # The Electron shell requires nothing but electron itself; everything the app needs at runtime
+    # already sits in the standalone tree copied as extraResources. Without this, electron-builder
+    # packs the whole production node_modules (79,556 files, 761 MB) into app.asar for a main.cjs
+    # that calls require("electron") and nothing else.
+    - "!**/node_modules/**/*"
   extraResources:
     - from: .next/standalone
       to: app
