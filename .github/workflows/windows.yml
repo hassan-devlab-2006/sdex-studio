@@ -152,13 +152,18 @@ jobs:
       - name: Drop the photo library from the package
         shell: pwsh
         run: |
-          if (Test-Path -LiteralPath "public/brandimg") {
-            $bytes = (Get-ChildItem -LiteralPath "public/brandimg" -Recurse -File | Measure-Object -Property Length -Sum).Sum
-            "removing public/brandimg = {0} MB ({1} bytes)" -f [math]::Round($bytes / 1MB, 1), $bytes
-            Remove-Item -LiteralPath "public/brandimg" -Recurse -Force
+          # Two copies ride into the package: the one under public/ that extraResources copies, and
+          # the one Next put inside .next/standalone, which is copied whole as the app folder. Both
+          # have to go, or the installer carries the library twice.
+          foreach ($part in @("public/brandimg", ".next/standalone/public/brandimg")) {
+            if (Test-Path -LiteralPath $part) {
+              $bytes = (Get-ChildItem -LiteralPath $part -Recurse -File | Measure-Object -Property Length -Sum).Sum
+              "removing {0} = {1} MB ({2} bytes)" -f $part, [math]::Round($bytes / 1MB, 1), $bytes
+              Remove-Item -LiteralPath $part -Recurse -Force
+            }
+            if (Test-Path -LiteralPath $part) { throw "$part is still here, so it would be packaged" }
           }
-          if (Test-Path -LiteralPath "public/brandimg") { throw "public/brandimg is still here, so it would be packaged" }
-          "public/brandimg is out of the package"
+          "no brandimg folder is left to package"
 
       - name: Package the Store app
         run: npx electron-builder --win msix --config electron-builder.yml --publish never
