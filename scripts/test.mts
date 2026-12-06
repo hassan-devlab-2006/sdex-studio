@@ -9,6 +9,8 @@ import { countNodes, findNode, moveNode, moveNodes, updateNode } from "../src/li
 import { groupNodes, ungroupNode } from "../src/lib/ast/group";
 import { hashSecret, checkSecret } from "../src/lib/server/store";
 import { planSwap } from "../src/lib/ast/swap";
+import { lookOf, themeFromAst } from "../src/lib/ast/look";
+import { retheme } from "../src/lib/ast/theme";
 import { normalizeLength } from "../src/lib/editor/length";
 import { editSelection } from "../src/lib/editor/mutations";
 import { migrationSentence } from "../src/lib/editor/migration";
@@ -795,6 +797,46 @@ await t("the migration sentence names each part with the project it is in, not t
   assert.equal(copied, "Card is copied from PAUL into Claude. The original stays where it is.");
   // Without a known origin the sentence still says where the part lands.
   assert.equal(migrationSentence({ project: "Claude", part: "Card", report }, undefined, "move"), "Card moves into Claude.");
+});
+
+await t("a piece inserted into a template project takes the page's look, not the studio's dark default", () => {
+  // A project started from a template carries no theme, so it reported the studio default - dark -
+  // and a card inserted into a cream page arrived #0a0a0d on #26262e, the studio's own colours.
+  const cream: ForgeNode = {
+    id: "page", type: "Page", name: "Page", props: {},
+    style: { background: "#FFFCF8", color: "#1F1F1E", fontFamily: "Poppins, sans-serif" },
+    children: [
+      { id: "h", type: "Heading", name: "Heading", props: { text: "PAUL" }, style: { color: "#1F1F1E", fontFamily: "Poppins, sans-serif" }, children: [] },
+      { id: "b", type: "Button", name: "Order", props: { text: "Order now" }, style: { background: "#B4552D", color: "#FFFFFF" }, children: [] },
+    ],
+  };
+  const project = { id: "p", name: "PAUL", ast: cream } as never;
+  const look = lookOf(project);
+  assert.equal(look.canvas, "#FFFCF8", "the canvas is the surface the page paints");
+  assert.equal(look.text, "#1F1F1E", "the ink is the ink the page uses");
+  assert.ok(look.font.startsWith("Poppins"), `the font is the page's own: ${look.font}`);
+  assert.equal(look.accent.toUpperCase(), "#B4552D", "the accent is what the page's buttons carry");
+
+  const card: ForgeNode = {
+    id: "card", type: "Card", name: "Card", props: {},
+    style: { background: "#0a0a0d", borderColor: "#26262e", color: "#8a8a93", fontFamily: "Inter, system-ui, sans-serif", borderRadius: "10px" },
+    children: [{ id: "t", type: "Text", name: "Text", props: { text: "Body" }, style: { color: "#8a8a93", fontFamily: "Inter, system-ui, sans-serif" }, children: [] }],
+  };
+  const out = retheme(card, look);
+  assert.notEqual(out.style.background, "#0a0a0d", "the card no longer carries the studio's dark surface");
+  assert.notEqual(out.style.borderColor, "#26262e", "nor its dark border");
+  assert.ok(contrastRatio(out.style.color!, out.style.background!) >= 4.5, `card text ${out.style.color} on ${out.style.background}`);
+  assert.ok(contrastRatio(out.style.color!, "#FFFCF8") >= 4.5, "card text against the page it sits on");
+  assert.ok(contrastRatio(out.style.borderColor!, "#FFFCF8") >= 1.2, "the border is still visible on the page");
+  assert.ok(out.style.fontFamily!.startsWith("Poppins"), `the card is re-fonted to the page: ${out.style.fontFamily}`);
+  assert.ok((out.children[0].style.fontFamily ?? "").startsWith("Poppins"), "and so is its text");
+
+  // A dark page keeps a dark look, and a project whose theme someone set keeps that theme.
+  const dark = themeFromAst({ id: "d", type: "Page", name: "Dark", props: {}, style: { background: "#0a0a0d", color: "#f2f2f4" }, children: [] });
+  assert.equal(dark.canvas.toUpperCase(), "#0A0A0D");
+  assert.ok(contrastRatio(dark.text, dark.canvas) >= 4.5);
+  const themed = lookOf({ id: "x", name: "X", ast: cream, theme: { canvas: "#101014", surface: "#101014", surfaceAlt: "#1b1b21", border: "#26262e", text: "#f2f2f4", muted: "#8a8a93", accent: "#f3f3f5", accentText: "#0a0a0c", font: "Inter, system-ui, sans-serif", radius: "10px" } } as never);
+  assert.equal(themed.canvas, "#101014", "a theme someone set wins over the derived look");
 });
 
 console.log(`\n${passed} checks passed`);
