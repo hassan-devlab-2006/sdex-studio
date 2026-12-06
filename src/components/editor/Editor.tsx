@@ -33,7 +33,7 @@ import {
 } from "@/lib/ast/ops";
 import { buildPreset } from "@/lib/ast/library";
 import { FORGE_BUILD } from "@/lib/build";
-import { DEFAULT_THEME, retokenProject, themeOf, type ForgeTheme } from "@/lib/ast/theme";
+import { DEFAULT_THEME, retheme, retokenProject, themeOf, type ForgeTheme } from "@/lib/ast/theme";
 import { lookOf } from "@/lib/ast/look";
 import { editSelection } from "@/lib/editor/mutations";
 import { carriedLine, combineReports, planSwap, swapInTree, reportLine, type SwapReport } from "@/lib/ast/swap";
