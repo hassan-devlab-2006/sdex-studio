@@ -145,6 +145,21 @@ jobs:
       # "unterminated string parsing line". The Store package does not go through that wrapper, so it
       # builds here; the NSIS installer waits for the upstream fix.
       # https://github.com/electron-userland/electron-builder/issues/10689
+      # The desktop app serves template photos out of the downloaded pack (src/app/brandimg/[...path]),
+      # so the photo library is dead weight in the installer. Removing it here rather than trusting a
+      # file filter is the one thing every packaging target honours: electron-builder's msix path
+      # ignored the extraResources filter and shipped all 613 MB anyway.
+      - name: Drop the photo library from the package
+        shell: pwsh
+        run: |
+          if (Test-Path -LiteralPath "public/brandimg") {
+            $bytes = (Get-ChildItem -LiteralPath "public/brandimg" -Recurse -File | Measure-Object -Property Length -Sum).Sum
+            "removing public/brandimg = {0} MB ({1} bytes)" -f [math]::Round($bytes / 1MB, 1), $bytes
+            Remove-Item -LiteralPath "public/brandimg" -Recurse -Force
+          }
+          if (Test-Path -LiteralPath "public/brandimg") { throw "public/brandimg is still here, so it would be packaged" }
+          "public/brandimg is out of the package"
+
       - name: Package the Store app
         run: npx electron-builder --win msix --config electron-builder.yml --publish never
 
