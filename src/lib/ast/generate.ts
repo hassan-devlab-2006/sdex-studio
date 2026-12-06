@@ -61,7 +61,7 @@ type Profile = {
 };
 
 /** Real files under public/brandimg, chosen per archetype so the pictures fit the subject. */
-const IMAGES: Record<ArchetypeId, string[]> = {
+export const IMAGES: Record<ArchetypeId, string[]> = {
   restaurant: [
     "/brandimg/abou_el_sid/01-abou-el-sid-salad.webp",
     "/brandimg/abou_el_sid/02-tehina.webp",
@@ -452,9 +452,10 @@ export async function generateSite(input: GenerateInput): Promise<{ ast: ForgeNo
   const sourceTokens = chosen.name
     .replace(/\([^)]*\)/g, " ")
     .split(/[^A-Za-z0-9&']+/)
-    .filter((w) => w.length > 2 && !/^(web|app|home|menu|site|page|the|and|new|conversation|dashboard)$/i.test(w));
+    .filter((w) => w.length > 1 && !/^(web|app|home|menu|site|page|the|and|new|conversation|dashboard)$/i.test(w));
   if (sourceTokens.length) {
-    const rx = new RegExp(`\\b(${sourceTokens.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "gi");
+    // "YO!" arrives as "YO" plus a bang, so the boundary has to allow trailing punctuation.
+    const rx = new RegExp(`\\b(${sourceTokens.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b!?`, "gi");
     walk(ast, (node) => {
       for (const [k, v] of Object.entries(node.props)) {
         if (typeof v === "string" && v.match(rx)) node.props[k] = v.replace(rx, brand);
@@ -487,18 +488,32 @@ export async function generateSite(input: GenerateInput): Promise<{ ast: ForgeNo
     setText(node, profile.sections[i]);
   });
 
-  // Brand in the nav, and the first button-shaped box takes the archetype's call to action.
-  let brandSet = false;
+  // Nav: the first row near the top that carries a few short labels is the site's menu, whatever the
+  // template called it. Its first label is the logo, the rest are links.
+  const shortTexts = (node: ForgeNode): ForgeNode[] => {
+    const out: ForgeNode[] = [];
+    const collect = (n: ForgeNode) => {
+      if (n.type === "Text") {
+        const t = String(n.props.text ?? "").trim();
+        if (t && t.length < 30) out.push(n);
+        return;
+      }
+      n.children.forEach(collect);
+    };
+    collect(node);
+    return out;
+  };
+  let seenNodes = 0;
+  let navDone = false;
   walk(ast, (node) => {
-    if (brandSet || !/row/i.test(node.type) || !/nav/i.test(node.name)) return;
-    const first = node.children.find((c) => c.type === "Text" && String(c.props.text ?? "").length < 30);
-    if (first) {
-      setText(first, brand);
-      brandSet = true;
-      // The rest of the nav is the captured site's own menu ("Features", "Plans and Pricing").
-      const labels = node.children.filter((c) => c.type === "Text" && String(c.props.text ?? "").trim().length > 0);
-      labels.slice(1, 1 + profile.nav.length).forEach((c, i) => setText(c, profile.nav[i]));
-    }
+    if (navDone) return;
+    seenNodes += 1;
+    if (seenNodes > 160 || !/row/i.test(node.type)) return;
+    const labels = shortTexts(node);
+    if (labels.length < 3) return;
+    setText(labels[0], brand);
+    labels.slice(1, 1 + profile.nav.length).forEach((c, i) => setText(c, profile.nav[i]));
+    navDone = true;
   });
   let ctaSet = false;  walk(ast, (node) => {
     if (ctaSet || node.type !== "Box") return;
