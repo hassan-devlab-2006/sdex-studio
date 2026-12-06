@@ -9,7 +9,7 @@ import { ELEMENTS } from "@/lib/ast/registry";
 import { FONTS } from "@/lib/ast/fonts";
 import { THEME_COLOR_FIELDS, type ForgeTheme } from "@/lib/ast/theme";
 import { Icon } from "./Icon";
-import { FileText, Folder, Palette, Search } from "lucide-react";
+import { FileText, Palette, Search } from "lucide-react";
 import { collectColors } from "@/lib/ast/ops";
 
 const GROUPS = ["Page sections", "Basic Elements", "Layout", "Advanced"] as const;
@@ -88,7 +88,6 @@ export function ControlsPanel({
   onResizeStart,
   projects,
   activeProjectId,
-  onSelectProject,
   onSelectNodes,
   onInsertPreset,
   theme,
@@ -184,22 +183,6 @@ export function ControlsPanel({
 
   return (
     <aside aria-label="Project controls" className="relative flex min-w-0 flex-col border-r border-[color:var(--line-2)] bg-[var(--bg-2)]" style={{ width }}>
-      <div className="mx-2 mt-2 flex h-[30px] items-center gap-2 rounded-[7px] bg-[#161616] px-2">
-        <Folder size={14} strokeWidth={1.5} className="flex-none text-[#8a8a8a]" />
-        <select
-          aria-label="Active project"
-          value={activeProject.id}
-          onChange={(event) => onSelectProject(event.target.value)}
-          className="w-full appearance-none bg-transparent text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none"
-        >
-          {projects.map((project) => (
-            <option key={project.id} value={project.id} className="bg-[var(--bg-2)]">
-              {project.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
       <div className="flex h-[44px] flex-none items-center gap-1 border-b border-[#1c1c1c] px-2" data-testid="panel-header">
         {([["pages", "Pages"], ["layers", "Layers"], ["insert", "Parts"]] as const).map(([id, label]) => (
           <button

@@ -496,12 +496,8 @@ export function Canvas({
                   title={active ? `${project.name}: the preview you are editing` : `${project.name}: click to edit this one`}
                   className={`max-w-[240px] truncate text-[length:var(--text-md)] ${active ? "font-semibold text-[color:var(--fg-1)]" : "font-medium text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"}`}
                 >
-                  {project.name}
-                </button>
-                <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">/</span>
-                <span className="truncate text-[length:var(--text-sm)] text-[color:var(--fg-3)]" title="The page this preview opens on">
                   {pageNameOf(project.ast)}
-                </span>
+                </button>
                 <span className={`ml-1 rounded-full border px-1.5 py-[1px] text-[length:var(--text-xs)] ${active ? "border-[color:var(--accent)]/50 text-[color:var(--accent)]" : "border-[color:var(--line-2)] text-[color:var(--fg-3)]"}`}>
                   {active ? "Editing" : "Drop target"}
                 </span>

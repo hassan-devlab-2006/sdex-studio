@@ -109,7 +109,7 @@ export function RightPanelSlot() {
         node={node ?? api.activeProject.ast}
         nodes={nodes}
         selectionLabel={node ? undefined : "page"}
-        documentLabel={`${api.activeProject.name} / ${String(api.activeProject.ast.props.view ?? "") || "Home"}`}
+        documentLabel={String(api.activeProject.ast.props.view ?? "") || "Home"}
         pageName={String(api.activeProject.ast.props.view ?? "") || "Home"}
         onStyle={api.setStyle}
         onProp={api.setProp}
