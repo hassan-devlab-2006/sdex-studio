@@ -187,6 +187,9 @@ function palette(name: string, accent: string): Record<string, string> {
     "#d5d5dc": P.soft, "#c9c9d2": P.soft, "#c3c3cc": P.soft, "#cfcfd8": P.soft, "#b6b6c0": P.soft, "#b9b9c3": P.soft,
     "#a8a8b2": P.muted, "#a9a9b4": P.muted, "#8a8a93": P.muted, "#8a8a95": P.muted, "#8d8d98": P.muted, "#7d7d88": P.muted, "#7b7b86": P.muted, "#6d6d78": P.muted, "#5e5e69": P.muted,
     "#f3f3f5": accent, "#d9d9e1": accent, "#0a0a0c": onAccent,
+    // The preset library's own accent (library.ts ACCENT) and its on-accent ink. Without these two the
+    // donor's purple survived every palette and the accent somebody asked for never reached the page.
+    "#5b5bd6": accent, "#fffffe": onAccent,
     // Accent tints for icon chips, active nav pills and delta pills (sentinel source hexes, unused elsewhere).
     "#2f2f45": mixHex(P.bg, accent, 0.14), "#47476a": mixHex(P.bg, accent, 0.30),
   };

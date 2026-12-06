@@ -231,7 +231,9 @@ export function applyPlatform(p: ApiProject, raw: unknown): Result {
     // its own accent hex, and then a theme token holding the requested colour matches nothing and
     // set_theme repaints nothing. Take the first colour in the tree that is not a palette structure.
     const structural = new Set([pal.bg, pal.surface, pal.alt, pal.border, pal.text, pal.soft, pal.muted, "#FFFFFF", "#0A0A0C", "#000000"].map((c) => c.toUpperCase()));
-    const painted = collectColors(built, 24).map((c) => c.toUpperCase()).find((c) => !structural.has(c));
+    const asked = /^#[0-9a-fA-F]{6}$/.test(params.accent ?? "") ? params.accent!.toUpperCase() : "";
+    const seen = collectColors(built, 24).map((c) => c.toUpperCase());
+    const painted = (asked && seen.includes(asked) ? asked : seen.find((c) => !structural.has(c))) ?? "";
     const accent = painted ?? (/^#[0-9a-fA-F]{6}$/.test(params.accent ?? "") ? params.accent!.toUpperCase() : pal.accent);
     writeProject(p.id, (x) => {
       const prev = { ...DEFAULT_THEME, ...(x.theme ?? {}) } as ForgeTheme;
