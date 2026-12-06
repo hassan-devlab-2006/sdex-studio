@@ -56,6 +56,81 @@ for (const meta of TEMPLATE_CATALOG) {
 }
 console.log("templates compared:", templateStrings.length);
 
+const PLACEHOLDER = /\b(lorem|ipsum|dolor sit|placeholder|todo|tbd|xxx|coming soon|undefined|null|sample text|example text|insert )\b/i;
+
+/**
+ * A page is complete when every section carries prose under its heading, no placeholder text survives, and
+ * no sentence is printed twice on the same page. These are the rules that make "a whole page" mean something
+ * a person would accept, not just a page that exists.
+ */
+const completenessOf = (root: ForgeNode, page: string): string[] => {
+  const out: string[] = [];
+  const pageSections = root.children.filter((c) => {
+    const vs = String(c.props.view ?? "").split("|").map((x) => x.trim()).filter(Boolean);
+    return !vs.length || vs.includes(page);
+  });
+  const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
+  const sentences = (t: string) => t.split(/(?<=[.!?])\s+/).map((x) => x.replace(/[^A-Za-z0-9 ]/g, " ").replace(/\s+/g, " ").trim().toLowerCase()).filter((x) => x.split(" ").length >= 6); // a short label is not a sentence
+  const printed = new Map<string, string>();
+
+  for (const sec of pageSections) {
+    // The nav and the footer are shared chrome: they repeat on every page on purpose, so they are held to the
+    // placeholder rule only, not to the once-per-page rule.
+    const chrome = /^(nav|footer)$/i.test(sec.name);
+    let body = 0;
+    let heads = 0;
+    let images = 0;
+    const walk = (n: ForgeNode, inCode: boolean) => {
+      const code = inCode || /mono/i.test(String(n.style?.fontFamily ?? ""));
+      if (n.type === "Image") images += 1;
+      if (n.type === "Heading" || n.type === "Text") {
+        const t = String(n.props.text ?? "").trim();
+        if (!t) {
+          if (!code) out.push(`${page}/${sec.name}: an empty ${n.type.toLowerCase()}`);
+        } else if (n.type === "Heading") {
+          heads += words(t);
+        } else {
+          body += words(t);
+          if (PLACEHOLDER.test(t)) out.push(`${page}/${sec.name}: placeholder text "${t.slice(0, 40)}"`);
+          for (const sent of chrome ? [] : sentences(t)) {
+            const first = printed.get(sent);
+            if (first === undefined) printed.set(sent, t.slice(0, 60));
+            else out.push(`${page}: the same sentence is printed twice ("${first.slice(0, 50)}...")`);
+          }
+        }
+      }
+      n.children.forEach((c) => walk(c, code));
+    };
+    walk(sec, false);
+    if (chrome) continue;
+    if (heads && body < 8 && images === 0) out.push(`${page}/${sec.name}: a heading with ${body} words under it`);
+    if (!heads && body < 4 && images === 0) out.push(`${page}/${sec.name}: ${body} words and no picture, which is a blank section`);
+  }
+  // A phrase can be repeated without the whole sentence repeating ("the counter is kept for walk-ins" inside
+  // three different sentences). Six words in a row, twice on one page, is a repetition a reader notices.
+  const stream: string[] = [];
+  for (const sec of pageSections) {
+    if (/^(nav|footer)$/i.test(sec.name)) continue;
+    const walk = (n: ForgeNode) => {
+      // Button labels are UI, not prose: a page is allowed to offer the same two actions in its hero and in
+      // the closing band.
+      if (/^button$/i.test(n.name)) return;
+      const t = String(n.props.text ?? "").trim();
+      if (t) stream.push(...t.replace(/[^A-Za-z0-9 ]/g, " ").toLowerCase().split(/\s+/).filter(Boolean));
+      n.children.forEach(walk);
+    };
+    walk(sec);
+  }
+  const seen = new Map<string, number>();
+  for (let i = 0; i + 6 <= stream.length; i++) {
+    const key = stream.slice(i, i + 6).join(" ");
+    const n = (seen.get(key) ?? 0) + 1;
+    seen.set(key, n);
+    if (n === 2) out.push(`${page}: the phrase "${key}" appears twice on the page`);
+  }
+  return out;
+};
+
 const rows: any[] = [];
 const problems: string[] = [];
 
@@ -103,6 +178,7 @@ for (const subject of SUBJECTS) {
     for (const src of srcs) if (!existsSync("public" + src)) problems.push(`${subject.slug}/${page}: image ${src} does not exist on disk`);
     if (!["docs", "product"].includes(report.archetype) && imgs === 0 && page !== "contact" && page !== "changelog" && page !== "pricing" && page !== "membership") problems.push(`${subject.slug}/${page}: no photograph`);
     if (worst.ratio > 0.2) problems.push(`${subject.slug}/${page}: shares ${worst.ratio} of its strings with template ${worst.id}`);
+    for (const p of completenessOf(ast, page)) problems.push(`${subject.slug}/${p}`);
   }
 
   rows.push({ slug: subject.slug, archetype: report.archetype, brand: report.brand, pages, links: links.length, images: report.images, strings: report.strings, design: report.design, pageRows });

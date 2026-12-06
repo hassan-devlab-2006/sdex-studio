@@ -150,7 +150,7 @@ const brandName = (archetype: Archetype, subject: string): string => {
 
 /** One heading per section, so a page never repeats the same title three times. */
 const HEADS: Record<Archetype, Record<string, string>> = {
-  restaurant: { priceList: "This week's menu", gallery: "From the kitchen", contact: "Find us", cta: "Book the counter", ctaSub: "The counter is kept for walk-ins. Tables are best booked a week ahead." },
+  restaurant: { priceList: "This week's menu", gallery: "From the kitchen", contact: "Find us", cta: "Book the counter", ctaSub: "Tuesday to Sunday, six until eleven. Book a week ahead and the back room is yours." },
   portfolio: { gallery: "Selected work", articles: "Case studies", cta: "Start a project", ctaSub: "Two projects a quarter, so there is room for yours. Tell me what you are making." },
   agency: { features: "What we do", splits: "Recent launches", articles: "Case studies", cta: "Talk to us", ctaSub: "One conversation, then a written plan with a fixed price per phase." },
   shop: { gallery: "In the workshop", priceList: "The collection", cta: "Shop the collection", ctaSub: "Thirty-day returns, and we pay the postage back." },
@@ -489,8 +489,8 @@ const PAGE_COPY: Record<Archetype, Record<string, PageOverride>> = {
     },
     contact: {
       title: "Find us on the Corniche",
-      sub: "The counter is kept for walk-ins. Tables are best booked a week ahead, and the back room takes fourteen.",
-      body: "The room is on the Corniche, the counter is kept for walk-ins, and the back room seats fourteen.",
+      sub: "Five minutes from the marina, with the fire in the window and a back room for fourteen.",
+      body: "Walk in and take a stool at the counter, or book a table a week ahead. The back room comes with its own menu.",
       heads: { contact: "Where we are", faq: "Getting here" },
       faq: [
         { q: "Is there parking?", a: "The side street behind the kitchen is free after six. The tram stops two minutes away at the Corniche." },
@@ -514,7 +514,7 @@ const PAGE_COPY: Record<Archetype, Record<string, PageOverride>> = {
     contact: {
       title: "Tell me what you are making",
       sub: "Two projects a quarter. Send the shape of the thing and the deadline you are working to.",
-      body: "Write with the shape of the thing and the deadline, and you get an answer either way inside two days.",
+      body: "Write with what you are making and when it is needed, and you get an answer either way inside two days.",
       heads: { contact: "Where to find me", faq: "Working together" },
       faq: [
         { q: "What does a project cost?", a: "Identity work starts at £9,000. An editorial system is quoted per issue count, after a look at what exists." },
@@ -731,6 +731,15 @@ const PAGE_COPY: Record<Archetype, Record<string, PageOverride>> = {
 };
 
 /** How many photographs a section reads, so no page shows the same frame twice. */
+/**
+ * A section can need a particular kind of photograph. "How I work" on a portfolio About page is about the
+ * work, so it takes the editorial spread rather than whatever frame the page cursor happens to reach (that
+ * was a film still of a face in close-up).
+ */
+const SECTION_PHOTO: Partial<Record<Archetype, Partial<Record<SectionName, number>>>> = {
+  portfolio: { story: 1 },
+};
+
 const FRAMES: Partial<Record<SectionName, number>> = {
   heroSplit: 1,
   heroCentered: 1,
@@ -788,7 +797,10 @@ export function composeSite(input: SiteInput): { ast: ForgeNode; report: SiteRep
     let cursor = photos.length ? (pi * 2) % photos.length : 0;
     for (const name of page.sections) {
       const frames = FRAMES[name] ?? 0;
-      const window = photos.length && frames ? Array.from({ length: Math.min(frames, photos.length) }, (_, k) => photos[(cursor + k) % photos.length]) : [];
+      const prefer = SECTION_PHOTO[archetype]?.[name];
+      const window = prefer !== undefined && photos[prefer]
+        ? [photos[prefer]]
+        : photos.length && frames ? Array.from({ length: Math.min(frames, photos.length) }, (_, k) => photos[(cursor + k) % photos.length]) : [];
       cursor = photos.length ? (cursor + frames) % photos.length : 0;
       const node = SECTIONS[name]({ d, brand, copy, photos: window, pages: links });
       node.props = { ...node.props, view: page.id };
