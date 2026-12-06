@@ -28,6 +28,8 @@ export type AssetBrowserProps = {
   pill?: string;
   /** Turn an item into a drag source, when the surface lets you drag it onto the canvas. */
   draggable?: boolean;
+  /** Horizontal gutter for the toolbar, chips and grid, so a page can align with its own header. */
+  gutter?: string;
   variant?: "panel" | "page";
 };
 
@@ -43,6 +45,7 @@ export function AssetBrowser({
   emptyBody = "Try a different word, or a different kind.",
   draggable = false,
   variant = "panel",
+  gutter = "px-3",
   pill,
 }: AssetBrowserProps) {
   const [kind, setKind] = useState<AssetKind | "all">(initialKind);
@@ -60,7 +63,7 @@ export function AssetBrowser({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="asset-browser">
-      <div className="flex flex-none items-center gap-2 border-b border-[color:var(--line-1)] px-3 py-2">
+      <div className={`flex flex-none items-center gap-2 border-b border-[color:var(--line-1)] ${gutter} py-2`}>
         <div className="flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-2 focus-within:border-[color:var(--accent-line)]">
           <Icon name="search" size={14} className="text-[color:var(--fg-3)]" />
           <input
@@ -78,7 +81,7 @@ export function AssetBrowser({
 
       {/* One kind means there is nothing to switch between, so the row would only add noise. */}
       {chipKinds.length > 1 && (
-      <div className="flex flex-none items-center gap-1 overflow-x-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className={`flex flex-none items-center gap-1 overflow-x-auto ${gutter} py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
         {(["all", ...chipKinds] as (AssetKind | "all")[]).map((k) => {
           const active = kind === k;
           const n = k === "all" ? items.length : counts[k as AssetKind];
@@ -100,7 +103,7 @@ export function AssetBrowser({
       )}
 
       {showCats && cats && (
-        <div className="flex flex-none items-center gap-1 overflow-x-auto px-3 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className={`flex flex-none items-center gap-1 overflow-x-auto ${gutter} pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
           {[{ id: "all", label: "All", count: counts.template }, ...cats].map((c) => (
             <button
               key={c.id}
@@ -115,7 +118,7 @@ export function AssetBrowser({
         </div>
       )}
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-6">
+      <div className={`min-h-0 flex-1 overflow-y-auto ${gutter} pb-6`}>
         {shown.length === 0 ? (
           <div className="mx-auto mt-10 max-w-[280px] text-center" data-testid="asset-empty">
             <span className="mx-auto mb-3 flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-3)]">

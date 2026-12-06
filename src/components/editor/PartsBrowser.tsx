@@ -100,22 +100,21 @@ export function PartsBrowser({ onStart }: { onStart: (item: { kind: "piece"; nam
 
   if (!openKindId) {
     return (
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-8">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-testid="parts-kinds">
+      <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8">
+        <div className="grid gap-2.5" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(232px, 1fr))" }} data-testid="parts-kinds">
           {PIECE_KINDS.map((kind) => (
             <button
               key={kind.id}
               type="button"
               data-testid={`parts-kind-${kind.id}`}
               onClick={() => { setOpenKindId(kind.id); setQ(""); setShown(PAGE); setError(""); }}
-              className="group flex flex-col items-start gap-1.5 rounded-[var(--radius-lg)] border border-[color:var(--line-1)] bg-[var(--bg-2)] p-4 text-left transition hover:border-[color:var(--line-3)] hover:bg-[var(--bg-raised)]"
+              className="group flex flex-col items-start gap-1 rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-3.5 py-3 text-left transition-colors hover:border-[color:var(--line-2)] hover:bg-[var(--bg-raised)]"
             >
               <span className="flex w-full items-baseline gap-2">
                 <span className="truncate text-[length:var(--text-lg)] font-medium text-[color:var(--fg-1)]">{kind.name}</span>
-                <span className="ml-auto flex-none rounded-full bg-[var(--bg-4)] px-2 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{kind.count}</span>
+                <span className="ml-auto flex-none text-[length:var(--text-xs)] tabular-nums text-[color:var(--fg-3)]">{kind.count}</span>
               </span>
-              <span className="text-[length:var(--text-sm)] leading-snug text-[color:var(--fg-3)]">{kind.blurb}</span>
-              <span className="mt-1 text-[length:var(--text-xs)] text-[color:var(--fg-4)] opacity-0 transition group-hover:opacity-100">Open {kind.count} pieces</span>
+              <span className="line-clamp-2 text-[length:var(--text-sm)] leading-snug text-[color:var(--fg-3)]">{kind.blurb}</span>
             </button>
           ))}
         </div>
@@ -125,30 +124,30 @@ export function PartsBrowser({ onStart }: { onStart: (item: { kind: "piece"; nam
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex-none px-5">
+      <div className="flex-none px-6">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => { setOpenKindId(null); setQ(""); setError(""); }}
-            className="flex h-[28px] items-center gap-1.5 rounded-[var(--radius-md)] border border-[color:var(--line-2)] px-2.5 text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
+            className="flex h-[26px] items-center gap-1.5 rounded-full px-2 text-[length:var(--text-sm)] text-[color:var(--fg-3)] transition-colors hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-1)]"
           >
             ← All parts
           </button>
           <span className="text-[length:var(--text-lg)] font-medium text-[color:var(--fg-1)]">{meta?.name}</span>
-          <span className="rounded-full bg-[var(--bg-4)] px-2 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{meta?.count}</span>
+          <span className="text-[length:var(--text-sm)] tabular-nums text-[color:var(--fg-3)]">{meta?.count}</span>
           <span className="hidden text-[length:var(--text-sm)] text-[color:var(--fg-3)] md:inline">{meta?.blurb}</span>
-        </div>
-        <div className="mb-3 flex h-[36px] w-full max-w-[420px] items-center rounded-full bg-[var(--bg-raised)] px-4">
-          <input
-            value={q}
-            onChange={(e) => { setQ(e.target.value); setShown(PAGE); }}
-            placeholder={`Search ${meta?.count ?? 0} ${(meta?.name ?? "parts").toLowerCase()}`}
-            aria-label="Search this kind of part"
-            className="w-full bg-transparent text-[length:var(--text-md)] text-[color:var(--fg-2)] outline-none placeholder:text-[color:var(--fg-3)]"
-          />
+          <div className="ml-auto flex h-[30px] w-[220px] items-center gap-2 rounded-full bg-[var(--bg-raised)] px-3">
+            <input
+              value={q}
+              onChange={(e) => { setQ(e.target.value); setShown(PAGE); }}
+              placeholder={`Search ${meta?.count ?? 0} ${(meta?.name ?? "parts").toLowerCase()}`}
+              aria-label="Search this kind of part"
+              className="w-full bg-transparent text-[length:var(--text-md)] text-[color:var(--fg-1)] outline-none placeholder:text-[color:var(--fg-3)]"
+            />
+          </div>
         </div>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-8">
+      <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8">
         {error && <p className="mb-3 text-[length:var(--text-md)] text-[#f2a0a4]">{error}</p>}
         {!loaded && !error && <p className="mt-10 text-center text-[length:var(--text-md)] text-[color:var(--fg-3)]">Loading {meta?.count} pieces…</p>}
         {loaded && pieces.length === 0 && (
