@@ -412,10 +412,10 @@ async function createWindow() {
     minHeight: 700,
     show: false,
     backgroundColor: "#0c0c0e",
-    // The app draws its own title bar, menu bar and window buttons.
-    frame: false,
+    // The app draws its own title bar and menu bar. The window keeps its frame, because Windows only
+    // draws the native caption buttons (minimize, maximize, close) when there is one: with frame
+    // false the overlay is ignored and the window ships with no way to close it.
     titleBarStyle: "hidden",
-    // Real Windows caption buttons, drawn by the system over the app's own 32px title bar.
     titleBarOverlay: { color: "#101216", symbolColor: "#a0a8b5", height: 32 },
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
