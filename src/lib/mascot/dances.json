@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "dances": [
+    {
+      "id": "disco",
+      "label": "Disco",
+      "duration": 1.2,
+      "tracks": {
+        "y": { "wave": "abs-sin", "amplitude": 0.16, "cycles": 1 },
+        "rz": { "wave": "sin", "amplitude": 0.12, "cycles": 1 },
+        "al": { "wave": "sin", "amplitude": 0.45, "offset": 1.7, "cycles": 1 },
+        "ar": { "wave": "sin", "amplitude": -0.45, "offset": 1.7, "cycles": 1 },
+        "ll": { "wave": "sin", "amplitude": 0.35, "cycles": 1 },
+        "lr": { "wave": "sin", "amplitude": -0.35, "cycles": 1 },
+        "hz": { "wave": "sin", "amplitude": 0.12, "cycles": 2 }
+      }
+    },
+    {
+      "id": "shuffle",
+      "label": "Shuffle",
+      "duration": 1.05,
+      "tracks": {
+        "y": { "wave": "abs-sin", "amplitude": 0.12, "cycles": 2 },
+        "px": { "wave": "triangle", "amplitude": 0.13, "cycles": 1 },
+        "ll": { "wave": "sin", "amplitude": 0.48, "cycles": 2 },
+        "lr": { "wave": "sin", "amplitude": -0.48, "cycles": 2 },
+        "alx": { "wave": "sin", "amplitude": 0.35, "cycles": 2 },
+        "arx": { "wave": "sin", "amplitude": -0.35, "cycles": 2 },
+        "al": { "wave": "sin", "amplitude": 0.32, "offset": 0.45, "cycles": 1 },
+        "ar": { "wave": "sin", "amplitude": -0.32, "offset": 0.45, "cycles": 1 }
+      }
+    },
+    {
+      "id": "robot-dance",
+      "label": "Robot dance",
+      "duration": 1.6,
+      "tracks": {
+        "rx": { "wave": "triangle", "amplitude": 0.04, "cycles": 1 },
+        "rz": { "wave": "triangle", "amplitude": 0.06, "cycles": 1 },
+        "ry": { "wave": "triangle", "amplitude": 0.45, "cycles": 1 },
+        "al": { "wave": "triangle", "amplitude": 0.32, "offset": 1.4, "cycles": 1 },
+        "ar": { "wave": "triangle", "amplitude": -0.32, "offset": 1.4, "cycles": 1 },
+        "alx": { "wave": "triangle", "amplitude": 0.55, "cycles": 1 },
+        "arx": { "wave": "triangle", "amplitude": -0.55, "cycles": 1 },
+        "blink": { "wave": "triangle", "amplitude": 0.3, "offset": 0.7, "cycles": 2 }
+      }
+    }
+  ]
+}

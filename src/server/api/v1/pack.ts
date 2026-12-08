@@ -1,19 +1,23 @@
 import { NextResponse } from "next/server";
-import { packStatus, startPackDownload } from "@/lib/server/pack";
+import { allPackStatuses, PACK_CATEGORIES, startPackDownload } from "@/lib/server/assetPacks";
 
 export const dynamic = "force-dynamic";
+const headers = { "Cache-Control": "no-store" };
 
-/**
- * The template pack: what is installed, and the switch that installs it.
- *
- * GET answers with the state the button draws itself from, including a run in progress, so a second
- * window sees the same progress rather than starting a second download. POST starts the run and
- * answers at once; the download continues on the server, and the page polls GET while it does.
- */
+/** Read every optional category's real install and transfer state. */
 export async function GET() {
-  return NextResponse.json(packStatus(), { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ packs: allPackStatuses() }, { headers });
 }
 
-export async function POST() {
-  return NextResponse.json(startPackDownload(), { headers: { "Cache-Control": "no-store" } });
+/** Start or resume exactly one category; existing verified parts are retained. */
+export async function POST(req: Request) {
+  let body: { category?: unknown };
+  try { body = await req.json() as { category?: unknown }; }
+  catch { return NextResponse.json({ error: "send a JSON object with a category" }, { status: 400, headers }); }
+  if (typeof body.category !== "string" || !PACK_CATEGORIES.includes(body.category as (typeof PACK_CATEGORIES)[number])) {
+    return NextResponse.json({ error: "unknown pack category" }, { status: 400, headers });
+  }
+  const status = startPackDownload(body.category);
+  if (!status) return NextResponse.json({ error: "could not start this pack" }, { status: 500, headers });
+  return NextResponse.json(status, { headers });
 }

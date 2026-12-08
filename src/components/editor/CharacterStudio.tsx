@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ACCESSORIES, ANIMS, BOTTOMS, CHARACTER_VIEWBOX, CLOTH_COLORS, GLASSES, HAIR_COLORS, HAIR_STYLES, HATS,
   SHOES, SKINS, TOPS, dominantColor, renderCharacter, type Opt,
 } from "@/lib/ast/character";
 import { AGENT_BODY, AGENT_KINDS, EXPRESSIONS, FAMILY_KINDS, OUTFITS } from "@/lib/ast/agents";
+import { parseDanceCatalog, type DanceDefinition } from "@/lib/mascot/motion";
 import { LazyMascot } from "@/components/mascot/LazyMascot";
 
 type Props = { props: Record<string, string>; onProp: (key: string, value: string) => void; seed: string };
@@ -61,6 +62,23 @@ export function CharacterStudio({ props, onProp, seed }: Props) {
   const [target, setTarget] = useState<"top" | "bottom">("top");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
+  const [dances, setDances] = useState<DanceDefinition[]>([]);
+
+  useEffect(() => {
+    let live = true;
+    const load = async () => {
+      try {
+        const res = await fetch("/dances/index.json", { cache: "no-store" });
+        const next = res.ok ? parseDanceCatalog(await res.json()) : [];
+        if (live) setDances(next);
+      } catch {
+        if (live) setDances([]);
+      }
+    };
+    void load();
+    window.addEventListener("sdex-pack-installed", load);
+    return () => { live = false; window.removeEventListener("sdex-pack-installed", load); };
+  }, []);
 
   async function fromPhoto(file: File | undefined) {
     if (!file) return;
@@ -137,7 +155,7 @@ export function CharacterStudio({ props, onProp, seed }: Props) {
       <Group title={`Animation · ${ANIMS.length} presets`}>
         <div className="flex flex-wrap gap-1">
           {ANIMS.map((a) => (
-            <button type="button" key={a.id} onClick={() => onProp("anim", a.id)} className={`rounded-full border px-2 py-[3px] text-[length:var(--text-sm)] ${props.anim === a.id ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-2)]" : "border-[color:var(--bg-4)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]"}`}>{a.label}</button>
+            <button type="button" key={a.id} onClick={() => onProp("*", JSON.stringify({ anim: a.id, danceJson: "" }))} className={`rounded-full border px-2 py-[3px] text-[length:var(--text-sm)] ${props.anim === a.id ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-2)]" : "border-[color:var(--bg-4)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]"}`}>{a.label}</button>
           ))}
         </div>
         <div className="mt-2.5 flex items-center gap-2">
@@ -145,6 +163,18 @@ export function CharacterStudio({ props, onProp, seed }: Props) {
           <input type="range" min="0.25" max="3" step="0.05" value={props.speed || "1"} onChange={(e) => onProp("speed", e.target.value)} className="h-1 flex-1 accent-white" />
           <span className="w-8 text-right text-[length:var(--text-xs)] tabular-nums text-[color:var(--fg-2)]">{Number(props.speed || 1).toFixed(2)}x</span>
         </div>
+        {props.kind !== "flat" && props.kind !== "plush" && (
+          <div className="mt-3 border-t border-[var(--bg-raised)] pt-2">
+            <div className="mb-1.5 text-[length:var(--text-xs)] font-medium text-[color:var(--fg-3)]">Downloaded dances</div>
+            {dances.length ? (
+              <div className="flex flex-wrap gap-1">
+                {dances.map((dance) => (
+                  <button type="button" key={dance.id} onClick={() => onProp("*", JSON.stringify({ anim: dance.id, danceJson: JSON.stringify(dance) }))} className={`rounded-full border px-2 py-[3px] text-[length:var(--text-sm)] ${props.anim === dance.id ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-2)]" : "border-[color:var(--bg-4)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)]"}`}>{dance.label}</button>
+                ))}
+              </div>
+            ) : <p className="text-[length:var(--text-xs)] leading-[1.4] text-[color:var(--fg-3)]">Download the Dances pack from the top bar to add more motions.</p>}
+          </div>
+        )}
       </Group>
 
       {human && <Group title="Photo to outfit">

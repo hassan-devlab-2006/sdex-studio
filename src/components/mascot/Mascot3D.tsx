@@ -2,12 +2,13 @@
 /**
  * Real 3D character (three.js via react-three-fiber). Drag to orbit 360 degrees.
  * All shapes are procedural primitives, so there is no model file and no licence to carry.
- * This file is self-contained on purpose: the code export ships it as is.
+ * The exporter ships this component together with its declarative motion module.
  */
 import { Component, type ReactNode } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, RoundedBox, ContactShadows } from "@react-three/drei";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { parseDanceCatalog, poseFor, type DanceDefinition } from "@/lib/mascot/motion";
 import type { Group } from "three";
 import * as THREE from "three";
 
@@ -21,55 +22,6 @@ const HEAD: Record<string, { y: number; r: number }> = {
   human: { y: 2.05, r: 0.42 }, bolt: { y: 2.0, r: 0.5 }, blob: { y: 1.3, r: 0.62 }, chibi: { y: 2.05, r: 0.62 },
   orb: { y: 1.45, r: 0.72 }, dotty: { y: 1.0, r: 0.8 }, pinchy: { y: 0.95, r: 0.5 }, bitpet: { y: 1.05, r: 0.47 }, fluff: { y: 1.75, r: 0.58 }, bun: { y: 1.7, r: 0.55 }, gizmo: { y: 1.0, r: 0.5 }, catbot: { y: 2.0, r: 0.5 }, cube: { y: 2.0, r: 0.46 }, ghost: { y: 1.5, r: 0.62 },
 };
-
-type Pose = { y: number; ry: number; rz: number; rx: number; hz: number; hx: number; hy: number; al: number; ar: number; alx: number; arx: number; ll: number; lr: number; blink: number; eyeX: number; glow: number; tail: number; sc: number; px: number };
-const base = (): Pose => ({ y: 0, ry: 0, rz: 0, rx: 0, hz: 0, hx: 0, hy: 0, al: 0.12, ar: 0.12, alx: 0, arx: 0, ll: 0, lr: 0, blink: 1, eyeX: 0, glow: 1, tail: 0, sc: 1, px: 0 });
-
-function pose(anim: string, t: number): Pose {
-  const s = Math.sin, c = Math.cos, p = base();
-  const sw = (hz: number) => s(t * hz * Math.PI * 2);
-  p.glow = 0.8 + 0.2 * sw(0.7);
-  p.y = 0.02 * sw(0.6);
-  const blinkLoop = (per: number) => ((t % per) / per > 0.94 ? 0.1 : 1);
-  p.blink = blinkLoop(3.2);
-  switch (anim) {
-    case "wave": p.ar = 2.6 + 0.4 * sw(2.4); p.hz = 0.06 * sw(1.2); break;
-    case "dance": p.y = 0.1 * Math.abs(sw(1.6)); p.rz = 0.1 * sw(0.8); p.al = 1.8 + 0.5 * sw(1.6); p.ar = 1.8 - 0.5 * sw(1.6); p.ll = 0.3 * sw(0.8); p.lr = -0.3 * sw(0.8); p.hz = 0.15 * sw(1.6); break;
-    case "walk": p.ll = 0.6 * sw(1.2); p.lr = -0.6 * sw(1.2); p.alx = -0.5 * sw(1.2); p.arx = 0.5 * sw(1.2); p.y = 0.03 * Math.abs(sw(2.4)); p.ry = 0.35; break;
-    case "run": p.ll = 1 * sw(2.2); p.lr = -1 * sw(2.2); p.alx = -1.1 * sw(2.2); p.arx = 1.1 * sw(2.2); p.y = 0.08 * Math.abs(sw(4.4)); p.rx = 0.18; p.ry = 0.35; break;
-    case "jump": case "hop": p.y = 0.55 * Math.max(0, sw(0.9)); p.al = p.ar = 1.2 * Math.max(0, sw(0.9)) + 0.1; p.sc = 1 - 0.04 * Math.min(0, sw(0.9)); break;
-    case "spin": case "twirl": p.ry = t * (anim === "spin" ? 3.2 : 5.5); p.al = p.ar = anim === "twirl" ? 1.6 : 0.5; break;
-    case "clap": p.al = p.ar = 0.9; p.alx = -1.3 + 0.35 * sw(3); p.arx = -1.3 + 0.35 * sw(3); p.hz = 0.05 * sw(3); break;
-    case "nod": p.hx = 0.25 * sw(1.1); break;
-    case "shake": p.hy = 0.5 * sw(1.6); break;
-    case "float": case "hover": p.y = 0.22 + 0.14 * sw(0.5); p.rz = 0.04 * sw(0.35); p.al = p.ar = 0.5; p.ll = p.lr = 0.2; break;
-    case "wobble": p.rz = 0.2 * sw(1.1); p.hz = 0.1 * sw(1.1); break;
-    case "bounce": p.y = 0.25 * Math.abs(sw(1.1)); p.sc = 1 + 0.04 * c(t * 7); break;
-    case "flex": p.al = p.ar = 1.7; p.alx = 0; p.hz = 0; p.sc = 1 + 0.03 * sw(1.4); break;
-    case "sway": p.rz = 0.1 * sw(0.6); p.al = 0.3 + 0.2 * sw(0.6); p.ar = 0.3 - 0.2 * sw(0.6); break;
-    case "kick": p.lr = -0.9 * Math.max(0, sw(1.2)); p.arx = 0.6 * Math.max(0, sw(1.2)); break;
-    case "bow": p.rx = 0.7 * (0.5 + 0.5 * sw(0.45)); p.hx = 0.2; break;
-    case "cheer": p.al = p.ar = 2.8 + 0.3 * sw(3); p.y = 0.15 * Math.abs(sw(1.5)); break;
-    case "sleepy": p.hz = 0.2 + 0.05 * sw(0.4); p.hx = 0.3; p.blink = 0.15; p.y = -0.03; break;
-    case "punch": p.arx = -1.5 * Math.max(0, sw(2)); p.alx = 0.3; p.ry = -0.3; break;
-    case "salute": p.ar = 2.4; p.arx = -0.2; p.hz = 0.04; break;
-    case "moonwalk": p.ll = 0.4 * sw(1); p.lr = -0.4 * sw(1); p.px = 0.12 * sw(0.5); p.ry = 1.2; break;
-    case "blink": p.blink = blinkLoop(1.3); break;
-    case "scan": p.eyeX = 0.12 * sw(0.6); p.hy = 0.5 * sw(0.3); break;
-    case "think": p.ar = 1.6; p.arx = -1.1; p.hz = 0.14; p.eyeX = 0.06 * sw(0.4); p.glow = 0.5 + 0.5 * Math.abs(sw(0.8)); break;
-    case "typing": p.alx = -1.2 + 0.4 * sw(4); p.arx = -1.2 - 0.4 * sw(4); p.al = p.ar = 0.5; p.hx = 0.15 + 0.04 * sw(0.5); break;
-    case "glitch": { const k = Math.floor(t * 9); const r = s(k * 91.7) * 43758.5453 % 1; p.px = k % 3 === 0 ? 0.16 * r : 0; p.ry = k % 4 === 0 ? 0.3 * r : 0; p.blink = k % 5 === 0 ? 0.2 : 1; p.glow = k % 2 ? 1 : 0.3; break; }
-    case "pulse": p.sc = 1 + 0.06 * sw(1); p.glow = 0.4 + 0.6 * (0.5 + 0.5 * sw(1)); break;
-    case "shy": p.hz = 0.25; p.hx = 0.25; p.al = p.ar = 0.5; p.alx = p.arx = -0.9; p.rz = 0.03 * sw(0.5); break;
-    case "dizzy": p.hz = 0.25 * sw(1.4); p.rz = 0.1 * sw(0.9); p.eyeX = 0.1 * c(t * 8); p.blink = 0.7 + 0.3 * s(t * 8); break;
-    case "wag": p.tail = 0.6 * sw(2.2); p.y = 0.04 * Math.abs(sw(1.1)); p.hz = 0.07 * sw(1.1); break;
-    case "boot": { const k = (t % 3.4) / 3.4; p.sc = k < 0.12 ? 0.05 + k * 8 : 1 + 0.06 * s(k * 40) * Math.exp(-k * 7); p.glow = k < 0.3 ? s(t * 40) * 0.5 + 0.5 : 1; break; }
-    case "peek": { const k = (t % 4) / 4; p.px = (k < 0.25 ? 1 - k * 4 : k > 0.75 ? (k - 0.75) * 4 : 0) * 0.9; p.rz = p.px * -0.3; break; }
-    case "none": return { ...base(), blink: 1 };
-    default: p.hz = 0.04 * sw(0.35); p.al = 0.14 + 0.03 * sw(0.7); p.ar = 0.14 + 0.03 * s(t * 4.4 + 1);
-  }
-  return p;
-}
 
 const mat = (color: string, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) => <meshStandardMaterial color={color} roughness={0.38} metalness={0.05} {...extra} />;
 const shade = (h: string, a: number) => { const c = new THREE.Color(h); return "#" + c.lerp(new THREE.Color(a > 0 ? "#ffffff" : "#000000"), Math.abs(a)).getHexString(); };
@@ -190,7 +142,7 @@ function PixFace({ expr, color, z, y = 0, gap = 0.17, u = 0.085, eyes }: { expr:
   return <group ref={eyes}>{L}{R}{mouth}</group>;
 }
 
-function Character({ p }: { p: P }) {
+function Character({ p, dances }: { p: P; dances: readonly DanceDefinition[] }) {
   const kind = KINDS.includes(p.kind ?? "") ? (p.kind as string) : "human";
   const body = hex(p.bodyColor, AGENT_BODY[kind] ?? "#3d5bd9");
   const glow = hex(p.glowColor, "var(--accent)");
@@ -205,7 +157,7 @@ function Character({ p }: { p: P }) {
   const reduce = useMemo(() => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches, []);
   useFrame(({ clock }) => {
     const t = reduce ? 0 : clock.elapsedTime * speed;
-    const q = pose(anim, t);
+    const q = poseFor(anim, t, dances);
     if (root.current) { root.current.position.set(q.px, q.y, 0); root.current.rotation.set(q.rx, 0, q.rz); root.current.scale.setScalar(q.sc); }
     if (spin.current) spin.current.rotation.y = q.ry + ((parseFloat(p.yaw ?? "0") || 0) * Math.PI) / 180;
     if (head.current) head.current.rotation.set(q.hx, q.hy, q.hz);
@@ -482,6 +434,30 @@ function hasWebGL(): boolean {
 const REACT_HOVER = "cheer", REACT_CLICK = "twirl";
 export default function Mascot3D({ props, interactive = true, className = "", bg }: { props: P; interactive?: boolean; className?: string; bg?: string }) {
   const [act, setAct] = useState<"" | "hover" | "click">("");
+  const [dances, setDances] = useState<DanceDefinition[]>([]);
+  const embeddedDances = useMemo(() => {
+    try {
+      return props.danceJson ? parseDanceCatalog({ version: 1, dances: [JSON.parse(props.danceJson)] }) : [];
+    } catch {
+      return [];
+    }
+  }, [props.danceJson]);
+  useEffect(() => {
+    let live = true;
+    const load = async () => {
+      try {
+        const res = await fetch("/dances/index.json", { cache: "no-store" });
+        if (!res.ok) { if (live) setDances([]); return; }
+        const parsed = parseDanceCatalog(await res.json());
+        if (live) setDances(parsed);
+      } catch {
+        if (live) setDances([]);
+      }
+    };
+    void load();
+    window.addEventListener("sdex-pack-installed", load);
+    return () => { live = false; window.removeEventListener("sdex-pack-installed", load); };
+  }, []);
   if (props.kind === "flat") return <PlushPet flat still={props.still === "1"} id={props.flat ?? "clawd"} anim={props.anim ?? "bounce"} speed={Math.max(0.25, Math.min(3, parseFloat(props.speed ?? "1") || 1))} className={className} bg={bg} />;
   if (props.kind === "plush") return <PlushPet id={props.plush ?? "puff"} anim={props.anim ?? "bounce"} speed={Math.max(0.25, Math.min(3, parseFloat(props.speed ?? "1") || 1))} className={className} bg={bg} />;
   const fb = <PlushPet id="puff" anim={props.anim ?? "bounce"} speed={1} className={className} bg={bg} />;
@@ -497,7 +473,7 @@ export default function Mascot3D({ props, interactive = true, className = "", bg
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
         <directionalLight position={[-4, 2, -3]} intensity={0.8} color="#9bb4ff" />
         <hemisphereLight args={["#ffffff", "#4a4f66", 0.6]} />
-        <Character p={reactAnim ? { ...props, anim: reactAnim } : props} />
+        <Character p={reactAnim ? { ...props, anim: reactAnim } : props} dances={[...embeddedDances, ...dances]} />
         <ContactShadows position={[0, -0.02, 0]} opacity={0.5} scale={5} blur={2.6} far={2.2} />
         <OrbitControls target={[0, 1.25, 0]} enableZoom={false} enablePan={false} enabled={interactive} autoRotate={auto} autoRotateSpeed={1.6} minPolarAngle={Math.PI * 0.2} maxPolarAngle={Math.PI * 0.62} makeDefault />
       </Canvas>

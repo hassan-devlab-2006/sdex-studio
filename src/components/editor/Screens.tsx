@@ -6,6 +6,7 @@ import { AgentCrew } from "./AgentCrew";
 import { ApiConnect, readConn } from "./ApiConnect";
 import { useState } from "react";
 import { getSessionId } from "@/lib/session";
+import { PackManager } from "./PackManager";
 
 const card = "rounded-[var(--radius-lg)] border border-[color:var(--bg-4)] bg-[var(--bg-1)]";
 const STEPS: [string, string][] = [
@@ -59,7 +60,7 @@ export function SettingsScreen({ project, onAgents, onClose }: { project: ForgeP
   const sid = typeof window !== "undefined" ? getSessionId() : "";
   const clear = (...suffixes: string[]) => { try { Object.keys(window.localStorage).filter((k) => k.startsWith(`forge.${sid}.`) && suffixes.some((x) => k.includes(`.${x}`))).forEach((k) => window.localStorage.removeItem(k)); } catch { /* ignore */ } window.location.reload(); };
   return (
-    <Workspace testid="screen-settings" title="Settings" subtitle="API keys, connections, agent linking and preferences" onClose={onClose}>
+    <Workspace testid="screen-settings" title="Settings" subtitle="Content downloads, API keys, connections and preferences" onClose={onClose}>
       <div className="grid gap-6">
         <div>
           <p className="mb-2 text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-3)]">Agents and API</p>
@@ -69,6 +70,10 @@ export function SettingsScreen({ project, onAgents, onClose }: { project: ForgeP
             {row("Connections", conn ? `${project.name} is connected (revision ${conn.rev}).` : `${project.name} has no agent connected yet.`, <button type="button" className={btn} onClick={onAgents}>{conn ? "View connection" : "Connect"}</button>)}
             {row("Agent docs", "Everything an agent needs: REST, MCP, the AST format and examples.", <a className={`${btn} inline-flex items-center`} href="/docs" target="_blank" rel="noreferrer">Open /docs</a>)}
           </div>
+        </div>
+        <div>
+          <p className="mb-2 text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-3)]">Content downloads</p>
+          <PackManager />
         </div>
         <div>
           <p className="mb-2 text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-3)]">Preferences</p>

@@ -1,0 +1,109 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import JSZip from "jszip";
+import { generateProjectFiles } from "../src/lib/codegen/react";
+import { parseDanceCatalog, poseFor } from "../src/lib/mascot/motion";
+import { serveOptionalAsset } from "../src/lib/server/optionalAssets";
+import { ZipFile } from "../src/lib/server/zipread";
+
+const builtIn = JSON.parse(fs.readFileSync("src/lib/mascot/dances.json", "utf8")) as unknown;
+const dances = parseDanceCatalog(builtIn);
+assert.equal(dances.length, 3, "all authored dances pass runtime validation");
+assert.ok(poseFor("disco", 0.3, dances).y > 0.1, "the downloaded dance definition drives the shared pose evaluator");
+assert.equal(parseDanceCatalog({ version: 1, dances: [{ id: "bad", label: "bad", duration: 1, tracks: { "__proto__": { wave: "sin", amplitude: 2 } } }] }).length, 0, "unknown pose keys are rejected");
+assert.equal(parseDanceCatalog({ version: 1, dances: [{ id: "bad", label: "bad", duration: 1, tracks: { y: { wave: "code", amplitude: 2 } } }] }).length, 0, "unsupported waveforms are rejected");
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sdex-packs-test-"));
+try {
+  const zip = new JSZip();
+  zip.file("brandimg/sample.txt", "asset-data");
+  zip.file("dances/index.json", JSON.stringify(builtIn));
+  const archivePath = path.join(tmp, "sample.zip");
+  fs.writeFileSync(archivePath, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
+  const archive = ZipFile.open(archivePath);
+  try {
+    assert.ok(archive.has("dances/index.json"));
+    assert.equal(archive.read("brandimg/sample.txt").toString("utf8"), "asset-data");
+    assert.ok(archive.names().includes("dances/index.json"));
+  } finally { archive.close(); }
+
+  const unsafe = serveOptionalAsset("brandimg", ["..", "secret.png"]);
+  assert.equal(unsafe.status, 404, "asset endpoints reject traversal paths");
+} finally {
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+
+const project = {
+  id: "dance-export-test",
+  name: "Dance export",
+  ast: {
+    id: "root", type: "Page", name: "Page", props: {}, style: {},
+    children: [{ id: "character", type: "Character", name: "Character", props: { anim: "disco", danceJson: JSON.stringify(dances[0]) }, style: {}, children: [] }],
+  },
+} as never;
+const generated = generateProjectFiles(project);
+const mascot = generated.find((file) => file.path === "components/Mascot3D.tsx");
+const motion = generated.find((file) => file.path === "components/motion.ts");
+const danceCatalog = generated.find((file) => file.path === "public/dances/index.json");
+assert.ok(mascot?.content.includes('from "./motion"'), "exported mascot uses a local motion module");
+assert.ok(motion?.content.includes("export function poseFor"), "export includes its motion evaluator");
+assert.ok(danceCatalog?.content.includes('"disco"'), "export includes a small dance catalogue");
+assert.ok(generated.some((file) => file.language === "tsx" && file.content.includes("danceJson")), "the selected dance definition is embedded with the character props");
+
+const installRoot = fs.mkdtempSync(path.join(os.tmpdir(), "sdex-pack-install-"));
+const oldDataDir = process.env.FORGE_DATA_DIR;
+const oldFetch = globalThis.fetch;
+process.env.FORGE_DATA_DIR = path.join(installRoot, "data");
+const assets = new Map<string, Buffer>();
+const hash = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
+async function addTestPack(category: "templates" | "dances", entries: Record<string, string>, files: number) {
+  const zip = new JSZip();
+  for (const [name, body] of Object.entries(entries)) zip.file(name, body);
+  const bytes = await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" });
+  const name = `${category}-part-0001.bin`;
+  assets.set(name, bytes);
+  const manifest = { category, version: 1, files, zipBytes: bytes.length, zipSha256: hash(bytes), parts: [{ name, bytes: bytes.length, sha256: hash(bytes) }] };
+  assets.set(`${category}-manifest.json`, Buffer.from(JSON.stringify(manifest)));
+}
+await addTestPack("templates", {
+  "index.json": JSON.stringify({ version: 1, templates: [{ id: "hello", name: "Hello", category: "test", categoryLabel: "Test", archetype: "page", file: "templates/hello.json", bytes: 2 }] }),
+  "templates/hello.json": JSON.stringify({ id: "hello", ast: { id: "root" } }),
+}, 2);
+await addTestPack("dances", { "dances/index.json": JSON.stringify(builtIn) }, 1);
+globalThis.fetch = (async (input: RequestInfo | URL) => {
+  const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url);
+  const body = assets.get(path.basename(url.pathname));
+  return body ? new Response(body) : new Response("not found", { status: 404 });
+}) as typeof fetch;
+try {
+  const packs = await import("../src/lib/server/assetPacks");
+  async function waitFor(category: "templates" | "dances") {
+    for (let i = 0; i < 1000; i++) {
+      const status = packs.packStatus(category)!;
+      if (!status.running) return status;
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+    throw new Error(`${category} installation did not finish`);
+  }
+  packs.startPackDownload("templates");
+  const templates = await waitFor("templates");
+  assert.equal(templates.installed, true, "the templates category installs successfully");
+  assert.equal(packs.readTemplateIndex()?.templates.length, 1);
+  assert.ok(packs.packTemplateFile("hello"), "a template AST can be read from its installed pack");
+  assert.equal(packs.packStatus("images")?.installed, false, "installing templates does not install images");
+
+  packs.startPackDownload("dances");
+  const installedDances = await waitFor("dances");
+  assert.equal(installedDances.installed, true, "the dances category installs separately");
+  assert.equal((packs.installedDanceCatalog() as { dances: unknown[] }).dances.length, 3);
+} finally {
+  globalThis.fetch = oldFetch;
+  if (oldDataDir === undefined) delete process.env.FORGE_DATA_DIR;
+  else process.env.FORGE_DATA_DIR = oldDataDir;
+  fs.rmSync(installRoot, { recursive: true, force: true });
+}
+
+console.log("asset pack, dance, and export tests passed");

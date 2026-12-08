@@ -1,0 +1,6 @@
+import { serveOptionalAsset } from "@/lib/server/optionalAssets";
+
+export const dynamic = "force-dynamic";
+export async function GET(_req: Request, ctx: { params: Promise<{ path: string[] }> }) {
+  return serveOptionalAsset("mascots", (await ctx.params).path);
+}

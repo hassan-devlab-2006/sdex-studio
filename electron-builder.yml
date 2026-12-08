@@ -27,13 +27,18 @@ fileOptions:
       to: app/node_modules
     - from: .next/static
       to: app/.next/static
-    # The image library is not packaged any more: the app downloads the pack and reads photos out of it
-    # on demand, so 626 MB of photos would be dead weight in the installer.
+    # Large optional libraries are installed independently into the user's data directory. The app
+    # serves images, company assets, characters, emoji and fonts from their packs when needed.
     - from: public
       to: app/public
       filter:
         - "**/*"
         - "!**/brandimg/**"
+        - "!**/brandlogos/**"
+        - "!**/brandfonts/**"
+        - "!**/characters/**"
+        - "!**/mascots/**"
+        - "!**/emoji/**"
 asar: true
 win:
   # There is no code signing certificate yet, and electron-builder 27 refuses to write app-update.yml

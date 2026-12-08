@@ -2,7 +2,7 @@ import type { ForgeNode, ForgeProject } from "../ast/types";
 import { ELEMENTS } from "../ast/registry";
 import { ICON_MAP } from "../ast/icons";
 import { styleToClasses } from "../ast/style";
-import { MASCOT_SOURCE } from "./mascotSource";
+import { MASCOT_DANCES_JSON, MASCOT_MOTION_SOURCE, MASCOT_SOURCE } from "./mascotSource";
 import { BACKEND_FILES, BACKEND_README, nextConfig } from "./backend";
 import { INTEGRATION_FILES, INTEGRATIONS_README } from "./integrations";
 import { safeImageSrc, sanitizeProject } from "../ast/validate";
@@ -333,6 +333,8 @@ function generateProjectFilesBase(input: ForgeProject): GeneratedFile[] {
     ? { ...f, content: `import Mascot from "@/components/Mascot";\n${f.content}` } : f);
   out.push({ path: "components/Mascot3D.tsx", language: "tsx", content: MASCOT_SOURCE });
   out.push({ path: "components/Mascot.tsx", language: "tsx", content: MASCOT_WRAPPER });
+  out.push({ path: "components/motion.ts", language: "ts", content: MASCOT_MOTION_SOURCE });
+  out.push({ path: "public/dances/index.json", language: "json", content: `${MASCOT_DANCES_JSON}\n` });
   return out.map((f) => {
     if (f.path !== "package.json") return f;
     const pj = JSON.parse(f.content);

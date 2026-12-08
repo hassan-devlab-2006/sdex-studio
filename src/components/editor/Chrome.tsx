@@ -7,7 +7,6 @@ import { ThemeToggle } from "./ThemeToggle";
 import { AgentStatusPill } from "./Transparency";
 import type { Device } from "@/lib/ast/types";
 import { Icon } from "./Icon";
-import { PackButton } from "./PackButton";
 import {
   ChevronDown, Download, Frame, Play, Sparkles, Square, SquarePlus, Type, Upload, type LucideIcon,
 } from "lucide-react";
@@ -176,7 +175,6 @@ export function TopBar({
 
   const right = (
     <div className="flex items-center gap-2">
-      <PackButton />
       <Menu>
         <MenuTrigger asChild>
           <button
