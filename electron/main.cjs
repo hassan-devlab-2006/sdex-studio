@@ -2,7 +2,7 @@
 // The editor is the same Next app; this process gives it a window, a real project file on disk
 // and the native window controls the title bar already draws. It never touches the document:
 // it stores what the editor hands it and reads it back byte for byte.
-const { app, BrowserWindow, clipboard, ipcMain, screen, shell } = require("electron");
+const { app, BrowserWindow, clipboard, dialog, ipcMain, screen, shell } = require("electron");
 const path = require("node:path");
 const fs = require("node:fs/promises");
 const http = require("node:http");
@@ -10,7 +10,7 @@ const fsSync = require("node:fs");
 const { spawn } = require("node:child_process");
 
 const isDev = !app.isPackaged;
-const DEV_URL = process.env.FORGE_DEV_URL || "http://localhost:3000";
+const DEV_URL = process.env.FORGE_DEV_URL || "http://127.0.0.1:3100";
 // The editor server takes a port the operating system hands out, so a busy port is never a failure.
 const FIXED_PORT = process.env.FORGE_PORT ? Number(process.env.FORGE_PORT) : 0;
 
@@ -307,7 +307,10 @@ function startBundledServer() {
 }
 
 async function startBundledServerNow() {
-  const entry = path.join(process.resourcesPath, "app", "server.js");
+  const serverRoot = isDev
+    ? path.resolve(__dirname, "..", ".next", "standalone")
+    : path.join(process.resourcesPath, "app");
+  const entry = path.join(serverRoot, "server.js");
   const buildId = packagedBuildId();
   logLine(`starting the editor server: ${entry}`);
   logLine(`package build id: ${buildId || "not stamped"}`);
@@ -322,6 +325,9 @@ async function startBundledServerNow() {
       continue;
     }
     server = spawn(process.execPath, [entry], {
+      // Next resolves its public/static trees from cwd. Shortcuts and Store launches do not
+      // guarantee the caller's working directory, so anchor it to the bundled server itself.
+      cwd: serverRoot,
       env: {
         ...process.env,
         PORT: String(port),
@@ -454,6 +460,23 @@ async function createWindow() {
     await win.loadURL(shellPage(humanize(message)));
   }
 }
+
+ipcMain.handle("forge:project:choose-folder", async (event) => {
+  const owner = BrowserWindow.fromWebContents(event.sender);
+  if (!owner || owner !== win || owner.isDestroyed()) return { ok: false, error: "window unavailable" };
+  try {
+    const result = await dialog.showOpenDialog(owner, {
+      title: "Choose a project folder",
+      buttonLabel: "Choose folder",
+      defaultPath: app.getPath("home"),
+      properties: ["openDirectory"],
+    });
+    if (result.canceled || !result.filePaths[0]) return { ok: true, canceled: true };
+    return { ok: true, canceled: false, path: result.filePaths[0] };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : "folder picker unavailable" };
+  }
+});
 
 /** Retry, copy the log, or open its folder: the three things a stuck person can actually do. */
 ipcMain.handle("forge:recover", async (_event, action) => {

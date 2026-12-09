@@ -4,14 +4,15 @@ import { useEffect } from "react";
 import type { ReactNode } from "react";
 
 /** Full-screen workspace for deep sections (Agents, Settings). The rail stays visible; Back returns to the editor exactly as it was. */
-export function Workspace({ title, subtitle, onClose, children, testid }: { title: string; subtitle?: string; onClose: () => void; children: ReactNode; testid: string }) {
+export function Workspace({ title, subtitle, onClose, children, testid, hidden = false }: { title: string; subtitle?: string; onClose: () => void; children: ReactNode; testid: string; hidden?: boolean }) {
   useEffect(() => {
+    if (hidden) return;
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", k);
     return () => document.removeEventListener("keydown", k);
-  }, [onClose]);
+  }, [hidden, onClose]);
   return (
-    <section role="dialog" aria-label={title} data-testid={testid} className="fixed inset-y-0 left-[var(--rail-w)] right-0 z-[72] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)]">
+    <section hidden={hidden} role="dialog" aria-label={title} data-testid={testid} className={hidden ? "hidden" : "fixed inset-y-0 left-[var(--rail-w)] right-0 z-[72] flex flex-col bg-[var(--bg-0)] text-[color:var(--fg-1)]"}>
       <header className="flex h-[56px] flex-none items-center gap-3 border-b border-[color:var(--bg-4)] bg-[var(--bg-canvas)] px-4 sm:px-6">
         <button type="button" onClick={onClose} data-testid="ws-back" aria-label="Back to the editor" className="flex h-[34px] items-center gap-1.5 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-3 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--line-3)] hover:bg-[var(--bg-raised)]">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>

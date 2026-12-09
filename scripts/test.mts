@@ -1,4 +1,12 @@
 import assert from "node:assert/strict";
+import { mkdtemp, mkdir, rm, symlink, writeFile } from "node:fs/promises";
+import os from "node:os";
+import { buildProjectZip } from "../src/lib/codegen/download-zip";
+import { applyCodeOverrides, getProjectExportFiles, isSafeProjectFilePath } from "../src/lib/codegen/code-overrides";
+import { MAX_CODE_FILE_BYTES, MAX_CODE_FILES_PER_PROJECT, sanitizeProjectCodeFiles } from "../src/lib/codegen/code-files";
+import { syncCodeEditsToCanvas, syncCodeEditsToCanvasByFile } from "../src/lib/codegen/code-to-canvas";
+import { closeOpenProject, MAX_OPEN_PROJECTS, promoteOpenProject, restoreOpenProjects } from "../src/lib/editor/openProjects";
+import { importFolder, listFiles, readImportedFile } from "../src/lib/server/importProject";
 import { TEMPLATE_CATALOG } from "../src/lib/ast/templates/catalog";
 import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
 import { deletePart, extractProjectParts, loadSavedParts, savePart, savedPartNode } from "../src/lib/ast/pieces/userParts";
@@ -67,6 +75,303 @@ await t("every template has no inert buttons", async () => {
     if (n.type === "Button") assert.ok(n.props.go || n.props.toggle || n.props.set || n.props.sendFeed, `${tpl.name}: ${n.props.text}`);
     n.children.forEach(w);
   })((await buildCatalogTemplate(tpl.id))!);
+});
+await t("five or more projects keep an ordered canvas working set capped at eight", () => {
+  const initial = Array.from({ length: 8 }, (_, index) => `p${index + 1}`);
+  const promoted = promoteOpenProject(initial, "p9");
+  assert.equal(MAX_OPEN_PROJECTS, 8);
+  assert.equal(promoted.openIds.length, 8);
+  assert.deepEqual(promoted.openIds, ["p9", "p1", "p2", "p3", "p4", "p5", "p6", "p7"]);
+  assert.equal(promoted.evictedId, "p8");
+  assert.deepEqual(restoreOpenProjects(["p1", "missing", "p1", "p2"], ["p1", "p2", "p3"], "p3"), ["p3", "p1", "p2"]);
+  assert.deepEqual(closeOpenProject(["p1", "p2", "p3"], "p1", "p1"), { openIds: ["p2", "p3"], activeProjectId: "p2" });
+});
+await t("import reads stay inside the chosen folder, including same-prefix siblings and symlinks", async () => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), "sdex-import-path-"));
+  const root = path.join(temp, "project");
+  const sibling = path.join(temp, "project-neighbor");
+  try {
+    await mkdir(path.join(root, "src"), { recursive: true });
+    await mkdir(sibling, { recursive: true });
+    await writeFile(path.join(root, "src", "index.ts"), "inside project");
+    await writeFile(path.join(sibling, "secret.ts"), "neighbor secret");
+    await symlink(path.join(sibling, "secret.ts"), path.join(root, "outside-link.ts"));
+    await symlink(path.join(root, "src", "index.ts"), path.join(root, "inside-link.ts"));
+    assert.equal(await readImportedFile(root, "src/index.ts"), "inside project");
+    assert.equal(await readImportedFile(root, "../project-neighbor/secret.ts"), null);
+    assert.equal(await readImportedFile(root, "outside-link.ts"), null);
+    assert.equal(await readImportedFile(root, "inside-link.ts"), "inside project");
+    assert.ok((await listFiles(root)).includes("inside-link.ts"));
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+await t("a user-selected local project folder remains importable", async () => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), "sdex-local-import-"));
+  try {
+    await mkdir(path.join(temp, "app"), { recursive: true });
+    await writeFile(path.join(temp, "package.json"), JSON.stringify({ name: "local-project", dependencies: { next: "16.0.0" } }));
+    await writeFile(path.join(temp, "app", "page.tsx"), "export default function Page() { return null; }");
+    const result = await importFolder(temp);
+    assert.equal(result.ok, true);
+    if (result.ok) {
+      assert.equal(result.source.kind, "folder");
+      assert.ok(result.files.includes("app/page.tsx"));
+      assert.equal(result.framework, "Next.js");
+    }
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+await t("Code overrides are the exact file contents stored in a project ZIP", async () => {
+  const ast: ForgeNode = { id: "page", type: "Page", name: "Page", props: {}, style: {}, children: [] };
+  const project = { id: "zip-test", name: "ZIP test", ast } as ForgeProject;
+  const generated = generateProjectFiles(project);
+  const target = generated.find((file) => file.path === "app/page.tsx");
+  assert.ok(target, "the generated project has an app page");
+  const editedContent = `${target.content}\n// code editor override`;
+  const customContent = "export const customValue = 42;\n";
+  assert.equal(isSafeProjectFilePath("components/Custom.tsx"), true);
+  assert.equal(isSafeProjectFilePath("../outside.tsx"), false);
+  assert.equal(isSafeProjectFilePath("node_modules/pkg/file.ts"), false);
+  const effective = applyCodeOverrides(generated, { [target.path]: editedContent, "components/Custom.tsx": customContent, "../outside.tsx": "not exported" });
+  assert.equal(effective.find((file) => file.path === "components/Custom.tsx")?.content, customContent);
+  assert.equal(effective.some((file) => file.path === "../outside.tsx"), false);
+  const blob = await buildProjectZip(project, effective);
+  const { default: JSZip } = await import("jszip");
+  const archive = await JSZip.loadAsync(blob);
+  assert.equal(await archive.file(target.path)!.async("string"), editedContent);
+  assert.equal(await archive.file("components/Custom.tsx")!.async("string"), customContent);
+  const unchanged = generated.find((file) => file.path !== target.path)!;
+  assert.equal(await archive.file(unchanged.path)!.async("string"), unchanged.content);
+});
+await t("saved project Code files export with the project and unsafe or oversized files are rejected atomically", async () => {
+  const ast: ForgeNode = { id: "saved-code-page", type: "Page", name: "Page", props: {}, style: {}, children: [] };
+  const generated = generateProjectFiles({ id: "saved-code-test", name: "Saved code", ast } as ForgeProject);
+  const page = generated.find((file) => file.path === "app/page.tsx")!;
+  const savedBody = `${page.content}\n// persisted with project`;
+  const addedSource = "export const serverOnly = 'saved';\n";
+  const project: ForgeProject = {
+    id: "saved-code-test",
+    name: "Saved code",
+    ast,
+    codeFiles: { "app/page.tsx": savedBody, "components/ServerOnly.tsx": addedSource },
+  };
+  const files = getProjectExportFiles(project);
+  assert.equal(files.find((file) => file.path === "app/page.tsx")?.content, savedBody);
+  assert.equal(files.find((file) => file.path === "components/ServerOnly.tsx")?.content, addedSource);
+  const blob = await buildProjectZip(project);
+  const { default: JSZip } = await import("jszip");
+  const archive = await JSZip.loadAsync(blob);
+  assert.equal(await archive.file("app/page.tsx")!.async("string"), savedBody);
+  assert.equal(await archive.file("components/ServerOnly.tsx")!.async("string"), addedSource);
+
+  assert.deepEqual(sanitizeProjectCodeFiles({ "components/Good.tsx": "ok" }), { files: { "components/Good.tsx": "ok" }, bytes: 2 });
+  assert.equal(sanitizeProjectCodeFiles({ "../outside.tsx": "no" }), null);
+  assert.equal(sanitizeProjectCodeFiles({ "node_modules/pkg.ts": "no" }), null);
+  assert.equal(sanitizeProjectCodeFiles({ "components/Bad.tsx": "x".repeat(MAX_CODE_FILE_BYTES + 1) }), null);
+  assert.equal(sanitizeProjectCodeFiles(Object.fromEntries(Array.from({ length: MAX_CODE_FILES_PER_PROJECT + 1 }, (_, index) => [`src/f${index}.ts`, "x"]))), null);
+  assert.equal(sanitizeProjectCodeFiles({ "src/a.ts": "x".repeat(450_000), "src/b.ts": "x".repeat(450_000), "src/c.ts": "x".repeat(350_001) }), null);
+});
+await t("static literal code edits sync per project, regenerate after Design edits, and reject unsupported edits safely", () => {
+  const makeProject = (id: string, heading: string): ForgeProject => ({
+    id,
+    name: id,
+    ast: {
+      id: `${id}-page`, type: "Page", name: "Page", props: {}, style: {}, children: [{
+        id: `${id}-section`, type: "Section", name: "Hero", props: {}, style: { display: "flex", padding: "20px" }, children: [{
+          id: `${id}-heading`, type: "Heading", name: "Title", props: { text: heading, level: "h1" }, style: { fontSize: "32px", color: "#ffffff" }, children: [],
+        }],
+      }],
+    },
+  });
+  const projectA = makeProject("code-sync-a", "A original");
+  const projectB = makeProject("code-sync-b", "B original");
+  const sourceA = generateProjectFiles(projectA).find((file) => file.path === "components/Hero.tsx")!;
+  const sourceB = generateProjectFiles(projectB).find((file) => file.path === "components/Hero.tsx")!;
+  const editedA = sourceA.content.replace("A original", "A from code");
+  const syncedA = syncCodeEditsToCanvas(projectA, { [sourceA.path]: editedA });
+  assert.equal(syncedA.ok, true);
+  if (!syncedA.ok) return;
+  assert.equal(findNode(syncedA.project.ast, "code-sync-a-heading")?.props.text, "A from code");
+  assert.equal(findNode(projectB.ast, "code-sync-b-heading")?.props.text, "B original", "syncing Project A must not touch Project B");
+  assert.equal(generateProjectFiles(syncedA.project).find((file) => file.path === sourceA.path)?.content, editedA);
+
+  const designEditedAst = updateNode(syncedA.project.ast, "code-sync-a-heading", (node) => ({ ...node, props: { ...node.props, text: "A from Design" } }));
+  const designEditedCode = generateProjectFiles({ ...syncedA.project, ast: designEditedAst }).find((file) => file.path === sourceA.path)?.content ?? "";
+  assert.ok(designEditedCode.includes("A from Design"), "a later Design edit must be reflected by generated code");
+
+  const styleCases = [
+    { key: "background", from: "#ffffff", to: "#f4f4f4", design: "#f1f1f1", token: (value: string) => `bg-[${value}]` },
+    { key: "color", from: "#111111", to: "#222222", design: "#333333", token: (value: string) => `text-[${value}]` },
+    { key: "fontSize", from: "16px", to: "18px", design: "20px", token: (value: string) => `text-[${value}]` },
+    { key: "padding", from: "12px", to: "16px", design: "18px", token: (value: string) => `p-[${value}]` },
+    { key: "gap", from: "8px", to: "12px", design: "14px", token: (value: string) => `gap-[${value}]` },
+    { key: "width", from: "100%", to: "90%", design: "80%", token: (value: string) => `w-[${value}]` },
+  ];
+  for (const item of styleCases) {
+    const styleProject: ForgeProject = {
+      id: `style-${item.key}`, name: `Style ${item.key}`,
+      ast: { id: `page-${item.key}`, type: "Page", name: "Page", props: {}, style: {}, children: [{
+        id: `section-${item.key}`, type: "Section", name: "Styled", props: {}, style: { [item.key]: item.from }, children: [{
+          id: `heading-${item.key}`, type: "Heading", name: "Title", props: { text: "Visible" }, style: {}, children: [],
+        }],
+      }] },
+    };
+    const otherProject = { ...styleProject, id: `${styleProject.id}-other`, name: `Other ${item.key}` };
+    const generated = generateProjectFiles(styleProject).find((file) => file.path === "components/Styled.tsx")!;
+    const edited = generated.content.replace(item.token(item.from), item.token(item.to));
+    assert.notEqual(edited, generated.content, `${item.key} test changes a generated class`);
+    const synced = syncCodeEditsToCanvas(styleProject, { [generated.path]: edited });
+    assert.equal(synced.ok, true, `${item.key} Code→Design: ${synced.ok ? "" : synced.message}`);
+    if (!synced.ok) continue;
+    assert.equal(findNode(synced.project.ast, `section-${item.key}`)?.style[item.key], item.to, `${item.key} Code→Design value`);
+    assert.equal(findNode(styleProject.ast, `section-${item.key}`)?.style[item.key], item.from, `${item.key} sync must not mutate the source project`);
+    assert.equal(findNode(otherProject.ast, `section-${item.key}`)?.style[item.key], item.from, `${item.key} sync must not affect another project`);
+    assert.equal(generateProjectFiles(synced.project).find((file) => file.path === generated.path)?.content, edited, `${item.key} Code round-trip remains exact`);
+
+    const designAst = updateNode(synced.project.ast, `section-${item.key}`, (node) => ({ ...node, style: { ...node.style, [item.key]: item.design } }));
+    const designCode = generateProjectFiles({ ...synced.project, ast: designAst }).find((file) => file.path === generated.path)?.content ?? "";
+    assert.ok(designCode.includes(item.token(item.design)), `${item.key} Design→Code class`);
+  }
+
+  const expandedStyleCases = [
+    { key: "display", from: "block", to: "grid", oldToken: "block", newToken: "grid" },
+    { key: "flexDirection", from: "row", to: "column", oldToken: "flex-row", newToken: "flex-col" },
+    { key: "alignItems", from: "center", to: "flex-start", oldToken: "items-center", newToken: "items-start" },
+    { key: "justifyContent", from: "center", to: "space-between", oldToken: "justify-center", newToken: "justify-between" },
+    { key: "flexWrap", from: "nowrap", to: "wrap", oldToken: "flex-nowrap", newToken: "flex-wrap" },
+    { key: "textAlign", from: "left", to: "center", oldToken: "text-left", newToken: "text-center" },
+    { key: "overflow", from: "auto", to: "hidden", oldToken: "overflow-auto", newToken: "overflow-hidden" },
+    { key: "position", from: "relative", to: "absolute", oldToken: "relative", newToken: "absolute" },
+    { key: "flex", from: "1", to: "auto", oldToken: "flex-1", newToken: "flex-auto" },
+    { key: "cursor", from: "default", to: "pointer", oldToken: "cursor-default", newToken: "cursor-pointer" },
+    { key: "whiteSpace", from: "normal", to: "nowrap", oldToken: "whitespace-normal", newToken: "whitespace-nowrap" },
+    { key: "objectFit", from: "cover", to: "contain", oldToken: "object-cover", newToken: "object-contain" },
+    { key: "borderWidth", from: "1px", to: "2px", oldToken: "border-[1px]", newToken: "border-[2px]" },
+    { key: "borderRadius", from: "4px", to: "8px", oldToken: "rounded-[4px]", newToken: "rounded-[8px]" },
+    { key: "paddingX", from: "10px", to: "12px", oldToken: "px-[10px]", newToken: "px-[12px]" },
+    { key: "margin", from: "4px", to: "8px", oldToken: "m-[4px]", newToken: "m-[8px]" },
+    { key: "height", from: "80px", to: "96px", oldToken: "h-[80px]", newToken: "h-[96px]" },
+    { key: "fontFamily", from: "Inter, sans-serif", to: "Arial, sans-serif", oldToken: "[font-family:Inter,_sans-serif]", newToken: "[font-family:Arial,_sans-serif]" },
+    { key: "fontWeight", from: "500", to: "700", oldToken: "font-[500]", newToken: "font-[700]" },
+    { key: "lineHeight", from: "1.4", to: "1.6", oldToken: "leading-[1.4]", newToken: "leading-[1.6]" },
+    { key: "letterSpacing", from: "0.02em", to: "0.04em", oldToken: "tracking-[0.02em]", newToken: "tracking-[0.04em]" },
+    { key: "direction", from: "ltr", to: "rtl", oldToken: "[direction:ltr]", newToken: "[direction:rtl]" },
+    { key: "opacity", from: "0.5", to: "0.75", oldToken: "opacity-[0.5]", newToken: "opacity-[0.75]" },
+    { key: "top", from: "0px", to: "4px", oldToken: "top-[0px]", newToken: "top-[4px]" },
+    { key: "boxShadow", from: "0 1px 2px rgba(0,0,0,.1)", to: "0 2px 4px rgba(0,0,0,.2)", oldToken: "shadow-[0_1px_2px_rgba(0,0,0,.1)]", newToken: "shadow-[0_2px_4px_rgba(0,0,0,.2)]" },
+    { key: "backdropFilter", from: "blur(4px)", to: "blur(8px)", oldToken: "backdrop-blur-[blur(4px)]", newToken: "backdrop-blur-[blur(8px)]" },
+    { key: "gridColumns", from: "2", to: "3", oldToken: "grid-cols-2", newToken: "grid-cols-3" },
+  ];
+  for (const item of expandedStyleCases) {
+    const expandedProject: ForgeProject = {
+      id: `expanded-${item.key}`, name: `Expanded ${item.key}`,
+      ast: { id: `page-expanded-${item.key}`, type: "Page", name: "Page", props: {}, style: {}, children: [{
+        id: `section-expanded-${item.key}`, type: "Section", name: "Expanded", props: {}, style: { [item.key]: item.from }, children: [],
+      }] },
+    };
+    const generated = generateProjectFiles(expandedProject).find((file) => file.path === "components/Expanded.tsx")!;
+    const edited = generated.content.replace(item.oldToken, item.newToken);
+    assert.notEqual(edited, generated.content, `${item.key} expanded test changes one class`);
+    const synced = syncCodeEditsToCanvas(expandedProject, { [generated.path]: edited });
+    assert.equal(synced.ok, true, `${item.key} expanded Code→Design: ${synced.ok ? "" : synced.message}`);
+    if (!synced.ok) continue;
+    assert.equal(findNode(synced.project.ast, `section-expanded-${item.key}`)?.style[item.key], item.to, `${item.key} expanded AST value`);
+    assert.equal(generateProjectFiles(synced.project).find((file) => file.path === generated.path)?.content, edited, `${item.key} expanded source round-trip`);
+  }
+
+  const propsProject: ForgeProject = {
+    id: "code-sync-props", name: "Code sync props",
+    ast: { id: "code-sync-props-page", type: "Page", name: "Page", props: {}, style: {}, children: [{
+      id: "code-sync-props-section", type: "Section", name: "Assets", props: {}, style: {}, children: [
+        { id: "code-sync-props-heading", type: "Heading", name: "Title", props: { text: "Visual", level: "h1" }, style: {}, children: [] },
+        { id: "code-sync-props-image", type: "Image", name: "Cover", props: { src: "/brandimg/old.png", alt: "Old cover" }, style: { width: "120px" }, children: [] },
+      ],
+    }] },
+  };
+  const propsFile = generateProjectFiles(propsProject).find((file) => file.path === "components/Assets.tsx")!;
+  const propsEdit = propsFile.content
+    .replace("<h1", "<h3")
+    .replace("</h1>", "</h3>")
+    .replace('src="/brandimg/old.png"', 'src="/brandimg/new.png"')
+    .replace('alt="Old cover"', 'alt="Updated cover"');
+  const propsSync = syncCodeEditsToCanvas(propsProject, { [propsFile.path]: propsEdit });
+  assert.equal(propsSync.ok, true, `heading and image properties: ${propsSync.ok ? "" : propsSync.message}`);
+  if (propsSync.ok) {
+    assert.equal(findNode(propsSync.project.ast, "code-sync-props-heading")?.props.level, "h3");
+    assert.equal(findNode(propsSync.project.ast, "code-sync-props-image")?.props.src, "/brandimg/new.png");
+    assert.equal(findNode(propsSync.project.ast, "code-sync-props-image")?.props.alt, "Updated cover");
+    assert.equal(generateProjectFiles(propsSync.project).find((file) => file.path === propsFile.path)?.content, propsEdit, "heading and image edits round-trip exactly");
+    const designAfter = updateNode(propsSync.project.ast, "code-sync-props-image", (node) => ({ ...node, props: { ...node.props, alt: "Design alt" } }));
+    assert.ok(generateProjectFiles({ ...propsSync.project, ast: designAfter }).find((file) => file.path === propsFile.path)?.content.includes('alt="Design alt"'), "a later Design edit regenerates changed image attributes");
+  }
+  const dynamicImage = propsEdit.replace('src="/brandimg/new.png"', 'src={imageUrl}');
+  assert.equal(syncCodeEditsToCanvas(propsProject, { [propsFile.path]: dynamicImage }).ok, false, "dynamic image source stays code-only");
+  const unsafeImage = propsEdit.replace('src="/brandimg/new.png"', 'src="javascript:alert(1)"');
+  assert.equal(syncCodeEditsToCanvas(propsProject, { [propsFile.path]: unsafeImage }).ok, false, "unsafe image source is rejected");
+
+  const multiStyleEdit = sourceA.content
+    .replace("text-[32px]", "text-[34px]")
+    .replace("text-[#ffffff]", "text-[#dddddd]")
+    .replace("p-[20px]", "p-[24px]");
+  const multiStyleSync = syncCodeEditsToCanvas(projectA, { [sourceA.path]: multiStyleEdit });
+  assert.equal(multiStyleSync.ok, true, `multiple class edits on a block: ${multiStyleSync.ok ? "" : multiStyleSync.message}`);
+  if (multiStyleSync.ok) {
+    assert.equal(findNode(multiStyleSync.project.ast, "code-sync-a-heading")?.style.fontSize, "34px");
+    assert.equal(findNode(multiStyleSync.project.ast, "code-sync-a-heading")?.style.color, "#dddddd");
+    assert.equal(findNode(multiStyleSync.project.ast, "code-sync-a-section")?.style.padding, "24px");
+  }
+
+  const unsupportedStyle = editedA.replace("text-[32px]", "text-[34px]").replace("text-[#ffffff]", "text-[#ffffff] rounded-[12px] animate-pulse");
+  const rejectedStyle = syncCodeEditsToCanvas(projectA, { [sourceA.path]: unsupportedStyle });
+  assert.equal(rejectedStyle.ok, false);
+  assert.deepEqual(projectA, makeProject("code-sync-a", "A original"), "unsupported edits must leave the original project unchanged");
+  assert.ok(unsupportedStyle.includes("text-[34px]"), "the caller still owns the unchanged code override on rejection");
+
+  const dynamicText = editedA.replace("A from code", "{dynamicValue}");
+  const rejectedExpression = syncCodeEditsToCanvas(projectA, { [sourceA.path]: dynamicText });
+  assert.equal(rejectedExpression.ok, false, "dynamic JSX must be rejected instead of flattened into the canvas");
+
+  const stableProject = structuredClone(projectA);
+  const structuralEdit = editedA.replace("</section>", "<aside>New child</aside></section>");
+  const preservedOverrides = { [sourceA.path]: structuralEdit };
+  const rejectedStructure = syncCodeEditsToCanvas(projectA, preservedOverrides);
+  assert.equal(rejectedStructure.ok, false, "adding a visual child outside the existing model must be rejected atomically");
+  assert.deepEqual(projectA, stableProject, "rejected structural edits must not mutate the source AST");
+  assert.equal(preservedOverrides[sourceA.path], structuralEdit, "rejection must leave the user's code override intact");
+
+  const partialProject: ForgeProject = {
+    ...projectA,
+    ast: { ...projectA.ast, children: [...projectA.ast.children, {
+      id: "code-sync-footer", type: "Section", name: "Footer", props: {}, style: {}, children: [
+        { id: "code-sync-footer-heading", type: "Heading", name: "Footer title", props: { text: "Footer original", level: "h2" }, style: {}, children: [] },
+      ],
+    }] },
+  };
+  const partialFiles = generateProjectFiles(partialProject);
+  const heroPath = "components/Hero.tsx";
+  const footerPath = "components/Footer.tsx";
+  const footerSource = partialFiles.find((file) => file.path === footerPath)!.content;
+  const footerStructuralEdit = footerSource.replace("</section>", "<aside>New child</aside>\n    </section>");
+  const pageOverride = `${partialFiles.find((file) => file.path === "app/page.tsx")!.content}\n// custom page code`;
+  const partial = syncCodeEditsToCanvasByFile(partialProject, {
+    [heroPath]: partialFiles.find((file) => file.path === heroPath)!.content.replace("A original", "A from code"),
+    [footerPath]: footerStructuralEdit,
+    "app/page.tsx": pageOverride,
+  });
+  assert.deepEqual(partial.syncedPaths, [heroPath], "a supported section syncs independently");
+  assert.ok(partial.retainedPaths.includes(footerPath), "unsupported structure remains in its source file");
+  assert.ok(partial.retainedPaths.includes("app/page.tsx"), "custom non-section code remains in its source file");
+  assert.equal(findNode(partial.project.ast, "code-sync-a-heading")?.props.text, "A from code");
+  assert.equal(findNode(partialProject.ast, "code-sync-a-heading")?.props.text, "A original", "partial sync does not mutate the original project");
+  assert.equal(partial.reasons[footerPath]?.includes("No visual changes were applied"), true);
+
+  const invalidSyntax = editedA.replace("A from code", "{unfinished");
+  const rejectedSyntax = syncCodeEditsToCanvas(projectA, { [sourceA.path]: invalidSyntax });
+  assert.equal(rejectedSyntax.ok, false, "syntactically invalid TSX must not reach the visual model");
+  assert.deepEqual(projectA, stableProject, "syntax errors must not partially mutate the AST");
+  assert.deepEqual(projectB, makeProject("code-sync-b", "B original"), "rejected sync must not leak into another project");
 });
 await t("dangerous values are rejected or cleaned", () => {
   assert.equal(safeImageSrc("javascript:alert(1)"), "");

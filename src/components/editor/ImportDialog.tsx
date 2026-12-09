@@ -13,12 +13,13 @@ import { parseTemplateFile, type TemplateFile } from "@/lib/ast/templates/from-f
  * project, because that is what it is.
  */
 
-type Props = { onClose: () => void; onImported: (name: string, dir: string, files: string[]) => void; onTemplate?: (template: TemplateFile) => void };
+type Props = { onClose: () => void; onImported: (name: string, dir: string, files: string[]) => Promise<{ ok: boolean; message?: string }> | { ok: boolean; message?: string } | void; onTemplate?: (template: TemplateFile) => void };
 
 type Loaded = { name: string; dir: string; files: string[] };
 
 export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
   const [path, setPath] = useState("");
+  const [folderError, setFolderError] = useState("");
   const [url, setUrl] = useState("");
   const [branch, setBranch] = useState("");
   const [state, setState] = useState<ImportState>({ phase: "idle" });
@@ -27,6 +28,8 @@ export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
   const [lastFiles, setLastFiles] = useState<string[]>([]);
   const [earlier, setEarlier] = useState<Loaded[]>([]);
   const [templateError, setTemplateError] = useState("");
+  const [conversionError, setConversionError] = useState("");
+  const [converting, setConverting] = useState(false);
 
   async function readTemplate(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -36,6 +39,27 @@ export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
     const parsed = parseTemplateFile(await file.text());
     if ("error" in parsed) { setTemplateError(parsed.error); return; }
     onTemplate(parsed);
+  }
+
+  async function chooseFolder() {
+    const bridge = (window as unknown as { forgeDesktop?: { chooseProjectFolder?: () => Promise<{ ok?: boolean; canceled?: boolean; path?: string; error?: string }> } }).forgeDesktop;
+    if (!bridge?.chooseProjectFolder) {
+      setFolderError("Folder browsing is available in the desktop app. You can enter the folder path manually.");
+      return;
+    }
+    setFolderError("");
+    try {
+      const selected = await bridge.chooseProjectFolder();
+      if (selected?.path) {
+        setPath(selected.path);
+        setState({ phase: "idle" });
+        setResult(null);
+      } else if (selected?.ok === false) {
+        setFolderError("Could not open the system folder picker. You can enter the folder path manually.");
+      }
+    } catch {
+      setFolderError("Could not open the system folder picker. You can enter the folder path manually.");
+    }
   }
 
   useEffect(() => {
@@ -52,6 +76,7 @@ export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
     if (kind === "folder" && !path.trim()) return;
     setState({ phase: kind === "repo" ? "cloning" : "loading", source, ...(kind === "repo" ? { percent: 0 } : {}) } as ImportState);
     setResult(null);
+    setConversionError("");
     try {
       const res = await fetch("/api/v1/import", {
         method: "POST",
@@ -63,7 +88,15 @@ export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
         setState({ phase: "done", projectId: body.dir ?? "", name: body.name ?? "Imported" });
         setResult({ name: body.name ?? "Imported", fileCount: body.fileCount ?? 0, framework: body.framework ?? null, packageManager: body.packageManager ?? null, truncated: body.truncated ?? false });
         setLastFiles(body.files ?? []);
-        onImported(body.name ?? "Imported", body.dir ?? "", body.files ?? []);
+        setConverting(true);
+        try {
+          const converted = await onImported(body.name ?? "Imported", body.dir ?? "", body.files ?? []);
+          if (converted && !converted.ok) setConversionError(converted.message ?? "The files were imported, but this project could not be turned into editable canvas blocks.");
+        } catch {
+          setConversionError("The files were imported, but the canvas conversion could not be completed. You can still browse the source files.");
+        } finally {
+          setConverting(false);
+        }
         return;
       }
       const failure = (body.failure ?? "unknown") as ImportFailure;
@@ -75,7 +108,7 @@ export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
 
   const browsingDir = state.phase === "done" ? state.projectId : "";
   const browsingFiles = earlier.find((row) => row.dir === browsingDir)?.files ?? lastFiles;
-  const busy = state.phase === "loading" || state.phase === "cloning";
+  const busy = state.phase === "loading" || state.phase === "cloning" || converting;
   const failed = state.phase === "failed" ? state : null;
 
   if (browsing) return <ImportedFiles name={browsing.name} dir={browsing.dir} files={browsing.files} onClose={() => setBrowsing(null)} />;
@@ -90,9 +123,11 @@ export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
 
         <label className="mb-1 block text-[length:var(--text-xs)] text-[color:var(--fg-3)]" htmlFor="import-folder">A folder on this machine</label>
         <div className="mb-3 flex gap-2">
-          <input id="import-folder" data-testid="import-folder" value={path} onChange={(e) => setPath(e.target.value)} placeholder="/Users/you/projects/site" className="h-[32px] flex-1 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-1)]" />
-          <button type="button" disabled={busy || !path.trim()} onClick={() => run("folder")} className="h-[32px] rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-3 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] disabled:opacity-40">Open folder</button>
+          <input id="import-folder" data-testid="import-folder" value={path} onChange={(e) => setPath(e.target.value)} placeholder="Choose a project folder or enter its path" className="h-[32px] min-w-0 flex-1 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-1)]" />
+          <button type="button" disabled={busy} onClick={chooseFolder} aria-label="Browse folders on this device" className="h-[32px] shrink-0 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-3 text-[length:var(--text-sm)] text-[color:var(--fg-1)] hover:bg-[var(--bg-4)] disabled:opacity-40">Browse…</button>
+          <button type="button" disabled={busy || !path.trim()} onClick={() => run("folder")} className="h-[32px] shrink-0 rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-3 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] disabled:opacity-40">Import</button>
         </div>
+        {folderError && <p className="-mt-2 mb-3 text-[length:var(--text-xs)] text-[color:var(--fg-3)]" role="status">{folderError}</p>}
 
         <label className="mb-1 block text-[length:var(--text-xs)] text-[color:var(--fg-3)]" htmlFor="import-url">A repository</label>
         <div className="flex gap-2">
@@ -117,7 +152,7 @@ export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
 
         {busy && (
           <p className="mt-3 text-[length:var(--text-xs)] text-[color:var(--fg-2)]" data-testid="import-busy">
-            {state.phase === "cloning" ? "Cloning the repository…" : "Reading the folder…"}
+            {state.phase === "cloning" ? "Cloning the repository…" : converting ? "Turning the page into editable canvas blocks…" : "Reading the folder…"}
           </p>
         )}
         {failed && (
@@ -140,6 +175,11 @@ export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
             <p className="text-[length:var(--text-xs)] text-[color:var(--fg-1)]">{result.name} is in: {result.fileCount} files{result.framework ? `, ${result.framework}` : ""}{result.packageManager ? `, ${result.packageManager}` : ""}.{result.truncated ? ` The list stops at ${result.fileCount}; the folder has more.` : ""}</p>
             <button type="button" data-testid="import-browse" onClick={() => setBrowsing({ name: result.name, dir: browsingDir, files: browsingFiles })} className="rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-2 py-1 text-[length:var(--text-xs)] text-[color:var(--fg-1)] hover:bg-[var(--bg-4)]">Browse files</button>
           </div>
+        )}
+        {conversionError && (
+          <p className="mt-2 rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-2 py-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)]" role="status" data-testid="import-conversion-warning">
+            {conversionError} Source browsing is still available below.
+          </p>
         )}
         {earlier.length > 0 && !busy && (
           <div className="mt-3" data-testid="import-earlier">

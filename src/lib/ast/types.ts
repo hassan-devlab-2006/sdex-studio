@@ -22,6 +22,8 @@ export type ForgeProject = {
   name: string;
   ast: ForgeNode;
   theme?: ForgeTheme;
+  /** Edited generated sources and Code-created files, stored with this project. */
+  codeFiles?: Record<string, string>;
 };
 
 export type Selection = { projectId: string; nodeId: string } | null;

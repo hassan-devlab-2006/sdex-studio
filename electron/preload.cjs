@@ -7,6 +7,8 @@ contextBridge.exposeInMainWorld("forgeDesktop", {
   window: (action) => ipcRenderer.invoke("forge:window", action),
   // Called as forgeDesktop.recover("retry" | "copyLog" | "openLog") from the startup failure screen.
   recover: (action) => ipcRenderer.invoke("forge:recover", action),
+  // Opens the operating system's directory picker and returns the selected folder path.
+  chooseProjectFolder: () => ipcRenderer.invoke("forge:project:choose-folder"),
   store: {
     load: () => ipcRenderer.invoke("forge:store:load"),
     save: (payload) => ipcRenderer.invoke("forge:store:save", payload),

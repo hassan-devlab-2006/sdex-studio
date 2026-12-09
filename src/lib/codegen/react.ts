@@ -10,7 +10,7 @@ import { collectFonts, fontFaceCss, googleFontsHref, hasLocalFont, onGoogleFonts
 
 export type GeneratedFile = {
   path: string;
-  language: "tsx" | "ts" | "json" | "css" | "md" | "mjs";
+  language: "tsx" | "ts" | "jsx" | "js" | "json" | "css" | "md" | "mjs" | "html";
   content: string;
 };
 
@@ -143,11 +143,14 @@ function pascal(name: string, fallback: string): string {
 }
 
 function attrs(node: ForgeNode): string {
-  const parts: string[] = [];
+  const parts: string[] = [`data-forge-id="${attrValue(node.id)}"`];
   const cls = styleToClasses(node.style);
   const safe = safeClass(cls);
   if (safe) parts.push(`className="${safe}"`);
-  if (node.type === "Button") parts.push(`type="button"`);
+  if (node.type === "Button") {
+    const buttonType = node.props.codeButtonType ?? "button";
+    if (["button", "submit", "reset"].includes(buttonType)) parts.push(`type="${buttonType}"`);
+  }
   if (node.type === "Input") {
     const placeholder = node.props.placeholder ?? "";
     parts.push(`placeholder="${attrValue(placeholder)}"`);
@@ -158,9 +161,16 @@ function attrs(node: ForgeNode): string {
     const src = safeImageSrc(node.props.src ?? "");
     if (src) {
       parts.push(`src="${attrValue(src)}"`);
-      parts.push(`alt="${alt}"`);
-      parts.push(`referrerPolicy="no-referrer"`);
-      parts.push(`loading="lazy"`);
+      if (node.props.codeAltPresent !== "false") parts.push(`alt="${alt}"`);
+      const referrerPolicy = node.props.codeReferrerPolicy;
+      if (referrerPolicy === undefined) parts.push(`referrerPolicy="no-referrer"`);
+      else if (referrerPolicy && ["no-referrer", "no-referrer-when-downgrade", "same-origin", "origin", "strict-origin", "strict-origin-when-cross-origin", "origin-when-cross-origin", "unsafe-url"].includes(referrerPolicy)) {
+        parts.push(`referrerPolicy="${referrerPolicy}"`);
+      } else if (referrerPolicy !== "") parts.push(`referrerPolicy="no-referrer"`);
+      const loading = node.props.codeLoading;
+      if (loading === undefined) parts.push(`loading="lazy"`);
+      else if (loading && ["lazy", "eager"].includes(loading)) parts.push(`loading="${loading}"`);
+      else if (loading !== "") parts.push(`loading="lazy"`);
     } else {
       parts.push(`role="img"`);
       parts.push(`aria-label="${alt}"`);

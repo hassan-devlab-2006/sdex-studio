@@ -13,7 +13,13 @@ export async function openEditor(p, BASE) {
   });
   p.on('pageerror', (e) => logs.push(`pageerror: ${String(e?.message ?? e).slice(0, 200)}`));
 
-  const visible = (sel) => p.evaluate((s) => { const el = document.querySelector(s); return Boolean(el && el.offsetParent !== null && el.getBoundingClientRect().height > 0); }, sel);
+  const visible = (sel) => p.evaluate((s) => {
+    return [...document.querySelectorAll(s)].some((el) => {
+      const style = window.getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+      return Boolean(el.getClientRects().length && style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0);
+    });
+  }, sel);
 
   const fail = async (step) => {
     const info = await p

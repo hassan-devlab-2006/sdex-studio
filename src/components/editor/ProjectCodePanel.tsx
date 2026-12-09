@@ -1,0 +1,379 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import CodeMirror from "@uiw/react-codemirror";
+import { javascript } from "@codemirror/lang-javascript";
+import { ChevronDown, ChevronRight, Download, FileCode2, Folder, FolderOpen, RotateCcw, X } from "lucide-react";
+import type { ForgeProject } from "@/lib/ast/types";
+import type { SaveState, SaveWhere } from "@/lib/persist";
+import { getExportFiles } from "@/lib/codegen/export-cache";
+import { syncCodeEditsToCanvasByFile } from "@/lib/codegen/code-to-canvas";
+import { applyCodeOverrides, isSafeProjectFilePath, readCodeOverrides, writeCodeOverrides } from "@/lib/codegen/code-overrides";
+import { downloadProjectZip } from "@/lib/codegen/download-zip";
+
+function unifiedExcerpt(before: string, after: string): string[] {
+  const a = before.split("\n");
+  const b = after.split("\n");
+  let prefix = 0;
+  while (prefix < a.length && prefix < b.length && a[prefix] === b[prefix]) prefix++;
+  let suffix = 0;
+  while (suffix < a.length - prefix && suffix < b.length - prefix && a[a.length - 1 - suffix] === b[b.length - 1 - suffix]) suffix++;
+  if (prefix === a.length && prefix === b.length) return ["No changes in this file."];
+  const start = Math.max(0, prefix - 3);
+  const oldEnd = a.length - suffix;
+  const newEnd = b.length - suffix;
+  const end = Math.min(a.length, oldEnd + 3);
+  const rows = [
+    ...a.slice(start, prefix).map((line) => `  ${line}`),
+    ...a.slice(prefix, oldEnd).map((line) => `- ${line}`),
+    ...b.slice(prefix, newEnd).map((line) => `+ ${line}`),
+    ...a.slice(oldEnd, end).map((line) => `  ${line}`),
+  ];
+  return rows.length > 180 ? [...rows.slice(0, 177), "… diff excerpt shortened …"] : rows;
+}
+
+type CodeFileTreeNode =
+  | { kind: "folder"; name: string; path: string; children: CodeFileTreeNode[] }
+  | { kind: "file"; name: string; path: string };
+
+function buildCodeFileTree(paths: string[]): CodeFileTreeNode[] {
+  const root: { children: CodeFileTreeNode[] } = { children: [] };
+  for (const path of paths) {
+    const parts = path.split("/");
+    let current = root.children;
+    let directory = "";
+    for (let index = 0; index < parts.length; index++) {
+      const name = parts[index]!;
+      directory = directory ? `${directory}/${name}` : name;
+      if (index === parts.length - 1) {
+        if (!current.some((node) => node.path === directory)) current.push({ kind: "file", name, path: directory });
+      } else {
+        let folder = current.find((node): node is Extract<CodeFileTreeNode, { kind: "folder" }> => node.kind === "folder" && node.path === directory);
+        if (!folder) {
+          folder = { kind: "folder", name, path: directory, children: [] };
+          current.push(folder);
+        }
+        current = folder.children;
+      }
+    }
+  }
+  const sort = (nodes: CodeFileTreeNode[]) => {
+    nodes.sort((a, b) => Number(a.kind === "file") - Number(b.kind === "file") || a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+    for (const node of nodes) if (node.kind === "folder") sort(node.children);
+  };
+  sort(root.children);
+  return root.children;
+}
+
+export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, onClose, onSelectProject, onSyncProject, onUpdateCodeFiles, onNotice, saveState, savedWhere }: {
+  projects: ForgeProject[];
+  openProjectIds: string[];
+  initialProjectId: string;
+  onClose: () => void;
+  onSelectProject?: (id: string) => void;
+  onSyncProject: (id: string, expectedProject: ForgeProject, updatedProject: ForgeProject, changedNodes: number) => boolean;
+  onUpdateCodeFiles: (id: string, codeFiles: Record<string, string>) => boolean;
+  onNotice?: (message: string) => void;
+  saveState: SaveState;
+  savedWhere: SaveWhere | null;
+}) {
+  const [projectId, setProjectId] = useState(initialProjectId);
+  const [activePath, setActivePath] = useState("");
+  const [collapsedFolders, setCollapsedFolders] = useState<Set<string>>(() => new Set());
+  const [ready, setReady] = useState(false);
+  const [showDiff, setShowDiff] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<{ kind: "success" | "error" | "note"; message: string } | null>(null);
+  const project = projects.find((entry) => entry.id === projectId) ?? projects[0];
+  const generatedFiles = useMemo(() => project ? getExportFiles(project) : [], [project]);
+  const projectOverrides = project?.codeFiles ?? {};
+  const files = useMemo(() => applyCodeOverrides(generatedFiles, projectOverrides), [generatedFiles, projectOverrides]);
+  const fileTree = useMemo(() => buildCodeFileTree(files.map((file) => file.path)), [files]);
+  const current = files.find((file) => file.path === activePath) ?? files[0];
+  const baseCurrent = current ? generatedFiles.find((file) => file.path === current.path) : generatedFiles[0];
+  const value = current?.content ?? "";
+  const generatedByPath = new Map(generatedFiles.map((file) => [file.path, file]));
+  const modifiedPaths = new Set(Object.entries(projectOverrides).filter(([path, content]) => generatedByPath.get(path)?.content !== content).map(([path]) => path));
+  const activeChanged = Boolean(current && modifiedPaths.has(current.path));
+
+  function toggleFolder(path: string) {
+    setCollapsedFolders((previous) => {
+      const next = new Set(previous);
+      if (next.has(path)) next.delete(path);
+      else next.add(path);
+      return next;
+    });
+  }
+
+  const renderFileTree = (nodes: CodeFileTreeNode[], depth = 0) => nodes.map((node) => {
+    if (node.kind === "folder") {
+      const collapsed = collapsedFolders.has(node.path);
+      return <div key={node.path}>
+        <button type="button" data-testid="code-folder" data-folder-path={node.path} aria-expanded={!collapsed} aria-label={`${collapsed ? "Expand" : "Collapse"} ${node.path}`} onClick={() => toggleFolder(node.path)} className="flex h-7 w-full items-center gap-1.5 rounded-[6px] pr-2 text-left text-[11px] text-[#a8a8b3] hover:bg-white/[.04] hover:text-white" style={{ paddingInlineStart: `${9 + depth * 14}px` }}>
+          {collapsed ? <ChevronRight size={13} className="flex-none text-[#777785]" /> : <ChevronDown size={13} className="flex-none text-[#777785]" />}
+          {collapsed ? <Folder size={14} className="flex-none text-[#a58be1]" /> : <FolderOpen size={14} className="flex-none text-[#a58be1]" />}
+          <span className="min-w-0 flex-1 truncate">{node.name}</span>
+        </button>
+        {!collapsed && <div>{renderFileTree(node.children, depth + 1)}</div>}
+      </div>;
+    }
+    const selected = current?.path === node.path;
+    const changed = modifiedPaths.has(node.path);
+    return <button key={node.path} type="button" data-testid="code-file" data-file-path={node.path} aria-current={selected ? "page" : undefined} onClick={() => { setActivePath(node.path); setShowDiff(false); }} className={`flex h-7 w-full items-center gap-1.5 rounded-[6px] pr-2 text-left font-mono text-[10.5px] ${selected ? "bg-[#292435] text-[#f2edff]" : "text-[#a5a5b0] hover:bg-white/[.04] hover:text-white"}`} style={{ paddingInlineStart: `${24 + depth * 14}px` }}>
+      <FileCode2 size={13} className="flex-none text-[#777487]" />
+      <span className="min-w-0 flex-1 truncate">{node.name}</span>
+      {changed && <span className="h-1.5 w-1.5 flex-none rounded-full bg-[#e8b653]" aria-label="Modified" />}
+    </button>;
+  });
+
+  function syncProjectChanges(reportOnCanvas = false): boolean {
+    if (!project || !modifiedPaths.size) return true;
+    if (!ready) {
+      setSyncStatus({ kind: "error", message: "Saved code edits are still loading. Wait a moment and try again." });
+      return false;
+    }
+    const result = syncCodeEditsToCanvasByFile(project, projectOverrides);
+    if (!result.syncedPaths.length) {
+      const details = result.retainedPaths.length
+        ? ` ${result.retainedPaths.length} file${result.retainedPaths.length === 1 ? " remains" : "s remain"} saved with this project and included in its ZIP.`
+        : "";
+      const reason = result.retainedPaths[0] ? result.reasons[result.retainedPaths[0]] : "";
+      setSyncStatus({ kind: "note", message: `No supported visual changes were applied.${details}${reason ? ` ${reason}` : ""}` });
+      if (reportOnCanvas && result.retainedPaths.length) onNotice?.("Some edits remain in Code and the project ZIP; they are not shown in Design.");
+      return true;
+    }
+
+    const byPath = { ...projectOverrides };
+    for (const path of result.syncedPaths) delete byPath[path];
+    const updatedProject = { ...result.project, codeFiles: byPath };
+    if (!onSyncProject(project.id, project, updatedProject, result.changedNodes)) {
+      setSyncStatus({ kind: "error", message: "This project changed while the Code panel was open. Reopen the current project before syncing; its saved files were left untouched." });
+      return false;
+    }
+
+    const retained = result.retainedPaths.length;
+    const retainedMessage = retained ? ` ${retained} other file${retained === 1 ? " remains" : "s remain"} saved with this project and included in its ZIP.` : "";
+    setSyncStatus({ kind: retained ? "note" : "success", message: `${result.changedNodes} block${result.changedNodes === 1 ? "" : "s"} updated in Design. Save and Undo work as usual.${retainedMessage}` });
+    if (reportOnCanvas && retained) onNotice?.(`${result.changedNodes} block${result.changedNodes === 1 ? "" : "s"} updated. Other edits remain in Code and are not shown in Design.`);
+    return true;
+  }
+
+  function requestClose() {
+    if (modifiedPaths.size && !syncProjectChanges(true)) return;
+    onClose();
+  }
+
+  function closeWithoutSync() {
+    onClose();
+  }
+
+  function selectCodeProject(id: string) {
+    if (id === project?.id) return;
+    if (modifiedPaths.size && !syncProjectChanges()) return;
+    setSyncStatus(null);
+    setProjectId(id);
+    setActivePath("");
+    setShowDiff(false);
+    onSelectProject?.(id);
+  }
+
+  useEffect(() => {
+    const legacy = readCodeOverrides();
+    for (const entry of projects) {
+      const oldFiles = legacy[entry.id];
+      if (!oldFiles) continue;
+      const merged = { ...oldFiles, ...(entry.codeFiles ?? {}) };
+      const same = entry.codeFiles && Object.keys(merged).length === Object.keys(entry.codeFiles).length
+        && Object.entries(merged).every(([path, content]) => entry.codeFiles?.[path] === content);
+      if (!same) onUpdateCodeFiles(entry.id, merged);
+    }
+    setReady(true);
+    // One-time migration of legacy browser-only edits into each project's saved source files.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!ready || saveState !== "saved" || (savedWhere !== "server" && savedWhere !== "file")) return;
+    const legacy = readCodeOverrides();
+    let changed = false;
+    for (const entry of projects) {
+      if (legacy[entry.id] && entry.codeFiles !== undefined) {
+        delete legacy[entry.id];
+        changed = true;
+      }
+    }
+    if (changed) writeCodeOverrides(legacy);
+  }, [projects, ready, saveState, savedWhere]);
+  useEffect(() => {
+    setProjectId(initialProjectId);
+    setActivePath("");
+    setShowDiff(false);
+  }, [initialProjectId]);
+  useEffect(() => {
+    if (files.length && !files.some((file) => file.path === activePath)) setActivePath(files[0]!.path);
+  }, [files, activePath]);
+  useEffect(() => {
+    if (!activePath.includes("/")) return;
+    const folders: string[] = [];
+    const parts = activePath.split("/");
+    for (let index = 1; index < parts.length; index++) folders.push(parts.slice(0, index).join("/"));
+    setCollapsedFolders((previous) => {
+      if (!folders.some((path) => previous.has(path))) return previous;
+      const next = new Set(previous);
+      folders.forEach((path) => next.delete(path));
+      return next;
+    });
+  }, [activePath]);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") requestClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose, onNotice, onSyncProject, project, projectOverrides, ready, modifiedPaths.size]);
+
+  function updateFile(nextText: string) {
+    if (!project || !current) return;
+    const next = { ...projectOverrides };
+    if (baseCurrent && nextText === baseCurrent.content) delete next[current.path];
+    else next[current.path] = nextText;
+    if (!onUpdateCodeFiles(project.id, next)) {
+      setSyncStatus({ kind: "error", message: "This project changed while the file was being edited. Reopen its Code panel and try again." });
+      return;
+    }
+    setShowDiff(false);
+    setSyncStatus(null);
+  }
+
+  function createFile() {
+    if (!project) return;
+    const filePath = window.prompt("New project source file path (for example: components/Custom.tsx)", "components/Custom.tsx")?.trim();
+    if (!filePath) return;
+    if (!isSafeProjectFilePath(filePath)) {
+      setSyncStatus({ kind: "error", message: "Use a project-relative text file path; absolute paths, traversal, and binary folders are not allowed." });
+      return;
+    }
+    if (files.some((file) => file.path === filePath)) {
+      setActivePath(filePath);
+      setSyncStatus({ kind: "note", message: "That file already exists; it is open for editing." });
+      return;
+    }
+    const next = { ...projectOverrides, [filePath]: "" };
+    if (!onUpdateCodeFiles(project.id, next)) {
+      setSyncStatus({ kind: "error", message: "This project changed before the new file could be saved. Reopen its Code panel and try again." });
+      return;
+    }
+    setActivePath(filePath);
+    setShowDiff(false);
+    setSyncStatus(null);
+  }
+
+  function resetCurrentFile() {
+    if (!project || !current) return;
+    const next = { ...projectOverrides };
+    delete next[current.path];
+    if (!onUpdateCodeFiles(project.id, next)) {
+      setSyncStatus({ kind: "error", message: "This project changed before the file could be reset. Reopen its Code panel and try again." });
+      return;
+    }
+    setShowDiff(false);
+    setSyncStatus(null);
+  }
+
+  async function downloadEditedProject() {
+    if (!project) return;
+    setDownloading(true);
+    try { await downloadProjectZip(project, files); }
+    finally { setDownloading(false); }
+  }
+
+  function resetProject() {
+    if (!project) return;
+    if (!onUpdateCodeFiles(project.id, {})) {
+      setSyncStatus({ kind: "error", message: "This project changed before its source edits could be reset. Reopen its Code panel and try again." });
+      return;
+    }
+    setShowDiff(false);
+    setSyncStatus(null);
+  }
+
+  const theme = project?.theme;
+  const canHighlight = Boolean(current && /\.(?:[cm]?[jt]sx?|json)$/i.test(current.path));
+  const saveLabel = !ready ? "Loading saved project files…"
+    : saveState === "saving" ? savedWhere === "file" ? "Saving project file…" : "Saving project to server…"
+      : saveState === "failed" ? "Not saved · retry from the editor"
+        : saveState === "idle" ? "Project changed · auto-save pending"
+          : savedWhere === "server" ? "Saved with this project on the server"
+            : savedWhere === "file" ? "Saved with this project file"
+              : savedWhere === "cache" ? "Saved only in this browser cache"
+                : "Save the project to keep changes";
+
+  return (
+    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/70 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Project code" data-testid="project-code-panel">
+      <div className="flex h-[min(920px,94vh)] w-[min(1500px,98vw)] min-w-0 flex-col overflow-hidden rounded-[16px] border border-[#303039] bg-[#111116] text-[#ececf2] shadow-[0_32px_120px_rgba(0,0,0,.75)]">
+        <header className="flex min-h-[58px] flex-none flex-wrap items-center gap-3 border-b border-[#262630] px-4 py-2.5 sm:px-5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-[9px] border border-[#373442] bg-[#211b31] text-[#c4a5ff]"><FileCode2 size={17} /></span>
+          <div className="min-w-0">
+            <h2 className="text-[14px] font-semibold">Project code</h2>
+            <p className="text-[11.5px] text-[#858593]">Edit this project’s generated code or add source files. Edits stay with the saved project; supported changes can sync to Design and every file is included in its ZIP.</p>
+          </div>
+          <label className="ml-auto flex items-center gap-2 text-[11.5px] text-[#858593]">
+            <span>Project</span>
+            <select aria-label="Choose project" data-testid="code-project-select" value={project?.id ?? ""} onChange={(event) => selectCodeProject(event.target.value)} className="h-8 max-w-[260px] rounded-[8px] border border-[#373743] bg-[#191920] px-2.5 text-[12px] text-[#efeff4] outline-none focus:border-[#9672eb]">
+              {projects.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}{openProjectIds.includes(entry.id) ? " · On canvas" : ""}</option>)}
+            </select>
+          </label>
+          {project && <button type="button" onClick={createFile} data-testid="code-add-file" className="flex h-8 items-center gap-1.5 rounded-[8px] border border-[#373743] px-3 text-[12px] font-medium text-[#c9c6d2] transition hover:bg-white/[.05]">New file</button>}
+          {modifiedPaths.size > 0 && <button type="button" onClick={() => syncProjectChanges()} data-testid="code-sync-to-canvas" className="flex h-8 items-center gap-1.5 rounded-[8px] border border-[#55447b] bg-[#211b31] px-3 text-[12px] font-medium text-[#d2c1ff] transition hover:bg-[#2a2140]">Sync supported changes</button>}
+          <button type="button" onClick={() => void downloadEditedProject()} disabled={!project || downloading} data-testid="code-download" className="flex h-8 items-center gap-1.5 rounded-[8px] bg-[#8b5cf6] px-3 text-[12px] font-semibold text-white transition hover:bg-[#9b73ff] disabled:opacity-50"><Download size={14} />{downloading ? "Preparing…" : "Download project"}</button>
+          <button type="button" onClick={requestClose} aria-label="Close code" className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#9a9aa7] hover:bg-[#262630] hover:text-white"><X size={16} /></button>
+        </header>
+
+        {project ? (
+          <div className="flex min-h-0 flex-1 flex-col">
+            <div className="flex min-h-[38px] flex-none flex-wrap items-center gap-2 border-b border-[#22222b] bg-[#15151b] px-4 py-1.5 text-[11px] text-[#9696a4]">
+              <span className="font-medium text-[#d7d7e1]">{project.name}</span>
+              {openProjectIds.includes(project.id) && <span className="rounded-full border border-[#34343f] px-2 py-0.5 text-[10px] text-[#9c9ca9]">On canvas</span>}
+              <span>·</span><span>{files.length} source files</span>
+              {theme && <span className="ml-1 flex items-center gap-1.5" aria-label="Project colors" title="Project palette">{[theme.canvas, theme.surface, theme.text, theme.accent].map((color, index) => <span key={`${color}-${index}`} className="h-3 w-3 rounded-full border border-white/20" style={{ background: color }} />)}</span>}
+              {modifiedPaths.size > 0 && <span className="rounded-full border border-[#5e4922] bg-[#2b2212] px-2 py-0.5 text-[#e6bd65]">{modifiedPaths.size} changed</span>}
+              <span className="ml-auto hidden text-[#6f6f7d] md:inline">Saved with this project · supported visual edits sync to Design.</span>
+              {modifiedPaths.size > 0 && <button type="button" onClick={resetProject} className="rounded-[6px] px-2 py-1 text-[#ad9acb] hover:bg-white/[0.05]">Reset all edits</button>}
+            </div>
+            {syncStatus && <div role={syncStatus.kind === "error" ? "alert" : "status"} data-testid="code-sync-status" className={`flex flex-none items-center gap-3 border-b px-4 py-2 text-[11.5px] ${syncStatus.kind === "error" ? "border-[#543536] bg-[#241719] text-[#f0a5a5]" : syncStatus.kind === "note" ? "border-[#4a4028] bg-[#211d14] text-[#ddc17d]" : "border-[#2a4936] bg-[#14221a] text-[#9dd9ad]"}`}>
+              <span className="min-w-0 flex-1">{syncStatus.message}</span>
+              {syncStatus.kind === "error" && <button type="button" onClick={closeWithoutSync} data-testid="code-close-without-sync" className="flex-none rounded-[6px] border border-current/30 px-2 py-1 text-[10.5px] hover:bg-white/[.05]">Close without syncing</button>}
+            </div>}
+            <div className="flex min-h-0 flex-1">
+              <aside className="flex w-[min(300px,32vw)] flex-none flex-col border-r border-[#25252f] bg-[#131319]" aria-label="Project files">
+                <div className="flex h-9 flex-none items-center justify-between px-3 text-[10.5px] font-semibold uppercase tracking-[.09em] text-[#777785]"><span>Project files</span><span>{files.length}</span></div>
+                <div className="min-h-0 flex-1 overflow-auto px-1.5 pb-3" role="tree" aria-label={`${project.name} source files`}>
+                  {renderFileTree(fileTree)}
+                </div>
+              </aside>
+              <main className="flex min-w-0 flex-1 flex-col bg-[#0e0e13]">
+                <div className="flex min-h-[40px] flex-none flex-wrap items-center gap-2 border-b border-[#23232c] px-3 py-1.5">
+                  <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-[#d4d4de]">{current?.path ?? "No generated files"}</span>
+                  <span className="text-[10.5px] text-[#747482]">{current ? `${value.split("\n").length.toLocaleString()} lines` : ""}</span>
+                  {activeChanged && <span className="rounded border border-[#514222] px-1.5 py-0.5 text-[10px] text-[#dfb65d]">Modified</span>}
+                  {activeChanged && <button type="button" onClick={() => setShowDiff((open) => !open)} className="rounded-[6px] border border-[#34343f] px-2 py-1 text-[10.5px] text-[#c4bfd0] hover:bg-white/[.05]">{showDiff ? "Edit code" : "View changes"}</button>}
+                  {activeChanged && <button type="button" aria-label={baseCurrent ? "Reset this file" : "Remove custom file"} title={baseCurrent ? "Reset this file to generated code" : "Remove this custom project file"} onClick={resetCurrentFile} className="flex h-7 w-7 items-center justify-center rounded-[6px] text-[#90909e] hover:bg-white/[.06] hover:text-white"><RotateCcw size={13} /></button>}
+                </div>
+                <div className="min-h-0 flex-1 overflow-hidden">
+                  {current ? showDiff ? (
+                    <div className="h-full overflow-auto p-3 font-mono text-[11px] leading-[1.65]" data-testid="code-diff">
+                      {unifiedExcerpt(baseCurrent?.content ?? "", value).map((line, index) => <div key={`${index}-${line}`} className={`whitespace-pre-wrap break-all ${line.startsWith("+") ? "bg-[#123021] text-[#8fe0a8]" : line.startsWith("-") ? "bg-[#341a1d] text-[#f09aa1]" : "text-[#9696a2]"}`}>{line || " "}</div>)}
+                    </div>
+                  ) : (
+                    <CodeMirror value={value} height="100%" theme="dark" basicSetup={{ lineNumbers: true, foldGutter: true, highlightActiveLine: true, highlightSelectionMatches: true }} extensions={canHighlight ? [javascript({ jsx: true, typescript: /\.(?:ts|tsx)$/i.test(current.path) })] : []} onChange={updateFile} className="h-full text-[12px] [&_.cm-editor]:h-full [&_.cm-gutters]:border-r-[#25252f] [&_.cm-gutters]:bg-[#111116] [&_.cm-scroller]:font-mono [&_.cm-content]:font-mono" />
+                  ) : <div className="flex h-full items-center justify-center text-[12px] text-[#777785]">This project has no generated source files.</div>}
+                </div>
+                <footer className="flex min-h-[32px] flex-none items-center justify-between border-t border-[#23232c] px-3 text-[10.5px] text-[#71717e]">
+                  <span>{saveLabel}</span>
+                  <span>{current?.language?.toUpperCase() ?? ""}{activeChanged ? " · Included in this project ZIP" : " · Generated from the visual project"}</span>
+                </footer>
+              </main>
+            </div>
+          </div>
+        ) : <div className="flex flex-1 items-center justify-center text-sm text-[#8b8b97]">Create a project to view its code.</div>}
+      </div>
+    </div>
+  );
+}

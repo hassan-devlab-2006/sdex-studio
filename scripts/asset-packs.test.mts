@@ -59,7 +59,7 @@ const oldFetch = globalThis.fetch;
 process.env.FORGE_DATA_DIR = path.join(installRoot, "data");
 const assets = new Map<string, Buffer>();
 const hash = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
-async function addTestPack(category: "templates" | "dances", entries: Record<string, string>, files: number) {
+async function addTestPack(category: "templates" | "dances" | "company" | "images" | "characters", entries: Record<string, string>, files: number) {
   const zip = new JSZip();
   for (const [name, body] of Object.entries(entries)) zip.file(name, body);
   const bytes = await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" });
@@ -99,6 +99,37 @@ try {
   const installedDances = await waitFor("dances");
   assert.equal(installedDances.installed, true, "the dances category installs separately");
   assert.equal((packs.installedDanceCatalog() as { dances: unknown[] }).dances.length, 3);
+
+  await addTestPack("company", {
+    "brandfonts/__pack_fixture__.woff2": "font-fixture",
+    "brandlogos/__pack_fixture__.svg": "<svg>logo-fixture</svg>",
+  }, 2);
+  await addTestPack("images", { "brandimg/__pack_fixture__.png": "image-fixture" }, 1);
+  await addTestPack("characters", {
+    "characters/__pack_fixture__.svg": "<svg>character-fixture</svg>",
+    "mascots/__pack_fixture__.png": "mascot-fixture",
+    "emoji/__pack_fixture__.svg": "<svg>emoji-fixture</svg>",
+  }, 3);
+
+  for (const category of ["company", "images", "characters"] as const) {
+    packs.startPackDownload(category);
+    assert.equal((await waitFor(category)).installed, true, `${category} installs independently`);
+  }
+  const assetChecks = [
+    ["brandfonts", "__pack_fixture__.woff2", "font/woff2", "font-fixture"],
+    ["brandlogos", "__pack_fixture__.svg", "image/svg+xml", "<svg>logo-fixture</svg>"],
+    ["brandimg", "__pack_fixture__.png", "image/png", "image-fixture"],
+    ["characters", "__pack_fixture__.svg", "image/svg+xml", "<svg>character-fixture</svg>"],
+    ["mascots", "__pack_fixture__.png", "image/png", "mascot-fixture"],
+    ["emoji", "__pack_fixture__.svg", "image/svg+xml", "<svg>emoji-fixture</svg>"],
+  ] as const;
+  for (const [prefix, name, mime, expected] of assetChecks) {
+    const response = serveOptionalAsset(prefix, [name]);
+    assert.equal(response.status, 200, `${prefix} assets are served from the installed pack`);
+    assert.equal(response.headers.get("content-type"), mime);
+    assert.equal(await response.text(), expected);
+  }
+  assert.equal(serveOptionalAsset("brandfonts", ["__not_in_pack__.woff2"]).status, 404, "missing optional assets remain a clear not-found response");
 } finally {
   globalThis.fetch = oldFetch;
   if (oldDataDir === undefined) delete process.env.FORGE_DATA_DIR;

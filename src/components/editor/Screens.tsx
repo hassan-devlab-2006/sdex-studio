@@ -48,7 +48,7 @@ export function AgentsScreen({ project, onInsert, onPull, onClose }: { project: 
   );
 }
 
-export function SettingsScreen({ project, onAgents, onClose }: { project: ForgeProject; onAgents: () => void; onClose: () => void }) {
+export function SettingsScreen({ project, onAgents, onClose, visible }: { project: ForgeProject; onAgents: () => void; onClose: () => void; visible: boolean }) {
   const [, force] = useState(0);
   const conn = typeof window !== "undefined" ? readConn(project.id) : null;
   const btn = "h-[34px] shrink-0 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-3.5 text-[length:var(--text-md)] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--line-3)] hover:bg-[var(--bg-raised)]";
@@ -60,7 +60,7 @@ export function SettingsScreen({ project, onAgents, onClose }: { project: ForgeP
   const sid = typeof window !== "undefined" ? getSessionId() : "";
   const clear = (...suffixes: string[]) => { try { Object.keys(window.localStorage).filter((k) => k.startsWith(`forge.${sid}.`) && suffixes.some((x) => k.includes(`.${x}`))).forEach((k) => window.localStorage.removeItem(k)); } catch { /* ignore */ } window.location.reload(); };
   return (
-    <Workspace testid="screen-settings" title="Settings" subtitle="Content downloads, API keys, connections and preferences" onClose={onClose}>
+    <Workspace testid="screen-settings" title="Settings" subtitle="Content downloads, API keys, connections and preferences" onClose={onClose} hidden={!visible}>
       <div className="grid gap-6">
         <div>
           <p className="mb-2 text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-3)]">Agents and API</p>

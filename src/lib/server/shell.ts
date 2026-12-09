@@ -1,5 +1,5 @@
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
-import { existsSync, openSync, realpathSync } from "node:fs";
+import { existsSync, openSync, realpathSync, readFileSync, readlinkSync } from "node:fs";
 import path from "node:path";
 
 /**
@@ -190,6 +190,73 @@ function findOnPath(file: string, env: NodeJS.ProcessEnv, exists: (p: string) =>
 
 export type Launch = { file: string; args: string[]; verbatim: boolean };
 
+export type DetachedProcess = { pid: number; startToken: string | null };
+
+/** A process start token prevents a stale preview PID from targeting a later, unrelated process. */
+export function processStartToken(pid: number): string | null {
+  if (!pid) return null;
+  if (process.platform === "linux") {
+    try {
+      const stat = readFileSync(`/proc/${pid}/stat`, "utf8");
+      const fields = stat.slice(stat.lastIndexOf(")") + 1).trim().split(/\s+/);
+      return fields[19] ?? null; // Linux stat field 22: start time since boot.
+    } catch { return null; }
+  }
+  if (process.platform === "win32") {
+    try {
+      const result = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", `$p=Get-CimInstance Win32_Process -Filter 'ProcessId = ${Math.trunc(pid)}'; if($p){[int64]$p.CreationDate.ToUniversalTime().Ticks}`], { windowsHide: true, encoding: "utf8", timeout: 3000 });
+      const token = result.stdout.trim();
+      return result.status === 0 && /^\d+$/.test(token) ? token : null;
+    } catch { return null; }
+  }
+  try {
+    const result = spawnSync("ps", ["-o", "lstart=", "-p", String(pid)], { encoding: "utf8", timeout: 3000 });
+    const token = result.stdout.trim();
+    return result.status === 0 && token ? token : null;
+  } catch { return null; }
+}
+
+function processGroupId(pid: number): number | null {
+  if (process.platform === "linux") {
+    try {
+      const stat = readFileSync(`/proc/${pid}/stat`, "utf8");
+      const fields = stat.slice(stat.lastIndexOf(")") + 1).trim().split(/\s+/);
+      const value = Number(fields[2]); // Linux stat field 5: process group ID.
+      return Number.isInteger(value) ? value : null;
+    } catch { return null; }
+  }
+  if (process.platform !== "win32") {
+    try {
+      const result = spawnSync("ps", ["-o", "pgid=", "-p", String(pid)], { encoding: "utf8", timeout: 3000 });
+      const value = Number(result.stdout.trim());
+      return result.status === 0 && Number.isInteger(value) ? value : null;
+    } catch { return null; }
+  }
+  return null;
+}
+
+/** True only while the recorded process instance still owns its detached group and preview folder. */
+export function isManagedProcessRunning(child: DetachedProcess, expectedCwd: string): boolean {
+  if (!child.pid || !child.startToken || processStartToken(child.pid) !== child.startToken) return false;
+  if (process.platform === "win32") return true;
+  if (processGroupId(child.pid) !== child.pid) return false;
+  if (process.platform === "linux") {
+    try {
+      const cwd = realpathSync(readlinkSync(`/proc/${child.pid}/cwd`));
+      const root = realpathSync(expectedCwd);
+      return cwd === root || cwd.startsWith(`${root}${path.sep}`);
+    } catch { return false; }
+  }
+  return true;
+}
+
+/** Terminate only the detached process group whose identity and working directory were recorded. */
+export function killManagedTree(child: DetachedProcess, expectedCwd: string): boolean {
+  if (!isManagedProcessRunning(child, expectedCwd)) return false;
+  killTree(child.pid);
+  return true;
+}
+
 /**
  * What to hand to spawn for a fixed program and its arguments. Anywhere but Windows, or for a
  * program that is not a .cmd shim, that is the program itself. For npm, npx, pnpm and yarn on
@@ -275,8 +342,8 @@ export function runShell(reviewed: ReviewedCommand, opts: { cwd: string; timeout
   return collect(child, started, opts.timeoutMs ?? 120000);
 }
 
-/** Start a long-running program (a dev server), send its output to a log file, and hand back its pid. */
-export function startDetached(argv: string[], opts: { cwd: string; logFile: string; env?: Record<string, string> }): { pid: number } {
+/** Start a long-running program (a dev server), send its output to a log file, and record its identity. */
+export function startDetached(argv: string[], opts: { cwd: string; logFile: string; env?: Record<string, string> }): DetachedProcess {
   const [program, ...args] = argv;
   const fd = openSync(opts.logFile, "a");
   const launch = launchFor(program, args);
@@ -290,5 +357,6 @@ export function startDetached(argv: string[], opts: { cwd: string; logFile: stri
     stdio: ["ignore", fd, fd],
   });
   child.unref();
-  return { pid: child.pid ?? 0 };
+  const pid = child.pid ?? 0;
+  return { pid, startToken: processStartToken(pid) };
 }

@@ -13,7 +13,9 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { FolderInput, GripVertical } from "lucide-react";
 import { Icon } from "./Icon";
+import { Dialog, DialogContent, DialogTrigger } from "../ui/primitives";
 
 type Box = { left: number; top: number; width: number };
 
@@ -22,28 +24,41 @@ export function SelectionActionBar({
   canGroup,
   canUngroup,
   editing,
+  sourceProjectName,
   onEdit,
   onDuplicate,
   onGroup,
   onUngroup,
   onUp,
   onDown,
+  onGrab,
+  onGrabEnd,
+  transferTargets,
+  onTransfer,
   onMore,
 }: {
   nodeId: string;
   canGroup: boolean;
   canUngroup: boolean;
   editing: boolean;
+  sourceProjectName: string;
   onEdit: () => void;
   onDuplicate: () => void;
   onGroup: () => void;
   onUngroup: () => void;
   onUp: () => void;
   onDown: () => void;
+  onGrab: () => void;
+  onGrabEnd: () => void;
+  transferTargets: { id: string; name: string }[];
+  onTransfer: (targetProjectId: string, mode: "move" | "copy") => void;
   onMore: () => void;
 }) {
   const [box, setBox] = useState<Box | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [transferOpen, setTransferOpen] = useState(false);
+  const [destinationId, setDestinationId] = useState("");
+  const destination = transferTargets.find((project) => project.id === destinationId);
 
   useEffect(() => setMounted(true), []);
 
@@ -70,7 +85,7 @@ export function SelectionActionBar({
 
   if (!mounted || !box) return null;
 
-  const width = 210;
+  const width = 264;
   const left = Math.min(Math.max(8, box.left), Math.max(8, window.innerWidth - width - 8));
   // Stay inside the canvas: when the block sits against the top of the preview there is no room
   // above it, so the strip goes just inside its top edge instead of over the canvas header.
@@ -88,6 +103,94 @@ export function SelectionActionBar({
       style={{ left, top, width }}
       onPointerDown={(event) => event.stopPropagation()}
     >
+      <button
+        type="button"
+        data-testid="selection-drag-handle"
+        aria-label="Drag selected block"
+        title="Drag to move; hold Alt to copy"
+        draggable
+        onDragStart={(event) => {
+          event.dataTransfer.effectAllowed = "copyMove";
+          event.dataTransfer.setData("application/x-forge-node", nodeId);
+          onGrab();
+        }}
+        onDragEnd={onGrabEnd}
+        className={`${button} cursor-grab active:cursor-grabbing`}
+      >
+        <GripVertical size={13} aria-hidden="true" />
+      </button>
+      {transferTargets.length > 0 && (
+        <Dialog
+          open={transferOpen}
+          onOpenChange={(open) => {
+            setTransferOpen(open);
+            if (!open) setDestinationId("");
+          }}
+        >
+          <DialogTrigger asChild>
+            <button
+              type="button"
+              data-testid="selection-transfer"
+              aria-label="Move or copy selected blocks to another open project"
+              title="Move or copy selected blocks to another open project"
+              className={`${button} min-w-[78px] gap-1 px-1 whitespace-nowrap text-[10px] leading-none`}
+            >
+              <FolderInput size={13} aria-hidden="true" />
+              <span>Move / copy</span>
+            </button>
+          </DialogTrigger>
+          <DialogContent
+            label="Move or copy selected content"
+            description="Choose an open destination project, then choose whether to move or copy. Cross-project changes are reviewed before they are applied."
+            width="480px"
+            className="z-[130]"
+            overlayClassName="z-[129]"
+            testId="selection-transfer-dialog"
+          >
+            <header className="border-b border-[color:var(--line-1)] px-5 py-4">
+              <h2 className="text-[length:var(--text-xl)] font-semibold text-[color:var(--fg-1)]">Move or copy selected content</h2>
+              <p className="mt-1 text-[length:var(--text-sm)] leading-relaxed text-[color:var(--fg-3)]">
+                Move removes it from this project; Copy leaves the original here. You can review the cross-project changes before anything is applied.
+              </p>
+            </header>
+            <div className="flex-1 px-5 py-4">
+              <label htmlFor="selection-transfer-destination" className="mb-1.5 block text-[length:var(--text-sm)] font-medium text-[color:var(--fg-2)]">Destination project</label>
+              <select
+                id="selection-transfer-destination"
+                data-testid="transfer-destination"
+                value={destinationId}
+                onChange={(event) => setDestinationId(event.target.value)}
+                className="h-10 w-full rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-3 text-[length:var(--text-md)] text-[color:var(--fg-1)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              >
+                <option value="">Choose a destination…</option>
+                {transferTargets.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
+              </select>
+              <div data-testid="transfer-route" className="mt-4 grid gap-2 rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-2)] px-3 py-2.5 text-[length:var(--text-sm)]">
+                <div className="flex items-center gap-3"><span className="w-[76px] flex-none text-[color:var(--fg-3)]">Source</span><strong data-testid="transfer-source" className="min-w-0 truncate font-medium text-[color:var(--fg-1)]">{sourceProjectName}</strong></div>
+                <div className="flex items-center gap-3"><span className="w-[76px] flex-none text-[color:var(--fg-3)]">Destination</span><strong className="min-w-0 truncate font-medium text-[color:var(--fg-1)]">{destination?.name ?? "Choose a destination"}</strong></div>
+                <div className="flex items-center gap-3"><span className="w-[76px] flex-none text-[color:var(--fg-3)]">Placement</span><strong data-testid="transfer-placement" className="min-w-0 font-medium text-[color:var(--fg-1)]">At the end of the destination page</strong></div>
+              </div>
+            </div>
+            <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-[color:var(--line-1)] bg-[var(--bg-2)] px-5 py-3">
+              <button type="button" onClick={() => setTransferOpen(false)} className="h-[34px] rounded-[var(--radius-md)] border border-[color:var(--line-2)] px-3 text-[length:var(--text-md)] text-[color:var(--fg-2)] hover:border-[color:var(--line-3)] hover:text-[color:var(--fg-1)]">Cancel</button>
+              <button
+                type="button"
+                data-testid="transfer-copy"
+                disabled={!destination}
+                onClick={() => { if (destination) { onTransfer(destination.id, "copy"); setTransferOpen(false); } }}
+                className="h-[34px] rounded-[var(--radius-md)] border border-[color:var(--line-2)] px-3 text-[length:var(--text-md)] text-[color:var(--fg-1)] hover:bg-[var(--bg-4)] disabled:cursor-not-allowed disabled:opacity-40"
+              >{destination ? `Copy to ${destination.name}` : "Copy"}</button>
+              <button
+                type="button"
+                data-testid="transfer-move"
+                disabled={!destination}
+                onClick={() => { if (destination) { onTransfer(destination.id, "move"); setTransferOpen(false); } }}
+                className="h-[34px] rounded-[var(--radius-md)] bg-[var(--fg-1)] px-4 text-[length:var(--text-md)] font-semibold text-[color:var(--bg-0)] hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+              >{destination ? `Move to ${destination.name}` : "Move"}</button>
+            </footer>
+          </DialogContent>
+        </Dialog>
+      )}
       <button type="button" aria-label="Edit text" title="Edit this block" onClick={onEdit} className={`${button} ${editing ? "bg-[var(--bg-5)] text-[color:var(--fg-1)]" : ""}`}>
         <Icon name="text" size={12} />
       </button>

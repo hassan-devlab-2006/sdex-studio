@@ -6,6 +6,7 @@ import { themeOf } from "@/lib/ast/theme";
 import type { ForgeNode } from "@/lib/ast/types";
 import { ApiConnect } from "./ApiConnect";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
+import { MAX_OPEN_PROJECTS } from "@/lib/editor/openProjects";
 
 const NOOP: PreviewHandlers = {
   selectedId: null,
@@ -38,6 +39,7 @@ function Thumb({ project }: { project: ForgeProject }) {
 
 export function ProjectsPanel({
   projects,
+  openProjectIds,
   activeProjectId,
   onOpen,
   onNew,
@@ -49,6 +51,7 @@ export function ProjectsPanel({
   onPull,
 }: {
   projects: ForgeProject[];
+  openProjectIds: string[];
   activeProjectId: string;
   onOpen: (id: string) => void;
   onNew: () => void;
@@ -63,7 +66,7 @@ export function ProjectsPanel({
     <aside aria-label="Projects" className="fixed bottom-14 left-[var(--rail-w)] top-14 z-30 flex w-[672px] flex-col border-r border-[color:var(--line-1)] bg-[var(--bg-0)] shadow-[24px_0_60px_rgba(0,0,0,0.55)]">
       <div className="flex h-12 flex-none items-center gap-3 border-b border-[color:var(--line-1)] px-4">
         <span className="text-[length:var(--text-sm)] font-semibold tracking-[0.08em] text-[color:var(--fg-1)]">PROJECTS</span>
-        <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{projects.length} total</span>
+        <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{projects.length} total · {openProjectIds.length}/{MAX_OPEN_PROJECTS} on canvas</span>
         <button
           onClick={onImport}
           data-testid="import-project"
@@ -88,12 +91,13 @@ export function ProjectsPanel({
 
       <div className="min-h-0 flex-1 overflow-auto px-4 py-3">
         <p className="mb-2 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
-          Open two at once and the canvas stacks them, so a piece can move from one preview into the other.
+          Open up to {MAX_OPEN_PROJECTS} previews. At capacity, the oldest preview closes from the canvas but its project stays here. Drag parts between open previews.
         </p>
         <div className="grid grid-cols-2 gap-2">
           {projects.map((project) => {
             const theme = themeOf(project);
             const active = project.id === activeProjectId;
+            const onCanvas = openProjectIds.includes(project.id);
             return (
               <div
                 key={project.id}
@@ -126,14 +130,15 @@ export function ProjectsPanel({
                         style={{ background: color }}
                       />
                     ))}
-                    <span className="ml-auto text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{countNodes(project.ast)} nodes</span>
+                    {onCanvas && <span className="ml-auto rounded-full border border-[color:var(--line-2)] px-1.5 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{active ? "Active" : "On canvas"}</span>}
+                    <span className={`${onCanvas ? "" : "ml-auto"} text-[length:var(--text-xs)] text-[color:var(--fg-3)]`}>{countNodes(project.ast)} nodes</span>
                   </div>
                   <div className="mt-1.5 flex items-center gap-1">
                     <button
                       onClick={() => onOpen(project.id)}
                       className="h-[20px] rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] px-2 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
                     >
-                      Open
+                      {onCanvas ? "Focus" : "Open in canvas"}
                     </button>
                     <button
                       onClick={() => onDuplicate(project.id)}

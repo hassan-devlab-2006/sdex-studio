@@ -20,18 +20,26 @@ export function DialogContent({
   label,
   description,
   className = "",
+  overlayClassName = "",
+  testId,
+  onCloseAutoFocus,
   width = "1040px",
 }: {
   children: React.ReactNode;
   label: string;
   description?: string;
   className?: string;
+  overlayClassName?: string;
+  testId?: string;
+  onCloseAutoFocus?: (event: Event) => void;
   width?: string;
 }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm data-[state=open]:animate-in" />
+      <DialogPrimitive.Overlay className={`fixed inset-0 z-50 bg-black/70 backdrop-blur-sm data-[state=open]:animate-in ${overlayClassName}`} />
       <DialogPrimitive.Content
+        data-testid={testId}
+        onCloseAutoFocus={onCloseAutoFocus}
         className={`fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100vh-64px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-[color:var(--bg-3)] bg-[var(--bg-2)] shadow-[0_40px_120px_rgba(0,0,0,0.7)] focus:outline-none ${className}`}
         style={{ width: `min(${width}, calc(100vw - 64px))` }}
       >
@@ -103,16 +111,23 @@ export function Tooltip({ label, children }: { label: string; children: React.Re
   );
 }
 
-export function Toaster({ message, onClose }: { message: string | null; onClose: () => void }) {
+export function Toaster({ message, actionLabel, onAction, onClose }: { message: string | null; actionLabel?: string; onAction?: () => void; onClose: () => void }) {
   return (
     <ToastPrimitive.Provider swipeDirection="down">
       <ToastPrimitive.Root
         open={Boolean(message)}
         onOpenChange={(open) => { if (!open) onClose(); }}
-        duration={2600}
+        duration={actionLabel ? 6000 : 2600}
         className="pointer-events-auto flex items-center gap-3 rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-3)] px-3.5 py-2 text-[length:var(--text-sm)] text-[color:var(--fg-1)] shadow-[0_18px_50px_rgba(0,0,0,0.6)]"
       >
         <ToastPrimitive.Description>{message}</ToastPrimitive.Description>
+        {actionLabel && onAction && (
+          <ToastPrimitive.Action asChild altText={actionLabel}>
+            <button type="button" onClick={onAction} className="flex-none rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-2.5 py-1 text-[length:var(--text-xs)] font-medium text-[color:var(--accent)] hover:border-[color:var(--accent)] hover:text-[color:var(--fg-1)]">
+              {actionLabel}
+            </button>
+          </ToastPrimitive.Action>
+        )}
       </ToastPrimitive.Root>
       <ToastPrimitive.Viewport className="pointer-events-none fixed bottom-20 left-1/2 z-[70] flex w-max max-w-[92vw] -translate-x-1/2 flex-col gap-2" />
     </ToastPrimitive.Provider>

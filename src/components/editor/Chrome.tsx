@@ -8,7 +8,7 @@ import { AgentStatusPill } from "./Transparency";
 import type { Device } from "@/lib/ast/types";
 import { Icon } from "./Icon";
 import {
-  ChevronDown, Download, Frame, Play, Sparkles, Square, SquarePlus, Type, Upload, type LucideIcon,
+  ChevronDown, Code2, Download, Frame, Play, Sparkles, Square, SquarePlus, Type, Upload, type LucideIcon,
 } from "lucide-react";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger, Tooltip } from "../ui/primitives";
 
@@ -16,6 +16,7 @@ export function TopBar({
   projectName,
   pageLabel,
   onExport,
+  onCode,
   onGuide,
   onHome,
   onTemplates,
@@ -54,6 +55,7 @@ export function TopBar({
   onHome?: () => void;
   onTemplates?: () => void;
   onExport: () => void;
+  onCode?: () => void;
   onGuide?: () => void;
   onAddFrame?: () => void;
   onOpenInsert?: () => void;
@@ -158,10 +160,10 @@ export function TopBar({
         <button
           type="button"
           onClick={onDownload}
-          data-testid="download-project"
-          title="Download this project's code as a .zip"
+          data-testid="download-template"
+          title="Browse templates and download one"
           className="flex h-[28px] flex-none items-center gap-1.5 rounded-[7px] px-2 text-[12px] text-[#c8c8c8] transition-colors hover:bg-[#1e1e1e] hover:text-white"
-        ><Download size={15} strokeWidth={1.5} />Download</button>
+        ><Download size={15} strokeWidth={1.5} />Get template</button>
       )}
     </div>
   );
@@ -197,6 +199,15 @@ export function TopBar({
         </MenuContent>
       </Menu>
       {onPreview && icon(Play, "Preview the site", onPreview, "preview-btn")}
+      {onCode && (
+        <button
+          type="button"
+          onClick={onCode}
+          data-testid="code-btn"
+          title="Browse and edit this project's generated source code"
+          className="flex h-[28px] items-center gap-1.5 rounded-[7px] border border-[#2c2c2c] px-2.5 text-[12px] font-medium text-[#d0d0d0] transition-colors hover:bg-[#1e1e1e] hover:text-white"
+        ><Code2 size={14} strokeWidth={1.5} />Code</button>
+      )}
       {onAgent && (
         <button
           type="button"
@@ -213,9 +224,9 @@ export function TopBar({
       <button
         type="button"
         onClick={onExport}
-        data-testid="publish-btn"
+        data-testid="export-btn"
         className="flex h-[28px] items-center rounded-[7px] bg-[var(--accent)] px-3 text-[12px] font-semibold text-white hover:brightness-110"
-      >Publish</button>
+      >Export</button>
     </div>
   );
 

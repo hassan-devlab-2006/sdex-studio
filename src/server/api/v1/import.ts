@@ -1,9 +1,10 @@
 import path from "node:path";
 import { NextResponse } from "next/server";
 import { validSessionId } from "@/lib/server/sessions";
-import { importFolder, importRepo, readImportedFile, readImportedFileById } from "@/lib/server/importProject";
+import { importFolder, importRepo, readImportedAsset, readImportedFile, readImportedFileById } from "@/lib/server/importProject";
 import { get, put } from "@/lib/server/storage";
 import { dataRoot } from "../../../lib/server/dataDir";
+import { canvasSourceCandidates, convertImportedProject } from "@/lib/import/canvasProject";
 
 /**
  * Bringing a project in. A session may only read back folders it imported itself, so this route can
@@ -48,15 +49,34 @@ export async function GET(req: Request) {
   const file = url.searchParams.get("file") ?? "";
   const entry = imported.find((row) => row.dir === dir);
   if (!entry) return NextResponse.json({ error: "that folder was not imported in this session" }, { status: 403 });
+  if (url.searchParams.get("asset") === "1") {
+    const asset = await readImportedAsset(entry.dir, file, session);
+    if (!asset) return NextResponse.json({ error: "that image cannot be read" }, { status: 404 });
+    return new Response(new Uint8Array(asset.data), { headers: { "content-type": asset.mime, "cache-control": "private, max-age=60", "x-content-type-options": "nosniff" } });
+  }
   const text = await readEntry(entry.dir, file, session);
   if (text === null) return NextResponse.json({ error: "that file cannot be read" }, { status: 404 });
   return NextResponse.json({ file, text });
 }
 
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => null)) as { session?: unknown; kind?: unknown; path?: unknown; url?: unknown; branch?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { session?: unknown; action?: unknown; dir?: unknown; kind?: unknown; path?: unknown; url?: unknown; branch?: unknown } | null;
   const session = typeof body?.session === "string" ? body.session : "";
   if (!validSessionId(session)) return NextResponse.json({ error: "bad session" }, { status: 400 });
+
+  if (body?.action === "canvas") {
+    const dir = typeof body.dir === "string" ? body.dir : "";
+    const entry = (await readRegistry(session)).find((row) => row.dir === dir);
+    if (!entry) return NextResponse.json({ ok: false, message: "That import is not available in this session." }, { status: 403 });
+    const sourceFiles = canvasSourceCandidates(entry.files);
+    const readable: { path: string; text: string }[] = [];
+    for (const file of sourceFiles) {
+      const text = await readEntry(entry.dir, file, session);
+      if (text !== null && text.length <= 400_000) readable.push({ path: file, text });
+    }
+    const converted = convertImportedProject(entry.name, readable, { session, dir: entry.dir, availableFiles: entry.files });
+    return NextResponse.json(converted, { status: converted.ok ? 200 : 422 });
+  }
 
   const kind = body?.kind === "repo" ? "repo" : "folder";
   const result =

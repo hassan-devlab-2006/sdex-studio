@@ -1,7 +1,7 @@
 "use client";
 
 import { useDeferredValue, useMemo, useState } from "react";
-import { getExportFiles } from "@/lib/codegen/export-cache";
+import { getProjectExportFiles } from "@/lib/codegen/code-overrides";
 import { downloadProjectZip } from "@/lib/codegen/download-zip";
 import { validateProject } from "@/lib/ast/validate";
 import type { ForgeProject } from "@/lib/ast/types";
@@ -12,7 +12,7 @@ export function ExportDialog({ project: live, onClose, docked = false }: { proje
   // Docked viewer stays open while the user edits, so it follows the live project tree.
   const project = useDeferredValue(live);
   const report = useMemo(() => validateProject(project), [project]);
-  const files = useMemo(() => getExportFiles(project), [project]);
+  const files = useMemo(() => getProjectExportFiles(project), [project]);
   const [activePath, setActivePath] = useState(files[0]?.path ?? "");
   const [copied, setCopied] = useState(false);
   const current = files.find((file) => file.path === activePath) ?? files[0];
@@ -25,7 +25,7 @@ export function ExportDialog({ project: live, onClose, docked = false }: { proje
   }
 
   async function downloadZip() {
-    await downloadProjectZip(project);
+    await downloadProjectZip(project, files);
   }
 
   const body = (
@@ -92,7 +92,7 @@ export function ExportDialog({ project: live, onClose, docked = false }: { proje
         </div>
 
         <div className="flex h-[42px] flex-none items-center gap-2 border-t border-[color:var(--line-1)] px-4 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">
-          Generated from the AST: routed pages, layout, styles and tokens. Single-page sites also split each top-level section into its own file in components/. No runtime dependency on SDEX Studio.
+          Supported visual code edits sync to Design; other code edits remain in the exported files. No runtime dependency on SDEX Studio.
           {!report.ok && (
             <span className="ml-auto text-[color:var(--fg-3)]">{report.issues.length} unsafe value(s) neutralised</span>
           )}

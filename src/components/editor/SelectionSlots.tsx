@@ -23,6 +23,7 @@ import { QuickEdit } from "./QuickEdit";
 /** What the selection-driven parts of the editor need from the editor. Stable identity; reads the latest render. */
 export type EditorApi = {
   projects: ForgeProject[];
+  openProjectIds: string[];
   activeProject: ForgeProject;
   home: boolean;
   previewOpen: boolean;
@@ -41,6 +42,7 @@ export type EditorApi = {
   setName: (value: string) => void;
   moveSelected: (direction: -1 | 1) => void;
   moveGroup: (direction: -1 | 1) => void;
+  transferSelectedTo: (targetProjectId: string, mode: "move" | "copy") => void;
   deleteSelected: () => void;
   duplicateSelected: () => void;
   groupSelected: () => void;
@@ -89,8 +91,6 @@ export function SelectionActionsSlot() {
       onAdd={api.duplicateSelected}
       onUp={() => api.moveSelected(-1)}
       onDown={() => api.moveSelected(1)}
-      onGrab={() => api.handlersFor(selection.projectId).onNodeDragStart(node.id)}
-      onGrabEnd={() => api.handlersFor(selection.projectId).onDragEnd()}
     />
   );
 }
@@ -99,8 +99,20 @@ export function SelectionActionsSlot() {
 export function RightPanelSlot() {
   const api = useEditorApi();
   const { selection, multi } = useSelectionState();
+  const selectionProjectId = selection?.projectId;
+  const selectionProject = api.projectOf(selectionProjectId);
   const node = selection ? api.nodeOf(selection.nodeId) : null;
   const nodes = api.nodesFor(selection ? [selection.nodeId, ...multi] : []);
+  const openDestinations = selectionProjectId && api.openProjectIds.includes(selectionProjectId)
+    ? api.projects.filter((project) => project.id !== selectionProjectId && api.openProjectIds.includes(project.id))
+    : [];
+  const projectNameCounts = new Map<string, number>();
+  for (const project of api.projects) projectNameCounts.set(project.name, (projectNameCounts.get(project.name) ?? 0) + 1);
+  const projectLabel = (project: ForgeProject) => projectNameCounts.get(project.name)! > 1 ? `${project.name} · ${project.id.slice(-4)}` : project.name;
+  const transferTargets = openDestinations.map(({ id, name }) => ({
+    id,
+    name: projectNameCounts.get(name)! > 1 ? `${name} · ${id.slice(-4)}` : name,
+  }));
   return (
     <>
       <PropertiesPanel
@@ -122,18 +134,23 @@ export function RightPanelSlot() {
         editing={!!api.editSession && !!node && api.editSession.nodeId === node.id}
         onAgent={api.toggleAgent}
       />
-      {node && !api.home && !api.previewOpen && node.type !== "Page" && (
+      {selectionProjectId && node && !api.home && !api.previewOpen && node.type !== "Page" && (
         <SelectionActionBar
           nodeId={node.id}
           canGroup={multi.length > 1}
           canUngroup={isGroupNode(node)}
           editing={api.qeOpen}
+          sourceProjectName={selectionProject ? projectLabel(selectionProject) : "Current project"}
           onEdit={() => api.setQeOpen((v) => !v)}
           onDuplicate={api.duplicateSelected}
           onGroup={api.groupSelected}
           onUngroup={api.ungroupSelected}
           onUp={() => api.moveSelected(-1)}
           onDown={() => api.moveSelected(1)}
+          transferTargets={transferTargets}
+          onTransfer={api.transferSelectedTo}
+          onGrab={() => api.handlersFor(selectionProjectId).onNodeDragStart(node.id)}
+          onGrabEnd={() => api.handlersFor(selectionProjectId).onDragEnd()}
           onMore={api.removeWithGhost}
         />
       )}

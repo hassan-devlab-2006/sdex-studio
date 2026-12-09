@@ -69,6 +69,7 @@ function AppMenu() {
 export function AppFrame({ children }: { children: React.ReactNode; name?: string }) {
   const [desktop, setDesktop] = useState(false);
   const [light, setLight] = useState(false);
+  const [centerTitleVisible, setCenterTitleVisible] = useState(false);
   useEffect(() => {
     setDesktop(typeof (window as unknown as { forgeDesktop?: unknown }).forgeDesktop !== "undefined");
     const read = () => setLight(document.documentElement.dataset.theme === "light");
@@ -76,6 +77,48 @@ export function AppFrame({ children }: { children: React.ReactNode; name?: strin
     const mo = new MutationObserver(read);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     return () => mo.disconnect();
+  }, []);
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>('[data-testid="titlebar"]');
+    const left = document.getElementById("frame-title");
+    const center = document.getElementById("frame-center");
+    const right = document.getElementById("frame-actions");
+    if (!header || !left || !center || !right) return;
+
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const label = center.querySelector<HTMLElement>('[data-testid="title-page"]');
+      const labelRect = label?.getBoundingClientRect();
+      const leftRect = left.getBoundingClientRect();
+      const rightRect = right.getBoundingClientRect();
+      const gap = 8;
+      const fits = Boolean(
+        labelRect &&
+          labelRect.width > 0 &&
+          labelRect.left >= leftRect.right + gap &&
+          labelRect.right <= rightRect.left - gap,
+      );
+      setCenterTitleVisible((current) => (current === fits ? current : fits));
+    };
+    const scheduleMeasure = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(measure);
+    };
+
+    const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(scheduleMeasure);
+    [header, left, center, right].forEach((element) => resizeObserver?.observe(element));
+    const mutationObserver = new MutationObserver(scheduleMeasure);
+    mutationObserver.observe(center, { childList: true, characterData: true, subtree: true });
+    window.addEventListener("resize", scheduleMeasure);
+    scheduleMeasure();
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      resizeObserver?.disconnect();
+      mutationObserver.disconnect();
+      window.removeEventListener("resize", scheduleMeasure);
+    };
   }, []);
 
   return (
@@ -97,7 +140,7 @@ export function AppFrame({ children }: { children: React.ReactNode; name?: strin
         {/* Home: the four sections, so the screen has one line of chrome, not two. */}
         <div id="frame-tabs" style={NO_DRAG} className="flex min-w-0 items-center gap-1.5" />
         {/* Editor: the quiet "project · page" breadcrumb, centred in the bar. */}
-        <div id="frame-center" style={NO_DRAG} className="pointer-events-none absolute left-1/2 top-0 flex h-full -translate-x-1/2 items-center" />
+        <div id="frame-center" style={{ ...NO_DRAG, visibility: centerTitleVisible ? "visible" : "hidden" }} aria-hidden={!centerTitleVisible} className="pointer-events-none absolute left-1/2 top-0 flex h-full -translate-x-1/2 items-center" />
         {/* Editor: account chips, play, the secondary action and the solid one. */}
         <div id="frame-actions" style={NO_DRAG} className="ml-auto flex items-center gap-2" />
       </div>

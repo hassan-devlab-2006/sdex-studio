@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { get, put, storageOn } from "@/lib/server/storage";
+import { del, get, put, storageOn } from "@/lib/server/storage";
 import type { ForgeNode } from "@/lib/ast/types";
 import { dataRoot } from "./dataDir";
 
@@ -20,7 +20,7 @@ import { dataRoot } from "./dataDir";
 
 export type SessionVersion = { id: string; projectId: string; name: string; at: number; ast: ForgeNode };
 export type SessionUi = { activeProjectId: string; openIds: string[]; home: boolean };
-export type SessionProject = { id: string; name: string; ast: ForgeNode };
+export type SessionProject = { id: string; name: string; ast: ForgeNode; codeFiles?: Record<string, string> };
 export type Session = {
   id: string;
   projects: SessionProject[];
@@ -105,6 +105,15 @@ export async function writeSession(session: Session): Promise<{ ok: boolean; err
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : "the store refused the write" };
   }
+}
+
+/** Remove one validated session id; used to clean up isolated end-to-end test sessions. */
+export async function deleteSession(id: string): Promise<void> {
+  if (!validSessionId(id)) return;
+  if (BLOB_ON) {
+    try { await del(`sessions/${id}.json`); } catch { /* also remove the local mirror below */ }
+  }
+  try { fs.unlinkSync(fileFor(id)); } catch { /* the local mirror may not exist */ }
 }
 
 /** Add a version, keeping the newest MAX_VERSIONS_PER_PROJECT for that project. */

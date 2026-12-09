@@ -1,0 +1,291 @@
+import assert from "node:assert/strict";
+import { rm } from "node:fs/promises";
+import path from "node:path";
+import puppeteer from "puppeteer-core";
+
+const base = process.env.BASE ?? "http://127.0.0.1:3100";
+const executablePath = process.env.CHROME_BIN ?? "/usr/bin/chromium";
+const browser = await puppeteer.launch({ executablePath, headless: "new", args: ["--no-sandbox"] });
+const errors = [];
+const httpErrors = [];
+
+function makeProject(id, name, heading) {
+  return {
+    id,
+    name,
+    ast: {
+      id: `${id}-page`, type: "Page", name: "Page", props: {},
+      style: { width: "100%", minHeight: "100%", display: "flex", flexDirection: "column", background: "#ffffff", color: "#111111" },
+      children: [{
+        id: `${id}-section`, type: "Section", name: "Sync Hero", props: {},
+        style: { display: "flex", flexDirection: "column", gap: "12px", padding: "24px" },
+        children: [{
+          id: `${id}-heading`, type: "Heading", name: "Title",
+          props: { text: heading, level: "h1" }, style: { fontSize: "32px", color: "#111111" }, children: [],
+        }],
+      }],
+    },
+  };
+}
+
+function fixture(sessionToken) {
+  const projectId = `e2e-${sessionToken}`;
+  const otherProjectId = `e2e-other-${sessionToken}`;
+  return {
+    projectId,
+    otherProjectId,
+    projects: [
+      makeProject(projectId, `Code sync ${sessionToken}`, "E2E Start"),
+      makeProject(otherProjectId, `Unrelated ${sessionToken}`, "B original"),
+    ],
+  };
+}
+
+async function apiRequest(page, path, options = {}) {
+  return page.evaluate(async ({ requestPath, requestOptions }) => {
+    const token = document.cookie.match(/(?:^|;\s*)forge_token=([^;]+)/)?.[1] ?? "";
+    const response = await fetch(requestPath, {
+      ...requestOptions,
+      cache: "no-store",
+      headers: { ...(requestOptions.headers ?? {}), "x-forge-token": token },
+    });
+    return { ok: response.ok, status: response.status, body: await response.json() };
+  }, { requestPath: path, requestOptions: options });
+}
+
+function headingText(project) {
+  return project?.ast?.children?.[0]?.children?.[0]?.props?.text;
+}
+
+async function assertSavedSession(page, serverSession, projectId, otherProjectId) {
+  const response = await apiRequest(page, `/api/v1/sync?session=${encodeURIComponent(serverSession)}`);
+  assert.equal(response.ok, true, `saved session GET returned ${response.status}`);
+  const projects = response.body.session?.projects ?? [];
+  const primary = projects.find((entry) => entry.id === projectId);
+  const other = projects.find((entry) => entry.id === otherProjectId);
+  assert.equal(headingText(primary), "A from Code", "the first project must retain its edit");
+  assert.equal(headingText(other), "B from Code", "the separately edited project must retain its own edit");
+  assert.ok(primary?.codeFiles?.["components/CustomFeature.tsx"]?.includes("custom code"), "the first project's custom file must be saved with the server project");
+}
+
+async function replaceLiteral(page, before, after) {
+  const original = await page.$eval(".cm-content", (node) => node.innerText);
+  assert.equal((original.split(before).length - 1), 1, `expected one ${before} literal in the active source file`);
+  const expected = original.replace(before, after);
+  const selected = await page.evaluate((literal) => {
+    const root = document.querySelector(".cm-content");
+    if (!root) return false;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const index = node.textContent?.indexOf(literal) ?? -1;
+      if (index < 0) continue;
+      const range = document.createRange();
+      range.setStart(node, index);
+      range.setEnd(node, index + literal.length);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      root.focus();
+      return true;
+    }
+    return false;
+  }, before);
+  assert.equal(selected, true, `the ${before} literal should be selectable in CodeMirror`);
+  await page.keyboard.type(after);
+  await page.waitForFunction((expectedText) => document.querySelector(".cm-content")?.innerText.trim() === expectedText.trim(), { timeout: 10_000 }, expected);
+  assert.equal((await page.$eval(".cm-content", (node) => node.innerText)).trim(), expected.trim(), "only the intended source literal should change");
+}
+
+async function selectSectionSource(page, selector) {
+  return page.evaluate((panelSelector) => {
+    const root = document.querySelector(panelSelector);
+    const button = [...(root?.querySelectorAll('[data-testid="code-file"]') ?? [])].find((node) => /^components\/.*\.tsx$/.test(node.getAttribute("data-file-path") ?? ""));
+    if (!button) return null;
+    button.click();
+    return button.textContent?.trim() ?? null;
+  }, selector);
+}
+
+async function canvasText(page) {
+  return page.evaluate(() => [...document.querySelectorAll(".forge-canvas-root")].map((root) => root.innerText).join("\n"));
+}
+
+async function runViewport(width, height, index) {
+  const token = `v${index}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  const browserSession = `e2e_${token}`;
+  const serverSession = `c_e2e_${token}`;
+  const { projectId, otherProjectId, projects } = fixture(token);
+  const page = await browser.newPage();
+  await page.setViewport({ width, height });
+  page.on("response", (response) => {
+    if (response.status() >= 400 && !/favicon|manifest\.webmanifest/i.test(response.url())) httpErrors.push(`${response.status()} ${response.url()}`);
+  });
+  page.on("pageerror", (error) => errors.push(`${width}x${height}: ${String(error)}`));
+  page.on("console", (message) => {
+    if (message.type() === "error" && !/favicon|Manifest/.test(message.text())) errors.push(`${width}x${height}: ${message.text()}`);
+  });
+
+  try {
+    // This same-origin health call establishes the install cookie used by the real browser API client.
+    await page.goto(`${base}/api/v1/health?token=1`, { waitUntil: "networkidle2", timeout: 30_000 });
+    await page.evaluate(({ sessionKey, storedSession }) => {
+      localStorage.setItem("forge.session", sessionKey);
+      localStorage.setItem(`forge.${sessionKey}.projects.v1.session`, storedSession);
+      localStorage.setItem(`forge.${sessionKey}.notice.v2`, "e2e");
+    }, { sessionKey: browserSession, storedSession: serverSession });
+
+    const before = await apiRequest(page, `/api/v1/sync?session=${encodeURIComponent(serverSession)}`);
+    assert.equal(before.ok, true, `could not check isolated browser fixture: ${before.status}`);
+    assert.equal(before.body.none, true, `test session ${serverSession} must not exist before the run`);
+    const seed = await apiRequest(page, "/api/v1/sync", {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        session: serverSession,
+        projects,
+        ui: { activeProjectId: projectId, openIds: [projectId, otherProjectId], home: false },
+        rev: null,
+      }),
+    });
+    assert.equal(seed.ok, true, `could not seed isolated browser fixture: ${seed.status} ${JSON.stringify(seed.body)}`);
+    console.log(`E2E TEST RECORD ${serverSession} ${projectId} ${otherProjectId}`);
+
+    await page.goto(`${base}/`, { waitUntil: "networkidle2", timeout: 60_000 });
+    if (await page.$('[data-testid="entry-name"]')) {
+      await page.type('[data-testid="entry-name"]', "E2E");
+      await page.click('[data-testid="entry-start"]');
+      await page.waitForSelector('[data-testid="entry"]', { hidden: true, timeout: 10_000 });
+    }
+    await page.evaluate(() => {
+      const dialog = [...document.querySelectorAll('[role="dialog"]')].find((node) => [...node.querySelectorAll("button")].some((button) => (button.textContent ?? "").trim() === "Start building"));
+      const accept = dialog && [...dialog.querySelectorAll("button")].find((button) => (button.textContent ?? "").trim() === "Start building");
+      accept?.click();
+    });
+    await page.waitForSelector('[data-testid="code-btn"]', { timeout: 30_000 });
+    await page.waitForSelector(".forge-canvas-root", { timeout: 20_000 });
+    assert.match(await page.$eval('[data-testid="title-project"]', (node) => node.textContent ?? ""), /Code sync/, "saved project should open in its own desktop editor");
+
+    await page.click('[data-testid="code-btn"]');
+    const panel = '[data-testid="project-code-panel"]';
+    await page.waitForSelector(panel, { timeout: 10_000 });
+    const explorerState = await page.evaluate(() => ({
+      folders: [...document.querySelectorAll('[data-testid="code-folder"]')].map((node) => node.getAttribute("data-folder-path")),
+      files: [...document.querySelectorAll('[data-testid="code-file"]')].map((node) => node.getAttribute("data-file-path")),
+    }));
+    assert.ok(["app", "components", "lib"].every((folder) => explorerState.folders.includes(folder)), `project folders should be visible in the Code explorer: ${JSON.stringify(explorerState.folders)}`);
+    assert.ok(["app/page.tsx", "app/layout.tsx", "app/globals.css", "components/SyncHero.tsx", "lib/tokens.ts", "package.json", "README.md", "tsconfig.json"].every((file) => explorerState.files.includes(file)), `complete generated project files should be browsable: ${JSON.stringify(explorerState.files)}`);
+    await page.click('[data-testid="code-folder"][data-folder-path="app"]');
+    await page.waitForFunction(() => !document.querySelector('[data-testid="code-file"][data-file-path="app/page.tsx"]'), { timeout: 5_000 });
+    await page.click('[data-testid="code-folder"][data-folder-path="app"]');
+    await page.waitForSelector('[data-testid="code-file"][data-file-path="app/page.tsx"]', { timeout: 5_000 });
+    const bounds = await page.$eval(panel, (node) => {
+      const r = node.getBoundingClientRect();
+      return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
+    });
+    assert.ok(bounds.left >= 0 && bounds.right <= width && bounds.top >= 0 && bounds.bottom <= height, `${width}x${height}: code panel must fit the viewport: ${JSON.stringify(bounds)}`);
+
+    const componentA = await selectSectionSource(page, panel);
+    assert.ok(componentA, "the first generated section component should be available in the file list");
+    await page.waitForFunction(() => document.querySelector(".cm-content")?.innerText.includes("E2E Start"), { timeout: 10_000 });
+    await replaceLiteral(page, "E2E Start", "A from Code");
+
+    // Switching projects commits the first project's pending edit before loading the next project's source.
+    await page.select('[data-testid="code-project-select"]', otherProjectId);
+    await page.waitForFunction((id) => document.querySelector('[data-testid="code-project-select"]')?.value === id, { timeout: 10_000 }, otherProjectId);
+    const componentB = await selectSectionSource(page, panel);
+    assert.ok(componentB, "the second project's generated section component should be available");
+    await page.waitForFunction(() => document.querySelector(".cm-content")?.innerText.includes("B original"), { timeout: 10_000 });
+    assert.ok(!(await page.$('[data-testid="code-sync-to-canvas"]')), "Project A's override must not leak into Project B");
+
+    await replaceLiteral(page, "B original", "B from Code");
+    await page.waitForSelector('[data-testid="code-sync-to-canvas"]', { timeout: 10_000 });
+    await page.click('[data-testid="code-sync-to-canvas"]');
+    await page.waitForFunction(() => /updated in Design/.test(document.querySelector('[data-testid="code-sync-status"]')?.textContent ?? ""), { timeout: 10_000 });
+
+    await page.select('[data-testid="code-project-select"]', projectId);
+    await page.waitForFunction((id) => document.querySelector('[data-testid="code-project-select"]')?.value === id, { timeout: 10_000 }, projectId);
+    await selectSectionSource(page, panel);
+    await page.waitForFunction(() => document.querySelector(".cm-content")?.innerText.includes("A from Code"), { timeout: 10_000 });
+    assert.ok(!(await page.$('[data-testid="code-sync-to-canvas"]')), "Project B's override must not leak back into Project A");
+
+    await page.evaluate(() => { window.prompt = () => "components/CustomFeature.tsx"; });
+    await page.click('[data-testid="code-add-file"]');
+    await page.waitForFunction(() => document.querySelector('[data-testid="project-code-panel"]')?.innerText.includes("components/CustomFeature.tsx"), { timeout: 10_000 });
+    await page.click(".cm-content");
+    await page.keyboard.type("export default function CustomFeature() { return <div>custom code</div>; }");
+    await page.waitForFunction(() => document.querySelector(".cm-content")?.innerText.includes("custom code"), { timeout: 10_000 });
+    await page.click('[aria-label="Close code"]');
+    await page.waitForSelector(panel, { hidden: true, timeout: 10_000 });
+    await page.click('[data-testid="code-btn"]');
+    await page.waitForSelector(panel, { timeout: 10_000 });
+    const customFileOpened = await page.evaluate((panelSelector) => {
+      const root = document.querySelector(panelSelector);
+      const button = root?.querySelector('[data-testid="code-file"][data-file-path="components/CustomFeature.tsx"]');
+      button?.click();
+      return Boolean(button);
+    }, panel);
+    assert.equal(customFileOpened, true, "a custom project file should remain available after closing and reopening Code");
+    await page.waitForFunction(() => document.querySelector(".cm-content")?.innerText.includes("custom code"), { timeout: 10_000 });
+    await page.click('[aria-label="Close code"]');
+
+    await page.waitForFunction(async () => {
+      const text = [...document.querySelectorAll(".forge-canvas-root")].map((root) => root.innerText).join("\n");
+      return text.includes("A from Code") && text.includes("B from Code");
+    }, { timeout: 10_000 });
+
+    const undoState = await page.$eval('[data-testid="tb-undo"]', (button) => ({ disabled: button.disabled, rect: button.getBoundingClientRect().toJSON() }));
+    assert.equal(undoState.disabled, false, `Sync should create an Undo step: ${JSON.stringify(undoState)}`);
+    await page.click('[data-testid="tb-undo"]');
+    await page.waitForFunction(() => {
+      const text = [...document.querySelectorAll(".forge-canvas-root")].map((root) => root.innerText).join("\n");
+      return text.includes("A from Code") && text.includes("B original") && !text.includes("B from Code");
+    }, { timeout: 10_000 });
+    await page.click('[data-testid="tb-redo"]');
+    await page.waitForFunction(() => {
+      const text = [...document.querySelectorAll(".forge-canvas-root")].map((root) => root.innerText).join("\n");
+      return text.includes("A from Code") && text.includes("B from Code");
+    }, { timeout: 10_000 });
+
+    await page.click('[data-testid="save-btn"]');
+    await page.waitForFunction(() => {
+      const state = document.querySelector('[data-testid="save-state"]');
+      return state?.getAttribute("data-state") === "saved" && state.getAttribute("data-where") === "server";
+    }, { timeout: 20_000 });
+    await assertSavedSession(page, serverSession, projectId, otherProjectId);
+
+    await page.reload({ waitUntil: "networkidle2", timeout: 60_000 });
+    await page.waitForSelector('[data-testid="code-btn"]', { timeout: 30_000 });
+    await page.waitForFunction(() => {
+      const text = [...document.querySelectorAll(".forge-canvas-root")].map((root) => root.innerText).join("\n");
+      return text.includes("A from Code") && text.includes("B from Code");
+    }, { timeout: 20_000 });
+    await assertSavedSession(page, serverSession, projectId, otherProjectId);
+    console.log(`PASS project isolation/switching, Code→Design, Undo/Redo, server save and reopen at ${width}×${height} (${componentA} ↔ ${componentB})`);
+  } catch (error) {
+    const diagnostics = await page.evaluate(() => ({
+      url: location.href,
+      title: document.title,
+      text: (document.body?.innerText ?? "").slice(0, 1800),
+      buttons: [...document.querySelectorAll("button")].map((button) => (button.innerText ?? "").trim()).filter(Boolean).slice(0, 40),
+      testIds: [...document.querySelectorAll("[data-testid]")].map((node) => node.getAttribute("data-testid")).slice(0, 80),
+      sessionId: localStorage.getItem("forge." + localStorage.getItem("forge.session") + ".projects.v1.session"),
+    })).catch((diagnosticError) => ({ diagnosticError: String(diagnosticError) }));
+    console.error(`E2E page diagnostics at ${width}×${height}: ${JSON.stringify(diagnostics)}`);
+    throw error;
+  } finally {
+    await page.close();
+    const dataRoot = process.env.FORGE_DATA_DIR?.trim() || path.join(process.cwd(), ".forge-data");
+    await rm(path.join(dataRoot, "sessions", `${serverSession}.json`), { force: true });
+  }
+}
+
+try {
+  await runViewport(1280, 800, 1);
+  await runViewport(1920, 1080, 2);
+  assert.deepEqual(httpErrors, [], `browser HTTP errors: ${httpErrors.join(" | ")}`);
+  assert.deepEqual(errors, [], `browser runtime/console errors: ${errors.join(" | ")}`);
+  console.log("PASS no browser HTTP, runtime, or console errors");
+} finally {
+  await browser.close();
+}

@@ -7,6 +7,7 @@ import type { Device, ForgeProject } from "@/lib/ast/types";
 import { countNodes, findNode } from "@/lib/ast/ops";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
 import { dragAlt, dragNodeId, dragProjectId, dragStore, dropTarget as readDropTarget, isDragging } from "@/lib/editor/dragStore";
+import { MAX_OPEN_PROJECTS } from "@/lib/editor/openProjects";
 import { Icon } from "./Icon";
 import { AssetBrowser } from "./AssetBrowser";
 import { catChips, TEMPLATE_CAT_LABELS, templateItems } from "@/lib/assets/catalog";
@@ -192,6 +193,8 @@ export function Canvas({
   activeProjectId,
   onAddFirstSection,
   onSelectProject,
+  onOpenCode,
+  onCloseProject,
   onReplaceSlot,
   allProjects,
   onUndo,
@@ -236,6 +239,8 @@ export function Canvas({
   /** Opens the Insert panel for a project that has nothing on the page yet. */
   onAddFirstSection: (projectId: string) => void;
   onSelectProject: (id: string) => void;
+  onOpenCode: (id: string) => void;
+  onCloseProject: (id: string) => void;
   onReplaceSlot: (oldId: string, newId: string) => void;
   allProjects: { id: string; name: string; ast: ForgeProject["ast"] }[];
   onUndo: () => void;
@@ -350,7 +355,6 @@ export function Canvas({
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
   }
-  const altRef = useRef(0);
   const targetProject = dropTarget ? projects.find((p) => p.id === dropTarget.projectId) : null;
   const targetNode = targetProject && dropTarget ? findNode(targetProject.ast, dropTarget.nodeId) : null;
   /**
@@ -411,6 +415,7 @@ export function Canvas({
         }}
       />
       <div className={`relative h-[42px] flex-none items-center gap-3 overflow-x-auto whitespace-nowrap border-b border-[#1a1a1a] bg-[#0d0d0d] px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${compact ? "hidden" : "flex"}`}>
+        {!compact && <span data-testid="open-project-count" className="mr-auto text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{projects.length} / {MAX_OPEN_PROJECTS} projects open · drag parts between previews</span>}
         <div className="ml-auto flex items-center gap-1">
           <button
             type="button"
@@ -448,9 +453,13 @@ export function Canvas({
         </div>
       </div>
 
-      {/* Two previews is the working set: they split the height. More than two scroll, because three
-          squeezed previews are not readable. */}
-      <div className={`relative flex min-h-0 flex-1 flex-col gap-4 px-4 pt-3 ${compact ? "pb-32" : "pb-3"} ${projects.length > 2 ? "overflow-y-auto" : "overflow-hidden overflow-x-clip"}`} onClick={() => onSelectProject(activeProjectId)}>
+      {/* A responsive grid keeps several project previews visible at once; when the grid grows beyond
+          the available height it scrolls instead of shrinking every preview into an unreadable strip. */}
+      <div
+        className={`relative min-h-0 flex-1 gap-4 px-4 pt-3 ${compact ? "pb-32" : "pb-3"} ${projects.length > 2 ? "overflow-y-auto" : "overflow-hidden overflow-x-clip"} ${projects.length >= 3 ? "grid" : "flex flex-col"}`}
+        style={projects.length >= 3 ? { gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gridAutoRows: "minmax(320px, calc((100% - 16px) / 2))" } : undefined}
+        onClick={() => onSelectProject(activeProjectId)}
+      >
         {/* The floating dock: what the pointer does, and how much of the page is on screen. */}
         {!compact && !hidden && (
           <div className="pointer-events-none absolute inset-x-0 bottom-4 z-[60] flex justify-center">
@@ -485,7 +494,7 @@ export function Canvas({
             <div
               key={project.id}
               className="relative flex min-h-0 flex-1 flex-col"
-              style={projects.length > 2 ? { height: "calc((100% - 16px) / 2)", flex: "none" } : undefined}
+              style={projects.length >= 3 ? { height: "100%", minHeight: 320, flex: "none" } : undefined}
             >
               <div className="flex h-[32px] flex-none items-center gap-2 px-0.5" data-caption={project.id}>
                 {/* The marker and the weight of the name say which preview is being edited. */}
@@ -494,14 +503,33 @@ export function Canvas({
                   type="button"
                   onClick={(event) => { event.stopPropagation(); onSelectProject(project.id); }}
                   title={active ? `${project.name}: the preview you are editing` : `${project.name}: click to edit this one`}
-                  className={`max-w-[240px] truncate text-[length:var(--text-md)] ${active ? "font-semibold text-[color:var(--fg-1)]" : "font-medium text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"}`}
+                  className={`min-w-0 max-w-[320px] flex-1 truncate text-[length:var(--text-md)] ${active ? "font-semibold text-[color:var(--fg-1)]" : "font-medium text-[color:var(--fg-3)] hover:text-[color:var(--fg-2)]"}`}
                 >
-                  {pageNameOf(project.ast)}
+                  <span>{project.name}</span><span className="mx-1 text-[color:var(--fg-4)]">·</span><span className="font-normal text-[color:var(--fg-3)]">{pageNameOf(project.ast)}</span>
                 </button>
                 <span className={`ml-1 rounded-full border px-1.5 py-[1px] text-[length:var(--text-xs)] ${active ? "border-[color:var(--accent)]/50 text-[color:var(--accent)]" : "border-[color:var(--line-2)] text-[color:var(--fg-3)]"}`}>
                   {active ? "Editing" : "Drop target"}
                 </span>
                 <div className="ml-auto flex items-center gap-1">
+                  {!compact && (
+                    <button
+                      type="button"
+                      data-testid={`project-code-${project.id}`}
+                      aria-label={`Open ${project.name} code`}
+                      title={`View and edit code for ${project.name}; supported changes sync to the visual canvas`}
+                      onClick={(event) => { event.stopPropagation(); onOpenCode(project.id); }}
+                      className="flex h-[22px] items-center rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:border-[color:var(--accent)] hover:text-[color:var(--fg-1)]"
+                    >Code</button>
+                  )}
+                  <button
+                    type="button"
+                    data-testid={`close-preview-${project.id}`}
+                    aria-label={`Close ${project.name} preview`}
+                    title="Close this canvas preview; the project remains in Projects"
+                    disabled={projects.length <= 1}
+                    onClick={(event) => { event.stopPropagation(); onCloseProject(project.id); }}
+                    className="flex h-[22px] w-[24px] items-center justify-center rounded-[var(--radius-sm)] border border-transparent text-[color:var(--fg-3)] hover:border-[color:var(--line-2)] hover:text-[color:var(--fg-1)] disabled:opacity-30"
+                  >×</button>
                   <button type="button" data-testid="try-toggle" title="Try: clicks inside the preview work like the real site (nothing is selected). Switch off to select and edit parts. Different from Preview, which opens the template full screen."
                     onClick={(e) => { e.stopPropagation(); onSelectProject(project.id); setLive((v) => !v); }}
                     className={`h-[22px] whitespace-nowrap rounded-[var(--radius-sm)] border px-2 text-[length:var(--text-xs)] ${live ? "border-[color:var(--fg-1)] bg-[var(--fg-1)] text-[color:var(--bg-0)]" : "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-1)] hover:border-[color:var(--fg-1)]"}`}>{live ? "Try: on" : "Try"}</button>
@@ -619,7 +647,7 @@ export function Canvas({
         currentName={projects.find((p) => p.id === activeProjectId)?.name ?? ""}
         projects={allProjects.map((p) => ({ id: p.id, name: p.name, ast: p.ast }))}
         onProject={(id) => onReplaceSlot(projects.find((p) => p.id === activeProjectId)?.id ?? projects[0]?.id ?? id, id)}
-        onPlatform={(tplId) => { const slotIdx = altRef.current % 2; altRef.current += 1; const slot = projects[slotIdx]; onPickTemplate?.(slot ? slot.id : "__new", tplId); return TEMPLATE_CATALOG.find((t) => t.id === tplId)?.name ?? ""; }}
+        onPlatform={(tplId) => { onPickTemplate?.(activeProjectId, tplId); return TEMPLATE_CATALOG.find((t) => t.id === tplId)?.name ?? ""; }}
         onInsertChar={(n, l) => onInsertChar?.(n, l)}
         onSkin={(p, l) => onApplyCharacter?.({ props: p }, l)}
         onAnim={(a, l) => onApplyCharacter?.({ props: { anim: a } }, l)}

@@ -58,6 +58,7 @@ import * as m45 from "./v1/ws";
 import * as m46 from "./v1/host";
 import * as m47 from "./v1/pack";
 import * as m48 from "./v1/pack/templates";
+import * as m49 from "./v1/project-previews/[id]";
 
 type Route = {
   pattern: string;
@@ -115,6 +116,7 @@ const ROUTES: Route[] = [
   { pattern: "v1/ws/:id/serve", params: ["id"], module: m43 },
   { pattern: "v1/ws/:id/stop", params: ["id"], module: m44 },
   { pattern: "v1/ws", params: [], module: m45 },
+  { pattern: "v1/project-previews/:id", params: ["id"], module: m49 },
 ];
 
 const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"] as const;

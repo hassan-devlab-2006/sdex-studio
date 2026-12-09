@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { projectsKey } from "@/lib/session";
-import { loadProjects, saveProjects, saveVersion as persistVersion, loadVersions, sessionMeta, serverRev, type SaveState, type SaveWhere } from "@/lib/persist";
+import { loadProjects, saveProjects, saveVersion as persistVersion, loadVersions, sessionId, sessionMeta, serverRev, type SaveState, type SaveWhere } from "@/lib/persist";
 import { NO_PROJECT, dedupeProjectIds, newProjectId } from "@/lib/projects";
 import type { Device, ForgeNode, ForgeProject, Selection } from "@/lib/ast/types";
 import { uid } from "@/lib/ast/types";
@@ -11,6 +11,8 @@ import { groupNodes, isGroupNode, ungroupNode } from "@/lib/ast/group";
 import { TEMPLATE_CATALOG } from "@/lib/ast/templates/catalog";
 import { loadTemplateBuild } from "@/lib/ast/templates/loaders";
 import { getExportFiles } from "@/lib/codegen/export-cache";
+import { readCodeOverrides } from "@/lib/codegen/code-overrides";
+import { closeOpenProject, MAX_OPEN_PROJECTS, promoteOpenProject, restoreOpenProjects } from "@/lib/editor/openProjects";
 import {
   canContain,
   cloneWithNewIds,
@@ -48,6 +50,8 @@ import { readProfile } from "@/lib/profile";
 import { ImportDialog } from "./ImportDialog";
 import { PropertiesPanel } from "./PropertiesPanel";
 const ExportDialog = dynamic(() => import("./ExportDialog").then((m) => m.ExportDialog), { ssr: false });
+const ProjectCodePanel = dynamic(() => import("./ProjectCodePanel").then((m) => m.ProjectCodePanel), { ssr: false });
+const ProjectRuntimePreview = dynamic(() => import("./ProjectRuntimePreview").then((m) => m.ProjectRuntimePreview), { ssr: false });
 import { Library } from "./Library";
 import { sanitizeProject } from "@/lib/ast/validate";
 import { ProjectsPanel } from "./ProjectsPanel";
@@ -83,6 +87,28 @@ function findByLabel(root: ForgeNode, label: string): ForgeNode | null {
     if (found) return found;
   }
   return null;
+}
+
+/** A selected parent carries its selected descendants with it; never carry those descendants twice. */
+function topLevelTransferNodes(ast: ForgeNode, ids: string[]): ForgeNode[] {
+  const selected = new Set(ids.filter((id) => findNode(ast, id)?.type !== "Page"));
+  if (!selected.size) return [];
+  const hasSelectedAncestor = (nodeId: string) => {
+    let parent = findParent(ast, nodeId);
+    while (parent) {
+      if (selected.has(parent.id)) return true;
+      parent = findParent(ast, parent.id);
+    }
+    return false;
+  };
+  return flatten(ast).map(({ node }) => node).filter((node) => selected.has(node.id) && !hasSelectedAncestor(node.id));
+}
+
+function transferPlacement(target: ForgeNode, place: "before" | "inside" | "after"): string {
+  if (target.type === "Page") return "at the end of the destination page";
+  if (place === "before") return `above ${target.name}`;
+  if (place === "after" || !canContain(target.type)) return `below ${target.name}`;
+  return `inside ${target.name}`;
 }
 
 function blankSkeleton(name: string, _n: number, existing: Iterable<string> = []): ForgeProject {
@@ -136,6 +162,8 @@ export default function Editor() {
   const multiNow = () => selectionStore.get().multi;
   const [home, setHome] = useState(true);
   const [openIds, setOpenIds] = useState<string[]>([]);
+  const openIdsRef = useRef(openIds);
+  openIdsRef.current = openIds;
   const [guideOpen, setGuideOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [agentsOpen, setAgentsOpen] = useState(false);
@@ -154,6 +182,9 @@ export default function Editor() {
   const [pendingMigration, setPendingMigration] = useState<null | {
     mode: "swap" | "move" | "copy";
     sides: MigrationSide[];
+    expectedProjects: ForgeProject[];
+    requiredOpenProjectIds: string[];
+    placement?: string;
     apply: () => void;
   }>(null);
   const phone = usePhoneGate();
@@ -187,6 +218,7 @@ export default function Editor() {
   const [device, setDevice] = useState<Device>("desktop");
   const [zoom, setZoom] = useState(1);
   const [exportOpen, setExportOpen] = useState(false);
+  const [codeProjectId, setCodeProjectId] = useState<string | null>(null);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [userName, setUserName] = useState("");
@@ -217,7 +249,15 @@ export default function Editor() {
   const [versionsOpen, setVersionsOpen] = useState(false);
   const [versions, setVersions] = useState<ForgeVersion[]>([]);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewTab, setPreviewTab] = useState<"design" | "source">("design");
+  const runtimePreviewStop = useRef<(() => void) | null>(null);
+  const closePreview = useCallback(() => {
+    runtimePreviewStop.current?.();
+    setPreviewOpen(false);
+  }, []);
   const [toast, setToast] = useState<string | null>(null);
+  const [toastAction, setToastAction] = useState<{ label: string; onAction: () => void } | null>(null);
+  const toastTimer = useRef<number | null>(null);
   const [dirty, setDirty] = useState(false);
   const [saveState, setSaveState] = useState<SaveState>("saved");
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -293,6 +333,12 @@ export default function Editor() {
   }, [projects]);
 
   const activeProject = projects.find((p) => p.id === activeProjectId) ?? projects[0] ?? NO_PROJECT;
+  const codeOpen = codeProjectId !== null;
+  useEffect(() => {
+    if (!previewOpen) return;
+    const hasCodeOnlyEdits = Object.keys(activeProject.codeFiles ?? readCodeOverrides()[activeProject.id] ?? {}).length > 0;
+    setPreviewTab(hasCodeOnlyEdits ? "source" : "design");
+  }, [previewOpen, activeProject.id, activeProject.codeFiles]);
   /** Whoever the person put in the crew is who the chat talks to; with an empty crew it is a plain agent. */
   const crew = useCrew(activeProjectId);
   useEffect(() => {
@@ -364,14 +410,14 @@ export default function Editor() {
         /* ignore corrupt storage */
       }
     }
-    if (next !== projects) { setProjects(next); setOpenIds(next.slice(0, 2).map((x) => x.id)); }
+    if (next !== projects) { setProjects(next); setOpenIds(next.slice(0, MAX_OPEN_PROJECTS).map((x) => x.id)); }
     // Restore the project the user was actually working on, not just the first in the list.
     let active = next[0]?.id ?? "";
     try {
       const ui = JSON.parse(window.localStorage.getItem(`${projectsKey()}.ui`) ?? "{}") as { activeProjectId?: string; openIds?: string[]; home?: boolean };
       if (ui.activeProjectId && next.some((x) => x.id === ui.activeProjectId)) active = ui.activeProjectId;
       if (Array.isArray(ui.openIds)) {
-        const keep = ui.openIds.filter((id) => next.some((x) => x.id === id)).slice(0, 2);
+        const keep = restoreOpenProjects(ui.openIds, next.map((x) => x.id), active);
         if (keep.length) setOpenIds(keep);
       }
       if (ui.home === false && next.length) setHome(false);
@@ -391,16 +437,17 @@ export default function Editor() {
     const next = clean.projects;
     if (!next.length) return false;
     setProjects(next);
-    const open = (loaded.ui?.openIds?.length ? loaded.ui.openIds : next.slice(0, 2).map((p) => p.id)).filter((id) => next.some((p) => p.id === id)).slice(0, 2);
-    setOpenIds(open.length ? open : [next[0].id]);
-    setActiveProjectId(loaded.ui?.activeProjectId && next.some((p) => p.id === loaded.ui!.activeProjectId) ? loaded.ui!.activeProjectId : next[0].id);
+    const activeId = loaded.ui?.activeProjectId && next.some((p) => p.id === loaded.ui!.activeProjectId) ? loaded.ui!.activeProjectId : next[0].id;
+    const fallback = next.slice(0, MAX_OPEN_PROJECTS).map((p) => p.id);
+    setOpenIds(restoreOpenProjects(loaded.ui?.openIds?.length ? loaded.ui.openIds : fallback, next.map((p) => p.id), activeId));
+    setActiveProjectId(activeId);
     if (loaded.ui && loaded.ui.home === false) setHome(false);
     setVersions(
       (loaded.versions ?? [])
         .filter((v) => (v as { ast?: unknown }).ast)
         .map((v) => ({ id: v.id, projectId: v.projectId, name: v.name, at: v.at, ast: (v as unknown as { ast: ForgeNode }).ast })),
     );
-    setSavedWhere("server");
+    setSavedWhere(loaded.where);
     setSaveState("saved");
     setDirty(false);
     return true;
@@ -484,7 +531,7 @@ export default function Editor() {
     let cancelled = false;
     (async () => {
       const loaded = await loadProjects();
-      if (cancelled || !loaded || loaded.where !== "server") return;
+      if (cancelled || !loaded || (loaded.where !== "server" && loaded.where !== "file")) return;
       if (dirtyRef.current) return;
       adopt(loaded);
     })();
@@ -517,12 +564,19 @@ export default function Editor() {
     return () => window.removeEventListener("beforeunload", h);
   }, [dirty]);
 
-  function flash(message: string) {
+  function flash(message: string, action?: { label: string; onAction: () => void }) {
+    if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
     setToast(message);
-    window.setTimeout(() => setToast(null), 2200);
+    setToastAction(action ?? null);
+    toastTimer.current = window.setTimeout(() => {
+      setToast(null);
+      setToastAction(null);
+      toastTimer.current = null;
+    }, action ? 6000 : 2600);
   }
 
   function commit(next: ForgeProject[]) {
+    setToastAction(null);
     const before = liveProjects.current;
     liveProjects.current = next;
     setHistory((prev) => ({ past: [...prev.past.slice(-49), { projects: before, activeProjectId }], future: [] }));
@@ -558,6 +612,8 @@ export default function Editor() {
     setActiveProjectId(previous.activeProjectId);
     scheduleSave(previous.projects);
   }
+  const undoRef = useRef<() => void>(() => {});
+  undoRef.current = undo;
 
   function redo() {
     if (!history.future.length) return;
@@ -812,7 +868,42 @@ export default function Editor() {
     flash(`${label} applied`);
   }
 
-  function dropOnNode(projectId: string, nodeId: string, shiftKey: boolean, dataTransfer: DataTransfer, place: "before" | "inside" | "after" = "inside") {
+  function transferSelectedTo(targetProjectId: string, mode: "move" | "copy") {
+    const snapshot = projects;
+    const current = liveProjects.current;
+    const anchor = selectionStore.get().selection;
+    if (!anchor || current !== snapshot) { flash("Projects are updating. Please try the transfer again."); return; }
+    const sourceProject = snapshot.find((project) => project.id === anchor.projectId);
+    const targetProject = snapshot.find((project) => project.id === targetProjectId);
+    if (!sourceProject || !targetProject || sourceProject.id === targetProject.id ||
+        !openIdsRef.current.includes(sourceProject.id) || !openIdsRef.current.includes(targetProject.id)) {
+      flash("Choose another open project as the destination.");
+      return;
+    }
+    const selected = topLevelTransferNodes(sourceProject.ast, selectionStore.idsFor(sourceProject.id));
+    if (!selected.length) { flash("Select a block other than the page to transfer."); return; }
+    const ids = selected.map((node) => node.id);
+    const grabbedId = ids.includes(anchor.nodeId) ? anchor.nodeId : ids[0];
+    const stillCurrent = () =>
+      liveProjects.current === snapshot &&
+      openIdsRef.current.includes(sourceProject.id) &&
+      openIdsRef.current.includes(targetProject.id);
+
+    // A click supplies only the gesture's intent; the existing frame-drop code plans and applies it.
+    dragStore.end();
+    dragStore.setAlt(mode === "copy");
+    dragStore.begin({ projectId: sourceProject.id, nodeId: grabbedId, ids });
+    dropOnFrame(targetProject.id, { getData: () => "" } as unknown as DataTransfer, stillCurrent);
+  }
+
+  function dropOnNode(
+    projectId: string,
+    nodeId: string,
+    shiftKey: boolean,
+    dataTransfer: DataTransfer,
+    place: "before" | "inside" | "after" = "inside",
+    transferGuard?: () => boolean,
+  ) {
     const drag = dragStore.get().drag;
     // The gesture carries the intent: Alt held means copy, and everything else follows from where
     // the block is dropped. There is no mode to switch on.
@@ -849,11 +940,7 @@ export default function Editor() {
       const copying = alt;
       const donor = projects.find((p) => p.id === drag.projectId);
       // Document order, not click order: the blocks land in the order they sit in the source.
-      const picked = donor
-        ? flatten(donor.ast)
-            .map(({ node }) => node)
-            .filter((node) => draggedIds.includes(node.id))
-        : [];
+      const picked = donor ? topLevelTransferNodes(donor.ast, draggedIds) : [];
       if (donor && picked.length) {
         // Dropping the selection onto itself, or into one of the blocks coming with it, is not a move.
         if (picked.some((node) => node.id === nodeId || findNode(node, nodeId))) {
@@ -904,11 +991,15 @@ export default function Editor() {
         const verb = copying ? "Copied" : "Moved";
         const carried = carriedLine(plans);
         const write = () => {
+          if (transferGuard && !transferGuard()) { flash("A project changed or closed before confirmation. Nothing was transferred; please retry."); return; }
           commit(next);
           setSelection({ projectId: targetProject.id, nodeId: inserted[0].id });
           setMulti(inserted.map((node) => node.id));
           setActiveProjectId(targetProject.id);
-          flash(`${verb} ${inserted.length} blocks to ${targetProject.name}${carried ? `. ${carried}` : ""}`);
+          flash(`${verb} ${inserted.length} blocks to ${targetProject.name}, ${transferPlacement(targetNode, place)}${carried ? `. ${carried}` : ""}`, {
+            label: copying ? "Undo copy" : "Undo move",
+            onAction: () => { setToast(null); setToastAction(null); undoRef.current(); },
+          });
         };
         dragStore.end();
         // Across projects the report comes first: the same contract a swap gets.
@@ -916,6 +1007,9 @@ export default function Editor() {
           setPendingMigration({
             mode: copying ? "copy" : "move",
             sides: [{ project: targetProject.name, from: donor.name, part: `${inserted.length} blocks`, report: combineReports(plans) }],
+            expectedProjects: projects,
+            requiredOpenProjectIds: [donor.id, targetProject.id],
+            placement: transferPlacement(targetNode, place),
             apply: write,
           });
           return;
@@ -962,6 +1056,8 @@ export default function Editor() {
             { project: targetProject.name, from: sp.name, part: sn.name, report: intoTarget.report },
             { project: sp.name, from: targetProject.name, part: targetNode.name, report: intoSource.report },
           ],
+          expectedProjects: projects,
+          requiredOpenProjectIds: [sp.id, targetProject.id],
           apply: () => {
             const next = projects.map((project) =>
               project.id === targetProject.id ? { ...project, ast: swapInTree(targetProject.ast, targetNode.id, intoTarget.node) }
@@ -971,7 +1067,10 @@ export default function Editor() {
             commit(next);
             setSelection({ projectId: targetProject.id, nodeId: intoTarget.node.id });
             setActiveProjectId(targetProject.id);
-            flash(`Swapped ${sn.name} with ${targetNode.name}. ${reportLine(intoTarget.report)}`);
+            flash(`Swapped ${sn.name} with ${targetNode.name}. ${reportLine(intoTarget.report)}`, {
+              label: "Undo swap",
+              onAction: () => { setToast(null); setToastAction(null); undoRef.current(); },
+            });
           },
         });
         return;
@@ -1050,23 +1149,32 @@ export default function Editor() {
         ? ""
         : ` ${place === "before" ? "above" : place === "after" ? "below" : "into"} ${targetNode.name}`;
     const write = () => {
+      if (transferGuard && !transferGuard()) { flash("A project changed or closed before confirmation. Nothing was transferred; please retry."); return; }
       commit(next);
       setSelection({ projectId, nodeId: inserted.id });
+      setMulti([inserted.id]);
       setActiveProjectId(projectId);
       flash(
         presetId
           ? `${inserted.name} inserted`
           : sameProject
             ? `${moving ? "Moved" : "Copied"} ${inserted.name}${where}`
-            : `${moving ? "Moved" : "Copied"} ${inserted.name} to ${targetProject.name}`,
+            : `${moving ? "Moved" : "Copied"} ${inserted.name} to ${targetProject.name}, ${transferPlacement(targetNode, place)}`,
+        source && source.projectId !== projectId ? {
+          label: moving ? "Undo move" : "Undo copy",
+          onAction: () => { setToast(null); setToastAction(null); undoRef.current(); },
+        } : undefined,
       );
     };
     dragStore.end();
     // A part arriving from another project shows its migration report first, like a swap does.
-    if (carryReport && !sameProject && !presetId) {
+    if (carryReport && source && !sameProject && !presetId) {
       setPendingMigration({
         mode: moving ? "move" : "copy",
         sides: [{ project: targetProject.name, from: (projects.find((p) => p.id === source?.projectId) ?? targetProject).name, part: inserted.name, report: carryReport }],
+        expectedProjects: projects,
+        requiredOpenProjectIds: [source.projectId, targetProject.id],
+        placement: transferPlacement(targetNode, place),
         apply: write,
       });
       return;
@@ -1079,13 +1187,20 @@ export default function Editor() {
     const migration = pendingMigration;
     if (!migration) return;
     setPendingMigration(null);
+    if (
+      liveProjects.current !== migration.expectedProjects ||
+      migration.requiredOpenProjectIds.some((id) => !openIdsRef.current.includes(id))
+    ) {
+      flash("A source or destination project changed or closed while you reviewed this move. Nothing was changed; review it again.");
+      return;
+    }
     migration.apply();
   }
 
-  function dropOnFrame(projectId: string, dataTransfer: DataTransfer) {
+  function dropOnFrame(projectId: string, dataTransfer: DataTransfer, transferGuard?: () => boolean) {
     const project = projects.find((p) => p.id === projectId);
     if (!project) return;
-    dropOnNode(projectId, project.ast.id, false, dataTransfer);
+    dropOnNode(projectId, project.ast.id, false, dataTransfer, "inside", transferGuard);
   }
 
   async function saveVersion() {
@@ -1130,12 +1245,17 @@ export default function Editor() {
     setLibraryOpen(false);
     setProjectsOpen(false);
     setVersionsOpen(false);
+    setCodeProjectId(null);
+  }
+
+  function setCodeOpen(open: boolean) {
+    setCodeProjectId(open ? activeProject.id : null);
   }
 
   function goHome() {
     closePanels();
     setExportOpen(false);
-    setPreviewOpen(false);
+    closePreview();
     setGuideOpen(false);
     setSettingsOpen(false);
     setAgentsOpen(false);
@@ -1159,8 +1279,8 @@ export default function Editor() {
       }
     } catch { /* keep seeds */ }
     setProjects(next);
-    setOpenIds(next.slice(0, 2).map((x) => x.id));
-    setActiveProjectId(next[0].id);
+    setOpenIds(next.slice(0, MAX_OPEN_PROJECTS).map((x) => x.id));
+    setActiveProjectId(next[0]?.id ?? "");
     setHistory({ past: [], future: [] });
     setSelection(null);
     setDirty(false);
@@ -1192,21 +1312,42 @@ export default function Editor() {
     commit(next);
     // An adopted project is already saved on the server: persist it here too, and only report
     // saved when the local write actually landed.
-    const wrote = await saveProjects(next, { activeProjectId: project.id, openIds: [project.id, ...openIds.filter((x) => x !== project.id)].slice(0, 2), home: false });
+    const nextOpen = promoteOpenProject(openIds, project.id);
+    const wrote = await saveProjects(next, { activeProjectId: project.id, openIds: nextOpen.openIds, home: false });
     setSaveState(wrote.ok ? "saved" : "failed");
     setDirty(!wrote.ok);
     setSaveError(wrote.ok ? null : wrote.error ?? "the local copy did not save");
     setActiveProjectId(project.id);
-    setOpenIds((prev) => [project.id, ...prev.filter((x) => x !== project.id)].slice(0, 2));
+    setOpenIds(nextOpen.openIds);
     setSelection(null);
     setHome(false);
-    flash(`Opened ${project.name} from an agent`);
+    flash(nextOpen.evictedId ? `Opened ${project.name}; ${projects.find((x) => x.id === nextOpen.evictedId)?.name ?? "an older project"} remains saved in Projects, not on the canvas` : `Opened ${project.name} from an agent`);
     return null;
   }
 
   function openProject(id: string) {
-    setOpenIds((prev) => [id, ...prev.filter((x) => x !== id)].slice(0, 2));
+    const project = live().find((entry) => entry.id === id);
+    if (!project) return;
+    const next = promoteOpenProject(openIds, id);
+    setOpenIds(next.openIds);
     setActiveProjectId(id);
+    if (next.evictedId) {
+      const evicted = live().find((entry) => entry.id === next.evictedId);
+      flash(`Opened ${project.name}; ${evicted?.name ?? "an older project"} remains in Projects but is closed on the canvas`);
+    }
+  }
+
+  function closeCanvasProject(id: string) {
+    if (openIds.length <= 1) return;
+    const closed = closeOpenProject(openIds, id, activeProjectId);
+    if (closed.openIds.length === openIds.length) return;
+    setOpenIds(closed.openIds);
+    if (closed.activeProjectId !== activeProjectId) {
+      setActiveProjectId(closed.activeProjectId);
+      selectionStore.clear();
+    }
+    const project = live().find((entry) => entry.id === id);
+    flash(`${project?.name ?? "Project"} closed on the canvas; it is still in Projects`);
   }
 
   function startWith(item: StartItem) {
@@ -1226,8 +1367,8 @@ export default function Editor() {
     if (pickFor && item.kind === "template") {
       const oldId = pickFor;
       setOpenIds((prev) => {
-        const cur = prev.length ? prev : projects.slice(0, 2).map((x) => x.id);
-        return cur.includes(oldId) ? cur.map((x) => (x === oldId ? project.id : x)) : [project.id, ...cur].slice(0, 2);
+        const cur = prev.length ? prev : projects.slice(0, MAX_OPEN_PROJECTS).map((x) => x.id);
+        return cur.includes(oldId) ? cur.map((x) => (x === oldId ? project.id : x)) : promoteOpenProject(cur, project.id).openIds;
       });
       setActiveProjectId(project.id);
       setPickFor(null);
@@ -1297,7 +1438,9 @@ export default function Editor() {
     toTrash(live().filter((project) => project.id === id));
     const next = live().filter((project) => project.id !== id);
     commit(next);
-    if (activeProjectId === id) setActiveProjectId(next[0].id);
+    const nextActive = activeProjectId === id ? next[0]?.id ?? "" : activeProjectId;
+    setOpenIds((prev) => restoreOpenProjects(prev.filter((openId) => openId !== id), next.map((project) => project.id), nextActive));
+    if (activeProjectId === id) setActiveProjectId(nextActive);
     if (sel()?.projectId === id) selectionStore.clear();
     flash("Moved to Trash");
   }
@@ -1306,8 +1449,9 @@ export default function Editor() {
     toTrash(live().filter((x) => ids.includes(x.id)));
     const next = live().filter((x) => !ids.includes(x.id));
     commit(next);
-    setOpenIds((prev) => prev.filter((x) => next.some((n) => n.id === x)));
-    if (!next.some((x) => x.id === activeProjectId)) setActiveProjectId(next[0]?.id ?? "");
+    const nextActive = next.some((x) => x.id === activeProjectId) ? activeProjectId : next[0]?.id ?? "";
+    setOpenIds((prev) => restoreOpenProjects(prev.filter((x) => next.some((n) => n.id === x)), next.map((x) => x.id), nextActive));
+    if (nextActive !== activeProjectId) setActiveProjectId(nextActive);
     // Deleting the last project is allowed: the library goes back to empty and the person lands on
     // the home, which is where a first run starts too.
     if (!next.length) { setDirty(false); goHome(); }
@@ -1431,6 +1575,7 @@ export default function Editor() {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       const el = event.target as HTMLElement | null;
+      if (el?.closest('[role="dialog"]')) return;
       if (
         el &&
         (el.tagName === "INPUT" ||
@@ -1481,7 +1626,7 @@ export default function Editor() {
           return;
         }
         selectionStore.clear();
-        setPreviewOpen(false);
+        closePreview();
         setExportOpen(false);
         setSettingsOpen(false);
         closePanels();
@@ -1551,6 +1696,7 @@ export default function Editor() {
   const apiRef = useRef<EditorApi | null>(null);
   apiRef.current = {
     projects,
+    openProjectIds: openIds,
     activeProject,
     home,
     previewOpen,
@@ -1569,6 +1715,7 @@ export default function Editor() {
     setName,
     moveSelected,
     moveGroup,
+    transferSelectedTo,
     deleteSelected,
     duplicateSelected,
     groupSelected,
@@ -1603,7 +1750,7 @@ export default function Editor() {
     <TooltipProvider>
       <EditorApiProvider api={api}>
     <div className={`flex h-full flex-col overflow-x-clip bg-[var(--bg-0)] text-[color:var(--fg-1)] `}>
-      <TopBar home={home} compact={mobile} onDownload={() => requestHome("template", true)} onOpenLibrary={() => { const next = !libraryOpen || libSection !== undefined; closePanels(); setLibSection(undefined); setLibraryOpen(next); }} onOpenCharacters={() => { const next = !libraryOpen || libSection !== "mascots"; closePanels(); setLibSection("mascots"); setLibraryOpen(next); }} onAgents={() => { closePanels(); setAgentsOpen(true); }} projectName={activeProject.name} pageLabel={String(activeProject.ast.props.view ?? activeProject.ast.props.view0 ?? "") || "Home"} onAddFrame={() => insertPreset("section")} onOpenInsert={() => setLibOpen((v) => !v)} onInsertText={() => insertPreset("text")} onInsertShape={() => insertPreset("card")} onPreview={() => setPreviewOpen(true)} onExport={() => setExportOpen(true)} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} onAgent={home ? undefined : () => setChatOpen((v) => !v)} agentOpen={chatOpen} onImport={() => setImportOpen(true)} userName={userName} />
+      <TopBar home={home} compact={mobile} onDownload={() => requestHome("template", true)} onOpenLibrary={() => { const next = !libraryOpen || libSection !== undefined; closePanels(); setLibSection(undefined); setLibraryOpen(next); }} onOpenCharacters={() => { const next = !libraryOpen || libSection !== "mascots"; closePanels(); setLibSection("mascots"); setLibraryOpen(next); }} onAgents={() => { closePanels(); setAgentsOpen(true); }} projectName={activeProject.name} pageLabel={String(activeProject.ast.props.view ?? activeProject.ast.props.view0 ?? "") || "Home"} onAddFrame={() => insertPreset("section")} onOpenInsert={() => setLibOpen((v) => !v)} onInsertText={() => insertPreset("text")} onInsertShape={() => insertPreset("card")} onPreview={() => setPreviewOpen(true)} onExport={() => setExportOpen(true)} onCode={() => { closePanels(); setCodeOpen(true); }} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} onAgent={home ? undefined : () => setChatOpen((v) => !v)} agentOpen={chatOpen} onImport={() => setImportOpen(true)} userName={userName} />
       {home && (
         <HomeScreen
           onDeleteMany={deleteProjects}
@@ -1660,11 +1807,12 @@ export default function Editor() {
             a={pendingMigration.sides[0]}
             b={pendingMigration.sides[1]}
             mode={pendingMigration.mode}
+            placement={pendingMigration.placement}
             onApply={applyPendingMigration}
             onCancel={() => setPendingMigration(null)}
           />
         )}
-        {settingsOpen && <SettingsScreen project={activeProject} onClose={() => setSettingsOpen(false)} onAgents={() => { setSettingsOpen(false); setAgentsOpen(true); }} />}
+        <SettingsScreen project={activeProject} visible={settingsOpen} onClose={() => setSettingsOpen(false)} onAgents={() => { setSettingsOpen(false); setAgentsOpen(true); }} />
         {agentsOpen && <AgentsScreen project={activeProject} onInsert={(n, l) => { setAgentsOpen(false); insertLibraryNode(n, l); }} onPull={(ast) => pullFromApi(activeProject.id, ast)} onClose={() => setAgentsOpen(false)} />}
         {pricingOpen && <PricingScreen onClose={() => setPricingOpen(false)} />}
         <div className={mobile ? `fixed inset-x-0 bottom-[56px] top-12 z-30 bg-[var(--bg-2)] [&_aside]:!w-full [&_aside]:!min-w-0 ${sheet === "build" ? "" : "hidden"}` : "relative flex-none transition-[width] duration-[var(--motion-panel)] ease-out"} style={mobile ? undefined : { width: libOpen ? leftW : 0 }} data-testid="library-wrap">
@@ -1718,6 +1866,7 @@ export default function Editor() {
         {projectsOpen && (
           <ProjectsPanel
             projects={projects}
+            openProjectIds={openIds}
             activeProjectId={activeProject.id}
             onOpen={(id) => {
               openProject(id);
@@ -1747,16 +1896,18 @@ export default function Editor() {
           />
         )}
         <Canvas
-          projects={mobile ? [activeProject] : openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x)).length ? openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x)) : projects.slice(0, 2)}
+          projects={mobile ? [activeProject] : openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x)).length ? openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x)) : projects.slice(0, MAX_OPEN_PROJECTS)}
           activeProjectId={activeProjectId}
           onAddFirstSection={() => setLibraryOpen(true)}
+          onCloseProject={closeCanvasProject}
           onAddFrame={() => insertPreset("section")}
           hidden={home}
           onSelectProject={openProject}
+          onOpenCode={(id) => { closePanels(); setCodeProjectId(id); }}
           allProjects={projects}
           onReplaceSlot={(oldId, newId) => {
             setOpenIds((prev) => {
-              const cur = prev.length ? prev : projects.slice(0, 2).map((x) => x.id);
+              const cur = prev.length ? prev : projects.slice(0, MAX_OPEN_PROJECTS).map((x) => x.id);
               if (cur.includes(newId)) return cur.map((x) => (x === oldId ? newId : x === newId ? oldId : x));
               return cur.map((x) => (x === oldId ? newId : x));
             });
@@ -1798,9 +1949,9 @@ export default function Editor() {
             const project: ForgeProject = existing ?? { id: uid("proj"), name: t.name, ast: build() };
             if (!existing) commit([...projects, project]);
             const ordered = openIds.map((id) => projects.find((x) => x.id === id)).filter((x): x is ForgeProject => Boolean(x));
-            const shown = (ordered.length ? ordered : projects.slice(0, 2)).map((x) => x.id);
+            const shown = (ordered.length ? ordered : projects.slice(0, MAX_OPEN_PROJECTS)).map((x) => x.id);
             let nextIds: string[];
-            if (!shown.includes(oldId)) nextIds = shown.length < 2 ? [...shown, project.id] : [shown[0], project.id];
+            if (!shown.includes(oldId)) nextIds = promoteOpenProject(shown, project.id).openIds;
             else if (shown.includes(project.id)) nextIds = shown.map((x) => (x === oldId ? project.id : x === project.id ? oldId : x));
             else nextIds = shown.map((x) => (x === oldId ? project.id : x));
             setOpenIds(nextIds);
@@ -1900,10 +2051,34 @@ export default function Editor() {
         <ImportDialog
           onClose={() => setImportOpen(false)}
           onTemplate={(template) => { setImportOpen(false); startWith({ kind: "template", name: template.name, node: template.node }); }}
-          onImported={(name, dir, files) => {
-            setImportOpen(false);
-            flash(`${name} imported · ${files.length} files`);
-            void dir;
+          onImported={async (name, dir) => {
+            try {
+              const response = await fetch("/api/v1/import", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ session: sessionId(), action: "canvas", dir }),
+              });
+              const converted = (await response.json()) as { ok?: boolean; ast?: ForgeNode; entryPath?: string; nodes?: number; warnings?: string[]; message?: string };
+              if (!response.ok || !converted.ok || !converted.ast) {
+                return { ok: false, message: converted.message ?? "The imported project does not have a static HTML or React page that can be mapped to canvas blocks." };
+              }
+              const project = sanitizeProject({
+                id: newProjectId(live().map((entry) => entry.id)),
+                name: name.slice(0, 80) || "Imported project",
+                ast: converted.ast,
+                theme: DEFAULT_THEME,
+              });
+              commit([...live(), project]);
+              openProject(project.id);
+              setSelection(null);
+              setHome(false);
+              setImportOpen(false);
+              const warningCount = converted.warnings?.length ?? 0;
+              flash(`${project.name} opened on the canvas · ${converted.nodes ?? 0} editable blocks${warningCount ? ` · ${warningCount} parts simplified` : ""}`);
+              return { ok: true };
+            } catch {
+              return { ok: false, message: "The source files were imported, but the editor could not convert them into canvas blocks." };
+            }
           }}
         />
       )}
@@ -1937,12 +2112,44 @@ export default function Editor() {
         <ExportDialog project={activeProject} onClose={() => setExportOpen(false)} />
       )}
 
-      {previewOpen && (
-        <div className="fixed inset-0 z-[80] flex flex-col bg-[var(--bg-0)]">
+      {codeOpen && !home && (
+        <ProjectCodePanel
+          key={codeProjectId ?? activeProject.id}
+          projects={projects}
+          openProjectIds={openIds}
+          initialProjectId={codeProjectId ?? activeProject.id}
+          onClose={() => setCodeProjectId(null)}
+          onNotice={flash}
+          saveState={saveState}
+          savedWhere={savedWhere}
+          onUpdateCodeFiles={(id, codeFiles) => {
+            const current = liveProjects.current.find((entry) => entry.id === id);
+            if (!current) return false;
+            const next = liveProjects.current.map((entry) => entry.id === id ? { ...current, codeFiles } : entry);
+            liveProjects.current = next;
+            setProjects(next);
+            markDirty();
+            return true;
+          }}
+          onSyncProject={(id, expectedProject, updatedProject, changedNodes) => {
+            const current = liveProjects.current.find((entry) => entry.id === id);
+            if (!current || current.ast !== expectedProject.ast || current.codeFiles !== expectedProject.codeFiles) return false;
+            commit(liveProjects.current.map((entry) => entry.id === id ? { ...current, ...updatedProject } : entry));
+            flash(`${changedNodes} code change${changedNodes === 1 ? "s" : ""} applied to ${current.name}`);
+            return true;
+          }}
+        />
+      )}
+
+      <div aria-hidden={!previewOpen} className={previewOpen ? "fixed inset-0 z-[80] flex flex-col bg-[var(--bg-0)]" : "hidden"}>
           <div className="flex h-14 flex-none items-center gap-3 border-b border-[color:var(--line-1)] px-4">
             <span className="truncate text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{activeProject.name} · preview</span>
+            <div role="tablist" aria-label="Preview mode" className="flex items-center rounded-[var(--radius-md)] border border-[color:var(--line-3)] bg-[var(--bg-2)] p-0.5">
+              <button type="button" role="tab" aria-selected={previewTab === "design"} data-testid="preview-design-tab" onClick={() => setPreviewTab("design")} className={`rounded-[5px] px-3 py-1.5 text-[11.5px] ${previewTab === "design" ? "bg-[var(--bg-raised)] text-[var(--fg-1)]" : "text-[var(--fg-3)] hover:text-[var(--fg-1)]"}`}>Design</button>
+              <button type="button" role="tab" aria-selected={previewTab === "source"} data-testid="preview-source-tab" onClick={() => setPreviewTab("source")} className={`rounded-[5px] px-3 py-1.5 text-[11.5px] ${previewTab === "source" ? "bg-[var(--bg-raised)] text-[var(--fg-1)]" : "text-[var(--fg-3)] hover:text-[var(--fg-1)]"}`}>Run Code</button>
+            </div>
             <button
-              onClick={() => setPreviewOpen(false)}
+              onClick={closePreview}
               aria-label="Close preview and return to the editor (Escape)"
               title="Close preview and return to the editor"
               className="ml-auto flex h-[46px] flex-none items-center gap-2.5 rounded-[var(--radius-md)] border border-[color:var(--line-3)] bg-[var(--bg-3)] px-6 text-[13.5px] font-medium text-[color:var(--fg-1)] hover:border-[color:var(--fg-1)] hover:bg-[var(--bg-raised)]"
@@ -1952,13 +2159,20 @@ export default function Editor() {
               <kbd className="rounded border border-[color:var(--line-3)] bg-[var(--bg-2)] px-1.5 py-0.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Esc</kbd>
             </button>
           </div>
-          <div className="flex-1 overflow-auto">
-            <PreviewFrame node={activeProject.ast} handlers={noopHandlers} interactive />
+          <div className="flex min-h-0 flex-1 overflow-auto">
+            {previewTab === "design" && <div className="flex min-h-0 flex-1"><PreviewFrame node={activeProject.ast} handlers={noopHandlers} interactive /></div>}
+            <div className={previewTab === "source" ? "flex min-h-0 flex-1" : "hidden"}>
+              <ProjectRuntimePreview project={activeProject} stopRef={runtimePreviewStop} />
+            </div>
           </div>
-        </div>
-      )}
+      </div>
 
-      <Toaster message={toast} onClose={() => setToast(null)} />
+      <Toaster
+        message={toast}
+        actionLabel={toastAction?.label}
+        onAction={toastAction?.onAction}
+        onClose={() => { setToast(null); setToastAction(null); }}
+      />
 
       <div className={`pointer-events-none fixed bottom-2.5 right-3 z-[70] text-[length:var(--text-xs)] tracking-wide text-[#5c5c66] ${mobile ? "hidden" : ""}`}>
         b{FORGE_BUILD}

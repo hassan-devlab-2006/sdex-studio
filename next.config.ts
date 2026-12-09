@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // The desktop shell runs the Next server from inside the app bundle.
   output: "standalone",
+  // Local installer artifacts are not runtime dependencies. Dynamic filesystem access in route
+  // handlers otherwise makes Next trace the project tree and copy a stale `release/` into the app.
+  outputFileTracingExcludes: {
+    "/*": ["./release/**/*"],
+    "next-server": ["./release/**/*"],
+  },
   // Types are a real gate, just not this one: `npx tsc --noEmit` runs before every deploy and in
   // CI. Next's in-build type check runs tsc a second time inside the build process, and on this
   // 2 GB box that pass is what the OOM killer takes.

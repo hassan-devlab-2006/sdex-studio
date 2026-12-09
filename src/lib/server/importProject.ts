@@ -27,6 +27,11 @@ const JOURNAL = path.join(ROOT, "import-journal.json");
 const SKIP = new Set(["node_modules", ".git", ".next", "dist", "build", "out", ".turbo", ".cache", "coverage"]);
 const MAX_FILES = 4000;
 
+function isWithin(root: string, candidate: string): boolean {
+  const relative = path.relative(root, candidate);
+  return relative === "" || (relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative));
+}
+
 export type ImportResult =
   | {
       ok: true;
@@ -181,13 +186,19 @@ export async function persistImport(id: string, dir: string, files: string[], ow
   const bundle: Record<string, string> = {};
   let bytes = 0;
   let skipped = 0;
+  const root = path.resolve(dir);
+  const realRoot = await fs.realpath(root).catch(() => null);
+  if (!realRoot) return { ok: false, kept: 0, skipped: files.length, error: "import directory is unavailable" };
   for (const rel of files) {
     try {
       if (!storable(rel)) { skipped += 1; continue; }
-      const abs = path.join(dir, rel);
-      const stat = await fs.stat(abs);
+      const abs = path.resolve(root, rel);
+      if (!isWithin(root, abs) || abs === root) { skipped += 1; continue; }
+      const realFile = await fs.realpath(abs);
+      if (!isWithin(realRoot, realFile)) { skipped += 1; continue; }
+      const stat = await fs.stat(realFile);
       if (!stat.isFile() || stat.size > FILE_MAX_BYTES || bytes + stat.size > BUNDLE_MAX_BYTES) { skipped += 1; continue; }
-      const buf = await fs.readFile(abs);
+      const buf = await fs.readFile(realFile);
       if (buf.subarray(0, 8000).includes(0)) { skipped += 1; continue; }
       bundle[rel] = buf.toString("utf8");
       bytes += stat.size;
@@ -224,11 +235,22 @@ export async function rehydrateImport(id: string, dir: string, owner: string): P
     if (!r || r.statusCode !== 200 || !r.stream) return false;
     const body = JSON.parse(await new Response(r.stream).text()) as { files?: Record<string, string> };
     const root = path.resolve(dir);
+    const importsRoot = path.resolve(IMPORTS);
+    if (path.basename(root) !== id || !isWithin(importsRoot, root) || root === importsRoot) return false;
+    await fs.mkdir(root, { recursive: true });
+    const realDataRoot = await fs.realpath(dataRoot());
+    const realImportsRoot = await fs.realpath(importsRoot);
+    const realRoot = await fs.realpath(root);
+    if (!isWithin(realDataRoot, realImportsRoot) || !isWithin(realImportsRoot, realRoot)) return false;
     for (const [rel, text] of Object.entries(body.files ?? {})) {
       if (!storable(rel)) continue;
       const abs = path.resolve(root, rel);
-      if (!abs.startsWith(root + path.sep)) continue; // a stored path can never write outside the clone
+      if (abs === root || !isWithin(root, abs)) continue; // a stored path can never write outside the clone
       await fs.mkdir(path.dirname(abs), { recursive: true });
+      const realParent = await fs.realpath(path.dirname(abs));
+      if (!isWithin(realRoot, realParent)) continue;
+      const existing = await fs.lstat(abs).catch(() => null);
+      if (existing?.isSymbolicLink()) continue;
       await fs.writeFile(abs, text);
     }
     return true;
@@ -357,9 +379,17 @@ export async function readImportedFileFrom(dir: string, file: string, owner: str
   if (!owner) return null;
   const root = path.resolve(IMPORTS);
   const resolved = path.resolve(dir);
-  if (!resolved.startsWith(root + path.sep)) return null;
-  const id = path.relative(root, resolved).split(path.sep)[0] ?? "";
+  const relativeDir = path.relative(root, resolved);
+  if (!relativeDir || !isWithin(root, resolved) || relativeDir.split(path.sep).length !== 1) return null;
+  const id = relativeDir;
   if (!IMPORT_ID.test(id)) return null;
+  const realDataRoot = await fs.realpath(dataRoot()).catch(() => null);
+  const realRoot = await fs.realpath(root).catch(() => null);
+  const realDir = await fs.realpath(resolved).catch(() => null);
+  if (realRoot && realDataRoot && !isWithin(realDataRoot, realRoot)) return null;
+  // A missing clone is valid: after ownership is checked below, rehydrateImport restores it from storage.
+  if (realRoot && realDir && !isWithin(realRoot, realDir)) return null;
+  if (realDir && !realRoot) return null;
   const meta = await importMeta(id);
   if (!meta || meta.owner !== owner) return null;
   if (Date.parse(meta.expiresAt) < Date.now()) return null;
@@ -380,12 +410,62 @@ export async function readImportedFileById(dir: string, file: string, owner: str
 }
 
 export async function readImportedFile(dir: string, file: string): Promise<string | null> {
-  const resolved = path.resolve(dir, file);
-  if (!resolved.startsWith(path.resolve(dir))) return null;
+  const base = path.resolve(dir);
+  const resolved = path.resolve(base, file);
+  if (resolved === base || !isWithin(base, resolved)) return null;
   try {
-    const stat = await fs.stat(resolved);
+    const realBase = await fs.realpath(base);
+    const realFile = await fs.realpath(resolved);
+    if (!isWithin(realBase, realFile)) return null;
+    const stat = await fs.stat(realFile);
     if (!stat.isFile() || stat.size > 400_000) return null;
-    return await fs.readFile(resolved, "utf8");
+    return await fs.readFile(realFile, "utf8");
+  } catch {
+    return null;
+  }
+}
+
+const IMPORT_IMAGE_TYPES: Record<string, { mime: string; signature: (data: Buffer) => boolean }> = {
+  ".png": { mime: "image/png", signature: (data) => data.length >= 8 && data.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) },
+  ".jpg": { mime: "image/jpeg", signature: (data) => data.length >= 3 && data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff },
+  ".jpeg": { mime: "image/jpeg", signature: (data) => data.length >= 3 && data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff },
+  ".gif": { mime: "image/gif", signature: (data) => data.length >= 6 && ["GIF87a", "GIF89a"].includes(data.subarray(0, 6).toString("ascii")) },
+  ".webp": { mime: "image/webp", signature: (data) => data.length >= 12 && data.subarray(0, 4).toString("ascii") === "RIFF" && data.subarray(8, 12).toString("ascii") === "WEBP" },
+};
+
+/** Serve a bounded raster image from an imported project without exposing arbitrary local paths. */
+export async function readImportedAsset(dir: string, file: string, owner: string): Promise<{ data: Buffer; mime: string } | null> {
+  if (!owner) return null;
+  const extension = path.extname(file).toLowerCase();
+  const imageType = IMPORT_IMAGE_TYPES[extension];
+  if (!imageType) return null;
+  const base = path.resolve(dir);
+  const resolved = path.resolve(base, file);
+  if (resolved === base || !isWithin(base, resolved)) return null;
+
+  const importsRoot = path.resolve(IMPORTS);
+  const relativeDir = path.relative(importsRoot, base);
+  const isClone = Boolean(relativeDir && isWithin(importsRoot, base) && relativeDir.split(path.sep).length === 1 && IMPORT_ID.test(relativeDir));
+  if (isClone) {
+    const id = relativeDir;
+    const meta = await importMeta(id);
+    if (!meta || meta.owner !== owner || Date.parse(meta.expiresAt) < Date.now()) return null;
+    const realImports = await fs.realpath(importsRoot).catch(() => null);
+    const realBase = await fs.realpath(base).catch(() => null);
+    if (realImports && realBase && !isWithin(realImports, realBase)) return null;
+    if (!(await fs.access(resolved).then(() => true).catch(() => false))) {
+      if (!(await rehydrateImport(id, base, owner))) return null;
+    }
+  }
+
+  try {
+    const realBase = await fs.realpath(base);
+    const realFile = await fs.realpath(resolved);
+    if (!isWithin(realBase, realFile)) return null;
+    const stat = await fs.stat(realFile);
+    if (!stat.isFile() || stat.size > 4 * 1024 * 1024) return null;
+    const data = await fs.readFile(realFile);
+    return imageType.signature(data) ? { data, mime: imageType.mime } : null;
   } catch {
     return null;
   }

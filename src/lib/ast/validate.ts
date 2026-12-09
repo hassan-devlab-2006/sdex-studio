@@ -1,5 +1,6 @@
 import type { ForgeNode, ForgeProject } from "./types";
 import { ELEMENTS } from "./registry";
+import { sanitizeProjectCodeFiles } from "../codegen/code-files";
 
 /**
  * AST validation and sanitising. The editor is the only writer today, but the
@@ -19,7 +20,7 @@ export const LIMITS = {
 // Double quotes are excluded on purpose: a style value lands inside class="..." in exported code, and a quote there breaks out.
 const SAFE_STYLE_VALUE = /^[a-zA-Z0-9#%.,()/\-+*\s_:'[\]]*$/;
 const DANGEROUS_VALUE = /javascript:|vbscript:|expression\s*\(|url\s*\(|<\/?script|on[a-z]+\s*=/i;
-const SAFE_SRC = /^(\/(brandimg|brandlogos|emoji|mascots|characters|api\/img)\/[^\s"'<>`\\]{1,400}|data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]{8,})$/i;
+const SAFE_SRC = /^(\/(brandimg|brandlogos|emoji|mascots|characters|api\/img)\/[^\s"'<>`\\]{1,400}|\/api\/v1\/import\?asset=1&[^\s"'<>`\\]{1,1800}|data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]{8,})$/i;
 
 const SAFE_KEY = /^(?!__proto__$|constructor$|prototype$)[A-Za-z][A-Za-z0-9_-]{0,40}$/;
 
@@ -138,6 +139,7 @@ export function sanitizeNode(node: ForgeNode, depth = 0, counter = { count: 0 })
 
 export function sanitizeProject(project: ForgeProject): ForgeProject {
   const ast = sanitizeNode(project.ast);
+  const codeFiles = project.codeFiles === undefined ? undefined : (sanitizeProjectCodeFiles(project.codeFiles)?.files ?? {});
   return {
     ...project,
     ast: ast ?? {
@@ -148,6 +150,7 @@ export function sanitizeProject(project: ForgeProject): ForgeProject {
       style: { width: "100%", minHeight: "100%", background: "#0a0a0d", color: "#f2f2f4" },
       children: [],
     },
+    ...(codeFiles === undefined ? {} : { codeFiles }),
   };
 }
 

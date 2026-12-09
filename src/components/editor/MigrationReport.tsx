@@ -1,6 +1,7 @@
 "use client";
 
 import { migrationSentence, plural, type MigrationMode, type MigrationSide } from "@/lib/editor/migration";
+import { Dialog, DialogContent } from "../ui/primitives";
 
 /**
  * The migration report: what a cross-project swap will do, shown before anything is saved.
@@ -15,12 +16,14 @@ export function MigrationReport({
   a,
   b,
   mode = "swap",
+  placement,
   onApply,
   onCancel,
 }: {
   a: MigrationSide;
   b?: MigrationSide;
   mode?: MigrationMode;
+  placement?: string;
   onApply: () => void;
   onCancel: () => void;
 }) {
@@ -30,15 +33,41 @@ export function MigrationReport({
   const sides = b ? [a, b] : [a];
   const totalMissing = sides.reduce((n, s) => n + s.report.cannotCarry.length, 0);
   const totalChanges = sides.reduce((n, s) => n + s.report.tokens.matched.length + s.report.fonts.length, 0);
+  const routes = mode === "swap" && b ? [a, b] : [a];
   return (
-    <div className="fixed inset-0 z-[140] flex items-center justify-center bg-black/65 p-6" role="dialog" aria-label="Migration report" data-testid="migration-report">
-      <div className="flex max-h-full w-[660px] flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--bg-hover)] bg-[var(--bg-1)] shadow-[0_30px_80px_rgba(0,0,0,0.7)]">
+    <Dialog open onOpenChange={(open) => { if (!open) onCancel(); }}>
+      <DialogContent
+        label="Migration report"
+        description={`${sentence} Nothing is saved until you confirm.`}
+        width="660px"
+        className="z-[140] border-[var(--bg-hover)] bg-[var(--bg-1)] shadow-[0_30px_80px_rgba(0,0,0,0.7)]"
+        overlayClassName="z-[139] bg-black/65"
+        testId="migration-report"
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          window.requestAnimationFrame(() => {
+            const target = document.querySelector<HTMLElement>('[data-testid="selection-transfer"]') ?? document.querySelector<HTMLElement>('[data-testid="tb-undo"]');
+            target?.focus();
+          });
+        }}
+      >
         <header className="flex flex-none items-start gap-3 border-b border-[color:var(--line-1)] px-5 py-4">
           <div className="min-w-0">
             <h2 className="text-[length:var(--text-xl)] font-semibold tracking-[-0.01em] text-[color:var(--fg-1)]">Migration report</h2>
             <p className="mt-1 text-[length:var(--text-md)] leading-snug text-[color:var(--fg-3)]">
               {sentence} Nothing is saved until you confirm.
             </p>
+            <div data-testid="mr-route" className="mt-3 flex flex-wrap items-center gap-2 text-[length:var(--text-sm)]">
+              <span className="rounded-full border border-[color:var(--line-2)] bg-[var(--bg-2)] px-2.5 py-1 font-medium text-[color:var(--fg-1)]">
+                {mode === "swap" ? "Swap" : mode === "copy" ? "Copy" : "Move"}
+              </span>
+              {routes.map((side) => (
+                <span key={`${side.from ?? side.project}-${side.project}-${side.part}`} className="rounded-full border border-[color:var(--line-2)] bg-[var(--bg-2)] px-2.5 py-1 text-[color:var(--fg-2)]">
+                  {side.part}: {side.from ?? side.project} → {side.project}
+                </span>
+              ))}
+              {placement && <span className="rounded-full border border-[color:var(--line-2)] bg-[var(--bg-2)] px-2.5 py-1 text-[color:var(--fg-2)]">Placement: {placement}</span>}
+            </div>
           </div>
           <button type="button" onClick={onCancel} aria-label="Close" className="ml-auto flex h-[28px] w-[28px] flex-none items-center justify-center rounded-[var(--radius-md)] text-[color:var(--fg-3)] hover:bg-[var(--bg-4)] hover:text-white">×</button>
         </header>
@@ -61,7 +90,7 @@ export function MigrationReport({
         </div>
 
         <footer className="flex flex-none items-center gap-2 border-t border-[color:var(--line-1)] bg-[var(--bg-2)] px-5 py-3">
-          <span className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">One step to undo, after it lands.</span>
+          <span className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">One Undo restores the source and destination.</span>
           <button type="button" onClick={onCancel} data-testid="migration-cancel" className="ml-auto h-[34px] rounded-[var(--radius-md)] border border-[color:var(--line-2)] px-3 text-[length:var(--text-md)] text-[color:var(--fg-2)] hover:border-[color:var(--line-3)] hover:text-[color:var(--fg-1)]">
             Cancel
           </button>
@@ -69,8 +98,8 @@ export function MigrationReport({
             {mode === "swap" ? "Swap them" : mode === "copy" ? (many ? "Copy them" : "Copy it") : many ? "Move them" : "Move it"}
           </button>
         </footer>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 

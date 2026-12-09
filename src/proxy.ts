@@ -29,7 +29,7 @@ function withNonce(req: NextRequest): NextResponse {
     "connect-src 'self' blob: data:" + (dev ? " ws: wss:" : ""),
     "media-src 'self' blob: data:",
     "worker-src 'self' blob:",
-    "frame-src 'none'",
+    "frame-src http://127.0.0.1:* https://*.vercel.run",
     "frame-ancestors 'self'",
     "base-uri 'none'",
     "object-src 'none'",

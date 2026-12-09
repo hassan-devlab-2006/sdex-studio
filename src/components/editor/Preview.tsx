@@ -3,7 +3,7 @@
 import { addLine, bumpLine, cartCount, cartTotal, fmtMoney, type Cart } from "@/lib/cartUtil";
 import { safeImageSrc } from "@/lib/ast/validate";
 import { Component, createContext, memo, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { DragEvent, ReactNode } from "react";
+import type { CSSProperties, DragEvent, ReactNode } from "react";
 import { ELEMENTS } from "@/lib/ast/registry";
 import { ICON_MAP } from "@/lib/ast/icons";
 import { LazyMascot } from "@/components/mascot/LazyMascot";
@@ -13,14 +13,69 @@ import type { ForgeNode } from "@/lib/ast/types";
 import { TextEditor } from "./TextEditor";
 import { editStore } from "@/lib/editor/editStore";
 import { useIsSelected } from "@/lib/editor/selectionStore";
-import { collectFonts, fontFaceCss, googleFontsHref, onGoogleFonts } from "@/lib/fonts";
+import { collectFonts, fontFaceCss, googleFontsHref, hasLocalFont, onGoogleFonts } from "@/lib/fonts";
 import { dragNodeId, dragStore, dropNodeId, dropPlace } from "@/lib/editor/dragStore";
 
 const fontRefs = new Map<string, number>();
 
+type OptionalPackCategory = "company" | "characters";
+const optionalPackInstalled = new Map<OptionalPackCategory, boolean>();
+const optionalPackListeners = new Set<() => void>();
+let optionalPackStatusLoaded = false;
+let optionalPackStatusRequest: Promise<void> | null = null;
+
+function subscribeOptionalPackStatus(listener: () => void) {
+  optionalPackListeners.add(listener);
+  return () => optionalPackListeners.delete(listener);
+}
+function setOptionalPackInstalled(category: OptionalPackCategory, installed: boolean) {
+  if (optionalPackInstalled.get(category) === installed) return;
+  optionalPackInstalled.set(category, installed);
+  optionalPackListeners.forEach((listener) => listener());
+}
+function refreshOptionalPackStatus(): Promise<void> {
+  if (optionalPackStatusLoaded) return Promise.resolve();
+  if (optionalPackStatusRequest) return optionalPackStatusRequest;
+  optionalPackStatusRequest = (async () => {
+    try {
+      const response = await fetch("/api/v1/pack", { cache: "no-store" });
+      if (!response.ok) return;
+      const body = await response.json() as { packs?: { category: string; installed: boolean }[] };
+      for (const pack of body.packs ?? []) {
+        if ((pack.category === "company" || pack.category === "characters") && typeof pack.installed === "boolean") {
+          setOptionalPackInstalled(pack.category, pack.installed);
+        }
+      }
+    } catch { /* optional art falls back cleanly when the local status endpoint is unavailable */ }
+    finally {
+      optionalPackStatusLoaded = true;
+      optionalPackStatusRequest = null;
+    }
+  })();
+  return optionalPackStatusRequest;
+}
+function useOptionalPackInstalled(category: OptionalPackCategory): boolean {
+  const installed = useSyncExternalStore(
+    subscribeOptionalPackStatus,
+    () => optionalPackInstalled.get(category) ?? false,
+    () => false,
+  );
+  useEffect(() => {
+    void refreshOptionalPackStatus();
+    const onInstalled = (event: Event) => {
+      const detail = (event as CustomEvent<{ category?: string }>).detail;
+      if (detail?.category === category) setOptionalPackInstalled(category, true);
+    };
+    window.addEventListener("sdex-pack-installed", onInstalled);
+    return () => window.removeEventListener("sdex-pack-installed", onInstalled);
+  }, [category]);
+  return installed;
+}
+
 /** Loads every named brand font in the tree: @font-face from the brand's own woff2 files when the generator shipped them, else a Google Fonts link per family. Drops fonts the tree no longer uses. */
 function useFontLinks(node: ForgeNode) {
   const families = useMemo(() => collectFonts(node), [node]);
+  const companyPackInstalled = useOptionalPackInstalled("company");
   useEffect(() => {
     // Fonts are shared across every preview on the page (gallery shows dozens at once):
     // count users per family and only remove a font when no frame needs it anymore.
@@ -28,13 +83,13 @@ function useFontLinks(node: ForgeNode) {
       fontRefs.set(f, (fontRefs.get(f) ?? 0) + 1);
       const exists = Array.from(document.head.querySelectorAll<HTMLElement>("[data-forge-font]")).some((el) => el.dataset.forgeFont === f);
       if (exists) return;
-      const css = fontFaceCss(f);
+      const css = companyPackInstalled ? fontFaceCss(f) : "";
       if (css) {
         const style = document.createElement("style");
         style.textContent = css;
         style.dataset.forgeFont = f;
         document.head.appendChild(style);
-      } else if (onGoogleFonts(f)) {
+      } else if ((!hasLocalFont(f) || companyPackInstalled) && onGoogleFonts(f)) {
         const link = document.createElement("link");
         link.rel = "stylesheet";
         link.href = googleFontsHref(f);
@@ -53,7 +108,7 @@ function useFontLinks(node: ForgeNode) {
         } else fontRefs.set(f, left);
       });
     };
-  }, [families]);
+  }, [families, companyPackInstalled]);
 }
 import { canContain } from "@/lib/ast/ops";
 
@@ -175,6 +230,38 @@ function nodeViewEqual(a: { node: ForgeNode; handlers: PreviewHandlers }, b: { n
 
 const NodeView = memo(NodeViewImpl, nodeViewEqual);
 
+function fallbackEmojiGlyph(src: string): string {
+  const codepoints = /^\/emoji\/([a-f0-9]+(?:-[a-f0-9]+)*)\.svg(?:[?#].*)?$/i.exec(src)?.[1];
+  if (!codepoints) return "🙂";
+  try {
+    return String.fromCodePoint(...codepoints.split("-").map((part) => Number.parseInt(part, 16)));
+  } catch {
+    return "🙂";
+  }
+}
+
+function OptionalEmojiImage({ common, src, alt, style }: { common: object; src: string; alt: string; style: CSSProperties }) {
+  const charactersPackInstalled = useOptionalPackInstalled("characters");
+  if (charactersPackInstalled) {
+    return <img {...(common as object)} src={src} alt={alt} referrerPolicy="no-referrer" loading="lazy" decoding="async" style={style} />;
+  }
+  const size = typeof style.width === "number" ? `${style.width}px`
+    : typeof style.width === "string" && /^\d+(?:\.\d+)?(?:px|em|rem)$/.test(style.width) ? style.width
+      : typeof style.height === "number" ? `${style.height}px`
+        : typeof style.height === "string" && /^\d+(?:\.\d+)?(?:px|em|rem)$/.test(style.height) ? style.height
+          : "1.5em";
+  return (
+    <span
+      {...(common as object)}
+      role="img"
+      aria-label={alt || "Emoji"}
+      style={{ ...style, display: "inline-flex", alignItems: "center", justifyContent: "center", overflow: "hidden", fontFamily: '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif', fontSize: size, lineHeight: 1 }}
+    >
+      {fallbackEmojiGlyph(src)}
+    </span>
+  );
+}
+
 function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; handlers: PreviewHandlers }): ReactNode {
   const hr = useContext(HandlersRef);
   const handlers = (hr ? new Proxy({} as PreviewHandlers, { get: (_t, k) => (k === "selectedId" || k === "selectedIds" ? renderHandlers[k as "selectedId"] : hr.current[k as keyof PreviewHandlers]) }) : renderHandlers);
@@ -195,15 +282,15 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
   const liveDragId = useSyncExternalStore(subscribeDrag, dragNodeId, dragNodeId);
   const isDropTarget = tracksDrag && liveDropId === node.id;
   // The block in flight keeps a dashed ring, so a cross-project swap shows both halves before the drop.
-  const isDragSource = tracksDrag && liveDragId === node.id && node.type !== "Page";
+  const isDragSource = tracksDrag && liveDragId === node.id;
   const rt = useContext(RT);
+  const editingNodeId = useSyncExternalStore(editStore.subscribe, editStore.nodeId, editStore.nodeId);
   if (!visible(node, rt)) return null;
   const live = !!rt?.interactive;
 
   const hasText = ["Text", "Heading", "Button", "Badge"].includes(node.type);
   // The session is read from its own store, so this block redraws when it gains or loses one
   // without the memoized canvas above it having to re-render.
-  const editingNodeId = useSyncExternalStore(editStore.subscribe, editStore.nodeId, editStore.nodeId);
   const editing = hasText && editingNodeId === node.id && !live;
 
   const dragProps = {
@@ -288,6 +375,7 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
         {...common}
         readOnly
         tabIndex={-1}
+        value={node.props.value ?? ""}
         placeholder={node.props.placeholder ?? ""}
         aria-label={node.props.placeholder ?? "input"}
         style={style}
@@ -297,7 +385,12 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
 
   if (node.type === "Image") {
     if (node.props.src) {
-      return <img {...(common as object)} src={safeImageSrc(node.props.src)} alt={node.props.alt ?? "Image"} referrerPolicy="no-referrer" loading="lazy" decoding="async" style={{ ...style, objectFit: ((style as Record<string, unknown>).objectFit as "cover" | "contain" | undefined) || "cover" }} />;
+      const src = safeImageSrc(node.props.src);
+      const imageStyle = { ...style, objectFit: ((style as Record<string, unknown>).objectFit as "cover" | "contain" | undefined) || "cover" };
+      if (src.startsWith("/emoji/")) {
+        return <OptionalEmojiImage common={common as object} src={src} alt={node.props.alt ?? "Emoji"} style={imageStyle} />;
+      }
+      if (src) return <img {...(common as object)} src={src} alt={node.props.alt ?? "Image"} referrerPolicy="no-referrer" loading="lazy" decoding="async" style={imageStyle} />;
     }
     return (
       <Tag {...common} role="img" aria-label={node.props.alt ?? "Image"} style={style}>

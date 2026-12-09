@@ -10,8 +10,6 @@ type Props = {
   onAdd: () => void;
   onUp: () => void;
   onDown: () => void;
-  onGrab: () => void;
-  onGrabEnd: () => void;
   isImage: boolean;
   onPickImage: (file: File) => void;
   gone: boolean;
@@ -35,8 +33,6 @@ export function SelectionBar(p: Props) {
       {p.isImage && (<><input ref={fileRef} data-testid="sb-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) p.onPickImage(f); e.currentTarget.value = ""; }} />
         <button type="button" data-testid="sb-image" onClick={() => fileRef.current?.click()} aria-label="Replace image" title="Replace image with your own" className={b}><svg {...ic}><rect x="3.5" y="5" width="17" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5" /></svg></button></>)}
       <button type="button" data-testid="sb-edit" onClick={p.onEdit} aria-label="Edit" title={p.canEdit ? "Edit the text and style" : "Edit style"} className={b}><svg {...ic}><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="m13.5 6.5 4 4" /></svg></button>
-      <button type="button" data-testid="sb-grab" draggable onDragStart={(e) => { e.dataTransfer.effectAllowed = "copyMove"; e.dataTransfer.setData("application/x-forge-node", p.nodeId); p.onGrab(); }} onDragEnd={p.onGrabEnd}
-        aria-label="Move: drag me, or use the arrows" title="Drag to move" className={`${b} cursor-grab active:cursor-grabbing`}><svg {...ic}><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.5a1.5 1.5 0 0 1 2.4-1.7L9 16" /></svg></button>
       <button type="button" data-testid="sb-up" onClick={p.onUp} aria-label="Move up" title="Move up" className={b}><svg {...ic}><path d="m6 14 6-6 6 6" /></svg></button>
       <button type="button" data-testid="sb-down" onClick={p.onDown} aria-label="Move down" title="Move down" className={b}><svg {...ic}><path d="m6 10 6 6 6-6" /></svg></button>
       {(p.canGroup || p.canUngroup) && <span className="mx-0.5 h-[16px] w-px bg-[var(--bg-hover)]" />}
