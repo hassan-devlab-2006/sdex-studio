@@ -18,7 +18,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   if (q.get("assets") === "0") return NextResponse.json({ files });
   // Images the code points at (Twemoji, mascots), base64 so the caller can write them to public/.
   const refs = new Set<string>();
-  for (const f of files) for (const m of JSON.stringify(f).matchAll(/\/(?:emoji|mascots)\/[\w.-]+\.(?:svg|png)/g)) refs.add(m[0]);
+  for (const f of files) for (const m of JSON.stringify(f).matchAll(/\/(?:emoji|mascots|brandlogos|brandimg)\/[\w./-]+\.(?:svg|png|jpe?g|webp|gif)/g)) refs.add(m[0]);
   const assets = [...refs].flatMap((r) => {
     try {
       // Resolve inside public/ only: a crafted src in a project tree must never read another path

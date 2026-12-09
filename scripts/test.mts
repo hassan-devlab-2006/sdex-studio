@@ -3,21 +3,22 @@ import { mkdtemp, mkdir, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import { buildProjectZip } from "../src/lib/codegen/download-zip";
 import { applyCodeOverrides, getProjectExportFiles, isSafeProjectFilePath } from "../src/lib/codegen/code-overrides";
-import { MAX_CODE_FILE_BYTES, MAX_CODE_FILES_PER_PROJECT, sanitizeProjectCodeFiles } from "../src/lib/codegen/code-files";
+import { MAX_CODE_FILE_BYTES, MAX_CODE_FILES_PER_PROJECT, sanitizeProjectCodeFiles, sanitizeProjectCodeIssues } from "../src/lib/codegen/code-files";
 import { syncCodeEditsToCanvas, syncCodeEditsToCanvasByFile } from "../src/lib/codegen/code-to-canvas";
 import { closeOpenProject, MAX_OPEN_PROJECTS, promoteOpenProject, restoreOpenProjects } from "../src/lib/editor/openProjects";
-import { importFolder, listFiles, readImportedFile } from "../src/lib/server/importProject";
+import { importFolder, inspectImportedFile, listFiles, readImportedFile } from "../src/lib/server/importProject";
 import { TEMPLATE_CATALOG } from "../src/lib/ast/templates/catalog";
 import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
 import { deletePart, extractProjectParts, loadSavedParts, savePart, savedPartNode } from "../src/lib/ast/pieces/userParts";
 import { PRESETS, buildPreset, pageSurface, reink } from "../src/lib/ast/library";
 import { PAGE_SURFACE, contrastRatio, firstColor, surfaceOver } from "../src/lib/ast/contrast";
 import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
-import { sanitizeNode, validateNode, safeImageSrc } from "../src/lib/ast/validate";
+import { sanitizeNode, sanitizeProject, validateNode, safeImageSrc } from "../src/lib/ast/validate";
 import { generateProjectFiles } from "../src/lib/codegen/react";
 import { countNodes, findNode, moveNode, moveNodes, updateNode } from "../src/lib/ast/ops";
 import { groupNodes, ungroupNode } from "../src/lib/ast/group";
 import { hashSecret, checkSecret } from "../src/lib/server/store";
+import { exportFiles as exportApiProjectFiles } from "../src/lib/server/api";
 import { planSwap } from "../src/lib/ast/swap";
 import { lookOf, themeFromAst } from "../src/lib/ast/look";
 import { retheme } from "../src/lib/ast/theme";
@@ -45,6 +46,7 @@ import { MAX_EXTRA_PASSES, PAGE_STEP_BUDGET, afterStep, pageFilled, passBudget, 
 import { runWithPlan } from "../src/lib/agent/run";
 import type { WireMessage } from "../src/lib/agent/provider";
 import { runWrite } from "../src/lib/agent/writeTools";
+import { readBodyLimited } from "../src/lib/server/body";
 
 let passed = 0;
 const t = async (name: string, fn: () => void | Promise<void>) => { await fn(); passed++; console.log("ok  ", name); };
@@ -92,8 +94,14 @@ await t("import reads stay inside the chosen folder, including same-prefix sibli
   const sibling = path.join(temp, "project-neighbor");
   try {
     await mkdir(path.join(root, "src"), { recursive: true });
+    await mkdir(path.join(root, "certificates"), { recursive: true });
+    await mkdir(path.join(root, ".forge-data", "sessions"), { recursive: true });
     await mkdir(sibling, { recursive: true });
     await writeFile(path.join(root, "src", "index.ts"), "inside project");
+    await writeFile(path.join(root, ".env.local"), "E2E_FAKE_TOKEN=not-a-real-secret");
+    await writeFile(path.join(root, "certificates", "private.pem"), "example key text, not a real key");
+    await writeFile(path.join(root, "LICENSE"), "license without an extension");
+    await writeFile(path.join(root, ".forge-data", "sessions", "local.json"), "runtime session data");
     await writeFile(path.join(sibling, "secret.ts"), "neighbor secret");
     await symlink(path.join(sibling, "secret.ts"), path.join(root, "outside-link.ts"));
     await symlink(path.join(root, "src", "index.ts"), path.join(root, "inside-link.ts"));
@@ -101,7 +109,40 @@ await t("import reads stay inside the chosen folder, including same-prefix sibli
     assert.equal(await readImportedFile(root, "../project-neighbor/secret.ts"), null);
     assert.equal(await readImportedFile(root, "outside-link.ts"), null);
     assert.equal(await readImportedFile(root, "inside-link.ts"), "inside project");
-    assert.ok((await listFiles(root)).includes("inside-link.ts"));
+    const previousDataDir = process.env.FORGE_DATA_DIR;
+    process.env.FORGE_DATA_DIR = path.join(root, ".forge-data");
+    let files: string[];
+    try {
+      assert.deepEqual(await listFiles(path.join(root, ".forge-data")), [], "SDEX's local runtime root is not an importable project source");
+      files = await listFiles(root);
+    } finally {
+      if (previousDataDir === undefined) delete process.env.FORGE_DATA_DIR;
+      else process.env.FORGE_DATA_DIR = previousDataDir;
+    }
+    assert.ok(files.includes("inside-link.ts"));
+    assert.ok(files.includes(".env.local"), "a hidden project config file remains visible");
+    assert.ok(files.includes("certificates/private.pem"), "a sensitive-extension text file remains visible");
+    assert.ok(files.includes("LICENSE"), "a file without an extension remains visible");
+    assert.ok(!files.some((file) => file.startsWith(".forge-data/")), "SDEX's actual local runtime/session directory is not project source");
+    assert.equal(await readImportedFile(root, ".env.local"), "E2E_FAKE_TOKEN=not-a-real-secret");
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+await t("import inspection preserves sensitive text and reports binary, invalid UTF-8, and oversized paths", async () => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), "sdex-import-inspect-"));
+  try {
+    await writeFile(path.join(temp, ".env.production"), "FAKE_PRIVATE_TOKEN=visible-to-the-owner");
+    await writeFile(path.join(temp, "private.pem"), "example private-key text");
+    await writeFile(path.join(temp, "picture.dat"), Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x00]));
+    await writeFile(path.join(temp, "broken.txt"), Buffer.from([0xff, 0xfe, 0xfd]));
+    await writeFile(path.join(temp, "large.txt"), "x".repeat(MAX_CODE_FILE_BYTES + 1));
+    assert.deepEqual(await inspectImportedFile(temp, ".env.production"), { ok: true, text: "FAKE_PRIVATE_TOKEN=visible-to-the-owner" });
+    assert.deepEqual(await inspectImportedFile(temp, "private.pem"), { ok: true, text: "example private-key text" });
+    assert.deepEqual(await inspectImportedFile(temp, "picture.dat"), { ok: false, reason: "binary" });
+    assert.deepEqual(await inspectImportedFile(temp, "broken.txt"), { ok: false, reason: "invalid-utf8" });
+    assert.deepEqual(await inspectImportedFile(temp, "large.txt"), { ok: false, reason: "file-too-large" });
+    assert.deepEqual(await inspectImportedFile(temp, "../outside.txt"), { ok: false, reason: "unsafe-path" });
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
@@ -132,10 +173,23 @@ await t("Code overrides are the exact file contents stored in a project ZIP", as
   const editedContent = `${target.content}\n// code editor override`;
   const customContent = "export const customValue = 42;\n";
   assert.equal(isSafeProjectFilePath("components/Custom.tsx"), true);
+  assert.equal(isSafeProjectFilePath(".env.local"), true);
+  assert.equal(isSafeProjectFilePath("certificates/private.pem"), true);
+  assert.equal(isSafeProjectFilePath("scripts/extensionless"), true);
   assert.equal(isSafeProjectFilePath("../outside.tsx"), false);
-  assert.equal(isSafeProjectFilePath("node_modules/pkg/file.ts"), false);
-  const effective = applyCodeOverrides(generated, { [target.path]: editedContent, "components/Custom.tsx": customContent, "../outside.tsx": "not exported" });
+  assert.equal(isSafeProjectFilePath("node_modules/pkg/file.ts"), true, "path validation does not hide an explicitly user-added file by folder name");
+  const effective = applyCodeOverrides(generated, {
+    [target.path]: editedContent,
+    "components/Custom.tsx": customContent,
+    ".env.local": "E2E_FAKE_TOKEN=not-a-real-secret",
+    "certificates/private.pem": "example key text, not a real key",
+    "scripts/extensionless": "plain text without an extension",
+    "../outside.tsx": "not exported",
+  });
   assert.equal(effective.find((file) => file.path === "components/Custom.tsx")?.content, customContent);
+  assert.equal(effective.find((file) => file.path === ".env.local")?.content, "E2E_FAKE_TOKEN=not-a-real-secret");
+  assert.equal(effective.find((file) => file.path === "certificates/private.pem")?.content, "example key text, not a real key");
+  assert.equal(effective.find((file) => file.path === "scripts/extensionless")?.content, "plain text without an extension");
   assert.equal(effective.some((file) => file.path === "../outside.tsx"), false);
   const blob = await buildProjectZip(project, effective);
   const { default: JSZip } = await import("jszip");
@@ -155,23 +209,48 @@ await t("saved project Code files export with the project and unsafe or oversize
     id: "saved-code-test",
     name: "Saved code",
     ast,
-    codeFiles: { "app/page.tsx": savedBody, "components/ServerOnly.tsx": addedSource },
+    codeFiles: {
+      "app/page.tsx": savedBody,
+      "components/ServerOnly.tsx": addedSource,
+      ".env.local": "E2E_FAKE_TOKEN=not-a-real-secret",
+      "certificates/private.pem": "example key text, not a real key",
+      "scripts/extensionless": "plain text without an extension",
+    },
   };
   const files = getProjectExportFiles(project);
   assert.equal(files.find((file) => file.path === "app/page.tsx")?.content, savedBody);
   assert.equal(files.find((file) => file.path === "components/ServerOnly.tsx")?.content, addedSource);
+  assert.equal(files.find((file) => file.path === ".env.local")?.content, "E2E_FAKE_TOKEN=not-a-real-secret");
   const blob = await buildProjectZip(project);
   const { default: JSZip } = await import("jszip");
   const archive = await JSZip.loadAsync(blob);
   assert.equal(await archive.file("app/page.tsx")!.async("string"), savedBody);
   assert.equal(await archive.file("components/ServerOnly.tsx")!.async("string"), addedSource);
+  assert.equal(await archive.file(".env.local")!.async("string"), "E2E_FAKE_TOKEN=not-a-real-secret");
+  assert.equal(await archive.file("certificates/private.pem")!.async("string"), "example key text, not a real key");
+  assert.equal(await archive.file("scripts/extensionless")!.async("string"), "plain text without an extension");
 
   assert.deepEqual(sanitizeProjectCodeFiles({ "components/Good.tsx": "ok" }), { files: { "components/Good.tsx": "ok" }, bytes: 2 });
+  assert.deepEqual(sanitizeProjectCodeFiles({ ".env.local": "E2E_FAKE_TOKEN=not-a-real-secret", "private.pem": "not-real" })?.files, { ".env.local": "E2E_FAKE_TOKEN=not-a-real-secret", "private.pem": "not-real" });
   assert.equal(sanitizeProjectCodeFiles({ "../outside.tsx": "no" }), null);
-  assert.equal(sanitizeProjectCodeFiles({ "node_modules/pkg.ts": "no" }), null);
+  assert.equal(sanitizeProjectCodeFiles({ "node_modules/pkg.ts": "explicit project file" })?.files["node_modules/pkg.ts"], "explicit project file");
   assert.equal(sanitizeProjectCodeFiles({ "components/Bad.tsx": "x".repeat(MAX_CODE_FILE_BYTES + 1) }), null);
   assert.equal(sanitizeProjectCodeFiles(Object.fromEntries(Array.from({ length: MAX_CODE_FILES_PER_PROJECT + 1 }, (_, index) => [`src/f${index}.ts`, "x"]))), null);
-  assert.equal(sanitizeProjectCodeFiles({ "src/a.ts": "x".repeat(450_000), "src/b.ts": "x".repeat(450_000), "src/c.ts": "x".repeat(350_001) }), null);
+  assert.equal(sanitizeProjectCodeFiles({ "src/a.ts": "x".repeat(900_000), "src/b.ts": "x".repeat(900_000), "src/c.ts": "x".repeat(700_001) }), null);
+  const issues = { "assets/logo.png": "binary", "secrets/invalid.txt": "invalid-utf8", "my\\literal-name.ts": "unsupported-path" } as const;
+  assert.deepEqual(sanitizeProjectCodeIssues(issues), issues, "non-editable paths remain visible, including names that cannot be ZIP paths");
+  assert.equal(sanitizeProjectCodeIssues({ "../outside.ts": "binary" }), null);
+  const restored = sanitizeProject({ ...project, codeFileIssues: issues });
+  assert.deepEqual(restored.codeFiles, project.codeFiles, "sensitive source text survives project sanitising");
+  assert.deepEqual(restored.codeFileIssues, issues, "non-editable file reasons survive save/restore sanitising");
+  const apiFiles = exportApiProjectFiles({ id: project.id, name: project.name, ast, codeFiles: project.codeFiles } as never);
+  assert.equal(apiFiles.find((file) => file.path === "app/page.tsx")?.content, savedBody, "API export uses the user's saved edit instead of generated source");
+  assert.equal(apiFiles.find((file) => file.path === ".env.local")?.content, "E2E_FAKE_TOKEN=not-a-real-secret", "API export includes sensitive text added by the user");
+});
+await t("import body size ceiling counts actual streamed bytes as well as the declared size", async () => {
+  assert.equal(await readBodyLimited(new Request("http://localhost", { method: "POST", headers: { "content-length": "20" }, body: "{}" }), 10), null);
+  assert.equal(await readBodyLimited(new Request("http://localhost", { method: "POST", body: "12345678901" }), 10), null);
+  assert.equal(await readBodyLimited(new Request("http://localhost", { method: "POST", body: "{\"ok\":true}" }), 32), "{\"ok\":true}");
 });
 await t("static literal code edits sync per project, regenerate after Design edits, and reject unsupported edits safely", () => {
   const makeProject = (id: string, heading: string): ForgeProject => ({

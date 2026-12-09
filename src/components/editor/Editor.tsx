@@ -11,6 +11,7 @@ import { groupNodes, isGroupNode, ungroupNode } from "@/lib/ast/group";
 import { TEMPLATE_CATALOG } from "@/lib/ast/templates/catalog";
 import { loadTemplateBuild } from "@/lib/ast/templates/loaders";
 import { getExportFiles } from "@/lib/codegen/export-cache";
+import { MAX_CODE_BYTES_PER_SESSION, sanitizeProjectCodeFiles, sanitizeProjectCodeIssues, type CodeFileIssue } from "@/lib/codegen/code-files";
 import { readCodeOverrides } from "@/lib/codegen/code-overrides";
 import { closeOpenProject, MAX_OPEN_PROJECTS, promoteOpenProject, restoreOpenProjects } from "@/lib/editor/openProjects";
 import {
@@ -2051,33 +2052,59 @@ export default function Editor() {
         <ImportDialog
           onClose={() => setImportOpen(false)}
           onTemplate={(template) => { setImportOpen(false); startWith({ kind: "template", name: template.name, node: template.node }); }}
-          onImported={async (name, dir) => {
-            try {
-              const response = await fetch("/api/v1/import", {
-                method: "POST",
-                headers: { "content-type": "application/json" },
-                body: JSON.stringify({ session: sessionId(), action: "canvas", dir }),
-              });
-              const converted = (await response.json()) as { ok?: boolean; ast?: ForgeNode; entryPath?: string; nodes?: number; warnings?: string[]; message?: string };
-              if (!response.ok || !converted.ok || !converted.ast) {
-                return { ok: false, message: converted.message ?? "The imported project does not have a static HTML or React page that can be mapped to canvas blocks." };
+          onImported={async (name, dir, importedFiles, importedCodeFiles, importedCodeFileIssues, importedCodeFilesOmitted, scanTruncated) => {
+            const attachProject = (ast: ForgeNode, rawFiles: unknown, rawIssues: unknown, openCodeOnly = false) => {
+              const sourceFiles = sanitizeProjectCodeFiles(rawFiles ?? {});
+              const sourceIssues = sanitizeProjectCodeIssues(rawIssues ?? {});
+              if (!sourceFiles || !sourceIssues) return { ok: false as const, message: "The imported source-file list could not be validated; the files remain available from Browse files." };
+              const paths = Object.keys(sourceFiles.files);
+              if (paths.some((filePath) => Object.hasOwn(sourceIssues, filePath)) || paths.length + Object.keys(sourceIssues).length > 4000) {
+                return { ok: false as const, message: "The imported source-file list exceeded its project limits; the files remain available from Browse files." };
+              }
+              const existingCodeBytes = live().reduce((total, entry) => total + (sanitizeProjectCodeFiles(entry.codeFiles ?? {})?.bytes ?? 0), 0);
+              if (existingCodeBytes + sourceFiles.bytes > MAX_CODE_BYTES_PER_SESSION) {
+                return { ok: false as const, message: "There is not enough saved Code-file space in this session for the complete import. The original files remain available from Browse files." };
               }
               const project = sanitizeProject({
                 id: newProjectId(live().map((entry) => entry.id)),
                 name: name.slice(0, 80) || "Imported project",
-                ast: converted.ast,
+                ast,
                 theme: DEFAULT_THEME,
+                codeFiles: sourceFiles.files,
+                codeFileIssues: sourceIssues,
               });
               commit([...live(), project]);
               openProject(project.id);
               setSelection(null);
               setHome(false);
               setImportOpen(false);
+              if (openCodeOnly) setCodeProjectId(project.id);
+              return { ok: true as const, project, sourceFiles, sourceIssues };
+            };
+            try {
+              const response = await fetch("/api/v1/import", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ session: sessionId(), action: "canvas", dir, codeFiles: importedCodeFiles, codeFileIssues: importedCodeFileIssues }),
+              });
+              const converted = (await response.json()) as { ok?: boolean; ast?: ForgeNode; entryPath?: string; nodes?: number; warnings?: string[]; message?: string; codeFiles?: Record<string, string>; codeFileIssues?: Record<string, CodeFileIssue>; codeFilesOmitted?: number };
+              const conversionSucceeded = response.ok && converted.ok === true && Boolean(converted.ast);
+              const ast = conversionSucceeded ? converted.ast! : blankSkeleton(name, 0, live().map((entry) => entry.id)).ast;
+              const attached = attachProject(ast, converted.codeFiles ?? importedCodeFiles, converted.codeFileIssues ?? importedCodeFileIssues, !conversionSucceeded);
+              if (!attached.ok) return attached;
               const warningCount = converted.warnings?.length ?? 0;
-              flash(`${project.name} opened on the canvas · ${converted.nodes ?? 0} editable blocks${warningCount ? ` · ${warningCount} parts simplified` : ""}`);
+              const omittedCount = converted.codeFilesOmitted ?? 0;
+              const project = attached.project;
+              flash(conversionSucceeded
+                ? `${project.name} opened on the canvas · ${converted.nodes ?? 0} editable blocks · ${Object.keys(attached.sourceFiles.files).length} source files in Code${omittedCount ? ` · ${omittedCount} files need attention in Code (see their paths and reasons)` : ""}${scanTruncated ? ` · scan stopped at ${importedFiles.length} paths; additional files may be missing` : ""}${warningCount ? ` · ${warningCount} parts simplified` : ""}`
+                : `${project.name} opened in Code-only mode · ${converted.message ?? "The visual page could not be converted"} · ${Object.keys(attached.sourceFiles.files).length} editable text files preserved${Object.keys(attached.sourceIssues).length ? ` · ${Object.keys(attached.sourceIssues).length} other paths are listed with reasons` : ""}${scanTruncated ? ` · scan stopped at ${importedFiles.length} paths` : ""}`);
               return { ok: true };
-            } catch {
-              return { ok: false, message: "The source files were imported, but the editor could not convert them into canvas blocks." };
+            } catch (error) {
+              const ast = blankSkeleton(name, 0, live().map((entry) => entry.id)).ast;
+              const attached = attachProject(ast, importedCodeFiles, importedCodeFileIssues, true);
+              if (!attached.ok) return attached;
+              flash(`${attached.project.name} opened in Code-only mode · ${error instanceof Error ? error.message : "Canvas conversion could not be completed"} · ${Object.keys(attached.sourceFiles.files).length} editable text files preserved`);
+              return { ok: true };
             }
           }}
         />

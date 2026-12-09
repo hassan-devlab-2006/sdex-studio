@@ -56,6 +56,8 @@ check("deny list keeps only ordinary files", JSON.stringify(keptKeys) === JSON.s
 check("deny list counted the rest as skipped", saved.skipped === files.length - 3, `kept ${saved.kept}, skipped ${saved.skipped}`);
 console.log(`      ${NEVER_STORE_RULES.length} exclusion rules: ${NEVER_STORE_RULES.join("  ")}`);
 check("secrets cannot be read back either", (await readImportedFileFrom(tmp, ".env.local", OWNER)) === null);
+const projectSource = await readImportedFileFrom(tmp, ".env.local", OWNER, { includeSensitive: true });
+check("explicit project Code import can preserve the user's sensitive source", projectSource?.text === "content of .env.local\n");
 
 /* ---------- 4. cleanup rule ---------- */
 const purged = await pruneImports(OWNER);

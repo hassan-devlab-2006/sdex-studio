@@ -3,6 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { del, get, put, storageOn } from "@/lib/server/storage";
 import type { ForgeNode } from "@/lib/ast/types";
+import type { CodeFileIssue } from "@/lib/codegen/code-files";
 import { dataRoot } from "./dataDir";
 
 /**
@@ -20,7 +21,7 @@ import { dataRoot } from "./dataDir";
 
 export type SessionVersion = { id: string; projectId: string; name: string; at: number; ast: ForgeNode };
 export type SessionUi = { activeProjectId: string; openIds: string[]; home: boolean };
-export type SessionProject = { id: string; name: string; ast: ForgeNode; codeFiles?: Record<string, string> };
+export type SessionProject = { id: string; name: string; ast: ForgeNode; codeFiles?: Record<string, string>; codeFileIssues?: Record<string, CodeFileIssue> };
 export type Session = {
   id: string;
   projects: SessionProject[];
@@ -41,7 +42,7 @@ const DIR = path.join(dataRoot(), "sessions");
 const CLAIM_DIR = path.join(dataRoot(), "claims");
 const BLOB_ON = storageOn;
 const MAX_VERSIONS_PER_PROJECT = 20;
-const MAX_BYTES = 6_000_000;
+const MAX_BYTES = 24_000_000;
 
 /** The shape the browser is allowed to send, and the shape we are willing to store. */
 export function validSessionId(id: unknown): id is string {

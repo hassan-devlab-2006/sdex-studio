@@ -1,4 +1,5 @@
 import type { ForgeTheme } from "./theme";
+import type { CodeFileIssue } from "../codegen/code-files";
 
 export type Styles = Record<string, string>;
 
@@ -24,6 +25,8 @@ export type ForgeProject = {
   theme?: ForgeTheme;
   /** Edited generated sources and Code-created files, stored with this project. */
   codeFiles?: Record<string, string>;
+  /** Imported paths that remain visible but cannot currently be edited as UTF-8 text. */
+  codeFileIssues?: Record<string, CodeFileIssue>;
 };
 
 export type Selection = { projectId: string; nodeId: string } | null;

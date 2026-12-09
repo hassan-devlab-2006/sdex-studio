@@ -5,6 +5,7 @@ import { ImportedFiles } from "./ImportedFiles";
 import { sessionId } from "@/lib/persist";
 import { IMPORT_FAILURES, type ImportFailure, type ImportState } from "@/lib/import/state";
 import { parseTemplateFile, type TemplateFile } from "@/lib/ast/templates/from-file";
+import type { CodeFileIssue } from "@/lib/codegen/code-files";
 
 /**
  * One entry point, three ways in: a folder that is already on the machine, a repository URL, or a
@@ -13,7 +14,7 @@ import { parseTemplateFile, type TemplateFile } from "@/lib/ast/templates/from-f
  * project, because that is what it is.
  */
 
-type Props = { onClose: () => void; onImported: (name: string, dir: string, files: string[]) => Promise<{ ok: boolean; message?: string }> | { ok: boolean; message?: string } | void; onTemplate?: (template: TemplateFile) => void };
+type Props = { onClose: () => void; onImported: (name: string, dir: string, files: string[], codeFiles: Record<string, string>, codeFileIssues: Record<string, CodeFileIssue>, codeFilesOmitted: number, scanTruncated: boolean) => Promise<{ ok: boolean; message?: string }> | { ok: boolean; message?: string } | void; onTemplate?: (template: TemplateFile) => void };
 
 type Loaded = { name: string; dir: string; files: string[] };
 
@@ -83,14 +84,14 @@ export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ session: sessionId(), ...(kind === "repo" ? { kind: "repo", url: url.trim(), branch: branch.trim() } : { kind: "folder", path: path.trim() }) }),
       });
-      const body = (await res.json()) as { imported?: boolean; failure?: ImportFailure; message?: string; retryable?: boolean; name?: string; dir?: string; files?: string[]; fileCount?: number; framework?: string | null; packageManager?: string | null; truncated?: boolean };
+      const body = (await res.json()) as { imported?: boolean; failure?: ImportFailure; message?: string; retryable?: boolean; name?: string; dir?: string; files?: string[]; codeFiles?: Record<string, string>; codeFileIssues?: Record<string, CodeFileIssue>; codeFilesOmitted?: number; fileCount?: number; framework?: string | null; packageManager?: string | null; truncated?: boolean };
       if (body.imported) {
         setState({ phase: "done", projectId: body.dir ?? "", name: body.name ?? "Imported" });
         setResult({ name: body.name ?? "Imported", fileCount: body.fileCount ?? 0, framework: body.framework ?? null, packageManager: body.packageManager ?? null, truncated: body.truncated ?? false });
         setLastFiles(body.files ?? []);
         setConverting(true);
         try {
-          const converted = await onImported(body.name ?? "Imported", body.dir ?? "", body.files ?? []);
+          const converted = await onImported(body.name ?? "Imported", body.dir ?? "", body.files ?? [], body.codeFiles ?? {}, body.codeFileIssues ?? {}, body.codeFilesOmitted ?? 0, body.truncated ?? false);
           if (converted && !converted.ok) setConversionError(converted.message ?? "The files were imported, but this project could not be turned into editable canvas blocks.");
         } catch {
           setConversionError("The files were imported, but the canvas conversion could not be completed. You can still browse the source files.");
@@ -172,7 +173,7 @@ export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
         )}
         {result && (
           <div className="mt-3 flex items-center justify-between rounded-[var(--radius-sm)] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-2 py-1.5" data-testid="import-done">
-            <p className="text-[length:var(--text-xs)] text-[color:var(--fg-1)]">{result.name} is in: {result.fileCount} files{result.framework ? `, ${result.framework}` : ""}{result.packageManager ? `, ${result.packageManager}` : ""}.{result.truncated ? ` The list stops at ${result.fileCount}; the folder has more.` : ""}</p>
+            <p className="text-[length:var(--text-xs)] text-[color:var(--fg-1)]">{result.name} is in: {result.fileCount} files{result.framework ? `, ${result.framework}` : ""}{result.packageManager ? `, ${result.packageManager}` : ""}.{result.truncated ? ` The import reached its ${result.fileCount}-file scan cap; additional paths may not be included.` : ""}</p>
             <button type="button" data-testid="import-browse" onClick={() => setBrowsing({ name: result.name, dir: browsingDir, files: browsingFiles })} className="rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-2 py-1 text-[length:var(--text-xs)] text-[color:var(--fg-1)] hover:bg-[var(--bg-4)]">Browse files</button>
           </div>
         )}

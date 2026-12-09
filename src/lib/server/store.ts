@@ -15,6 +15,8 @@ export type Cred = { salt: string; hash: string };
 export type Hist = { rev: number; at: string; ast: ForgeNode };
 export type ApiProject = {
   id: string; name: string; ast: ForgeNode; key: Cred; sync: Cred; rev: number; updatedAt: string; createdAt: string; lastUsed?: string;
+  /** Saved source-file edits, when a project is shared through the server-side project API. */
+  codeFiles?: Record<string, string>;
   /** Hashed client that created the record, for the per-client creation quota. Never a raw address. */
   owner?: string;
   /** Workspace this project belongs to (a w_ id). Absent for standalone projects. */

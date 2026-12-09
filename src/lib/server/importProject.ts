@@ -6,6 +6,7 @@ import http from "isomorphic-git/http/node";
 import { frameworks } from "@vercel/frameworks";
 import { classifyCloneFailure, looksLikeProject, packageManagerFor, type ImportFailure, type ImportSource } from "@/lib/import/state";
 import { detectFramework, type PackageFacts } from "@/lib/import/framework";
+import { MAX_CODE_FILE_BYTES } from "@/lib/codegen/code-files";
 import { dataRoot } from "./dataDir";
 import { del, get, list, put } from "./storage";
 
@@ -51,8 +52,15 @@ export type ImportResult =
   | { ok: false; failure: ImportFailure; message: string; retryable: boolean };
 
 /** Every file under a directory, relative, with the heavy folders left out. */
-export async function listFiles(dir: string, limit = MAX_FILES): Promise<string[]> {
+export async function listFiles(
+  dir: string,
+  limit = MAX_FILES,
+  options: { allowRuntimeRoot?: boolean } = {},
+): Promise<string[]> {
   const out: string[] = [];
+  const localData = path.resolve(dataRoot());
+  const resolvedDir = path.resolve(dir);
+  if (!options.allowRuntimeRoot && isWithin(localData, resolvedDir)) return out;
   const walk = async (current: string, prefix: string) => {
     if (out.length >= limit) return;
     let entries: Dirent[];
@@ -63,14 +71,19 @@ export async function listFiles(dir: string, limit = MAX_FILES): Promise<string[
     }
     for (const entry of entries) {
       if (out.length >= limit) return;
-      if (entry.name.startsWith(".") && entry.name !== ".env.example") continue;
       if (SKIP.has(entry.name)) continue;
+      const absolute = path.resolve(current, entry.name);
+      if (absolute === localData) continue;
+      if (entry.isSymbolicLink()) {
+        const real = await fs.realpath(absolute).catch(() => null);
+        if (real && isWithin(localData, real)) continue;
+      }
       const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
-      if (entry.isDirectory()) await walk(path.join(current, entry.name), rel);
+      if (entry.isDirectory()) await walk(absolute, rel);
       else out.push(rel);
     }
   };
-  await walk(dir, "");
+  await walk(resolvedDir, "");
   return out;
 }
 
@@ -131,7 +144,7 @@ export async function importFolder(dir: string): Promise<ImportResult> {
 /* ------------------------ durability: a clone must outlive the instance that made it ------------------------ */
 
 const BUNDLE_MAX_BYTES = 24 * 1024 * 1024;
-const FILE_MAX_BYTES = 400_000; // the same ceiling import_read applies to a single file
+const FILE_MAX_BYTES = 400_000; // The private clone cache is intentionally smaller than a project Code file.
 const IMPORT_ID = /^imp_[a-z0-9]+$/;
 /** How long a stored clone is kept before the next import prunes it. */
 export const BUNDLE_TTL_DAYS = 30;
@@ -139,9 +152,9 @@ const metaKey = (id: string) => `imports/${id}/meta.json`;
 const bundleKey = (id: string) => `imports/${id}/bundle.json`;
 
 /**
- * Never written to durable storage, whatever the repository holds: version-control internals, keys,
- * credentials and local environment files. A clone can carry someone's secrets, and the bundle outlives the
- * instance that made it, so this deny list is applied on top of what listFiles already skips.
+ * Never written to the durable *import-clone cache*: version-control internals, keys, credentials and local
+ * environment files. This does not filter the user's project Code files; once a person imports a project,
+ * its readable text sources are attached to that project and follow its normal save settings.
  */
 const NEVER_STORE: RegExp[] = [
   /(^|\/)\.git(\/|$)/i,
@@ -178,7 +191,7 @@ export async function importMeta(id: string): Promise<ImportMeta | null> {
 /**
  * Copy the readable text of a clone into durable storage, owned by the project that asked for the import.
  * On Vercel the clone itself lives in /tmp, which a cold start empties, so a later read on another instance
- * would find nothing. Binary files, files over the read ceiling, anything on the deny list and anything past
+ * would find nothing. Binary files, files over the clone-cache ceiling, anything on the deny list and anything past
  * the bundle budget are left out; the returned counts say what was kept.
  */
 export async function persistImport(id: string, dir: string, files: string[], owner: string): Promise<{ ok: boolean; kept: number; skipped: number; error?: string }> {
@@ -199,8 +212,11 @@ export async function persistImport(id: string, dir: string, files: string[], ow
       const stat = await fs.stat(realFile);
       if (!stat.isFile() || stat.size > FILE_MAX_BYTES || bytes + stat.size > BUNDLE_MAX_BYTES) { skipped += 1; continue; }
       const buf = await fs.readFile(realFile);
-      if (buf.subarray(0, 8000).includes(0)) { skipped += 1; continue; }
-      bundle[rel] = buf.toString("utf8");
+      if (buf.includes(0)) { skipped += 1; continue; }
+      let text: string;
+      try { text = new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+      catch { skipped += 1; continue; }
+      bundle[rel] = text;
       bytes += stat.size;
     } catch {
       skipped += 1;
@@ -337,7 +353,7 @@ export async function importRepo(url: string, branch?: string, owner = process.p
     };
   }
 
-  const files = await listFiles(target);
+  const files = await listFiles(target, MAX_FILES, { allowRuntimeRoot: true });
   if (!looksLikeProject(files)) {
     await fs.rm(target, { recursive: true, force: true }).catch(() => {});
     await writeJournal((await readJournal()).map((r) => (r.id === id ? { ...r, phase: "failed" } : r)));
@@ -372,10 +388,10 @@ export type ImportedRead = { text: string; from: "disk" | "blob" };
 /**
  * Read one file of an import for the project that owns it. A dir under the imports root is resolved to its
  * import id, and the import's owner must be the caller: a key for one project cannot read another project's
- * clone, and a request with no project is refused. The same read says whether the bytes came from this
- * instance's disk or were put back from storage.
+ * clone, and a request with no project is refused. Sensitive files are denied by default; the explicit
+ * project-Code import path may opt in while attaching the user's source files to that saved project.
  */
-export async function readImportedFileFrom(dir: string, file: string, owner: string): Promise<ImportedRead | null> {
+export async function readImportedFileFrom(dir: string, file: string, owner: string, options: { includeSensitive?: boolean } = {}): Promise<ImportedRead | null> {
   if (!owner) return null;
   const root = path.resolve(IMPORTS);
   const resolved = path.resolve(dir);
@@ -393,9 +409,7 @@ export async function readImportedFileFrom(dir: string, file: string, owner: str
   const meta = await importMeta(id);
   if (!meta || meta.owner !== owner) return null;
   if (Date.parse(meta.expiresAt) < Date.now()) return null;
-  // The deny list is not only about storage: a file that is never kept is never served either, so the
-  // answer does not depend on which instance happens to still hold the clone.
-  if (!storable(file)) return null;
+  if (!options.includeSensitive && !storable(file)) return null;
   const first = await readImportedFile(resolved, file);
   if (first !== null) return { text: first, from: "disk" };
   // Not on this instance's disk: it may be a clone another instance made, or one a cold start emptied.
@@ -404,25 +418,72 @@ export async function readImportedFileFrom(dir: string, file: string, owner: str
   return text === null ? null : { text, from: "blob" };
 }
 
-export async function readImportedFileById(dir: string, file: string, owner: string): Promise<string | null> {
-  const read = await readImportedFileFrom(dir, file, owner);
+export async function readImportedFileById(dir: string, file: string, owner: string, options: { includeSensitive?: boolean } = {}): Promise<string | null> {
+  const read = await readImportedFileFrom(dir, file, owner, options);
   return read?.text ?? null;
 }
 
-export async function readImportedFile(dir: string, file: string): Promise<string | null> {
+export type ImportedTextResult =
+  | { ok: true; text: string }
+  | { ok: false; reason: "unsafe-path" | "outside-project" | "unreadable" | "file-too-large" | "binary" | "invalid-utf8" };
+
+/** Read a bounded, strict UTF-8 text file without ever silently decoding or truncating its bytes. */
+export async function inspectImportedFile(dir: string, file: string): Promise<ImportedTextResult> {
   const base = path.resolve(dir);
   const resolved = path.resolve(base, file);
-  if (resolved === base || !isWithin(base, resolved)) return null;
+  if (resolved === base || !isWithin(base, resolved)) return { ok: false, reason: "unsafe-path" };
   try {
     const realBase = await fs.realpath(base);
     const realFile = await fs.realpath(resolved);
-    if (!isWithin(realBase, realFile)) return null;
+    if (!isWithin(realBase, realFile)) return { ok: false, reason: "outside-project" };
     const stat = await fs.stat(realFile);
-    if (!stat.isFile() || stat.size > 400_000) return null;
-    return await fs.readFile(realFile, "utf8");
+    if (!stat.isFile()) return { ok: false, reason: "unreadable" };
+    if (stat.size > MAX_CODE_FILE_BYTES) return { ok: false, reason: "file-too-large" };
+    const data = await fs.readFile(realFile);
+    if (data.includes(0)) return { ok: false, reason: "binary" };
+    try {
+      return { ok: true, text: new TextDecoder("utf-8", { fatal: true }).decode(data) };
+    } catch {
+      return { ok: false, reason: "invalid-utf8" };
+    }
   } catch {
-    return null;
+    return { ok: false, reason: "unreadable" };
   }
+}
+
+/** Inspect a repository import only for its owner; Code import may explicitly include sensitive text. */
+export async function inspectImportedFileFrom(
+  dir: string,
+  file: string,
+  owner: string,
+  options: { includeSensitive?: boolean } = {},
+): Promise<ImportedTextResult> {
+  if (!owner) return { ok: false, reason: "unreadable" };
+  const importsRoot = path.resolve(IMPORTS);
+  const resolved = path.resolve(dir);
+  const relativeDir = path.relative(importsRoot, resolved);
+  if (!relativeDir || !isWithin(importsRoot, resolved) || relativeDir.split(path.sep).length !== 1 || !IMPORT_ID.test(relativeDir)) {
+    return { ok: false, reason: "unsafe-path" };
+  }
+  const realDataRoot = await fs.realpath(dataRoot()).catch(() => null);
+  const realRoot = await fs.realpath(importsRoot).catch(() => null);
+  const realDir = await fs.realpath(resolved).catch(() => null);
+  if (realRoot && realDataRoot && !isWithin(realDataRoot, realRoot)) return { ok: false, reason: "outside-project" };
+  if (realRoot && realDir && !isWithin(realRoot, realDir)) return { ok: false, reason: "outside-project" };
+  if (realDir && !realRoot) return { ok: false, reason: "outside-project" };
+  const meta = await importMeta(relativeDir);
+  if (!meta || meta.owner !== owner || Date.parse(meta.expiresAt) < Date.now()) return { ok: false, reason: "unreadable" };
+  if (!options.includeSensitive && !storable(file)) return { ok: false, reason: "unreadable" };
+
+  const first = await inspectImportedFile(resolved, file);
+  if (first.ok || first.reason !== "unreadable") return first;
+  if (!(await rehydrateImport(relativeDir, path.join(importsRoot, relativeDir), owner))) return first;
+  return inspectImportedFile(resolved, file);
+}
+
+export async function readImportedFile(dir: string, file: string): Promise<string | null> {
+  const result = await inspectImportedFile(dir, file);
+  return result.ok ? result.text : null;
 }
 
 const IMPORT_IMAGE_TYPES: Record<string, { mime: string; signature: (data: Buffer) => boolean }> = {

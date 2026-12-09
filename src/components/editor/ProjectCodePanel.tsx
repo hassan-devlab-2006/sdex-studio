@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { ChevronDown, ChevronRight, Download, FileCode2, Folder, FolderOpen, RotateCcw, X } from "lucide-react";
 import type { ForgeProject } from "@/lib/ast/types";
+import type { CodeFileIssue } from "@/lib/codegen/code-files";
 import type { SaveState, SaveWhere } from "@/lib/persist";
 import { getExportFiles } from "@/lib/codegen/export-cache";
 import { syncCodeEditsToCanvasByFile } from "@/lib/codegen/code-to-canvas";
@@ -34,9 +35,10 @@ function unifiedExcerpt(before: string, after: string): string[] {
 
 type CodeFileTreeNode =
   | { kind: "folder"; name: string; path: string; children: CodeFileTreeNode[] }
-  | { kind: "file"; name: string; path: string };
+  | { kind: "file"; name: string; path: string }
+  | { kind: "issue"; name: string; path: string; issue: CodeFileIssue };
 
-function buildCodeFileTree(paths: string[]): CodeFileTreeNode[] {
+function buildCodeFileTree(paths: string[], issues: Record<string, CodeFileIssue> = {}): CodeFileTreeNode[] {
   const root: { children: CodeFileTreeNode[] } = { children: [] };
   for (const path of paths) {
     const parts = path.split("/");
@@ -53,6 +55,24 @@ function buildCodeFileTree(paths: string[]): CodeFileTreeNode[] {
           folder = { kind: "folder", name, path: directory, children: [] };
           current.push(folder);
         }
+        current = folder.children;
+      }
+    }
+  }
+  for (const [path, issue] of Object.entries(issues)) {
+    // Keep issue entries visible even when a generated path has the same name.
+    if (paths.includes(path)) { /* retain a separate, non-editable issue row below */ }
+    const parts = path.split("/");
+    let current = root.children;
+    let directory = "";
+    for (let index = 0; index < parts.length; index++) {
+      const name = parts[index]!;
+      directory = directory ? `${directory}/${name}` : name;
+      if (index === parts.length - 1) {
+        current.push({ kind: "issue", name, path: directory, issue });
+      } else {
+        let folder = current.find((node): node is Extract<CodeFileTreeNode, { kind: "folder" }> => node.kind === "folder" && node.path === directory);
+        if (!folder) { folder = { kind: "folder", name, path: directory, children: [] }; current.push(folder); }
         current = folder.children;
       }
     }
@@ -84,11 +104,17 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
   const [showDiff, setShowDiff] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [syncStatus, setSyncStatus] = useState<{ kind: "success" | "error" | "note"; message: string } | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const typeahead = useRef({ text: "", timer: 0 });
   const project = projects.find((entry) => entry.id === projectId) ?? projects[0];
   const generatedFiles = useMemo(() => project ? getExportFiles(project) : [], [project]);
   const projectOverrides = project?.codeFiles ?? {};
   const files = useMemo(() => applyCodeOverrides(generatedFiles, projectOverrides), [generatedFiles, projectOverrides]);
-  const fileTree = useMemo(() => buildCodeFileTree(files.map((file) => file.path)), [files]);
+  const codeFileIssues = project?.codeFileIssues ?? {};
+  const fileTree = useMemo(() => buildCodeFileTree(files.map((file) => file.path), codeFileIssues), [files, codeFileIssues]);
+  const editablePaths = new Set(files.map((file) => file.path));
+  const issuePaths = Object.keys(codeFileIssues).filter((path) => !editablePaths.has(path));
+  const totalSourcePaths = files.length + issuePaths.length;
   const current = files.find((file) => file.path === activePath) ?? files[0];
   const baseCurrent = current ? generatedFiles.find((file) => file.path === current.path) : generatedFiles[0];
   const value = current?.content ?? "";
@@ -105,23 +131,24 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
     });
   }
 
+  const issueReasons: Record<CodeFileIssue, string> = { binary: "Binary file; its contents are not editable as text.", "invalid-utf8": "File contents are not valid UTF-8 text.", unreadable: "The file could not be read during import.", "file-too-large": "File exceeds the editable size limit.", "project-limit": "File was not imported because the project file limit was reached.", "unsupported-path": "Path cannot be represented safely as an editable project file." };
   const renderFileTree = (nodes: CodeFileTreeNode[], depth = 0) => nodes.map((node) => {
     if (node.kind === "folder") {
       const collapsed = collapsedFolders.has(node.path);
-      return <div key={node.path}>
-        <button type="button" data-testid="code-folder" data-folder-path={node.path} aria-expanded={!collapsed} aria-label={`${collapsed ? "Expand" : "Collapse"} ${node.path}`} onClick={() => toggleFolder(node.path)} className="flex h-7 w-full items-center gap-1.5 rounded-[6px] pr-2 text-left text-[11px] text-[#a8a8b3] hover:bg-white/[.04] hover:text-white" style={{ paddingInlineStart: `${9 + depth * 14}px` }}>
+      return <div key={node.path} role="none">
+        <button type="button" role="treeitem" tabIndex={current?.path === node.path ? 0 : -1} data-testid="code-folder" data-folder-path={node.path} aria-level={depth + 1} aria-expanded={!collapsed} aria-label={`Folder ${node.path}`} onClick={() => toggleFolder(node.path)} className="flex h-7 w-full items-center gap-1.5 rounded-[6px] pr-2 text-left text-[11px] text-[#a8a8b3] hover:bg-white/[.04] hover:text-white" style={{ paddingInlineStart: `${9 + depth * 14}px` }}>
           {collapsed ? <ChevronRight size={13} className="flex-none text-[#777785]" /> : <ChevronDown size={13} className="flex-none text-[#777785]" />}
           {collapsed ? <Folder size={14} className="flex-none text-[#a58be1]" /> : <FolderOpen size={14} className="flex-none text-[#a58be1]" />}
-          <span className="min-w-0 flex-1 truncate">{node.name}</span>
+          <span className="min-w-0 flex-1 truncate" title={node.path}>{node.path}</span>
         </button>
-        {!collapsed && <div>{renderFileTree(node.children, depth + 1)}</div>}
+        {!collapsed && <div role="group">{renderFileTree(node.children, depth + 1)}</div>}
       </div>;
     }
     const selected = current?.path === node.path;
     const changed = modifiedPaths.has(node.path);
-    return <button key={node.path} type="button" data-testid="code-file" data-file-path={node.path} aria-current={selected ? "page" : undefined} onClick={() => { setActivePath(node.path); setShowDiff(false); }} className={`flex h-7 w-full items-center gap-1.5 rounded-[6px] pr-2 text-left font-mono text-[10.5px] ${selected ? "bg-[#292435] text-[#f2edff]" : "text-[#a5a5b0] hover:bg-white/[.04] hover:text-white"}`} style={{ paddingInlineStart: `${24 + depth * 14}px` }}>
-      <FileCode2 size={13} className="flex-none text-[#777487]" />
-      <span className="min-w-0 flex-1 truncate">{node.name}</span>
+    return <button key={`${node.kind}:${node.path}`} type="button" role="treeitem" tabIndex={selected || (!current && node.kind === "issue") ? 0 : -1} aria-level={depth + 1} aria-label={node.kind === "issue" ? `${node.path}: ${issueReasons[node.issue]}` : node.path} title={node.kind === "issue" ? `${node.path}: ${issueReasons[node.issue]}` : node.path} data-testid={node.kind === "issue" ? "code-file-issue" : "code-file"} data-file-path={node.path} data-tree-label={node.name} aria-selected={node.kind === "file" ? selected : undefined} aria-current={selected ? "page" : undefined} onClick={() => { if (node.kind === "issue") { setSyncStatus({ kind: "note", message: `${node.path}: ${issueReasons[node.issue]}` }); return; } setActivePath(node.path); setShowDiff(false); }} className={`flex h-7 w-full items-center gap-1.5 rounded-[6px] pr-2 text-left font-mono text-[10.5px] ${selected ? "bg-[#292435] text-[#f2edff]" : "text-[#a5a5b0] hover:bg-white/[.04] hover:text-white"}`} style={{ paddingInlineStart: `${24 + depth * 14}px` }}>
+      <FileCode2 size={13} className={`flex-none ${node.kind === "issue" ? "text-[#d7a65b]" : "text-[#777487]"}`} />
+      <span className="min-w-0 flex-1 truncate">{node.path}{node.kind === "issue" ? ` · ${issueReasons[node.issue]}` : ""}</span>
       {changed && <span className="h-1.5 w-1.5 flex-none rounded-full bg-[#e8b653]" aria-label="Modified" />}
     </button>;
   });
@@ -166,6 +193,9 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
   function closeWithoutSync() {
     onClose();
   }
+
+  const closeDialogRef = useRef<() => void>(() => {});
+  closeDialogRef.current = requestClose;
 
   function selectCodeProject(id: string) {
     if (id === project?.id) return;
@@ -224,10 +254,30 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
     });
   }, [activePath]);
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") requestClose(); };
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const dialog = dialogRef.current;
+    const getTabStops = () => Array.from(dialog?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? []).filter((element) => element.offsetParent !== null);
+    const firstTreeItem = dialog?.querySelector<HTMLElement>('[role="treeitem"][tabindex="0"]');
+    (firstTreeItem ?? getTabStops()[0] ?? dialog)?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { closeDialogRef.current(); return; }
+      if (event.key !== "Tab") return;
+      const stops = getTabStops();
+      if (!stops.length) { event.preventDefault(); dialog?.focus(); return; }
+      const first = stops[0]!;
+      const last = stops[stops.length - 1]!;
+      if (event.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose, onNotice, onSyncProject, project, projectOverrides, ready, modifiedPaths.size]);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
+  }, []);
 
   function updateFile(nextText: string) {
     if (!project || !current) return;
@@ -247,7 +297,7 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
     const filePath = window.prompt("New project source file path (for example: components/Custom.tsx)", "components/Custom.tsx")?.trim();
     if (!filePath) return;
     if (!isSafeProjectFilePath(filePath)) {
-      setSyncStatus({ kind: "error", message: "Use a project-relative text file path; absolute paths, traversal, and binary folders are not allowed." });
+      setSyncStatus({ kind: "error", message: "Use a project-relative file path; absolute paths, traversal, and unsupported path characters are not allowed." });
       return;
     }
     if (files.some((file) => file.path === filePath)) {
@@ -267,6 +317,7 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
 
   function resetCurrentFile() {
     if (!project || !current) return;
+    if (!window.confirm(`Reset ${current.path} to generated contents? This will discard your edits to this file.`)) return;
     const next = { ...projectOverrides };
     delete next[current.path];
     if (!onUpdateCodeFiles(project.id, next)) {
@@ -286,6 +337,7 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
 
   function resetProject() {
     if (!project) return;
+    if (!window.confirm(`Reset all ${modifiedPaths.size} edited file(s) in ${project.name}? This permanently removes these saved code edits.`)) return;
     if (!onUpdateCodeFiles(project.id, {})) {
       setSyncStatus({ kind: "error", message: "This project changed before its source edits could be reset. Reopen its Code panel and try again." });
       return;
@@ -306,7 +358,7 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
                 : "Save the project to keep changes";
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/70 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Project code" data-testid="project-code-panel">
+    <div ref={dialogRef} tabIndex={-1} className="fixed inset-0 z-[110] flex items-center justify-center bg-black/70 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Project code" data-testid="project-code-panel">
       <div className="flex h-[min(920px,94vh)] w-[min(1500px,98vw)] min-w-0 flex-col overflow-hidden rounded-[16px] border border-[#303039] bg-[#111116] text-[#ececf2] shadow-[0_32px_120px_rgba(0,0,0,.75)]">
         <header className="flex min-h-[58px] flex-none flex-wrap items-center gap-3 border-b border-[#262630] px-4 py-2.5 sm:px-5">
           <span className="flex h-8 w-8 items-center justify-center rounded-[9px] border border-[#373442] bg-[#211b31] text-[#c4a5ff]"><FileCode2 size={17} /></span>
@@ -331,7 +383,7 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
             <div className="flex min-h-[38px] flex-none flex-wrap items-center gap-2 border-b border-[#22222b] bg-[#15151b] px-4 py-1.5 text-[11px] text-[#9696a4]">
               <span className="font-medium text-[#d7d7e1]">{project.name}</span>
               {openProjectIds.includes(project.id) && <span className="rounded-full border border-[#34343f] px-2 py-0.5 text-[10px] text-[#9c9ca9]">On canvas</span>}
-              <span>·</span><span>{files.length} source files</span>
+              <span>·</span><span>{totalSourcePaths} source files{issuePaths.length ? ` · ${issuePaths.length} not editable` : ""}</span>
               {theme && <span className="ml-1 flex items-center gap-1.5" aria-label="Project colors" title="Project palette">{[theme.canvas, theme.surface, theme.text, theme.accent].map((color, index) => <span key={`${color}-${index}`} className="h-3 w-3 rounded-full border border-white/20" style={{ background: color }} />)}</span>}
               {modifiedPaths.size > 0 && <span className="rounded-full border border-[#5e4922] bg-[#2b2212] px-2 py-0.5 text-[#e6bd65]">{modifiedPaths.size} changed</span>}
               <span className="ml-auto hidden text-[#6f6f7d] md:inline">Saved with this project · supported visual edits sync to Design.</span>
@@ -343,15 +395,33 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
             </div>}
             <div className="flex min-h-0 flex-1">
               <aside className="flex w-[min(300px,32vw)] flex-none flex-col border-r border-[#25252f] bg-[#131319]" aria-label="Project files">
-                <div className="flex h-9 flex-none items-center justify-between px-3 text-[10.5px] font-semibold uppercase tracking-[.09em] text-[#777785]"><span>Project files</span><span>{files.length}</span></div>
-                <div className="min-h-0 flex-1 overflow-auto px-1.5 pb-3" role="tree" aria-label={`${project.name} source files`}>
+                <div className="flex h-9 flex-none items-center justify-between px-3 text-[10.5px] font-semibold uppercase tracking-[.09em] text-[#777785]"><span>Project files</span><span>{totalSourcePaths}</span></div>
+                <div className="min-h-0 flex-1 overflow-auto px-1.5 pb-3" role="tree" aria-label={`${project.name} source files`} onKeyDown={(event) => {
+                  const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("[role=treeitem]")).filter((item) => item.offsetParent !== null);
+                  const active = document.activeElement as HTMLElement; const index = items.indexOf(active);
+                  let target: HTMLElement | undefined;
+                  if (event.key === "ArrowDown") target = items[Math.min(items.length - 1, index + 1)];
+                  else if (event.key === "ArrowUp") target = items[Math.max(0, index - 1)];
+                  else if (event.key === "Home") target = items[0];
+                  else if (event.key === "End") target = items[items.length - 1];
+                  else if (event.key === "ArrowRight" && active.dataset.folderPath) { if (active.getAttribute("aria-expanded") === "false") active.click(); else target = items[index + 1]; }
+                  else if (event.key === "ArrowLeft") { if (active.dataset.folderPath && active.getAttribute("aria-expanded") === "true") active.click(); else { const path = active.dataset.filePath ?? active.dataset.folderPath ?? ""; target = items.filter((item) => item.dataset.folderPath && path.startsWith(`${item.dataset.folderPath}/`)).at(-1); } }
+                  else if (event.key === "Enter" || event.key === " ") { active.click(); event.preventDefault(); return; }
+                  else if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.length === 1 && /^[\p{L}\p{N}._-]$/u.test(event.key)) {
+                    typeahead.current.text = window.performance.now() - typeahead.current.timer < 700 ? typeahead.current.text + event.key.toLocaleLowerCase() : event.key.toLocaleLowerCase();
+                    typeahead.current.timer = window.performance.now();
+                    const query = typeahead.current.text;
+                    target = [...items.slice(index + 1), ...items.slice(0, index + 1)].find((item) => (item.dataset.treeLabel ?? "").toLocaleLowerCase().startsWith(query));
+                  }
+                  if (target) { event.preventDefault(); target.focus(); }
+                  }} >
                   {renderFileTree(fileTree)}
                 </div>
               </aside>
               <main className="flex min-w-0 flex-1 flex-col bg-[#0e0e13]">
                 <div className="flex min-h-[40px] flex-none flex-wrap items-center gap-2 border-b border-[#23232c] px-3 py-1.5">
-                  <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-[#d4d4de]">{current?.path ?? "No generated files"}</span>
-                  <span className="text-[10.5px] text-[#747482]">{current ? `${value.split("\n").length.toLocaleString()} lines` : ""}</span>
+                  <span data-testid="code-current-path" className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-[#d4d4de]">{current?.path ?? "No generated files"}</span>
+                  <span data-testid="code-line-count" className="text-[10.5px] text-[#747482]">{current ? `${value.split("\n").length.toLocaleString()} lines` : ""}</span>
                   {activeChanged && <span className="rounded border border-[#514222] px-1.5 py-0.5 text-[10px] text-[#dfb65d]">Modified</span>}
                   {activeChanged && <button type="button" onClick={() => setShowDiff((open) => !open)} className="rounded-[6px] border border-[#34343f] px-2 py-1 text-[10.5px] text-[#c4bfd0] hover:bg-white/[.05]">{showDiff ? "Edit code" : "View changes"}</button>}
                   {activeChanged && <button type="button" aria-label={baseCurrent ? "Reset this file" : "Remove custom file"} title={baseCurrent ? "Reset this file to generated code" : "Remove this custom project file"} onClick={resetCurrentFile} className="flex h-7 w-7 items-center justify-center rounded-[6px] text-[#90909e] hover:bg-white/[.06] hover:text-white"><RotateCcw size={13} /></button>}

@@ -2,6 +2,8 @@ import { sanitizeNode, validateNode, safeStyleValue } from "@/lib/ast/validate";
 import { ELEMENTS } from "@/lib/ast/registry";
 import { findNode, insertChild, removeNode, updateNode, countNodes, canContain } from "@/lib/ast/ops";
 import { generateProjectFiles } from "@/lib/codegen/react";
+import { applyCodeOverrides } from "@/lib/codegen/code-overrides";
+import { sanitizeProjectCodeFiles } from "@/lib/codegen/code-files";
 import { uid, type ForgeNode } from "@/lib/ast/types";
 import { markActivity } from "./activity";
 import { writeProject, getProject, hydrate, beginBatch, endBatch, authorize, snapshot as storeSnapshot, type ApiProject } from "./store";
@@ -184,7 +186,9 @@ export function deleteNode(p: ApiProject, nodeId: string): Result {
   return next ? { ok: true, data: { id: nodeId, rev: next.rev, nodes: countNodes(next.ast) } } : fail(404, "not found");
 }
 export function exportFiles(p: ApiProject) {
-  return generateProjectFiles({ id: p.id, name: p.name, ast: p.ast });
+  const codeFiles = sanitizeProjectCodeFiles(p.codeFiles ?? {});
+  if (!codeFiles) throw new Error("stored project Code files failed validation; export was stopped to avoid silently omitting user data");
+  return applyCodeOverrides(generateProjectFiles({ id: p.id, name: p.name, ast: p.ast }), codeFiles.files);
 }
 
 import { restyleToBase, rethemeTo, roles } from "./restyle";

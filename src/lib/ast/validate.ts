@@ -1,6 +1,6 @@
 import type { ForgeNode, ForgeProject } from "./types";
 import { ELEMENTS } from "./registry";
-import { sanitizeProjectCodeFiles } from "../codegen/code-files";
+import { sanitizeProjectCodeFiles, sanitizeProjectCodeIssues } from "../codegen/code-files";
 
 /**
  * AST validation and sanitising. The editor is the only writer today, but the
@@ -140,6 +140,7 @@ export function sanitizeNode(node: ForgeNode, depth = 0, counter = { count: 0 })
 export function sanitizeProject(project: ForgeProject): ForgeProject {
   const ast = sanitizeNode(project.ast);
   const codeFiles = project.codeFiles === undefined ? undefined : (sanitizeProjectCodeFiles(project.codeFiles)?.files ?? {});
+  const codeFileIssues = project.codeFileIssues === undefined ? undefined : (sanitizeProjectCodeIssues(project.codeFileIssues) ?? {});
   return {
     ...project,
     ast: ast ?? {
@@ -151,6 +152,7 @@ export function sanitizeProject(project: ForgeProject): ForgeProject {
       children: [],
     },
     ...(codeFiles === undefined ? {} : { codeFiles }),
+    ...(codeFileIssues === undefined ? {} : { codeFileIssues }),
   };
 }
 

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { limited } from "@/lib/server/guard";
 import { readJsonLimited } from "@/lib/server/body";
 import { sanitizeNode } from "@/lib/ast/validate";
-import { MAX_CODE_BYTES_PER_SESSION, sanitizeProjectCodeFiles } from "@/lib/codegen/code-files";
+import { MAX_CODE_BYTES_PER_SESSION, MAX_CODE_FILES_PER_PROJECT, sanitizeProjectCodeFiles, sanitizeProjectCodeIssues } from "@/lib/codegen/code-files";
 import { newVersionId, readClaim, readSession, validSessionId, withVersion, writeSession, type Session, type SessionProject, type SessionUi } from "@/lib/server/sessions";
 import { authorize } from "@/lib/server/store";
 import { MAX_PROJECTS } from "@/lib/server/limits";
@@ -19,7 +19,9 @@ import { MAX_OPEN_PROJECTS, restoreOpenProjects } from "@/lib/editor/openProject
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-const MAX_SYNC_BODY_BYTES = 5_500_000;
+// The saved Code text has its own 3 MB ceiling; JSON may escape control characters and nearly
+// multiply that size, so the bounded request must leave room for the serialized project tree too.
+const MAX_SYNC_BODY_BYTES = 24_000_000;
 
 function cleanProjects(raw: unknown): SessionProject[] | null {
   if (!Array.isArray(raw) || !raw.length || raw.length > MAX_PROJECTS) return null;
@@ -32,6 +34,12 @@ function cleanProjects(raw: unknown): SessionProject[] | null {
     const rawCodeFiles = (p as { codeFiles?: unknown }).codeFiles;
     const codeFiles = rawCodeFiles === undefined ? null : sanitizeProjectCodeFiles(rawCodeFiles);
     if (rawCodeFiles !== undefined && !codeFiles) return null;
+    const rawCodeFileIssues = (p as { codeFileIssues?: unknown }).codeFileIssues;
+    const codeFileIssues = rawCodeFileIssues === undefined ? null : sanitizeProjectCodeIssues(rawCodeFileIssues);
+    if (rawCodeFileIssues !== undefined && !codeFileIssues) return null;
+    const codePaths = new Set(Object.keys(codeFiles?.files ?? {}));
+    const issuePaths = Object.keys(codeFileIssues ?? {});
+    if (issuePaths.some((filePath) => codePaths.has(filePath)) || codePaths.size + issuePaths.length > MAX_CODE_FILES_PER_PROJECT) return null;
     if (codeFiles) {
       sessionCodeBytes += codeFiles.bytes;
       if (sessionCodeBytes > MAX_CODE_BYTES_PER_SESSION) return null;
@@ -41,6 +49,7 @@ function cleanProjects(raw: unknown): SessionProject[] | null {
       name: String((p as { name?: unknown }).name ?? "Project").slice(0, 80),
       ast,
       ...(rawCodeFiles === undefined ? {} : { codeFiles: codeFiles!.files }),
+      ...(rawCodeFileIssues === undefined ? {} : { codeFileIssues: codeFileIssues! }),
     });
   }
   return out;
