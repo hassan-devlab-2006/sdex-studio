@@ -18,7 +18,7 @@ import { PACKS, PACK_FAMILIES, packNode, SKINS } from "@/lib/ast/mascotPacks";
 import { CHARS2D, CHAR2D_GROUPS, charNode } from "@/lib/ast/characters";
 import { ANIMS } from "@/lib/ast/character";
 import type { ForgeNode } from "@/lib/ast/types";
-import { Hand, MessageSquare, MousePointer2, Plus, Redo2, SquareDashed, Sun, Undo2 } from "lucide-react";
+import { Code2, Hand, MessageSquare, MousePointer2, Plus, Redo2, SquareDashed, Sun, Undo2 } from "lucide-react";
 
 /** Templates are laid out for a full-width page. In a narrower frame they are scaled down to fit instead of clipping. */
 const DESIGN_WIDTH = 1200;
@@ -518,8 +518,8 @@ export function Canvas({
                       aria-label={`Open ${project.name} code`}
                       title={`View and edit code for ${project.name}; supported changes sync to the visual canvas`}
                       onClick={(event) => { event.stopPropagation(); onOpenCode(project.id); }}
-                      className="flex h-[22px] items-center rounded-[var(--radius-sm)] border border-[color:var(--line-2)] px-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:border-[color:var(--accent)] hover:text-[color:var(--fg-1)]"
-                    >Code</button>
+                      className="flex h-[24px] items-center gap-1 rounded-[var(--radius-sm)] border border-[#69528f] bg-[#241c32] px-2 text-[length:var(--text-xs)] font-semibold text-[#e2d4ff] hover:border-[#8a6bb8] hover:bg-[#302441] hover:text-white"
+                    ><Code2 size={12} />Code</button>
                   )}
                   <button
                     type="button"

@@ -205,7 +205,7 @@ export function TopBar({
           onClick={onCode}
           data-testid="code-btn"
           title="Browse and edit this project's generated source code"
-          className="flex h-[28px] items-center gap-1.5 rounded-[7px] border border-[#2c2c2c] px-2.5 text-[12px] font-medium text-[#d0d0d0] transition-colors hover:bg-[#1e1e1e] hover:text-white"
+          className="flex h-[30px] items-center gap-1.5 rounded-[7px] border border-[#69528f] bg-[#241c32] px-3 text-[12px] font-semibold text-[#e2d4ff] shadow-[0_0_0_1px_rgba(169,135,230,.08)] transition-colors hover:border-[#8a6bb8] hover:bg-[#302441] hover:text-white"
         ><Code2 size={14} strokeWidth={1.5} />Code</button>
       )}
       {onAgent && (

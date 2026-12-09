@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
-import { ChevronDown, ChevronRight, Download, FileCode2, Folder, FolderOpen, RotateCcw, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronRight, Download, FileCode2, Folder, FolderOpen, RotateCcw, X } from "lucide-react";
 import type { ForgeProject } from "@/lib/ast/types";
 import type { CodeFileIssue } from "@/lib/codegen/code-files";
 import type { SaveState, SaveWhere } from "@/lib/persist";
@@ -358,13 +358,17 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
                 : "Save the project to keep changes";
 
   return (
-    <div ref={dialogRef} tabIndex={-1} className="fixed inset-0 z-[110] flex items-center justify-center bg-black/70 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Project code" data-testid="project-code-panel">
-      <div className="flex h-[min(920px,94vh)] w-[min(1500px,98vw)] min-w-0 flex-col overflow-hidden rounded-[16px] border border-[#303039] bg-[#111116] text-[#ececf2] shadow-[0_32px_120px_rgba(0,0,0,.75)]">
+    <div ref={dialogRef} tabIndex={-1} className="fixed inset-0 z-[110] flex min-w-0 flex-col overflow-hidden bg-[#0e0e13] text-[#ececf2]" role="dialog" aria-modal="true" aria-label="Project code" data-testid="project-code-panel">
+      <div className="flex h-full min-w-0 flex-col overflow-hidden bg-[#111116] text-[#ececf2]">
         <header className="flex min-h-[58px] flex-none flex-wrap items-center gap-3 border-b border-[#262630] px-4 py-2.5 sm:px-5">
+          <div role="group" aria-label="Project editing mode" className="flex h-9 flex-none items-center gap-1 rounded-[9px] border border-[#34313e] bg-[#17161d] p-1">
+            <button type="button" onClick={requestClose} data-testid="code-switch-design" aria-label="Switch to Design view" className="flex h-7 items-center gap-1.5 rounded-[6px] px-2.5 text-[12px] font-medium text-[#b7b3c2] transition hover:bg-white/[.06] hover:text-white"><ArrowLeft size={14} />Design</button>
+            <span aria-current="page" data-testid="code-mode-active" className="flex h-7 items-center gap-1.5 rounded-[6px] border border-[#55447b] bg-[#292238] px-2.5 text-[12px] font-semibold text-[#e2d6ff]"><FileCode2 size={14} />Code</span>
+          </div>
           <span className="flex h-8 w-8 items-center justify-center rounded-[9px] border border-[#373442] bg-[#211b31] text-[#c4a5ff]"><FileCode2 size={17} /></span>
           <div className="min-w-0">
-            <h2 className="text-[14px] font-semibold">Project code</h2>
-            <p className="text-[11.5px] text-[#858593]">Edit this project’s generated code or add source files. Edits stay with the saved project; supported changes can sync to Design and every file is included in its ZIP.</p>
+            <h2 className="text-[14px] font-semibold">Project source</h2>
+            <p className="text-[11.5px] text-[#858593]">Full project file tree and editable source. Supported code changes sync back to Design; other files stay saved with this project.</p>
           </div>
           <label className="ml-auto flex items-center gap-2 text-[11.5px] text-[#858593]">
             <span>Project</span>

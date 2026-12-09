@@ -1904,7 +1904,7 @@ export default function Editor() {
           onAddFrame={() => insertPreset("section")}
           hidden={home}
           onSelectProject={openProject}
-          onOpenCode={(id) => { closePanels(); setCodeProjectId(id); }}
+          onOpenCode={(id) => { closePanels(); openProject(id); setSelection(null); setCodeProjectId(id); }}
           allProjects={projects}
           onReplaceSlot={(oldId, newId) => {
             setOpenIds((prev) => {
@@ -2146,6 +2146,7 @@ export default function Editor() {
           openProjectIds={openIds}
           initialProjectId={codeProjectId ?? activeProject.id}
           onClose={() => setCodeProjectId(null)}
+          onSelectProject={(id) => { openProject(id); setSelection(null); }}
           onNotice={flash}
           saveState={saveState}
           savedWhere={savedWhere}

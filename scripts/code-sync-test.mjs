@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
-import { rm } from "node:fs/promises";
+import { mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 import puppeteer from "puppeteer-core";
-
 const base = process.env.BASE ?? "http://127.0.0.1:3100";
 const executablePath = process.env.CHROME_BIN ?? "/usr/bin/chromium";
+const screenshotDir = process.env.SCREENSHOT_DIR?.trim();
+if (screenshotDir) await mkdir(screenshotDir, { recursive: true });
 const browser = await puppeteer.launch({ executablePath, headless: "new", args: ["--no-sandbox"] });
 const errors = [];
 const httpErrors = [];
@@ -165,10 +166,16 @@ async function runViewport(width, height, index) {
     await page.waitForSelector('[data-testid="code-btn"]', { timeout: 30_000 });
     await page.waitForSelector(".forge-canvas-root", { timeout: 20_000 });
     assert.match(await page.$eval('[data-testid="title-project"]', (node) => node.textContent ?? ""), /Code sync/, "saved project should open in its own desktop editor");
-
-    await page.click('[data-testid="code-btn"]');
+    const projectCodeButton = `[data-testid="project-code-${projectId}"]`;
+    await page.waitForSelector(projectCodeButton, { timeout: 10_000 });
+    if (screenshotDir && index === 1) await page.screenshot({ path: path.join(screenshotDir, "01-project-code-button.png") });
+    await page.click(projectCodeButton);
     const panel = '[data-testid="project-code-panel"]';
     await page.waitForSelector(panel, { timeout: 10_000 });
+    await page.waitForSelector('[data-testid="code-mode-active"]', { timeout: 10_000 });
+    assert.equal(await page.$eval('[data-testid="code-mode-active"]', (node) => node.textContent?.trim()), "Code", "the source workspace should clearly identify Code mode");
+    assert.ok(await page.$('[data-testid="code-switch-design"]'), "Code mode should expose a clear Design switch");
+    if (screenshotDir && index === 1) await page.screenshot({ path: path.join(screenshotDir, "02-full-project-code-mode.png") });
     const explorerState = await page.evaluate(() => ({
       folders: [...document.querySelectorAll('[data-testid="code-folder"]')].map((node) => node.getAttribute("data-folder-path")),
       files: [...document.querySelectorAll('[data-testid="code-file"]')].map((node) => node.getAttribute("data-file-path")),
@@ -183,7 +190,10 @@ async function runViewport(width, height, index) {
       const r = node.getBoundingClientRect();
       return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
     });
-    assert.ok(bounds.left >= 0 && bounds.right <= width && bounds.top >= 0 && bounds.bottom <= height, `${width}x${height}: code panel must fit the viewport: ${JSON.stringify(bounds)}`);
+    // Keep the global app chrome visible; Code must fill the complete project work area beneath it.
+    assert.ok(Math.abs(bounds.left) <= 1 && Math.abs(bounds.right - width) <= 1, `${width}x${height}: Code mode must span the full project work-area width: ${JSON.stringify(bounds)}`);
+    assert.ok(bounds.top >= 40 && bounds.top <= 56 && bounds.bottom >= height - 32 && bounds.bottom <= height, `${width}x${height}: Code mode must fill the project work area between the persistent app bars: ${JSON.stringify(bounds)}`);
+    assert.ok(bounds.height >= height - 80, `${width}x${height}: Code mode must replace the entire project workspace: ${JSON.stringify(bounds)}`);
 
     const componentA = await selectSectionSource(page, panel);
     assert.ok(componentA, "the first generated section component should be available in the file list");
@@ -202,6 +212,7 @@ async function runViewport(width, height, index) {
     await page.waitForSelector('[data-testid="code-sync-to-canvas"]', { timeout: 10_000 });
     await page.click('[data-testid="code-sync-to-canvas"]');
     await page.waitForFunction(() => /updated in Design/.test(document.querySelector('[data-testid="code-sync-status"]')?.textContent ?? ""), { timeout: 10_000 });
+    if (screenshotDir && index === 1) await page.screenshot({ path: path.join(screenshotDir, "03-code-edits-synced.png") });
 
     await page.select('[data-testid="code-project-select"]', projectId);
     await page.waitForFunction((id) => document.querySelector('[data-testid="code-project-select"]')?.value === id, { timeout: 10_000 }, projectId);
@@ -215,7 +226,7 @@ async function runViewport(width, height, index) {
     await page.click(".cm-content");
     await page.keyboard.type("export default function CustomFeature() { return <div>custom code</div>; }");
     await page.waitForFunction(() => document.querySelector(".cm-content")?.innerText.includes("custom code"), { timeout: 10_000 });
-    await page.click('[aria-label="Close code"]');
+    await page.click('[data-testid="code-switch-design"]');
     await page.waitForSelector(panel, { hidden: true, timeout: 10_000 });
     await page.click('[data-testid="code-btn"]');
     await page.waitForSelector(panel, { timeout: 10_000 });
@@ -261,6 +272,7 @@ async function runViewport(width, height, index) {
       return text.includes("A from Code") && text.includes("B from Code");
     }, { timeout: 20_000 });
     await assertSavedSession(page, serverSession, projectId, otherProjectId);
+    if (screenshotDir && index === 1) await page.screenshot({ path: path.join(screenshotDir, "04-design-after-code-edit.png") });
     console.log(`PASS project isolation/switching, Code→Design, Undo/Redo, server save and reopen at ${width}×${height} (${componentA} ↔ ${componentB})`);
   } catch (error) {
     const diagnostics = await page.evaluate(() => ({
