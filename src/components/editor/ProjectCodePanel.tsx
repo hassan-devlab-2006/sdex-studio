@@ -106,6 +106,7 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
   const [syncStatus, setSyncStatus] = useState<{ kind: "success" | "error" | "note"; message: string } | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const typeahead = useRef({ text: "", timer: 0 });
+  const autoSyncAttempts = useRef(new Map<string, string>());
   const project = projects.find((entry) => entry.id === projectId) ?? projects[0];
   const generatedFiles = useMemo(() => project ? getExportFiles(project) : [], [project]);
   const projectOverrides = project?.codeFiles ?? {};
@@ -162,10 +163,10 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
     const result = syncCodeEditsToCanvasByFile(project, projectOverrides);
     if (!result.syncedPaths.length) {
       const details = result.retainedPaths.length
-        ? ` ${result.retainedPaths.length} file${result.retainedPaths.length === 1 ? " remains" : "s remain"} saved with this project and included in its ZIP.`
+        ? ` ${result.retainedPaths.length} file${result.retainedPaths.length === 1 ? " remains" : "s remain"} saved in Code with this project and included in its ZIP.`
         : "";
       const reason = result.retainedPaths[0] ? result.reasons[result.retainedPaths[0]] : "";
-      setSyncStatus({ kind: "note", message: `No supported visual changes were applied.${details}${reason ? ` ${reason}` : ""}` });
+      setSyncStatus({ kind: "note", message: `No supported visual changes were applied.${details} These edits are not shown in Design.${reason ? ` ${reason}` : ""}` });
       if (reportOnCanvas && result.retainedPaths.length) onNotice?.("Some edits remain in Code and the project ZIP; they are not shown in Design.");
       return true;
     }
@@ -179,11 +180,27 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
     }
 
     const retained = result.retainedPaths.length;
-    const retainedMessage = retained ? ` ${retained} other file${retained === 1 ? " remains" : "s remain"} saved with this project and included in its ZIP.` : "";
+    const retainedMessage = retained ? ` ${retained} other file${retained === 1 ? " remains" : "s remain"} saved in Code with this project and included in its ZIP; its changes are not shown in Design.` : "";
     setSyncStatus({ kind: retained ? "note" : "success", message: `${result.changedNodes} block${result.changedNodes === 1 ? "" : "s"} updated in Design. Save and Undo work as usual.${retainedMessage}` });
     if (reportOnCanvas && retained) onNotice?.(`${result.changedNodes} block${result.changedNodes === 1 ? "" : "s"} updated. Other edits remain in Code and are not shown in Design.`);
     return true;
   }
+
+  useEffect(() => {
+    if (!ready || !project || !modifiedPaths.size) return;
+    const prefix = `${project.id}\0`;
+    for (const key of autoSyncAttempts.current.keys()) {
+      if (key.startsWith(prefix) && !modifiedPaths.has(key.slice(prefix.length))) autoSyncAttempts.current.delete(key);
+    }
+    const pending = [...modifiedPaths].filter((path) => autoSyncAttempts.current.get(`${prefix}${path}`) !== projectOverrides[path]);
+    if (!pending.length) return;
+    const snapshot = pending.map((path) => [path, projectOverrides[path]] as const);
+    const timer = window.setTimeout(() => {
+      for (const [path, content] of snapshot) autoSyncAttempts.current.set(`${prefix}${path}`, content);
+      syncProjectChanges();
+    }, 450);
+    return () => window.clearTimeout(timer);
+  }, [ready, project?.id, projectOverrides, modifiedPaths.size]);
 
   function requestClose() {
     if (modifiedPaths.size && !syncProjectChanges(true)) return;
@@ -368,7 +385,7 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
           <span className="flex h-8 w-8 items-center justify-center rounded-[9px] border border-[#373442] bg-[#211b31] text-[#c4a5ff]"><FileCode2 size={17} /></span>
           <div className="min-w-0">
             <h2 className="text-[14px] font-semibold">Project source</h2>
-            <p className="text-[11.5px] text-[#858593]">Full project file tree and editable source. Supported code changes sync back to Design; other files stay saved with this project.</p>
+            <p className="text-[11.5px] text-[#858593]">Full project file tree and editable source. Supported visual edits sync to Design automatically; other code stays saved with this project.</p>
           </div>
           <label className="ml-auto flex items-center gap-2 text-[11.5px] text-[#858593]">
             <span>Project</span>

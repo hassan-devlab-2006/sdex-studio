@@ -3,7 +3,7 @@ import type { ForgeNode, ForgeProject } from "../ast/types";
 import { ELEMENTS } from "../ast/registry";
 import { safeImageSrc, safeStyleValue, sanitizeProject } from "../ast/validate";
 import { getExportFiles } from "./export-cache";
-import { sectionComponents } from "./react";
+import { projectRouteFiles, sectionComponents } from "./react";
 import { styleToClasses } from "../ast/style";
 
 export type CodeCanvasSyncResult =
@@ -21,7 +21,7 @@ export type CodeCanvasBatchSyncResult = {
 const TEXT_TYPES = new Set(["Text", "Heading", "Button", "Badge"]);
 const STATIC_TYPES = new Set([
   "Page", "Section", "Box", "Row", "Stack", "Grid", "Card",
-  "Text", "Heading", "Button", "Badge", "Image", "Divider",
+  "Text", "Heading", "Button", "Badge", "Image", "Divider", "Icon",
 ]);
 const INTERACTIVE_PROPS = new Set([
   "showIf", "searchKey", "toggle", "set", "cartAdd", "cartClear", "cartCount",
@@ -93,7 +93,7 @@ function equivalentTypeScript(left: string, right: string, path: string, compone
   return signature(left) === signature(right);
 }
 
-function inspectStaticTree(node: ForgeNode, ids: Set<string>): string | null {
+function inspectStaticTree(node: ForgeNode, ids: Set<string>, allowRouteProps = false): string | null {
   if (ids.has(node.id)) return "This project's blocks do not have unique IDs, so code edits cannot be mapped safely.";
   ids.add(node.id);
   if (!STATIC_TYPES.has(node.type)) return `Canvas sync is not available for ${node.type} blocks yet.`;
@@ -101,15 +101,23 @@ function inspectStaticTree(node: ForgeNode, ids: Set<string>): string | null {
   if (Object.keys(node.props).some((key) => INTERACTIVE_PROPS.has(key) && Boolean(node.props[key]))) {
     return "Canvas sync is currently limited to static projects without interactions, conditions, or cart/chat widgets.";
   }
-  if (node.props.view || node.props.go) return "Canvas sync is currently limited to single-view projects without route links.";
+  if (!allowRouteProps && (node.props.view || node.props.go)) return "Canvas sync is currently limited to single-view projects without route links.";
   if (TEXT_TYPES.has(node.type) && node.children.length) {
     return "Text blocks that also contain nested blocks cannot be synced from code yet.";
   }
   for (const child of node.children) {
-    const issue = inspectStaticTree(child, ids);
+    const issue = inspectStaticTree(child, ids, allowRouteProps);
     if (issue) return issue;
   }
   return null;
+}
+
+function projectForRoute(project: ForgeProject, view: string): ForgeProject {
+  const visible = (node: ForgeNode): ForgeNode | null => {
+    if (node.props.view && !node.props.view.split("|").includes(view)) return null;
+    return { ...node, children: node.children.map(visible).filter((child): child is ForgeNode => child !== null) };
+  };
+  return { ...project, ast: visible(project.ast)! };
 }
 
 function tagFor(node: ForgeNode): string {
@@ -156,6 +164,16 @@ function tagNameOf(node: JsxNode): string {
 function directJsxChildren(node: JsxNode): JsxNode[] {
   if (ts.isJsxSelfClosingElement(node)) return [];
   return node.children.filter(isJsxNode);
+}
+
+function unwrapRouteLink(node: JsxNode, source: ts.SourceFile): JsxNode | null {
+  if (tagNameOf(node) !== "Link") return node;
+  if (!ts.isJsxElement(node)) return null;
+  const children = directJsxChildren(node);
+  const hasUnexpectedContent = node.children.some((child) =>
+    !isJsxNode(child) && !(ts.isJsxText(child) && child.getFullText(source).trim() === ""),
+  );
+  return children.length === 1 && !hasUnexpectedContent ? children[0]! : null;
 }
 
 function literalText(node: ts.JsxElement, source: ts.SourceFile): string | null {
@@ -466,12 +484,14 @@ function collectVisualEdits(
   propEdits: PropEdit,
   styleEdits: StyleEdit,
   structureEdits: StructureEdit,
+  allowRouteLinks = false,
 ): string | null {
   const identity = forgeIdentity(jsxNode, source);
   if (!identity.ok || identity.id !== visualNode.id) {
     return `The element “${visualNode.name}” is missing its original stable data-forge-id or its identity changed; this edit cannot be mapped safely.`;
   }
   const name = tagNameOf(jsxNode);
+  if (visualNode.type === "Icon") return name === "svg" ? null : `The icon “${visualNode.name}” must remain an unchanged generated SVG.`;
   const expected = tagFor(visualNode);
   const tagMatches = visualNode.type === "Heading"
     ? /^h[1-6]$/.test(name)
@@ -490,7 +510,12 @@ function collectVisualEdits(
     return null;
   }
 
-  const jsxChildren = directJsxChildren(jsxNode);
+  const jsxChildren: JsxNode[] = [];
+  for (const child of directJsxChildren(jsxNode)) {
+    const visualChild = allowRouteLinks ? unwrapRouteLink(child, source) : child;
+    if (!visualChild) return `A route Link inside “${visualNode.name}” must keep one static visual child; unsupported link markup stays code-only.`;
+    jsxChildren.push(visualChild);
+  }
   if (ts.isJsxElement(jsxNode) && jsxNode.children.some((child) =>
     !isJsxNode(child) && !(ts.isJsxText(child) && child.getFullText(source).trim() === ""),
   )) return `Dynamic expressions or raw mixed content inside “${visualNode.name}” stay code-only.`;
@@ -513,7 +538,7 @@ function collectVisualEdits(
     if (!oldChild) return `The id “${childIdentity.id}” is not an existing direct child of “${visualNode.name}”; moves and unknown identities are rejected.`;
     if (matched.has(childIdentity.id)) return `The id “${childIdentity.id}” appears more than once inside “${visualNode.name}”.`;
     matched.add(childIdentity.id);
-    const issue = collectVisualEdits(oldChild, childJsx, source, textEdits, propEdits, styleEdits, structureEdits);
+    const issue = collectVisualEdits(oldChild, childJsx, source, textEdits, propEdits, styleEdits, structureEdits, allowRouteLinks);
     if (issue) return issue;
     nextChildren.push(oldChild);
   }
@@ -527,6 +552,40 @@ function collectVisualEdits(
   }
   if (stable(nextChildren.map((child) => child.id)) !== stable(visualNode.children.map((child) => child.id))) {
     structureEdits.set(visualNode.id, nextChildren);
+  }
+  return null;
+}
+
+function collectRouteVisualEdits(
+  routeAst: ForgeNode,
+  jsxRoot: JsxNode,
+  source: ts.SourceFile,
+  textEdits: TextEdit,
+  propEdits: PropEdit,
+  styleEdits: StyleEdit,
+  structureEdits: StructureEdit,
+): string | null {
+  if (!ts.isJsxElement(jsxRoot) || tagNameOf(jsxRoot) !== "main") {
+    return "The generated route must retain its single <main> root; changes to the page shell stay code-only.";
+  }
+  const jsxChildren: JsxNode[] = [];
+  for (const child of directJsxChildren(jsxRoot)) {
+    const visualChild = unwrapRouteLink(child, source);
+    if (!visualChild) return "A generated route Link must retain one static visual child; unsupported route markup stays code-only.";
+    jsxChildren.push(visualChild);
+  }
+  if (jsxChildren.length !== routeAst.children.length) {
+    return "Adding, removing, or moving route-root blocks stays code-only so other pages are not changed accidentally.";
+  }
+  for (let index = 0; index < routeAst.children.length; index++) {
+    const visualChild = routeAst.children[index]!;
+    const jsxChild = jsxChildren[index]!;
+    const identity = forgeIdentity(jsxChild, source);
+    if (!identity.ok || identity.id !== visualChild.id) {
+      return "Adding, removing, or moving route-root blocks stays code-only so other pages are not changed accidentally.";
+    }
+    const issue = collectVisualEdits(visualChild, jsxChild, source, textEdits, propEdits, styleEdits, structureEdits, true);
+    if (issue) return issue;
   }
   return null;
 }
@@ -562,7 +621,7 @@ function findNode(node: ForgeNode, id: string): ForgeNode | undefined {
 
 /**
  * Apply reversible literal text, image/heading properties, and generated style-class edits from
- * static section components to matching canvas blocks, and sync safely identified child structure.
+ * static section components or multi-route pages to matching canvas blocks, and sync safely identified child structure.
  * Regenerated source is conservatively compared with each edit, preserving tokens, comments and
  * meaningful JSX text while allowing harmless formatting. Anything outside this subset remains an
  * opaque code override and is never discarded or partially applied.
@@ -595,12 +654,15 @@ export function syncCodeEditsToCanvas(
 
   const sections = sectionComponents(project);
   const sectionByPath = new Map(sections.map((section) => [`components/${section.name}.tsx`, section]));
+  const routeByPath = new Map(projectRouteFiles(project).map((route) => [route.path, route.view]));
+  const routeTrees = new Map<string, ForgeNode>();
   for (const path of changedPaths) {
     const section = sectionByPath.get(path);
-    if (!section) {
-      return fail("Only supported visual edits in existing section component files can sync to Design. Other files and unsupported code stay code-only.");
-    }
-    const issue = inspectStaticTree(section.node, new Set());
+    const routeView = routeByPath.get(path);
+    if (!section && !routeView) return fail("Only supported visual edits in generated section or route files can sync to Design. Other files stay saved as code.");
+    const routeTree = routeView ? projectForRoute(project, routeView).ast : null;
+    if (routeTree) routeTrees.set(path, routeTree);
+    const issue = inspectStaticTree(section?.node ?? routeTree!, new Set(), Boolean(routeView));
     if (issue) return fail(issue);
   }
 
@@ -609,15 +671,28 @@ export function syncCodeEditsToCanvas(
   const styleEdits: StyleEdit = new Map();
   const structureEdits: StructureEdit = new Map();
   for (const path of changedPaths) {
-    const section = sectionByPath.get(path)!;
+    const section = sectionByPath.get(path);
     const content = projectOverrides[path];
     if (typeof content !== "string") return fail(`The edited file ${path} is unavailable.`);
     const source = ts.createSourceFile(path, content, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
     const syntaxDiagnostics = (source as ts.SourceFile & { parseDiagnostics: readonly ts.Diagnostic[] }).parseDiagnostics;
     if (syntaxDiagnostics.length) return fail(`Could not parse ${path}. Fix its syntax before syncing.`);
-    const root = jsxRootFor(source, section.name);
-    if (!root) return fail(`Could not identify the generated visual component in ${path}; custom component logic stays code-only.`);
-    const treeIssue = collectVisualEdits(section.node, root, source, textEdits, propEdits, styleEdits, structureEdits);
+    let treeIssue: string | null;
+    if (section) {
+      const root = jsxRootFor(source, section.name);
+      if (!root) return fail(`Could not identify the generated visual component in ${path}; custom component logic stays code-only.`);
+      treeIssue = collectVisualEdits(section.node, root, source, textEdits, propEdits, styleEdits, structureEdits);
+    } else {
+      const root = jsxRootFor(source, "Page");
+      if (!root) return fail(`Could not identify the generated route in ${path}; custom route logic stays code-only.`);
+      const routeTree = routeTrees.get(path);
+      if (!routeTree) return fail(`Could not match ${path} to a generated project route.`);
+      const previousStructure = new Map([...structureEdits].map(([id, children]) => [id, children.map((child) => child.id)]));
+      treeIssue = collectRouteVisualEdits(routeTree, root, source, textEdits, propEdits, styleEdits, structureEdits);
+      if (!treeIssue && [...structureEdits].some(([id, children]) => stable(previousStructure.get(id) ?? null) !== stable(children.map((child) => child.id)))) {
+        treeIssue = "Adding, removing, or moving blocks inside a generated route stays code-only so shared and hidden pages are preserved.";
+      }
+    }
     if (treeIssue) return fail(treeIssue);
   }
 
@@ -635,7 +710,8 @@ export function syncCodeEditsToCanvas(
   const nextProject = { ...project, ast: nextAst };
   const regenerated = new Map(getExportFiles(nextProject).map((file) => [file.path, file.content]));
   for (const path of changedPaths) {
-    if (!equivalentTypeScript(regenerated.get(path) ?? "", projectOverrides[path]!, path, sectionByPath.get(path)!.name)) {
+    const componentName = sectionByPath.get(path)?.name ?? (routeByPath.has(path) ? "Page" : null);
+    if (!componentName || !equivalentTypeScript(regenerated.get(path) ?? "", projectOverrides[path]!, path, componentName)) {
       return fail(`The edited file ${path} contains changes beyond the supported visual edits. Keep it as code or restore the generated structure before syncing.`);
     }
   }
@@ -655,16 +731,19 @@ export function syncCodeEditsToCanvasByFile(
   const syncedPaths: string[] = [];
   const retainedPaths: string[] = [];
   const reasons: Record<string, string> = {};
-  const sectionPaths = new Set(sectionComponents(project).map((section) => `components/${section.name}.tsx`));
+  const syncablePaths = new Set([
+    ...sectionComponents(project).map((section) => `components/${section.name}.tsx`),
+    ...projectRouteFiles(project).map((route) => route.path),
+  ]);
   const generatedByPath = new Map(getExportFiles(project).map((file) => [file.path, file]));
   const changedPaths = Object.entries(projectOverrides)
     .filter(([path, content]) => generatedByPath.get(path)?.content !== content)
     .map(([path]) => path);
 
   for (const path of changedPaths) {
-    if (!sectionPaths.has(path)) {
+    if (!syncablePaths.has(path)) {
       retainedPaths.push(path);
-      reasons[path] = "This file is preserved as editable project code; only visual section files can sync to Design.";
+      reasons[path] = "This file is preserved as editable project code; only generated visual section and route files can sync to Design.";
       continue;
     }
     const content = projectOverrides[path];

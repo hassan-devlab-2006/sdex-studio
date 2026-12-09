@@ -323,6 +323,20 @@ export function sectionComponents(project: ForgeProject): { name: string; node: 
   });
 }
 
+export function projectRouteFiles(project: ForgeProject): { view: string; path: string }[] {
+  const viewSet = new Set<string>();
+  (function walk(node: ForgeNode) {
+    if (node.props.view) node.props.view.split("|").forEach((view) => /^[a-z0-9-]+$/.test(view) && viewSet.add(view));
+    node.children.forEach(walk);
+  })(project.ast);
+  if (viewSet.size < 2) return [];
+  const first = project.ast.props.view0 && viewSet.has(project.ast.props.view0) ? project.ast.props.view0 : Array.from(viewSet)[0]!;
+  return [first, ...Array.from(viewSet).filter((view) => view !== first)].map((view, index) => ({
+    view,
+    path: index === 0 ? "app/page.tsx" : `app/${view}/page.tsx`,
+  }));
+}
+
 const MASCOT_WRAPPER = `"use client";
 import dynamic from "next/dynamic";
 import type { ComponentProps } from "react";
@@ -362,20 +376,19 @@ function generateCore(input: ForgeProject): GeneratedFile[] {
   const pageClass = safeClass(styleToClasses(project.ast.style));
   const files: GeneratedFile[] = [];
   INTERACTIVE = hasInteraction(project.ast);
-  const viewSet = new Set<string>();
-  (function walk(n: ForgeNode) { if (n.props.view) n.props.view.split("|").forEach((v) => /^[a-z0-9-]+$/.test(v) && viewSet.add(v)); n.children.forEach(walk); })(project.ast);
-  const first = project.ast.props.view0 && viewSet.has(project.ast.props.view0) ? project.ast.props.view0 : Array.from(viewSet)[0];
-  const multi = viewSet.size >= 2;
-  const views = multi ? [first, ...Array.from(viewSet).filter((v) => v !== first)] : [];
+  const routes = projectRouteFiles(project);
+  const multi = routes.length > 0;
+  const views = routes.map((route) => route.view);
 
   if (multi) {
-    for (const v of views) {
+    for (const route of routes) {
+      const v = route.view;
       ROUTE = { view: v, views, links: false };
       const body = project.ast.children.map((c) => emit(c, 3)).filter(Boolean).join("\n");
       const usesLink = ROUTE.links;
       ROUTE = null;
       files.push({
-        path: v === first ? "app/page.tsx" : `app/${v}/page.tsx`,
+        path: route.path,
         language: "tsx",
         content: [
           INTERACTIVE ? '"use client";\nimport { useRt, money } from "@/lib/rt";' : "",

@@ -112,6 +112,16 @@ async function canvasText(page) {
   return page.evaluate(() => [...document.querySelectorAll(".forge-canvas-root")].map((root) => root.innerText).join("\n"));
 }
 
+async function waitForAutoSync(page, expectedText) {
+  await page.waitForFunction((expected) => {
+    const status = document.querySelector('[data-testid="code-sync-status"]')?.textContent ?? "";
+    const canvas = [...document.querySelectorAll(".forge-canvas-root")].map((root) => root.innerText).join("\n");
+    return /updated in Design/.test(status)
+      && canvas.includes(expected)
+      && !document.querySelector('[data-testid="code-sync-to-canvas"]');
+  }, { timeout: 15_000 }, expectedText);
+}
+
 async function runViewport(width, height, index) {
   const token = `v${index}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
   const browserSession = `e2e_${token}`;
@@ -199,8 +209,9 @@ async function runViewport(width, height, index) {
     assert.ok(componentA, "the first generated section component should be available in the file list");
     await page.waitForFunction(() => document.querySelector(".cm-content")?.innerText.includes("E2E Start"), { timeout: 10_000 });
     await replaceLiteral(page, "E2E Start", "A from Code");
+    await waitForAutoSync(page, "A from Code");
 
-    // Switching projects commits the first project's pending edit before loading the next project's source.
+    // The first project's visual edit should already be in Design before switching projects.
     await page.select('[data-testid="code-project-select"]', otherProjectId);
     await page.waitForFunction((id) => document.querySelector('[data-testid="code-project-select"]')?.value === id, { timeout: 10_000 }, otherProjectId);
     const componentB = await selectSectionSource(page, panel);
@@ -209,9 +220,8 @@ async function runViewport(width, height, index) {
     assert.ok(!(await page.$('[data-testid="code-sync-to-canvas"]')), "Project A's override must not leak into Project B");
 
     await replaceLiteral(page, "B original", "B from Code");
-    await page.waitForSelector('[data-testid="code-sync-to-canvas"]', { timeout: 10_000 });
-    await page.click('[data-testid="code-sync-to-canvas"]');
-    await page.waitForFunction(() => /updated in Design/.test(document.querySelector('[data-testid="code-sync-status"]')?.textContent ?? ""), { timeout: 10_000 });
+    await waitForAutoSync(page, "B from Code");
+    assert.ok(!(await page.$('[data-testid="code-sync-to-canvas"]')), "an automatically synced visual edit should no longer need the manual sync control");
     if (screenshotDir && index === 1) await page.screenshot({ path: path.join(screenshotDir, "03-code-edits-synced.png") });
 
     await page.select('[data-testid="code-project-select"]', projectId);

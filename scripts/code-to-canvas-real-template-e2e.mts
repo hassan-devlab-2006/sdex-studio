@@ -177,7 +177,10 @@ try {
   const currentBody = await page.$eval(".cm-content", (node) => node.innerText);
   assert.ok(currentBody.includes("Avg. order") && currentBody.includes("Revenue"), "the actual dashboard component should show its existing KPI source");
   await replaceEditor(page, editedBodySource);
-  await page.click('[data-testid="code-sync-to-canvas"]');
+  await page.waitForFunction(() => {
+    const status = document.querySelector('[data-testid="code-sync-status"]')?.textContent ?? "";
+    return /updated in Design/.test(status) && !document.querySelector('[data-testid="code-sync-to-canvas"]');
+  }, { timeout: 15_000 });
   await page.waitForSelector('[data-testid="code-sync-status"]', { timeout: 10_000 });
   const syncStatus = await page.$eval('[data-testid="code-sync-status"]', (node) => node.textContent ?? "");
   assert.match(syncStatus, /updated in Design/, `real template edits should sync; status: ${syncStatus}`);
@@ -199,6 +202,10 @@ try {
   await page.waitForFunction(() => (document.querySelector(".cm-content")?.innerText.length ?? 0) > 20, { timeout: 10_000 });
   const pageSource = await page.$eval(".cm-content", (node) => node.textContent ?? node.innerText);
   await replaceEditor(page, `${pageSource}\n// SERVER_PERSISTED_EXISTING_FILE\n`, "SERVER_PERSISTED_EXISTING_FILE");
+  await page.waitForFunction(() => {
+    const status = document.querySelector('[data-testid="code-sync-status"]')?.textContent ?? "";
+    return /saved in Code/.test(status) && /not shown in Design/.test(status);
+  }, { timeout: 15_000 });
   await page.evaluate(() => { window.prompt = () => "components/ServerOnly.tsx"; });
   await page.click('[data-testid="code-add-file"]');
   await page.waitForSelector('[data-testid="code-file"][data-file-path="components/ServerOnly.tsx"]', { timeout: 10_000 });

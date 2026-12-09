@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { syncCodeEditsToCanvas, syncCodeEditsToCanvasByFile } from "../src/lib/codegen/code-to-canvas";
 import { getExportFiles } from "../src/lib/codegen/export-cache";
+import { projectRouteFiles } from "../src/lib/codegen/react";
+import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
 import type { ForgeProject } from "../src/lib/ast/types";
 
 const project: ForgeProject = {
@@ -223,4 +225,74 @@ assert.equal(formattedAdditionResult.ok, true, formattedAdditionResult.ok ? "" :
 const formatted = original.replace(/\n/g, "\r\n");
 const formattingResult = syncCodeEditsToCanvas(project, { [path]: formatted });
 assert.equal(formattingResult.ok, false);
-console.log("PASS conservative JSX structural sync");
+
+// The actual Stripe template emits six route files with visual nodes directly inside each Page.
+const stripeAst = await buildCatalogTemplate("brand_stripe");
+assert.ok(stripeAst, "the built-in Stripe template should be available");
+const stripeProject: ForgeProject = { id: "stripe-route-sync", name: "Stripe", ast: stripeAst };
+const stripeRoutes = projectRouteFiles(stripeProject);
+assert.deepEqual(stripeRoutes.map((route) => route.path), [
+  "app/page.tsx", "app/products/page.tsx", "app/pricing/page.tsx", "app/cards/page.tsx", "app/security/page.tsx", "app/company/page.tsx",
+]);
+const stripeOriginalFiles = getExportFiles(stripeProject);
+const stripeHome = stripeOriginalFiles.find((file) => file.path === "app/page.tsx")!;
+const homeView = stripeRoutes.find((route) => route.path === "app/page.tsx")!.view;
+function findVisibleText(node: ForgeProject["ast"], view: string, text: string): ForgeProject["ast"] | null {
+  if (node.props.view && !node.props.view.split("|").includes(view)) return null;
+  if (node.type === "Text" && node.props.text === text) return node;
+  for (const child of node.children) {
+    const found = findVisibleText(child, view, text);
+    if (found) return found;
+  }
+  return null;
+}
+function findStripeNode(node: ForgeProject["ast"], id: string): ForgeProject["ast"] | null {
+  if (node.id === id) return node;
+  for (const child of node.children) {
+    const found = findStripeNode(child, id);
+    if (found) return found;
+  }
+  return null;
+}
+const stripeTitle = findVisibleText(stripeProject.ast, homeView, "Financial infrastructure to grow your revenue");
+assert.ok(stripeTitle, "the Stripe homepage's generated hero heading should be present on its home route");
+assert.ok(stripeHome.content.includes(`data-forge-id=\"${stripeTitle.id}\"`));
+const oldTitleMarkup = `>${stripeTitle.props.text}</p>`;
+const newTitle = "Financial infrastructure for teams everywhere";
+const titleStart = stripeHome.content.indexOf(oldTitleMarkup, stripeHome.content.indexOf(`data-forge-id=\"${stripeTitle.id}\"`));
+assert.ok(titleStart >= 0, "the Stripe title should be a literal JSX text node in app/page.tsx");
+const editedStripeHome = stripeHome.content.slice(0, titleStart)
+  + `>${newTitle}</p>`
+  + stripeHome.content.slice(titleStart + oldTitleMarkup.length);
+const userOwnedFile = "E2E_USER_FILE_MUST_REMAIN=preserved\n";
+const stripeBatch = syncCodeEditsToCanvasByFile(stripeProject, {
+  "app/page.tsx": editedStripeHome,
+  ".env.local": userOwnedFile,
+});
+assert.deepEqual(stripeBatch.syncedPaths, ["app/page.tsx"], "a changed route page should sync independently");
+assert.deepEqual(stripeBatch.retainedPaths, [".env.local"], "user-owned files should stay saved and must not block supported route edits");
+assert.equal(findStripeNode(stripeBatch.project.ast, stripeTitle.id)?.props.text, newTitle, "the edited Stripe title should be reflected in the Design AST");
+assert.equal(stripeBatch.changedNodes, 1);
+const stripeUpdatedFiles = new Map(getExportFiles(stripeBatch.project).map((file) => [file.path, file.content]));
+assert.equal(stripeUpdatedFiles.get("app/page.tsx"), editedStripeHome, "the regenerated home route should match the supported Code edit");
+for (const route of stripeRoutes.filter((entry) => entry.path !== "app/page.tsx")) {
+  assert.equal(stripeUpdatedFiles.get(route.path), stripeOriginalFiles.find((file) => file.path === route.path)?.content, `${route.path} should remain unchanged`);
+}
+const originalLinks = [...stripeHome.content.matchAll(/<Link href=\"([^\"]+)\"/g)].map((match) => match[1]);
+const updatedLinks = [...(stripeUpdatedFiles.get("app/page.tsx") ?? "").matchAll(/<Link href=\"([^\"]+)\"/g)].map((match) => match[1]);
+assert.deepEqual(updatedLinks, originalLinks, "internal navigation links should remain unchanged after a title edit");
+assert.equal(userOwnedFile, "E2E_USER_FILE_MUST_REMAIN=preserved\n", "the caller's user-owned file content remains intact");
+
+// Unsupported source-only additions keep the full route override and apply no partial AST edit.
+const unsupportedStripeHome = editedStripeHome.replace("export default function Page()", "// user-owned route note\nexport default function Page()");
+const unsupportedStripeBatch = syncCodeEditsToCanvasByFile(stripeProject, {
+  "app/page.tsx": unsupportedStripeHome,
+  ".env.local": userOwnedFile,
+});
+assert.strictEqual(unsupportedStripeBatch.project, stripeProject, "unsupported route code must not partially mutate Design");
+assert.deepEqual(unsupportedStripeBatch.syncedPaths, []);
+assert.deepEqual(unsupportedStripeBatch.retainedPaths, ["app/page.tsx", ".env.local"]);
+assert.match(unsupportedStripeBatch.reasons["app/page.tsx"] ?? "", /left in place/);
+assert.ok(unsupportedStripeHome.includes("user-owned route note") && userOwnedFile.includes("MUST_REMAIN"), "complete unsupported source and user files remain available to the caller");
+
+console.log("PASS conservative JSX structural sync and real Stripe multi-route Code→Design sync");
