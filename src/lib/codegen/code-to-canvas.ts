@@ -15,6 +15,7 @@ export type CodeCanvasBatchSyncResult = {
   changedNodes: number;
   syncedPaths: string[];
   retainedPaths: string[];
+  preservedPaths: string[];
   reasons: Record<string, string>;
 };
 
@@ -54,14 +55,6 @@ function equivalentTypeScript(left: string, right: string, path: string, compone
       for (let current: ts.Node | undefined = node; current; current = current.parent) if (current === root) return true;
       return false;
     };
-    const scanner = ts.createScanner(ts.ScriptTarget.Latest, false, ts.LanguageVariant.JSX, text);
-    const comments: string[] = [];
-    while (scanner.scan() !== ts.SyntaxKind.EndOfFileToken) {
-      const kind = scanner.getToken();
-      if (kind === ts.SyntaxKind.SingleLineCommentTrivia || kind === ts.SyntaxKind.MultiLineCommentTrivia || kind === ts.SyntaxKind.ShebangTrivia) {
-        comments.push(`${kind}:${JSON.stringify(scanner.getTokenText())}`);
-      }
-    }
     const visit = (node: ts.Node): string => {
       if (ts.isJsxText(node)) {
         // TypeScript's getText() removes leading whitespace even from meaningful
@@ -85,10 +78,12 @@ function equivalentTypeScript(left: string, right: string, path: string, compone
         return `${node.kind}:${JSON.stringify(node.getText(source))}`;
       }
       const children: string[] = [];
-      node.forEachChild((child) => { children.push(visit(child)); });
+      node.forEachChild((child) => { if (!isJsxComment(child, source)) children.push(visit(child)); });
       return `${node.kind}[${children.join("")}]`;
     };
-    return `${visit(source)}\0${comments.join("\0")}`;
+    // Compare parsed syntax, not trivia: user comments remain in the source override,
+    // while JSX text and the syntax tree (including ASI) stay exact.
+    return visit(source);
   };
   return signature(left) === signature(right);
 }
@@ -161,25 +156,29 @@ function tagNameOf(node: JsxNode): string {
   return ts.isJsxElement(node) ? node.openingElement.tagName.getText() : node.tagName.getText();
 }
 
-function directJsxChildren(node: JsxNode): JsxNode[] {
+function isJsxComment(node: ts.Node, source: ts.SourceFile): boolean {
+  return ts.isJsxExpression(node) && !node.expression && /^\{\s*\/\*[\s\S]*?\*\/\s*\}$/.test(node.getFullText(source));
+}
+function directJsxChildren(node: JsxNode, source?: ts.SourceFile): JsxNode[] {
   if (ts.isJsxSelfClosingElement(node)) return [];
-  return node.children.filter(isJsxNode);
+  return node.children.filter((child): child is JsxNode => isJsxNode(child) && !(source && isJsxComment(child, source)));
 }
 
 function unwrapRouteLink(node: JsxNode, source: ts.SourceFile): JsxNode | null {
   if (tagNameOf(node) !== "Link") return node;
   if (!ts.isJsxElement(node)) return null;
-  const children = directJsxChildren(node);
+  const children = directJsxChildren(node, source);
   const hasUnexpectedContent = node.children.some((child) =>
-    !isJsxNode(child) && !(ts.isJsxText(child) && child.getFullText(source).trim() === ""),
+    !isJsxNode(child) && !isJsxComment(child, source) && !(ts.isJsxText(child) && child.getFullText(source).trim() === ""),
   );
   return children.length === 1 && !hasUnexpectedContent ? children[0]! : null;
 }
 
 function literalText(node: ts.JsxElement, source: ts.SourceFile): string | null {
-  if (node.children.length === 0) return "";
-  if (node.children.length !== 1) return null;
-  const child = node.children[0]!;
+  const meaningful = node.children.filter((child) => !isJsxComment(child, source));
+  if (meaningful.length === 0) return "";
+  if (meaningful.length !== 1) return null;
+  const child = meaningful[0]!;
   if (ts.isJsxText(child)) return child.getFullText(source);
   if (ts.isJsxExpression(child) && child.expression && ts.isStringLiteralLike(child.expression)) return child.expression.text;
   return null;
@@ -511,13 +510,13 @@ function collectVisualEdits(
   }
 
   const jsxChildren: JsxNode[] = [];
-  for (const child of directJsxChildren(jsxNode)) {
+  for (const child of directJsxChildren(jsxNode, source)) {
     const visualChild = allowRouteLinks ? unwrapRouteLink(child, source) : child;
     if (!visualChild) return `A route Link inside “${visualNode.name}” must keep one static visual child; unsupported link markup stays code-only.`;
     jsxChildren.push(visualChild);
   }
   if (ts.isJsxElement(jsxNode) && jsxNode.children.some((child) =>
-    !isJsxNode(child) && !(ts.isJsxText(child) && child.getFullText(source).trim() === ""),
+    !isJsxNode(child) && !isJsxComment(child, source) && !(ts.isJsxText(child) && child.getFullText(source).trim() === ""),
   )) return `Dynamic expressions or raw mixed content inside “${visualNode.name}” stay code-only.`;
 
   const oldById = new Map(visualNode.children.map((child) => [child.id, child]));
@@ -622,8 +621,7 @@ function findNode(node: ForgeNode, id: string): ForgeNode | undefined {
 /**
  * Apply reversible literal text, image/heading properties, and generated style-class edits from
  * static section components or multi-route pages to matching canvas blocks, and sync safely identified child structure.
- * Regenerated source is conservatively compared with each edit, preserving tokens, comments and
- * meaningful JSX text while allowing harmless formatting. Anything outside this subset remains an
+ * Regenerated source is conservatively compared with each edit, preserving syntax and meaningful JSX text while ignoring comments. Anything outside this subset remains an
  * opaque code override and is never discarded or partially applied.
  */
 export function syncCodeEditsToCanvas(
@@ -730,6 +728,7 @@ export function syncCodeEditsToCanvasByFile(
   let changedNodes = 0;
   const syncedPaths: string[] = [];
   const retainedPaths: string[] = [];
+  const preservedPaths: string[] = [];
   const reasons: Record<string, string> = {};
   const syncablePaths = new Set([
     ...sectionComponents(project).map((section) => `components/${section.name}.tsx`),
@@ -763,7 +762,8 @@ export function syncCodeEditsToCanvasByFile(
     nextProject = result.project;
     changedNodes += result.changedNodes;
     syncedPaths.push(path);
+    preservedPaths.push(path);
   }
 
-  return { project: nextProject, changedNodes, syncedPaths, retainedPaths, reasons };
+  return { project: nextProject, changedNodes, syncedPaths, retainedPaths, preservedPaths, reasons };
 }

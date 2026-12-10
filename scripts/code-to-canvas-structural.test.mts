@@ -195,17 +195,17 @@ assert.equal(rejected.ok, false);
 // Source comments are user data and must not be discarded by a successful sync.
 const tsxComment = `// user note\n${added}`;
 const tsxCommentResult = syncCodeEditsToCanvas(project, { [path]: tsxComment });
-assert.equal(tsxCommentResult.ok, false);
+assert.equal(tsxCommentResult.ok, true);
 
 const jsxComment = added.replace("<p>Added copy</p>", "{/* user note */}<p>Added copy</p>");
 const jsxCommentResult = syncCodeEditsToCanvas(project, { [path]: jsxComment });
-assert.equal(jsxCommentResult.ok, false);
+assert.equal(jsxCommentResult.ok, true);
 
 // Comments after punctuation/return tokens are source data too, not formatting trivia.
 const trailingFunctionComment = added.replace("function Sync()", "function Sync() /* user note */");
-assert.equal(syncCodeEditsToCanvas(project, { [path]: trailingFunctionComment }).ok, false);
+assert.equal(syncCodeEditsToCanvas(project, { [path]: trailingFunctionComment }).ok, true);
 const trailingReturnComment = added.replace("return (", "return ( // user note\n");
-assert.equal(syncCodeEditsToCanvas(project, { [path]: trailingReturnComment }).ok, false);
+assert.equal(syncCodeEditsToCanvas(project, { [path]: trailingReturnComment }).ok, true);
 
 // A same-line space between JSX elements is content and must not be normalized away.
 const meaningfulJsxSpace = added.replace("<p>Added copy</p>", "<p>Added copy</p> <p>Second copy</p>");
@@ -284,7 +284,7 @@ assert.deepEqual(updatedLinks, originalLinks, "internal navigation links should 
 assert.equal(userOwnedFile, "E2E_USER_FILE_MUST_REMAIN=preserved\n", "the caller's user-owned file content remains intact");
 
 // Unsupported source-only additions keep the full route override and apply no partial AST edit.
-const unsupportedStripeHome = editedStripeHome.replace("export default function Page()", "// user-owned route note\nexport default function Page()");
+const unsupportedStripeHome = editedStripeHome.replace("export default function Page()", "// user-owned route note\nconst customRuntime = true;\nexport default function Page()");
 const unsupportedStripeBatch = syncCodeEditsToCanvasByFile(stripeProject, {
   "app/page.tsx": unsupportedStripeHome,
   ".env.local": userOwnedFile,

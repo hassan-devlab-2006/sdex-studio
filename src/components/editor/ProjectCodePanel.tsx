@@ -172,7 +172,7 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
     }
 
     const byPath = { ...projectOverrides };
-    for (const path of result.syncedPaths) delete byPath[path];
+    for (const path of result.syncedPaths) if (!result.preservedPaths.includes(path)) delete byPath[path];
     const updatedProject = { ...result.project, codeFiles: byPath };
     if (!onSyncProject(project.id, project, updatedProject, result.changedNodes)) {
       setSyncStatus({ kind: "error", message: "This project changed while the Code panel was open. Reopen the current project before syncing; its saved files were left untouched." });
@@ -180,9 +180,11 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
     }
 
     const retained = result.retainedPaths.length;
-    const retainedMessage = retained ? ` ${retained} other file${retained === 1 ? " remains" : "s remain"} saved in Code with this project and included in its ZIP; its changes are not shown in Design.` : "";
-    setSyncStatus({ kind: retained ? "note" : "success", message: `${result.changedNodes} block${result.changedNodes === 1 ? "" : "s"} updated in Design. Save and Undo work as usual.${retainedMessage}` });
-    if (reportOnCanvas && retained) onNotice?.(`${result.changedNodes} block${result.changedNodes === 1 ? "" : "s"} updated. Other edits remain in Code and are not shown in Design.`);
+    const preserved = result.preservedPaths.length;
+    const preservedMessage = preserved ? ` The complete source${preserved === 1 ? " file" : " files"} (including comments) remains saved with the project and in its ZIP.` : "";
+    const retainedMessage = retained ? ` ${retained} other file${retained === 1 ? " remains" : "s remain"} saved in Code with this project and included in its ZIP; those changes are not shown in Design.` : "";
+    setSyncStatus({ kind: retained ? "note" : "success", message: `${result.changedNodes} block${result.changedNodes === 1 ? "" : "s"} updated in Design. Save and Undo work as usual.${preservedMessage}${retainedMessage}` });
+    if (reportOnCanvas && (retained || preserved)) onNotice?.(`${result.changedNodes} block${result.changedNodes === 1 ? "" : "s"} updated. The complete source file remains saved in Code.${retained ? " Other file edits remain Code-only." : ""}`);
     return true;
   }
 

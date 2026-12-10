@@ -11,6 +11,7 @@ import { groupNodes, isGroupNode, ungroupNode } from "@/lib/ast/group";
 import { TEMPLATE_CATALOG } from "@/lib/ast/templates/catalog";
 import { loadTemplateBuild } from "@/lib/ast/templates/loaders";
 import { getExportFiles } from "@/lib/codegen/export-cache";
+import { rebaseDesignTextOverrides } from "@/lib/codegen/design-override-text";
 import { MAX_CODE_BYTES_PER_SESSION, sanitizeProjectCodeFiles, sanitizeProjectCodeIssues, type CodeFileIssue } from "@/lib/codegen/code-files";
 import { readCodeOverrides } from "@/lib/codegen/code-overrides";
 import { closeOpenProject, MAX_OPEN_PROJECTS, promoteOpenProject, restoreOpenProjects } from "@/lib/editor/openProjects";
@@ -579,10 +580,19 @@ export default function Editor() {
   function commit(next: ForgeProject[]) {
     setToastAction(null);
     const before = liveProjects.current;
-    liveProjects.current = next;
+    const conflicts = new Set<string>();
+    const merged = next.map((project) => {
+      const previous = before.find((entry) => entry.id === project.id);
+      if (!previous) return project;
+      const result = rebaseDesignTextOverrides(previous, project);
+      result.conflicts.forEach((path) => conflicts.add(path));
+      return result.project;
+    });
+    liveProjects.current = merged;
     setHistory((prev) => ({ past: [...prev.past.slice(-49), { projects: before, activeProjectId }], future: [] }));
-    setProjects(next);
+    setProjects(merged);
     markDirty();
+    if (conflicts.size) flash(`Some Design text changes could not be safely merged into Code: ${[...conflicts].join(", ")}. The existing code was kept.`);
   }
 
   useEffect(() => {

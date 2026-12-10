@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import { mergeDesignChildOrder, mergeDesignText, rebaseDesignTextOverrides } from "../src/lib/codegen/design-override-text";
+import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
+import { getExportFiles } from "../src/lib/codegen/export-cache";
+import { updateNode } from "../src/lib/ast/ops";
+import type { ForgeNode, ForgeProject } from "../src/lib/ast/types";
+
+const initial = `// user comment\nconst Page = () => (<main><p data-forge-id="a">Old text</p><p data-forge-id="b">Old text</p></main>);\n`;
+assert.equal(mergeDesignText(initial,"a","Old text","New text"),initial.replace('>Old text</p>','>New text</p>'));
+assert.equal(mergeDesignText(initial,"a","stale","New"),null);
+assert.equal(mergeDesignText(initial,"missing","Old text","New"),null);
+assert.equal(mergeDesignText('const p = <><p data-forge-id="x">same</p><i data-forge-id="x">same</i></>',"x","same","new"),null);
+assert.equal(mergeDesignText('const p = <p data-forge-id="x">Old</p>',"x","Old","New {copy}"),'const p = <p data-forge-id="x">{"New {copy}"}</p>');
+assert.equal(mergeDesignText('const p = <p data-forge-id="x">{"Old {copy}"}</p>',"x","Old {copy}","New title"),'const p = <p data-forge-id="x">New title</p>');
+assert.equal(mergeDesignText('const p = <p data-forge-id="x">{compute()}</p>',"x","Old","new"),null);
+assert.equal(mergeDesignText('const p = <p data-forge-id="x">Old{/* keep */}</p>',"x","Old","new"),null);
+const orderSource=`// keep user comment\nconst p=<div data-forge-id="parent">\n  <Link><p data-forge-id="a">A</p></Link>\n  <Link><p data-forge-id="b">B</p></Link>\n</div>;`;
+const reorderedSource=mergeDesignChildOrder(orderSource,"parent",["a","b"],["b","a"]);
+assert.ok(reorderedSource);
+assert.ok(reorderedSource.startsWith("// keep user comment\n"));
+assert.ok(reorderedSource.indexOf('data-forge-id="b"')<reorderedSource.indexOf('data-forge-id="a"'));
+assert.equal(mergeDesignChildOrder(orderSource,"parent",["b","a"],["a","b"]),null,"stale source order is not rewritten");
+
+const ast=await buildCatalogTemplate("brand_stripe"); assert.ok(ast);
+function find(n:ForgeNode):ForgeNode|undefined { if(n.props.text==='Financial infrastructure to grow your revenue')return n; for(const c of n.children){const hit=find(c);if(hit)return hit;} }
+const target=find(ast); assert.ok(target);
+function findActions(node:ForgeNode):ForgeNode|undefined { if(node.children.some(c=>c.props.text==='Start now')&&node.children.some(c=>c.props.text==='Pricing'))return node; for(const c of node.children){const hit=findActions(c);if(hit)return hit;} }
+const actions=findActions(ast);assert.ok(actions);
+const base:ForgeProject={id:'stripe',name:'Stripe',ast};
+const route=getExportFiles(base).find(f=>f.path==='app/page.tsx')!.content;
+const source='// private user comment unchanged\n'+route;
+const before={...base,codeFiles:{'app/page.tsx':source,'.env.local':'TOKEN=example\n','notes/custom.tsx':'export const keep = true;\n'}};
+const after={...before,ast:updateNode(ast,target.id,n=>({...n,props:{...n.props,text:'A different title'}}))};
+const merged=rebaseDesignTextOverrides(before,after);
+assert.deepEqual(merged.conflicts,[]);
+assert.equal(merged.project.codeFiles?.['app/page.tsx'],source.replace(target.props.text,'A different title'));
+assert.equal(merged.project.codeFiles?.['.env.local'],'TOKEN=example\n');
+assert.equal(merged.project.codeFiles?.['notes/custom.tsx'],'export const keep = true;\n');
+const swap=(node:ForgeNode):ForgeNode=>node.id===actions.id?{...node,children:[...node.children].reverse()}:({...node,children:node.children.map(swap)});
+const dragged=rebaseDesignTextOverrides(before,{...before,ast:swap(ast)});
+assert.deepEqual(dragged.conflicts,[]);
+const draggedRoute=dragged.project.codeFiles?.['app/page.tsx'];assert.ok(draggedRoute);
+assert.ok(draggedRoute.startsWith('// private user comment unchanged\n'));
+assert.ok(draggedRoute.indexOf(`data-forge-id="${actions.children[1]!.id}"`)<draggedRoute.indexOf(`data-forge-id="${actions.children[0]!.id}"`),'Canvas order is reflected in the complete saved Code override');
+const conflicting={...before,codeFiles:{...before.codeFiles,'app/page.tsx':source.replace(target.props.text,'User edited independently')}};
+const conflictAfter={...conflicting,ast:after.ast};
+const result=rebaseDesignTextOverrides(conflicting,conflictAfter);
+assert.deepEqual(result.conflicts,['app/page.tsx']);
+assert.equal(result.project.codeFiles?.['app/page.tsx'],conflicting.codeFiles['app/page.tsx']);
+assert.equal(rebaseDesignTextOverrides(before,{...after,codeFiles:{...before.codeFiles}}).project.ast,after.ast,'explicit code updates are not rewritten');
+console.log('PASS Design text override merge and conflict preservation');
