@@ -87,19 +87,20 @@ const oldFetch = globalThis.fetch;
 process.env.FORGE_DATA_DIR = path.join(installRoot, "data");
 const assets = new Map<string, Buffer>();
 const hash = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
-async function addTestPack(category: "templates" | "dances" | "company" | "images" | "characters", entries: Record<string, string>, files: number) {
+async function addTestPack(category: "templates" | "dances" | "company" | "images" | "characters", entries: Record<string, string>, files: number, compression: "DEFLATE" | "STORE" = "DEFLATE") {
   const zip = new JSZip();
   for (const [name, body] of Object.entries(entries)) zip.file(name, body);
-  const bytes = await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" });
+  const bytes = await zip.generateAsync({ type: "nodebuffer", compression });
   const name = `${category}-part-0001.bin`;
   assets.set(name, bytes);
   const manifest = { category, version: 1, files, zipBytes: bytes.length, zipSha256: hash(bytes), parts: [{ name, bytes: bytes.length, sha256: hash(bytes) }] };
   assets.set(`${category}-manifest.json`, Buffer.from(JSON.stringify(manifest)));
+  return bytes.length;
 }
-await addTestPack("templates", {
+const firstTemplateZipBytes = await addTestPack("templates", {
   "index.json": JSON.stringify({ version: 1, templates: [{ id: "hello", name: "Hello", category: "test", categoryLabel: "Test", archetype: "page", file: "templates/hello.json", bytes: 2 }] }),
   "templates/hello.json": JSON.stringify({ id: "hello", ast: { id: "root" } }),
-}, 2);
+}, 2, "STORE");
 await addTestPack("dances", { "dances/index.json": JSON.stringify(builtIn) }, 1);
 globalThis.fetch = (async (input: RequestInfo | URL) => {
   const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url);
@@ -120,8 +121,22 @@ try {
   const templates = await waitFor("templates");
   assert.equal(templates.installed, true, "the templates category installs successfully");
   assert.equal(packs.readTemplateIndex()?.templates.length, 1);
-  assert.ok(packs.packTemplateFile("hello"), "a template AST can be read from its installed pack");
+  const cachedTemplate = packs.packTemplateFile("hello");
+  assert.ok(cachedTemplate, "a template AST can be read from its installed pack");
+  assert.match(fs.readFileSync(cachedTemplate, "utf8"), /"root"/, "the initial template is materialized in the category cache");
   assert.equal(packs.packStatus("images")?.installed, false, "installing templates does not install images");
+
+  const replacementTemplateZipBytes = await addTestPack("templates", {
+    "index.json": JSON.stringify({ version: 1, templates: [{ id: "hello", name: "Hello", category: "test", categoryLabel: "Test", archetype: "page", file: "templates/hello.json", bytes: 2 }] }),
+    "templates/hello.json": JSON.stringify({ id: "hello", ast: { id: "next" } }),
+  }, 2, "STORE");
+  assert.equal(replacementTemplateZipBytes, firstTemplateZipBytes, "the replacement archive has the same byte size");
+  packs.startPackDownload("templates");
+  assert.equal((await waitFor("templates")).installed, true, "the updated template pack installs");
+  const refreshedTemplate = packs.packTemplateFile("hello");
+  assert.ok(refreshedTemplate);
+  assert.equal(refreshedTemplate, cachedTemplate, "the stable cache path is reused after reinstall");
+  assert.match(fs.readFileSync(refreshedTemplate, "utf8"), /"next"/, "same-size replacement content replaces the stale cache file");
 
   packs.startPackDownload("dances");
   const installedDances = await waitFor("dances");

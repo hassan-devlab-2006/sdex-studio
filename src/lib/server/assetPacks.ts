@@ -171,6 +171,7 @@ async function joinAndInstall(category: PackCategory, manifest: PackManifest): P
     fs.renameSync(tempZip, zip);
     archives.get(category)?.close();
     archives.delete(category);
+    fs.rmSync(path.join(packRoot(category), "cache"), { recursive: true, force: true });
     fs.rmSync(partRoot(category), { recursive: true, force: true });
     const installed: Installed = {
       category, version: manifest.version, files: manifest.files, bytes: manifest.zipBytes,
