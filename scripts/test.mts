@@ -1164,6 +1164,14 @@ await t("every piece builds a valid tree that renders to real HTML", () => {
   }
 });
 
+await t("a proprietary Rose Avenue face does not request a blocked Google stylesheet", () => {
+  const node: ForgeNode = {
+    id: "rose-font-page", type: "Page", name: "Rose Font", props: {},
+    style: { fontFamily: "Rose Avenue" }, children: [],
+  };
+  assert.doesNotMatch(renderHtml(node), /fonts\.googleapis\.com\/css2\?family=Rose\+Avenue/);
+});
+
 await t("a piece dropped into a cream project leaves no dark token behind", () => {
   const darkTokens = [DEFAULT_THEME.surface, DEFAULT_THEME.surfaceAlt, DEFAULT_THEME.border, DEFAULT_THEME.text, DEFAULT_THEME.muted];
   for (const piece of allPieces()) {
