@@ -8,7 +8,7 @@ import { AgentStatusPill } from "./Transparency";
 import type { Device } from "@/lib/ast/types";
 import { Icon } from "./Icon";
 import {
-  ChevronDown, Code2, Download, Frame, Play, Sparkles, Square, SquarePlus, Type, Upload, type LucideIcon,
+  ChevronDown, Code2, Download, Frame, Sparkles, Square, SquarePlus, Type, Upload, type LucideIcon,
 } from "lucide-react";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger, Tooltip } from "../ui/primitives";
 
@@ -32,7 +32,6 @@ export function TopBar({
   onOpenInsert,
   onInsertText,
   onInsertShape,
-  onPreview,
   onDownload,
   onOpenLibrary,
   onOpenCharacters,
@@ -61,7 +60,6 @@ export function TopBar({
   onOpenInsert?: () => void;
   onInsertText?: () => void;
   onInsertShape?: () => void;
-  onPreview?: () => void;
   onDownload?: () => void;
   onOpenLibrary?: () => void;
   onOpenCharacters?: () => void;
@@ -198,7 +196,6 @@ export function TopBar({
           <MenuItem onSelect={() => { (document.querySelector('[data-testid="theme-toggle"]') as HTMLButtonElement | null)?.click(); }}>Switch light / dark</MenuItem>
         </MenuContent>
       </Menu>
-      {onPreview && icon(Play, "Preview the site", onPreview, "preview-btn")}
       {onCode && (
         <button
           type="button"
@@ -422,6 +419,7 @@ export function BottomBar({
         </button>
         <button
           onClick={onPreview}
+          data-testid="preview-btn"
           className="flex h-[20px] items-center gap-1.5 rounded-[5px] border border-[#242424] bg-[#161616] px-2 text-[11px] text-[#b0b0b0] hover:text-white"
         >
           <Icon name="preview" size={14} />

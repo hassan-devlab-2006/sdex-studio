@@ -456,8 +456,8 @@ export function Canvas({
       {/* A responsive grid keeps several project previews visible at once; when the grid grows beyond
           the available height it scrolls instead of shrinking every preview into an unreadable strip. */}
       <div
-        className={`relative min-h-0 flex-1 gap-4 px-4 pt-3 ${compact ? "pb-32" : "pb-3"} ${projects.length > 2 ? "overflow-y-auto" : "overflow-hidden overflow-x-clip"} ${projects.length >= 3 ? "grid" : "flex flex-col"}`}
-        style={projects.length >= 3 ? { gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gridAutoRows: "minmax(320px, calc((100% - 16px) / 2))" } : undefined}
+        className={`relative min-h-0 flex-1 gap-4 px-4 pt-3 ${compact ? "pb-32" : "pb-3"} ${projects.length > 2 ? "overflow-y-auto" : "overflow-hidden overflow-x-clip"} ${projects.length >= 2 ? "grid" : "flex flex-col"}`}
+        style={projects.length >= 2 ? { gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gridAutoRows: projects.length >= 3 ? "minmax(320px, calc((100% - 16px) / 2))" : "minmax(0, 1fr)" } : undefined}
         onClick={() => onSelectProject(activeProjectId)}
       >
         {/* The floating dock: what the pointer does, and how much of the page is on screen. */}
@@ -493,8 +493,10 @@ export function Canvas({
           return (
             <div
               key={project.id}
+              data-testid="canvas-project"
+              data-project-id={project.id}
               className="relative flex min-h-0 flex-1 flex-col"
-              style={projects.length >= 3 ? { height: "100%", minHeight: 320, flex: "none" } : undefined}
+              style={projects.length >= 2 ? { height: "100%", minHeight: projects.length >= 3 ? 320 : 0, flex: "none" } : undefined}
             >
               <div className="flex h-[32px] flex-none items-center gap-2 px-0.5" data-caption={project.id}>
                 {/* The marker and the weight of the name say which preview is being edited. */}

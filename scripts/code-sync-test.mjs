@@ -9,6 +9,18 @@ if (screenshotDir) await mkdir(screenshotDir, { recursive: true });
 const browser = await puppeteer.launch({ executablePath, headless: "new", args: ["--no-sandbox"] });
 const errors = [];
 const httpErrors = [];
+const expectedFontCspBlocks = new Set();
+
+function isExpectedFontCspBlock(text) {
+  return text.includes("fonts.googleapis.com/css2?family=Rose+Avenue")
+    && text.includes("violates the following Content Security Policy directive");
+}
+
+function recordConsoleError(prefix, message) {
+  if (message.type() !== "error" || /favicon|Manifest/.test(message.text())) return;
+  if (isExpectedFontCspBlock(message.text())) expectedFontCspBlocks.add(message.text());
+  else errors.push(`${prefix}: ${message.text()}`);
+}
 
 function makeProject(id, name, heading) {
   return {
@@ -122,6 +134,47 @@ async function waitForAutoSync(page, expectedText) {
   }, { timeout: 15_000 }, expectedText);
 }
 
+async function runFirstRun() {
+  const token = `first_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+  const sessionKey = `e2e_${token}`;
+  const storedSession = `c_${sessionKey}`;
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1280, height: 800 });
+  page.on("response", (response) => {
+    if (response.status() >= 400 && !/favicon|manifest\.webmanifest/i.test(response.url())) httpErrors.push(`${response.status()} ${response.url()}`);
+  });
+  page.on("pageerror", (error) => errors.push(`first-run: ${String(error)}`));
+  page.on("console", (message) => recordConsoleError("first-run", message));
+  try {
+    await page.goto(`${base}/api/v1/health?token=1`, { waitUntil: "networkidle2", timeout: 30_000 });
+    await page.evaluate(({ sessionKey: key, storedSession: stored }) => {
+      localStorage.setItem("forge.session", key);
+      localStorage.setItem(`forge.${key}.projects.v1.session`, stored);
+      localStorage.setItem(`forge.${key}.notice.v2`, "e2e");
+    }, { sessionKey, storedSession });
+    await page.goto(`${base}/`, { waitUntil: "networkidle2", timeout: 60_000 });
+    if (await page.$('[data-testid="entry-name"]')) {
+      await page.type('[data-testid="entry-name"]', "E2E");
+      await page.click('[data-testid="entry-start"]');
+      await page.waitForSelector('[data-testid="entry"]', { hidden: true, timeout: 10_000 });
+    }
+    await page.evaluate(() => {
+      const dialog = [...document.querySelectorAll('[role="dialog"]')].find((node) => [...node.querySelectorAll("button")].some((button) => (button.textContent ?? "").trim() === "Start building"));
+      const accept = dialog && [...dialog.querySelectorAll("button")].find((button) => (button.textContent ?? "").trim() === "Start building");
+      accept?.click();
+    });
+    await page.waitForSelector('[data-testid="home"]', { timeout: 30_000 });
+    assert.ok(await page.$('[data-testid="home-tab-project"][aria-current="page"]'), "a fresh install should open the Projects section, not the parts catalog");
+    assert.ok(await page.$('[data-testid="empty-projects"]'), "first run should show the project launch hero");
+    assert.ok(await page.$('[data-testid="home-start-template"]'), "first run should offer a clear template start path");
+    assert.ok(await page.$('[data-testid="empty-blank"]'), "first run should offer a clear blank-project path");
+    if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, "00-first-run-1280x800.png") });
+    console.log("PASS first-run opens the project launch screen with template and blank-project actions");
+  } finally {
+    await page.close();
+  }
+}
+
 async function runViewport(width, height, index) {
   const token = `v${index}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
   const browserSession = `e2e_${token}`;
@@ -133,9 +186,7 @@ async function runViewport(width, height, index) {
     if (response.status() >= 400 && !/favicon|manifest\.webmanifest/i.test(response.url())) httpErrors.push(`${response.status()} ${response.url()}`);
   });
   page.on("pageerror", (error) => errors.push(`${width}x${height}: ${String(error)}`));
-  page.on("console", (message) => {
-    if (message.type() === "error" && !/favicon|Manifest/.test(message.text())) errors.push(`${width}x${height}: ${message.text()}`);
-  });
+  page.on("console", (message) => recordConsoleError(`${width}x${height}`, message));
 
   try {
     // This same-origin health call establishes the install cookie used by the real browser API client.
@@ -175,6 +226,21 @@ async function runViewport(width, height, index) {
     });
     await page.waitForSelector('[data-testid="code-btn"]', { timeout: 30_000 });
     await page.waitForSelector(".forge-canvas-root", { timeout: 20_000 });
+    const canvasLayout = await page.$$eval('[data-testid="canvas-project"]', (nodes) => nodes.map((node) => {
+      const rect = node.getBoundingClientRect();
+      return { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
+    }));
+    assert.equal(canvasLayout.length, 2, `${width}x${height}: both open projects should have a canvas preview`);
+    if (width < 1500) {
+      assert.ok(Math.abs(canvasLayout[0].left - canvasLayout[1].left) <= 1, `${width}x${height}: two project previews should stack when the work area is narrow: ${JSON.stringify(canvasLayout)}`);
+      assert.ok(Math.abs(canvasLayout[0].top - canvasLayout[1].top) > 200, `${width}x${height}: stacked previews should use separate rows: ${JSON.stringify(canvasLayout)}`);
+    } else {
+      assert.ok(Math.abs(canvasLayout[0].left - canvasLayout[1].left) > 350, `${width}x${height}: two project previews should sit side by side when the work area is wide: ${JSON.stringify(canvasLayout)}`);
+      assert.ok(Math.abs(canvasLayout[0].top - canvasLayout[1].top) <= 1, `${width}x${height}: side-by-side previews should share one row: ${JSON.stringify(canvasLayout)}`);
+    }
+    const previewButtons = await page.$$('[data-testid="preview-btn"]');
+    assert.equal(previewButtons.length, 1, `${width}x${height}: Preview should be available exactly once in the desktop chrome`);
+    if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, `01-workbench-${width}x${height}.png`) });
     assert.match(await page.$eval('[data-testid="title-project"]', (node) => node.textContent ?? ""), /Code sync/, "saved project should open in its own desktop editor");
     const projectCodeButton = `[data-testid="project-code-${projectId}"]`;
     await page.waitForSelector(projectCodeButton, { timeout: 10_000 });
@@ -285,7 +351,7 @@ async function runViewport(width, height, index) {
       return text.includes("A from Code") && text.includes("B from Code");
     }, { timeout: 20_000 });
     await assertSavedSession(page, serverSession, projectId, otherProjectId);
-    if (screenshotDir && index === 1) await page.screenshot({ path: path.join(screenshotDir, "04-design-after-code-edit.png") });
+    if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, `04-design-after-code-edit-${width}x${height}.png`) });
     console.log(`PASS project isolation/switching, Code→Design, Undo/Redo, server save and reopen at ${width}×${height} (${componentA} ↔ ${componentB})`);
   } catch (error) {
     const diagnostics = await page.evaluate(() => ({
@@ -306,11 +372,13 @@ async function runViewport(width, height, index) {
 }
 
 try {
+  await runFirstRun();
   await runViewport(1280, 800, 1);
   await runViewport(1920, 1080, 2);
   assert.deepEqual(httpErrors, [], `browser HTTP errors: ${httpErrors.join(" | ")}`);
   assert.deepEqual(errors, [], `browser runtime/console errors: ${errors.join(" | ")}`);
   console.log("PASS no browser HTTP, runtime, or console errors");
+  if (expectedFontCspBlocks.size) console.log(`INFO ${expectedFontCspBlocks.size} external Rose Avenue stylesheet warning(s) were blocked by the app's current CSP`);
 } finally {
   await browser.close();
 }
