@@ -6,7 +6,8 @@ const base = process.env.BASE ?? "http://127.0.0.1:3100";
 const executablePath = process.env.CHROME_BIN ?? "/usr/bin/google-chrome";
 const browser = await puppeteer.launch({ executablePath, headless: "new", args: ["--no-sandbox"] });
 const page = await browser.newPage();
-await page.setViewport({ width: 1600, height: 1000 });
+const [viewportWidth, viewportHeight] = (process.env.VIEWPORT ?? "1600x1000").split("x").map(Number);
+await page.setViewport({ width: viewportWidth, height: viewportHeight });
 const errors = [];
 const httpErrors = [];
 page.on("response", (response) => {
@@ -62,6 +63,26 @@ try {
   assert.equal(rc0Again.exists, true);
   assert.match(rc0Again.text, /Add a dark\/light toggle/);
   assert.ok(rc0Again.nodes > 50, `expected the conversation tree to render, got ${rc0Again.nodes} visible nodes`);
+  assert.equal(await page.$eval('[data-testid="save-state"]', (element) => element.getAttribute("role")), "status");
+  assert.equal(await page.$eval('[data-testid="save-state"]', (element) => element.getAttribute("aria-live")), "polite");
+  await page.click('[data-testid="header-preview-btn"]');
+  await page.waitForSelector('[data-testid="preview-design-tab"]', { visible: true, timeout: 10_000 });
+  await page.click('[aria-label="Close preview and return to the editor (Escape)"]');
+  await page.waitForSelector(".forge-canvas-root", { visible: true, timeout: 10_000 });
+  await page.click('[data-testid="import-project"]');
+  await page.waitForSelector('[data-testid="import-template"]', { visible: true, timeout: 10_000 });
+  await page.$eval('[data-testid="import-template"]', (input) => {
+    window.__sdexTemplateTextRead = false;
+    const oversized = new File([new Uint8Array(20_000_001)], "oversized-template.json", { type: "application/json" });
+    oversized.text = async () => { window.__sdexTemplateTextRead = true; return "{}"; };
+    const transfer = new DataTransfer();
+    transfer.items.add(oversized);
+    input.files = transfer.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.waitForSelector('[data-testid="import-template-error"]', { visible: true, timeout: 10_000 });
+  assert.match(await page.$eval('[data-testid="import-template-error"]', (element) => element.textContent), /too large/);
+  assert.equal(await page.evaluate(() => window.__sdexTemplateTextRead), false, "oversized template is rejected before File.text() reads it");
   assert.deepEqual(httpErrors, [], `browser HTTP errors: ${httpErrors.join(" | ")}`);
   assert.deepEqual(errors, [], `browser errors: ${errors.join(" | ")}`);
 
