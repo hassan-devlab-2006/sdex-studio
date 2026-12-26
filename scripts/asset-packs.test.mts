@@ -16,6 +16,13 @@ assert.ok(poseFor("disco", 0.3, dances).y > 0.1, "the downloaded dance definitio
 assert.equal(parseDanceCatalog({ version: 1, dances: [{ id: "bad", label: "bad", duration: 1, tracks: { "__proto__": { wave: "sin", amplitude: 2 } } }] }).length, 0, "unknown pose keys are rejected");
 assert.equal(parseDanceCatalog({ version: 1, dances: [{ id: "bad", label: "bad", duration: 1, tracks: { y: { wave: "code", amplitude: 2 } } }] }).length, 0, "unsupported waveforms are rejected");
 
+function findEndOfCentralDirectory(bytes: Buffer): number {
+  for (let index = bytes.length - 22; index >= 0; index -= 1) {
+    if (bytes.readUInt32LE(index) === 0x06054b50) return index;
+  }
+  throw new Error("test zip is missing its end-of-central-directory record");
+}
+
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sdex-packs-test-"));
 try {
   const zip = new JSZip();
@@ -29,6 +36,27 @@ try {
     assert.equal(archive.read("brandimg/sample.txt").toString("utf8"), "asset-data");
     assert.ok(archive.names().includes("dances/index.json"));
   } finally { archive.close(); }
+
+  const outsideDirectory = fs.readFileSync(archivePath);
+  const directoryEnd = findEndOfCentralDirectory(outsideDirectory);
+  outsideDirectory.writeUInt32LE(outsideDirectory.length + 128, directoryEnd + 16);
+  const outsideDirectoryPath = path.join(tmp, "outside-directory.zip");
+  fs.writeFileSync(outsideDirectoryPath, outsideDirectory);
+  assert.throws(() => ZipFile.open(outsideDirectoryPath), /outside the zip file/);
+
+  const bombZip = new JSZip();
+  bombZip.file("payload.txt", "x".repeat(32_768));
+  const bombBytes = Buffer.from(await bombZip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
+  const bombEnd = findEndOfCentralDirectory(bombBytes);
+  const bombDirectory = bombBytes.readUInt32LE(bombEnd + 16);
+  assert.equal(bombBytes.readUInt32LE(bombDirectory), 0x02014b50, "the generated test archive has a central-directory entry");
+  bombBytes.writeUInt32LE(1, bombDirectory + 24);
+  const bombPath = path.join(tmp, "inflated-size-mismatch.zip");
+  fs.writeFileSync(bombPath, bombBytes);
+  const bombArchive = ZipFile.open(bombPath);
+  try {
+    assert.throws(() => bombArchive.read("payload.txt"), "oversized inflate or a declared-size mismatch is rejected");
+  } finally { bombArchive.close(); }
 
   const unsafe = serveOptionalAsset("brandimg", ["..", "secret.png"]);
   assert.equal(unsafe.status, 404, "asset endpoints reject traversal paths");

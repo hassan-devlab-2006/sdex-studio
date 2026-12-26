@@ -13,7 +13,7 @@ import { deletePart, extractProjectParts, loadSavedParts, savePart, savedPartNod
 import { PRESETS, buildPreset, pageSurface, reink } from "../src/lib/ast/library";
 import { PAGE_SURFACE, contrastRatio, firstColor, surfaceOver } from "../src/lib/ast/contrast";
 import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
-import { sanitizeNode, sanitizeProject, validateNode, safeImageSrc } from "../src/lib/ast/validate";
+import { sanitizeNode, sanitizeProject, validateNode, validateProject, safeImageSrc } from "../src/lib/ast/validate";
 import { generateProjectFiles } from "../src/lib/codegen/react";
 import { countNodes, findNode, moveNode, moveNodes, updateNode } from "../src/lib/ast/ops";
 import { groupNodes, ungroupNode } from "../src/lib/ast/group";
@@ -462,6 +462,28 @@ await t("dangerous values are rejected or cleaned", () => {
   const out = generateProjectFiles({ id: "p", name: "p", ast: { id: "r", type: "Page", name: "P", props: {}, style: {}, children: [bad] } } as never);
   assert.ok(!out.map((f) => f.content).join("\n").includes("onload"));
   assert.ok(!out.map((f) => f.content).join("\n").includes("onClick"));
+});
+await t("AST validation rejects duplicate ids and safely bounds deeply nested input", () => {
+  const duplicate: ForgeNode = {
+    id: "duplicate-root", type: "Page", name: "Duplicate", props: {}, style: {}, children: [
+      { id: "same-id", type: "Text", name: "First", props: {}, style: {}, children: [] },
+      { id: "same-id", type: "Text", name: "Second", props: {}, style: {}, children: [] },
+    ],
+  };
+  assert.ok(validateNode(duplicate).some((issue) => issue.problem.includes("duplicate id same-id")));
+
+  const deepAst: ForgeNode = { id: "deep-0", type: "Page", name: "Deep", props: {}, style: {}, children: [] };
+  let cursor = deepAst;
+  for (let index = 1; index <= 25_000; index += 1) {
+    const child: ForgeNode = { id: `deep-${index}`, type: "Section", name: `Depth ${index}`, props: {}, style: {}, children: [] };
+    cursor.children.push(child);
+    cursor = child;
+  }
+  const result = validateProject({ name: "Deep input", ast: deepAst });
+  assert.equal(result.ok, false);
+  assert.ok(result.nodes > 20_000, "the node limit is reported without recursively counting the whole tree");
+  assert.ok(result.issues.some((issue) => issue.problem.includes("deeper than 64")));
+  assert.ok(result.issues.some((issue) => issue.problem.includes("more than 20000 nodes")));
 });
 await t("multi-screen templates export one route per screen with links", async () => {
   // No template is named here on purpose: the catalog changes, and a test that pins one name stops

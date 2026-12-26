@@ -158,6 +158,23 @@ export function sanitizeProject(project: ForgeProject): ForgeProject {
 
 /** Structural check, for the bridge and for import. Returns human-readable issues. */
 export function validateNode(node: unknown, path = "root", depth = 0, issues: ValidationIssue[] = []): ValidationIssue[] {
+  return validateNodeInTree(node, path, depth, issues, { ids: new Set<string>(), nodes: 0, limitReported: false });
+}
+
+type ValidationState = { ids: Set<string>; nodes: number; limitReported: boolean };
+
+function reportNodeLimit(path: string, issues: ValidationIssue[], state: ValidationState): void {
+  if (state.limitReported) return;
+  issues.push({ path, problem: `more than ${LIMITS.maxNodes} nodes` });
+  state.limitReported = true;
+}
+
+function validateNodeInTree(node: unknown, path: string, depth: number, issues: ValidationIssue[], state: ValidationState): ValidationIssue[] {
+  if (state.nodes >= LIMITS.maxNodes) {
+    reportNodeLimit(path, issues, state);
+    return issues;
+  }
+  state.nodes += 1;
   if (depth > LIMITS.maxDepth) {
     issues.push({ path, problem: `deeper than ${LIMITS.maxDepth} levels` });
     return issues;
@@ -172,6 +189,10 @@ export function validateNode(node: unknown, path = "root", depth = 0, issues: Va
   }
   if (typeof candidate.id !== "string" || !candidate.id) {
     issues.push({ path, problem: "missing id" });
+  } else if (state.ids.has(candidate.id)) {
+    issues.push({ path, problem: `duplicate id ${candidate.id}` });
+  } else {
+    state.ids.add(candidate.id);
   }
   for (const [key, value] of Object.entries(candidate.style ?? {})) {
     if (typeof value !== "string") {
@@ -198,7 +219,14 @@ export function validateNode(node: unknown, path = "root", depth = 0, issues: Va
   if (candidate.children.length > LIMITS.maxChildren) {
     issues.push({ path, problem: `more than ${LIMITS.maxChildren} children` });
   }
-  candidate.children.forEach((child, index) => validateNode(child, `${path}.children[${index}]`, depth + 1, issues));
+  const childCount = Math.min(candidate.children.length, LIMITS.maxChildren);
+  for (let index = 0; index < childCount; index += 1) {
+    if (state.nodes >= LIMITS.maxNodes) {
+      reportNodeLimit(`${path}.children[${index}]`, issues, state);
+      break;
+    }
+    validateNodeInTree(candidate.children[index], `${path}.children[${index}]`, depth + 1, issues, state);
+  }
   return issues;
 }
 
@@ -223,11 +251,20 @@ export function validateProject(project: unknown): { ok: boolean; issues: Valida
   return { ok: issues.length === 0, issues, nodes };
 }
 
-function countNodesSafe(node: unknown, seen = { count: 0 }): number {
-  if (!node || typeof node !== "object") return seen.count;
-  seen.count += 1;
-  if (seen.count > LIMITS.maxNodes * 2) return seen.count;
-  const children = (node as Partial<ForgeNode>).children;
-  if (Array.isArray(children)) children.forEach((child) => countNodesSafe(child, seen));
-  return seen.count;
+function countNodesSafe(node: unknown): number {
+  const stack: unknown[] = [node];
+  const limit = LIMITS.maxNodes * 2;
+  let count = 0;
+  while (stack.length && count <= limit) {
+    const current = stack.pop();
+    if (!current || typeof current !== "object") continue;
+    count += 1;
+    if (count > limit) break;
+    const children = (current as Partial<ForgeNode>).children;
+    if (!Array.isArray(children)) continue;
+    const available = Math.max(0, limit + 1 - count - stack.length);
+    const childCount = Math.min(children.length, available);
+    for (let index = 0; index < childCount; index += 1) stack.push(children[index]);
+  }
+  return count;
 }
