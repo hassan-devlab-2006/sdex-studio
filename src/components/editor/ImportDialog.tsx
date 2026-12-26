@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ImportedFiles } from "./ImportedFiles";
 import { sessionId } from "@/lib/persist";
 import { IMPORT_FAILURES, type ImportFailure, type ImportState } from "@/lib/import/state";
-import { parseTemplateFile, type TemplateFile } from "@/lib/ast/templates/from-file";
+import { MAX_TEMPLATE_FILE_BYTES, parseTemplateFile, type TemplateFile } from "@/lib/ast/templates/from-file";
 import type { CodeFileIssue } from "@/lib/codegen/code-files";
 
 /**
@@ -37,9 +37,17 @@ export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
     event.target.value = "";
     if (!file || !onTemplate) return;
     setTemplateError("");
-    const parsed = parseTemplateFile(await file.text());
-    if ("error" in parsed) { setTemplateError(parsed.error); return; }
-    onTemplate(parsed);
+    if (file.size > MAX_TEMPLATE_FILE_BYTES) {
+      setTemplateError("That template is too large to open (the limit is 20 MB).");
+      return;
+    }
+    try {
+      const parsed = parseTemplateFile(await file.text());
+      if ("error" in parsed) { setTemplateError(parsed.error); return; }
+      onTemplate(parsed);
+    } catch {
+      setTemplateError("That template file could not be read.");
+    }
   }
 
   async function chooseFolder() {
@@ -147,7 +155,7 @@ export function ImportDialog({ onClose, onImported, onTemplate }: Props) {
           className="mb-1 block w-full text-[length:var(--text-sm)] text-[color:var(--fg-2)] file:mr-2 file:h-[30px] file:rounded-[var(--radius-sm)] file:border file:border-[color:var(--line-2)] file:bg-[var(--bg-2)] file:px-2.5 file:text-[length:var(--text-sm)] file:text-[color:var(--fg-1)]"
         />
         {templateError && (
-          <p className="mb-3 text-[length:var(--text-xs)] text-[color:var(--fg-2)]" data-testid="import-template-error">{templateError}</p>
+          <p className="mb-3 text-[length:var(--text-xs)] text-[color:var(--fg-2)]" data-testid="import-template-error" role="status" aria-live="polite" aria-atomic="true">{templateError}</p>
         )}
         {!templateError && <p className="mb-3 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">The .json beside the zip a template downloads as. It opens here as a new project.</p>}
 

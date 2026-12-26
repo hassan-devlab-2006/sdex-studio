@@ -1,5 +1,6 @@
 import type { ForgeNode } from "../types";
 import { uniqueIds } from "./loaders";
+import { validateNode } from "../validate";
 
 /**
  * A template that came back from a device.
@@ -12,8 +13,12 @@ import { uniqueIds } from "./loaders";
 export type TemplateFile = { name: string; node: ForgeNode };
 
 const FORMAT = "sdex-studio/template";
+export const MAX_TEMPLATE_FILE_BYTES = 20_000_000;
 
 export function parseTemplateFile(text: string): TemplateFile | { error: string } {
+  if (text.length > MAX_TEMPLATE_FILE_BYTES || new TextEncoder().encode(text).byteLength > MAX_TEMPLATE_FILE_BYTES) {
+    return { error: "That template is too large to open (the limit is 20 MB)." };
+  }
   let data: unknown;
   try {
     data = JSON.parse(text);
@@ -30,6 +35,8 @@ export function parseTemplateFile(text: string): TemplateFile | { error: string 
   if (!tree || typeof tree !== "object" || typeof tree.type !== "string") {
     return { error: "That template file has no tree in it." };
   }
+  const issues = validateNode(tree);
+  if (issues.length) return { error: `That template contains invalid blocks (${issues[0].path}: ${issues[0].problem}).` };
   const name = typeof file.name === "string" && file.name.trim() ? file.name.trim().slice(0, 80) : "Downloaded template";
   // The ids in the file came from another session, so they get fresh ones before it joins a project.
   return { name, node: uniqueIds(tree) };

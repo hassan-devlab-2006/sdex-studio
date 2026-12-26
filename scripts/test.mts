@@ -8,6 +8,7 @@ import { syncCodeEditsToCanvas, syncCodeEditsToCanvasByFile } from "../src/lib/c
 import { closeOpenProject, MAX_OPEN_PROJECTS, promoteOpenProject, restoreOpenProjects } from "../src/lib/editor/openProjects";
 import { importFolder, inspectImportedFile, listFiles, readImportedFile } from "../src/lib/server/importProject";
 import { TEMPLATE_CATALOG } from "../src/lib/ast/templates/catalog";
+import { MAX_TEMPLATE_FILE_BYTES, parseTemplateFile } from "../src/lib/ast/templates/from-file";
 import { buildCatalogTemplate } from "../src/lib/ast/templates/loaders";
 import { deletePart, extractProjectParts, loadSavedParts, savePart, savedPartNode } from "../src/lib/ast/pieces/userParts";
 import { PRESETS, buildPreset, pageSurface, reink } from "../src/lib/ast/library";
@@ -484,6 +485,30 @@ await t("AST validation rejects duplicate ids and safely bounds deeply nested in
   assert.ok(result.nodes > 20_000, "the node limit is reported without recursively counting the whole tree");
   assert.ok(result.issues.some((issue) => issue.problem.includes("deeper than 64")));
   assert.ok(result.issues.some((issue) => issue.problem.includes("more than 20000 nodes")));
+});
+await t("downloaded templates enforce byte size and AST structure", () => {
+  const tree: ForgeNode = { id: "source-root", type: "Page", name: "Imported", props: {}, style: {}, children: [] };
+  const serialize = (node: ForgeNode) => JSON.stringify({ format: "sdex-studio/template", version: 1, name: "Imported template", tree: node });
+  const accepted = parseTemplateFile(serialize(tree));
+  assert.ok(!("error" in accepted), "a valid template can be opened");
+  if ("error" in accepted) throw new Error(accepted.error);
+  assert.equal(accepted.name, "Imported template");
+  assert.deepEqual(validateNode(accepted.node), [], "the accepted template remains structurally valid");
+
+  const duplicateTree: ForgeNode = { ...tree, children: [
+    { id: "source-root", type: "Text", name: "Duplicate", props: {}, style: {}, children: [] },
+  ] };
+  const invalid = parseTemplateFile(serialize(duplicateTree));
+  assert.ok("error" in invalid, "a duplicate-id tree is rejected before import");
+  if ("error" in invalid) assert.match(invalid.error, /duplicate id/);
+
+  const tooManyCharacters = parseTemplateFile(" ".repeat(MAX_TEMPLATE_FILE_BYTES + 1));
+  assert.ok("error" in tooManyCharacters);
+  if ("error" in tooManyCharacters) assert.match(tooManyCharacters.error, /too large/);
+
+  const tooManyUtf8Bytes = parseTemplateFile("\u{1F680}".repeat(6_000_000));
+  assert.ok("error" in tooManyUtf8Bytes, "the UTF-8 byte cap rejects multibyte text under the code-unit cap");
+  if ("error" in tooManyUtf8Bytes) assert.match(tooManyUtf8Bytes.error, /too large/);
 });
 await t("multi-screen templates export one route per screen with links", async () => {
   // No template is named here on purpose: the catalog changes, and a test that pins one name stops
