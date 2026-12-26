@@ -8,6 +8,7 @@ const fs = require("node:fs/promises");
 const http = require("node:http");
 const fsSync = require("node:fs");
 const { spawn } = require("node:child_process");
+const { waitForServer } = require("./wait-for-server.cjs");
 
 const isDev = !app.isPackaged;
 const DEV_URL = process.env.FORGE_DEV_URL || "http://127.0.0.1:3100";
@@ -210,23 +211,6 @@ function shellPage({ title, body, code, technical, logPath }) {
   ${script}
 </body>`;
   return `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
-}
-
-function waitForServer(url, timeoutMs = 30000) {
-  const started = Date.now();
-  return new Promise((resolve, reject) => {
-    const tick = () => {
-      const req = http.get(url, (res) => {
-        res.resume();
-        resolve(true);
-      });
-      req.on("error", () => {
-        if (Date.now() - started > timeoutMs) reject(new Error("the editor server did not start"));
-        else setTimeout(tick, 250);
-      });
-    };
-    tick();
-  });
 }
 
 /**

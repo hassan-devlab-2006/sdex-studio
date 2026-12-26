@@ -15,11 +15,11 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // The desktop shell runs the Next server from inside the app bundle.
   output: "standalone",
-  // Local installer artifacts are not runtime dependencies. Dynamic filesystem access in route
-  // handlers otherwise makes Next trace the project tree and copy a stale `release/` into the app.
+  // Local data and installer artifacts are not runtime dependencies. Dynamic filesystem access in
+  // route handlers otherwise makes Next trace the project tree and copy private data into the app.
   outputFileTracingExcludes: {
-    "/*": ["./release/**/*"],
-    "next-server": ["./release/**/*"],
+    "/*": ["./.forge-data/**/*", "./release/**/*", "./release-nsis-final/**/*"],
+    "next-server": ["./.forge-data/**/*", "./release/**/*", "./release-nsis-final/**/*"],
   },
   // Types are a real gate, just not this one: `npx tsc --noEmit` runs before every deploy and in
   // CI. Next's in-build type check runs tsc a second time inside the build process, and on this

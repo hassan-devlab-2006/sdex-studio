@@ -9,11 +9,16 @@ const result = spawnSync(process.execPath, [nextCli, "build"], { cwd: root, stdi
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status ?? 1);
 
-// Next copies `public/` into standalone by default. Prune only the generated copy after success;
-// never move, rename, or delete the source assets, so a failed/interrupted build cannot lose them.
+// Next copies `public/` into standalone by default. Prune only generated copies after success;
+// never move, rename, or delete source files, so a failed/interrupted build cannot lose them.
 const standalonePublic = path.resolve(root, ".next", "standalone", "public");
 if (standalonePublic !== path.join(root, ".next", "standalone", "public")) throw new Error("refusing to prune an unexpected path");
 for (const name of ["brandimg", "brandlogos", "brandfonts", "characters", "mascots", "emoji"]) {
   fs.rmSync(path.join(standalonePublic, name), { recursive: true, force: true });
 }
-console.log("Lean standalone output: optional asset folders were excluded; public source directories were left untouched.");
+const standaloneRoot = path.resolve(root, ".next", "standalone");
+if (standaloneRoot !== path.join(root, ".next", "standalone")) throw new Error("refusing to prune an unexpected path");
+for (const name of [".forge-data", "release", "release-nsis-final"]) {
+  fs.rmSync(path.join(standaloneRoot, name), { recursive: true, force: true });
+}
+console.log("Lean standalone output: optional assets, local session data, and saved release artifacts were excluded; source directories were left untouched.");
