@@ -391,7 +391,7 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
           </div>
           <label className="ml-auto flex items-center gap-2 text-[11.5px] text-[#858593]">
             <span>Project</span>
-            <select aria-label="Choose project" data-testid="code-project-select" value={project?.id ?? ""} onChange={(event) => selectCodeProject(event.target.value)} className="h-8 max-w-[260px] rounded-[8px] border border-[#373743] bg-[#191920] px-2.5 text-[12px] text-[#efeff4] outline-none focus:border-[#9672eb]">
+            <select aria-label="Choose project" title={project?.name} data-testid="code-project-select" value={project?.id ?? ""} onChange={(event) => selectCodeProject(event.target.value)} className="h-8 w-[360px] min-w-[220px] max-w-[36vw] rounded-[8px] border border-[#373743] bg-[#191920] px-2.5 text-[12px] text-[#efeff4] outline-none focus:border-[#9672eb]">
               {projects.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}{openProjectIds.includes(entry.id) ? " · On canvas" : ""}</option>)}
             </select>
           </label>

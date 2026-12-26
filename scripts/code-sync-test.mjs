@@ -185,7 +185,10 @@ async function runViewport(width, height, index) {
     await page.waitForSelector('[data-testid="code-mode-active"]', { timeout: 10_000 });
     assert.equal(await page.$eval('[data-testid="code-mode-active"]', (node) => node.textContent?.trim()), "Code", "the source workspace should clearly identify Code mode");
     assert.ok(await page.$('[data-testid="code-switch-design"]'), "Code mode should expose a clear Design switch");
-    if (screenshotDir && index === 1) await page.screenshot({ path: path.join(screenshotDir, "02-full-project-code-mode.png") });
+    const projectPicker = await page.$eval('[data-testid="code-project-select"]', (node) => ({ width: node.getBoundingClientRect().width, title: node.title }));
+    assert.ok(projectPicker.width > 260, `${width}x${height}: the project picker should be wider than its previous 260px cap: ${projectPicker.width}px`);
+    assert.equal(projectPicker.title, projects[0].name, "the project picker should expose the full current project name on hover");
+    if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, `02-full-project-code-mode-${width}x${height}.png`) });
     const explorerState = await page.evaluate(() => ({
       folders: [...document.querySelectorAll('[data-testid="code-folder"]')].map((node) => node.getAttribute("data-folder-path")),
       files: [...document.querySelectorAll('[data-testid="code-file"]')].map((node) => node.getAttribute("data-file-path")),
