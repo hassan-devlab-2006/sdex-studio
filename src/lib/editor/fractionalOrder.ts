@@ -8,8 +8,7 @@
 
 const DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 const BASE = DIGITS.length;
-const FIRST_DIGIT = DIGITS[0];
-const ZERO_CHAR = FIRST_DIGIT;
+const ZERO_CHAR = DIGITS[0];
 
 function digitIndex(ch: string): number {
   const idx = DIGITS.indexOf(ch);
@@ -58,7 +57,7 @@ function midpoint(a: string, b: string | null): string {
 
     // Digits are adjacent (bIdx === aIdx + 1).
     if (b !== null && i + 1 < b.length) {
-      return prefix + bChar;
+      return prefix + b[i];
     }
 
     prefix += aChar;
