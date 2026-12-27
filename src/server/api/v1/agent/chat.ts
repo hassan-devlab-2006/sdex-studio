@@ -2,6 +2,7 @@ import { limited } from "@/lib/server/guard";
 import { validSessionId } from "@/lib/server/sessions";
 import { readAgentKey } from "@/lib/server/agentKeys";
 import type { StreamEvent } from "@/lib/agent/provider";
+import { geminiContents, geminiTools, type GeminiToolDef, type GeminiTurn, type GeminiWireCall } from "@/lib/agent/gemini";
 
 /**
  * One turn of the in-product chat, streamed from the provider.
@@ -21,8 +22,10 @@ const AGNES = process.env.AGNES_BASE ?? "https://apihub.agnes-ai.com/v1";
 const MAX_TURNS = 24;
 const MAX_CHARS = 8000;
 
-type WireCall = { id: string; name: string; arguments: string };
-type Turn = { role: "user" | "assistant"; text: string; toolCalls?: WireCall[] } | { role: "tool"; text: string; toolCallId: string };
+type WireCall = GeminiWireCall;
+type Turn = GeminiTurn;
+type ToolDef = GeminiToolDef;
+
 
 type SelectionNode = { id: string; type: string; name: string; path?: string; text?: string };
 
@@ -125,6 +128,7 @@ export async function POST(req: Request) {
     | undefined;
   const recent = messages.slice(-MAX_TURNS);
   const system = systemPrompt(context, tools.length > 0, tools.some((t) => WRITE_NAMES.has(t.name)));
+  const geminiDeclarations = geminiTools(tools);
 
   /**
    * Each provider is asked in its own wire format and both are read back as the same frames, so the
@@ -174,10 +178,11 @@ export async function POST(req: Request) {
             headers: { "content-type": "application/json" },
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: system }] },
-              contents: recent
-                .filter((m) => m.role !== "tool")
-                .map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] })),
-              generationConfig: { temperature: 0.6, maxOutputTokens: 1024 },
+              contents: geminiContents(recent),
+              // The tools are declared here or the model cannot call one: an agent told it may edit
+              // the page, with no declarations, answers every request with prose and nothing lands.
+              ...(geminiDeclarations ? { tools: geminiDeclarations } : {}),
+              generationConfig: { temperature: 0.2, maxOutputTokens: 8192 },
             }),
             cache: "no-store",
           },
@@ -212,6 +217,8 @@ export async function POST(req: Request) {
       const decoder = new TextDecoder();
       let buffer = "";
       const calls: { id: string; name: string; args: string }[] = [];
+      // Gemini has no call id of its own, so one is made per part and this keeps two apart.
+      let geminiCalls = 0;
       try {
         for (;;) {
           const { value, done } = await reader.read();
@@ -250,9 +257,14 @@ export async function POST(req: Request) {
             }
             for (const part of chunk.candidates?.[0]?.content?.parts ?? []) {
               if (typeof part.text === "string" && part.text) send({ type: "text", delta: part.text });
-              // No tools are declared in this build, so a call cannot arrive yet. The mapping is here
-              // so that the day one is declared it lands as the same card the chat already draws.
-              else if (part.functionCall?.name) send({ type: "tool-start", call: { id: `${part.functionCall.name}-${Date.now()}`, name: part.functionCall.name, input: part.functionCall.args } });
+              // Gemini sends the whole call in one part, with its arguments already parsed. The id is
+              // made here because Gemini has none, and the counter keeps two calls in one frame apart.
+              else if (part.functionCall?.name) {
+                send({
+                  type: "tool-start",
+                  call: { id: `${part.functionCall.name}-${Date.now()}-${++geminiCalls}`, name: part.functionCall.name, input: part.functionCall.args },
+                });
+              }
             }
           }
         }
