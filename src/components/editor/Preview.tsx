@@ -8,6 +8,7 @@ import { ELEMENTS } from "@/lib/ast/registry";
 import { ICON_MAP } from "@/lib/ast/icons";
 import { LazyMascot } from "@/components/mascot/LazyMascot";
 import { styleToCss } from "@/lib/ast/style";
+import { SECTION_PERF_STYLE } from "@/lib/editor/styleIsolation";
 import { responsiveHooks } from "@/lib/ast/responsive";
 import type { ForgeNode } from "@/lib/ast/types";
 import { TextEditor } from "./TextEditor";
@@ -224,8 +225,11 @@ const NO_SUBSCRIBE = () => () => {};
  * block asks the selection store whether it is selected, so a click redraws the two blocks that
  * gained and lost the highlight instead of walking the tree to find out which ones were affected.
  */
-function nodeViewEqual(a: { node: ForgeNode; handlers: PreviewHandlers }, b: { node: ForgeNode; handlers: PreviewHandlers }) {
-  return a.node === b.node;
+function nodeViewEqual(
+  a: { node: ForgeNode; handlers: PreviewHandlers; depth?: number },
+  b: { node: ForgeNode; handlers: PreviewHandlers; depth?: number },
+) {
+  return a.node === b.node && a.depth === b.depth;
 }
 
 const NodeView = memo(NodeViewImpl, nodeViewEqual);
@@ -262,13 +266,13 @@ function OptionalEmojiImage({ common, src, alt, style }: { common: object; src: 
   );
 }
 
-function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; handlers: PreviewHandlers }): ReactNode {
+function NodeViewImpl({ node, handlers: renderHandlers, depth = 0 }: { node: ForgeNode; handlers: PreviewHandlers; depth?: number }): ReactNode {
   const hr = useContext(HandlersRef);
   const handlers = (hr ? new Proxy({} as PreviewHandlers, { get: (_t, k) => (k === "selectedId" || k === "selectedIds" ? renderHandlers[k as "selectedId"] : hr.current[k as keyof PreviewHandlers]) }) : renderHandlers);
   const def = ELEMENTS[node.type];
   const tag = node.type === "Heading" ? (/^h[1-6]$/.test(node.props.level ?? "") ? node.props.level : "h2") : def?.tag ?? "div";
   const Tag = tag as unknown as React.ElementType;
-  const style = styleToCss(node.style);
+  let style = styleToCss(node.style);
   // The flag comes from the selection store, not from a list passed down the tree: this block
   // redraws when its own highlight changes and stays put when somebody else's does.
   const tracksSelection = useContext(SelectTrack);
@@ -287,6 +291,13 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
   const editingNodeId = useSyncExternalStore(editStore.subscribe, editStore.nodeId, editStore.nodeId);
   if (!visible(node, rt)) return null;
   const live = !!rt?.interactive;
+  /**
+   * A page section that is off screen is work for pixels nobody is looking at: its own layout, paint
+   * and text are skipped until it comes near the viewport, and the placeholder height keeps the
+   * scrollbar where it was. Only the page's own top-level sections, and never the interactive preview
+   * where a click has to land on a real box: a nested block must always lay out with its parent.
+   */
+  if (depth === 1 && !live) style = { ...SECTION_PERF_STYLE, ...style };
 
   const hasText = ["Text", "Heading", "Button", "Badge"].includes(node.type);
   // The session is read from its own store, so this block redraws when it gains or loses one
@@ -428,7 +439,7 @@ function NodeViewImpl({ node, handlers: renderHandlers }: { node: ForgeNode; han
     return <Tag {...common} style={style} />;
   }
 
-  const children = node.children.map((child) => <NodeView key={child.id} node={child} handlers={handlers} />);
+  const children = node.children.map((child) => <NodeView key={child.id} node={child} handlers={handlers} depth={depth + 1} />);
   if (rt && node.props.feed) {
     (rt.feeds[node.props.feed] ?? []).forEach((raw, i) => {
       const bot = raw.startsWith("\u0001");
@@ -558,7 +569,7 @@ function PreviewFrameInner({
           style={{ zoom, maxWidth, margin: "0 auto" }}
           onClick={() => !interactive && handlers.onSelect(node.id)}
         >
-          <NodeView node={node} handlers={handlers} />
+          <NodeView node={node} handlers={handlers} depth={0} />
         </div>
       </RT.Provider></SelectTrack.Provider></DragTrack.Provider></HandlersRef.Provider>
     </div>

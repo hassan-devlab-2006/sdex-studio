@@ -210,6 +210,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
   }, [turns]);
 
   function stop() {
+    flushText();
     abortRef.current?.abort();
   }
 
@@ -224,6 +225,36 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
 
   function patchTool(turnId: string, callId: string, patch: (call: ToolCall) => ToolCall) {
     patchTurn(turnId, (turn) => ({ ...turn, tools: (turn.tools ?? []).map((c) => (c.id === callId ? patch(c) : c)) }));
+  }
+
+  /**
+   * Streaming text arrives one token at a time, and one setState per token means one React render per
+   * token: the reply is written faster than the screen refreshes, so most of those renders are thrown
+   * away. Deltas are collected and flushed once per frame instead, and anything else that arrives in
+   * between (a tool call, the end of the turn) flushes first so the order on screen never changes.
+   */
+  const textBuffer = useRef<{ id: string; text: string } | null>(null);
+  const textFrame = useRef(0);
+  function flushText() {
+    if (textFrame.current) {
+      cancelAnimationFrame(textFrame.current);
+      textFrame.current = 0;
+    }
+    const buffered = textBuffer.current;
+    textBuffer.current = null;
+    if (!buffered || !buffered.text) return;
+    const add = buffered.text;
+    patchTurn(buffered.id, (t) => ({ ...t, text: t.text + add }));
+  }
+  function queueText(id: string, delta: string) {
+    const buffered = textBuffer.current;
+    textBuffer.current = buffered && buffered.id === id ? { id, text: buffered.text + delta } : { id, text: delta };
+    if (!textFrame.current) {
+      textFrame.current = requestAnimationFrame(() => {
+        textFrame.current = 0;
+        flushText();
+      });
+    }
   }
 
   /**
@@ -297,9 +328,11 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
       lastEventRef.current = Date.now();
       if (event.type === "text") {
         log.push({ type: "assistant.text.delta", delta: event.delta });
-        patchTurn(reply.id, (t) => ({ ...t, text: t.text + event.delta }));
+        queueText(reply.id, event.delta);
       }
       else if (event.type === "tool-start") {
+        // Whatever the model said before it made the call belongs above the card, so it lands first.
+        flushText();
         log.push({ type: "tool.started", callId: event.call.id, name: event.call.name });
         log.push({ type: "tool.arguments", callId: event.call.id, input: event.call.input });
         patchTurn(reply.id, (t) => {
@@ -309,8 +342,14 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
         });
       }
       else if (event.type === "tool-result") patchTool(reply.id, event.id, (c) => ({ ...c, state: event.error ? "error" : "done", result: event.result, error: event.error }));
-      else if (event.type === "error") patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: event.message }));
-      else if (event.type === "done") patchTurn(reply.id, (t) => ({ ...t, streaming: false }));
+      else if (event.type === "error") {
+        flushText();
+        patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: event.message }));
+      }
+      else if (event.type === "done") {
+        flushText();
+        patchTurn(reply.id, (t) => ({ ...t, streaming: false }));
+      }
     };
     const controller = new AbortController();
     abortRef.current = controller;
