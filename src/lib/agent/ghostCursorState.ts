@@ -8,6 +8,20 @@
 export type GhostCursorPhase = "idle" | "moving" | "hovering" | "acting" | "done" | "error";
 export type AgentActionTier = "safe" | "risky" | "destructive";
 
+/**
+ * The window event the chat uses to drive the cursor. The pane and the canvas are separate trees, and
+ * a write lands in the pane's tool loop, so the step travels as an event rather than through props
+ * threaded down from the editor shell.
+ */
+export const GHOST_STEP_EVENT = "forge:agent-step";
+export type GhostStep = {
+  toolName: string;
+  label: string;
+  phase: GhostCursorPhase;
+  tier?: AgentActionTier;
+  target: GhostCursorTarget;
+};
+
 export interface GhostCursorTarget {
   readonly projectId: string;
   readonly nodeId?: string;

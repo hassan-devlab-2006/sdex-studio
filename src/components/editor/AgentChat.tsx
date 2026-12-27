@@ -24,6 +24,8 @@ import { postReport, REPORT_TOOL, type AgentNote } from "@/lib/agent/reports";
 import { WRITE_TOOLS, runWrite } from "@/lib/agent/writeTools";
 import { useSelectionIds } from "@/lib/editor/selectionStore";
 import { clearKey, connectIfSaved, saveKey, serverProvider, PROVIDERS } from "@/lib/agent/remote";
+import { GHOST_STEP_EVENT, type GhostStep } from "@/lib/agent/ghostCursorState";
+import { ACTIVITY_EVENT } from "./LiveAgentBadge";
 import { Icon } from "./Icon";
 import { Environment } from "./Environment";
 
@@ -50,6 +52,35 @@ const uid = () => `t${Date.now().toString(36)}${Math.random().toString(36).slice
 function toolLine(name: string): string {
   const clean = name.replace(/[_.]/g, " ");
   return clean.charAt(0).toUpperCase() + clean.slice(1);
+}
+
+/**
+ * What the canvas should light up for a write that just landed: the block it touched and what it did
+ * to it. The answer comes from the tool's own result first, because that is the id the document
+ * really has, and from the arguments only when the result carries no id.
+ */
+function activityFor(name: string, args: Record<string, unknown>, result: Record<string, unknown>): { nodeId: string; action: string } | null {
+  const first = (value: unknown) => (Array.isArray(value) && typeof value[0] === "string" ? value[0] : "");
+  const text = (value: unknown) => (typeof value === "string" && value ? value : "");
+  const nodeId =
+    text(result.id) ||
+    text(result.changed) ||
+    first(result.copies) ||
+    first(result.moved) ||
+    first(result.deleted) ||
+    first(args.node_ids) ||
+    text(args.node_id) ||
+    text(args.parent_id);
+  if (!nodeId) return null;
+  const action =
+    name === "insert_component" || name === "add_section" || name === "duplicate_elements"
+      ? "add"
+      : name === "delete_elements" || name === "delete_page"
+        ? "remove"
+        : name === "plan_pages" || name === "create_page"
+          ? "replace"
+          : "edit";
+  return { nodeId, action };
 }
 
 function ToolCard({ call }: { call: ToolCall }) {
@@ -195,6 +226,42 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
     patchTurn(turnId, (turn) => ({ ...turn, tools: (turn.tools ?? []).map((c) => (c.id === callId ? patch(c) : c)) }));
   }
 
+  /**
+   * The canvas follows the agent. A write that lands lights the block it touched: the live badge pins
+   * to it and the ghost cursor moves to it, so a run is something the person watches happen on their
+   * own page instead of a pane scrolling beside a document that changes by itself. Both fade on their
+   * own a moment after the last write, so a finished run leaves the canvas clean.
+   */
+  const activityTimer = useRef(0);
+  const lastLit = useRef<{ projectId: string; nodeId: string } | null>(null);
+  function lightUp(name: string, args: Record<string, unknown>, result: Record<string, unknown>) {
+    const lit = activityFor(name, args, result);
+    if (!lit) return;
+    const projectId = contextRef.current().activeProject.id;
+    lastLit.current = { projectId, nodeId: lit.nodeId };
+    window.dispatchEvent(new CustomEvent(ACTIVITY_EVENT, { detail: lit }));
+    const step: GhostStep = {
+      toolName: name,
+      label: toolLine(name),
+      phase: "acting",
+      tier: lit.action === "remove" ? "destructive" : "risky",
+      target: { projectId, nodeId: lit.nodeId },
+    };
+    window.dispatchEvent(new CustomEvent<GhostStep>(GHOST_STEP_EVENT, { detail: step }));
+    window.clearTimeout(activityTimer.current);
+    activityTimer.current = window.setTimeout(clearActivity, 2600);
+  }
+  function clearActivity() {
+    window.clearTimeout(activityTimer.current);
+    const lit = lastLit.current;
+    lastLit.current = null;
+    window.dispatchEvent(new CustomEvent(ACTIVITY_EVENT, { detail: null }));
+    if (lit) {
+      const step: GhostStep = { toolName: "idle", label: "", phase: "idle", target: { projectId: lit.projectId, nodeId: lit.nodeId } };
+      window.dispatchEvent(new CustomEvent<GhostStep>(GHOST_STEP_EVENT, { detail: step }));
+    }
+  }
+
   async function send() {
     const text = draft.trim();
     if (!text || busy) return;
@@ -305,9 +372,13 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
           // call reads is the tree the last one wrote. It runs here, after the stream succeeded,
           // never inside the stream callback.
           const ctx = { ...contextRef.current(), runProjectId: runRef.current.projectId, plan: runRef.current.plan };
-          const done = WRITE_TOOLS.some((t) => t.name === call.name) ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx);
+          const isWrite = WRITE_TOOLS.some((t) => t.name === call.name);
+          const done = isWrite ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx);
           if (done.ok) {
             const r = (done.result ?? {}) as Record<string, unknown>;
+            // The block the write landed on is lit as soon as it is in the document, not when the
+            // whole turn finishes: the person sees where the agent is working while it works.
+            if (isWrite) lightUp(call.name, args, r);
             if (call.name === "create_project") {
               if (typeof r.project === "string") runRef.current.projectId = r.project;
               if (typeof r.name === "string") runRef.current.projectName = r.name;
@@ -387,6 +458,12 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
       setBusy(false);
     }
   }
+
+  // A pane that closes mid-run leaves nothing behind: the frame and the badge timer are dropped.
+  useEffect(() => () => {
+    if (textFrame.current) cancelAnimationFrame(textFrame.current);
+    window.clearTimeout(activityTimer.current);
+  }, []);
 
   // A run that goes quiet must say so: the pane marks the turn stalled, and the step retries itself.
   useEffect(() => {

@@ -75,6 +75,9 @@ import { PhoneGate, usePhoneGate } from "./PhoneGate";
 import { HomeScreen, type StartItem } from "./HomeScreen";
 import { GuidePanel, NoticeGate, SettingsPanel } from "./Transparency";
 import { LiveAgentBadge } from "./LiveAgentBadge";
+import { AgentGhostCursor } from "./AgentGhostCursor";
+import { GHOST_STEP_EVENT, type GhostStep } from "@/lib/agent/ghostCursorState";
+import { useAgentGhost } from "@/lib/agent/useAgentGhost";
 import { CrewBar } from "./AgentCrew";
 import { AgentSync } from "./ApiConnect";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
@@ -372,6 +375,34 @@ export default function Editor() {
     }, 350);
     return () => clearTimeout(idle);
   }, [activeProject]);
+  /**
+   * The agent's own cursor. A write in the chat lights the block it landed on, and the cursor is put
+   * on that block's box as the canvas has it right now, so the marker points at the element the
+   * person is looking at rather than at a coordinate from when the run started.
+   */
+  const ghost = useAgentGhost();
+  const [ghostAt, setGhostAt] = useState<{ x: number; y: number } | null>(null);
+  const emitGhostStep = ghost.emitStep;
+  useEffect(() => {
+    const onStep = (event: Event) => emitGhostStep((event as CustomEvent<GhostStep>).detail);
+    window.addEventListener(GHOST_STEP_EVENT, onStep);
+    return () => window.removeEventListener(GHOST_STEP_EVENT, onStep);
+  }, [emitGhostStep]);
+  const ghostTarget = ghost.cursor.visible ? ghost.cursor.target : null;
+  useEffect(() => {
+    const nodeId = ghostTarget?.nodeId;
+    if (!nodeId) {
+      setGhostAt(null);
+      return;
+    }
+    const el = document.querySelector(`[data-forge-id="${CSS.escape(nodeId)}"]`);
+    if (!el) {
+      setGhostAt(null);
+      return;
+    }
+    const box = el.getBoundingClientRect();
+    setGhostAt({ x: box.left + Math.min(28, Math.max(8, box.width / 2)), y: box.top + Math.min(24, Math.max(8, box.height / 2)) });
+  }, [ghostTarget]);
   /**
    * One id-to-node index per tree, cached against the tree object itself. It is not rebuilt when
    * the selection changes, and a twenty-block selection costs twenty lookups instead of fifty
@@ -1820,6 +1851,7 @@ export default function Editor() {
       <NoticeGate onGuide={() => setGuideOpen(true)} />
       {guideOpen && <GuidePanel onClose={() => setGuideOpen(false)} />}
       <LiveAgentBadge />
+      <AgentGhostCursor state={ghost.cursor} position={ghostAt} />
       {!mobile && <CrewBar projectId={activeProject.id} />}
       <AgentSync projects={projects} onPull={pullFromApi} />
       <div className="relative flex min-h-0 flex-1">
