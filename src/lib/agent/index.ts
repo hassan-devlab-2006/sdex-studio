@@ -22,6 +22,8 @@ export {
   createPermissionPolicyState,
   denyTool,
   evaluateToolPermission,
+  evaluateToolPermissionWithOneTimeApproval,
+  OneTimeApprovalGate,
   type PermissionDecision,
   type PermissionOutcome,
   type PermissionPolicyState,

@@ -14,7 +14,8 @@ import {
   allowToolForSession,
   createPermissionPolicyState,
   denyTool,
-  evaluateToolPermission,
+  evaluateToolPermissionWithOneTimeApproval,
+  OneTimeApprovalGate,
   type PermissionDecision,
   type PermissionPolicyState,
 } from "./permissionPolicy";
@@ -35,6 +36,7 @@ export function useAgentGhost(options?: {
   maxTrail?: number;
 }) {
   const budgetRef = useRef<AgentRunBudget>(new AgentRunBudget(options?.budgetLimits));
+  const oneTimeApprovalGate = useRef(new OneTimeApprovalGate());
   const [cursor, setCursor] = useState<GhostCursorState>(() =>
     createGhostCursorState(options?.maxTrail ?? 40),
   );
@@ -63,6 +65,7 @@ export function useAgentGhost(options?: {
 
   const startNewRun = useCallback((limits?: Partial<RunBudgetLimits>) => {
     budgetRef.current = new AgentRunBudget(limits ?? options?.budgetLimits);
+    oneTimeApprovalGate.current.clear();
     setPendingApproval(null);
     setStatusTick((n) => n + 1);
   }, [options?.budgetLimits]);
@@ -79,6 +82,7 @@ export function useAgentGhost(options?: {
 
   const stop = useCallback((reason = "Stopped by user.") => {
     budgetRef.current.cancel(reason);
+    oneTimeApprovalGate.current.clear();
     setPendingApproval(null);
     setCursor((prev) => resetGhostCursor(prev));
     setStatusTick((n) => n + 1);
@@ -86,7 +90,12 @@ export function useAgentGhost(options?: {
 
   const checkPermission = useCallback(
     (toolName: string, tier: AgentActionTier, summary?: string): PermissionDecision => {
-      const decision = evaluateToolPermission(policy, toolName, tier);
+      const decision = evaluateToolPermissionWithOneTimeApproval(
+        policy,
+        oneTimeApprovalGate.current,
+        toolName,
+        tier,
+      );
       if (decision.outcome === "prompt") {
         setPendingApproval({ toolName, decision, summary });
       }
@@ -96,8 +105,11 @@ export function useAgentGhost(options?: {
   );
 
   const approveOnce = useCallback(() => {
+    if (pendingApproval) {
+      oneTimeApprovalGate.current.approve(pendingApproval.toolName);
+    }
     setPendingApproval(null);
-  }, []);
+  }, [pendingApproval]);
 
   const approveForSession = useCallback((toolName: string) => {
     setPolicy((prev) => allowToolForSession(prev, toolName));

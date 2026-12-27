@@ -4,9 +4,8 @@ All modules added on `feat/foundation-core-modules` are strictly typed, zero-dep
 
 ## 1. Local Verification Before Merging PR #1
 ```bash
-pnpm tsc --noEmit
-npx tsx scripts/foundation-modules.test.mts
-npx tsx scripts/foundation-extended.test.mts
+pnpm exec tsc --noEmit
+pnpm test
 ```
 
 ## 2. Wire Atomic Undo/Redo + Agent Transactions (`src/components/editor/Editor.tsx`)

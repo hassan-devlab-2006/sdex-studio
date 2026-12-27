@@ -12,6 +12,8 @@ import {
   createPermissionPolicyState,
   denyTool,
   evaluateToolPermission,
+  evaluateToolPermissionWithOneTimeApproval,
+  OneTimeApprovalGate,
 } from "../src/lib/agent/permissionPolicy.ts";
 import { AgentRunBudget } from "../src/lib/agent/runBudget.ts";
 import { UnifiedToolRegistry } from "../src/lib/agent/toolRegistry.ts";
@@ -84,10 +86,30 @@ import { createMcpAdapter } from "../src/lib/agent/mcpAdapter.ts";
   assert.equal(evaluateToolPermission(policy, "swap_theme", "risky").outcome, "prompt");
   assert.equal(evaluateToolPermission(policy, "delete_project", "destructive").outcome, "prompt");
 
+  const oneTimeGate = new OneTimeApprovalGate();
+  oneTimeGate.approve("delete_project");
+  assert.equal(
+    evaluateToolPermissionWithOneTimeApproval(policy, oneTimeGate, "delete_project", "destructive").outcome,
+    "allow",
+  );
+  assert.equal(
+    evaluateToolPermissionWithOneTimeApproval(policy, oneTimeGate, "delete_project", "destructive").outcome,
+    "prompt",
+    "a one-time approval must not authorize a second invocation",
+  );
+
   policy = allowToolForSession(policy, "swap_theme");
   assert.equal(evaluateToolPermission(policy, "swap_theme", "risky").outcome, "allow");
   policy = denyTool(policy, "swap_theme");
   assert.equal(evaluateToolPermission(policy, "swap_theme", "risky").outcome, "deny");
+
+  const deniedOnceGate = new OneTimeApprovalGate();
+  deniedOnceGate.approve("swap_theme");
+  assert.equal(
+    evaluateToolPermissionWithOneTimeApproval(policy, deniedOnceGate, "swap_theme", "risky").outcome,
+    "deny",
+    "a one-time approval must not override an explicit denial",
+  );
 
   const registry = new UnifiedToolRegistry();
   registry.register({

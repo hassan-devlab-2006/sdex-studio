@@ -25,6 +25,25 @@ export interface PermissionPolicyState {
   readonly trustRiskyInSession: boolean;
 }
 
+/** Tracks explicit one-shot approvals and consumes each grant on its next check. */
+export class OneTimeApprovalGate {
+  private readonly approvedTools = new Set<string>();
+
+  approve(toolName: string): void {
+    if (!toolName.trim()) throw new Error("Tool name must not be empty.");
+    this.approvedTools.add(toolName);
+  }
+
+  consume(toolName: string): boolean {
+    const approved = this.approvedTools.delete(toolName);
+    return approved;
+  }
+
+  clear(): void {
+    this.approvedTools.clear();
+  }
+}
+
 export function createPermissionPolicyState(
   overrides: Partial<{
     sessionAllowedTools: Iterable<string>;
@@ -82,6 +101,25 @@ export function evaluateToolPermission(
     tier,
     reason: `Risky action "${toolName}" needs user approval before executing.`,
   };
+}
+
+/** Applies a one-shot approval only when normal policy would otherwise prompt. */
+export function evaluateToolPermissionWithOneTimeApproval(
+  policy: PermissionPolicyState,
+  oneTimeGate: OneTimeApprovalGate,
+  toolName: string,
+  tier: AgentActionTier,
+): PermissionDecision {
+  const decision = evaluateToolPermission(policy, toolName, tier);
+  const approvedOnce = oneTimeGate.consume(toolName);
+  if (decision.outcome === "prompt" && approvedOnce) {
+    return {
+      outcome: "allow",
+      tier,
+      reason: `Allowed once by user confirmation ("${toolName}").`,
+    };
+  }
+  return decision;
 }
 
 export function allowToolForSession(

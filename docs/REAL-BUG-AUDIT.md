@@ -3,10 +3,10 @@
 All findings below are verified directly against commit diffs in `hassan-devlab-2006/sdex-studio`.
 
 ## Fixed in This Branch (`feat/foundation-core-modules`)
-1. **Arabic/Unicode & multi-line JSX false conflicts in `src/lib/codegen/design-override-text.ts` (from `9490a7e`)**
-   - `mergeDesignText` previously required `raw === generatedText(before)`, where `SAFE_TEXT` allowed only ASCII word/punctuation characters. Plain Arabic JSX text nodes (`<p data-forge-id="a">مرحبا</p>`) always failed and reported a conflict.
-   - It also compared against `child.getFullStart()`, so Prettier/multi-line formatted JSX (`\n  Old text\n`) failed to merge.
-   - **Fixed directly in `src/lib/codegen/design-override-text.ts`** with regression tests in `scripts/design-override-unicode.test.mts`.
+1. **Arabic/Unicode & multi-line JSX text sync in `src/lib/codegen/design-override-text.ts`**
+   - The old implementation rejected plain non-ASCII text and required the entire JSX text span to match, so formatting whitespace around a multiline text value caused a false conflict.
+   - This branch now accepts Unicode letters/marks/numbers and replaces one unambiguous text span while preserving surrounding whitespace; nested, repeated, or otherwise ambiguous content remains a conflict.
+   - Regression coverage lives in `scripts/design-override-unicode.test.mts` and is included in `pnpm test`.
 
 ## Verified High-Impact Findings Still Open on `main`
 2. **Full multi-project snapshot duplication in `src/components/editor/Editor.tsx` (`9490a7e`, lines 580-595)**

@@ -2,7 +2,7 @@ import ts from "typescript";
 import type { ForgeNode, ForgeProject } from "../ast/types";
 
 // Use the same text representation as the project JSX generator.
-const SAFE_TEXT = /^[\w\s.,'’\-+%$#/:!?()&|]*$/;
+const SAFE_TEXT = /^[\p{L}\p{M}\p{N}\p{Pc}\s.,'’\-+%$#/:!?()&|]*$/u;
 function generatedText(value: string): string {
   return value && SAFE_TEXT.test(value) ? value : value ? `{${JSON.stringify(value)}}` : "";
 }
@@ -113,9 +113,24 @@ export function mergeDesignText(source: string, id: string, before: string, afte
         if (attrs.length === 1 && node.children.length === 1) {
           const child = node.children[0]!;
           const raw = source.slice(child.getFullStart(), child.getEnd());
-          const plain = ts.isJsxText(child) && raw === before && raw === generatedText(before);
+          let plainRange: { start: number; end: number } | undefined;
+          if (ts.isJsxText(child) && before.length > 0) {
+            const startInChild = raw.indexOf(before);
+            const nextMatch = raw.indexOf(before, startInChild + before.length);
+            if (startInChild >= 0 && nextMatch === -1) {
+              const prefix = raw.slice(0, startInChild);
+              const suffix = raw.slice(startInChild + before.length);
+              if (/^\s*$/u.test(prefix) && /^\s*$/u.test(suffix)) {
+                plainRange = {
+                  start: child.getFullStart() + startInChild,
+                  end: child.getFullStart() + startInChild + before.length,
+                };
+              }
+            }
+          }
           const expr = ts.isJsxExpression(child) && child.expression && ts.isStringLiteral(child.expression) && child.expression.text === before && raw === `{${child.expression.getText(file)}}`;
-          if (plain || expr) range = { start: child.getFullStart(), end: child.getEnd() };
+          if (plainRange) range = plainRange;
+          else if (expr) range = { start: child.getFullStart(), end: child.getEnd() };
         }
       }
     } else if (ts.isJsxSelfClosingElement(node)) {
