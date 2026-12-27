@@ -67,6 +67,8 @@ export type ChatRequest = {
     selectionNodes?: { id: string; type: string; name: string; path?: string; text?: string }[];
     /** The document as it stands, and how it was sent: the whole tree or an outline over the budget. */
     tree?: string;
+    /** A JPEG data URL of the window, when the person turned the agent's eyes on. */
+    screenshot?: string;
     treeMode?: "full" | "outline";
     treeTokens?: number;
     /** What this run has already made, so ids come from the run and not from a re-read. */

@@ -9,6 +9,8 @@ contextBridge.exposeInMainWorld("forgeDesktop", {
   recover: (action) => ipcRenderer.invoke("forge:recover", action),
   // Opens the operating system's directory picker and returns the selected folder path.
   chooseProjectFolder: () => ipcRenderer.invoke("forge:project:choose-folder"),
+  // A JPEG data URL of the window, for the agent's vision. Called as forgeDesktop.capture({ maxWidth }).
+  capture: (options) => ipcRenderer.invoke("forge:capture", options),
   store: {
     load: () => ipcRenderer.invoke("forge:store:load"),
     save: (payload) => ipcRenderer.invoke("forge:store:save", payload),

@@ -25,6 +25,7 @@ import { WRITE_TOOLS, runWrite } from "@/lib/agent/writeTools";
 import { useSelectionIds } from "@/lib/editor/selectionStore";
 import { clearKey, connectIfSaved, saveKey, serverProvider, PROVIDERS } from "@/lib/agent/remote";
 import { GHOST_STEP_EVENT, type GhostStep } from "@/lib/agent/ghostCursorState";
+import { canSee, captureWindow, setVision, visionOn } from "@/lib/agent/screenshot";
 import { ACTIVITY_EVENT } from "./LiveAgentBadge";
 import { Icon } from "./Icon";
 import { Environment } from "./Environment";
@@ -148,6 +149,9 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
   const [keyDraft, setKeyDraft] = useState("");
   /** A custom endpoint: the person says where it is and which model, so a local model can be used. */
   const [customOpen, setCustomOpen] = useState(false);
+  /** The agent's eyes: off unless the person turns them on, because every turn then carries an image. */
+  const [eyes, setEyes] = useState(false);
+  useEffect(() => setEyes(visionOn()), []);
   const [baseDraft, setBaseDraft] = useState("http://localhost:11434/v1");
   const [modelDraft, setModelDraft] = useState("");
   const [keyBusy, setKeyBusy] = useState(false);
@@ -353,6 +357,9 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
     }
 
     setBusy(true);
+    // One picture per turn, taken before the first step: the steps of a run edit the page, and the
+    // agent should be looking at what the person asked about, not at its own half-finished work.
+    const shot = eyes ? await captureWindow() : null;
     const onEvent = (event: StreamEvent) => {
       lastEventRef.current = Date.now();
       if (event.type === "text") {
@@ -403,6 +410,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
                 run: { ...runRef.current, plan: planStatus(runRef.current.plan, contextRef.current().activeProject.ast) },
                 selection,
                 selectionNodes: describeNodes(selection),
+                ...(shot ? { screenshot: shot } : {}),
                 // Built fresh each step: after a write the tree the model should see is the new one.
                 // Over the budget, buildContext sends the outline and says so instead of the whole tree.
                 ...(() => {
@@ -558,6 +566,18 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
         <span aria-hidden className={`h-[7px] w-[7px] flex-none rounded-full ${conn ? "bg-[#3f9f6f]" : "bg-[var(--fg-3)]"}`} />
         <span className="truncate text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-1)]">{agentName}</span>
         <span className="truncate text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{conn ? `${conn.label} · ${conn.model}` : agentKind}</span>
+        {canSee() && (
+          <button
+            type="button"
+            data-testid="chat-vision"
+            aria-pressed={eyes}
+            title={eyes ? "The agent sees a picture of the window each turn. Click to stop." : "Let the agent see a picture of the window each turn (costs tokens)."}
+            onClick={() => { const next = !eyes; setEyes(next); setVision(next); }}
+            className={`flex h-[24px] flex-none items-center rounded-[var(--radius-sm)] px-1.5 text-[length:var(--text-xs)] ${eyes ? "text-[color:var(--success)]" : "text-[color:var(--fg-3)]"} hover:bg-[var(--bg-4)]`}
+          >
+            Eyes
+          </button>
+        )}
         <button type="button" onClick={onClose} aria-label="Close chat" className="ml-auto flex h-[24px] w-[24px] flex-none items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-4)] hover:text-white">
           <Icon name="close" size={13} />
         </button>

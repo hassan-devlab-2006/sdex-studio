@@ -90,6 +90,24 @@ export const WRITE_TOOLS: ToolDef[] = [
     parameters: obj({ name: { type: "string" } }, ["name"]),
   },
   {
+    name: "set_layout",
+    description:
+      "Resize a block and set how its contents sit in it: width, height, maxWidth, minHeight, padding, gap, and grow (does it take the free space in its row). Sizes take px, %, rem, em, vh, vw, auto or fit-content. One call, one undo step, however many fields you set.",
+    parameters: obj(
+      {
+        node_id: { type: "string" },
+        width: { type: "string" },
+        height: { type: "string" },
+        maxWidth: { type: "string" },
+        minHeight: { type: "string" },
+        padding: { type: "string" },
+        gap: { type: "string" },
+        grow: { type: "boolean" },
+      },
+      ["node_id"],
+    ),
+  },
+  {
     name: "move_elements",
     description: "Move blocks into another parent at a position, or reorder them within their own parent.",
     parameters: obj({ node_ids: { type: "array", items: { type: "string" } }, parent_id: { type: "string" }, index: { type: "number" } }, ["node_ids", "parent_id"]),
@@ -235,6 +253,36 @@ export function runWrite(name: string, args: Record<string, unknown>, ctx: ToolC
         return next;
       });
       return done.ok ? { ok: true, revision: rev + 1, result: { copies: made } } : { ok: false, error: done.error, revision: rev };
+    }
+    case "set_layout": {
+      if (!one) return { ok: false, error: "node_id is required", revision: rev };
+      // A size is a size. Anything that is not a length is refused here rather than written into the
+      // style as a string the browser will ignore, which looks to the model like the change landed.
+      const LENGTH = /^(auto|fit-content|\d+(\.\d+)?(px|%|rem|em|vh|vw))$/;
+      const style: Record<string, string> = {};
+      const refused: string[] = [];
+      for (const key of ["width", "height", "maxWidth", "minHeight", "padding", "gap"] as const) {
+        const raw = args[key];
+        if (raw === undefined || raw === null || raw === "") continue;
+        const value = typeof raw === "number" ? `${raw}px` : String(raw).trim();
+        const short = value.split(" ").every((part) => LENGTH.test(part));
+        if (!short) {
+          refused.push(`${key} "${value}"`);
+          continue;
+        }
+        style[key] = value;
+      }
+      if (typeof args.grow === "boolean") style.flexGrow = args.grow ? "1" : "0";
+      if (!Object.keys(style).length) {
+        return { ok: false, error: `nothing to set${refused.length ? `: ${refused.join(", ")} is not a size` : ""}. Sizes take px, %, rem, em, vh, vw, auto or fit-content.`, revision: rev };
+      }
+      const done = ctx.commit("Resized a block", (ast) => {
+        if (!findNode(ast, one)) return { error: `no block with id ${one}` };
+        return mapTree(ast, one, (node) => ({ ...node, style: { ...node.style, ...style } }));
+      });
+      return done.ok
+        ? { ok: true, revision: rev + 1, result: { changed: one, style, ...(refused.length ? { refused } : {}) } }
+        : { ok: false, error: done.error, revision: rev };
     }
     case "move_elements": {
       if (!ids.length) return { ok: false, error: "no ids given", revision: rev };

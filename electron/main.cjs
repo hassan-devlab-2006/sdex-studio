@@ -496,6 +496,30 @@ ipcMain.handle("forge:window", (event, action) => {
   return { ok: true, maximized: w.isMaximized() };
 });
 
+/**
+ * A picture of the window, for the agent's own eyes.
+ *
+ * The agent can read the tree, and a tree is not the same as the page: spacing, contrast and what a
+ * section actually looks like are only in the pixels. The capture is taken here because only the
+ * desktop shell can ask Chromium for it, and it is returned as a data URL so the page can hand it to
+ * a model without a file ever landing on disk.
+ */
+ipcMain.handle("forge:capture", async (event, options) => {
+  const w = BrowserWindow.fromWebContents(event.sender);
+  if (!w) return { ok: false, error: "no window to capture" };
+  try {
+    const image = await w.webContents.capturePage();
+    const maxWidth = Math.max(320, Math.min(1600, Number(options?.maxWidth) || 1024));
+    const size = image.getSize();
+    const resized = size.width > maxWidth ? image.resize({ width: maxWidth, quality: "good" }) : image;
+    // JPEG at 70 is the smallest thing that still shows a layout: a PNG of a full page is megabytes
+    // of base64 in every turn, which costs tokens and latency for detail the model cannot use.
+    return { ok: true, dataUrl: `data:image/jpeg;base64,${resized.toJPEG(70).toString("base64")}`, width: resized.getSize().width, height: resized.getSize().height };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : "the window could not be captured" };
+  }
+});
+
 ipcMain.handle("forge:store:load", () => readStore());
 ipcMain.handle("forge:store:save", async (_event, payload) => writeStore(payload ?? {}));
 ipcMain.handle("forge:store:clear", async () => {

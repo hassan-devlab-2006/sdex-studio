@@ -29,7 +29,7 @@ type ToolDef = GeminiToolDef;
 
 type SelectionNode = { id: string; type: string; name: string; path?: string; text?: string };
 
-const WRITE_NAMES = new Set(["edit_content", "set_style", "insert_component", "delete_elements", "duplicate_elements", "move_elements", "plan_pages", "create_page", "rename_page", "delete_page", "show_page"]);
+const WRITE_NAMES = new Set(["edit_content", "set_style", "set_layout", "insert_component", "delete_elements", "duplicate_elements", "move_elements", "plan_pages", "create_page", "rename_page", "delete_page", "show_page"]);
 
 function systemPrompt(
   context:
@@ -76,7 +76,7 @@ function systemPrompt(
       ? "You can read the document with your tools: inspect_page, get_page_outline, get_node_detail, get_node_children, search_nodes, get_component_usage, get_related_nodes, inspect_workspace. Call them instead of guessing, and use the ids they return."
       : "You cannot edit the document yourself yet: you have no tools wired in this build, so never claim you changed something.",
     withWrites
-      ? "You can change the document with create_project, plan_pages, add_section, edit_content, set_style, insert_component, delete_elements, duplicate_elements, move_elements, create_page, rename_page, delete_page and show_page. For a site with more than one page, call plan_pages once with every page name before building anything; that list is the only place screen names come from. For a new brief, call create_project first so you build in a clean project, then add_section for the page structure, and edit_content to set the words and the properties such as a link target. One call is one intent and one undo step, so make one call per thing you are asked for, with the smallest change that does it. Read before you write when you need an id. After the calls, say in one short sentence what you changed, and never claim a change you did not make."
+      ? "You can change the document with create_project, plan_pages, add_section, edit_content, set_style, set_layout, insert_component, delete_elements, duplicate_elements, move_elements, create_page, rename_page, delete_page and show_page. For a site with more than one page, call plan_pages once with every page name before building anything; that list is the only place screen names come from. For a new brief, call create_project first so you build in a clean project, then add_section for the page structure, and edit_content to set the words and the properties such as a link target. One call is one intent and one undo step, so make one call per thing you are asked for, with the smallest change that does it. Read before you write when you need an id. After the calls, say in one short sentence what you changed, and never claim a change you did not make."
       : withTools
         ? "You cannot change anything yet, so never claim you changed something."
         : "",
@@ -92,6 +92,21 @@ function systemPrompt(
   ]
     .filter(Boolean)
     .join(" ");
+}
+
+/**
+ * The picture on the newest user turn, in Gemini's shape: an `inlineData` part beside the text. It is
+ * put on the last turn only, so a run that takes ten steps does not send ten copies of the same image.
+ */
+function geminiParts(
+  contents: { role: "user" | "model"; parts: Record<string, unknown>[] }[],
+  shot: string,
+): { role: "user" | "model"; parts: Record<string, unknown>[] }[] {
+  if (!shot) return contents;
+  const last = contents[contents.length - 1];
+  const media = /^data:(image\/(?:jpeg|png));base64,(.+)$/.exec(shot);
+  if (!last || last.role !== "user" || !media) return contents;
+  return [...contents.slice(0, -1), { ...last, parts: [...last.parts, { inlineData: { mimeType: media[1], data: media[2] } }] }];
 }
 
 export async function POST(req: Request) {
@@ -124,11 +139,15 @@ export async function POST(req: Request) {
   if (!saved) return Response.json({ error: "No model is connected yet. Your message stays here until one is." }, { status: 409 });
 
   const context = (body?.context ?? undefined) as
-    | { projectName?: string; page?: string; selection?: string[]; tree?: string; run?: { projectId?: string; projectName?: string; pages?: string[]; sections?: string[] } }
+    | { projectName?: string; page?: string; selection?: string[]; tree?: string; screenshot?: string; run?: { projectId?: string; projectName?: string; pages?: string[]; sections?: string[] } }
     | undefined;
+  // A data URL of a JPEG, or nothing. Anything else is dropped rather than forwarded to a provider
+  // that would reject the whole turn over it.
+  const shot = typeof context?.screenshot === "string" && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(context.screenshot) ? context.screenshot : "";
   const recent = messages.slice(-MAX_TURNS);
   const system = systemPrompt(context, tools.length > 0, tools.some((t) => WRITE_NAMES.has(t.name)));
   const geminiDeclarations = geminiTools(tools);
+
 
   /**
    * Each provider is asked in its own wire format and both are read back as the same frames, so the
@@ -157,12 +176,20 @@ export async function POST(req: Request) {
               model: openaiModel,
               messages: [
                 { role: "system", content: system },
-                ...recent.map((m) =>
+                ...recent.map((m, index) =>
                   m.role === "tool"
                     ? { role: "tool", tool_call_id: m.toolCallId, content: m.text }
                     : {
                         role: m.role,
-                        content: m.text || null,
+                        // The picture rides on the newest user turn, where the question is: an image on
+                        // an older turn would be re-sent with every step of the run.
+                        content:
+                          shot && m.role === "user" && index === recent.length - 1
+                            ? [
+                                { type: "text", text: m.text || "Look at the page as it stands." },
+                                { type: "image_url", image_url: { url: shot } },
+                              ]
+                            : m.text || null,
                         ...(m.role === "assistant" && m.toolCalls?.length
                           ? { tool_calls: m.toolCalls.map((c) => ({ id: c.id, type: "function", function: { name: c.name, arguments: c.arguments } })) }
                           : {}),
@@ -190,7 +217,7 @@ export async function POST(req: Request) {
             headers: { "content-type": "application/json" },
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: system }] },
-              contents: geminiContents(recent),
+              contents: geminiParts(geminiContents(recent), shot),
               // The tools are declared here or the model cannot call one: an agent told it may edit
               // the page, with no declarations, answers every request with prose and nothing lands.
               ...(geminiDeclarations ? { tools: geminiDeclarations } : {}),
