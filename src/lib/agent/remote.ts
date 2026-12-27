@@ -14,15 +14,16 @@
 import { providerRegistry, type ChatRequest, type ModelProvider, type StreamEvent } from "./provider";
 import { sessionId } from "@/lib/persist";
 
-export type ProviderId = "gemini" | "agnes";
+export type ProviderId = "gemini" | "agnes" | "custom";
 
 /** What each provider is called in the header and in the connect block. */
 export const PROVIDERS: Record<ProviderId, { label: string; keyHint: string; where: string }> = {
   gemini: { label: "Gemini", keyHint: "AIza…", where: "a key from Google AI Studio, free tier" },
   agnes: { label: "Agnes", keyHint: "sk-…", where: "a key from Agnes AI" },
+  custom: { label: "Custom", keyHint: "sk-… or empty", where: "Ollama, LM Studio or any OpenAI-compatible endpoint" },
 };
 
-export type Status = { connected: boolean; provider?: ProviderId; model?: string; savedAt?: string };
+export type Status = { connected: boolean; provider?: ProviderId; model?: string; savedAt?: string; baseUrl?: string };
 
 /** What the server says about this session's key. */
 export async function keyStatus(): Promise<Status> {
@@ -36,16 +37,19 @@ export async function keyStatus(): Promise<Status> {
 }
 
 /** Save a key. The server works out which provider it belongs to and checks it before storing it. */
-export async function saveKey(key: string): Promise<{ ok: boolean; provider?: ProviderId; model?: string; error?: string }> {
+export async function saveKey(
+  key: string,
+  options?: { provider?: ProviderId; baseUrl?: string; model?: string },
+): Promise<{ ok: boolean; provider?: ProviderId; model?: string; baseUrl?: string; error?: string }> {
   try {
     const res = await fetch("/api/v1/agent/key", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ session: sessionId(), key }),
+      body: JSON.stringify({ session: sessionId(), key, ...(options?.provider ? { provider: options.provider } : {}), ...(options?.baseUrl ? { baseUrl: options.baseUrl } : {}), ...(options?.model ? { model: options.model } : {}) }),
     });
-    const body = (await res.json().catch(() => null)) as { connected?: boolean; provider?: ProviderId; model?: string; error?: string } | null;
+    const body = (await res.json().catch(() => null)) as { connected?: boolean; provider?: ProviderId; model?: string; baseUrl?: string; error?: string } | null;
     if (!res.ok) return { ok: false, error: body?.error ?? `the key could not be saved (${res.status})` };
-    return { ok: true, provider: body?.provider, model: body?.model };
+    return { ok: true, provider: body?.provider, model: body?.model, baseUrl: body?.baseUrl };
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : "the key could not be saved" };
   }
@@ -107,12 +111,17 @@ export function serverProvider(id: ProviderId, model: string): ModelProvider {
  * Called when the chat pane opens: if this session already has a key, that provider is registered so
  * the pane is live from the first message. Returns what is connected, or null when nothing is.
  */
-export async function connectIfSaved(): Promise<{ provider: ProviderId; label: string; model: string } | null> {
+export async function connectIfSaved(): Promise<{ provider: ProviderId; label: string; model: string; baseUrl?: string } | null> {
   const status = await keyStatus();
   if (!status.connected || !status.model || !status.provider) {
     providerRegistry.set(null);
     return null;
   }
   providerRegistry.set(serverProvider(status.provider, status.model));
-  return { provider: status.provider, label: PROVIDERS[status.provider].label, model: status.model };
+  return {
+    provider: status.provider,
+    label: PROVIDERS[status.provider].label,
+    model: status.model,
+    ...(status.baseUrl ? { baseUrl: status.baseUrl } : {}),
+  };
 }

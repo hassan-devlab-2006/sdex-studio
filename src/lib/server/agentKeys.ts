@@ -12,7 +12,7 @@ import { dataRoot } from "./dataDir";
  * answers "connected" and when it was saved, and that is all a page can learn.
  */
 
-export type AgentProvider = "gemini" | "agnes";
+export type AgentProvider = "gemini" | "agnes" | "custom";
 
 export type AgentKey = {
   /** Which provider this key is for. One per session for now. */
@@ -21,6 +21,11 @@ export type AgentKey = {
   model: string;
   key: string;
   savedAt: string;
+  /**
+   * The base URL for an OpenAI-compatible endpoint: Ollama, LM Studio, vLLM, or a hosted gateway.
+   * Absent for the two providers whose address is fixed here.
+   */
+  baseUrl?: string;
 };
 
 const DIR = path.join(dataRoot(), "agent-keys");
@@ -37,10 +42,33 @@ export function looksLikeAgnesKey(raw: unknown): raw is string {
 }
 
 /**
+ * An OpenAI-compatible base URL, normalized. The person types the address the client library would
+ * take: `http://localhost:11434/v1`, not a full path to a completion. Loopback is allowed over plain
+ * HTTP because a model running on this machine has no certificate to present and never leaves it.
+ */
+export function normalizeBaseUrl(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim().replace(/\/+$/, "");
+  if (!trimmed) return null;
+  let url: URL;
+  try {
+    url = new URL(trimmed);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+  if (url.protocol === "http:") {
+    const local = ["localhost", "127.0.0.1", "[::1]", "0.0.0.0", "host.docker.internal"].includes(url.hostname);
+    if (!local) return null;
+  }
+  return url.toString().replace(/\/+$/, "");
+}
+
+/**
  * Which provider a pasted key belongs to, from its shape alone. Both providers we speak are
  * recognizable, so a person pastes one key into one field and the app works the rest out.
  */
-export function providerForKey(raw: unknown): AgentProvider | null {
+export function providerForKey(raw: unknown): Exclude<AgentProvider, "custom"> | null {
   if (looksLikeGeminiKey(raw)) return "gemini";
   if (looksLikeAgnesKey(raw)) return "agnes";
   return null;

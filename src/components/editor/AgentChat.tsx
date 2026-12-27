@@ -146,6 +146,10 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
   /** What this session is connected to, or null. Set from the server, never from the browser. */
   const [conn, setConn] = useState<{ label: string; model: string } | null>(provider ? { label: provider.label, model: provider.model } : null);
   const [keyDraft, setKeyDraft] = useState("");
+  /** A custom endpoint: the person says where it is and which model, so a local model can be used. */
+  const [customOpen, setCustomOpen] = useState(false);
+  const [baseDraft, setBaseDraft] = useState("http://localhost:11434/v1");
+  const [modelDraft, setModelDraft] = useState("");
   const [keyBusy, setKeyBusy] = useState(false);
   const [keyError, setKeyError] = useState<string | null>(null);
   useEffect(() => {
@@ -298,6 +302,31 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
     if (!text || busy) return;
     setDraft("");
     await submit(text);
+  }
+
+  /**
+   * Connect a model. A pasted key names its own provider; a custom endpoint cannot, so when that
+   * block is open the address and the model go with the request and the key may be empty, which is
+   * what a model running on this machine needs.
+   */
+  async function connect() {
+    if (keyBusy) return;
+    if (customOpen && !modelDraft.trim()) {
+      setKeyError("the model name is required: it is what the endpoint will be asked for");
+      return;
+    }
+    setKeyBusy(true);
+    setKeyError(null);
+    const r = await saveKey(keyDraft, customOpen ? { provider: "custom", baseUrl: baseDraft.trim(), model: modelDraft.trim() } : undefined);
+    setKeyBusy(false);
+    if (!r.ok) {
+      setKeyError(r.error ?? "the key was refused");
+      return;
+    }
+    const id = r.provider ?? "gemini";
+    providerRegistry.set(serverProvider(id, r.model ?? "gemini"));
+    setConn({ label: PROVIDERS[id].label, model: r.model ?? "gemini" });
+    setKeyDraft("");
   }
 
   /** One turn, from a message already in hand. Resume comes back through here. */
@@ -587,8 +616,42 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
         <div className="flex-none border-t border-[color:var(--line-2)] bg-[var(--bg-2)] p-2.5" data-testid="chat-connect">
           <p className="text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-1)]">Connect a model</p>
           <p className="mt-1 text-[length:var(--text-xs)] leading-[1.5] text-[color:var(--fg-3)]">
-            Paste a key from Google AI Studio (starts with AIza) or from Agnes AI (starts with sk-). It is kept on the server for this session, never in this browser, and no message ever carries it.
+            Paste a key from Google AI Studio (starts with AIza) or from Agnes AI (starts with sk-), or point the chat at any OpenAI-compatible endpoint. The key is kept on the server for this session, never in this browser, and no message ever carries it.
           </p>
+          <button
+            type="button"
+            data-testid="chat-custom-toggle"
+            onClick={() => { setCustomOpen((v) => !v); setKeyError(null); }}
+            className="mt-2 text-[length:var(--text-xs)] underline decoration-[color:var(--line-2)] underline-offset-2 text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]"
+          >
+            {customOpen ? "Use a key from Gemini or Agnes instead" : "Connect Ollama, LM Studio or another endpoint"}
+          </button>
+          {customOpen && (
+            <div className="mt-2 space-y-1.5" data-testid="chat-custom">
+              <input
+                aria-label="Endpoint base URL"
+                data-testid="chat-base-url"
+                value={baseDraft}
+                onChange={(e) => { setBaseDraft(e.target.value); setKeyError(null); }}
+                onFocus={(e) => e.currentTarget.select()}
+                placeholder="http://localhost:11434/v1"
+                autoComplete="off"
+                spellCheck={false}
+                className="h-[28px] w-full rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-1)] px-2 font-mono text-[length:var(--text-xs)] text-[color:var(--fg-1)] outline-none focus:border-[color:var(--line-2)]"
+              />
+              <input
+                aria-label="Model name"
+                data-testid="chat-model-name"
+                value={modelDraft}
+                onChange={(e) => { setModelDraft(e.target.value); setKeyError(null); }}
+                placeholder="llama3.1, qwen2.5-coder, gpt-4o-mini…"
+                autoComplete="off"
+                spellCheck={false}
+                className="h-[28px] w-full rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-1)] px-2 font-mono text-[length:var(--text-xs)] text-[color:var(--fg-1)] outline-none focus:border-[color:var(--line-2)]"
+              />
+              <p className="text-[length:var(--text-xs)] leading-[1.45] text-[color:var(--fg-3)]">The key is optional: leave it empty for a model on this machine.</p>
+            </div>
+          )}
           <div className="mt-2 flex gap-1.5">
             <input
               type="password"
@@ -597,7 +660,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
               value={keyDraft}
               onChange={(e) => { setKeyDraft(e.target.value); setKeyError(null); }}
               onFocus={(e) => e.currentTarget.select()}
-              onKeyDown={(e) => { if (e.key === "Enter") void (async () => { setKeyBusy(true); const r = await saveKey(keyDraft); setKeyBusy(false); if (r.ok) { const id = r.provider ?? "gemini"; providerRegistry.set(serverProvider(id, r.model ?? "gemini")); setConn({ label: PROVIDERS[id].label, model: r.model ?? "gemini" }); setKeyDraft(""); } else setKeyError(r.error ?? "the key was refused"); })(); }}
+              onKeyDown={(e) => { if (e.key === "Enter") void connect(); }}
               placeholder="AIza… or sk-…"
               autoComplete="off"
               spellCheck={false}
@@ -606,13 +669,8 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
             <button
               type="button"
               data-testid="chat-key-save"
-              disabled={keyBusy || !keyDraft.trim()}
-              onClick={async () => {
-                setKeyBusy(true);
-                const r = await saveKey(keyDraft);
-                setKeyBusy(false);
-                if (r.ok) { const id = r.provider ?? "gemini"; providerRegistry.set(serverProvider(id, r.model ?? "gemini")); setConn({ label: PROVIDERS[id].label, model: r.model ?? "gemini" }); setKeyDraft(""); } else setKeyError(r.error ?? "the key was refused");
-              }}
+              disabled={keyBusy || (!keyDraft.trim() && !customOpen) || (customOpen && !modelDraft.trim())}
+              onClick={() => void connect()}
               className="h-[28px] flex-none rounded-[var(--radius-sm)] border border-[color:var(--fg-1)] bg-[var(--fg-1)] px-2.5 text-[length:var(--text-sm)] font-semibold text-[color:var(--bg-0)] hover:bg-white disabled:opacity-35"
             >
               {keyBusy ? "Checking…" : "Save"}

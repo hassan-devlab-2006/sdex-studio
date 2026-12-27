@@ -135,10 +135,18 @@ export async function POST(req: Request) {
    * pane cannot tell them apart. Gemini streams `candidates[0].content.parts`; Agnes streams
    * OpenAI-shaped `choices[0].delta`.
    */
+  // Agnes and any OpenAI-compatible endpoint speak the same wire format; only the address and the
+  // model name differ, so one branch serves both and a local model is not a second code path.
+  const openaiBase = saved.provider === "custom" ? (saved.baseUrl ?? "") : AGNES;
+  const openaiModel =
+    saved.provider === "agnes" && saved.model === "agnes-2.5-flash" ? "agnes-3.0-flash" : saved.model;
+  if (saved.provider === "custom" && !openaiBase) {
+    return Response.json({ error: "The saved endpoint has no base URL. Connect it again from the chat." }, { status: 409 });
+  }
   const request: { url: string; init: RequestInit } =
-    saved.provider === "agnes"
+    saved.provider !== "gemini"
       ? {
-          url: `${AGNES}/chat/completions`,
+          url: `${openaiBase}/chat/completions`,
           init: {
             method: "POST",
             headers: { "content-type": "application/json", authorization: `Bearer ${saved.key}` },
@@ -146,7 +154,7 @@ export async function POST(req: Request) {
               // Their docs retire agnes-2.5-flash on 30 November 2026 and name agnes-3.0-flash as the
               // successor, so a key saved against the old name moves to the new one instead of
               // building on a model the provider has retired.
-              model: saved.provider === "agnes" && saved.model === "agnes-2.5-flash" ? "agnes-3.0-flash" : saved.model,
+              model: openaiModel,
               messages: [
                 { role: "system", content: system },
                 ...recent.map((m) =>
@@ -165,8 +173,12 @@ export async function POST(req: Request) {
                 ? { tools: tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.parameters } })), tool_choice: "auto" }
                 : {}),
               stream: true,
-              temperature: 0.6,
-              max_tokens: 1024,
+              temperature: 0.2,
+              // A local model writes a tool call in full or the turn is cut in half, so the ceiling is
+              // the model's own, not a pane-sized budget. Agnes keeps its proven 1024: changing the
+              // only provider that works today without a way to test it here is not a risk worth the
+              // tokens it would buy.
+              max_tokens: saved.provider === "custom" ? 8192 : 1024,
             }),
             cache: "no-store",
           },
