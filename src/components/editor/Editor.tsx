@@ -380,17 +380,17 @@ export default function Editor() {
    * on that block's box as the canvas has it right now, so the marker points at the element the
    * person is looking at rather than at a coordinate from when the run started.
    */
-  const ghost = useAgentGhost();
+  const agentCursor = useAgentGhost();
   const [ghostAt, setGhostAt] = useState<{ x: number; y: number } | null>(null);
-  const emitGhostStep = ghost.emitStep;
+  const emitGhostStep = agentCursor.emitStep;
   useEffect(() => {
     const onStep = (event: Event) => emitGhostStep((event as CustomEvent<GhostStep>).detail);
     window.addEventListener(GHOST_STEP_EVENT, onStep);
     return () => window.removeEventListener(GHOST_STEP_EVENT, onStep);
   }, [emitGhostStep]);
-  const ghostTarget = ghost.cursor.visible ? ghost.cursor.target : null;
+  const cursorTarget = agentCursor.cursor.visible ? agentCursor.cursor.target : null;
   useEffect(() => {
-    const nodeId = ghostTarget?.nodeId;
+    const nodeId = cursorTarget?.nodeId;
     if (!nodeId) {
       setGhostAt(null);
       return;
@@ -402,7 +402,7 @@ export default function Editor() {
     }
     const box = el.getBoundingClientRect();
     setGhostAt({ x: box.left + Math.min(28, Math.max(8, box.width / 2)), y: box.top + Math.min(24, Math.max(8, box.height / 2)) });
-  }, [ghostTarget]);
+  }, [cursorTarget]);
   /**
    * One id-to-node index per tree, cached against the tree object itself. It is not rebuilt when
    * the selection changes, and a twenty-block selection costs twenty lookups instead of fifty
@@ -1851,7 +1851,7 @@ export default function Editor() {
       <NoticeGate onGuide={() => setGuideOpen(true)} />
       {guideOpen && <GuidePanel onClose={() => setGuideOpen(false)} />}
       <LiveAgentBadge />
-      <AgentGhostCursor state={ghost.cursor} position={ghostAt} />
+      <AgentGhostCursor state={agentCursor.cursor} position={ghostAt} />
       {!mobile && <CrewBar projectId={activeProject.id} />}
       <AgentSync projects={projects} onPull={pullFromApi} />
       <div className="relative flex min-h-0 flex-1">

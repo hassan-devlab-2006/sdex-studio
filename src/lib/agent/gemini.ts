@@ -20,7 +20,7 @@ export type GeminiToolDef = { name: string; description: string; parameters: unk
  * is what makes the whole request come back 400, which reads in the pane as the provider refusing
  * every turn. This walks the schema and keeps only what the other side knows.
  */
-function geminiSchema(raw: unknown, depth = 0): Record<string, unknown> | null {
+export function geminiSchema(raw: unknown, depth = 0): Record<string, unknown> | null {
   if (!raw || typeof raw !== "object" || depth > 8) return null;
   const src = raw as Record<string, unknown>;
   const type = typeof src.type === "string" ? src.type.toLowerCase() : undefined;
@@ -53,7 +53,7 @@ function geminiSchema(raw: unknown, depth = 0): Record<string, unknown> | null {
 }
 
 /** The tool list in the shape Gemini declares it, or nothing at all when there is nothing to call. */
-function geminiTools(tools: ToolDef[]) {
+export function geminiTools(tools: GeminiToolDef[]) {
   if (!tools.length) return undefined;
   return [
     {
@@ -72,10 +72,10 @@ function geminiTools(tools: ToolDef[]) {
  * is sent back to the model as a user turn because Gemini's `Content.role` is only ever user or model,
  * and neighbouring turns of the same role are merged: a strict alternation is what the API validates.
  */
-function geminiContents(turns: Turn[]): { role: "user" | "model"; parts: Record<string, unknown>[] }[] {
+export function geminiContents(turns: GeminiTurn[]): { role: "user" | "model"; parts: Record<string, unknown>[] }[] {
   const names = new Map<string, string>();
   for (const turn of turns) {
-    if (turn.role === "assistant" && turn.toolCalls) for (const call of turn.toolCalls) names.set(call.id, call.name);
+    if (turn.role !== "tool" && turn.toolCalls) for (const call of turn.toolCalls) names.set(call.id, call.name);
   }
   const contents: { role: "user" | "model"; parts: Record<string, unknown>[] }[] = [];
   const push = (role: "user" | "model", parts: Record<string, unknown>[]) => {
@@ -85,36 +85,36 @@ function geminiContents(turns: Turn[]): { role: "user" | "model"; parts: Record<
     else contents.push({ role, parts });
   };
   for (const turn of turns) {
+    if (turn.role === "tool") {
+      // The id was made by this route or by the run; its name is on the call that asked for it. An id
+      // that names nothing is still answered, under the id itself, rather than dropped mid-turn.
+      const name = names.get(turn.toolCallId) ?? turn.toolCallId.replace(/-\d+$/, "") ?? "tool";
+      let response: unknown;
+      try {
+        const parsed = JSON.parse(turn.text) as unknown;
+        response = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : { result: parsed };
+      } catch {
+        response = { result: turn.text };
+      }
+      push("user", [{ functionResponse: { name, response } }]);
+      continue;
+    }
     if (turn.role === "user") {
       push("user", turn.text.trim() ? [{ text: turn.text }] : []);
       continue;
     }
-    if (turn.role === "assistant") {
-      const parts: Record<string, unknown>[] = [];
-      if (turn.text.trim()) parts.push({ text: turn.text });
-      for (const call of turn.toolCalls ?? []) {
-        let args: unknown = {};
-        try {
-          args = call.arguments ? JSON.parse(call.arguments) : {};
-        } catch {
-          args = {};
-        }
-        parts.push({ functionCall: { name: call.name, args: args && typeof args === "object" ? args : {} } });
+    const parts: Record<string, unknown>[] = [];
+    if (turn.text.trim()) parts.push({ text: turn.text });
+    for (const call of turn.toolCalls ?? []) {
+      let args: unknown = {};
+      try {
+        args = call.arguments ? JSON.parse(call.arguments) : {};
+      } catch {
+        args = {};
       }
-      push("model", parts);
-      continue;
+      parts.push({ functionCall: { name: call.name, args: args && typeof args === "object" ? args : {} } });
     }
-    // The id was made by this route or by the run; its name is on the call that asked for it. An id
-    // that names nothing is still answered, under the id itself, rather than dropped mid-turn.
-    const name = names.get(turn.toolCallId) ?? turn.toolCallId.replace(/-\d+$/, "") ?? "tool";
-    let response: unknown;
-    try {
-      const parsed = JSON.parse(turn.text) as unknown;
-      response = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : { result: parsed };
-    } catch {
-      response = { result: turn.text };
-    }
-    push("user", [{ functionResponse: { name, response } }]);
+    push("model", parts);
   }
   return contents;
 }
