@@ -327,11 +327,21 @@ export default function Editor() {
     future: [],
   });
 
-  const pristine = useRef<Map<string, string> | null>(null);
-  if (pristine.current === null) pristine.current = new Map(projects.map((p) => [p.id, JSON.stringify(p.ast) + p.name]));
+  /**
+   * What each project looked like when the session started: the tree object itself, not a copy of it.
+   * Every edit builds a new tree (immer, or a spread), so the same object still means "not touched",
+   * and the check is one pointer read per project instead of stringifying every project on every
+   * keystroke. A project is listed once its tree or its name is a different object than the one it
+   * opened with.
+   */
+  const pristine = useRef<Map<string, { ast: ForgeNode; name: string }> | null>(null);
+  if (pristine.current === null) pristine.current = new Map(projects.map((p) => [p.id, { ast: p.ast, name: p.name }]));
   const visibleProjects = useMemo(() => {
     const pr = pristine.current!;
-    return projects.filter((p) => !pr.has(p.id) || pr.get(p.id) !== JSON.stringify(p.ast) + p.name);
+    return projects.filter((p) => {
+      const base = pr.get(p.id);
+      return !base || base.ast !== p.ast || base.name !== p.name;
+    });
   }, [projects]);
 
   const activeProject = projects.find((p) => p.id === activeProjectId) ?? projects[0] ?? NO_PROJECT;
@@ -343,9 +353,23 @@ export default function Editor() {
   }, [previewOpen, activeProject.id, activeProject.codeFiles]);
   /** Whoever the person put in the crew is who the chat talks to; with an empty crew it is a plain agent. */
   const crew = useCrew(activeProjectId);
+  /**
+   * Export files are warmed only once the person has opened an export surface in this session. The
+   * cache is keyed on the project object and every edit makes a new one, so warming on every edit
+   * rebuilt the whole Next.js project for a dialog nobody had opened. The export still generates on
+   * demand, so what the person downloads is unchanged.
+   */
+  const warmExport = useRef(false);
   useEffect(() => {
-    if (!activeProject) return;
-    const idle = setTimeout(() => { getExportFiles(activeProject); }, 350);
+    if (exportOpen || codeOpen) warmExport.current = true;
+  }, [exportOpen, codeOpen]);
+  useEffect(() => {
+    if (!warmExport.current || !activeProject) return;
+    const idle = setTimeout(() => {
+      const whenIdle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+      if (whenIdle) whenIdle(() => getExportFiles(activeProject), { timeout: 1500 });
+      else getExportFiles(activeProject);
+    }, 350);
     return () => clearTimeout(idle);
   }, [activeProject]);
   /**
