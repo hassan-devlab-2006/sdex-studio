@@ -111,7 +111,10 @@ export function undo(log: UndoLog, projects: ForgeProject[]): UndoResult {
   const entry = log.past[log.past.length - 1];
   if (!entry) return { refused: "nothing to undo" };
   if (entry.kind === "snapshot") {
-    return { projects: entry.projects, log: { past: log.past.slice(0, -1), future: [entry, ...log.future] }, label: entry.label };
+    // The snapshot is the state this step left behind, so the step that undoes it is the state we are
+    // standing in: that is what redo has to put back.
+    const leaving: UndoEntry = { kind: "snapshot", label: entry.label, projects, activeProjectId: entry.activeProjectId };
+    return { projects: entry.projects, log: { past: log.past.slice(0, -1), future: [leaving, ...log.future] }, label: entry.label };
   }
   let next = projects;
   for (const [projectId, nodes] of Object.entries(entry.before)) {
