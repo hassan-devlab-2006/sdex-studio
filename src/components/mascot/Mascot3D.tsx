@@ -11,12 +11,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { parseDanceCatalog, poseFor, type DanceDefinition } from "@/lib/mascot/motion";
 import type { Group } from "three";
 import * as THREE from "three";
+import { AGENT_BODY_COLOR, MASCOT, SKIN_TONES } from "@/lib/mascot/palette";
 
 type P = Record<string, string | undefined>;
 const hex = (v: string | undefined, d: string) => (v && /^#[0-9a-fA-F]{6}$/.test(v) ? v : d);
-const AGENT_BODY: Record<string, string> = { bolt: "#e8ecf4", blob: "#7bd88f", chibi: "var(--fg-1)", orb: "#c9d6ff", catbot: "#ffd6a5", cube: "#ffcf5c", ghost: "#f4f4fb", dotty: "#ff8a5c", pinchy: "#e8643c", bitpet: "#6ec1ff", fluff: "#eef3fb", bun: "#f6d9e6", gizmo: "#ffd166" };
 const KINDS = ["human", "bolt", "blob", "chibi", "orb", "catbot", "cube", "ghost", "dotty", "pinchy", "bitpet", "fluff", "bun", "gizmo"];
-const SKIN = ["#f6d5b8", "#e8b896", "#c68e66", "#8d5a3b", "#5c3a24"];
 // head centre height per kind, and how high hats sit above it
 const HEAD: Record<string, { y: number; r: number }> = {
   human: { y: 2.05, r: 0.42 }, bolt: { y: 2.0, r: 0.5 }, blob: { y: 1.3, r: 0.62 }, chibi: { y: 2.05, r: 0.62 },
@@ -24,7 +23,7 @@ const HEAD: Record<string, { y: number; r: number }> = {
 };
 
 const mat = (color: string, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) => <meshStandardMaterial color={color} roughness={0.38} metalness={0.05} {...extra} />;
-const shade = (h: string, a: number) => { const c = new THREE.Color(h); return "#" + c.lerp(new THREE.Color(a > 0 ? "#ffffff" : "#000000"), Math.abs(a)).getHexString(); };
+const shade = (h: string, a: number) => { const c = new THREE.Color(h); return "#" + c.lerp(new THREE.Color(a > 0 ? MASCOT.white : MASCOT.black), Math.abs(a)).getHexString(); };
 
 function Eyes({ expr, color, gap, y, z, size = 1, ink }: { expr: string; color: string; gap: number; y: number; z: number; size?: number; ink?: string }) {
   const m = <meshBasicMaterial color={ink ?? color} />;
@@ -32,7 +31,7 @@ function Eyes({ expr, color, gap, y, z, size = 1, ink }: { expr: string; color: 
     if (kind === "line") return <mesh key={x} position={[x, y, z]}><boxGeometry args={[0.15 * size, 0.035, 0.02]} />{m}</mesh>;
     if (kind === "arc") return <mesh key={x} position={[x, y, z]} rotation={[0, 0, Math.PI]}><torusGeometry args={[0.065 * size, 0.018, 8, 16, Math.PI]} />{m}</mesh>;
     if (kind === "big") return <mesh key={x} position={[x, y, z]}><sphereGeometry args={[0.1 * size, 16, 16]} />{m}</mesh>;
-    if (kind === "heart") return <mesh key={x} position={[x, y, z]}><sphereGeometry args={[0.085 * size, 12, 12]} /><meshBasicMaterial color="#ff5c7a" /></mesh>;
+    if (kind === "heart") return <mesh key={x} position={[x, y, z]}><sphereGeometry args={[0.085 * size, 12, 12]} /><meshBasicMaterial color={MASCOT.warm} /></mesh>;
     if (kind === "visor") return <mesh key={x} position={[x, y, z]}><boxGeometry args={[0.2 * size, 0.1 * size, 0.02]} />{m}</mesh>;
     return <mesh key={x} position={[x, y, z]} scale={[1, 1.25, 0.6]}><sphereGeometry args={[0.065 * size, 16, 16]} />{m}</mesh>;
   };
@@ -52,7 +51,7 @@ function Hat({ id, color, top }: { id: string; color: string; top: number }) {
   switch (id) {
     case "cap": return <group position={[0, top - 0.1, 0]}><mesh><sphereGeometry args={[top * 0.0 + 0.5, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />{m}</mesh><mesh position={[0, -0.02, 0.45]} scale={[1, 0.2, 1]}><cylinderGeometry args={[0.35, 0.35, 0.2, 24]} />{m}</mesh></group>;
     case "beanie": return <group position={[0, top - 0.12, 0]}><mesh><sphereGeometry args={[0.5, 24, 12, 0, Math.PI * 2, 0, Math.PI / 1.9]} />{m}</mesh><mesh position={[0, 0.5, 0]}><sphereGeometry args={[0.1, 12, 12]} />{mat("#fff")}</mesh></group>;
-    case "crown": return <group position={[0, top - 0.05, 0]}><mesh><cylinderGeometry args={[0.32, 0.28, 0.2, 5]} />{mat("#f5c542", { metalness: 0.7, roughness: 0.25 })}</mesh>{[0, 1, 2, 3, 4].map((i) => <mesh key={i} position={[Math.sin((i / 5) * 6.283) * 0.3, 0.17, Math.cos((i / 5) * 6.283) * 0.3]}><coneGeometry args={[0.06, 0.18, 6]} />{mat("#f5c542", { metalness: 0.7, roughness: 0.25 })}</mesh>)}</group>;
+    case "crown": return <group position={[0, top - 0.05, 0]}><mesh><cylinderGeometry args={[0.32, 0.28, 0.2, 5]} />{mat(MASCOT.gold, { metalness: 0.7, roughness: 0.25 })}</mesh>{[0, 1, 2, 3, 4].map((i) => <mesh key={i} position={[Math.sin((i / 5) * 6.283) * 0.3, 0.17, Math.cos((i / 5) * 6.283) * 0.3]}><coneGeometry args={[0.06, 0.18, 6]} />{mat(MASCOT.gold, { metalness: 0.7, roughness: 0.25 })}</mesh>)}</group>;
     case "wizard": return <group position={[0, top - 0.05, 0]}><mesh><cylinderGeometry args={[0.6, 0.6, 0.03, 24]} />{m}</mesh><mesh position={[0, 0.4, 0]}><coneGeometry args={[0.36, 0.8, 24]} />{m}</mesh></group>;
     case "headband": return <mesh position={[0, top - 0.3, 0]}><torusGeometry args={[0.48, 0.05, 8, 32]} />{m}</mesh>;
     case "cowboy": return <group position={[0, top - 0.04, 0]}><mesh><cylinderGeometry args={[0.7, 0.7, 0.04, 28]} />{m}</mesh><mesh position={[0, 0.14, 0]}><cylinderGeometry args={[0.3, 0.38, 0.28, 24]} />{m}</mesh></group>;
@@ -144,11 +143,11 @@ function PixFace({ expr, color, z, y = 0, gap = 0.17, u = 0.085, eyes }: { expr:
 
 function Character({ p, dances }: { p: P; dances: readonly DanceDefinition[] }) {
   const kind = KINDS.includes(p.kind ?? "") ? (p.kind as string) : "human";
-  const body = hex(p.bodyColor, AGENT_BODY[kind] ?? "#3d5bd9");
+  const body = hex(p.bodyColor, AGENT_BODY_COLOR[kind] ?? MASCOT.ink);
   const glow = hex(p.glowColor, "var(--accent)");
   const dk = shade(body, -0.18), lt = shade(body, 0.45);
-  const skin = hex(p.skin, SKIN[1]), hair = hex(p.hair, "#4a2e1d");
-  const top = hex(p.topColor, "#3d5bd9"), bot = hex(p.bottomColor, "#2a2f45"), shoe = hex(p.shoesColor, "var(--fg-1)");
+  const skin = hex(p.skin, SKIN_TONES[1]), hair = hex(p.hair, "#4a2e1d");
+  const top = hex(p.topColor, MASCOT.ink), bot = hex(p.bottomColor, "#2a2f45"), shoe = hex(p.shoesColor, "var(--fg-1)");
   const expr = p.expr ?? "happy";
   const anim = p.anim ?? "idle";
   const speed = Math.max(0.25, Math.min(3, parseFloat(p.speed ?? "1") || 1));
@@ -172,7 +171,7 @@ function Character({ p, dances }: { p: P; dances: readonly DanceDefinition[] }) 
   const hatId = p.hat ?? "none", glId = p.glasses ?? "none", acc = p.acc ?? "none";
   const hatC = hex(p.hatColor, "#d94f4f"), accC = hex(p.accColor, "#f0b429");
   const plate = "#14161f";
-  const outId = p.outfit ?? "none", outC = hex(p.outfitColor, "#3d5bd9"), outT = hex(p.trimColor, "#f0b429");
+  const outId = p.outfit ?? "none", outC = hex(p.outfitColor, MASCOT.ink), outT = hex(p.trimColor, "#f0b429");
   const ink = "var(--bg-2)";
   const emis = (c: string) => ({ color: c, emissive: c, emissiveIntensity: 1.2 });
   const arm = (ref: React.RefObject<Group | null>, x: number, color: string, hand: string, len = 0.62, r = 0.1) => (
