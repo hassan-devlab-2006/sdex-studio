@@ -80,6 +80,8 @@ import { AgentGhostCursor } from "./AgentGhostCursor";
 import { BlockOverlay } from "./BlockOverlay";
 import { reorderArray } from "@/lib/editor/keyboardReorder";
 import { useDirection } from "@/lib/editor/direction";
+import { countRender, perfOn } from "@/lib/editor/renderCount";
+import { PerfOverlay } from "./PerfOverlay";
 import { GHOST_STEP_EVENT, type GhostStep } from "@/lib/agent/ghostCursorState";
 import { useAgentGhost } from "@/lib/agent/useAgentGhost";
 import { CrewBar } from "./AgentCrew";
@@ -386,6 +388,8 @@ export default function Editor() {
    */
   // The shell reads the way the person works; the canvas keeps the direction of its own content.
   const [dir] = useDirection();
+  // One line, off unless ?perf=1: it is the only way to know what a keystroke costs in this app.
+  countRender("Editor");
   const agentCursor = useAgentGhost();
   const [ghostAt, setGhostAt] = useState<{ x: number; y: number } | null>(null);
   const emitGhostStep = agentCursor.emitStep;
@@ -1898,6 +1902,7 @@ export default function Editor() {
         onSettings={() => { closePanels(); setSettingsOpen(true); }} />}
       <NoticeGate onGuide={() => setGuideOpen(true)} />
       {guideOpen && <GuidePanel onClose={() => setGuideOpen(false)} />}
+      {perfOn() && <PerfOverlay />}
       <LiveAgentBadge />
       <AgentGhostCursor state={agentCursor.cursor} position={ghostAt} />
       {!mobile && !home && <BlockOverlay projectId={activeProject.id} onResize={resizeSelection} onMove={moveSelection} />}

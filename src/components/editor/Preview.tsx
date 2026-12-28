@@ -9,6 +9,7 @@ import { ICON_MAP } from "@/lib/ast/icons";
 import { LazyMascot } from "@/components/mascot/LazyMascot";
 import { styleToCss } from "@/lib/ast/style";
 import { SECTION_PERF_STYLE } from "@/lib/editor/styleIsolation";
+import { countRender } from "@/lib/editor/renderCount";
 import { responsiveHooks } from "@/lib/ast/responsive";
 import type { ForgeNode } from "@/lib/ast/types";
 import { TextEditor } from "./TextEditor";
@@ -267,6 +268,7 @@ function OptionalEmojiImage({ common, src, alt, style }: { common: object; src: 
 }
 
 function NodeViewImpl({ node, handlers: renderHandlers, depth = 0 }: { node: ForgeNode; handlers: PreviewHandlers; depth?: number }): ReactNode {
+  countRender(`Node:${node.type}`);
   const hr = useContext(HandlersRef);
   const handlers = (hr ? new Proxy({} as PreviewHandlers, { get: (_t, k) => (k === "selectedId" || k === "selectedIds" ? renderHandlers[k as "selectedId"] : hr.current[k as keyof PreviewHandlers]) }) : renderHandlers);
   const def = ELEMENTS[node.type];
