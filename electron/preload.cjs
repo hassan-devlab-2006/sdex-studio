@@ -11,6 +11,20 @@ contextBridge.exposeInMainWorld("forgeDesktop", {
   chooseProjectFolder: () => ipcRenderer.invoke("forge:project:choose-folder"),
   // A JPEG data URL of the window, for the agent's vision. Called as forgeDesktop.capture({ maxWidth }).
   capture: (options) => ipcRenderer.invoke("forge:capture", options),
+  // Direct provider mode. The key stays in the main process: the page can save one and ask for a turn,
+  // and can never read it back.
+  agent: {
+    keyStatus: () => ipcRenderer.invoke("forge:agent:key-status"),
+    saveKey: (payload) => ipcRenderer.invoke("forge:agent:key-save", payload),
+    clearKey: () => ipcRenderer.invoke("forge:agent:key-clear"),
+    stream: (payload) => ipcRenderer.invoke("forge:agent:stream", payload),
+    cancel: (id) => ipcRenderer.invoke("forge:agent:cancel", id),
+    onStream: (handler) => {
+      const listener = (_event, payload) => handler(payload);
+      ipcRenderer.on("forge:agent:stream", listener);
+      return () => ipcRenderer.removeListener("forge:agent:stream", listener);
+    },
+  },
   store: {
     load: () => ipcRenderer.invoke("forge:store:load"),
     save: (payload) => ipcRenderer.invoke("forge:store:save", payload),

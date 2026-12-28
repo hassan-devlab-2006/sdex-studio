@@ -10,6 +10,7 @@
     "lint": "tsc --noEmit",
     "test": "tsx scripts/test.mts && tsx scripts/turn-loop.test.mts && tsx scripts/asset-packs.test.mts && tsx scripts/code-to-canvas-structural.test.mts && node scripts/wait-for-server.test.cjs && tsx scripts/foundation-modules.test.mts && tsx scripts/foundation-extended.test.mts && tsx scripts/design-override-unicode.test.mts && tsx scripts/gemini-adapter.test.mts && tsx scripts/phase2-units.test.mts && tsx scripts/order-migration.test.mts && tsx scripts/undo-log.test.mts && tsx scripts/editor-undo.test.mts && tsx scripts/first-run.test.mts && tsx scripts/style-isolation.test.mts",
     "test:gemini": "tsx scripts/gemini-smoke.mts",
+    "measure:direct": "tsx scripts/direct-vs-route.mts",
     "test:preview": "node scripts/preview-condition-test.mjs",
     "test:code-sync": "node scripts/code-sync-test.mjs",
     "test:code-template": "tsx scripts/code-to-canvas-real-template-e2e.mts",

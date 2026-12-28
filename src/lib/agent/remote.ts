@@ -13,6 +13,8 @@
 
 import { providerRegistry, type ChatRequest, type ModelProvider, type StreamEvent } from "./provider";
 import { sessionId } from "@/lib/persist";
+import { providerBody } from "./wire";
+import { systemPrompt, WRITE_NAMES } from "./system";
 
 export type ProviderId = "gemini" | "agnes" | "custom";
 
@@ -25,8 +27,36 @@ export const PROVIDERS: Record<ProviderId, { label: string; keyHint: string; whe
 
 export type Status = { connected: boolean; provider?: ProviderId; model?: string; savedAt?: string; baseUrl?: string };
 
+/** The desktop shell's bridge, when this page is running inside it. */
+type DesktopAgent = {
+  keyStatus: () => Promise<Status>;
+  saveKey: (payload: { key: string; provider?: ProviderId; model?: string; baseUrl?: string }) => Promise<{ ok: boolean; provider?: ProviderId; model?: string; baseUrl?: string; error?: string }>;
+  clearKey: () => Promise<{ ok: boolean }>;
+  stream: (payload: { id: string; body: unknown }) => Promise<{ ok: boolean; error?: string }>;
+  cancel: (id: string) => Promise<{ ok: boolean }>;
+  onStream: (handler: (payload: { id: string; frame: StreamEvent }) => void) => () => void;
+};
+
+/**
+ * Direct mode is decided here and nowhere else: if the shell's bridge is present, the main process
+ * holds the key and calls the provider itself. In a browser there is no bridge, so the route is used.
+ */
+export function desktopAgent(): DesktopAgent | null {
+  if (typeof window === "undefined") return null;
+  const bridge = (window as unknown as { forgeDesktop?: { agent?: DesktopAgent } }).forgeDesktop;
+  return bridge && bridge.agent ? bridge.agent : null;
+}
+
 /** What the server says about this session's key. */
 export async function keyStatus(): Promise<Status> {
+  const direct = desktopAgent();
+  if (direct) {
+    try {
+      return await direct.keyStatus();
+    } catch {
+      return { connected: false };
+    }
+  }
   try {
     const res = await fetch(`/api/v1/agent/key?session=${encodeURIComponent(sessionId())}`, { cache: "no-store" });
     if (!res.ok) return { connected: false };
@@ -41,6 +71,14 @@ export async function saveKey(
   key: string,
   options?: { provider?: ProviderId; baseUrl?: string; model?: string },
 ): Promise<{ ok: boolean; provider?: ProviderId; model?: string; baseUrl?: string; error?: string }> {
+  const direct = desktopAgent();
+  if (direct) {
+    try {
+      return await direct.saveKey({ key, ...(options?.provider ? { provider: options.provider } : {}), ...(options?.baseUrl ? { baseUrl: options.baseUrl } : {}), ...(options?.model ? { model: options.model } : {}) });
+    } catch (error) {
+      return { ok: false, error: error instanceof Error ? error.message : "the key could not be saved" };
+    }
+  }
   try {
     const res = await fetch("/api/v1/agent/key", {
       method: "POST",
@@ -56,7 +94,70 @@ export async function saveKey(
 }
 
 export async function clearKey(): Promise<void> {
+  const direct = desktopAgent();
+  if (direct) {
+    await direct.clearKey().catch(() => null);
+    return;
+  }
   await fetch(`/api/v1/agent/key?session=${encodeURIComponent(sessionId())}`, { method: "DELETE" }).catch(() => null);
+}
+
+/**
+ * One provider over the shell's bridge: the main process holds the key and calls the provider, so the
+ * turn never enters the local server. The body is built with the same code the route uses, so the two
+ * paths ask the provider the same question - only the address and the key live on different sides.
+ */
+export function desktopProvider(id: ProviderId, model: string): ModelProvider {
+  return {
+    id: `direct-${id}`,
+    label: PROVIDERS[id].label,
+    model,
+    async stream(request: ChatRequest, onEvent: (event: StreamEvent) => void) {
+      const agent = desktopAgent();
+      if (!agent) {
+        onEvent({ type: "error", message: "the desktop bridge is not there, so the direct path cannot run" });
+        return;
+      }
+      const turns = request.messages.slice(-24);
+      const tools = request.tools ?? [];
+      const system = systemPrompt(request.context, tools.length > 0, tools.some((tool) => WRITE_NAMES.has(tool.name)));
+      const body = providerBody({
+        provider: id,
+        model,
+        system,
+        turns,
+        tools,
+        shot: typeof request.context?.screenshot === "string" ? request.context.screenshot : "",
+      });
+      const requestId = `turn_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+      let settle: () => void = () => {};
+      const finished = new Promise<void>((resolve) => {
+        settle = resolve;
+      });
+      const off = agent.onStream(({ id: incoming, frame }) => {
+        if (incoming !== requestId) return;
+        onEvent(frame);
+        if (frame.type === "done" || frame.type === "error") settle();
+      });
+      const onAbort = () => {
+        void agent.cancel(requestId);
+        settle();
+      };
+      request.signal?.addEventListener("abort", onAbort, { once: true });
+      try {
+        const started = await agent.stream({ id: requestId, body });
+        if (!started.ok) {
+          onEvent({ type: "error", message: started.error ?? "the turn could not be sent" });
+          onEvent({ type: "done" });
+          return;
+        }
+        await finished;
+      } finally {
+        request.signal?.removeEventListener("abort", onAbort);
+        off();
+      }
+    },
+  };
 }
 
 /** One provider over the app's own chat route. The wire format is the server's business. */
@@ -117,7 +218,8 @@ export async function connectIfSaved(): Promise<{ provider: ProviderId; label: s
     providerRegistry.set(null);
     return null;
   }
-  providerRegistry.set(serverProvider(status.provider, status.model));
+  // Direct mode when the shell is there: the key is on this machine and so is the provider call.
+  providerRegistry.set(desktopAgent() ? desktopProvider(status.provider, status.model) : serverProvider(status.provider, status.model));
   return {
     provider: status.provider,
     label: PROVIDERS[status.provider].label,

@@ -9,6 +9,7 @@ const http = require("node:http");
 const fsSync = require("node:fs");
 const { spawn } = require("node:child_process");
 const { waitForServer } = require("./wait-for-server.cjs");
+const { createAgentDirect } = require("./agent-direct.cjs");
 
 const isDev = !app.isPackaged;
 const DEV_URL = process.env.FORGE_DEV_URL || "http://127.0.0.1:3100";
@@ -518,6 +519,27 @@ ipcMain.handle("forge:capture", async (event, options) => {
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : "the window could not be captured" };
   }
+});
+
+/**
+ * Direct provider mode: the main process asks the provider itself, so a turn does not have to enter
+ * the local Next server and be proxied back out. The key is read from a file beside the app's
+ * settings and never handed to the page; the request body is the renderer's, built with the same code
+ * the route uses, so both paths ask the same question.
+ */
+const agentDirect = createAgentDirect({ userDataDir: app.getPath("userData") });
+ipcMain.handle("forge:agent:key-status", () => agentDirect.status());
+ipcMain.handle("forge:agent:key-save", (_event, payload) => agentDirect.saveKey(payload ?? {}));
+ipcMain.handle("forge:agent:key-clear", () => agentDirect.clearKey());
+ipcMain.handle("forge:agent:cancel", (_event, id) => agentDirect.cancel(id));
+ipcMain.handle("forge:agent:stream", async (event, payload) => {
+  const id = payload && typeof payload.id === "string" ? payload.id : "";
+  if (!id || !payload || !payload.body) return { ok: false, error: "nothing to send" };
+  // The turn runs after this returns: the deltas arrive on the stream channel as they come.
+  void agentDirect.stream(id, payload.body, (frame) => {
+    if (!event.sender.isDestroyed()) event.sender.send("forge:agent:stream", { id, frame });
+  });
+  return { ok: true };
 });
 
 ipcMain.handle("forge:store:load", () => readStore());
