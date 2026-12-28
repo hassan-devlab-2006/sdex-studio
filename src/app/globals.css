@@ -254,10 +254,15 @@ input[type="color"]::-webkit-color-swatch {
   outline-offset: -2px;
   background: rgba(94, 234, 212, 0.1) !important;
 }
-/* The block in flight: a dashed ring, so a cross-project swap shows both halves before the drop. */
+/* The block in flight: a dashed ring and a lift, so the block you are moving reads as picked up and
+   the copy that stays behind reads as a hole rather than as the same block twice. */
 .forge-canvas-root [data-dragsource="true"] {
   outline: 2px dashed var(--accent) !important;
   outline-offset: 2px;
+  opacity: 0.55;
+  transform: scale(0.995);
+  filter: saturate(0.8);
+  transition: opacity 120ms ease, transform 120ms ease;
 }
 
 /* Where a block will land is drawn as one insertion line at the cursor, not as a per-block edge. */

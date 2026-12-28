@@ -20,6 +20,7 @@ import {
   cloneWithNewIds,
   findNode,
   findParent,
+  isDescendant,
   flatten,
   insertAfter,
   insertBefore,
@@ -76,6 +77,8 @@ import { HomeScreen, type StartItem } from "./HomeScreen";
 import { GuidePanel, NoticeGate, SettingsPanel } from "./Transparency";
 import { LiveAgentBadge } from "./LiveAgentBadge";
 import { AgentGhostCursor } from "./AgentGhostCursor";
+import { BlockOverlay } from "./BlockOverlay";
+import { reorderArray } from "@/lib/editor/keyboardReorder";
 import { GHOST_STEP_EVENT, type GhostStep } from "@/lib/agent/ghostCursorState";
 import { useAgentGhost } from "@/lib/agent/useAgentGhost";
 import { CrewBar } from "./AgentCrew";
@@ -729,6 +732,30 @@ export default function Editor() {
     withSelection((project, nodeId) => updateNode(project.ast, nodeId, (node) => ({ ...node, name: value })));
   }
 
+  /** A resize from the handles: one commit on release, so it is one undo step, not one per pixel. */
+  function resizeSelection(size: { width?: string; height?: string }) {
+    withSelection((project, nodeId) =>
+      updateNode(project.ast, nodeId, (node) => ({ ...node, style: { ...node.style, ...size } })),
+    );
+  }
+
+  /**
+   * Move the selected block among its siblings, the keyboard way. It is the same array move the
+   * pointer drag ends in (lib/editor/keyboardReorder), so both routes produce one identical commit.
+   */
+  function moveSelection(direction: -1 | 1) {
+    const anchor = sel();
+    if (!anchor) return;
+    const project = live().find((p) => p.id === anchor.projectId);
+    if (!project) return;
+    const parent = findParent(project.ast, anchor.nodeId);
+    if (!parent) return;
+    const at = parent.children.findIndex((child) => child.id === anchor.nodeId);
+    const moved = reorderArray(parent.children, at, direction);
+    if (!moved) return;
+    commit(live().map((p) => (p.id === project.id ? { ...p, ast: updateNode(p.ast, parent.id, (node) => ({ ...node, children: [...moved] })) } : p)));
+  }
+
   function setStyleDeep(key: string, value: string, deep: boolean) {
     if (!deep) { setStyle(key, value); return; }
     const apply = (n: ForgeNode, top: boolean): ForgeNode => ({
@@ -971,6 +998,17 @@ export default function Editor() {
     transferGuard?: () => boolean,
   ) {
     const drag = dragStore.get().drag;
+    // A block cannot be dropped into itself or into its own child: the tree would have to contain
+    // itself. It is refused here, with the reason on screen, instead of silently doing nothing.
+    if (drag?.nodeId) {
+      const target = findNode(projects.find((p) => p.id === projectId)?.ast ?? NO_PROJECT.ast, nodeId);
+      const source = projects.find((p) => p.id === drag.projectId);
+      if (target && source && (drag.nodeId === nodeId || isDescendant(source.ast, drag.nodeId, nodeId))) {
+        flash("A block cannot go inside itself.");
+        dragStore.end();
+        return;
+      }
+    }
     // The gesture carries the intent: Alt held means copy, and everything else follows from where
     // the block is dropped. There is no mode to switch on.
     const alt = dragStore.get().alt;
@@ -1666,6 +1704,13 @@ export default function Editor() {
         else undo();
         return;
       }
+      // Alt and an arrow moves the block among its siblings: the keyboard alternative to dragging,
+      // and the only way to reorder without a pointer at all.
+      if (event.altKey && (event.key === "ArrowUp" || event.key === "ArrowDown") && sel()) {
+        event.preventDefault();
+        moveSelection(event.key === "ArrowUp" ? -1 : 1);
+        return;
+      }
       if (mod && event.key.toLowerCase() === "d") {
         event.preventDefault();
         duplicateSelected();
@@ -1852,6 +1897,7 @@ export default function Editor() {
       {guideOpen && <GuidePanel onClose={() => setGuideOpen(false)} />}
       <LiveAgentBadge />
       <AgentGhostCursor state={agentCursor.cursor} position={ghostAt} />
+      {!mobile && !home && <BlockOverlay projectId={activeProject.id} onResize={resizeSelection} onMove={moveSelection} />}
       {!mobile && <CrewBar projectId={activeProject.id} />}
       <AgentSync projects={projects} onPull={pullFromApi} />
       <div className="relative flex min-h-0 flex-1">
