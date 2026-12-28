@@ -47,7 +47,7 @@ jobs:
           }
           if (-not $ready) { throw "the production server never answered on port 3100" }
           "production server ready, measuring"
-          node perf.mjs
+          node scripts/probes/perf.mjs
           Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "*node*" } | Stop-Process -Force -ErrorAction SilentlyContinue
 
       # A frame probe that dies with "no editor" cannot say why. Keep the report and the screenshot
