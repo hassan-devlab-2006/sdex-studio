@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ExportDialog } from "./ExportDialog";
 import type { Device, ForgeProject } from "@/lib/ast/types";
@@ -32,8 +32,8 @@ function FitBox({ children, enabled, onScale }: { children: React.ReactNode; ena
     /**
      * Reading scrollWidth forces the browser to lay the page out before it answers, so this is the one
      * expensive read here. A mutation observer on the whole subtree fires on every character typed in
-     * a block, and each of those used to cost a layout: now every trigger lands in the same frame, the
-     * read happens once, and a read that finds the same numbers changes nothing.
+     * a block, and each of those used to cost a layout: now every trigger lands in the same frame and
+     * the read happens once, and a read that finds the same numbers changes nothing.
      */
     let frame = 0;
     let last = { w: -1, h: -1, cw: -1 };
@@ -55,6 +55,8 @@ function FitBox({ children, enabled, onScale }: { children: React.ReactNode; ena
     const ro = new ResizeObserver(schedule);
     ro.observe(el);
     if (inner.current) ro.observe(inner.current);
+    // Only a change in the page's own children can change its width: watching attributes and text
+    // nodes as well would report every keystroke for a number that cannot have moved.
     const mo = new MutationObserver(schedule);
     mo.observe(el, { childList: true, subtree: true });
     return () => {
@@ -193,6 +195,41 @@ function ProjectPicker({ currentId, currentName, projects, onProject, onPlatform
 }
 
 /** The screen a project opens on: the name the caption shows under the project. */
+/**
+ * The frame's box on screen, kept current without asking the browser during a drag.
+ *
+ * `getBoundingClientRect()` on every dragover is a forced synchronous layout on every pointer move:
+ * the browser has to settle the page before it can answer, and a drag fires these dozens of times a
+ * second. The box only changes when the window, the panel or the scroll position does, so it is read
+ * then and cached; a drag reads the cache.
+ */
+function useFrameRects() {
+  const rects = useRef<Map<string, { left: number; width: number }>>(new Map());
+  const measure = useCallback(() => {
+    const next = new Map<string, { left: number; width: number }>();
+    // Every open frame at once, on the events that can move one - not on the pointer moves that
+    // merely read where it already is.
+    for (const el of document.querySelectorAll<HTMLElement>("[data-preview-body]")) {
+      const id = el.dataset.previewBody;
+      if (!id) continue;
+      const rect = el.getBoundingClientRect();
+      next.set(id, { left: rect.left, width: rect.width });
+    }
+    rects.current = next;
+  }, []);
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    // Capture, because the canvas scrolls inside its own container, not the window.
+    window.addEventListener("scroll", measure, { capture: true, passive: true });
+    return () => {
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", measure, { capture: true } as EventListenerOptions);
+    };
+  }, [measure]);
+  return { rects, measure };
+}
+
 function pageNameOf(ast: ForgeNode): string {
   const views = new Set<string>();
   const walk = (node: ForgeNode) => {
@@ -282,6 +319,8 @@ export function Canvas({
   onDeleteProject: (id: string) => void;
 }) {
   const [live, setLive] = useState(false);
+  // Frame boxes for the drag line, read when the window, a panel or the scroll moves - never per move.
+  const { rects: frameRects, measure: measureFrames } = useFrameRects();
   /** Which preview's project menu is open, and the name being typed into it. */
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState<string | null>(null);
@@ -608,15 +647,17 @@ export function Canvas({
                   event.preventDefault();
                   dragStore.setAlt(event.altKey);
                   if (frameHover !== project.id) setFrameHover(project.id);
-                  // Over the frame itself there is no block to insert beside: the line still follows the cursor.
-                  const rect = event.currentTarget.getBoundingClientRect();
+                  // Over the frame itself there is no block to insert beside: the line still follows the
+                  // cursor. The box comes from the cache, so a pointer move costs no layout.
+                  if (!frameRects.current.has(project.id)) measureFrames();
+                  const rect = frameRects.current.get(project.id) ?? { left: 0, width: 0 };
                   dragStore.over(null, { x: event.clientX, y: event.clientY, left: rect.left, width: rect.width });
                 }}
                 onDrop={(event) => {
                   event.preventDefault();
                   onFrameDrop(project.id, event.dataTransfer);
                 }}
-                data-preview-body=""
+                data-preview-body={project.id}
                 data-forge-device={device}
                 onPointerDown={(event) => startMarquee(event, project.id)}
                 onClickCapture={(event) => {
