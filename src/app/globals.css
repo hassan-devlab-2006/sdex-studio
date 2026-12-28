@@ -267,6 +267,31 @@ input[type="color"]::-webkit-color-swatch {
 
 /* Where a block will land is drawn as one insertion line at the cursor, not as a per-block edge. */
 
+/* The block that just landed says so in place: a ring that expands once and fades, so the eye finds
+   what moved without anything covering it. */
+@keyframes forgeDropped {
+  0% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.55); }
+  100% { box-shadow: 0 0 0 16px rgba(94, 234, 212, 0); }
+}
+.forge-canvas-root [data-dropped="true"] {
+  animation: forgeDropped 0.5s ease-out;
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge-canvas-root [data-dropped="true"] { animation: none; }
+}
+
+/* Magnetism: a zone that is ready to take the block leans toward it - the outline thickens and the
+   tint deepens, so the target is unmistakable before the hand lets go. */
+.forge-canvas-root [data-drop] {
+  transition: outline-color 90ms ease, background-color 90ms ease, box-shadow 90ms ease;
+}
+.forge-canvas-root [data-drop]:hover,
+.forge-canvas-root [data-drop="inside"] {
+  box-shadow: inset 0 0 0 1px var(--accent), 0 0 18px rgba(94, 234, 212, 0.28);
+}
+
 .forge-canvas-root input,
 .forge-canvas-root button {
   font: inherit;

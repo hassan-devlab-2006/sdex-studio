@@ -145,6 +145,8 @@ export type PreviewHandlers = {
   onNodeDragOver: (id: string, shiftKey: boolean, place: Place, pointer: { x: number; y: number; left: number; width: number }) => void;
   onNodeDrop: (id: string, shiftKey: boolean, dataTransfer: DataTransfer, place: Place) => void;
   onDragEnd: () => void;
+  /** The block that landed a moment ago, so it can say so without a toast in the way. */
+  droppedId?: string | null;
 };
 
 type Runtime = {
@@ -344,6 +346,7 @@ function NodeViewImpl({ node, handlers: renderHandlers, depth = 0 }: { node: For
     "data-selected": isSelected ? "true" : undefined,
     "data-drop": isDropTarget ? liveDropPlace ?? "inside" : undefined,
     "data-dragsource": isDragSource ? "true" : undefined,
+    "data-dropped": handlers.droppedId === node.id ? "true" : undefined,
     onClick: (event: React.MouseEvent<Element>) => {
       // A click inside an open session moves the caret; it never re-selects and never closes it.
       if (editing) { event.stopPropagation(); return; }

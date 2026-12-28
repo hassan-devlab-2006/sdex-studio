@@ -398,6 +398,17 @@ export default function Editor() {
   const [toured, setToured] = useState(false);
   /** The agent's own step list, from the same events that move the ghost cursor. */
   const [stepsOpen, setStepsOpen] = useState(false);
+  /**
+   * The block that just landed. It wears the mark for half a second, which is the whole confirmation:
+   * a toast would cover the thing that moved, and the person is looking at the thing that moved.
+   */
+  const [droppedId, setDroppedId] = useState<string | null>(null);
+  const droppedTimer = useRef(0);
+  const markDropped = useCallback((id: string) => {
+    setDroppedId(id);
+    window.clearTimeout(droppedTimer.current);
+    droppedTimer.current = window.setTimeout(() => setDroppedId(null), 520);
+  }, []);
   // One line, off unless ?perf=1: it is the only way to know what a keystroke costs in this app.
   countRender("Editor");
   const agentCursor = useAgentGhost();
@@ -1694,7 +1705,11 @@ export default function Editor() {
         dragStore.begin({ projectId, nodeId, ids: inSelection ? ids : [nodeId] });
       },
       onNodeDragOver: (nodeId, _s, place, pointer) => dragStore.over({ projectId, nodeId, place }, pointer),
-      onNodeDrop: (nodeId, shiftKey, dataTransfer, place) => dropOnNode(projectId, nodeId, shiftKey, dataTransfer, place),
+      onNodeDrop: (nodeId, shiftKey, dataTransfer, place) => {
+        dropOnNode(projectId, nodeId, shiftKey, dataTransfer, place);
+        markDropped(nodeId);
+      },
+      droppedId,
       onDragEnd: () => dragStore.end(),
     };
   });
