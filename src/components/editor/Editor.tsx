@@ -78,6 +78,7 @@ import { GuidePanel, NoticeGate, SettingsPanel } from "./Transparency";
 import { LiveAgentBadge } from "./LiveAgentBadge";
 import { AgentGhostCursor } from "./AgentGhostCursor";
 import { BlockOverlay } from "./BlockOverlay";
+import { GhostHandTour } from "./GhostHandTour";
 import { reorderArray } from "@/lib/editor/keyboardReorder";
 import { useDirection } from "@/lib/editor/direction";
 import { useLiveFactory } from "@/lib/editor/liveHandlers";
@@ -389,6 +390,11 @@ export default function Editor() {
    */
   // The shell reads the way the person works; the canvas keeps the direction of its own content.
   const [dir] = useDirection();
+  /**
+   * The first-run tour. It teaches the one gesture the app is built on - drag a section from one site
+   * into another - and it gets out of the way for good the first time somebody actually does it.
+   */
+  const [toured, setToured] = useState(false);
   // One line, off unless ?perf=1: it is the only way to know what a keystroke costs in this app.
   countRender("Editor");
   const agentCursor = useAgentGhost();
@@ -1006,6 +1012,8 @@ export default function Editor() {
     transferGuard?: () => boolean,
   ) {
     const drag = dragStore.get().drag;
+    // The tour's one lesson is this gesture: the first time a block really lands, it has been learned.
+    if (drag?.nodeId && drag.projectId !== projectId) setToured(true);
     // A block cannot be dropped into itself or into its own child: the tree would have to contain
     // itself. It is refused here, with the reason on screen, instead of silently doing nothing.
     if (drag?.nodeId) {
@@ -1907,6 +1915,7 @@ export default function Editor() {
         onSettings={() => { closePanels(); setSettingsOpen(true); }} />}
       <NoticeGate onGuide={() => setGuideOpen(true)} />
       {guideOpen && <GuidePanel onClose={() => setGuideOpen(false)} />}
+      {!mobile && !home && <GhostHandTour completedByAction={toured} onDismiss={() => setToured(true)} />}
       {perfOn() && <PerfOverlay />}
       <LiveAgentBadge />
       <AgentGhostCursor state={agentCursor.cursor} position={ghostAt} />
