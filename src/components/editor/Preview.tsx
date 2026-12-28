@@ -528,6 +528,25 @@ function PreviewFrameInner({
   trackSelection?: boolean;
 }) {
   const views = useMemo(() => { const o = new Set<string>(); collectViews(node, o); return Array.from(o); }, [node]);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  /**
+   * A section that scrolls out of view is skipped by the browser (content-visibility: auto), but the
+   * work inside it is not: an animation keeps its timeline running for pixels nobody can see. Chromium
+   * reports that transition, and this marks the section so the stylesheet can stop it. When it comes
+   * back the state flips back and it resumes.
+   */
+  useEffect(() => {
+    const host = canvasRef.current;
+    if (!host) return;
+    const onState = (event: Event) => {
+      const target = event.target as HTMLElement | null;
+      if (!target || !(target instanceof HTMLElement)) return;
+      const state = (event as Event & { data?: { currentState?: string } }).data?.currentState;
+      target.toggleAttribute("data-asleep", state !== "visible");
+    };
+    host.addEventListener("contentvisibilityautostatechange", onState as EventListener, true);
+    return () => host.removeEventListener("contentvisibilityautostatechange", onState as EventListener, true);
+  }, []);
   useFontLinks(node);
   const first = node.props.view0 || views[0] || "";
   const [view, setViewRaw] = useState(first);
@@ -570,6 +589,7 @@ function PreviewFrameInner({
       ) : null}
       <HandlersRef.Provider value={handlersRef}><DragTrack.Provider value={trackDrag}><SelectTrack.Provider value={trackSelection}><RT.Provider value={rt}>
         <div
+          ref={canvasRef}
           tabIndex={0} aria-label="Canvas preview" className="forge-canvas-root h-full w-full overflow-auto bg-[var(--bg-2)]"
           style={{ zoom, maxWidth, margin: "0 auto" }}
           onClick={() => !interactive && handlers.onSelect(node.id)}

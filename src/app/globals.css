@@ -282,6 +282,17 @@ input[type="color"]::-webkit-color-swatch {
   .forge-canvas-root [data-dropped="true"] { animation: none; }
 }
 
+/* A section the browser has taken off screen: its animations stop instead of running unseen, and it
+   takes no pointer events. It is restored the moment it scrolls back into view. */
+.forge-canvas-root [data-asleep],
+.forge-canvas-root [data-asleep] * {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+.forge-canvas-root [data-asleep] {
+  pointer-events: none !important;
+}
+
 /* Magnetism: a zone that is ready to take the block leans toward it - the outline thickens and the
    tint deepens, so the target is unmistakable before the hand lets go. */
 .forge-canvas-root [data-drop] {
