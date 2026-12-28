@@ -11,6 +11,12 @@ export type ForgeNode = {
   style: Styles;
   children: ForgeNode[];
   /**
+   * Where this block sits among its siblings, as a fractional key. Optional and additive: a document
+   * saved before it existed has none and is filled in on load (lib/ast/order), and the array is still
+   * what draws and exports the page. Absent on the root.
+   */
+  order?: string;
+  /**
    * On a group: where its children came from. The order of the siblings at the moment of grouping,
    * so ungrouping can drop each child back into its own slot instead of stacking them at the
    * group's index. Absent on everything that was not made by grouping.
