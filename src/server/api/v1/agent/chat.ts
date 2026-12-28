@@ -106,10 +106,12 @@ export async function POST(req: Request) {
           },
         }
       : {
-          url: `${GEMINI}/models/${encodeURIComponent(saved.model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(saved.key)}`,
+          // The key rides in a header, not in the URL: a query string ends up in logs, traces and
+          // anything that records the address of a request.
+          url: `${GEMINI}/models/${encodeURIComponent(saved.model)}:streamGenerateContent?alt=sse`,
           init: {
             method: "POST",
-            headers: { "content-type": "application/json" },
+            headers: { "content-type": "application/json", "x-goog-api-key": saved.key },
             body: JSON.stringify(providerBody({ provider: "gemini", model: saved.model, system, turns: recent, tools, shot })),
             cache: "no-store",
           },

@@ -101,7 +101,8 @@ function createAgentDirect({ userDataDir }) {
   /** The address a turn is sent to, built from the stored record only. */
   function addressFor(record) {
     if (record.provider === "gemini") {
-      return `${GEMINI}/models/${encodeURIComponent(record.model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(record.key)}`;
+      // The key is sent as a header (see the call site), never in the URL: a query string is logged.
+      return `${GEMINI}/models/${encodeURIComponent(record.model)}:streamGenerateContent?alt=sse`;
     }
     const base = record.provider === "custom" ? endpointFrom(record.baseUrl) : `${AGNES}/chat/completions`;
     return base;
@@ -132,7 +133,7 @@ function createAgentDirect({ userDataDir }) {
         method: "POST",
         headers: {
           "content-type": "application/json",
-          ...(record.provider === "gemini" ? {} : { authorization: `Bearer ${record.key}` }),
+          ...(record.provider === "gemini" ? { "x-goog-api-key": record.key } : { authorization: `Bearer ${record.key}` }),
         },
         body: JSON.stringify(body),
         signal: controller.signal,

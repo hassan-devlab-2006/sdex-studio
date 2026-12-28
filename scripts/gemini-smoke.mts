@@ -55,10 +55,10 @@ function body(turns: GeminiTurn[], withTools: boolean) {
 /** One turn against the provider, reading the SSE stream the way the route does. */
 async function turn(label: string, turns: GeminiTurn[], opts: { withTools: boolean; model?: string } = { withTools: true }): Promise<Streamed> {
   const model = opts.model ?? MODEL;
-  const url = `${BASE}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(KEY)}`;
+  const url = `${BASE}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
   const response = await fetch(url, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", "x-goog-api-key": KEY },
     body: body(turns, opts.withTools),
   });
 
@@ -154,9 +154,9 @@ console.log(`ok    the answer: ${answered.text.trim().replace(/\s+/g, " ").slice
 
 if (CHECK_ERRORS) {
   const badModel = `${MODEL}-does-not-exist`;
-  const response = await fetch(`${BASE}/models/${encodeURIComponent(badModel)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(KEY)}`, {
+  const response = await fetch(`${BASE}/models/${encodeURIComponent(badModel)}:streamGenerateContent?alt=sse`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", "x-goog-api-key": KEY },
     body: body([{ role: "user", text: "hi" }], false),
   });
   const raw = await response.text();
