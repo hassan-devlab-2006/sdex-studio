@@ -86,6 +86,8 @@ import { useLiveFactory } from "@/lib/editor/liveHandlers";
 import { migrateProject } from "@/lib/ast/order";
 import { emptyLog, record, redo as redoLog, undo as undoLog, type UndoLog } from "@/lib/editor/undoLog";
 import { demoSeeded, markDemoSeeded, seedDemoProjects } from "@/lib/editor/firstRun";
+import { stampImported } from "@/lib/editor/styleIsolation";
+import { composedTarget, findNodeElement } from "@/lib/editor/domLookup";
 import { countRender, perfOn } from "@/lib/editor/renderCount";
 import { PerfOverlay } from "./PerfOverlay";
 import { GHOST_STEP_EVENT, type GhostStep } from "@/lib/agent/ghostCursorState";
@@ -431,7 +433,7 @@ export default function Editor() {
       setGhostAt(null);
       return;
     }
-    const el = document.querySelector(`[data-forge-id="${CSS.escape(nodeId)}"]`);
+    const el = findNodeElement(nodeId);
     if (!el) {
       setGhostAt(null);
       return;
@@ -855,7 +857,7 @@ export default function Editor() {
     if (!anchor || !selectedNode || selectedNode.type === "Page") return;
     const pr = live().find((x) => x.id === anchor.projectId);
     const par = pr ? findParent(pr.ast, selectedNode.id) : null;
-    const el = document.querySelector(`[data-forge-id="${selectedNode.id}"]`) as HTMLElement | null;
+    const el = findNodeElement(selectedNode.id);
     const r = el?.getBoundingClientRect();
     if (pr && par && r) setGhost({ w: Math.max(80, Math.round(r.width)), h: Math.max(28, Math.round(r.height)), projectId: pr.id, parentId: par.id, index: siblingIndex(pr.ast, selectedNode.id), node: selectedNode, left: Math.max(8, Math.min(r.left, window.innerWidth - 120)), top: Math.max(64, Math.min(r.top, window.innerHeight - 80)) });
     deleteSelected();
@@ -1141,7 +1143,9 @@ export default function Editor() {
           let incoming = copying ? cloneWithNewIds(node) : node;
           if (crossProject) {
             const plan = planSwap(incoming, donor.ast, targetProject.ast);
-            incoming = plan.node;
+            // The block keeps the name of the project it came out of, so its own rules can be shown
+            // inside a layer scoped to that project instead of loose on the site it landed in.
+            incoming = stampImported(plan.node, donor.id);
             plans.push(plan.report);
           }
           targetAst = insertChild(targetAst, parentId, incoming, base + offset);
@@ -1224,8 +1228,8 @@ export default function Editor() {
           requiredOpenProjectIds: [sp.id, targetProject.id],
           apply: () => {
             const next = projects.map((project) =>
-              project.id === targetProject.id ? { ...project, ast: swapInTree(targetProject.ast, targetNode.id, intoTarget.node) }
-              : project.id === sp.id ? { ...project, ast: swapInTree(sp.ast, sn.id, intoSource.node) }
+              project.id === targetProject.id ? { ...project, ast: swapInTree(targetProject.ast, targetNode.id, stampImported(intoTarget.node, sp.id)) }
+              : project.id === sp.id ? { ...project, ast: swapInTree(sp.ast, sn.id, stampImported(intoSource.node, targetProject.id)) }
               : project,
             );
             commit(next);
@@ -1271,7 +1275,7 @@ export default function Editor() {
       const donor = projects.find((p) => p.id === source.projectId);
       if (donor) {
         const plan = planSwap(incoming, donor.ast, targetProject.ast);
-        incoming = plan.node;
+        incoming = stampImported(plan.node, donor.id);
         carryReport = plan.report;
       }
     } else if (fromElsewhere) incoming = adoptPart(incoming, targetProject);
@@ -1746,7 +1750,10 @@ export default function Editor() {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      const el = event.target as HTMLElement | null;
+      // Across a shadow boundary the event retargets to the host, so the element that is actually
+      // focused is read from the composed path: otherwise typing inside a mounted section would look
+      // like a shortcut pressed on the canvas.
+      const el = composedTarget(event) as HTMLElement | null;
       if (el?.closest('[role="dialog"]')) return;
       if (
         el &&

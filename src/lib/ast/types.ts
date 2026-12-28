@@ -22,6 +22,13 @@ export type ForgeNode = {
    * group's index. Absent on everything that was not made by grouping.
    */
   origin?: { parentId: string; order: string[] };
+  /**
+   * On a block that came from another project: which project it came out of, and the stylesheet that
+   * project carried, if it had one. A section keeps this after it lands, so the canvas can show its
+   * own rules inside a `@layer` scoped to that project instead of letting them loose on the site it
+   * was dropped into. Absent on everything that was made in the project it sits in.
+   */
+  importedFrom?: { projectId: string; css?: string };
 };
 
 export type ForgeProject = {

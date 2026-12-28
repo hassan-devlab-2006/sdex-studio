@@ -8,7 +8,9 @@ import { ELEMENTS } from "@/lib/ast/registry";
 import { ICON_MAP } from "@/lib/ast/icons";
 import { LazyMascot } from "@/components/mascot/LazyMascot";
 import { styleToCss } from "@/lib/ast/style";
-import { SECTION_PERF_STYLE } from "@/lib/editor/styleIsolation";
+import { importedStyleSheets, SECTION_PERF_STYLE, sourceScopeId } from "@/lib/editor/styleIsolation";
+import { SHADOW_SECTIONS, ShadowSection } from "./ShadowSection";
+import { composedTarget } from "@/lib/editor/domLookup";
 import { countRender } from "@/lib/editor/renderCount";
 import { responsiveHooks } from "@/lib/ast/responsive";
 import type { ForgeNode } from "@/lib/ast/types";
@@ -342,6 +344,9 @@ function NodeViewImpl({ node, handlers: renderHandlers, depth = 0 }: { node: For
   const common = {
     "data-forge-id": node.id,
     "data-forge-type": node.type,
+    // A section from another project carries its scope: its own rules are written against this
+    // attribute, so they reach this subtree and nothing else on the canvas.
+    "data-sdex-src": node.importedFrom ? sourceScopeId(node.importedFrom.projectId) : undefined,
     ...responsiveHooks(node),
     "data-selected": isSelected ? "true" : undefined,
     "data-drop": isDropTarget ? liveDropPlace ?? "inside" : undefined,
@@ -444,7 +449,16 @@ function NodeViewImpl({ node, handlers: renderHandlers, depth = 0 }: { node: For
     return <Tag {...common} style={style} />;
   }
 
-  const children = node.children.map((child) => <NodeView key={child.id} node={child} handlers={handlers} depth={depth + 1} />);
+  const rendered = node.children.map((child) => <NodeView key={child.id} node={child} handlers={handlers} depth={depth + 1} />);
+  /**
+   * A section from another project can be mounted in its own shadow root. Off by default: see
+   * ShadowSection for the four things the canvas cannot do across a shadow boundary. The scoped
+   * `@layer` path does not need any of them.
+   */
+  const children =
+    SHADOW_SECTIONS && node.importedFrom && depth === 1
+      ? [<ShadowSection key="shadow" projectId={node.importedFrom.projectId} css={node.importedFrom.css}>{rendered}</ShadowSection>]
+      : rendered;
   if (rt && node.props.feed) {
     (rt.feeds[node.props.feed] ?? []).forEach((raw, i) => {
       const bot = raw.startsWith("\u0001");
@@ -502,6 +516,27 @@ function NodeViewImpl({ node, handlers: renderHandlers, depth = 0 }: { node: For
   );
 }
 
+/**
+ * The stylesheets the imported sections on this canvas brought with them: one `@layer` per source
+ * project, every selector inside it confined to that section. Two sites can then carry the same class
+ * names without one of them winning, and the site they sit in keeps the last word.
+ */
+function ImportedStyles({ node }: { node: ForgeNode }) {
+  const sheets = useMemo(() => importedStyleSheets(node), [node]);
+  if (!sheets.length) return null;
+  return (
+    <>
+      {sheets.map((sheet) => (
+        <style
+          key={sheet.projectId}
+          data-sdex-src-style={sourceScopeId(sheet.projectId)}
+          dangerouslySetInnerHTML={{ __html: sheet.css }}
+        />
+      ))}
+    </>
+  );
+}
+
 function collectViews(node: ForgeNode, out: Set<string>) {
   if (node.props.view) node.props.view.split("|").forEach((v) => out.add(v));
   node.children.forEach((c) => collectViews(c, out));
@@ -539,7 +574,7 @@ function PreviewFrameInner({
     const host = canvasRef.current;
     if (!host) return;
     const onState = (event: Event) => {
-      const target = event.target as HTMLElement | null;
+      const target = composedTarget(event);
       if (!target || !(target instanceof HTMLElement)) return;
       const state = (event as Event & { data?: { currentState?: string } }).data?.currentState;
       target.toggleAttribute("data-asleep", state !== "visible");
@@ -594,6 +629,7 @@ function PreviewFrameInner({
           style={{ zoom, maxWidth, margin: "0 auto" }}
           onClick={() => !interactive && handlers.onSelect(node.id)}
         >
+          {!interactive && <ImportedStyles node={node} />}
           <NodeView node={node} handlers={handlers} depth={0} />
         </div>
       </RT.Provider></SelectTrack.Provider></DragTrack.Provider></HandlersRef.Provider>

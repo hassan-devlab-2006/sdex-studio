@@ -126,6 +126,20 @@ export function sanitizeNode(node: ForgeNode, depth = 0, counter = { count: 0 })
     if (order.length) origin = { parentId: clip(rawOrigin.parentId, 80), order };
   }
 
+  // Which project a block came from, and the stylesheet it brought. Only the shape is kept: a project
+  // id that could not be an id, and CSS that could close the `<style>` element it is written into,
+  // are dropped rather than carried into a page.
+  let importedFrom: ForgeNode["importedFrom"];
+  const rawImported = node.importedFrom as ForgeNode["importedFrom"] | undefined;
+  if (rawImported && typeof rawImported === "object" && typeof rawImported.projectId === "string") {
+    const projectId = clip(rawImported.projectId, 80);
+    if (/^[A-Za-z0-9_-]{1,80}$/.test(projectId)) {
+      const css = typeof rawImported.css === "string" ? clip(rawImported.css, 20000) : "";
+      const safeCss = css && !/<\/|@import/i.test(css) ? css : "";
+      importedFrom = { projectId, ...(safeCss ? { css: safeCss } : {}) };
+    }
+  }
+
   return {
     id: clip(String(node.id ?? ""), 80) || `n_${counter.count}`,
     type: node.type,
@@ -135,6 +149,7 @@ export function sanitizeNode(node: ForgeNode, depth = 0, counter = { count: 0 })
     children,
     ...(typeof node.order === "string" && node.order ? { order: clip(node.order, 40) } : {}),
     ...(origin ? { origin } : {}),
+    ...(importedFrom ? { importedFrom } : {}),
   };
 }
 

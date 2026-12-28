@@ -12,7 +12,7 @@ import {
   cloneSubtreeWithUniqueIds,
   type GenericAstNode,
 } from "./nodeGuard";
-import { isolateImportedStylesheet } from "./styleIsolation";
+import { isolateImportedStylesheet, stampImported } from "./styleIsolation";
 
 export interface CrossProjectDropInput<T extends GenericAstNode> {
   readonly sourceProjectId: string;
@@ -55,7 +55,8 @@ export function prepareCrossProjectDrop<T extends GenericAstNode>(
       : "";
 
   return {
-    clonedNode,
+    // The block knows where it came from, so the canvas can keep its rules inside a layer of its own.
+    clonedNode: Object.assign({}, clonedNode, stampImported({}, input.sourceProjectId, input.sourceCss)),
     idMap,
     nodeCount,
     orderKey,
