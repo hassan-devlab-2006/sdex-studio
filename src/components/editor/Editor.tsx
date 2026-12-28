@@ -83,6 +83,7 @@ import { AgentActivityDrawer } from "./AgentActivityDrawer";
 import { reorderArray } from "@/lib/editor/keyboardReorder";
 import { useDirection } from "@/lib/editor/direction";
 import { useLiveFactory } from "@/lib/editor/liveHandlers";
+import { migrateProject } from "@/lib/ast/order";
 import { countRender, perfOn } from "@/lib/editor/renderCount";
 import { PerfOverlay } from "./PerfOverlay";
 import { GHOST_STEP_EVENT, type GhostStep } from "@/lib/agent/ghostCursorState";
@@ -480,7 +481,7 @@ export default function Editor() {
         if (Array.isArray(parsed)) {
           const clean = parsed
             .filter((x) => x && typeof x.id === "string" && x.ast && typeof x.ast === "object")
-            .map((x) => sanitizeProject({ ...x, name: String(x.name ?? "Project").slice(0, 80) }));
+            .map((x) => migrateProject(sanitizeProject({ ...x, name: String(x.name ?? "Project").slice(0, 80) })));
           if (clean.length) {
             const repaired = dedupeProjectIds(clean);
             next = repaired.projects;

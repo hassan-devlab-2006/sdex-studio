@@ -13,7 +13,7 @@
  */
 
 import { assignInitialOrderKeys } from "@/lib/editor/fractionalOrder";
-import type { ForgeNode } from "./types";
+import type { ForgeNode, ForgeProject } from "./types";
 
 function needsKeys(node: ForgeNode): boolean {
   if (!node.children.length) return false;
@@ -47,4 +47,18 @@ export function countOrderKeys(node: ForgeNode): { withKey: number; without: num
   };
   walk(node);
   return { withKey, without };
+}
+
+/**
+ * A loaded project, with the order keys it was saved without.
+ *
+ * This is deliberately NOT part of sanitizeProject. Sanitising is also how the code-to-canvas sync
+ * asks "is this document already in its normal form?", and it answers by comparing the sanitised tree
+ * with the original; a migration that adds a field would make every project look abnormal and the
+ * sync would refuse to map anything. So the migration runs where a project is loaded, and nowhere
+ * that has to be able to say "this tree is already fine as it is".
+ */
+export function migrateProject(project: ForgeProject): ForgeProject {
+  const ast = withOrderKeys(project.ast);
+  return ast === project.ast ? project : { ...project, ast };
 }

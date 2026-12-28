@@ -1,7 +1,6 @@
 import type { ForgeNode, ForgeProject } from "./types";
 import { ELEMENTS } from "./registry";
 import { sanitizeProjectCodeFiles, sanitizeProjectCodeIssues } from "../codegen/code-files";
-import { withOrderKeys } from "./order";
 
 /**
  * AST validation and sanitising. The editor is the only writer today, but the
@@ -140,10 +139,7 @@ export function sanitizeNode(node: ForgeNode, depth = 0, counter = { count: 0 })
 }
 
 export function sanitizeProject(project: ForgeProject): ForgeProject {
-  const cleaned = sanitizeNode(project.ast);
-  // Every project that arrives here - from storage, from a file, from the bridge - leaves with an
-  // order key on every block that lacked one, from the order it already had.
-  const ast = cleaned ? withOrderKeys(cleaned) : cleaned;
+  const ast = sanitizeNode(project.ast);
   const codeFiles = project.codeFiles === undefined ? undefined : (sanitizeProjectCodeFiles(project.codeFiles)?.files ?? {});
   const codeFileIssues = project.codeFileIssues === undefined ? undefined : (sanitizeProjectCodeIssues(project.codeFileIssues) ?? {});
   return {

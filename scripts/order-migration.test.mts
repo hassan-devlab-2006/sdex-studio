@@ -7,7 +7,8 @@
  */
 
 import assert from "node:assert/strict";
-import { withOrderKeys, countOrderKeys } from "../src/lib/ast/order";
+import { withOrderKeys, countOrderKeys, migrateProject } from "../src/lib/ast/order";
+import { sanitizeProject } from "../src/lib/ast/validate";
 import { sortByOrderKey } from "../src/lib/editor/fractionalOrder";
 import { generateProjectFiles } from "../src/lib/codegen/react";
 import type { ForgeNode, ForgeProject } from "../src/lib/ast/types";
@@ -80,6 +81,23 @@ t("keys survive a round trip through JSON, which is how a project is saved", () 
   const reloaded = JSON.parse(JSON.stringify(migrated)) as ForgeNode;
   assert.deepEqual(countOrderKeys(reloaded), { withKey: 5, without: 1 });
   assert.equal(withOrderKeys(reloaded), reloaded, "nothing to migrate on the second load");
+});
+
+t("sanitising a project does NOT add keys, because code-to-canvas sync asks it whether a tree is already normal", () => {
+  // This is the regression that broke the code-to-canvas suite: syncCodeEditsToCanvas sanitises the
+  // project and refuses to map anything when the result differs from the original. A migration inside
+  // sanitizeProject made every in-memory project look abnormal.
+  const project = { id: "p1", name: "Site", ast: legacy } as unknown as ForgeProject;
+  const cleaned = sanitizeProject(project);
+  assert.equal(countOrderKeys(cleaned.ast).withKey, 0, "no keys are invented by sanitising");
+  assert.deepEqual(cleaned.ast, legacy, "and the tree comes back exactly as it went in");
+});
+
+t("migrating a project is what adds them, and only on the load path", () => {
+  const project = { id: "p1", name: "Site", ast: legacy } as unknown as ForgeProject;
+  const migrated = migrateProject(project);
+  assert.equal(countOrderKeys(migrated.ast).withKey, 5);
+  assert.equal(migrateProject(migrated), migrated, "a second load changes nothing, and returns the same object");
 });
 
 console.log(`\n${passed} checks passed`);
