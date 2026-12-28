@@ -1,0 +1,139 @@
+/**
+ * Undo and redo as a log of what changed, not a stack of whole documents.
+ *
+ * The editor kept a full copy of every project on every edit, fifty deep. Most edits change one block:
+ * a style key, a word, a name. Storing the whole workspace to undo one word is memory the app then
+ * pays for as the page grows.
+ *
+ * So an entry is one of two things:
+ *  - nodes: the subtrees that changed, before and after, for the projects they changed in. Undoing it
+ *    puts those subtrees back and touches nothing else.
+ *  - snapshot: the whole list, for an edit that cannot be described that way - an insert, a delete, a
+ *    move, a grouping, an agent run that rewrites a page. Anything structural, or any change the diff
+ *    cannot pair up by id, is a snapshot, which is exactly what the editor did before.
+ *
+ * A node entry can always be undone as long as the blocks it names still exist. If one does not, the
+ * log says so rather than half-applying an undo.
+ */
+
+import type { ForgeNode, ForgeProject } from "@/lib/ast/types";
+
+export type UndoEntry =
+  | {
+      kind: "nodes";
+      label: string;
+      before: Record<string, Record<string, ForgeNode>>;
+      after: Record<string, Record<string, ForgeNode>>;
+    }
+  | { kind: "snapshot"; label: string; projects: ForgeProject[]; activeProjectId: string };
+
+export type UndoLog = { past: UndoEntry[]; future: UndoEntry[] };
+
+export const MAX_UNDO = 50;
+
+export function emptyLog(): UndoLog {
+  return { past: [], future: [] };
+}
+
+function index(root: ForgeNode): Map<string, ForgeNode> {
+  const map = new Map<string, ForgeNode>();
+  const walk = (node: ForgeNode) => {
+    map.set(node.id, node);
+    for (const child of node.children) walk(child);
+  };
+  walk(root);
+  return map;
+}
+
+/**
+ * What changed between two versions of the workspace, as node subtrees, or null when that is not a
+ * faithful description (a project added or removed, an id that moved, a reordering).
+ */
+export function nodeDiff(
+  before: ForgeProject[],
+  after: ForgeProject[],
+): { before: Record<string, Record<string, ForgeNode>>; after: Record<string, Record<string, ForgeNode>> } | null {
+  if (before.length !== after.length) return null;
+  const beforeById = new Map(before.map((project) => [project.id, project]));
+  const out: { before: Record<string, Record<string, ForgeNode>>; after: Record<string, Record<string, ForgeNode>> } = { before: {}, after: {} };
+  for (const project of after) {
+    const was = beforeById.get(project.id);
+    if (!was) return null;
+    if (was.ast === project.ast) continue;
+    const oldNodes = index(was.ast);
+    const newNodes = index(project.ast);
+    if (oldNodes.size !== newNodes.size) return null;
+    const changedBefore: Record<string, ForgeNode> = {};
+    const changedAfter: Record<string, ForgeNode> = {};
+    for (const [id, node] of newNodes) {
+      const old = oldNodes.get(id);
+      if (!old) return null;
+      if (old === node) continue;
+      changedBefore[id] = old;
+      changedAfter[id] = node;
+    }
+    const changedIds = Object.keys(changedBefore);
+    if (changedIds.length && changedIds.length === newNodes.size) return null;
+    if (changedIds.length) {
+      out.before[project.id] = changedBefore;
+      out.after[project.id] = changedAfter;
+    }
+  }
+  return out;
+}
+
+/** One edit, recorded: a node diff when the change is node-local, a snapshot when it is not. */
+export function record(log: UndoLog, label: string, before: ForgeProject[], after: ForgeProject[], activeProjectId: string): UndoLog {
+  const diff = nodeDiff(before, after);
+  const entry: UndoEntry = diff
+    ? { kind: "nodes", label, before: diff.before, after: diff.after }
+    : { kind: "snapshot", label, projects: before, activeProjectId };
+  return { past: [...log.past.slice(-(MAX_UNDO - 1)), entry], future: [] };
+}
+
+function swap(projects: ForgeProject[], projectId: string, nodes: Record<string, ForgeNode>): ForgeProject[] | null {
+  const project = projects.find((p) => p.id === projectId);
+  if (!project) return null;
+  const present = index(project.ast);
+  for (const id of Object.keys(nodes)) if (!present.has(id)) return null;
+  const replace = (node: ForgeNode): ForgeNode => {
+    const next = nodes[node.id];
+    if (next) return next;
+    return { ...node, children: node.children.map(replace) };
+  };
+  return projects.map((p) => (p.id === projectId ? { ...p, ast: replace(p.ast) } : p));
+}
+
+export type UndoResult = { projects: ForgeProject[]; log: UndoLog; label: string } | { refused: string };
+
+/** Take one step back. The entry moves to the redo side, unchanged. */
+export function undo(log: UndoLog, projects: ForgeProject[]): UndoResult {
+  const entry = log.past[log.past.length - 1];
+  if (!entry) return { refused: "nothing to undo" };
+  if (entry.kind === "snapshot") {
+    return { projects: entry.projects, log: { past: log.past.slice(0, -1), future: [entry, ...log.future] }, label: entry.label };
+  }
+  let next = projects;
+  for (const [projectId, nodes] of Object.entries(entry.before)) {
+    const applied = swap(next, projectId, nodes);
+    if (!applied) return { refused: "a block this step changed is no longer there" };
+    next = applied;
+  }
+  return { projects: next, log: { past: log.past.slice(0, -1), future: [entry, ...log.future] }, label: entry.label };
+}
+
+/** Take one step forward again. */
+export function redo(log: UndoLog, projects: ForgeProject[]): UndoResult {
+  const entry = log.future[0];
+  if (!entry) return { refused: "nothing to redo" };
+  if (entry.kind === "snapshot") {
+    return { projects: entry.projects, log: { past: [...log.past, entry], future: log.future.slice(1) }, label: entry.label };
+  }
+  let next = projects;
+  for (const [projectId, nodes] of Object.entries(entry.after)) {
+    const applied = swap(next, projectId, nodes);
+    if (!applied) return { refused: "a block this step changed is no longer there" };
+    next = applied;
+  }
+  return { projects: next, log: { past: [...log.past, entry], future: log.future.slice(1) }, label: entry.label };
+}
