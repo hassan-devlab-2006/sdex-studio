@@ -29,18 +29,39 @@ function FitBox({ children, enabled, onScale }: { children: React.ReactNode; ena
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    /**
+     * Reading scrollWidth forces the browser to lay the page out before it answers, so this is the one
+     * expensive read here. A mutation observer on the whole subtree fires on every character typed in
+     * a block, and each of those used to cost a layout: now every trigger lands in the same frame, the
+     * read happens once, and a read that finds the same numbers changes nothing.
+     */
+    let frame = 0;
+    let last = { w: -1, h: -1, cw: -1 };
     const read = () => {
+      frame = 0;
       const i = inner.current;
-      const cw = i ? Math.max(i.scrollWidth, el.clientWidth < 520 ? 820 : DESIGN_WIDTH) : DESIGN_WIDTH;
-      setBox({ w: el.clientWidth, h: el.clientHeight, cw });
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      const cw = i ? Math.max(i.scrollWidth, w < 520 ? 820 : DESIGN_WIDTH) : DESIGN_WIDTH;
+      if (w === last.w && h === last.h && cw === last.cw) return;
+      last = { w, h, cw };
+      setBox({ w, h, cw });
+    };
+    const schedule = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(read);
     };
     read();
-    const ro = new ResizeObserver(read);
+    const ro = new ResizeObserver(schedule);
     ro.observe(el);
     if (inner.current) ro.observe(inner.current);
-    const mo = new MutationObserver(read);
+    const mo = new MutationObserver(schedule);
     mo.observe(el, { childList: true, subtree: true });
-    return () => { ro.disconnect(); mo.disconnect(); };
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      ro.disconnect();
+      mo.disconnect();
+    };
   }, []);
   const base = box && box.w < 520 ? 820 : DESIGN_WIDTH;
   const design = box ? Math.max(base, Math.min(box.cw, 1600)) : base;
