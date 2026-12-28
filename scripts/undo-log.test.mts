@@ -38,10 +38,16 @@ const base = (): ForgeProject =>
     },
   }) as unknown as ForgeProject;
 
-/** Record one edit, then require undo to restore the tree exactly and redo to reapply it. */
+/**
+ * Record one edit, then require undo to restore the tree exactly and redo to reapply it.
+ *
+ * The edit is applied to the tree it started from, the way the editor applies one: `commit` builds the
+ * next workspace out of the projects it is holding, so untouched blocks stay the same objects. Building
+ * a second tree from scratch would mark every block changed and there would be nothing to diff.
+ */
 function roundTrip(name: string, mutate: (project: ForgeProject) => ForgeProject): void {
   const before = base();
-  const after = mutate(base());
+  const after = mutate(before);
   const log: UndoLog = record(emptyLog(), name, [before], [after], before.id);
   const entry = log.past[0]!;
   const back = undo(log, [after]);

@@ -45,9 +45,16 @@ function index(root: ForgeNode): Map<string, ForgeNode> {
   return map;
 }
 
+/** Everything about a project except the tree, so a diff can tell a node edit from a project edit. */
+function aside(project: ForgeProject): string {
+  const { ast: _ast, ...rest } = project as unknown as Record<string, unknown>;
+  return JSON.stringify(rest);
+}
+
 /**
  * What changed between two versions of the workspace, as node subtrees, or null when that is not a
- * faithful description (a project added or removed, an id that moved, a reordering).
+ * faithful description (a project added or removed, an id that moved, a reordering, a change to the
+ * project itself rather than its tree).
  */
 export function nodeDiff(
   before: ForgeProject[],
@@ -59,7 +66,14 @@ export function nodeDiff(
   for (const project of after) {
     const was = beforeById.get(project.id);
     if (!was) return null;
-    if (was.ast === project.ast) continue;
+    if (was.ast === project.ast) {
+      // The tree is untouched, so a node diff has nothing to say. Anything else that moved - a name,
+      // the theme, edited sources - has to be a snapshot, or undo would restore the page and quietly
+      // leave the rest of the change behind.
+      if (aside(was) !== aside(project)) return null;
+      continue;
+    }
+    if (aside(was) !== aside(project)) return null;
     const oldNodes = index(was.ast);
     const newNodes = index(project.ast);
     if (oldNodes.size !== newNodes.size) return null;
@@ -85,6 +99,9 @@ export function nodeDiff(
 /** One edit, recorded: a node diff when the change is node-local, a snapshot when it is not. */
 export function record(log: UndoLog, label: string, before: ForgeProject[], after: ForgeProject[], activeProjectId: string): UndoLog {
   const diff = nodeDiff(before, after);
+  // An edit that changed nothing gets no step: a dead undo is worse than no undo, because it looks
+  // like the shortcut did something.
+  if (diff && !Object.keys(diff.before).length) return log;
   const entry: UndoEntry = diff
     ? { kind: "nodes", label, before: diff.before, after: diff.after }
     : { kind: "snapshot", label, projects: before, activeProjectId };
@@ -104,7 +121,9 @@ function swap(projects: ForgeProject[], projectId: string, nodes: Record<string,
   return projects.map((p) => (p.id === projectId ? { ...p, ast: replace(p.ast) } : p));
 }
 
-export type UndoResult = { projects: ForgeProject[]; log: UndoLog; label: string } | { refused: string };
+export type UndoResult =
+  | { projects: ForgeProject[]; log: UndoLog; label: string; activeProjectId?: string }
+  | { refused: string };
 
 /** Take one step back. The entry moves to the redo side, unchanged. */
 export function undo(log: UndoLog, projects: ForgeProject[]): UndoResult {
@@ -114,7 +133,7 @@ export function undo(log: UndoLog, projects: ForgeProject[]): UndoResult {
     // The snapshot is the state this step left behind, so the step that undoes it is the state we are
     // standing in: that is what redo has to put back.
     const leaving: UndoEntry = { kind: "snapshot", label: entry.label, projects, activeProjectId: entry.activeProjectId };
-    return { projects: entry.projects, log: { past: log.past.slice(0, -1), future: [leaving, ...log.future] }, label: entry.label };
+    return { projects: entry.projects, log: { past: log.past.slice(0, -1), future: [leaving, ...log.future] }, label: entry.label, activeProjectId: entry.activeProjectId };
   }
   let next = projects;
   for (const [projectId, nodes] of Object.entries(entry.before)) {
@@ -130,7 +149,7 @@ export function redo(log: UndoLog, projects: ForgeProject[]): UndoResult {
   const entry = log.future[0];
   if (!entry) return { refused: "nothing to redo" };
   if (entry.kind === "snapshot") {
-    return { projects: entry.projects, log: { past: [...log.past, entry], future: log.future.slice(1) }, label: entry.label };
+    return { projects: entry.projects, log: { past: [...log.past, entry], future: log.future.slice(1) }, label: entry.label, activeProjectId: entry.activeProjectId };
   }
   let next = projects;
   for (const [projectId, nodes] of Object.entries(entry.after)) {

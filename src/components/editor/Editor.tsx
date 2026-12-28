@@ -84,6 +84,7 @@ import { reorderArray } from "@/lib/editor/keyboardReorder";
 import { useDirection } from "@/lib/editor/direction";
 import { useLiveFactory } from "@/lib/editor/liveHandlers";
 import { migrateProject } from "@/lib/ast/order";
+import { emptyLog, record, redo as redoLog, undo as undoLog, type UndoLog } from "@/lib/editor/undoLog";
 import { countRender, perfOn } from "@/lib/editor/renderCount";
 import { PerfOverlay } from "./PerfOverlay";
 import { GHOST_STEP_EVENT, type GhostStep } from "@/lib/agent/ghostCursorState";
@@ -334,11 +335,12 @@ export default function Editor() {
   const [pickFor, setPickFor] = useState<string | null>(null);
   const [leaveAsk, setLeaveAsk] = useState<null | "project" | "template">(null);
   /** Each snapshot keeps the project that was being edited, so undo goes back to it, not just to its tree. */
-  type Snapshot = { projects: ForgeProject[]; activeProjectId: string };
-  const [history, setHistory] = useState<{ past: Snapshot[]; future: Snapshot[] }>({
-    past: [],
-    future: [],
-  });
+  /**
+   * Undo is a log of what changed (lib/editor/undoLog): the subtrees an edit touched, or a whole
+   * snapshot when the edit is structural. Fifty steps, the same depth as the stack it replaces, and a
+   * step that cannot be applied cleanly says so instead of half-applying.
+   */
+  const [history, setHistory] = useState<UndoLog>(emptyLog());
 
   /**
    * What each project looked like when the session started: the tree object itself, not a copy of it.
@@ -676,7 +678,7 @@ export default function Editor() {
       return result.project;
     });
     liveProjects.current = merged;
-    setHistory((prev) => ({ past: [...prev.past.slice(-49), { projects: before, activeProjectId }], future: [] }));
+    setHistory((prev) => record(prev, "Edit", before, merged, activeProjectId));
     setProjects(merged);
     markDirty();
     if (conflicts.size) flash(`Some Design text changes could not be safely merged into Code: ${[...conflicts].join(", ")}. The existing code was kept.`);
@@ -703,23 +705,25 @@ export default function Editor() {
   function scheduleSave(_next: ForgeProject[]) { void _next; markDirty(); }
 
   function undo() {
-    if (!history.past.length) return;
-    const previous = history.past[history.past.length - 1];
-    setHistory({ past: history.past.slice(0, -1), future: [{ projects, activeProjectId }, ...history.future] });
-    setProjects(previous.projects);
-    setActiveProjectId(previous.activeProjectId);
-    scheduleSave(previous.projects);
+    const result = undoLog(history, liveProjects.current);
+    if ("refused" in result) return;
+    liveProjects.current = result.projects;
+    setProjects(result.projects);
+    setHistory(result.log);
+    if (result.activeProjectId) setActiveProjectId(result.activeProjectId);
+    scheduleSave(result.projects);
   }
   const undoRef = useRef<() => void>(() => {});
   undoRef.current = undo;
 
   function redo() {
-    if (!history.future.length) return;
-    const next = history.future[0];
-    setHistory({ past: [...history.past, { projects, activeProjectId }], future: history.future.slice(1) });
-    setProjects(next.projects);
-    setActiveProjectId(next.activeProjectId);
-    scheduleSave(next.projects);
+    const result = redoLog(history, liveProjects.current);
+    if ("refused" in result) return;
+    liveProjects.current = result.projects;
+    setProjects(result.projects);
+    setHistory(result.log);
+    if (result.activeProjectId) setActiveProjectId(result.activeProjectId);
+    scheduleSave(result.projects);
   }
 
   function withSelection(mutate: (project: ForgeProject, nodeId: string) => ForgeNode) {
