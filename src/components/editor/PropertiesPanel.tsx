@@ -218,13 +218,13 @@ const Section = memo(function Section({
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="group/head sticky top-0 z-[1] flex h-[30px] w-full items-center gap-1.5 bg-[#0f0f0f]/95 px-3 text-left backdrop-blur-sm"
+        className="group/head sticky top-0 z-[1] flex h-[30px] w-full items-center gap-1.5 bg-[#0f0f0f]/95 px-3 text-start backdrop-blur-sm"
       >
         {open
           ? <ChevronDown size={12} strokeWidth={1.5} className="flex-none text-[var(--c-neutral-30)] group-hover/head:text-white" />
           : <ChevronRight size={12} strokeWidth={1.5} className="flex-none text-[var(--c-neutral-30)] group-hover/head:text-white" />}
         <span className="text-[11.5px] font-medium text-[var(--c-neutral-43)]">{title}</span>
-        <span aria-hidden title={count !== undefined ? `${count} settings` : undefined} className="ml-auto flex h-[18px] w-[18px] items-center justify-center rounded-[5px] text-[var(--c-neutral-30)] group-hover/head:bg-[var(--c-neutral-15)] group-hover/head:text-white"><Plus size={12} strokeWidth={1.5} /></span>
+        <span aria-hidden title={count !== undefined ? `${count} settings` : undefined} className="ms-auto flex h-[18px] w-[18px] items-center justify-center rounded-[5px] text-[var(--c-neutral-30)] group-hover/head:bg-[var(--c-neutral-15)] group-hover/head:text-white"><Plus size={12} strokeWidth={1.5} /></span>
       </button>
       {open && <div className="px-3 pb-2.5 pt-1">{children}</div>}
     </section>
@@ -332,7 +332,7 @@ export function PropertiesPanel({
   return (
     <aside
       aria-label="Properties"
-      className="relative flex min-w-0 flex-col border-l border-[color:var(--line-2)] bg-[var(--bg-2)]"
+      className="relative flex min-w-0 flex-col border-s border-[color:var(--line-2)] bg-[var(--bg-2)]"
       style={{ width }}
     >
       <div className="flex-none border-b border-[var(--c-neutral-10)]" data-testid="panel-header">
@@ -349,7 +349,7 @@ export function PropertiesPanel({
             aria-pressed
             className="h-[26px] rounded-[7px] bg-[var(--c-neutral-15)] px-2.5 text-[12px] font-medium text-white"
           >Style</button>
-          <span data-testid="panel-count" className="ml-auto rounded-[5px] bg-[var(--c-neutral-4)] px-1.5 py-[1px] font-mono text-[10px] text-[var(--c-neutral-35)]">
+          <span data-testid="panel-count" className="ms-auto rounded-[5px] bg-[var(--c-neutral-4)] px-1.5 py-[1px] font-mono text-[10px] text-[var(--c-neutral-35)]">
             {selectionLabel ?? (many ? `${list.length}` : node ? node.type.toLowerCase() : "page")}
           </span>
         </div>

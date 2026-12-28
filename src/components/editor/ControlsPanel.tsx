@@ -49,7 +49,7 @@ const ThemeSwatches = memo(
               />
             </span>
             <span className="flex-1 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">{field.label}</span>
-            <span className="w-[58px] text-right font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{theme[field.key]}</span>
+            <span className="w-[58px] text-end font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{theme[field.key]}</span>
           </label>
         ))}
       </div>
@@ -183,7 +183,7 @@ export function ControlsPanel({
   const treeMatches = treeNeedle && tree ? countNodes(tree) : 0;
 
   return (
-    <aside aria-label="Project controls" className="relative flex min-w-0 flex-col border-r border-[color:var(--line-2)] bg-[var(--bg-2)]" style={{ width }}>
+    <aside aria-label="Project controls" className="relative flex min-w-0 flex-col border-e border-[color:var(--line-2)] bg-[var(--bg-2)]" style={{ width }}>
       <div className="flex h-[44px] flex-none items-center gap-1 border-b border-[var(--c-neutral-10)] px-2" data-testid="panel-header">
         {([["pages", "Pages"], ["layers", "Layers"], ["insert", "Parts"]] as const).map(([id, label]) => (
           <button
@@ -203,7 +203,7 @@ export function ControlsPanel({
           aria-pressed={themeOpen}
           title="Theme tokens"
           aria-label="Theme tokens"
-          className={`ml-auto flex h-[26px] w-[26px] items-center justify-center rounded-[7px] ${themeOpen ? "bg-[var(--c-neutral-15)] text-white" : "text-[var(--c-neutral-35)] hover:bg-[var(--c-neutral-9)] hover:text-white"}`}
+          className={`ms-auto flex h-[26px] w-[26px] items-center justify-center rounded-[7px] ${themeOpen ? "bg-[var(--c-neutral-15)] text-white" : "text-[var(--c-neutral-35)] hover:bg-[var(--c-neutral-9)] hover:text-white"}`}
         ><Palette size={15} strokeWidth={1.5} /></button>
       </div>
 
@@ -234,7 +234,7 @@ export function ControlsPanel({
                   key={n.id}
                   type="button"
                   onClick={() => onSelectNodes([n.id])}
-                  className={`mb-0.5 flex h-[30px] w-full items-center gap-2 rounded-[7px] px-2 text-left text-[12px] ${here ? "bg-[var(--c-neutral-15)] text-white" : "text-[var(--c-neutral-38)] hover:bg-[var(--c-neutral-9)] hover:text-white"}`}
+                  className={`mb-0.5 flex h-[30px] w-full items-center gap-2 rounded-[7px] px-2 text-start text-[12px] ${here ? "bg-[var(--c-neutral-15)] text-white" : "text-[var(--c-neutral-38)] hover:bg-[var(--c-neutral-9)] hover:text-white"}`}
                 >
                   <FileText size={14} strokeWidth={1.5} className="flex-none text-[var(--c-neutral-33)]" />
                   <span className="min-w-0 flex-1 truncate">{label}</span>
@@ -262,7 +262,7 @@ export function ControlsPanel({
                   >
                     <span className="w-3 text-[length:var(--text-xs)] text-[var(--text-secondary)]">{closed ? "▸" : "▾"}</span>
                     {group}
-                    <span className="ml-auto font-normal tracking-normal text-[var(--text-muted)]">{items.length}</span>
+                    <span className="ms-auto font-normal tracking-normal text-[var(--text-muted)]">{items.length}</span>
                   </button>
                   {!closed && (
                     <div className="grid grid-cols-3 gap-1.5">
@@ -294,7 +294,7 @@ export function ControlsPanel({
         <div className="mt-1">
           <div className="mb-1 flex items-center gap-1 px-0.5 text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-3)]">
             Layers
-            <span className="ml-auto font-normal tracking-normal text-[var(--text-muted)]">{treeMatches || countNodes(activeProject.ast)}</span>
+            <span className="ms-auto font-normal tracking-normal text-[var(--text-muted)]">{treeMatches || countNodes(activeProject.ast)}</span>
           </div>
           <div className="mb-1.5 rounded-[var(--radius-sm)] border border-[color:var(--bg-4)] bg-[var(--bg-2)]">
             <button
@@ -305,7 +305,7 @@ export function ControlsPanel({
             >
               <span className="w-3 text-[length:var(--text-xs)] text-[var(--text-secondary)]">{replaceOpen ? "▾" : "▸"}</span>
               Find &amp; replace
-              <span className="ml-auto font-mono text-[length:var(--text-xs)] text-[var(--text-muted)]">whole project</span>
+              <span className="ms-auto font-mono text-[length:var(--text-xs)] text-[var(--text-muted)]">whole project</span>
             </button>
             {replaceOpen && (
               <div className="space-y-1.5 px-2 pb-2" data-testid="replace-text">
@@ -425,7 +425,7 @@ export function ControlsPanel({
         aria-orientation="vertical"
         aria-label="Resize the build panel"
         onPointerDown={onResizeStart}
-        className="absolute right-0 top-0 z-10 h-full w-[5px] cursor-col-resize hover:bg-[var(--border)]"
+        className="absolute end-0 top-0 z-10 h-full w-[5px] cursor-col-resize hover:bg-[var(--border)]"
       />
     </aside>
   );
@@ -435,7 +435,7 @@ function SectionTitle({ children, right }: { children: React.ReactNode; right?: 
   return (
     <div className="mb-1.5 mt-3 flex items-baseline gap-2 px-0.5">
       <span className="text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-3)]">{children}</span>
-      {right && <span className="ml-auto font-mono text-[length:var(--text-xs)] text-[var(--text-muted)]">{right}</span>}
+      {right && <span className="ms-auto font-mono text-[length:var(--text-xs)] text-[var(--text-muted)]">{right}</span>}
     </div>
   );
 }
@@ -506,7 +506,7 @@ function LayerNode({ node, style, dragHandle }: NodeRendererProps<LayerItem>) {
         }}
         aria-selected={selected}
         data-layer-id={node.data.id}
-        className={`group flex h-[26px] cursor-default items-center gap-1.5 rounded-[var(--radius-sm)] pr-1.5 text-[length:var(--text-sm)] ${
+        className={`group flex h-[26px] cursor-default items-center gap-1.5 rounded-[var(--radius-sm)] pe-1.5 text-[length:var(--text-sm)] ${
           selected ? "bg-[var(--bg-3)] text-[color:var(--fg-1)] shadow-[inset_0_0_0_1px_#2f2f39]" : "text-[color:var(--fg-2)] hover:bg-[var(--bg-3)]"
         }`}
       >
@@ -534,7 +534,7 @@ function LayerNode({ node, style, dragHandle }: NodeRendererProps<LayerItem>) {
         >
           <Icon name={icon} size={14} className={selected ? "text-[color:var(--fg-2)]" : "text-[color:var(--fg-3)]"} />
         </div>
-        <span title={node.data.name} className="flex-1 truncate text-left">
+        <span title={node.data.name} className="flex-1 truncate text-start">
           {node.data.name}
         </span>
         <span className="font-mono text-[length:var(--text-xs)] text-[color:var(--fg-3)] group-hover:text-[color:var(--fg-3)]">{node.data.type.toLowerCase()}</span>

@@ -85,7 +85,7 @@ export function TopBar({
       <MenuTrigger asChild>
         <button
           type="button"
-          className="flex h-[28px] min-w-0 items-center gap-1.5 rounded-[8px] border border-white/10 bg-white/[0.04] pl-2.5 pr-2 text-[12.5px] font-medium text-[#f2f2f4] transition-colors hover:border-white/16 hover:bg-white/[0.07] data-[state=open]:bg-white/[0.07]"
+          className="flex h-[28px] min-w-0 items-center gap-1.5 rounded-[8px] border border-white/10 bg-white/[0.04] ps-2.5 pe-2 text-[12.5px] font-medium text-[#f2f2f4] transition-colors hover:border-white/16 hover:bg-white/[0.07] data-[state=open]:bg-white/[0.07]"
         >
           <span data-testid="title-project" className="max-w-[170px] truncate">{home ? "All projects" : projectName}</span>
           <ChevronDown size={14} strokeWidth={1.5} className="flex-none text-[var(--c-neutral-35)]" />
@@ -129,7 +129,7 @@ export function TopBar({
             {onPricing && (
               <button type="button" data-testid="home-pricing" onClick={onPricing} className="hidden h-[28px] items-center rounded-[8px] px-2.5 text-[12.5px] text-[var(--c-sky-6)] transition-colors hover:bg-white/[0.06] hover:text-white sm:flex">Pricing</button>
             )}
-            <span className="ml-1 flex h-[26px] w-[26px] items-center justify-center rounded-full border border-white/12 bg-[linear-gradient(150deg,var(--c-sky-3),var(--c-sky-2))] text-[10.5px] font-semibold text-[#e6e9f0]">
+            <span className="ms-1 flex h-[26px] w-[26px] items-center justify-center rounded-full border border-white/12 bg-[linear-gradient(150deg,var(--c-sky-3),var(--c-sky-2))] text-[10.5px] font-semibold text-[#e6e9f0]">
               {(userName || "H").slice(0, 1).toUpperCase()}
             </span>
           </div>
@@ -279,7 +279,7 @@ export function Rail({
     card: onPricing,
   };
   return (
-    <nav aria-label="Workspace" className="flex w-[var(--rail-w)] min-w-[var(--rail-w)] flex-col border-r border-[color:var(--bg-4)] bg-[var(--bg-canvas)] px-2 py-3 transition-[width] duration-[var(--motion-hover)]">
+    <nav aria-label="Workspace" className="flex w-[var(--rail-w)] min-w-[var(--rail-w)] flex-col border-e border-[color:var(--bg-4)] bg-[var(--bg-canvas)] px-2 py-3 transition-[width] duration-[var(--motion-hover)]">
       {groups.map((g, gi) => (
         <div key={g.label} className={gi ? "mt-3 border-t border-[color:var(--line-2)] pt-3" : ""}>
           <div className={`px-1 pb-1 text-[length:var(--text-xs)] font-medium text-[color:var(--fg-4)] ${collapsed ? "sr-only" : ""}`}>{g.label}</div>
@@ -296,7 +296,7 @@ export function Rail({
                     : "text-[color:var(--fg-3)] hover:bg-[var(--bg-2)] hover:text-[color:var(--fg-2)]"
                 }`}
               >
-                {active === icon && <span className="absolute left-0 top-[10px] bottom-[10px] w-[2px] rounded-full bg-[var(--text-primary)]" />}
+                {active === icon && <span className="absolute start-0 top-[10px] bottom-[10px] w-[2px] rounded-full bg-[var(--text-primary)]" />}
                 <Icon name={icon} size={16} />
                 {!collapsed && <span className="leading-none">{label}</span>}
               </button>
@@ -391,7 +391,7 @@ export function BottomBar({
           className={`flex h-6 items-center gap-1.5 rounded-full border px-2 text-[length:var(--text-sm)] ${autosave ? "border-[color:var(--line-2)] bg-[var(--bg-3)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]" : "border-[color:var(--line-2)] bg-transparent text-[color:var(--text-muted)] hover:text-[color:var(--fg-2)]"}`}
         >
           <span className={`relative h-[10px] w-[18px] rounded-full ${autosave ? "bg-[var(--accent)]" : "bg-[var(--bg-raised)]"}`}>
-            <span className={`absolute top-[1px] h-[8px] w-[8px] rounded-full bg-[var(--text-primary)] ${autosave ? "left-[9px]" : "left-[1px]"}`} />
+            <span className={`absolute top-[1px] h-[8px] w-[8px] rounded-full bg-[var(--text-primary)] ${autosave ? "start-[9px]" : "start-[1px]"}`} />
           </span>
           Autosave
         </button>

@@ -111,7 +111,7 @@ function ProjectPicker({ currentId, currentName, projects, onProject, onPlatform
   return (
     <>
       <aside aria-hidden={!open} inert={!open} data-testid="picker-drawer" onClick={(e) => e.stopPropagation()}
-        className={`fixed right-0 top-0 z-[90] flex h-full w-[min(360px,92vw)] flex-col border-l border-[var(--border)] bg-[var(--bg-2)] shadow-[-20px_0_50px_rgba(0,0,0,0.45)] transition-transform duration-[var(--motion-panel)] ${open ? "translate-x-0" : "translate-x-full"}`}>
+        className={`fixed end-0 top-0 z-[90] flex h-full w-[min(360px,92vw)] flex-col border-s border-[var(--border)] bg-[var(--bg-2)] shadow-[-20px_0_50px_rgba(0,0,0,0.45)] transition-transform duration-[var(--motion-panel)] ${open ? "translate-x-0" : "translate-x-full"}`}>
         <div className="flex flex-none items-center justify-between px-4 pb-2 pt-4">
           <p className="text-[length:var(--text-xl)] font-semibold text-[color:var(--fg-1)]">Side picker</p>
           <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="h-[28px] w-[28px] rounded-[var(--radius-md)] text-[length:var(--text-2xl)] text-[color:var(--fg-3)] hover:bg-[var(--bg-4)] hover:text-white">×</button>
@@ -475,8 +475,8 @@ export function Canvas({
         }}
       />
       <div className={`relative h-[42px] flex-none items-center gap-3 overflow-x-auto whitespace-nowrap border-b border-[var(--c-neutral-9)] bg-[#0d0d0d] px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${compact ? "hidden" : "flex"}`}>
-        {!compact && <span data-testid="open-project-count" className="mr-auto text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{projects.length} / {MAX_OPEN_PROJECTS} projects open · drag parts between previews</span>}
-        <div className="ml-auto flex items-center gap-1">
+        {!compact && <span data-testid="open-project-count" className="me-auto text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{projects.length} / {MAX_OPEN_PROJECTS} projects open · drag parts between previews</span>}
+        <div className="ms-auto flex items-center gap-1">
           <button
             type="button"
             data-testid="tb-undo"
@@ -569,10 +569,10 @@ export function Canvas({
                 >
                   <span>{project.name}</span><span className="mx-1 text-[color:var(--fg-4)]">·</span><span className="font-normal text-[color:var(--fg-3)]">{pageNameOf(project.ast)}</span>
                 </button>
-                <span className={`ml-1 rounded-full border px-1.5 py-[1px] text-[length:var(--text-xs)] ${active ? "border-[color:var(--accent)]/50 text-[color:var(--accent)]" : "border-[color:var(--line-2)] text-[color:var(--fg-3)]"}`}>
+                <span className={`ms-1 rounded-full border px-1.5 py-[1px] text-[length:var(--text-xs)] ${active ? "border-[color:var(--accent)]/50 text-[color:var(--accent)]" : "border-[color:var(--line-2)] text-[color:var(--fg-3)]"}`}>
                   {active ? "Editing" : "Drop target"}
                 </span>
-                <div className="ml-auto flex items-center gap-1">
+                <div className="ms-auto flex items-center gap-1">
                   {!compact && (
                     <button
                       type="button"
@@ -611,7 +611,7 @@ export function Canvas({
                       <>
                       {/* A menu closes when you click anywhere else, like every other menu. */}
                       <div className="fixed inset-0 z-[75]" onClick={(e) => { e.stopPropagation(); setMenuFor(null); setRenameDraft(null); }} />
-                      <div className="absolute right-0 top-[26px] z-[80] w-[184px] rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-2)] p-1 shadow-[0_16px_40px_rgba(0,0,0,0.6)]" onClick={(e) => e.stopPropagation()}>
+                      <div className="absolute end-0 top-[26px] z-[80] w-[184px] rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-2)] p-1 shadow-[0_16px_40px_rgba(0,0,0,0.6)]" onClick={(e) => e.stopPropagation()}>
                         {renameDraft === null ? (
                           <button type="button" onClick={() => { setRenameDraft(project.name); onSelectProject(project.id); }} className="flex h-[28px] w-full items-center rounded-[var(--radius-sm)] px-2 text-start text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:bg-[var(--bg-3)] hover:text-[color:var(--fg-1)]">Rename project</button>
                         ) : (
@@ -638,7 +638,7 @@ export function Canvas({
               </div>
 
               {dragging && dragSourceId !== project.id && (
-                <span data-testid="drop-here" className="pointer-events-none absolute right-2 top-1 z-[60] rounded-full border border-[var(--accent)] bg-[var(--bg-2)] px-2 py-[2px] text-[length:var(--text-xs)] text-[color:var(--accent)]">
+                <span data-testid="drop-here" className="pointer-events-none absolute end-2 top-1 z-[60] rounded-full border border-[var(--accent)] bg-[var(--bg-2)] px-2 py-[2px] text-[length:var(--text-xs)] text-[color:var(--accent)]">
                   Drop here
                 </span>
               )}
