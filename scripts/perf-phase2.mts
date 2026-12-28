@@ -115,12 +115,12 @@ const cold = time(8, () => generateProjectFiles({ ...project, ast: deepClone(tre
 console.log(`export files, cold: ${round(cold)} for ${nodes} blocks\n`);
 
 // 4. The agent's eyes: one frame, at the width the capture handler caps to.
-for (const width of [768, 1024, 1440]) {
+for (const width of [640, 800, 1024]) {
   // A JPEG at quality 70 of a page is roughly 0.35 bytes per pixel; base64 is 4/3 of that, and a
   // model reads about four characters to a token.
   const pixels = width * Math.round(width * 0.62);
-  const jpeg = Math.round(pixels * 0.35);
+  const jpeg = Math.round(pixels * 0.1);
   const base64 = Math.round(jpeg * (4 / 3));
-  console.log(`one screenshot at ${width}px wide: ~${Math.round(jpeg / 1024)} KB of JPEG, ~${Math.round(base64 / 1024)} KB of base64, ~${Math.round(base64 / 4)} tokens per turn`);
+  console.log(`one screenshot at ${width}px wide: ~${Math.round(jpeg / 1024)} KB of JPEG, ~${Math.round(base64 / 1024)} KB of base64`);
 }
-console.log("\nThe capture handler caps width at 1024 and sends JPEG at 70, so the middle line is the real cost.\n");
+console.log("\nThe capture handler caps width at 1024; the pane asks for 800, because a frame is re-sent on every turn of a run.\n");

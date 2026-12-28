@@ -3,6 +3,8 @@ import path from "node:path";
 import { get, put, del, storageOn } from "@/lib/server/storage";
 import { dataRoot } from "./dataDir";
 
+export { normalizeBaseUrl } from "./baseUrl";
+
 /**
  * The model key for one editor session, held on the server and nowhere else.
  *
@@ -39,29 +41,6 @@ export function looksLikeGeminiKey(raw: unknown): raw is string {
 /** Agnes keys are `sk-` and a long token. Same idea: shape first, then the provider's own answer. */
 export function looksLikeAgnesKey(raw: unknown): raw is string {
   return typeof raw === "string" && /^sk-[A-Za-z0-9_-]{24,}$/.test(raw.trim());
-}
-
-/**
- * An OpenAI-compatible base URL, normalized. The person types the address the client library would
- * take: `http://localhost:11434/v1`, not a full path to a completion. Loopback is allowed over plain
- * HTTP because a model running on this machine has no certificate to present and never leaves it.
- */
-export function normalizeBaseUrl(raw: unknown): string | null {
-  if (typeof raw !== "string") return null;
-  const trimmed = raw.trim().replace(/\/+$/, "");
-  if (!trimmed) return null;
-  let url: URL;
-  try {
-    url = new URL(trimmed);
-  } catch {
-    return null;
-  }
-  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
-  if (url.protocol === "http:") {
-    const local = ["localhost", "127.0.0.1", "[::1]", "0.0.0.0", "host.docker.internal"].includes(url.hostname);
-    if (!local) return null;
-  }
-  return url.toString().replace(/\/+$/, "");
 }
 
 /**

@@ -47,7 +47,7 @@ export function canSee(): boolean {
  * see a layout. A failure is not an error the person has to deal with: the turn simply goes without
  * the picture.
  */
-export async function captureWindow(maxWidth = 1024): Promise<string | null> {
+export async function captureWindow(maxWidth = 800): Promise<string | null> {
   if (typeof window === "undefined") return null;
   const bridge = (window as Window & { forgeDesktop?: DesktopBridge }).forgeDesktop;
   if (typeof bridge?.capture !== "function") return null;
