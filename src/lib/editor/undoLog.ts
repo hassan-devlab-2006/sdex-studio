@@ -45,10 +45,28 @@ function index(root: ForgeNode): Map<string, ForgeNode> {
   return map;
 }
 
-/** Everything about a project except the tree, so a diff can tell a node edit from a project edit. */
-function aside(project: ForgeProject): string {
-  const { ast: _ast, ...rest } = project as unknown as Record<string, unknown>;
-  return JSON.stringify(rest);
+/**
+ * Did anything about the project other than its tree change?
+ *
+ * The projects here are immutable: an edit builds a new object, so a field that did not change is the
+ * same value. That makes the cheap answer exact - compare the values by identity - and the expensive
+ * one (stringify, which on a project with edited sources is megabytes) only runs for a value that is
+ * new but may still be equal.
+ */
+function asideChanged(before: ForgeProject, after: ForgeProject): boolean {
+  const keysBefore = Object.keys(before).filter((key) => key !== "ast");
+  const keysAfter = Object.keys(after).filter((key) => key !== "ast");
+  if (keysBefore.length !== keysAfter.length) return true;
+  for (const key of keysBefore) {
+    if (!(key in after)) return true;
+    const a = (before as unknown as Record<string, unknown>)[key];
+    const b = (after as unknown as Record<string, unknown>)[key];
+    if (a === b) continue;
+    const bothObjects = typeof a === "object" && typeof b === "object" && a !== null && b !== null;
+    if (bothObjects && JSON.stringify(a) === JSON.stringify(b)) continue;
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -70,10 +88,10 @@ export function nodeDiff(
       // The tree is untouched, so a node diff has nothing to say. Anything else that moved - a name,
       // the theme, edited sources - has to be a snapshot, or undo would restore the page and quietly
       // leave the rest of the change behind.
-      if (aside(was) !== aside(project)) return null;
+      if (asideChanged(was, project)) return null;
       continue;
     }
-    if (aside(was) !== aside(project)) return null;
+    if (asideChanged(was, project)) return null;
     const oldNodes = index(was.ast);
     const newNodes = index(project.ast);
     if (oldNodes.size !== newNodes.size) return null;
