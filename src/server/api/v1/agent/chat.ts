@@ -147,7 +147,14 @@ export async function POST(req: Request) {
       const reader = upstream.body!.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
-      const calls: { id: string; name: string; args: string }[] = [];
+      // Keyed by the provider's own index: an array indexed by it can end up sparse when a provider
+      // starts at 1 or skips a slot, and a hole in it is a crash waiting for whoever iterates it.
+      const calls = new Map<number, { id: string; name: string; args: string }>();
+      // A frame that will not parse is skipped, but not forgotten: if nothing else arrived, that is
+      // what the turn has to report instead of looking like an empty answer.
+      let skipped = 0;
+      let firstSkipped = "";
+      let delivered = 0;
       // Gemini has no call id of its own, so one is made per part and this keeps two apart.
       let geminiCalls = 0;
       try {
@@ -170,6 +177,8 @@ export async function POST(req: Request) {
             try {
               chunk = JSON.parse(raw);
             } catch {
+              skipped += 1;
+              if (!firstSkipped) firstSkipped = raw.slice(0, 160);
               continue;
             }
             if (chunk.error?.message) {
@@ -178,19 +187,24 @@ export async function POST(req: Request) {
             }
             // Agnes, OpenAI-shaped: one delta per frame, and tool calls arrive in pieces.
             const delta = chunk.choices?.[0]?.delta?.content;
-            if (typeof delta === "string" && delta) send({ type: "text", delta });
+            if (typeof delta === "string" && delta) {
+              delivered += 1;
+              send({ type: "text", delta });
+            }
             for (const piece of (chunk.choices?.[0]?.delta as { tool_calls?: { index?: number; id?: string; function?: { name?: string; arguments?: string } }[] } | undefined)?.tool_calls ?? []) {
-              const at = piece.index ?? calls.length;
-              if (!calls[at]) calls[at] = { id: piece.id ?? `call_${at}`, name: "", args: "" };
-              if (piece.id) calls[at].id = piece.id;
-              if (piece.function?.name) calls[at].name += piece.function.name;
-              if (piece.function?.arguments) calls[at].args += piece.function.arguments;
+              const at = piece.index ?? calls.size;
+              const current = calls.get(at) ?? { id: piece.id ?? `call_${at}`, name: "", args: "" };
+              if (piece.id) current.id = piece.id;
+              if (piece.function?.name) current.name += piece.function.name;
+              if (piece.function?.arguments) current.args += piece.function.arguments;
+              calls.set(at, current);
             }
             for (const part of chunk.candidates?.[0]?.content?.parts ?? []) {
               if (typeof part.text === "string" && part.text) send({ type: "text", delta: part.text });
               // Gemini sends the whole call in one part, with its arguments already parsed. The id is
               // made here because Gemini has none, and the counter keeps two calls in one frame apart.
               else if (part.functionCall?.name) {
+                delivered += 1;
                 send({
                   type: "tool-start",
                   call: { id: `${part.functionCall.name}-${Date.now()}-${++geminiCalls}`, name: part.functionCall.name, input: part.functionCall.args },
@@ -199,15 +213,21 @@ export async function POST(req: Request) {
             }
           }
         }
-        for (const call of calls) {
-          if (!call?.name) continue;
+        for (const call of calls.values()) {
+          if (!call.name) continue;
           let input: unknown = {};
           try {
             input = call.args ? JSON.parse(call.args) : {};
           } catch {
             input = { _raw: call.args };
           }
+          delivered += 1;
           send({ type: "tool-start", call: { id: call.id, name: call.name, input } });
+        }
+        // Nothing arrived and frames were dropped: say so, with the first one, rather than closing a
+        // turn that looks like the model chose to stay silent.
+        if (!delivered && skipped) {
+          send({ type: "error", message: `the provider's answer could not be read (${skipped} frame${skipped === 1 ? "" : "s"}): ${firstSkipped}` });
         }
         send({ type: "done" });
       } catch (error) {

@@ -164,6 +164,13 @@ function createAgentDirect({ userDataDir }) {
     const decoder = new TextDecoder();
     let buffer = "";
     let calls = 0;
+    // OpenAI-shaped providers send a tool call in pieces: the name in the first frame, the arguments
+    // over the ones after it. Collecting by index and answering once the stream ends is what keeps a
+    // call from being reported with empty arguments.
+    const pending = new Map();
+    let skipped = 0;
+    let firstSkipped = "";
+    let delivered = 0;
     try {
       for (;;) {
         const { value, done } = await reader.read();
@@ -180,6 +187,8 @@ function createAgentDirect({ userDataDir }) {
           try {
             chunk = JSON.parse(raw);
           } catch {
+            skipped += 1;
+            if (!firstSkipped) firstSkipped = raw.slice(0, 160);
             continue;
           }
           if (chunk.error && chunk.error.message) {
@@ -188,28 +197,31 @@ function createAgentDirect({ userDataDir }) {
           }
           for (const candidate of chunk.candidates || []) {
             for (const part of (candidate.content && candidate.content.parts) || []) {
-              if (typeof part.text === "string" && part.text) send({ type: "text", delta: part.text });
+              if (typeof part.text === "string" && part.text) {
+                delivered += 1;
+                send({ type: "text", delta: part.text });
+              }
               if (part.functionCall && part.functionCall.name) {
                 calls += 1;
+                delivered += 1;
                 send({ type: "tool-start", call: { id: `call_${calls}`, name: part.functionCall.name, input: part.functionCall.args || {} } });
               }
             }
           }
           for (const choice of chunk.choices || []) {
             const delta = choice.delta || {};
-            if (typeof delta.content === "string" && delta.content) send({ type: "text", delta: delta.content });
-            for (const call of delta.tool_calls || []) {
-              const fn = call.function || {};
-              if (fn.name) {
-                calls += 1;
-                let input = {};
-                try {
-                  input = fn.arguments ? JSON.parse(fn.arguments) : {};
-                } catch {
-                  input = { raw: fn.arguments };
-                }
-                send({ type: "tool-start", call: { id: call.id || `call_${calls}`, name: fn.name, input } });
-              }
+            if (typeof delta.content === "string" && delta.content) {
+              delivered += 1;
+              send({ type: "text", delta: delta.content });
+            }
+            for (const piece of delta.tool_calls || []) {
+              const at = typeof piece.index === "number" ? piece.index : pending.size;
+              const current = pending.get(at) || { id: piece.id || `call_${at}`, name: "", args: "" };
+              if (piece.id) current.id = piece.id;
+              const fn = piece.function || {};
+              if (fn.name) current.name += fn.name;
+              if (fn.arguments) current.args += fn.arguments;
+              pending.set(at, current);
             }
           }
         }
@@ -217,6 +229,21 @@ function createAgentDirect({ userDataDir }) {
     } catch (error) {
       if (!(error && error.name === "AbortError")) send({ type: "error", message: "the answer stopped part way" });
     } finally {
+      // The collected calls, complete, after the stream has ended.
+      for (const call of pending.values()) {
+        if (!call.name) continue;
+        let input = {};
+        try {
+          input = call.args ? JSON.parse(call.args) : {};
+        } catch {
+          input = { _raw: call.args };
+        }
+        delivered += 1;
+        send({ type: "tool-start", call: { id: call.id, name: call.name, input } });
+      }
+      if (!delivered && skipped) {
+        send({ type: "error", message: `the provider's answer could not be read (${skipped} frame${skipped === 1 ? "" : "s"}): ${firstSkipped}` });
+      }
       active.delete(id);
       send({ type: "done" });
     }
