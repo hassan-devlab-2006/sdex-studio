@@ -28,6 +28,12 @@ export type WireInput = {
   tools: GeminiToolDef[];
   /** A data URL of a JPEG or PNG, or empty. It rides on the newest user turn. */
   shot?: string;
+  /**
+   * The ceiling on the answer, for the OpenAI-shaped providers. It is the caller's because it is the
+   * one number a provider may refuse: Agnes has only ever been proven at 1024, and a value it rejects
+   * fails the whole turn rather than shortening it.
+   */
+  maxTokens?: number;
 };
 
 /** Gemini's picture: an inline part on the last user turn. */
@@ -84,7 +90,8 @@ export function providerBody(input: WireInput): Record<string, unknown> {
     stream: true,
     temperature: 0.2,
     // A local model writes a tool call in full or the turn is cut in half, so the ceiling is the
-    // model's own, not a pane-sized budget. Agnes keeps its proven 1024.
-    max_tokens: provider === "custom" ? 8192 : 1024,
+    // model's own, not a pane-sized budget. 1024 is where Agnes has been proven; anything higher has
+    // to be confirmed against the provider before it becomes the default.
+    max_tokens: input.maxTokens ?? (provider === "custom" ? 8192 : 1024),
   };
 }

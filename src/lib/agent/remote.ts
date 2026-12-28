@@ -128,6 +128,8 @@ export function desktopProvider(id: ProviderId, model: string): ModelProvider {
         turns,
         tools,
         shot: typeof request.context?.screenshot === "string" ? request.context.screenshot : "",
+        // Agnes keeps its proven ceiling; a local endpoint gets room for a full tool call.
+        maxTokens: id === "custom" ? 8192 : 1024,
       });
       const requestId = `turn_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
       let settle: () => void = () => {};

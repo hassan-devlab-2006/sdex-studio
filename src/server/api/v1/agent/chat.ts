@@ -98,6 +98,10 @@ export async function POST(req: Request) {
                 turns: recent,
                 tools,
                 shot,
+                // A local model writes a tool call in full or the turn is cut in half. Agnes has only
+                // been proven at 1024, so that stays the default until a real turn says otherwise;
+                // AGNES_MAX_TOKENS raises it without a code change.
+                maxTokens: saved.provider === "custom" ? 8192 : Number(process.env.AGNES_MAX_TOKENS ?? 1024),
               }),
             ),
             cache: "no-store",
