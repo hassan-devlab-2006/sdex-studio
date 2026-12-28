@@ -138,8 +138,8 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
       const collapsed = collapsedFolders.has(node.path);
       return <div key={node.path} role="none">
         <button type="button" role="treeitem" tabIndex={current?.path === node.path ? 0 : -1} data-testid="code-folder" data-folder-path={node.path} aria-level={depth + 1} aria-expanded={!collapsed} aria-label={`Folder ${node.path}`} onClick={() => toggleFolder(node.path)} className="flex h-7 w-full items-center gap-1.5 rounded-[6px] pr-2 text-left text-[11px] text-[#a8a8b3] hover:bg-white/[.04] hover:text-white" style={{ paddingInlineStart: `${9 + depth * 14}px` }}>
-          {collapsed ? <ChevronRight size={13} className="flex-none text-[#777785]" /> : <ChevronDown size={13} className="flex-none text-[#777785]" />}
-          {collapsed ? <Folder size={14} className="flex-none text-[#a58be1]" /> : <FolderOpen size={14} className="flex-none text-[#a58be1]" />}
+          {collapsed ? <ChevronRight size={13} className="flex-none text-[var(--c-neutral-34)]" /> : <ChevronDown size={13} className="flex-none text-[var(--c-neutral-34)]" />}
+          {collapsed ? <Folder size={14} className="flex-none text-[var(--c-indigo-7)]" /> : <FolderOpen size={14} className="flex-none text-[var(--c-indigo-7)]" />}
           <span className="min-w-0 flex-1 truncate" title={node.path}>{node.path}</span>
         </button>
         {!collapsed && <div role="group">{renderFileTree(node.children, depth + 1)}</div>}
@@ -377,48 +377,48 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
                 : "Save the project to keep changes";
 
   return (
-    <div ref={dialogRef} tabIndex={-1} className="fixed inset-0 z-[110] flex min-w-0 flex-col overflow-hidden bg-[#0e0e13] text-[#ececf2]" role="dialog" aria-modal="true" aria-label="Project code" data-testid="project-code-panel">
-      <div className="flex h-full min-w-0 flex-col overflow-hidden bg-[#111116] text-[#ececf2]">
-        <header className="flex min-h-[58px] flex-none flex-wrap items-center gap-3 border-b border-[#262630] px-4 py-2.5 sm:px-5">
-          <div role="group" aria-label="Project editing mode" className="flex h-9 flex-none items-center gap-1 rounded-[9px] border border-[#34313e] bg-[#17161d] p-1">
+    <div ref={dialogRef} tabIndex={-1} className="fixed inset-0 z-[110] flex min-w-0 flex-col overflow-hidden bg-[var(--c-blue-5)] text-[var(--c-blue-12)]" role="dialog" aria-modal="true" aria-label="Project code" data-testid="project-code-panel">
+      <div className="flex h-full min-w-0 flex-col overflow-hidden bg-[var(--c-blue-6)] text-[var(--c-blue-12)]">
+        <header className="flex min-h-[58px] flex-none flex-wrap items-center gap-3 border-b border-[var(--c-neutral-21)] px-4 py-2.5 sm:px-5">
+          <div role="group" aria-label="Project editing mode" className="flex h-9 flex-none items-center gap-1 rounded-[9px] border border-[#34313e] bg-[var(--c-blue-9)] p-1">
             <button type="button" onClick={requestClose} data-testid="code-switch-design" aria-label="Switch to Design view" className="flex h-7 items-center gap-1.5 rounded-[6px] px-2.5 text-[12px] font-medium text-[#b7b3c2] transition hover:bg-white/[.06] hover:text-white"><ArrowLeft size={14} />Design</button>
-            <span aria-current="page" data-testid="code-mode-active" className="flex h-7 items-center gap-1.5 rounded-[6px] border border-[#55447b] bg-[#292238] px-2.5 text-[12px] font-semibold text-[#e2d6ff]"><FileCode2 size={14} />Code</span>
+            <span aria-current="page" data-testid="code-mode-active" className="flex h-7 items-center gap-1.5 rounded-[6px] border border-[var(--c-indigo-3)] bg-[#292238] px-2.5 text-[12px] font-semibold text-[#e2d6ff]"><FileCode2 size={14} />Code</span>
           </div>
-          <span className="flex h-8 w-8 items-center justify-center rounded-[9px] border border-[#373442] bg-[#211b31] text-[#c4a5ff]"><FileCode2 size={17} /></span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-[9px] border border-[#373442] bg-[var(--c-indigo-0)] text-[#c4a5ff]"><FileCode2 size={17} /></span>
           <div className="min-w-0">
             <h2 className="text-[14px] font-semibold">Project source</h2>
-            <p className="text-[11.5px] text-[#858593]">Full project file tree and editable source. Supported visual edits sync to Design automatically; other code stays saved with this project.</p>
+            <p className="text-[11.5px] text-[var(--c-neutral-36)]">Full project file tree and editable source. Supported visual edits sync to Design automatically; other code stays saved with this project.</p>
           </div>
-          <label className="ml-auto flex items-center gap-2 text-[11.5px] text-[#858593]">
+          <label className="ml-auto flex items-center gap-2 text-[11.5px] text-[var(--c-neutral-36)]">
             <span>Project</span>
-            <select aria-label="Choose project" title={project?.name} data-testid="code-project-select" value={project?.id ?? ""} onChange={(event) => selectCodeProject(event.target.value)} className="h-8 w-[360px] min-w-[220px] max-w-[36vw] rounded-[8px] border border-[#373743] bg-[#191920] px-2.5 text-[12px] text-[#efeff4] outline-none focus:border-[#9672eb]">
+            <select aria-label="Choose project" title={project?.name} data-testid="code-project-select" value={project?.id ?? ""} onChange={(event) => selectCodeProject(event.target.value)} className="h-8 w-[360px] min-w-[220px] max-w-[36vw] rounded-[8px] border border-[var(--c-neutral-24)] bg-[#191920] px-2.5 text-[12px] text-[#efeff4] outline-none focus:border-[#9672eb]">
               {projects.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}{openProjectIds.includes(entry.id) ? " · On canvas" : ""}</option>)}
             </select>
           </label>
-          {project && <button type="button" onClick={createFile} data-testid="code-add-file" className="flex h-8 items-center gap-1.5 rounded-[8px] border border-[#373743] px-3 text-[12px] font-medium text-[#c9c6d2] transition hover:bg-white/[.05]">New file</button>}
-          {modifiedPaths.size > 0 && <button type="button" onClick={() => syncProjectChanges()} data-testid="code-sync-to-canvas" className="flex h-8 items-center gap-1.5 rounded-[8px] border border-[#55447b] bg-[#211b31] px-3 text-[12px] font-medium text-[#d2c1ff] transition hover:bg-[#2a2140]">Sync supported changes</button>}
-          <button type="button" onClick={() => void downloadEditedProject()} disabled={!project || downloading} data-testid="code-download" className="flex h-8 items-center gap-1.5 rounded-[8px] bg-[#8b5cf6] px-3 text-[12px] font-semibold text-white transition hover:bg-[#9b73ff] disabled:opacity-50"><Download size={14} />{downloading ? "Preparing…" : "Download project"}</button>
-          <button type="button" onClick={requestClose} aria-label="Close code" className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#9a9aa7] hover:bg-[#262630] hover:text-white"><X size={16} /></button>
+          {project && <button type="button" onClick={createFile} data-testid="code-add-file" className="flex h-8 items-center gap-1.5 rounded-[8px] border border-[var(--c-neutral-24)] px-3 text-[12px] font-medium text-[#c9c6d2] transition hover:bg-white/[.05]">New file</button>}
+          {modifiedPaths.size > 0 && <button type="button" onClick={() => syncProjectChanges()} data-testid="code-sync-to-canvas" className="flex h-8 items-center gap-1.5 rounded-[8px] border border-[var(--c-indigo-3)] bg-[var(--c-indigo-0)] px-3 text-[12px] font-medium text-[#d2c1ff] transition hover:bg-[#2a2140]">Sync supported changes</button>}
+          <button type="button" onClick={() => void downloadEditedProject()} disabled={!project || downloading} data-testid="code-download" className="flex h-8 items-center gap-1.5 rounded-[8px] bg-[var(--c-indigo-6)] px-3 text-[12px] font-semibold text-white transition hover:bg-[var(--c-indigo-8)] disabled:opacity-50"><Download size={14} />{downloading ? "Preparing…" : "Download project"}</button>
+          <button type="button" onClick={requestClose} aria-label="Close code" className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#9a9aa7] hover:bg-[var(--c-neutral-21)] hover:text-white"><X size={16} /></button>
         </header>
 
         {project ? (
           <div className="flex min-h-0 flex-1 flex-col">
-            <div className="flex min-h-[38px] flex-none flex-wrap items-center gap-2 border-b border-[#22222b] bg-[#15151b] px-4 py-1.5 text-[11px] text-[#9696a4]">
+            <div className="flex min-h-[38px] flex-none flex-wrap items-center gap-2 border-b border-[var(--c-neutral-16)] bg-[var(--c-blue-7)] px-4 py-1.5 text-[11px] text-[#9696a4]">
               <span className="font-medium text-[#d7d7e1]">{project.name}</span>
-              {openProjectIds.includes(project.id) && <span className="rounded-full border border-[#34343f] px-2 py-0.5 text-[10px] text-[#9c9ca9]">On canvas</span>}
+              {openProjectIds.includes(project.id) && <span className="rounded-full border border-[var(--c-neutral-23)] px-2 py-0.5 text-[10px] text-[#9c9ca9]">On canvas</span>}
               <span>·</span><span>{totalSourcePaths} source files{issuePaths.length ? ` · ${issuePaths.length} not editable` : ""}</span>
               {theme && <span className="ml-1 flex items-center gap-1.5" aria-label="Project colors" title="Project palette">{[theme.canvas, theme.surface, theme.text, theme.accent].map((color, index) => <span key={`${color}-${index}`} className="h-3 w-3 rounded-full border border-white/20" style={{ background: color }} />)}</span>}
               {modifiedPaths.size > 0 && <span className="rounded-full border border-[#5e4922] bg-[#2b2212] px-2 py-0.5 text-[#e6bd65]">{modifiedPaths.size} changed</span>}
               <span className="ml-auto hidden text-[#6f6f7d] md:inline">Saved with this project · supported visual edits sync to Design.</span>
               {modifiedPaths.size > 0 && <button type="button" onClick={resetProject} className="rounded-[6px] px-2 py-1 text-[#ad9acb] hover:bg-white/[0.05]">Reset all edits</button>}
             </div>
-            {syncStatus && <div role={syncStatus.kind === "error" ? "alert" : "status"} data-testid="code-sync-status" className={`flex flex-none items-center gap-3 border-b px-4 py-2 text-[11.5px] ${syncStatus.kind === "error" ? "border-[#543536] bg-[#241719] text-[#f0a5a5]" : syncStatus.kind === "note" ? "border-[#4a4028] bg-[#211d14] text-[#ddc17d]" : "border-[#2a4936] bg-[#14221a] text-[#9dd9ad]"}`}>
+            {syncStatus && <div role={syncStatus.kind === "error" ? "alert" : "status"} data-testid="code-sync-status" className={`flex flex-none items-center gap-3 border-b px-4 py-2 text-[11.5px] ${syncStatus.kind === "error" ? "border-[#543536] bg-[#241719] text-[var(--c-red-11)]" : syncStatus.kind === "note" ? "border-[#4a4028] bg-[#211d14] text-[#ddc17d]" : "border-[#2a4936] bg-[#14221a] text-[#9dd9ad]"}`}>
               <span className="min-w-0 flex-1">{syncStatus.message}</span>
               {syncStatus.kind === "error" && <button type="button" onClick={closeWithoutSync} data-testid="code-close-without-sync" className="flex-none rounded-[6px] border border-current/30 px-2 py-1 text-[10.5px] hover:bg-white/[.05]">Close without syncing</button>}
             </div>}
             <div className="flex min-h-0 flex-1">
-              <aside className="flex w-[min(300px,32vw)] flex-none flex-col border-r border-[#25252f] bg-[#131319]" aria-label="Project files">
-                <div className="flex h-9 flex-none items-center justify-between px-3 text-[10.5px] font-semibold uppercase tracking-[.09em] text-[#777785]"><span>Project files</span><span>{totalSourcePaths}</span></div>
+              <aside className="flex w-[min(300px,32vw)] flex-none flex-col border-r border-[var(--c-neutral-19)] bg-[#131319]" aria-label="Project files">
+                <div className="flex h-9 flex-none items-center justify-between px-3 text-[10.5px] font-semibold uppercase tracking-[.09em] text-[var(--c-neutral-34)]"><span>Project files</span><span>{totalSourcePaths}</span></div>
                 <div className="min-h-0 flex-1 overflow-auto px-1.5 pb-3" role="tree" aria-label={`${project.name} source files`} onKeyDown={(event) => {
                   const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("[role=treeitem]")).filter((item) => item.offsetParent !== null);
                   const active = document.activeElement as HTMLElement; const index = items.indexOf(active);
@@ -441,12 +441,12 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
                   {renderFileTree(fileTree)}
                 </div>
               </aside>
-              <main className="flex min-w-0 flex-1 flex-col bg-[#0e0e13]">
-                <div className="flex min-h-[40px] flex-none flex-wrap items-center gap-2 border-b border-[#23232c] px-3 py-1.5">
+              <main className="flex min-w-0 flex-1 flex-col bg-[var(--c-blue-5)]">
+                <div className="flex min-h-[40px] flex-none flex-wrap items-center gap-2 border-b border-[var(--c-neutral-17)] px-3 py-1.5">
                   <span data-testid="code-current-path" className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-[#d4d4de]">{current?.path ?? "No generated files"}</span>
                   <span data-testid="code-line-count" className="text-[10.5px] text-[#747482]">{current ? `${value.split("\n").length.toLocaleString()} lines` : ""}</span>
                   {activeChanged && <span className="rounded border border-[#514222] px-1.5 py-0.5 text-[10px] text-[#dfb65d]">Modified</span>}
-                  {activeChanged && <button type="button" onClick={() => setShowDiff((open) => !open)} className="rounded-[6px] border border-[#34343f] px-2 py-1 text-[10.5px] text-[#c4bfd0] hover:bg-white/[.05]">{showDiff ? "Edit code" : "View changes"}</button>}
+                  {activeChanged && <button type="button" onClick={() => setShowDiff((open) => !open)} className="rounded-[6px] border border-[var(--c-neutral-23)] px-2 py-1 text-[10.5px] text-[#c4bfd0] hover:bg-white/[.05]">{showDiff ? "Edit code" : "View changes"}</button>}
                   {activeChanged && <button type="button" aria-label={baseCurrent ? "Reset this file" : "Remove custom file"} title={baseCurrent ? "Reset this file to generated code" : "Remove this custom project file"} onClick={resetCurrentFile} className="flex h-7 w-7 items-center justify-center rounded-[6px] text-[#90909e] hover:bg-white/[.06] hover:text-white"><RotateCcw size={13} /></button>}
                 </div>
                 <div className="min-h-0 flex-1 overflow-hidden">
@@ -455,10 +455,10 @@ export function ProjectCodePanel({ projects, openProjectIds, initialProjectId, o
                       {unifiedExcerpt(baseCurrent?.content ?? "", value).map((line, index) => <div key={`${index}-${line}`} className={`whitespace-pre-wrap break-all ${line.startsWith("+") ? "bg-[#123021] text-[#8fe0a8]" : line.startsWith("-") ? "bg-[#341a1d] text-[#f09aa1]" : "text-[#9696a2]"}`}>{line || " "}</div>)}
                     </div>
                   ) : (
-                    <CodeMirror value={value} height="100%" theme="dark" basicSetup={{ lineNumbers: true, foldGutter: true, highlightActiveLine: true, highlightSelectionMatches: true }} extensions={canHighlight ? [javascript({ jsx: true, typescript: /\.(?:ts|tsx)$/i.test(current.path) })] : []} onChange={updateFile} className="h-full text-[12px] [&_.cm-editor]:h-full [&_.cm-gutters]:border-r-[#25252f] [&_.cm-gutters]:bg-[#111116] [&_.cm-scroller]:font-mono [&_.cm-content]:font-mono" />
-                  ) : <div className="flex h-full items-center justify-center text-[12px] text-[#777785]">This project has no generated source files.</div>}
+                    <CodeMirror value={value} height="100%" theme="dark" basicSetup={{ lineNumbers: true, foldGutter: true, highlightActiveLine: true, highlightSelectionMatches: true }} extensions={canHighlight ? [javascript({ jsx: true, typescript: /\.(?:ts|tsx)$/i.test(current.path) })] : []} onChange={updateFile} className="h-full text-[12px] [&_.cm-editor]:h-full [&_.cm-gutters]:border-r-[var(--c-neutral-19)] [&_.cm-gutters]:bg-[var(--c-blue-6)] [&_.cm-scroller]:font-mono [&_.cm-content]:font-mono" />
+                  ) : <div className="flex h-full items-center justify-center text-[12px] text-[var(--c-neutral-34)]">This project has no generated source files.</div>}
                 </div>
-                <footer className="flex min-h-[32px] flex-none items-center justify-between border-t border-[#23232c] px-3 text-[10.5px] text-[#71717e]">
+                <footer className="flex min-h-[32px] flex-none items-center justify-between border-t border-[var(--c-neutral-17)] px-3 text-[10.5px] text-[#71717e]">
                   <span>{saveLabel}</span>
                   <span>{current?.language?.toUpperCase() ?? ""}{activeChanged ? " · Included in this project ZIP" : " · Generated from the visual project"}</span>
                 </footer>

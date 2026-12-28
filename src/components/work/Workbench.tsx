@@ -20,13 +20,13 @@ function writeStore(list: MachineRef[]) {
 
 const KIND_COLOR: Record<string, string> = {
   exec: "#8ab4ff",
-  write: "#9ae6b4",
+  write: "var(--c-green-1)",
   read: "var(--fg-2)",
   list: "var(--fg-2)",
   serve: "#f6c177",
-  create: "#a78bfa",
-  stop: "#f87171",
-  error: "#f87171",
+  create: "var(--c-indigo-9)",
+  stop: "var(--c-red-7)",
+  error: "var(--c-red-7)",
 };
 
 export function Workbench() {
@@ -170,8 +170,8 @@ export function Workbench() {
         <span className="text-[length:var(--text-xl)] font-semibold">Agent workspace</span>
         <span className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">real sandbox · real commands · live preview</span>
         <div className="ml-auto flex items-center gap-2">
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="New workspace name" className="h-[30px] w-[200px] rounded-[var(--radius-sm)] border border-[#2b2b32] bg-[#141417] px-2 text-[length:var(--text-md)] outline-none focus:border-[color:var(--line-3)]" />
-          <button type="button" onClick={create} className="h-[30px] rounded-[var(--radius-sm)] bg-[var(--fg-1)] px-3 text-[length:var(--text-md)] font-semibold text-[#141417]">
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="New workspace name" className="h-[30px] w-[200px] rounded-[var(--radius-sm)] border border-[var(--c-neutral-22)] bg-[var(--c-neutral-3)] px-2 text-[length:var(--text-md)] outline-none focus:border-[color:var(--line-3)]" />
+          <button type="button" onClick={create} className="h-[30px] rounded-[var(--radius-sm)] bg-[var(--fg-1)] px-3 text-[length:var(--text-md)] font-semibold text-[var(--c-neutral-3)]">
             New workspace
           </button>
         </div>
@@ -179,7 +179,7 @@ export function Workbench() {
 
       <div className="flex min-h-0 flex-1">
         <aside className="w-[210px] flex-none border-r border-[color:var(--bg-3)] p-2">
-          <div className="px-2 pb-2 text-[length:var(--text-sm)] uppercase tracking-[0.08em] text-[#6f6f7a]">Workspaces</div>
+          <div className="px-2 pb-2 text-[length:var(--text-sm)] uppercase tracking-[0.08em] text-[var(--c-neutral-32)]">Workspaces</div>
           {list.length === 0 && <div className="px-2 text-[length:var(--text-sm)] text-[color:var(--fg-3)]">None yet. Create one above.</div>}
           {list.map((m) => (
             <button
@@ -190,26 +190,26 @@ export function Workbench() {
                 setSteps([]);
                 setPreviewUrl(null);
               }}
-              className={`mb-1 block w-full truncate rounded-[var(--radius-sm)] px-2 py-[7px] text-left text-[length:var(--text-md)] ${active?.id === m.id ? "bg-[#1d1d22] text-[color:var(--fg-1)]" : "text-[color:var(--fg-2)] hover:bg-[#17171b]"}`}
+              className={`mb-1 block w-full truncate rounded-[var(--radius-sm)] px-2 py-[7px] text-left text-[length:var(--text-md)] ${active?.id === m.id ? "bg-[var(--c-neutral-12)] text-[color:var(--fg-1)]" : "text-[color:var(--fg-2)] hover:bg-[var(--c-neutral-7)]"}`}
             >
               {m.name}
             </button>
           ))}
           {active && (
             <div className="mt-3 space-y-1 border-t border-[color:var(--bg-3)] pt-2">
-              <button type="button" onClick={startServer} disabled={busy} className="w-full rounded-[var(--radius-sm)] border border-[#2b2b32] px-2 py-[7px] text-left text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)] disabled:opacity-50">
+              <button type="button" onClick={startServer} disabled={busy} className="w-full rounded-[var(--radius-sm)] border border-[var(--c-neutral-22)] px-2 py-[7px] text-left text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)] disabled:opacity-50">
                 Start server
               </button>
-              <button type="button" onClick={stop} disabled={busy} className="w-full rounded-[var(--radius-sm)] border border-[#2b2b32] px-2 py-[7px] text-left text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)] disabled:opacity-50">
+              <button type="button" onClick={stop} disabled={busy} className="w-full rounded-[var(--radius-sm)] border border-[var(--c-neutral-22)] px-2 py-[7px] text-left text-[length:var(--text-sm)] text-[color:var(--fg-2)] hover:border-[color:var(--line-2)] disabled:opacity-50">
                 Stop sandbox
               </button>
             </div>
           )}
           {files.length > 0 && (
             <div className="mt-3 border-t border-[color:var(--bg-3)] pt-2">
-              <div className="px-2 pb-1 text-[length:var(--text-sm)] uppercase tracking-[0.08em] text-[#6f6f7a]">Files touched</div>
+              <div className="px-2 pb-1 text-[length:var(--text-sm)] uppercase tracking-[0.08em] text-[var(--c-neutral-32)]">Files touched</div>
               {files.map((f) => (
-                <div key={f} className="truncate px-2 py-[3px] text-[length:var(--text-sm)] text-[#9ae6b4]">
+                <div key={f} className="truncate px-2 py-[3px] text-[length:var(--text-sm)] text-[var(--c-green-1)]">
                   {f}
                 </div>
               ))}
@@ -220,12 +220,12 @@ export function Workbench() {
         <main className="flex min-w-0 flex-1 flex-col">
           <div className="flex h-[38px] flex-none items-center gap-2 border-b border-[color:var(--bg-3)] px-3">
             <span className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">Preview</span>
-            <input readOnly value={previewUrl ?? "no server yet — press Start server"} className="h-[24px] min-w-0 flex-1 rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] bg-[#0f0f12] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)] outline-none" />
-            <button type="button" onClick={() => setFrameKey((k) => k + 1)} className="h-[24px] rounded-[var(--radius-sm)] border border-[#2b2b32] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">
+            <input readOnly value={previewUrl ?? "no server yet — press Start server"} className="h-[24px] min-w-0 flex-1 rounded-[var(--radius-sm)] border border-[color:var(--bg-3)] bg-[var(--c-neutral-1)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)] outline-none" />
+            <button type="button" onClick={() => setFrameKey((k) => k + 1)} className="h-[24px] rounded-[var(--radius-sm)] border border-[var(--c-neutral-22)] px-2 text-[length:var(--text-sm)] text-[color:var(--fg-2)]">
               Reload
             </button>
             {previewUrl && (
-              <a href={previewUrl} target="_blank" rel="noreferrer" className="h-[24px] rounded-[var(--radius-sm)] border border-[#2b2b32] px-2 text-[length:var(--text-sm)] leading-[24px] text-[color:var(--fg-2)]">
+              <a href={previewUrl} target="_blank" rel="noreferrer" className="h-[24px] rounded-[var(--radius-sm)] border border-[var(--c-neutral-22)] px-2 text-[length:var(--text-sm)] leading-[24px] text-[color:var(--fg-2)]">
                 Open
               </a>
             )}
@@ -234,11 +234,11 @@ export function Workbench() {
             {previewUrl ? (
               <iframe key={frameKey} src={previewUrl} title="preview" className="h-full w-full border-0 bg-white" />
             ) : (
-              <div className="flex h-full items-center justify-center text-[length:var(--text-md)] text-[#6f6f7a]">The machine&apos;s own server appears here.</div>
+              <div className="flex h-full items-center justify-center text-[length:var(--text-md)] text-[var(--c-neutral-32)]">The machine&apos;s own server appears here.</div>
             )}
           </div>
           <div className="flex h-[92px] flex-none flex-col border-t border-[color:var(--bg-3)] p-2">
-            <div className="mb-1 text-[length:var(--text-sm)] uppercase tracking-[0.08em] text-[#6f6f7a]">Terminal</div>
+            <div className="mb-1 text-[length:var(--text-sm)] uppercase tracking-[0.08em] text-[var(--c-neutral-32)]">Terminal</div>
             <div className="flex gap-2">
               <input
                 value={cmd}
@@ -247,9 +247,9 @@ export function Workbench() {
                   if (e.key === "Enter") void run();
                 }}
                 placeholder="ls -la"
-                className="h-[32px] flex-1 rounded-[var(--radius-sm)] border border-[#2b2b32] bg-[#0f0f12] px-2 font-mono text-[length:var(--text-md)] outline-none focus:border-[color:var(--line-3)]"
+                className="h-[32px] flex-1 rounded-[var(--radius-sm)] border border-[var(--c-neutral-22)] bg-[var(--c-neutral-1)] px-2 font-mono text-[length:var(--text-md)] outline-none focus:border-[color:var(--line-3)]"
               />
-              <button type="button" onClick={run} disabled={busy} className="h-[32px] rounded-[var(--radius-sm)] bg-[var(--fg-1)] px-3 text-[length:var(--text-md)] font-semibold text-[#141417] disabled:opacity-50">
+              <button type="button" onClick={run} disabled={busy} className="h-[32px] rounded-[var(--radius-sm)] bg-[var(--fg-1)] px-3 text-[length:var(--text-md)] font-semibold text-[var(--c-neutral-3)] disabled:opacity-50">
                 {busy ? "Running…" : "Run"}
               </button>
             </div>
@@ -259,21 +259,21 @@ export function Workbench() {
         <section className="flex w-[430px] flex-none flex-col border-l border-[color:var(--bg-3)]">
           <div className="flex h-[38px] flex-none items-center justify-between border-b border-[color:var(--bg-3)] px-3">
             <span className="text-[length:var(--text-sm)] text-[color:var(--fg-3)]">Transcript</span>
-            <span className="text-[length:var(--text-sm)] text-[#6f6f7a]">{steps.length} steps</span>
+            <span className="text-[length:var(--text-sm)] text-[var(--c-neutral-32)]">{steps.length} steps</span>
           </div>
-          {err && <div className="border-b border-[#3a2222] bg-[#1d1414] px-3 py-2 text-[length:var(--text-sm)] text-[#f87171]">{err}</div>}
+          {err && <div className="border-b border-[#3a2222] bg-[#1d1414] px-3 py-2 text-[length:var(--text-sm)] text-[var(--c-red-7)]">{err}</div>}
           <div ref={feedRef} className="min-h-0 flex-1 overflow-auto px-3 py-2 font-mono text-[length:var(--text-sm)] leading-[1.5]">
-            {steps.length === 0 && <div className="font-sans text-[length:var(--text-sm)] text-[#6f6f7a]">Nothing yet. Run a command, or connect an agent over the API.</div>}
+            {steps.length === 0 && <div className="font-sans text-[length:var(--text-sm)] text-[var(--c-neutral-32)]">Nothing yet. Run a command, or connect an agent over the API.</div>}
             {steps.map((s, i) => (
               <div key={`${s.t}-${i}`} className="mb-2">
                 <div className="flex items-baseline gap-2">
                   <span style={{ color: KIND_COLOR[s.kind] ?? "var(--fg-2)" }}>{s.kind}</span>
-                  <span className="text-[#6f6f7a]">{new Date(s.t).toLocaleTimeString()}</span>
-                  {typeof s.exitCode === "number" && <span className={s.exitCode === 0 ? "text-[#9ae6b4]" : "text-[#f87171]"}>exit {s.exitCode}</span>}
-                  {typeof s.ms === "number" && <span className="text-[#6f6f7a]">{s.ms} ms</span>}
+                  <span className="text-[var(--c-neutral-32)]">{new Date(s.t).toLocaleTimeString()}</span>
+                  {typeof s.exitCode === "number" && <span className={s.exitCode === 0 ? "text-[var(--c-green-1)]" : "text-[var(--c-red-7)]"}>exit {s.exitCode}</span>}
+                  {typeof s.ms === "number" && <span className="text-[var(--c-neutral-32)]">{s.ms} ms</span>}
                 </div>
                 <div className="whitespace-pre-wrap break-words text-[color:var(--fg-1)]">{s.cmd ?? s.label}</div>
-                {s.out && <pre className="mt-1 max-h-[220px] overflow-auto whitespace-pre-wrap break-words rounded-[var(--radius-sm)] bg-[#0f0f12] p-2 text-[length:var(--text-sm)] text-[#a9a9b4]">{s.out}</pre>}
+                {s.out && <pre className="mt-1 max-h-[220px] overflow-auto whitespace-pre-wrap break-words rounded-[var(--radius-sm)] bg-[var(--c-neutral-1)] p-2 text-[length:var(--text-sm)] text-[var(--c-neutral-37)]">{s.out}</pre>}
               </div>
             ))}
           </div>

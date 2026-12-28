@@ -474,7 +474,7 @@ export function Canvas({
           backgroundSize: "28px 28px",
         }}
       />
-      <div className={`relative h-[42px] flex-none items-center gap-3 overflow-x-auto whitespace-nowrap border-b border-[#1a1a1a] bg-[#0d0d0d] px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${compact ? "hidden" : "flex"}`}>
+      <div className={`relative h-[42px] flex-none items-center gap-3 overflow-x-auto whitespace-nowrap border-b border-[var(--c-neutral-9)] bg-[#0d0d0d] px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${compact ? "hidden" : "flex"}`}>
         {!compact && <span data-testid="open-project-count" className="mr-auto text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{projects.length} / {MAX_OPEN_PROJECTS} projects open · drag parts between previews</span>}
         <div className="ml-auto flex items-center gap-1">
           <button
@@ -484,7 +484,7 @@ export function Canvas({
             disabled={!canUndo}
             aria-label="Undo"
             title="Undo (Ctrl+Z)"
-            className="flex h-[26px] w-[26px] items-center justify-center rounded-[7px] text-[#8a8a8a] hover:bg-[#1e1e1e] hover:text-white disabled:opacity-30"
+            className="flex h-[26px] w-[26px] items-center justify-center rounded-[7px] text-[var(--c-neutral-35)] hover:bg-[var(--c-neutral-11)] hover:text-white disabled:opacity-30"
           ><Undo2 size={15} strokeWidth={1.5} /></button>
           <button
             type="button"
@@ -493,20 +493,20 @@ export function Canvas({
             disabled={!canRedo}
             aria-label="Redo"
             title="Redo (Ctrl+Shift+Z)"
-            className="flex h-[26px] w-[26px] items-center justify-center rounded-[7px] text-[#8a8a8a] hover:bg-[#1e1e1e] hover:text-white disabled:opacity-30"
+            className="flex h-[26px] w-[26px] items-center justify-center rounded-[7px] text-[var(--c-neutral-35)] hover:bg-[var(--c-neutral-11)] hover:text-white disabled:opacity-30"
           ><Redo2 size={15} strokeWidth={1.5} /></button>
-          <span aria-hidden className="mx-1 h-[16px] w-px flex-none bg-[#242424]" />
+          <span aria-hidden className="mx-1 h-[16px] w-px flex-none bg-[var(--c-neutral-15)]" />
           <button
             type="button"
             data-testid="try-toggle"
             title="Try: clicks inside the preview work like the real site (nothing is selected). Switch off to select and edit parts."
             onClick={() => setLive((v) => !v)}
-            className={`flex h-[26px] items-center gap-1.5 rounded-[7px] px-2 text-[11.5px] ${live ? "bg-[#242424] text-white" : "text-[#8a8a8a] hover:bg-[#1e1e1e] hover:text-white"}`}
+            className={`flex h-[26px] items-center gap-1.5 rounded-[7px] px-2 text-[11.5px] ${live ? "bg-[var(--c-neutral-15)] text-white" : "text-[var(--c-neutral-35)] hover:bg-[var(--c-neutral-11)] hover:text-white"}`}
           ><MousePointer2 size={14} strokeWidth={1.5} />{live ? "Trying" : "Try it"}</button>
           {!compact && selectionActions}
           {!compact && toolbarExtra}
           {dragging && (
-            <span data-testid="drop-hint" className="rounded-[6px] border border-[#2a2a2a] bg-[#161616] px-2 py-1 text-[11.5px] text-[#c8c8c8]">
+            <span data-testid="drop-hint" className="rounded-[6px] border border-[var(--c-neutral-18)] bg-[var(--c-neutral-4)] px-2 py-1 text-[11.5px] text-[var(--c-neutral-42)]">
               {intentLine}
             </span>
           )}
@@ -523,7 +523,7 @@ export function Canvas({
         {/* The floating dock: what the pointer does, and how much of the page is on screen. */}
         {!compact && !hidden && (
           <div className="pointer-events-none absolute inset-x-0 bottom-4 z-[60] flex justify-center">
-            <div className="pointer-events-auto flex h-[38px] items-center gap-0.5 rounded-[10px] border border-[#2a2a2a] bg-[#141414]/95 px-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.55)] backdrop-blur">
+            <div className="pointer-events-auto flex h-[38px] items-center gap-0.5 rounded-[10px] border border-[var(--c-neutral-18)] bg-[#141414]/95 px-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.55)] backdrop-blur">
               {([
                 [MousePointer2, "Select", true],
                 [Hand, "Pan", false],
@@ -535,14 +535,14 @@ export function Canvas({
                   type="button"
                   aria-label={label}
                   title={label}
-                  className={`flex h-[28px] w-[28px] items-center justify-center rounded-[7px] ${on ? "bg-[#262626] text-white" : "text-[#8a8a8a] hover:bg-[#1e1e1e] hover:text-white"}`}
+                  className={`flex h-[28px] w-[28px] items-center justify-center rounded-[7px] ${on ? "bg-[#262626] text-white" : "text-[var(--c-neutral-35)] hover:bg-[var(--c-neutral-11)] hover:text-white"}`}
                 ><Glyph size={16} strokeWidth={1.5} /></button>
               ))}
-              <span aria-hidden className="mx-1 h-[18px] w-px bg-[#2a2a2a]" />
-              <div data-testid="canvas-zoom" className="flex items-center gap-1 text-[11.5px] text-[#c8c8c8]">
-                <button type="button" onClick={() => onZoomChange(Math.max(0.25, Math.round((zoom - 0.1) * 10) / 10))} aria-label="Zoom out" className="flex h-[24px] w-[20px] items-center justify-center rounded-[5px] text-[#8a8a8a] hover:bg-[#1e1e1e] hover:text-white">−</button>
+              <span aria-hidden className="mx-1 h-[18px] w-px bg-[var(--c-neutral-18)]" />
+              <div data-testid="canvas-zoom" className="flex items-center gap-1 text-[11.5px] text-[var(--c-neutral-42)]">
+                <button type="button" onClick={() => onZoomChange(Math.max(0.25, Math.round((zoom - 0.1) * 10) / 10))} aria-label="Zoom out" className="flex h-[24px] w-[20px] items-center justify-center rounded-[5px] text-[var(--c-neutral-35)] hover:bg-[var(--c-neutral-11)] hover:text-white">−</button>
                 <span className="w-[42px] text-center font-mono" title="Zoom: how large the preview is drawn">{Math.round(zoom * 100)}%</span>
-                <button type="button" onClick={() => onZoomChange(Math.min(1.5, Math.round((zoom + 0.1) * 10) / 10))} aria-label="Zoom in" className="flex h-[24px] w-[20px] items-center justify-center rounded-[5px] text-[#8a8a8a] hover:bg-[#1e1e1e] hover:text-white">+</button>
+                <button type="button" onClick={() => onZoomChange(Math.min(1.5, Math.round((zoom + 0.1) * 10) / 10))} aria-label="Zoom in" className="flex h-[24px] w-[20px] items-center justify-center rounded-[5px] text-[var(--c-neutral-35)] hover:bg-[var(--c-neutral-11)] hover:text-white">+</button>
               </div>
             </div>
           </div>
@@ -580,7 +580,7 @@ export function Canvas({
                       aria-label={`Open ${project.name} code`}
                       title={`View and edit code for ${project.name}; supported changes sync to the visual canvas`}
                       onClick={(event) => { event.stopPropagation(); onOpenCode(project.id); }}
-                      className="flex h-[24px] items-center gap-1 rounded-[var(--radius-sm)] border border-[#69528f] bg-[#241c32] px-2 text-[length:var(--text-xs)] font-semibold text-[#e2d4ff] hover:border-[#8a6bb8] hover:bg-[#302441] hover:text-white"
+                      className="flex h-[24px] items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--c-indigo-4)] bg-[var(--c-indigo-1)] px-2 text-[length:var(--text-xs)] font-semibold text-[var(--c-indigo-10)] hover:border-[var(--c-indigo-5)] hover:bg-[var(--c-indigo-2)] hover:text-white"
                     ><Code2 size={12} />Code</button>
                   )}
                   <button
