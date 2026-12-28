@@ -63,7 +63,7 @@ export function ProjectsPanel({
   onPull: (projectId: string, ast: ForgeNode, name?: string) => void;
 }) {
   return (
-    <aside aria-label="Projects" className="fixed bottom-14 left-[var(--rail-w)] top-14 z-30 flex w-[672px] flex-col border-r border-[color:var(--line-1)] bg-[var(--bg-0)] shadow-[24px_0_60px_rgba(0,0,0,0.55)]">
+    <aside aria-label="Projects" className="fixed bottom-14 start-[var(--rail-w)] top-14 z-30 flex w-[672px] flex-col border-e border-[color:var(--line-1)] bg-[var(--bg-0)] shadow-[24px_0_60px_rgba(0,0,0,0.55)] rtl:shadow-[-24px_0_60px_rgba(0,0,0,0.55)]">
       <div className="flex h-12 flex-none items-center gap-3 border-b border-[color:var(--line-1)] px-4">
         <span className="text-[length:var(--text-sm)] font-semibold tracking-[0.08em] text-[color:var(--fg-1)]">PROJECTS</span>
         <span className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{projects.length} total · {openProjectIds.length}/{MAX_OPEN_PROJECTS} on canvas</span>

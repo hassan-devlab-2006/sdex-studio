@@ -79,6 +79,7 @@ import { LiveAgentBadge } from "./LiveAgentBadge";
 import { AgentGhostCursor } from "./AgentGhostCursor";
 import { BlockOverlay } from "./BlockOverlay";
 import { reorderArray } from "@/lib/editor/keyboardReorder";
+import { useDirection } from "@/lib/editor/direction";
 import { GHOST_STEP_EVENT, type GhostStep } from "@/lib/agent/ghostCursorState";
 import { useAgentGhost } from "@/lib/agent/useAgentGhost";
 import { CrewBar } from "./AgentCrew";
@@ -383,6 +384,8 @@ export default function Editor() {
    * on that block's box as the canvas has it right now, so the marker points at the element the
    * person is looking at rather than at a coordinate from when the run started.
    */
+  // The shell reads the way the person works; the canvas keeps the direction of its own content.
+  const [dir] = useDirection();
   const agentCursor = useAgentGhost();
   const [ghostAt, setGhostAt] = useState<{ x: number; y: number } | null>(null);
   const emitGhostStep = agentCursor.emitStep;
@@ -1860,7 +1863,7 @@ export default function Editor() {
   return (
       <TooltipProvider>
       <EditorApiProvider api={api}>
-    <div className={`flex h-full flex-col overflow-x-clip bg-[var(--bg-0)] text-[color:var(--fg-1)] `}>
+    <div dir={dir} className={`flex h-full flex-col overflow-x-clip bg-[var(--bg-0)] text-[color:var(--fg-1)] `}>
       <TopBar home={home} compact={mobile} onDownload={() => requestHome("template", true)} onOpenLibrary={() => { const next = !libraryOpen || libSection !== undefined; closePanels(); setLibSection(undefined); setLibraryOpen(next); }} onOpenCharacters={() => { const next = !libraryOpen || libSection !== "mascots"; closePanels(); setLibSection("mascots"); setLibraryOpen(next); }} onAgents={() => { closePanels(); setAgentsOpen(true); }} projectName={activeProject.name} pageLabel={String(activeProject.ast.props.view ?? activeProject.ast.props.view0 ?? "") || "Home"} onAddFrame={() => insertPreset("section")} onOpenInsert={() => setLibOpen((v) => !v)} onInsertText={() => insertPreset("text")} onInsertShape={() => insertPreset("card")} onPreview={() => setPreviewOpen(true)} onExport={() => setExportOpen(true)} onCode={() => { closePanels(); setCodeOpen(true); }} onGuide={() => setGuideOpen(true)} onHome={() => requestHome("project")} projectCount={projects.length} onProjects={home ? undefined : () => requestHome("project")} onTemplates={home ? undefined : () => requestHome("template")} onSettings={() => { closePanels(); setSettingsOpen(true); }} onPricing={() => setPricingOpen(true)} onAgent={home ? undefined : () => setChatOpen((v) => !v)} agentOpen={chatOpen} onImport={() => setImportOpen(true)} userName={userName} />
       {home && (
         <HomeScreen

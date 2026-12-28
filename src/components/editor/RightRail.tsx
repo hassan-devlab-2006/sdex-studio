@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ensureWorkspace, loadWorkspace, serverRestore, serverTrash, type TrashItem, type Workspace } from "@/lib/trashStore";
+import { useDirection } from "@/lib/editor/direction";
 
 type Sec = "home" | "mine" | "trash" | "plans" | "settings";
 
@@ -36,6 +37,7 @@ type Props = {
 };
 
 export function RightRail({ projects, onHome, onOpenProject, onPricing, onAgents, onSettings, trash, onRestore, onServerRestored }: Props) {
+  const [dir, setDirection] = useDirection();
   const [open, setOpen] = useState(false);
   const [sec, setSec] = useState<Sec | null>(null);
   const [sub, setSub] = useState<string | null>("keys");
@@ -89,7 +91,7 @@ export function RightRail({ projects, onHome, onOpenProject, onPricing, onAgents
 
   return (
     <>
-      <nav aria-label="Account and workspace" data-testid="right-rail" className="hidden fixed inset-y-0 right-0 z-[75] flex w-[52px] flex-col items-center gap-1.5 border-l border-[color:var(--bg-4)] bg-[var(--bg-1)] py-3">
+      <nav aria-label="Account and workspace" data-testid="right-rail" className="hidden fixed inset-y-0 end-0 z-[75] flex w-[52px] flex-col items-center gap-1.5 border-s border-[color:var(--bg-4)] bg-[var(--bg-1)] py-3">
         <button type="button" data-testid="rr-toggle" onClick={() => setOpen((v) => !v)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} title="Menu"
           className={`mb-2 flex h-[40px] w-[40px] items-center justify-center rounded-[11px] transition ${open ? "bg-[var(--bg-4)] text-white" : "text-[color:var(--fg-2)] hover:bg-[var(--bg-panel)] hover:text-white"}`}><Ic n="toggle" /></button>
         {rail("home", "home", "Home")}
@@ -97,10 +99,21 @@ export function RightRail({ projects, onHome, onOpenProject, onPricing, onAgents
         {rail("trash", "trash", "Trash")}
         {rail("plans", "plans", "Subscriptions")}
         <span className="flex-1" />
+        {/* The shell's reading direction. The page being built keeps its own. */}
+        <button
+          type="button"
+          data-testid="rr-direction"
+          onClick={() => setDirection(dir === "rtl" ? "ltr" : "rtl")}
+          aria-label={dir === "rtl" ? "Switch the app to left to right" : "Switch the app to right to left"}
+          title={dir === "rtl" ? "RTL - click for LTR" : "LTR - click for RTL"}
+          className="mb-1 flex h-[32px] w-[40px] items-center justify-center rounded-[9px] text-[length:var(--text-xs)] font-semibold text-[color:var(--fg-2)] hover:bg-[var(--bg-panel)] hover:text-white"
+        >
+          {dir === "rtl" ? "RTL" : "LTR"}
+        </button>
         {rail("settings", "settings", "Settings")}
       </nav>
       <aside data-testid="rr-drawer" aria-hidden={!open} inert={!open}
-        className={`fixed inset-y-0 right-0 z-[74] flex w-[min(360px,100vw)] flex-col border-l border-[var(--border)] bg-[var(--bg-2)] shadow-[-20px_0_50px_rgba(0,0,0,0.4)] transition-transform duration-[var(--motion-panel)] ${open ? "translate-x-0" : "translate-x-[calc(100%+60px)]"}`}>
+        className={`fixed inset-y-0 end-0 z-[74] flex w-[min(360px,100vw)] flex-col border-s border-[var(--border)] bg-[var(--bg-2)] shadow-[-20px_0_50px_rgba(0,0,0,0.4)] transition-transform duration-[var(--motion-panel)] ${open ? "translate-x-0" : "translate-x-[calc(100%+60px)] rtl:-translate-x-[calc(100%+60px)]"}`}>
         <div className="flex flex-none items-center justify-between border-b border-[color:var(--bg-4)] px-4 py-3.5">
           <p className="text-[length:var(--text-xl)] font-semibold text-[color:var(--fg-1)]">Menu</p>
           <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="flex h-[28px] w-[28px] items-center justify-center rounded-[var(--radius-md)] text-[color:var(--fg-3)] hover:bg-[var(--bg-4)] hover:text-white"><Ic n="close" s={15} /></button>
