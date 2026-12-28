@@ -11,6 +11,10 @@ export interface GhostHandTourProps {
   completedByAction?: boolean;
   /** Optional Arabic/English override for the single-line instruction. */
   label?: string;
+  /** Name of the site the hand starts in, shown on the source zone when the workspace is the demo's. */
+  fromLabel?: string;
+  /** Name of the site the hand is headed for. */
+  toLabel?: string;
   /** Callback invoked when the overlay dismisses. */
   onDismiss?: () => void;
 }
@@ -44,6 +48,8 @@ export function GhostHandTour({
   forceVisible = false,
   completedByAction = false,
   label = "اسحب أي قسم من هنا وحطّه في الموقع التاني",
+  fromLabel,
+  toLabel,
   onDismiss,
 }: GhostHandTourProps) {
   const [visible, setVisible] = useState(false);
@@ -121,6 +127,15 @@ export function GhostHandTour({
           display: flex;
           align-items: center;
           justify-content: center;
+        }
+        .sdex-ghost-zone-label {
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 0.01em;
+          color: rgba(148, 163, 184, 0.95);
+        }
+        .sdex-ghost-zone--target .sdex-ghost-zone-label {
+          color: rgba(125, 211, 252, 0.95);
         }
         .sdex-ghost-zone--target {
           border-color: rgba(56, 189, 248, 0.85);
@@ -201,8 +216,8 @@ export function GhostHandTour({
       `}</style>
 
       <div className="sdex-ghost-track" aria-hidden="true">
-        <div className="sdex-ghost-zone" />
-        <div className="sdex-ghost-zone sdex-ghost-zone--target" />
+        <div className="sdex-ghost-zone">{fromLabel && <span className="sdex-ghost-zone-label">{fromLabel}</span>}</div>
+        <div className="sdex-ghost-zone sdex-ghost-zone--target">{toLabel && <span className="sdex-ghost-zone-label">{toLabel}</span>}</div>
         <svg
           className="sdex-ghost-hand"
           viewBox="0 0 24 24"

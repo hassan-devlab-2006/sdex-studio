@@ -85,6 +85,7 @@ import { useDirection } from "@/lib/editor/direction";
 import { useLiveFactory } from "@/lib/editor/liveHandlers";
 import { migrateProject } from "@/lib/ast/order";
 import { emptyLog, record, redo as redoLog, undo as undoLog, type UndoLog } from "@/lib/editor/undoLog";
+import { demoSeeded, markDemoSeeded, seedDemoProjects } from "@/lib/editor/firstRun";
 import { countRender, perfOn } from "@/lib/editor/renderCount";
 import { PerfOverlay } from "./PerfOverlay";
 import { GHOST_STEP_EVENT, type GhostStep } from "@/lib/agent/ghostCursorState";
@@ -334,7 +335,6 @@ export default function Editor() {
   };
   const [pickFor, setPickFor] = useState<string | null>(null);
   const [leaveAsk, setLeaveAsk] = useState<null | "project" | "template">(null);
-  /** Each snapshot keeps the project that was being edited, so undo goes back to it, not just to its tree. */
   /**
    * Undo is a log of what changed (lib/editor/undoLog): the subtrees an edit touched, or a whole
    * snapshot when the edit is structural. Fifty steps, the same depth as the stack it replaces, and a
@@ -399,6 +399,8 @@ export default function Editor() {
    * into another - and it gets out of the way for good the first time somebody actually does it.
    */
   const [toured, setToured] = useState(false);
+  /** True when this session opened with the two demo sites, so the tour can name them. */
+  const [seeded, setSeeded] = useState(false);
   /** The agent's own step list, from the same events that move the ghost cursor. */
   const [stepsOpen, setStepsOpen] = useState(false);
   /**
@@ -621,10 +623,33 @@ export default function Editor() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const loaded = await loadProjects();
-      if (cancelled || !loaded || (loaded.where !== "server" && loaded.where !== "file")) return;
-      if (dirtyRef.current) return;
-      adopt(loaded);
+      let hasRecord = false;
+      try {
+        const loaded = await loadProjects();
+        const record = loaded && (loaded.where === "server" || loaded.where === "file") ? loaded : null;
+        hasRecord = record !== null;
+        if (cancelled) return;
+        if (record && !dirtyRef.current) adopt(record);
+      } catch {
+        // A server that cannot be reached is not a first run: the browser's copy is loaded already,
+        // and seeding over it would be the app writing pages into somebody's workspace.
+      }
+      // Nothing stored and nothing on the server: a first run. Open it with two sites so the drag the
+      // tour teaches has somewhere to happen. Only a first run - a workspace with work in it is left
+      // alone, and the flag keeps a deliberately emptied workspace empty.
+      if (cancelled || hasRecord || demoSeeded() || liveProjects.current.length) return;
+      const seeded = seedDemoProjects(liveProjects.current.map((project) => project.id));
+      if (!seeded) return;
+      markDemoSeeded();
+      // The demo sites are the state this session opened on, not unsaved work the person made.
+      for (const project of seeded) pristine.current?.set(project.id, { ast: project.ast, name: project.name });
+      liveProjects.current = seeded;
+      setProjects(seeded);
+      setOpenIds(seeded.map((project) => project.id));
+      setActiveProjectId(seeded[0]!.id);
+      setHome(false);
+      setSeeded(true);
+      markDirty();
     })();
     return () => {
       cancelled = true;
@@ -1938,7 +1963,14 @@ export default function Editor() {
         onSettings={() => { closePanels(); setSettingsOpen(true); }} />}
       <NoticeGate onGuide={() => setGuideOpen(true)} />
       {guideOpen && <GuidePanel onClose={() => setGuideOpen(false)} />}
-      {!mobile && !home && <GhostHandTour completedByAction={toured} onDismiss={() => setToured(true)} />}
+      {!mobile && !home && (
+        <GhostHandTour
+          completedByAction={toured}
+          fromLabel={seeded ? "Site A" : undefined}
+          toLabel={seeded ? "Site B" : undefined}
+          onDismiss={() => setToured(true)}
+        />
+      )}
       {!mobile && !home && agentCursor.cursor.trail.length > 0 && (
         <>
           <button
