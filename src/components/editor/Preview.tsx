@@ -589,7 +589,7 @@ class PreviewErrorBoundary extends Component<{ children: ReactNode }, { failed: 
   }
 }
 
-export function PreviewFrame(props: {
+type PreviewFrameProps = {
   node: ForgeNode;
   handlers: PreviewHandlers;
   zoom?: number;
@@ -598,10 +598,29 @@ export function PreviewFrame(props: {
   showViews?: boolean;
   trackDrag?: boolean;
   trackSelection?: boolean;
-}) {
+};
+
+/**
+ * The frame redraws when the tree it is given changes, or when one of its own switches does. The
+ * handler bundle is stable in identity (useLiveFactory), so an editor re-render for something that is
+ * not this document - a panel opening, a chat delta, the direction switching - no longer walks the
+ * canvas at all. Selection and drag never needed a re-render here: each node asks its own store.
+ */
+function PreviewFrameBase({ node, handlers, zoom, maxWidth, interactive, showViews, trackDrag, trackSelection }: PreviewFrameProps) {
   return (
     <PreviewErrorBoundary>
-      <PreviewFrameInner {...props} />
+      <PreviewFrameInner
+        node={node}
+        handlers={handlers}
+        {...(zoom === undefined ? {} : { zoom })}
+        {...(maxWidth === undefined ? {} : { maxWidth })}
+        {...(interactive === undefined ? {} : { interactive })}
+        {...(showViews === undefined ? {} : { showViews })}
+        {...(trackDrag === undefined ? {} : { trackDrag })}
+        {...(trackSelection === undefined ? {} : { trackSelection })}
+      />
     </PreviewErrorBoundary>
   );
 }
+
+export const PreviewFrame = memo(PreviewFrameBase);

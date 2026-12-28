@@ -80,6 +80,7 @@ import { AgentGhostCursor } from "./AgentGhostCursor";
 import { BlockOverlay } from "./BlockOverlay";
 import { reorderArray } from "@/lib/editor/keyboardReorder";
 import { useDirection } from "@/lib/editor/direction";
+import { useLiveFactory } from "@/lib/editor/liveHandlers";
 import { countRender, perfOn } from "@/lib/editor/renderCount";
 import { PerfOverlay } from "./PerfOverlay";
 import { GHOST_STEP_EVENT, type GhostStep } from "@/lib/agent/ghostCursorState";
@@ -1654,7 +1655,11 @@ export default function Editor() {
     [],
   );
 
-  function handlersFor(projectId: string): PreviewHandlers {
+  /**
+   * The canvas bundle, stable in identity and live in behaviour: see useLiveFactory. The function
+   * below is re-run on every render, so it always closes over the current document.
+   */
+  const handlersFor = useLiveFactory<string, PreviewHandlers>((projectId) => {
     const anchor = sel();
     return {
       selectedId: anchor?.projectId === projectId ? anchor.nodeId : null,
@@ -1681,7 +1686,7 @@ export default function Editor() {
       onNodeDrop: (nodeId, shiftKey, dataTransfer, place) => dropOnNode(projectId, nodeId, shiftKey, dataTransfer, place),
       onDragEnd: () => dragStore.end(),
     };
-  }
+  });
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
