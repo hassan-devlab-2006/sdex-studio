@@ -80,8 +80,6 @@ export async function POST(req: Request) {
   // Agnes and any OpenAI-compatible endpoint speak the same wire format; only the address and the
   // model name differ, so one branch serves both and a local model is not a second code path.
   const openaiBase = saved.provider === "custom" ? (saved.baseUrl ?? "") : AGNES;
-  const openaiModel =
-    saved.provider === "agnes" && saved.model === "agnes-2.5-flash" ? "agnes-3.0-flash" : saved.model;
   if (saved.provider === "custom" && !openaiBase) {
     return Response.json({ error: "The saved endpoint has no base URL. Connect it again from the chat." }, { status: 409 });
   }
