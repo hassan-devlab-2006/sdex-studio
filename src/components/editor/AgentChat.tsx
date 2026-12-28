@@ -14,14 +14,11 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type StreamEvent, type ToolCall, type WireMessage } from "@/lib/agent/provider";
-import { buildContext, READ_TOOLS, runRead, screens, type ToolContext } from "@/lib/agent/tools";
-import { afterStep, planStatus, startPlan, syncPlan, type PlanRun } from "@/lib/agent/plan";
-import { runWithPlan } from "@/lib/agent/run";
-import { RunLog } from "@/lib/agent/dispatcher";
-import { runTurn, type TurnOutcome } from "@/lib/agent/turn";
-import { postReport, REPORT_TOOL, type AgentNote } from "@/lib/agent/reports";
-import { WRITE_TOOLS, runWrite } from "@/lib/agent/writeTools";
+import { NO_PROVIDER_LINE, providerRegistry, type ChatTurn, type ToolCall } from "@/lib/agent/provider";
+import { type ToolContext } from "@/lib/agent/tools";
+import { type PlanRun } from "@/lib/agent/plan";
+import { postReport } from "@/lib/agent/reports";
+import { runChatTurn } from "@/lib/agent/session";
 import { useSelectionIds } from "@/lib/editor/selectionStore";
 import { clearKey, connectIfSaved, saveKey, serverProvider, PROVIDERS } from "@/lib/agent/remote";
 import { GHOST_STEP_EVENT, type GhostStep } from "@/lib/agent/ghostCursorState";
@@ -334,205 +331,37 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
   }
 
   /** One turn, from a message already in hand. Resume comes back through here. */
+  /**
+   * The turn runs in lib/agent/session: the pane owns the state a turn writes into, the module owns
+   * what a turn is. Everything here is the wiring between the two, and nothing else.
+   */
   async function submit(text: string) {
     if (!text || busy) return;
-    const mine: ChatTurn = { id: uid(), role: "user", text, at: Date.now() };
-    const reply: ChatTurn = { id: uid(), role: "assistant", text: "", at: Date.now(), streaming: true, tools: [] };
-    const history = [...turns, mine];
-    setTurns([...history, reply]);
-    liveTurnRef.current = reply.id;
-    lastEventRef.current = Date.now();
-
-    // The run records itself as events from the first moment, so a stop can say what landed.
-    const log = new RunLog(reply.id, new Set(WRITE_TOOLS.map((t) => t.name)));
-    // A plan belongs to the turn that made it. A new message starts a new run, and a run that has
-    // no plan is held to the pages it creates, so nothing here can go stale against the document.
-    runRef.current.plan = undefined;
-
-    const active = providerRegistry.get();
-    if (!active) {
-      // Nothing to send to: the message stays, the reply explains itself and stops streaming.
-      patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: NO_PROVIDER_LINE }));
-      return;
-    }
-
-    setBusy(true);
-    // One picture per turn, taken before the first step: the steps of a run edit the page, and the
-    // agent should be looking at what the person asked about, not at its own half-finished work.
-    const shot = eyes ? await captureWindow() : null;
-    const onEvent = (event: StreamEvent) => {
-      lastEventRef.current = Date.now();
-      if (event.type === "text") {
-        log.push({ type: "assistant.text.delta", delta: event.delta });
-        queueText(reply.id, event.delta);
-      }
-      else if (event.type === "tool-start") {
-        // Whatever the model said before it made the call belongs above the card, so it lands first.
-        flushText();
-        log.push({ type: "tool.started", callId: event.call.id, name: event.call.name });
-        log.push({ type: "tool.arguments", callId: event.call.id, input: event.call.input });
-        patchTurn(reply.id, (t) => {
-          const tools = t.tools ?? [];
-          if (tools.some((c) => c.id === event.call.id)) return t;
-          return { ...t, tools: [...tools, { id: event.call.id, name: event.call.name, input: event.call.input, state: "running" }] };
-        });
-      }
-      else if (event.type === "tool-result") patchTool(reply.id, event.id, (c) => ({ ...c, state: event.error ? "error" : "done", result: event.result, error: event.error }));
-      else if (event.type === "error") {
-        flushText();
-        patchTurn(reply.id, (t) => ({ ...t, streaming: false, error: event.message }));
-      }
-      else if (event.type === "done") {
-        flushText();
-        patchTurn(reply.id, (t) => ({ ...t, streaming: false }));
-      }
-    };
-    const controller = new AbortController();
-    abortRef.current = controller;
-    /**
-     * The turn is a small loop: ask, run the tools the model asked for, ask again with their answers,
-     * until it stops asking. Each tool is executed against the live editor, and a stop between two
-     * steps leaves everything already applied in place.
-     */
-    const wire: WireMessage[] = history.map((t) => ({ role: t.role, text: t.text }));
-    let outcome: TurnOutcome = { end: "failed", stepsRun: 0, toolFailures: 0, error: "The turn did not finish." };
-    try {
-      const pass = (maxSteps?: number) =>
-        runTurn({
-        signal: controller.signal,
-        wire,
-        stream: (messages, signal, emit) =>
-          active.stream(
-            {
-              messages,
-              context: {
-                ...context,
-                run: { ...runRef.current, plan: planStatus(runRef.current.plan, contextRef.current().activeProject.ast) },
-                selection,
-                selectionNodes: describeNodes(selection),
-                ...(shot ? { screenshot: shot } : {}),
-                // Built fresh each step: after a write the tree the model should see is the new one.
-                // Over the budget, buildContext sends the outline and says so instead of the whole tree.
-                ...(() => {
-                  const built = buildContext({ ...contextRef.current(), plan: runRef.current.plan }, `${window.innerWidth}x${window.innerHeight}`);
-                  return { tree: built.text, treeMode: built.mode, treeTokens: built.tokens };
-                })(),
-              },
-              tools: [...READ_TOOLS, ...WRITE_TOOLS, REPORT_TOOL],
-              signal,
-            },
-            emit,
-          ),
-        onStreamEvent: onEvent,
-        lastEventAt: () => lastEventRef.current,
-        touch: () => {
-          lastEventRef.current = Date.now();
-        },
-        onRetryWait: (seconds) => patchTurn(reply.id, (t) => ({ ...t, retryIn: seconds, ...(seconds ? { error: undefined } : {}) })),
-        execute: (call) => {
-          const args = (call.input ?? {}) as Record<string, unknown>;
-          if (call.name === "report_problem") {
-            // The agent's complaint about the editor is shown in the conversation and kept on the
-            // server. It changes nothing in the document, so it is not a write and has no undo step.
-            const note: AgentNote = {
-              ...(typeof args.tool === "string" && args.tool ? { tool: args.tool } : {}),
-              tried: String(args.tried ?? "").slice(0, 1200) || "not said",
-              failed: String(args.failed ?? "").slice(0, 1200) || "not said",
-              need: String(args.need ?? "").slice(0, 1200) || "not said",
-            };
-            void postReport(note);
-            patchTurn(reply.id, (t) => ({ ...t, notes: [...(t.notes ?? []), note] }));
-            return { ok: true, result: { reported: true }, revision: 0 };
-          }
-          // A write goes through the editor's commit, so it is one undo step and the tree the next
-          // call reads is the tree the last one wrote. It runs here, after the stream succeeded,
-          // never inside the stream callback.
-          const ctx = { ...contextRef.current(), runProjectId: runRef.current.projectId, plan: runRef.current.plan };
-          const isWrite = WRITE_TOOLS.some((t) => t.name === call.name);
-          const done = isWrite ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx);
-          if (done.ok) {
-            const r = (done.result ?? {}) as Record<string, unknown>;
-            // The block the write landed on is lit as soon as it is in the document, not when the
-            // whole turn finishes: the person sees where the agent is working while it works.
-            if (isWrite) lightUp(call.name, args, r);
-            if (call.name === "create_project") {
-              if (typeof r.project === "string") runRef.current.projectId = r.project;
-              if (typeof r.name === "string") runRef.current.projectName = r.name;
-            } else if (call.name === "create_page" && typeof args.name === "string") {
-              runRef.current.pages.push(args.name);
-            } else if (call.name === "plan_pages" && Array.isArray(r.pages)) {
-              // The plan is made once, by the call that created the screens, and is the only place
-              // screen names come from after it.
-              runRef.current.plan = startPlan(r.pages);
-              runRef.current.pages = [...(r.pages as string[])];
-            } else if (call.name === "add_section") {
-              runRef.current.sections.push(String(args.preset ?? "section"));
-            }
-          }
-          // What a page carries is read from the document after the call, never from what the model
-          // said about it, and a page that has used its share of the budget gives way to the next.
-          if (runRef.current.plan) {
-            const now = toolContext().activeProject.ast;
-            runRef.current.plan = call.name === "plan_pages" ? syncPlan(runRef.current.plan, now) : afterStep(runRef.current.plan, now);
-          }
-          return done;
-        },
-        onCallSettled: (call, result) => {
-          if (result.ok) log.push({ type: "tool.result", callId: call.id, result: result.result });
-          else log.push({ type: "tool.failed", callId: call.id, error: result.error });
-          patchTool(reply.id, call.id, (c) => ({
-            ...c,
-            state: result.ok ? "done" : "error",
-            result: result.ok ? result.result : undefined,
-            error: result.ok ? undefined : result.error,
-          }));
-        },
-        ...(maxSteps ? { maxSteps } : {}),
-      });
-
-      /**
-       * A planned run is a sequence of passes: the loop is in lib/agent/run so the rule that an
-       * empty page cannot end a run is tested without a browser.
-       */
-      const planned = await runWithPlan({
-        plan: () => runRef.current.plan,
-        setPlan: (next) => {
-          runRef.current.plan = next;
-        },
-        tree: () => toolContext().activeProject.ast,
-        screens: () => screens(toolContext().activeProject.ast),
-        wire,
-        turn: (maxSteps) => pass(maxSteps),
-      });
-      outcome = planned.outcome;
-    } finally {
-      abortRef.current = null;
-      liveTurnRef.current = null;
-      // The record says how the turn really ended: finished, stopped, failed for good, or out of steps.
-      if (outcome.end === "cancelled") log.cancel();
-      else if (outcome.end === "failed") log.fail(outcome.error ?? "The turn did not finish.");
-      else if (outcome.end === "ceiling") log.stopAtCeiling(outcome.stepsRun);
-      else log.complete();
-      // A stop reports what landed and what was still in flight, counted from the run's own events.
-      const settled = log.events.filter((e) => e.type === "tool.result" || e.type === "tool.failed").length;
-      const started = log.events.filter((e) => e.type === "tool.started").length;
-      patchTurn(reply.id, (t) => ({
-        ...t,
-        streaming: false,
-        // A stop is not a failure: what arrived stays, marked as stopped, with no error under it.
-        ...(outcome.end === "cancelled" ? { stopped: true, error: undefined } : {}),
-        ...(outcome.end === "failed" ? { error: outcome.error ?? t.error ?? "The turn did not finish." } : {}),
-        // Hitting the ceiling is not a finish, so the turn says so instead of going quiet.
-        ...(outcome.end === "ceiling"
-          ? { text: `${t.text ? `${t.text}\n\n` : ""}I stopped after ${outcome.stepsRun} steps with work still in progress. Say continue and I will carry on from where I stopped.` }
-          : {}),
-        retryIn: undefined,
-        events: log.events,
-        applied: log.changes,
-        pending: Math.max(0, started - settled),
-      }));
-      setBusy(false);
-    }
+    await runChatTurn({
+      text,
+      turns,
+      setTurns,
+      patchTurn,
+      patchTool,
+      queueText,
+      flushText,
+      run: runRef,
+      // Read at send time: the person can connect a model while the pane is open.
+      provider: providerRegistry.get(),
+      eyes,
+      captureWindow,
+      context,
+      selection,
+      describeNodes,
+      contextRef,
+      toolContext,
+      lightUp,
+      postReport,
+      abortRef,
+      liveTurnRef,
+      lastEventRef,
+      setBusy,
+    });
   }
 
   // A pane that closes mid-run leaves nothing behind: the frame and the badge timer are dropped.
