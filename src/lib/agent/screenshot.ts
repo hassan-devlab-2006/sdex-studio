@@ -5,8 +5,10 @@
  * heading is clipped, or that the contrast on a button makes it unreadable. Those are pixels, and on
  * the desktop build the shell can hand them over.
  *
- * It is behind a switch and off by default: an image in every turn is a real cost in tokens and in
- * latency, and most edits do not need one. The person decides whether their agent looks.
+ * It is on by default: an agent that can see the page it is editing is the point of having one, and a
+ * feature nobody finds because it started off is a feature nobody has. The cost is real - about 40 KB
+ * of image on every turn of a run at the default width - so the pane shows that cost next to the
+ * switch instead of hiding the feature behind a default. Turning it off is one click and sticks.
  */
 
 const KEY = "sdex.agent.vision";
@@ -17,9 +19,11 @@ type DesktopBridge = {
 
 export function visionOn(): boolean {
   try {
-    return window.localStorage.getItem(KEY) === "1";
+    // On unless the person turned it off: a missing record is a new person, and a new person gets
+    // every feature the app has.
+    return window.localStorage.getItem(KEY) !== "0";
   } catch {
-    return false;
+    return true;
   }
 }
 

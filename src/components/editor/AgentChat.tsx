@@ -150,7 +150,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
   /** A custom endpoint: the person says where it is and which model, so a local model can be used. */
   const [customOpen, setCustomOpen] = useState(false);
   /** The agent's eyes: off unless the person turns them on, because every turn then carries an image. */
-  const [eyes, setEyes] = useState(false);
+  const [eyes, setEyes] = useState(true);
   useEffect(() => setEyes(visionOn()), []);
   const [baseDraft, setBaseDraft] = useState("http://localhost:11434/v1");
   const [modelDraft, setModelDraft] = useState("");
@@ -571,11 +571,11 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
             type="button"
             data-testid="chat-vision"
             aria-pressed={eyes}
-            title={eyes ? "The agent sees a picture of the window each turn. Click to stop." : "Let the agent see a picture of the window each turn (costs tokens)."}
+            title={eyes ? "The agent sees a picture of the window each turn, about 40 KB of image per turn. Click to stop." : "The agent is working blind: it reads the tree, not the page. Click to let it see a picture of the window each turn."}
             onClick={() => { const next = !eyes; setEyes(next); setVision(next); }}
             className={`flex h-[24px] flex-none items-center rounded-[var(--radius-sm)] px-1.5 text-[length:var(--text-xs)] ${eyes ? "text-[color:var(--success)]" : "text-[color:var(--fg-3)]"} hover:bg-[var(--bg-4)]`}
           >
-            Eyes
+            {eyes ? "Eyes on - ~40 KB/turn" : "Eyes off"}
           </button>
         )}
         <button type="button" onClick={onClose} aria-label="Close chat" className="ml-auto flex h-[24px] w-[24px] flex-none items-center justify-center rounded-[var(--radius-sm)] text-[color:var(--fg-3)] hover:bg-[var(--bg-4)] hover:text-white">
