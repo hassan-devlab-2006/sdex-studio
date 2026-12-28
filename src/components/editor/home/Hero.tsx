@@ -33,7 +33,7 @@ export function spreadTemplates<T extends { category: string }>(list: T[], n: nu
   return out;
 }
 
-const CTA = "group flex h-[44px] items-center gap-2 rounded-[11px] bg-[var(--fg-1)] pl-5 pr-4 text-[13.5px] font-semibold text-[#0a0c10] shadow-[0_1px_0_rgba(255,255,255,.6)_inset,0_10px_24px_-8px_rgba(0,0,0,.8)] transition-transform hover:-translate-y-[1px] hover:bg-white";
+const CTA = "group flex h-[44px] items-center gap-2 rounded-[11px] bg-[var(--fg-1)] pl-5 pr-4 text-[13.5px] font-semibold text-[var(--c-sky-0)] shadow-[0_1px_0_rgba(255,255,255,.6)_inset,0_10px_24px_-8px_rgba(0,0,0,.8)] transition-transform hover:-translate-y-[1px] hover:bg-white";
 const CTA_GHOST = "flex h-[44px] items-center gap-2 rounded-[11px] border border-[var(--line-3)] bg-white/[0.04] px-4 text-[13.5px] font-medium text-[var(--fg-1)] transition-colors hover:border-[color:var(--fg-3)] hover:bg-white/[0.07]";
 
 function Quiet({ children, onClick, testid }: { children: ReactNode; onClick?: () => void; testid?: string }) {
@@ -137,7 +137,7 @@ function Fan({ picks, stats, onTemplates, onBlank, onImport, onDownload, adopt }
                   </div>
                   <TemplateThumb id={t.id} width={layout.w} height={layout.h} scale={layout.w / 1000} fade={false} />
                   <div className="flex items-center gap-2 border-t border-white/8 bg-[#0b0d12] px-3 py-[7px]">
-                    <span className="truncate text-[11.5px] font-medium text-[#e8ebf1]">{t.name}</span>
+                    <span className="truncate text-[11.5px] font-medium text-[var(--ink-primary)]">{t.name}</span>
                     <span className="ml-auto flex-none rounded-full border border-white/10 px-2 py-[1px] text-[10.5px] text-[#8b94a3]">{t.categoryLabel}</span>
                   </div>
                 </div>

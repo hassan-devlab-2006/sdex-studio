@@ -148,7 +148,7 @@ export function PartsBrowser({ onStart }: { onStart: (item: { kind: "piece"; nam
         </div>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8">
-        {error && <p className="mb-3 text-[length:var(--text-md)] text-[#f2a0a4]">{error}</p>}
+        {error && <p className="mb-3 text-[length:var(--text-md)] text-[var(--c-red-10)]">{error}</p>}
         {!loaded && !error && <p className="mt-10 text-center text-[length:var(--text-md)] text-[color:var(--fg-3)]">Loading {meta?.count} pieces…</p>}
         {loaded && pieces.length === 0 && (
           <p className="mt-10 text-center text-[length:var(--text-md)] text-[color:var(--fg-3)]">Nothing matches “{q}”. Try a different word.</p>

@@ -6,7 +6,7 @@ import { FONTS } from "@/lib/ast/fonts";
 import { Icon } from "./Icon";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 
-const SWATCHES = ["var(--text-primary)", "var(--fg-1)", "var(--text-secondary)", "#1f1f22", "var(--bg-0)", "#EF4444", "#F97316", "#EAB308", "var(--success)", "var(--accent)", "#3B82F6", "#6366F1", "#A855F7", "#EC4899"];
+const SWATCHES = ["var(--text-primary)", "var(--fg-1)", "var(--text-secondary)", "#1f1f22", "var(--bg-0)", "var(--c-red-5)", "#F97316", "#EAB308", "var(--success)", "var(--accent)", "#3B82F6", "#6366F1", "#A855F7", "#EC4899"];
 const hex6 = (v: string | undefined) => (v && /^#[0-9a-f]{6}$/i.test(v) ? v : "var(--bg-0)");
 
 export type QuickEditProps = {

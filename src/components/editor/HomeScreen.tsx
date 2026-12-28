@@ -283,10 +283,10 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
           spellCheck={false}
           className="h-[36px] min-w-0 flex-1 rounded-[9px] border border-[color:var(--line-2)] bg-[var(--bg-2)] px-2.5 font-mono text-[length:var(--text-sm)] text-[color:var(--fg-1)] outline-none placeholder:text-[color:var(--fg-4)] focus:border-[color:var(--accent-line)]"
         />
-        <button type="button" onClick={() => void adopt()} disabled={adoptBusy || !adoptCode.trim()} className="h-[36px] flex-none rounded-[9px] bg-[var(--fg-1)] px-3.5 text-[12.5px] font-semibold text-[#0a0c10] hover:bg-white disabled:opacity-40">{adoptBusy ? "Opening..." : "Open project"}</button>
+        <button type="button" onClick={() => void adopt()} disabled={adoptBusy || !adoptCode.trim()} className="h-[36px] flex-none rounded-[9px] bg-[var(--fg-1)] px-3.5 text-[12.5px] font-semibold text-[var(--c-sky-0)] hover:bg-white disabled:opacity-40">{adoptBusy ? "Opening..." : "Open project"}</button>
         <button type="button" onClick={() => { setAdoptOpen(false); setAdoptErr(null); }} className="h-[36px] flex-none rounded-[9px] px-2 text-[12.5px] text-[color:var(--fg-3)] hover:text-[color:var(--fg-1)]">Cancel</button>
       </div>
-      {adoptErr && <p className="text-[12.5px] text-[#f2a0a4]">{adoptErr}</p>}
+      {adoptErr && <p className="text-[12.5px] text-[var(--c-red-10)]">{adoptErr}</p>}
     </div>
   );
 
@@ -315,7 +315,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
         className="group relative cursor-pointer select-none text-left outline-none focus-visible:ring-1 focus-visible:ring-[var(--fg-4)]">
         {c.kind === "project" && (
           <button type="button" aria-label="Select project" data-testid="proj-check" onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); toggle(id); }}
-            className={`absolute left-2.5 top-2.5 z-10 flex h-[22px] w-[22px] items-center justify-center rounded-full border text-[11px] transition ${checked ? "border-[color:var(--accent)] bg-[var(--accent)] text-[#0a0c10] opacity-100" : `border-white/40 bg-black/50 text-transparent backdrop-blur ${selecting ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}`}>✓</button>
+            className={`absolute left-2.5 top-2.5 z-10 flex h-[22px] w-[22px] items-center justify-center rounded-full border text-[11px] transition ${checked ? "border-[color:var(--accent)] bg-[var(--accent)] text-[var(--c-sky-0)] opacity-100" : `border-white/40 bg-black/50 text-transparent backdrop-blur ${selecting ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}`}>✓</button>
         )}
         <div className={`relative overflow-hidden rounded-[12px] border bg-[var(--bg-2)] shadow-[0_1px_0_rgba(255,255,255,.04)_inset,0_10px_26px_-14px_rgba(0,0,0,.9)] transition-[transform,border-color] duration-150 group-hover:-translate-y-[2px] group-hover:border-[color:var(--line-3)] ${checked ? "border-[color:var(--accent)]" : "border-[var(--line-1)]"}`}>
           <div className="pointer-events-none">{c.thumb}</div>
@@ -426,7 +426,7 @@ export function HomeScreen({ projects, onOpen, onStart, onGuide, initialTab, onD
                       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search projects" aria-label="Search projects" className="w-full bg-transparent text-[13px] text-[color:var(--fg-1)] outline-none placeholder:text-[color:var(--fg-4)]" />
                     </div>
                     {onBlank && (
-                      <button type="button" data-testid="home-new-project" onClick={onBlank} className="flex h-[36px] items-center gap-1.5 rounded-[9px] bg-[var(--fg-1)] px-3.5 text-[12.5px] font-semibold text-[#0a0c10] shadow-[0_1px_0_rgba(255,255,255,.6)_inset] hover:bg-white">
+                      <button type="button" data-testid="home-new-project" onClick={onBlank} className="flex h-[36px] items-center gap-1.5 rounded-[9px] bg-[var(--fg-1)] px-3.5 text-[12.5px] font-semibold text-[var(--c-sky-0)] shadow-[0_1px_0_rgba(255,255,255,.6)_inset] hover:bg-white">
                         <Icon name="plus" size={14} />
                         New project
                       </button>

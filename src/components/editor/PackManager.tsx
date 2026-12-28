@@ -198,7 +198,7 @@ export function PackManager() {
                 disabled={status.running || status.installed}
                 data-testid={`pack-download-${pack.category}`}
                 aria-label={`${status.installed ? "Installed" : failed ? "Retry download" : "Download"} ${pack.title} (${formatSize(pack.downloadBytes)})`}
-                className={`min-h-[36px] min-w-[112px] rounded-[var(--radius-md)] border px-3 text-[length:var(--text-sm)] font-medium ${failed ? "border-[color:var(--danger,#b3261e)] text-[color:var(--danger,#b3261e)] hover:bg-[var(--bg-raised)]" : status.installed ? "border-[color:var(--line-1)] text-[color:var(--success,#68b984)]" : "border-[color:var(--line-2)] text-[color:var(--fg-1)] hover:bg-[var(--bg-raised)] disabled:opacity-60"}`}
+                className={`min-h-[36px] min-w-[112px] rounded-[var(--radius-md)] border px-3 text-[length:var(--text-sm)] font-medium ${failed ? "border-[color:var(--danger,var(--c-red-4))] text-[color:var(--danger,var(--c-red-4))] hover:bg-[var(--bg-raised)]" : status.installed ? "border-[color:var(--line-1)] text-[color:var(--success,#68b984)]" : "border-[color:var(--line-2)] text-[color:var(--fg-1)] hover:bg-[var(--bg-raised)] disabled:opacity-60"}`}
               >
                 {status.running ? "Downloading…" : status.installed ? "Installed" : failed ? "Retry" : "Download"}
               </button>
@@ -208,7 +208,7 @@ export function PackManager() {
                 <div className="h-full rounded-full bg-[var(--accent)] transition-[width]" style={{ width: `${percent}%` }} />
               </div>
             )}
-            {failed && status.error && <p role="alert" className="mt-2 text-[11px] leading-[1.4] text-[color:var(--danger,#b3261e)]">{status.error}</p>}
+            {failed && status.error && <p role="alert" className="mt-2 text-[11px] leading-[1.4] text-[color:var(--danger,var(--c-red-4))]">{status.error}</p>}
           </article>
         );
       })}

@@ -10,9 +10,9 @@ export interface AgentGhostCursorProps {
 }
 
 const TIER_COLORS: Readonly<Record<AgentActionTier, string>> = {
-  safe: "#38bdf8",
-  risky: "#f59e0b",
-  destructive: "#ef4444",
+  safe: "var(--c-cyan-0)",
+  risky: "var(--c-orange-0)",
+  destructive: "var(--c-red-5)",
 };
 
 /**
@@ -59,7 +59,7 @@ export function AgentGhostCursor({ state, position }: AgentGhostCursorProps) {
           border-radius: 9999px;
           font-size: 12px;
           font-weight: 600;
-          color: #f8fafc;
+          color: var(--c-sky-11);
           background: rgba(15, 23, 42, 0.9);
           border: 1px solid rgba(148, 163, 184, 0.3);
           box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);

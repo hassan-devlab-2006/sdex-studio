@@ -25,15 +25,15 @@ export function PerfOverlay() {
         minWidth: 220,
         padding: "8px 10px",
         borderRadius: 8,
-        border: "1px solid var(--line-2, #3a3a44)",
+        border: "1px solid var(--line-2, var(--c-neutral-26))",
         background: "rgba(12,12,14,.92)",
-        color: "var(--fg-2, #b9b9c4)",
+        color: "var(--fg-2, var(--c-neutral-40))",
         font: "11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace",
         pointerEvents: "auto",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-        <strong style={{ color: "var(--fg-1, #e8ebf1)" }}>renders · {total}</strong>
+        <strong style={{ color: "var(--fg-1, var(--ink-primary))" }}>renders · {total}</strong>
         <button type="button" onClick={() => { resetRenders(); setRows([]); }} style={{ all: "unset", cursor: "pointer", textDecoration: "underline" }}>
           reset
         </button>
@@ -42,7 +42,7 @@ export function PerfOverlay() {
       {rows.slice(0, 10).map((row) => (
         <div key={row.name} style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
           <span>{row.name}</span>
-          <span style={{ color: "var(--fg-1, #e8ebf1)" }}>{row.renders}</span>
+          <span style={{ color: "var(--fg-1, var(--ink-primary))" }}>{row.renders}</span>
         </div>
       ))}
     </div>

@@ -6,7 +6,7 @@ import { getSessionId, projectsKey } from "@/lib/session";
 import { PetIcon, STATUS_EVENT, type AgentStatus } from "./LiveAgentBadge";
 
 const noticeKey = () => `forge.${getSessionId()}.notice.${NOTICE_VERSION}`;
-const TONE: Record<string, string> = { real: "var(--success)", simulated: "#e6c36a", "display-only": "#e6c36a", "not-connected": "var(--fg-3)" };
+const TONE: Record<string, string> = { real: "var(--success)", simulated: "var(--c-amber-5)", "display-only": "var(--c-amber-5)", "not-connected": "var(--fg-3)" };
 const LABEL: Record<string, string> = { real: "Real", simulated: "Simulated", "display-only": "Display only", "not-connected": "Not connected" };
 
 /** Top bar status: tells users and anyone watching whether an agent is connected. */

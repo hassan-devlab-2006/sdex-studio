@@ -148,7 +148,7 @@ export function GhostHandTour({
           left: 56px;
           width: 36px;
           height: 36px;
-          color: #94a3b8;
+          color: var(--c-sky-4);
           filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.32));
           animation: sdex-drag-glide 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
         }
@@ -160,7 +160,7 @@ export function GhostHandTour({
           padding: 8px 14px;
           border-radius: 9999px;
           background: rgba(15, 23, 42, 0.88);
-          color: #f8fafc;
+          color: var(--c-sky-11);
           font-size: 13px;
           font-weight: 500;
           box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
@@ -168,7 +168,7 @@ export function GhostHandTour({
         .sdex-ghost-skip {
           background: transparent;
           border: 1px solid rgba(148, 163, 184, 0.45);
-          color: #cbd5e1;
+          color: var(--c-sky-7);
           border-radius: 9999px;
           padding: 2px 10px;
           font-size: 12px;
@@ -176,7 +176,7 @@ export function GhostHandTour({
         }
         .sdex-ghost-skip:hover {
           background: rgba(255, 255, 255, 0.1);
-          color: #ffffff;
+          color: var(--c-neutral-48);
         }
         @keyframes sdex-drag-glide {
           0%, 12% {

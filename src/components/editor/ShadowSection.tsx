@@ -40,22 +40,22 @@ export const SHADOW_SECTIONS = false;
  */
 const SHADOW_RINGS = `
 [data-selected="true"], [data-selected="true"]:hover {
-  outline: 2px solid var(--accent, #5eead4) !important;
+  outline: 2px solid var(--accent, var(--c-teal-3)) !important;
   outline-offset: -2px;
   box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.22) !important;
 }
 [data-drop="inside"], [data-drop="inside"]:hover, [data-drop="true"] {
-  outline: 2px dashed var(--accent, #5eead4) !important;
+  outline: 2px dashed var(--accent, var(--c-teal-3)) !important;
   outline-offset: -2px;
   background: rgba(94, 234, 212, 0.1) !important;
 }
 [data-dragsource="true"] {
-  outline: 2px dashed var(--accent, #5eead4) !important;
+  outline: 2px dashed var(--accent, var(--c-teal-3)) !important;
   outline-offset: 2px;
   opacity: 0.55;
 }
 [data-dropped="true"] {
-  outline: 2px solid var(--accent, #5eead4) !important;
+  outline: 2px solid var(--accent, var(--c-teal-3)) !important;
   outline-offset: 0;
 }
 `;

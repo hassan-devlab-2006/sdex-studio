@@ -47,7 +47,7 @@ function CrewCard({ c, active, onPick }: { c: CrewMember; active: boolean; onPic
   const [line, setLine] = useState(false);
   return (
     <button type="button" onClick={() => { onPick(); setAct(true); setLine(true); setTimeout(() => setAct(false), 800); setTimeout(() => setLine(false), 2600); }} data-testid="crew-card"
-      className={`group relative flex flex-col items-center rounded-[var(--radius-lg)] border px-3 pb-3 pt-4 text-center transition ${active ? "border-[var(--text-secondary)] bg-[#1d1d22]" : "border-[color:var(--bg-4)] bg-[var(--bg-2)] hover:border-[#44444e]"}`}>
+      className={`group relative flex flex-col items-center rounded-[var(--radius-lg)] border px-3 pb-3 pt-4 text-center transition ${active ? "border-[var(--text-secondary)] bg-[var(--c-neutral-12)]" : "border-[color:var(--bg-4)] bg-[var(--bg-2)] hover:border-[#44444e]"}`}>
       <span className="absolute left-2.5 top-2.5 rounded-full border border-[color:var(--line-1)] px-2 py-[1px] text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{KIND_TAG[c.kind]}</span>
       <span className={`mt-3 flex h-[88px] w-[88px] items-end justify-center rounded-[18px] bg-[var(--bg-3)] transition group-hover:bg-[var(--bg-4)]`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}

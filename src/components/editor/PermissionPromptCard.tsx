@@ -24,7 +24,7 @@ export function PermissionPromptCard({
   onDeny,
 }: PermissionPromptCardProps) {
   const isDestructive = decision.tier === "destructive";
-  const accent = isDestructive ? "#ef4444" : "#f59e0b";
+  const accent = isDestructive ? "var(--c-red-5)" : "var(--c-orange-0)";
 
   return (
     <div
@@ -38,7 +38,7 @@ export function PermissionPromptCard({
         padding: "12px 14px",
         background: "rgba(15, 23, 42, 0.96)",
         border: `1px solid ${accent}66`,
-        color: "#f8fafc",
+        color: "var(--c-sky-11)",
         boxShadow: "0 14px 36px rgba(0, 0, 0, 0.32)",
         display: "flex",
         flexDirection: "column",
@@ -63,7 +63,7 @@ export function PermissionPromptCard({
         </code>
       </div>
 
-      <p style={{ margin: 0, fontSize: 12, color: "#cbd5e1", lineHeight: 1.5 }}>
+      <p style={{ margin: 0, fontSize: 12, color: "var(--c-sky-7)", lineHeight: 1.5 }}>
         {summary ?? decision.reason}
       </p>
 
@@ -73,7 +73,7 @@ export function PermissionPromptCard({
           onClick={onAllowOnce}
           style={{
             background: accent,
-            color: "#0f172a",
+            color: "var(--c-sky-1)",
             border: "none",
             borderRadius: 8,
             padding: "6px 12px",
@@ -91,7 +91,7 @@ export function PermissionPromptCard({
             onClick={onAllowSession}
             style={{
               background: "rgba(56, 189, 248, 0.16)",
-              color: "#38bdf8",
+              color: "var(--c-cyan-0)",
               border: "1px solid rgba(56, 189, 248, 0.4)",
               borderRadius: 8,
               padding: "6px 12px",
@@ -108,7 +108,7 @@ export function PermissionPromptCard({
           onClick={onDeny}
           style={{
             background: "transparent",
-            color: "#e2e8f0",
+            color: "var(--c-sky-9)",
             border: "1px solid rgba(148, 163, 184, 0.35)",
             borderRadius: 8,
             padding: "6px 12px",

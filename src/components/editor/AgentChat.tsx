@@ -83,7 +83,7 @@ function activityFor(name: string, args: Record<string, unknown>, result: Record
 
 function ToolCard({ call }: { call: ToolCall }) {
   const [open, setOpen] = useState(false);
-  const dot = call.state === "running" ? "bg-[var(--accent)] animate-pulse" : call.state === "error" ? "bg-[var(--danger)]" : "bg-[#3f9f6f]";
+  const dot = call.state === "running" ? "bg-[var(--accent)] animate-pulse" : call.state === "error" ? "bg-[var(--danger)]" : "bg-[var(--c-green-0)]";
   return (
     <div className="mt-2 overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-1)] bg-[var(--bg-1)]" data-testid="chat-tool">
       <button type="button" onClick={() => setOpen((v) => !v)} className="flex h-[30px] w-full items-center gap-2 px-2.5 text-start">
@@ -392,7 +392,7 @@ export function AgentChat({ agentName, agentKind, context, describeNodes, toolCo
       className="fixed z-30 flex w-[360px] flex-col overflow-hidden rounded-[var(--radius-md)] border border-[color:var(--line-2)] bg-[var(--bg-1)] shadow-[0_18px_60px_rgba(0,0,0,0.55)]"
     >
       <div className="flex h-9 flex-none items-center gap-2 border-b border-[color:var(--line-2)] px-3" data-testid="chat-header">
-        <span aria-hidden className={`h-[7px] w-[7px] flex-none rounded-full ${conn ? "bg-[#3f9f6f]" : "bg-[var(--fg-3)]"}`} />
+        <span aria-hidden className={`h-[7px] w-[7px] flex-none rounded-full ${conn ? "bg-[var(--c-green-0)]" : "bg-[var(--fg-3)]"}`} />
         <span className="truncate text-[length:var(--text-sm)] font-semibold text-[color:var(--fg-1)]">{agentName}</span>
         <span className="truncate text-[length:var(--text-xs)] text-[color:var(--fg-3)]">{conn ? `${conn.label} · ${conn.model}` : agentKind}</span>
         {canSee() && (

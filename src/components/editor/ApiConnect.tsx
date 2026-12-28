@@ -126,7 +126,7 @@ export function ApiConnect({ project, onPull }: { project: ForgeProject; onPull:
       </div>
       {key && (
         <div className="mt-1.5 space-y-2">
-          <p className="text-[length:var(--text-xs)] text-[#e6c36a]">Copy this key now. It is shown once, and only its hash is kept on the server.</p>
+          <p className="text-[length:var(--text-xs)] text-[var(--c-amber-5)]">Copy this key now. It is shown once, and only its hash is kept on the server.</p>
           <CopyBlock label="1. Server URL (for OAuth sign-in)" value={`${origin}/api/mcp`} />
           <CopyBlock label="2. Connection code (paste on the sign-in page)" value={`${conn?.id}.${key}`} />
           <p className="text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Other clients that cannot sign in: use the direct URL or the API key.</p>
