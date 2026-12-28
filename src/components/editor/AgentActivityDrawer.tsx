@@ -27,9 +27,9 @@ const TIER_BG: Readonly<Record<AgentActionTier, string>> = {
 };
 
 const TIER_FG: Readonly<Record<AgentActionTier, string>> = {
-  safe: "#38bdf8",
-  risky: "#fbbf24",
-  destructive: "#f87171",
+  safe: "var(--c-cyan-0)",
+  risky: "var(--c-amber-3)",
+  destructive: "var(--c-red-7)",
 };
 
 /**
@@ -66,7 +66,7 @@ export function AgentActivityDrawer({
         flexDirection: "column",
         borderRadius: 14,
         background: "rgba(15, 23, 42, 0.94)",
-        color: "#f8fafc",
+        color: "var(--c-sky-11)",
         border: "1px solid rgba(148, 163, 184, 0.24)",
         boxShadow: "0 18px 42px rgba(0, 0, 0, 0.36)",
         zIndex: 65,
@@ -85,7 +85,7 @@ export function AgentActivityDrawer({
       >
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <strong style={{ fontSize: 13 }}>حركة الوكيل المباشرة</strong>
-          <span style={{ fontSize: 11, color: "#94a3b8" }}>({items.length})</span>
+          <span style={{ fontSize: 11, color: "var(--c-sky-4)" }}>({items.length})</span>
         </div>
 
         {onClose && (
@@ -96,7 +96,7 @@ export function AgentActivityDrawer({
             style={{
               background: "transparent",
               border: "none",
-              color: "#cbd5e1",
+              color: "var(--c-sky-7)",
               cursor: "pointer",
               fontSize: 14,
               padding: "2px 6px",
@@ -123,7 +123,7 @@ export function AgentActivityDrawer({
               onClick={onPause}
               style={{
                 background: "rgba(245, 158, 11, 0.2)",
-                color: "#fbbf24",
+                color: "var(--c-amber-3)",
                 border: "1px solid rgba(245, 158, 11, 0.4)",
                 borderRadius: 8,
                 padding: "4px 10px",
@@ -140,7 +140,7 @@ export function AgentActivityDrawer({
               onClick={onResume}
               style={{
                 background: "rgba(56, 189, 248, 0.2)",
-                color: "#38bdf8",
+                color: "var(--c-cyan-0)",
                 border: "1px solid rgba(56, 189, 248, 0.4)",
                 borderRadius: 8,
                 padding: "4px 10px",
@@ -157,7 +157,7 @@ export function AgentActivityDrawer({
               onClick={onStop}
               style={{
                 background: "rgba(239, 68, 68, 0.2)",
-                color: "#f87171",
+                color: "var(--c-red-7)",
                 border: "1px solid rgba(239, 68, 68, 0.4)",
                 borderRadius: 8,
                 padding: "4px 10px",
@@ -174,7 +174,7 @@ export function AgentActivityDrawer({
               onClick={onRollback}
               style={{
                 background: "rgba(148, 163, 184, 0.16)",
-                color: "#e2e8f0",
+                color: "var(--c-sky-9)",
                 border: "1px solid rgba(148, 163, 184, 0.35)",
                 borderRadius: 8,
                 padding: "4px 10px",
@@ -198,7 +198,7 @@ export function AgentActivityDrawer({
         }}
       >
         {reversed.length === 0 ? (
-          <p style={{ margin: 8, fontSize: 12, color: "#94a3b8", textAlign: "center" }}>
+          <p style={{ margin: 8, fontSize: 12, color: "var(--c-sky-4)", textAlign: "center" }}>
             مفيش حركات للوكيل لسه.
           </p>
         ) : (
@@ -218,7 +218,7 @@ export function AgentActivityDrawer({
             >
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontWeight: 500, color: "#f1f5f9" }}>{item.label}</div>
-                <div style={{ fontSize: 11, color: "#94a3b8" }}>{item.toolName}</div>
+                <div style={{ fontSize: 11, color: "var(--c-sky-4)" }}>{item.toolName}</div>
               </div>
               <span
                 style={{

@@ -46,6 +46,163 @@
   --success-soft: color-mix(in srgb, var(--success) 16%, transparent);
   --danger-soft: color-mix(in srgb, var(--danger) 16%, transparent);
 
+
+  /* ======================================================================
+     Three layers, one direction. A primitive is a colour with a name and no
+     opinion. A semantic token says what a colour is for. A component token is
+     one decision about one control. Components read the last layer they can;
+     nothing new is invented for a value used once.
+     ====================================================================== */
+
+  /* --- primitive: every colour used more than once, by family and by
+         lightness within it (0 is the darkest of that family). --- */
+  /*  */
+  --c-neutral-0: #08080a;
+  --c-blue-0: #08080b;
+  --c-sky-0: #0a0c10;
+  --c-teal-0: #12241c;
+  --c-red-0: #140a0c;
+  --c-indigo-0: #211b31;
+  --c-cyan-0: #38bdf8;
+  --c-green-0: #3f9f6f;
+  --c-amber-0: #c9a227;
+  --c-orange-0: #f59e0b;
+  --c-pink-0: #ffb3c7;
+  --c-blue-1: #0a0a0d;
+  --c-neutral-1: #0f0f12;
+  --c-sky-1: #0f172a;
+  --c-indigo-1: #241c32;
+  --c-red-1: #2a1416;
+  --c-teal-1: #37d399;
+  --c-green-1: #9ae6b4;
+  --c-amber-1: #d4a73a;
+  --c-blue-2: #0a0a0e;
+  --c-neutral-2: #101014;
+  --c-sky-2: #171a22;
+  --c-red-2: #28191c;
+  --c-indigo-2: #302441;
+  --c-teal-2: #4fd6a0;
+  --c-amber-2: #f0b429;
+  --c-blue-3: #0c0c10;
+  --c-neutral-3: #141417;
+  --c-sky-3: #3b4152;
+  --c-indigo-3: #55447b;
+  --c-red-3: #5a3538;
+  --c-teal-3: #5eead4;
+  --c-amber-3: #fbbf24;
+  --c-blue-4: #0e0e12;
+  --c-neutral-4: #161616;
+  --c-indigo-4: #69528f;
+  --c-sky-4: #94a3b8;
+  --c-red-4: #b3261e;
+  --c-amber-4: #f5c542;
+  --c-blue-5: #0e0e13;
+  --c-neutral-5: #15151a;
+  --c-sky-5: #6ec1ff;
+  --c-indigo-5: #8a6bb8;
+  --c-amber-5: #e6c36a;
+  --c-red-5: #ef4444;
+  --c-blue-6: #111116;
+  --c-neutral-6: #16161a;
+  --c-indigo-6: #8b5cf6;
+  --c-sky-6: #b6bec9;
+  --c-red-6: #ff5c7a;
+  --c-amber-6: #ffd166;
+  --c-blue-7: #15151b;
+  --c-neutral-7: #17171b;
+  --c-indigo-7: #a58be1;
+  --c-sky-7: #cbd5e1;
+  --c-red-7: #f87171;
+  --c-blue-8: #16161c;
+  --c-neutral-8: #17171d;
+  --c-indigo-8: #9b73ff;
+  --c-sky-8: #bfe6ff;
+  --c-red-8: #ff7a8a;
+  --c-blue-9: #17161d;
+  --c-neutral-9: #1a1a1a;
+  --c-indigo-9: #a78bfa;
+  --c-sky-9: #e2e8f0;
+  --c-red-9: #f2929a;
+  --c-neutral-10: #1c1c1c;
+  --c-blue-10: #2c2c38;
+  --c-indigo-10: #e2d4ff;
+  --c-sky-10: #e8ebf1;
+  --c-red-10: #f2a0a4;
+  --c-neutral-11: #1e1e1e;
+  --c-blue-11: #3d5bd9;
+  --c-red-11: #f0a5a5;
+  --c-sky-11: #f8fafc;
+  --c-neutral-12: #1d1d22;
+  --c-blue-12: #ececf2;
+  --c-red-12: #ff9fb2;
+  --c-neutral-13: #1e1e26;
+  --c-neutral-14: #1f1f27;
+  --c-neutral-15: #242424;
+  --c-neutral-16: #22222b;
+  --c-neutral-17: #23232c;
+  --c-neutral-18: #2a2a2a;
+  --c-neutral-19: #25252f;
+  --c-neutral-20: #26262f;
+  --c-neutral-21: #262630;
+  --c-neutral-22: #2b2b32;
+  --c-neutral-23: #34343f;
+  --c-neutral-24: #373743;
+  --c-neutral-25: #393943;
+  --c-neutral-26: #3a3a44;
+  --c-neutral-27: #3f3f49;
+  --c-neutral-28: #4a4a55;
+  --c-neutral-29: #5e5e6a;
+  --c-neutral-30: #6a6a6a;
+  --c-neutral-31: #6e6e7a;
+  --c-neutral-32: #6f6f7a;
+  --c-neutral-33: #7a7a7a;
+  --c-neutral-34: #777785;
+  --c-neutral-35: #8a8a8a;
+  --c-neutral-36: #858593;
+  --c-neutral-37: #a9a9b4;
+  --c-neutral-38: #b0b0b0;
+  --c-neutral-39: #b6b6c0;
+  --c-neutral-40: #b9b9c4;
+  --c-neutral-41: #c4c2cc;
+  --c-neutral-42: #c8c8c8;
+  --c-neutral-43: #d0d0d0;
+  --c-neutral-44: #d7d7de;
+  --c-neutral-45: #dddde4;
+  --c-neutral-46: #ececef;
+  --c-neutral-47: #fafafa;
+  --c-neutral-48: #ffffff;
+
+  /* --- semantic: what the colour is for. --- */
+  --surface-canvas: #0c0f14;
+  --surface-app: #101216;
+  --surface-panel: #171a20;
+  --surface-raised: #1e232b;
+  --surface-hover: #272e39;
+  --ink-primary: #e8ebf1;
+  --ink-secondary: #a0a8b5;
+  --ink-muted: #788292;
+  --line-subtle: #2a303a;
+  --action: #7189f5;
+  --action-hover: #8298ff;
+  --status-ok: #45b88a;
+  --status-danger: #e16e72;
+  --ink-faint: #5e5e6a;
+  --line-strong: #5e5e6a;
+  --ink-on-action: #ffffff;
+
+  /* --- component: one decision about one control. --- */
+  --button-primary-bg: var(--action);
+  --button-primary-bg-hover: var(--action-hover);
+  --button-primary-ink: var(--ink-on-action);
+  --button-ghost-ink: var(--ink-secondary);
+  --button-ghost-line: var(--line-subtle);
+  --panel-bg: var(--surface-panel);
+  --panel-line: var(--line-subtle);
+  --card-bg: var(--surface-raised);
+  --card-line: var(--line-subtle);
+  --toolbar-bg: var(--surface-app);
+  --toolbar-line: var(--line-subtle);
+
   /* Type: seven steps, 11px is the floor, no all-caps labels. */
   --text-2xl: 18px;  /* document title */
   --text-xl: 15px;   /* panel title */

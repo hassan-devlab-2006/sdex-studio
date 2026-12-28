@@ -30,7 +30,7 @@ function Swatches({ colors, value, onPick }: { colors: string[]; value: string; 
       {colors.map((c) => (
         <button type="button" key={c} onClick={() => onPick(c)} aria-label={c} className={`h-[18px] w-[18px] rounded-full border ${value.toLowerCase() === c.toLowerCase() ? "border-white ring-1 ring-white" : "border-[color:var(--line-1)]"}`} style={{ background: c }} />
       ))}
-      <label className="relative h-[18px] w-[18px] cursor-pointer overflow-hidden rounded-full border border-dashed border-[#4a4a55] text-center text-[length:var(--text-xs)] leading-[16px] text-[color:var(--fg-3)]">
+      <label className="relative h-[18px] w-[18px] cursor-pointer overflow-hidden rounded-full border border-dashed border-[var(--c-neutral-28)] text-center text-[length:var(--text-xs)] leading-[16px] text-[color:var(--fg-3)]">
         +
         <input type="color" value={/^#[0-9a-f]{6}$/i.test(value) ? value : "#808080"} onChange={(e) => onPick(e.target.value)} className="absolute inset-0 cursor-pointer opacity-0" />
       </label>
@@ -144,11 +144,11 @@ export function CharacterStudio({ props, onProp, seed }: Props) {
               <Group title="Outfit"><Grid list={OUTFITS} field="outfit" props={props} onProp={onProp} />
                 <div className="mt-1.5"><Swatches colors={CLOTH_COLORS} value={props.outfitColor} onPick={(c) => onProp("outfitColor", c)} /></div>
                 <div className="mt-1.5 text-[length:var(--text-xs)] text-[color:var(--fg-3)]">Trim color</div>
-                <div className="mt-1"><Swatches colors={["#c1121f", "#e6c36a", "#f8fafc", "#303030", "#f472b6", "var(--accent)"]} value={props.trimColor} onPick={(c) => onProp("trimColor", c)} /></div>
+                <div className="mt-1"><Swatches colors={["#c1121f", "var(--c-amber-5)", "var(--c-sky-11)", "#303030", "#f472b6", "var(--accent)"]} value={props.trimColor} onPick={(c) => onProp("trimColor", c)} /></div>
               </Group>
             </>
           )}
-          <Group title="Glow color"><Swatches colors={["var(--accent)", "#7aa2ff", "#ff7ab8", "#ffd166", "#a78bfa", "var(--success)", "var(--text-primary)"]} value={props.glowColor || "var(--accent)"} onPick={(c) => onProp("glowColor", c)} /></Group>
+          <Group title="Glow color"><Swatches colors={["var(--accent)", "#7aa2ff", "#ff7ab8", "var(--c-amber-6)", "var(--c-indigo-9)", "var(--success)", "var(--text-primary)"]} value={props.glowColor || "var(--accent)"} onPick={(c) => onProp("glowColor", c)} /></Group>
         </>
       )}
 

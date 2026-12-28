@@ -74,7 +74,7 @@ export function TopBar({
       title={label}
       onClick={onClick}
       data-testid={testid}
-      className="flex h-[28px] w-[28px] flex-none items-center justify-center rounded-[7px] text-[#8a8a8a] transition-colors duration-100 hover:bg-[#1e1e1e] hover:text-white"
+      className="flex h-[28px] w-[28px] flex-none items-center justify-center rounded-[7px] text-[var(--c-neutral-35)] transition-colors duration-100 hover:bg-[var(--c-neutral-11)] hover:text-white"
     >
       <Icon size={16} strokeWidth={1.5} />
     </button>
@@ -88,7 +88,7 @@ export function TopBar({
           className="flex h-[28px] min-w-0 items-center gap-1.5 rounded-[8px] border border-white/10 bg-white/[0.04] pl-2.5 pr-2 text-[12.5px] font-medium text-[#f2f2f4] transition-colors hover:border-white/16 hover:bg-white/[0.07] data-[state=open]:bg-white/[0.07]"
         >
           <span data-testid="title-project" className="max-w-[170px] truncate">{home ? "All projects" : projectName}</span>
-          <ChevronDown size={14} strokeWidth={1.5} className="flex-none text-[#8a8a8a]" />
+          <ChevronDown size={14} strokeWidth={1.5} className="flex-none text-[var(--c-neutral-35)]" />
         </button>
       </MenuTrigger>
       <MenuContent>
@@ -124,12 +124,12 @@ export function TopBar({
         <Slot id="frame-actions" fallback={(k) => <>{k}</>}>
           <div className="flex items-center gap-1.5">
             {onGuide && (
-              <button type="button" data-testid="guide-btn" onClick={onGuide} className="flex h-[28px] items-center rounded-[8px] px-2.5 text-[12.5px] text-[#b6bec9] transition-colors hover:bg-white/[0.06] hover:text-white">Guide</button>
+              <button type="button" data-testid="guide-btn" onClick={onGuide} className="flex h-[28px] items-center rounded-[8px] px-2.5 text-[12.5px] text-[var(--c-sky-6)] transition-colors hover:bg-white/[0.06] hover:text-white">Guide</button>
             )}
             {onPricing && (
-              <button type="button" data-testid="home-pricing" onClick={onPricing} className="hidden h-[28px] items-center rounded-[8px] px-2.5 text-[12.5px] text-[#b6bec9] transition-colors hover:bg-white/[0.06] hover:text-white sm:flex">Pricing</button>
+              <button type="button" data-testid="home-pricing" onClick={onPricing} className="hidden h-[28px] items-center rounded-[8px] px-2.5 text-[12.5px] text-[var(--c-sky-6)] transition-colors hover:bg-white/[0.06] hover:text-white sm:flex">Pricing</button>
             )}
-            <span className="ml-1 flex h-[26px] w-[26px] items-center justify-center rounded-full border border-white/12 bg-[linear-gradient(150deg,#3b4152,#171a22)] text-[10.5px] font-semibold text-[#e6e9f0]">
+            <span className="ml-1 flex h-[26px] w-[26px] items-center justify-center rounded-full border border-white/12 bg-[linear-gradient(150deg,var(--c-sky-3),var(--c-sky-2))] text-[10.5px] font-semibold text-[#e6e9f0]">
               {(userName || "H").slice(0, 1).toUpperCase()}
             </span>
           </div>
@@ -141,19 +141,19 @@ export function TopBar({
   const left = (
     <div className="flex min-w-0 items-center gap-1.5" style={{ WebkitAppRegion: "no-drag" } as React.CSSProperties}>
       {chip}
-      <span aria-hidden className="mx-1 h-[18px] w-px flex-none bg-[#242424]" />
+      <span aria-hidden className="mx-1 h-[18px] w-px flex-none bg-[var(--c-neutral-15)]" />
       {icon(Frame, "Add a frame", onAddFrame, "insert-frame")}
       {icon(SquarePlus, "Insert a part", onOpenInsert, "insert-open")}
       {icon(Type, "Add text", onInsertText, "insert-text")}
       {icon(Square, "Add a shape", onInsertShape, "insert-shape")}
-      <span aria-hidden className="mx-1 h-[18px] w-px flex-none bg-[#242424]" />
+      <span aria-hidden className="mx-1 h-[18px] w-px flex-none bg-[var(--c-neutral-15)]" />
       {onImport && (
         <button
           type="button"
           onClick={onImport}
           data-testid="import-project"
           title="Bring in a folder or a repository"
-          className="flex h-[28px] flex-none items-center gap-1.5 rounded-[7px] px-2 text-[12px] text-[#c8c8c8] transition-colors hover:bg-[#1e1e1e] hover:text-white"
+          className="flex h-[28px] flex-none items-center gap-1.5 rounded-[7px] px-2 text-[12px] text-[var(--c-neutral-42)] transition-colors hover:bg-[var(--c-neutral-11)] hover:text-white"
         ><Upload size={15} strokeWidth={1.5} />Import</button>
       )}
       {onDownload && (
@@ -162,7 +162,7 @@ export function TopBar({
           onClick={onDownload}
           data-testid="download-template"
           title="Browse templates and download one"
-          className="flex h-[28px] flex-none items-center gap-1.5 rounded-[7px] px-2 text-[12px] text-[#c8c8c8] transition-colors hover:bg-[#1e1e1e] hover:text-white"
+          className="flex h-[28px] flex-none items-center gap-1.5 rounded-[7px] px-2 text-[12px] text-[var(--c-neutral-42)] transition-colors hover:bg-[var(--c-neutral-11)] hover:text-white"
         ><Download size={15} strokeWidth={1.5} />Get template</button>
       )}
     </div>
@@ -170,7 +170,7 @@ export function TopBar({
 
   // The project is named once, in the chip on the left. The centre carries the page only.
   const centre = (
-    <div className="flex items-center gap-1.5 text-[11.5px] text-[#7a7a7a]">
+    <div className="flex items-center gap-1.5 text-[11.5px] text-[var(--c-neutral-33)]">
       <span className="max-w-[220px] truncate text-[#a8a8a8]" data-testid="title-page">{pageLabel ?? "Page"}</span>
     </div>
   );
@@ -183,12 +183,12 @@ export function TopBar({
             type="button"
             data-testid="account-menu"
             aria-label="Account menu"
-            className="flex h-[28px] items-center gap-1 rounded-[7px] px-1 hover:bg-[#1e1e1e]"
+            className="flex h-[28px] items-center gap-1 rounded-[7px] px-1 hover:bg-[var(--c-neutral-11)]"
           >
-            <span className="flex h-[22px] w-[22px] items-center justify-center rounded-[6px] bg-[#2a2a2a] text-[10px] font-semibold text-[#d0d0d0]">
+            <span className="flex h-[22px] w-[22px] items-center justify-center rounded-[6px] bg-[var(--c-neutral-18)] text-[10px] font-semibold text-[var(--c-neutral-43)]">
               {(userName || "G").slice(0, 1).toUpperCase()}
             </span>
-            <span className="flex h-[22px] w-[22px] items-center justify-center rounded-[6px] bg-[#1f1f1f] text-[10px] font-semibold text-[#8a8a8a]">+</span>
+            <span className="flex h-[22px] w-[22px] items-center justify-center rounded-[6px] bg-[#1f1f1f] text-[10px] font-semibold text-[var(--c-neutral-35)]">+</span>
           </button>
         </MenuTrigger>
         <MenuContent>
@@ -205,7 +205,7 @@ export function TopBar({
           onClick={onCode}
           data-testid="code-btn"
           title="Browse and edit this project's generated source code"
-          className="flex h-[30px] items-center gap-1.5 rounded-[7px] border border-[#69528f] bg-[#241c32] px-3 text-[12px] font-semibold text-[#e2d4ff] shadow-[0_0_0_1px_rgba(169,135,230,.08)] transition-colors hover:border-[#8a6bb8] hover:bg-[#302441] hover:text-white"
+          className="flex h-[30px] items-center gap-1.5 rounded-[7px] border border-[var(--c-indigo-4)] bg-[var(--c-indigo-1)] px-3 text-[12px] font-semibold text-[var(--c-indigo-10)] shadow-[0_0_0_1px_rgba(169,135,230,.08)] transition-colors hover:border-[var(--c-indigo-5)] hover:bg-[var(--c-indigo-2)] hover:text-white"
         ><Code2 size={14} strokeWidth={1.5} />Code</button>
       )}
       {onAgent && (
@@ -215,7 +215,7 @@ export function TopBar({
           onClick={onAgent}
           aria-pressed={agentOpen}
           title={agentOpen ? "Close the agent pane" : "Open the agent pane: ask for a change in words"}
-          className={`flex h-[28px] items-center gap-1.5 rounded-[7px] border px-2.5 text-[12px] font-medium ${agentOpen ? "border-[#3a3a3a] bg-[#242424] text-white" : "border-[#2c2c2c] bg-transparent text-[#d0d0d0] hover:bg-[#1e1e1e] hover:text-white"}`}
+          className={`flex h-[28px] items-center gap-1.5 rounded-[7px] border px-2.5 text-[12px] font-medium ${agentOpen ? "border-[#3a3a3a] bg-[var(--c-neutral-15)] text-white" : "border-[#2c2c2c] bg-transparent text-[var(--c-neutral-43)] hover:bg-[var(--c-neutral-11)] hover:text-white"}`}
         >
           <Sparkles size={14} strokeWidth={1.5} />
           Agent
@@ -418,7 +418,7 @@ export function BottomBar({
       <div className="flex flex-none items-center gap-2">
         <button
           onClick={onVersions}
-          className="flex h-[20px] items-center gap-1.5 rounded-[5px] border border-[#242424] bg-[#161616] px-2 text-[11px] text-[#b0b0b0] hover:text-white"
+          className="flex h-[20px] items-center gap-1.5 rounded-[5px] border border-[var(--c-neutral-15)] bg-[var(--c-neutral-4)] px-2 text-[11px] text-[var(--c-neutral-38)] hover:text-white"
         >
           <Icon name="layers" size={14} />
           Versions
@@ -426,7 +426,7 @@ export function BottomBar({
         <button
           onClick={onPreview}
           data-testid="preview-btn"
-          className="flex h-[20px] items-center gap-1.5 rounded-[5px] border border-[#242424] bg-[#161616] px-2 text-[11px] text-[#b0b0b0] hover:text-white"
+          className="flex h-[20px] items-center gap-1.5 rounded-[5px] border border-[var(--c-neutral-15)] bg-[var(--c-neutral-4)] px-2 text-[11px] text-[var(--c-neutral-38)] hover:text-white"
         >
           <Icon name="preview" size={14} />
           Preview

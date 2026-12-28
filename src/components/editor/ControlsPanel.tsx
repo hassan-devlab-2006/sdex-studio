@@ -184,7 +184,7 @@ export function ControlsPanel({
 
   return (
     <aside aria-label="Project controls" className="relative flex min-w-0 flex-col border-r border-[color:var(--line-2)] bg-[var(--bg-2)]" style={{ width }}>
-      <div className="flex h-[44px] flex-none items-center gap-1 border-b border-[#1c1c1c] px-2" data-testid="panel-header">
+      <div className="flex h-[44px] flex-none items-center gap-1 border-b border-[var(--c-neutral-10)] px-2" data-testid="panel-header">
         {([["pages", "Pages"], ["layers", "Layers"], ["insert", "Parts"]] as const).map(([id, label]) => (
           <button
             key={id}
@@ -193,7 +193,7 @@ export function ControlsPanel({
             onClick={() => { setThemeOpen(false); setTab(id); }}
             aria-pressed={!themeOpen && tab === id}
             className={`h-[26px] rounded-[7px] px-2.5 text-[12px] font-medium transition-colors ${
-              !themeOpen && tab === id ? "bg-[#242424] text-white" : "text-[#8a8a8a] hover:bg-[#1a1a1a] hover:text-white"
+              !themeOpen && tab === id ? "bg-[var(--c-neutral-15)] text-white" : "text-[var(--c-neutral-35)] hover:bg-[var(--c-neutral-9)] hover:text-white"
             }`}
           >{label}</button>
         ))}
@@ -203,13 +203,13 @@ export function ControlsPanel({
           aria-pressed={themeOpen}
           title="Theme tokens"
           aria-label="Theme tokens"
-          className={`ml-auto flex h-[26px] w-[26px] items-center justify-center rounded-[7px] ${themeOpen ? "bg-[#242424] text-white" : "text-[#8a8a8a] hover:bg-[#1a1a1a] hover:text-white"}`}
+          className={`ml-auto flex h-[26px] w-[26px] items-center justify-center rounded-[7px] ${themeOpen ? "bg-[var(--c-neutral-15)] text-white" : "text-[var(--c-neutral-35)] hover:bg-[var(--c-neutral-9)] hover:text-white"}`}
         ><Palette size={15} strokeWidth={1.5} /></button>
       </div>
 
       <div className="px-2 pb-1 pt-1.5">
-        <div className="flex h-[28px] items-center gap-2 rounded-[7px] bg-[#161616] px-2">
-          <Search size={14} strokeWidth={1.5} className="flex-none text-[#7a7a7a]" />
+        <div className="flex h-[28px] items-center gap-2 rounded-[7px] bg-[var(--c-neutral-4)] px-2">
+          <Search size={14} strokeWidth={1.5} className="flex-none text-[var(--c-neutral-33)]" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -234,16 +234,16 @@ export function ControlsPanel({
                   key={n.id}
                   type="button"
                   onClick={() => onSelectNodes([n.id])}
-                  className={`mb-0.5 flex h-[30px] w-full items-center gap-2 rounded-[7px] px-2 text-left text-[12px] ${here ? "bg-[#242424] text-white" : "text-[#b0b0b0] hover:bg-[#1a1a1a] hover:text-white"}`}
+                  className={`mb-0.5 flex h-[30px] w-full items-center gap-2 rounded-[7px] px-2 text-left text-[12px] ${here ? "bg-[var(--c-neutral-15)] text-white" : "text-[var(--c-neutral-38)] hover:bg-[var(--c-neutral-9)] hover:text-white"}`}
                 >
-                  <FileText size={14} strokeWidth={1.5} className="flex-none text-[#7a7a7a]" />
+                  <FileText size={14} strokeWidth={1.5} className="flex-none text-[var(--c-neutral-33)]" />
                   <span className="min-w-0 flex-1 truncate">{label}</span>
                   <span className="font-mono text-[10px] text-[#5a5a5a]">{n.children.length}</span>
                 </button>
               );
             })}
             {activeProject.ast.children.filter((n) => n.type === "Section").length === 0 && (
-              <p className="px-2 py-3 text-[11.5px] leading-[1.5] text-[#6a6a6a]">No pages yet. Add a frame from the top bar.</p>
+              <p className="px-2 py-3 text-[11.5px] leading-[1.5] text-[var(--c-neutral-30)]">No pages yet. Add a frame from the top bar.</p>
             )}
           </div>
         )}

@@ -39,7 +39,7 @@ function AppMenu() {
           data-testid="app-menu"
           aria-label="Application menu"
           title="Menu"
-          className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-[7px] border border-white/12 bg-[linear-gradient(150deg,#3b4152,#171a22)] shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_1px_2px_rgba(0,0,0,.6)] transition-colors hover:brightness-110"
+          className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-[7px] border border-white/12 bg-[linear-gradient(150deg,var(--c-sky-3),var(--c-sky-2))] shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_1px_2px_rgba(0,0,0,.6)] transition-colors hover:brightness-110"
         >
           <svg width="14" height="14" viewBox="0 0 200 200" aria-hidden="true">
             <path d="M150 40 L62 160" stroke="#c9cdd8" strokeWidth="26" strokeLinecap="butt" fill="none" transform="translate(7 5)" opacity=".55" />
@@ -128,7 +128,7 @@ export function AppFrame({ children }: { children: React.ReactNode; name?: strin
     >
       {/* Top bar. On Windows the system buttons sit in the right 138px (titleBarOverlay), so that stays empty. */}
       <div
-        style={{ ...DRAG, height: TOP_H, paddingRight: desktop ? 138 : 10, background: "#0a0c10", borderBottom: "1px solid rgba(255,255,255,.07)" }}
+        style={{ ...DRAG, height: TOP_H, paddingRight: desktop ? 138 : 10, background: "var(--c-sky-0)", borderBottom: "1px solid rgba(255,255,255,.07)" }}
         className="relative z-[100] flex flex-none select-none items-center gap-2 pl-2.5"
         data-testid="titlebar"
       >
@@ -153,7 +153,7 @@ export function AppFrame({ children }: { children: React.ReactNode; name?: strin
       {/* Status strip. It has no Framer equivalent, but save state, autosave, device and versions live
           here and the editor's own tests read them, so it stays and stays quiet. */}
       <div
-        style={{ height: STATUS_H, background: "#0a0c10", borderTop: "1px solid rgba(255,255,255,.05)" }}
+        style={{ height: STATUS_H, background: "var(--c-sky-0)", borderTop: "1px solid rgba(255,255,255,.05)" }}
         className="flex flex-none select-none items-center px-2.5 text-[11px] text-[#6a7280]"
         data-testid="statusbar"
       >

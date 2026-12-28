@@ -213,7 +213,7 @@ const Section = memo(function Section({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <section className="border-b border-[#1a1a1a] last:border-b-0">
+    <section className="border-b border-[var(--c-neutral-9)] last:border-b-0">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
@@ -221,10 +221,10 @@ const Section = memo(function Section({
         className="group/head sticky top-0 z-[1] flex h-[30px] w-full items-center gap-1.5 bg-[#0f0f0f]/95 px-3 text-left backdrop-blur-sm"
       >
         {open
-          ? <ChevronDown size={12} strokeWidth={1.5} className="flex-none text-[#6a6a6a] group-hover/head:text-white" />
-          : <ChevronRight size={12} strokeWidth={1.5} className="flex-none text-[#6a6a6a] group-hover/head:text-white" />}
-        <span className="text-[11.5px] font-medium text-[#d0d0d0]">{title}</span>
-        <span aria-hidden title={count !== undefined ? `${count} settings` : undefined} className="ml-auto flex h-[18px] w-[18px] items-center justify-center rounded-[5px] text-[#6a6a6a] group-hover/head:bg-[#242424] group-hover/head:text-white"><Plus size={12} strokeWidth={1.5} /></span>
+          ? <ChevronDown size={12} strokeWidth={1.5} className="flex-none text-[var(--c-neutral-30)] group-hover/head:text-white" />
+          : <ChevronRight size={12} strokeWidth={1.5} className="flex-none text-[var(--c-neutral-30)] group-hover/head:text-white" />}
+        <span className="text-[11.5px] font-medium text-[var(--c-neutral-43)]">{title}</span>
+        <span aria-hidden title={count !== undefined ? `${count} settings` : undefined} className="ml-auto flex h-[18px] w-[18px] items-center justify-center rounded-[5px] text-[var(--c-neutral-30)] group-hover/head:bg-[var(--c-neutral-15)] group-hover/head:text-white"><Plus size={12} strokeWidth={1.5} /></span>
       </button>
       {open && <div className="px-3 pb-2.5 pt-1">{children}</div>}
     </section>
@@ -335,21 +335,21 @@ export function PropertiesPanel({
       className="relative flex min-w-0 flex-col border-l border-[color:var(--line-2)] bg-[var(--bg-2)]"
       style={{ width }}
     >
-      <div className="flex-none border-b border-[#1c1c1c]" data-testid="panel-header">
+      <div className="flex-none border-b border-[var(--c-neutral-10)]" data-testid="panel-header">
         <div className="flex h-[44px] items-center gap-1 px-2">
           <button
             type="button"
             data-testid="rail-tab-agent"
             onClick={onAgent}
-            className="h-[26px] rounded-[7px] px-2.5 text-[12px] font-medium text-[#8a8a8a] transition-colors hover:bg-[#1a1a1a] hover:text-white"
+            className="h-[26px] rounded-[7px] px-2.5 text-[12px] font-medium text-[var(--c-neutral-35)] transition-colors hover:bg-[var(--c-neutral-9)] hover:text-white"
           >Agent</button>
           <button
             type="button"
             data-testid="rail-tab-style"
             aria-pressed
-            className="h-[26px] rounded-[7px] bg-[#242424] px-2.5 text-[12px] font-medium text-white"
+            className="h-[26px] rounded-[7px] bg-[var(--c-neutral-15)] px-2.5 text-[12px] font-medium text-white"
           >Style</button>
-          <span data-testid="panel-count" className="ml-auto rounded-[5px] bg-[#161616] px-1.5 py-[1px] font-mono text-[10px] text-[#8a8a8a]">
+          <span data-testid="panel-count" className="ml-auto rounded-[5px] bg-[var(--c-neutral-4)] px-1.5 py-[1px] font-mono text-[10px] text-[var(--c-neutral-35)]">
             {selectionLabel ?? (many ? `${list.length}` : node ? node.type.toLowerCase() : "page")}
           </span>
         </div>
@@ -374,7 +374,7 @@ export function PropertiesPanel({
 
       </div>
 
-      <div className="flex flex-none items-center gap-0.5 border-b border-[#1a1a1a] px-2 py-1.5" data-testid="align-row">
+      <div className="flex flex-none items-center gap-0.5 border-b border-[var(--c-neutral-9)] px-2 py-1.5" data-testid="align-row">
         {([
           [TextAlignStart, "Align text left", { textAlign: "left" }],
           [TextAlignCenter, "Align text centre", { textAlign: "center" }],
@@ -391,7 +391,7 @@ export function PropertiesPanel({
             aria-label={label}
             title={label}
             onClick={() => Object.entries(patch).forEach(([k, v]) => onStyle(k, v as string))}
-            className="flex h-[26px] flex-1 items-center justify-center rounded-[6px] text-[#8a8a8a] transition-colors hover:bg-[#1e1e1e] hover:text-white"
+            className="flex h-[26px] flex-1 items-center justify-center rounded-[6px] text-[var(--c-neutral-35)] transition-colors hover:bg-[var(--c-neutral-11)] hover:text-white"
           ><Glyph size={15} strokeWidth={1.5} /></button>
         ))}
       </div>
