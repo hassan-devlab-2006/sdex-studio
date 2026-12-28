@@ -79,6 +79,7 @@ import { LiveAgentBadge } from "./LiveAgentBadge";
 import { AgentGhostCursor } from "./AgentGhostCursor";
 import { BlockOverlay } from "./BlockOverlay";
 import { GhostHandTour } from "./GhostHandTour";
+import { AgentActivityDrawer } from "./AgentActivityDrawer";
 import { reorderArray } from "@/lib/editor/keyboardReorder";
 import { useDirection } from "@/lib/editor/direction";
 import { useLiveFactory } from "@/lib/editor/liveHandlers";
@@ -395,6 +396,8 @@ export default function Editor() {
    * into another - and it gets out of the way for good the first time somebody actually does it.
    */
   const [toured, setToured] = useState(false);
+  /** The agent's own step list, from the same events that move the ghost cursor. */
+  const [stepsOpen, setStepsOpen] = useState(false);
   // One line, off unless ?perf=1: it is the only way to know what a keystroke costs in this app.
   countRender("Editor");
   const agentCursor = useAgentGhost();
@@ -1916,6 +1919,31 @@ export default function Editor() {
       <NoticeGate onGuide={() => setGuideOpen(true)} />
       {guideOpen && <GuidePanel onClose={() => setGuideOpen(false)} />}
       {!mobile && !home && <GhostHandTour completedByAction={toured} onDismiss={() => setToured(true)} />}
+      {!mobile && !home && agentCursor.cursor.trail.length > 0 && (
+        <>
+          <button
+            type="button"
+            data-testid="agent-steps-toggle"
+            onClick={() => setStepsOpen((v) => !v)}
+            title="What the agent has done in this run"
+            style={{ position: "fixed", insetInlineStart: 12, bottom: 64, zIndex: 71 }}
+            className="flex h-[26px] items-center gap-1.5 rounded-full border border-[color:var(--line-2)] bg-[var(--bg-2)] px-2.5 text-[length:var(--text-xs)] text-[color:var(--fg-2)] hover:text-[color:var(--fg-1)]"
+          >
+            <span aria-hidden className="h-[6px] w-[6px] rounded-full bg-[var(--accent)]" />
+            {agentCursor.cursor.trail.length} {agentCursor.cursor.trail.length === 1 ? "step" : "steps"}
+          </button>
+          <AgentActivityDrawer
+            open={stepsOpen}
+            items={agentCursor.cursor.trail}
+            running={agentCursor.cursor.visible}
+            onPause={() => agentCursor.pause("paused from the step list")}
+            onResume={() => agentCursor.resume()}
+            onStop={() => { agentCursor.stop(); setStepsOpen(false); }}
+            onRollback={() => { undo(); setStepsOpen(false); }}
+            onClose={() => setStepsOpen(false)}
+          />
+        </>
+      )}
       {perfOn() && <PerfOverlay />}
       <LiveAgentBadge />
       <AgentGhostCursor state={agentCursor.cursor} position={ghostAt} />
