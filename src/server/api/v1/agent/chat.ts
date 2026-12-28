@@ -3,6 +3,7 @@ import { validSessionId } from "@/lib/server/sessions";
 import { readAgentKey } from "@/lib/server/agentKeys";
 import type { StreamEvent } from "@/lib/agent/provider";
 import { geminiContents, geminiTools, type GeminiToolDef, type GeminiTurn, type GeminiWireCall } from "@/lib/agent/gemini";
+import { trimToolHistory } from "@/lib/agent/history";
 
 /**
  * One turn of the in-product chat, streamed from the provider.
@@ -144,7 +145,10 @@ export async function POST(req: Request) {
   // A data URL of a JPEG, or nothing. Anything else is dropped rather than forwarded to a provider
   // that would reject the whole turn over it.
   const shot = typeof context?.screenshot === "string" && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(context.screenshot) ? context.screenshot : "";
-  const recent = messages.slice(-MAX_TURNS);
+  // A run re-sends this whole list on every step. The oldest tool answers are the biggest and the
+  // least useful by then, so they are stubbed down to a note: the shape of the conversation stays,
+  // the payload that no longer earns its tokens goes.
+  const recent = trimToolHistory(messages.slice(-MAX_TURNS));
   const system = systemPrompt(context, tools.length > 0, tools.some((t) => WRITE_NAMES.has(t.name)));
   const geminiDeclarations = geminiTools(tools);
 
