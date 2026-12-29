@@ -762,7 +762,19 @@ export function syncCodeEditsToCanvasByFile(
     nextProject = result.project;
     changedNodes += result.changedNodes;
     syncedPaths.push(path);
-    preservedPaths.push(path);
+  }
+
+  /**
+   * A synced file is only worth keeping when it still holds something the canvas cannot regenerate - a
+   * comment, a custom component, code the generator would never write. The test is the regenerated
+   * file for that path: if the updated project produces the same text, the edit was the canvas change
+   * itself and keeping the file would preserve a copy of generated code as if it were custom.
+   */
+  if (syncedPaths.length) {
+    const regenerated = new Map(getExportFiles(nextProject).map((file) => [file.path, file.content]));
+    for (const path of syncedPaths) {
+      if (regenerated.get(path) !== projectOverrides[path]) preservedPaths.push(path);
+    }
   }
 
   return { project: nextProject, changedNodes, syncedPaths, retainedPaths, preservedPaths, reasons };
