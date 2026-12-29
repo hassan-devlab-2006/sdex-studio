@@ -1,7 +1,7 @@
 import fs from "fs"; import path from "path";
-import { TEMPLATE_CATALOG } from "./src/lib/ast/templates/catalog";
-import { buildCatalogTemplate as req } from "./src/lib/ast/templates/loaders";
-import { generateProjectFiles } from "./src/lib/codegen/react";
+import { TEMPLATE_CATALOG } from "../../src/lib/ast/templates/catalog";
+import { buildCatalogTemplate as req } from "../../src/lib/ast/templates/loaders";
+import { generateProjectFiles } from "../../src/lib/codegen/react";
 const id = process.argv[2];
 if(!id){console.log(TEMPLATE_CATALOG.map(t=>t.id).join(" "));process.exit()}
 const t = TEMPLATE_CATALOG.find(t=>t.id===id)!;

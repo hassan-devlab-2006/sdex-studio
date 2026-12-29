@@ -1,6 +1,6 @@
-import { TEMPLATE_CATALOG } from "./src/lib/ast/templates/catalog";
-import { buildCatalogTemplate as req } from "./src/lib/ast/templates/loaders";
-import type { ForgeNode } from "./src/lib/ast/types";
+import { TEMPLATE_CATALOG } from "../../src/lib/ast/templates/catalog";
+import { buildCatalogTemplate as req } from "../../src/lib/ast/templates/loaders";
+import type { ForgeNode } from "../../src/lib/ast/types";
 const sig = (n: ForgeNode): string => n.type + "|" + n.name + "|" + JSON.stringify(n.props) + "|" + JSON.stringify(n.style) + "(" + n.children.map(sig).join(",") + ")";
 let bad = 0;
 for (const t of TEMPLATE_CATALOG) {

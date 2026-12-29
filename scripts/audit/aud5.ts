@@ -1,5 +1,5 @@
-import { TEMPLATE_CATALOG } from "./src/lib/ast/templates/catalog";
-import { buildCatalogTemplate as req } from "./src/lib/ast/templates/loaders";
+import { TEMPLATE_CATALOG } from "../../src/lib/ast/templates/catalog";
+import { buildCatalogTemplate as req } from "../../src/lib/ast/templates/loaders";
 const act=(p:any)=>p.go||p.toggle||p.set||p.sendFeed||p.chat||p.href||p.bind||p.search||p.searchKey||p.feed||p.view;
 const only=process.argv[2];
 for(const t of TEMPLATE_CATALOG){ if(!["agents","ai"].includes(t.category))continue;

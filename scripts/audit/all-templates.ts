@@ -1,5 +1,5 @@
-import { TEMPLATE_CATALOG } from "./src/lib/ast/templates/catalog";
-import { buildCatalogTemplate } from "./src/lib/ast/templates/loaders";
+import { TEMPLATE_CATALOG } from "../../src/lib/ast/templates/catalog";
+import { buildCatalogTemplate } from "../../src/lib/ast/templates/loaders";
 async function main() {
   let ok = 0; const bad: string[] = [];
   for (const t of TEMPLATE_CATALOG) {

@@ -7,6 +7,10 @@
 A desktop studio for building websites: the pages you draw, the pages an agent edits, and the React
 project on your disk are the same thing.
 
+[![CI](https://github.com/hassan-devlab-2006/sdex-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/hassan-devlab-2006/sdex-studio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node 20+](https://img.shields.io/badge/node-20%2B-brightgreen.svg)](package.json)
+
 </div>
 
 ![The SDEX Studio editor: two sites open side by side, the layer tree on the left, the inspector on the
@@ -214,6 +218,9 @@ including the ones only a real file on disk can prove.
   keeps.
 - `docs/linked-folder.md` - binding a project to real files: ids, splicing, atomic writes, watching,
   undo.
+- `docs/STARTER.md` - the brief for building a new family generator.
+- `docs/DEPLOY-NOTES.md` - deployment notes, including the Biome baseline.
+- `scripts/audit/` - the one-off audits, scans and patch scripts, kept out of the root.
 
 ## Built with
 

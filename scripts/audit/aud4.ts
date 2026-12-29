@@ -1,5 +1,5 @@
-import { TEMPLATE_CATALOG } from "./src/lib/ast/templates/catalog";
-import { buildCatalogTemplate as req } from "./src/lib/ast/templates/loaders";
+import { TEMPLATE_CATALOG } from "../../src/lib/ast/templates/catalog";
+import { buildCatalogTemplate as req } from "../../src/lib/ast/templates/loaders";
 const act=(p:any)=>p.go||p.toggle||p.set||p.sendFeed||p.chat||p.href||p.bind||p.search||p.searchKey;
 let tot=0;
 for(const t of TEMPLATE_CATALOG){

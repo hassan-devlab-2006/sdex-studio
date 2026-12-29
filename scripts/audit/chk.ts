@@ -1,4 +1,4 @@
-import { TEMPLATE_CATALOG } from "./src/lib/ast/templates/catalog";
+import { TEMPLATE_CATALOG } from "../../src/lib/ast/templates/catalog";
 const seen = new Map<string, string[]>();
 for (const t of TEMPLATE_CATALOG) {
   const key = t.category;

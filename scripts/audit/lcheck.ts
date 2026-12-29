@@ -1,4 +1,4 @@
-import { TEMPLATE_CATALOG } from "./src/lib/ast/templates/catalog";
+import { TEMPLATE_CATALOG } from "../../src/lib/ast/templates/catalog";
 const long = TEMPLATE_CATALOG.filter(t => String(t.categoryLabel ?? "").length > 12 || /undefined/.test(String(t.categoryLabel)));
 console.log("total", TEMPLATE_CATALOG.length, "long/undefined labels", long.length);
 const seen = new Set<string>();

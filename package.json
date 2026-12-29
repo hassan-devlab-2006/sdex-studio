@@ -81,5 +81,25 @@
     },
     "undici@^6": "6.29.1"
   },
-  "main": "electron/main.cjs"
+  "main": "electron/main.cjs",
+  "description": "A desktop studio for building websites: design on a canvas, edit with an agent, and leave with real React and TypeScript code.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hassan-devlab-2006/sdex-studio.git"
+  },
+  "homepage": "https://github.com/hassan-devlab-2006/sdex-studio#readme",
+  "keywords": [
+    "design-studio",
+    "website-builder",
+    "react",
+    "nextjs",
+    "tailwind",
+    "electron",
+    "ai-agent",
+    "visual-editor"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
 }

@@ -1,6 +1,6 @@
 import fs from "fs"; import path from "path";
-import { FAMILIES } from "./src/factory/families/registry.gen";
-import { generateProjectFiles } from "./src/lib/codegen/react";
+import { FAMILIES } from "../../src/factory/families/registry.gen";
+import { generateProjectFiles } from "../../src/lib/codegen/react";
 const want = process.argv[2];
 for (const f of FAMILIES) {
   if (f.id !== want) continue;

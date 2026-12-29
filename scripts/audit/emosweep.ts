@@ -1,6 +1,6 @@
 import fs from "fs";
-import { TEMPLATE_CATALOG } from "./src/lib/ast/templates/catalog";
-import { buildCatalogTemplate as req } from "./src/lib/ast/templates/loaders";
+import { TEMPLATE_CATALOG } from "../../src/lib/ast/templates/catalog";
+import { buildCatalogTemplate as req } from "../../src/lib/ast/templates/loaders";
 const have = new Set(fs.readdirSync("public/emoji"));
 const missing = new Map<string, string[]>();
 let refs = 0, brokenTpl = 0;

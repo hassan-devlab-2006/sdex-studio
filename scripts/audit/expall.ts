@@ -1,7 +1,7 @@
 import fs from "fs"; import path from "path";
-import { TEMPLATE_CATALOG } from "./src/lib/ast/templates/catalog";
-import { buildCatalogTemplate as req } from "./src/lib/ast/templates/loaders";
-import { generateProjectFiles } from "./src/lib/codegen/react";
+import { TEMPLATE_CATALOG } from "../../src/lib/ast/templates/catalog";
+import { buildCatalogTemplate as req } from "../../src/lib/ast/templates/loaders";
+import { generateProjectFiles } from "../../src/lib/codegen/react";
 fs.rmSync("/tmp/er/p",{recursive:true,force:true});
 for (const t of TEMPLATE_CATALOG){
   const files = generateProjectFiles({id:"x",name:t.name,ast:(await req(t.id))!} as any);

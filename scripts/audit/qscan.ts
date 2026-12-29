@@ -1,5 +1,5 @@
-import { FAMILIES } from "./src/factory/families/registry.gen";
-import { generateProjectFiles } from "./src/lib/codegen/react";
+import { FAMILIES } from "../../src/factory/families/registry.gen";
+import { generateProjectFiles } from "../../src/lib/codegen/react";
 const bad: string[] = []; let n = 0;
 for (const f of FAMILIES) {
   for (const [dom, list] of Object.entries(f.brands) as any) {

@@ -1,6 +1,6 @@
-import { TEMPLATE_CATALOG } from "./src/lib/ast/templates/catalog";
-import { buildCatalogTemplate } from "./src/lib/ast/templates/loaders";
-import { ELEMENTS } from "./src/lib/ast/registry";
+import { TEMPLATE_CATALOG } from "../../src/lib/ast/templates/catalog";
+import { buildCatalogTemplate } from "../../src/lib/ast/templates/loaders";
+import { ELEMENTS } from "../../src/lib/ast/registry";
 const miss: Record<string, Set<string>> = {}; let nodes=0, colors=new Map<string,number>();
 function walk(n:any){ nodes++; const def=ELEMENTS[n.type]; if(!def) (miss["NODEF:"+n.type] ??= new Set()).add("-");
   for(const k of Object.keys(n.props||{})){ if(!def?.propFields.some(f=>f.key===k)) (miss[n.type] ??= new Set()).add(k); }

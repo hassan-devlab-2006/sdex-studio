@@ -1,5 +1,5 @@
 import fs from "fs"; import path from "path";
-import { generateProjectFiles } from "./src/lib/codegen/react";
+import { generateProjectFiles } from "../../src/lib/codegen/react";
 const proj = JSON.parse(fs.readFileSync("/tmp/demo_project.json","utf8"));
 const files = generateProjectFiles(proj);
 const out = "/tmp/exported";

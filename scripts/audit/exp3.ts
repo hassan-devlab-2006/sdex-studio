@@ -1,5 +1,5 @@
 import fs from "fs"; import path from "path";
-import { generateProjectFiles } from "./src/lib/codegen/react";
+import { generateProjectFiles } from "../../src/lib/codegen/react";
 const p=JSON.parse(fs.readFileSync("/tmp/forgeui3.json","utf8"));
 const files=generateProjectFiles({id:p.id,name:p.name,ast:p.ast} as any);
 const out="/tmp/exp_fg"; fs.rmSync(out,{recursive:true,force:true});
