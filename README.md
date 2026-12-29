@@ -9,6 +9,9 @@ project on your disk are the same thing.
 
 </div>
 
+![The SDEX Studio editor: two sites open side by side, the layer tree on the left, the inspector on the
+right](docs/screenshots/editor.png)
+
 ---
 
 ## It builds websites, not pictures
@@ -77,6 +80,8 @@ has to be reconciled.
   that reads it. Right-to-left layouts are handled by the same tokens.
 
 ## Edit with an agent
+
+![The agent panel: ask for a change in words, connect a model you own](docs/screenshots/agent.png)
 
 Ask for a change in words. The agent works on the document, not on a screenshot of it.
 
