@@ -1,26 +1,21 @@
 /**
  * A design edit, applied to one node of one file.
  *
- * The edit names an element by its id. recast parses the file, the element is found by that id, the one
- * thing that changed is replaced, and the file is reprinted - and because recast keeps the original text
- * of every node it did not touch, the rest of the file comes back byte for byte: comments, quotes, line
- * breaks, indentation.
+ * The edit names an element by its id. The file is parsed to find that element and the exact span of the
+ * thing being changed, and then that span alone is overwritten in the original text. Nothing is
+ * re-serialised, so everything the edit did not touch comes back byte for byte: comments, quote style,
+ * line breaks, the alignment of an attribute list, the blank line somebody left at the top.
+ *
+ * A reprint would have been shorter to write and wrong to ship: adding one attribute through the printer
+ * reflows the whole opening tag, and the person's file comes back with formatting they never chose. The
+ * AST is the map here, and the source text is the ground.
+ *
+ * When an edit cannot be made without destroying something the person wrote, it says so and changes
+ * nothing. A silent no-op that reports success is worse than a refusal, because the canvas would show
+ * the change and the file would not have it.
  */
 
-import { SDEX_ID_ATTR } from "./ids";
-
-type AnyNode = { type?: string; [key: string]: unknown };
-type Recast = { parse: Function; print: Function; types: { visit: Function; namedTypes: Record<string, { check: (value: unknown) => boolean }> } };
-
-async function recast(): Promise<Recast> {
-  const name = "recast";
-  return (await import(/* @vite-ignore */ name)) as unknown as Recast;
-}
-
-async function parser(): Promise<unknown> {
-  const name = "recast/parsers/babel-ts";
-  return (await import(/* @vite-ignore */ name)) as unknown;
-}
+import { elementsIn, idOf, magicString, parseFile } from "./locate";
 
 export type TextEdit = { kind: "text"; text: string };
 export type StyleEdit = { kind: "style"; property: string; value: string | null };
@@ -29,94 +24,161 @@ export type NodeEdit = TextEdit | StyleEdit | PropEdit;
 
 export type TransformResult = { ok: true; source: string; changed: boolean } | { ok: false; message: string };
 
-/** The element carrying this id, as an AST node, or null. */
-function findElement(ast: unknown, types: Recast["types"], id: string): AnyNode | null {
-  let found: AnyNode | null = null;
-  types.visit(ast, {
-    visitJSXOpeningElement(this: { traverse: (path: unknown) => void }, path: { node: AnyNode }) {
-      const attributes = (path.node.attributes as { type?: string; name?: { name?: string }; value?: { value?: string } }[] | undefined) ?? [];
-      const named = attributes.find((attribute) => attribute.type === "JSXAttribute" && attribute.name?.name === SDEX_ID_ATTR);
-      if (named?.value?.value === id) {
-        found = path.node;
-        return false;
-      }
-      this.traverse(path);
-      return undefined;
-    },
-  } as never);
-  return found;
+type Property = { key: string; start: number; end: number; valueSpan: { start: number; end: number } | null };
+
+/** The properties of an object literal, with spans in the coordinate space of the whole file. */
+async function propertiesIn(source: string, objectSpan: { start: number; end: number }): Promise<Property[]> {
+  const inner = source.slice(objectSpan.start, objectSpan.end);
+  let ast: Record<string, any>;
+  try {
+    ast = await parseFile(`(${inner})`, "snippet.tsx");
+  } catch {
+    return [];
+  }
+  const statement = (ast.program?.body ?? [])[0] as Record<string, any> | undefined;
+  const expression = statement?.expression ?? null;
+  if (!expression || expression.type !== "ObjectExpression") return [];
+  const offset = objectSpan.start - 1;
+  const properties: Property[] = [];
+  for (const entry of (expression.properties ?? []) as Record<string, any>[]) {
+    if (entry.type !== "ObjectProperty") continue;
+    const keyNode = entry.key ?? {};
+    const key = String(keyNode.name ?? keyNode.value ?? "");
+    if (!key) continue;
+    properties.push({
+      key,
+      start: entry.start + offset,
+      end: entry.end + offset,
+      valueSpan: entry.value ? { start: entry.value.start + offset, end: entry.value.end + offset } : null,
+    });
+  }
+  return properties;
+}
+
+/** A JS string for a value, quoted the way an attribute or an object entry wants it. */
+function quoted(value: string): string {
+  return JSON.stringify(value);
+}
+
+/** The children of an element, as JSX that reads back as exactly this text. */
+function asJsxText(text: string): string {
+  if (!/[{}<>]/.test(text)) return text;
+  return `{${quoted(text)}}`;
+}
+
+/** Remove a property, taking the comma that separated it with it so the object still parses. */
+function removeSpan(source: string, start: number, end: number): { start: number; end: number } {
+  let from = start;
+  let to = end;
+  // A comma after it, with the whitespace before the next entry.
+  let cursor = to;
+  while (cursor < source.length && /\s/.test(source[cursor] ?? "")) cursor += 1;
+  if (source[cursor] === ",") {
+    cursor += 1;
+    while (cursor < source.length && /[ \t]/.test(source[cursor] ?? "")) cursor += 1;
+    return { start: from, end: cursor };
+  }
+  // Otherwise the comma before it belongs to the previous entry.
+  let back = from - 1;
+  while (back >= 0 && /\s/.test(source[back] ?? "")) back -= 1;
+  if (source[back] === ",") from = back;
+  return { start: from, end: to };
 }
 
 /**
  * Apply one edit to the element with this id and return the whole file.
  *
- * A text edit replaces the element's children with the new text. A style or prop edit rewrites the one
- * entry in the object it lives in, and removes it when the value is null.
+ * A text edit replaces the element's children. A style edit rewrites the one entry of the element's
+ * style object, and removes it when the value is null. A prop edit sets, adds or removes the attribute
+ * with that name.
  */
-export async function applyNodeEdit(source: string, id: string, edit: NodeEdit): Promise<TransformResult> {
-  const { parse, print, types } = await recast();
-  const babelParser = await parser();
-  let ast: { program?: { body?: AnyNode[] } };
+export async function applyNodeEdit(source: string, id: string, edit: NodeEdit, nodePath?: string): Promise<TransformResult> {
+  let elements: Awaited<ReturnType<typeof elementsIn>>;
   try {
-    ast = parse(source, { parser: babelParser });
+    elements = await elementsIn(source);
   } catch (error) {
     return { ok: false, message: error instanceof Error ? error.message : "this file could not be parsed" };
   }
-  const opening = findElement(ast, types, id);
-  if (!opening) return { ok: false, message: "That element is no longer in the file. Re-read the folder and try again." };
+  // The id is on the element when the source was instrumented, and absent when it was not: a linked
+  // folder is the person's own file, so the id usually has to be matched through the position it was
+  // derived from instead. Both name the same element, because the id is a hash of that position.
+  const target = elements.find((element) => idOf(element) === id)
+    ?? (nodePath ? elements.find((element) => element.nodePath === nodePath) : undefined);
+  if (!target) return { ok: false, message: "That element is no longer in the file. Re-read the folder and try again." };
 
-  // The element's children live on the parent JSXElement, not on the opening tag.
-  const parent = (opening as unknown as { parent?: AnyNode }).parent ?? null;
-  const target = parent && parent.type === "JSXElement" ? parent : opening;
-  let changed = false;
+  const Splicer = await magicString();
+  const splicer = new Splicer(source);
 
   if (edit.kind === "text") {
-    const children = (target.children as AnyNode[] | undefined) ?? [];
-    const existing = children.find((child) => child.type === "JSXText");
-    if (!existing || String(existing.value ?? "").trim() !== edit.text) {
-      target.children = edit.text ? [{ type: "JSXText", value: edit.text, raw: edit.text }] : [];
-      changed = true;
+    if (!target.textOnly) {
+      return { ok: false, message: "This element holds other elements. Click the element you want inside it." };
+    }
+    const inner = asJsxText(edit.text);
+    if (target.selfClosing) {
+      const at = target.openingSpan.end - 2;
+      if (source.slice(at, target.openingSpan.end) !== "/>") {
+        return { ok: false, message: "This element could not be given text without changing its tag." };
+      }
+      splicer.overwrite(at, target.openingSpan.end, `>${inner}</${target.tagName}>`);
+    } else if (target.childrenSpan) {
+      // Keep the shape of what was there: an element written across three lines stays across three
+      // lines, with its own indentation, and only the text inside it changes.
+      const span = target.childrenSpan;
+      const existing = source.slice(span.start, span.end);
+      const lead = /^\s*/.exec(existing)?.[0] ?? "";
+      const trail = /\s*$/.exec(existing)?.[0] ?? "";
+      const replacement = existing.trim() === "" || !existing.includes("\n") ? inner : `${lead}${inner}${trail}`;
+      splicer.overwrite(span.start, span.end, replacement);
+    } else {
+      return { ok: false, message: "This element has no place for text." };
     }
   } else {
-    const attributes = (opening.attributes as AnyNode[]) ?? [];
-    const name = edit.kind === "style" ? "style" : edit.property;
-    const attribute = attributes.find(
-      (candidate) => candidate.type === "JSXAttribute" && (candidate.name as { name?: string } | undefined)?.name === name,
-    );
-    const property = edit.kind === "style" ? edit.property : edit.property;
-    if (!attribute) {
-      if (edit.value === null) return { ok: true, source, changed: false };
-      const entry = { type: "ObjectProperty", key: { type: "Identifier", name: property }, value: { type: "StringLiteral", value: edit.value } };
-      attributes.push({ type: "JSXAttribute", name: { type: "JSXIdentifier", name }, value: { type: "JSXExpressionContainer", expression: { type: "ObjectExpression", properties: [entry] } } } as never);
-      opening.attributes = attributes;
-      changed = true;
-    } else {
-      const value = attribute.value as AnyNode | undefined;
-      const object = value && value.type === "JSXExpressionContainer" ? (value.expression as AnyNode) : null;
-      const properties = (object?.properties as AnyNode[] | undefined) ?? [];
-      const index = properties.findIndex((entry) => {
-        const key = entry.key as { name?: string; value?: string } | undefined;
-        return key?.name === property || key?.value === property;
-      });
+    const attributeName = edit.kind === "style" ? "style" : edit.property;
+    const attribute = target.attributes.find((candidate) => candidate.name === attributeName);
+
+    if (edit.kind === "style") {
       if (edit.value === null) {
-        if (index < 0) return { ok: true, source, changed: false };
-        properties.splice(index, 1);
-        object!.properties = properties;
-        changed = true;
-      } else {
-        const next = { type: "ObjectProperty", key: { type: "Identifier", name: property }, value: { type: "StringLiteral", value: edit.value } };
-        if (index < 0) properties.push(next);
-        else properties[index] = next;
-        if (!object) {
-          attribute.value = { type: "JSXExpressionContainer", expression: { type: "ObjectExpression", properties } } as never;
+        if (!attribute) return { ok: true, source, changed: false };
+        if (!attribute.objectSpan) {
+          const span = removeSpan(source, attribute.span.start - 1, attribute.span.end);
+          splicer.remove(span.start, span.end);
         } else {
-          object.properties = properties;
+          const properties = await propertiesIn(source, attribute.objectSpan);
+          const found = properties.find((property) => property.key === edit.property);
+          if (!found) return { ok: true, source, changed: false };
+          const span = removeSpan(source, found.start, found.end);
+          splicer.remove(span.start, span.end);
         }
-        changed = true;
+      } else if (!attribute) {
+        splicer.appendLeft(target.nameEnd, ` style={{ ${edit.property}: ${quoted(edit.value)} }}`);
+      } else if (attribute.objectSpan) {
+        const properties = await propertiesIn(source, attribute.objectSpan);
+        const found = properties.find((property) => property.key === edit.property);
+        if (found?.valueSpan) {
+          splicer.overwrite(found.valueSpan.start, found.valueSpan.end, quoted(edit.value));
+        } else {
+          const at = attribute.objectSpan.end - 1;
+          splicer.appendLeft(at, `${properties.length > 0 ? ", " : " "}${edit.property}: ${quoted(edit.value)}${properties.length > 0 ? "" : " "}`);
+        }
+      } else if (attribute.valueSpan) {
+        splicer.overwrite(attribute.valueSpan.start, attribute.valueSpan.end, `{{ ${edit.property}: ${quoted(edit.value)} }}`);
+      } else {
+        splicer.appendLeft(attribute.span.end, `={{ ${edit.property}: ${quoted(edit.value)} }}`);
       }
+    } else if (edit.value === null) {
+      if (!attribute) return { ok: true, source, changed: false };
+      const span = removeSpan(source, attribute.span.start - 1, attribute.span.end);
+      splicer.remove(span.start, span.end);
+    } else if (!attribute) {
+      splicer.appendLeft(target.nameEnd, ` ${edit.property}=${quoted(edit.value)}`);
+    } else if (attribute.valueSpan) {
+      splicer.overwrite(attribute.valueSpan.start, attribute.valueSpan.end, quoted(edit.value));
+    } else {
+      splicer.appendLeft(attribute.span.end, `=${quoted(edit.value)}`);
     }
   }
 
-  if (!changed) return { ok: true, source, changed: false };
-  return { ok: true, source: print(ast).code, changed: true };
+  const next = splicer.toString();
+  if (next === source) return { ok: true, source, changed: false };
+  return { ok: true, source: next, changed: true };
 }

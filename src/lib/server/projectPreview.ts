@@ -275,7 +275,7 @@ if (!sweeperRegistry.timer) {
 Reflect.set(globalThis, previewSweeperKey, sweeperRegistry);
 void sweepLocalProjectPreviews();
 
-async function startLocal(id: string, prepared: PreparedPreview, origin: string): Promise<{ url: string; runtime: "local" }> {
+async function startLocal(id: string, prepared: PreparedPreview, origin: string, bridgeOrigin?: string): Promise<{ url: string; runtime: "local" }> {
   const dir = localIdDir(id);
   await fs.mkdir(LOCAL_ROOT, { recursive: true });
   await sweepLocalProjectPreviews();
@@ -322,7 +322,7 @@ async function startLocal(id: string, prepared: PreparedPreview, origin: string)
       logFile,
       env: { PORT: String(port), HOST: "127.0.0.1", NODE_ENV: "development", NEXT_TELEMETRY_DISABLED: "1" },
     });
-    proxy = startDetached([process.execPath, "-e", PROJECT_PREVIEW_PROXY, String(proxyPort), String(port), origin, "127.0.0.1"], {
+    proxy = startDetached([process.execPath, "-e", PROJECT_PREVIEW_PROXY, String(proxyPort), String(port), origin, "127.0.0.1", bridgeOrigin ?? ""], {
       cwd: dir,
       logFile,
     });
@@ -422,11 +422,17 @@ async function startHosted(id: string, prepared: PreparedPreview, req: Request, 
   return { url, runtime: "isolated" };
 }
 
-export async function startProjectPreview(id: string, input: unknown, req: Request): Promise<{ url: string; runtime: "local" | "isolated" }> {
+/**
+ * `bridge` asks the local proxy to add the click bridge to the page it serves: a linked project's
+ * preview has to be able to say which element a click landed on. It is only for a project whose files
+ * carry ids, so an ordinary preview is served exactly as it was before.
+ */
+export async function startProjectPreview(id: string, input: unknown, req: Request, options: { bridge?: boolean } = {}): Promise<{ url: string; runtime: "local" | "isolated" }> {
   if (!validId(id)) throw new ProjectPreviewError("Invalid preview session.", 400);
   const prepared = prepareProjectPreviewFiles(input);
   const origin = editorOrigin(req);
-  return inPreviewQueue<{ url: string; runtime: "local" | "isolated" }>(id, () => LOCAL ? startLocal(id, prepared, origin) : startHosted(id, prepared, req, origin));
+  const bridgeOrigin = options.bridge && LOCAL ? origin : "";
+  return inPreviewQueue<{ url: string; runtime: "local" | "isolated" }>(id, () => LOCAL ? startLocal(id, prepared, origin, bridgeOrigin) : startHosted(id, prepared, req, origin));
 }
 
 export async function stopProjectPreview(id: string): Promise<{ stopped: boolean }> {

@@ -95,6 +95,10 @@ export type WriteOutcome = { written: string[]; backedUp: string[]; failed: { pa
  * copy and a copy is not atomic.
  */
 export async function writeFileAtomic(target: string, content: string, options: { backup?: boolean } = {}): Promise<void> {
+  // A symlink points somewhere this project does not own. Writing through it would change a file
+  // outside the folder the person linked, so it is refused rather than followed.
+  const existing = await fs.lstat(target).catch(() => null);
+  if (existing?.isSymbolicLink()) throw new Error(`${path.basename(target)} is a symlink, and a linked project does not write through one`);
   const dir = path.dirname(target);
   await fs.mkdir(dir, { recursive: true });
   const temporary = path.join(dir, `.${path.basename(target)}.${process.pid}.${Date.now()}.tmp`);

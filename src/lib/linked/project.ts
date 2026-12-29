@@ -3,75 +3,31 @@
  *
  * Binding reads the folder once and converts it to the editor's tree, exactly the way an import does -
  * the difference is what happens next. An imported project keeps the code it read; a linked one keeps
- * the path, and every design edit is written back to the files that edit touched.
+ * the path, and every design edit is written back to the file that edit touched.
+ *
+ * Reading the folder is the only part that needs a filesystem handle, so the conversion itself lives in
+ * ./bind and this module is the shell-facing half: read, delegate, and write back.
  */
 
-import { convertImportedProject } from "@/lib/import/canvasProject";
 import { getExportFiles } from "@/lib/codegen/export-cache";
 import type { ForgeProject } from "@/lib/ast/types";
-import { readLinkedFolder, writeChangedFiles, type LinkedSource, type WriteOutcome } from "./folder";
-import { instrumentFile, mergeIds } from "./instrument";
+import { readLinkedFolder, writeChangedFiles, type WriteOutcome } from "./folder";
+import { bindFromSources, type BindResult } from "./bind";
 import { applyNodeEdit, type NodeEdit } from "./transform";
 import { writeAtomic } from "./atomic";
 import type { IdMap } from "./ids";
 
-export type BindResult =
-  | {
-      ok: true;
-      project: ForgeProject;
-      sources: LinkedSource[];
-      skipped: { path: string; reason: string }[];
-      /** Every element of the folder, by the id its DOM carries. */
-      ids: IdMap;
-    }
-  | { ok: false; message: string };
+export type { BindResult } from "./bind";
 
 /**
  * Read a folder into a project that remembers where it came from. Nothing is stored except the path:
- * the tree is derived from the files, so the folder stays the truth.
+ * the tree is derived from the files, so the folder stays the truth, and nothing is written to it -
+ * the ids that tie a rendered element to a node are derived in memory, not stamped into someone's
+ * repository.
  */
 export async function bindFolderToProject(root: string, options: { id: string; name?: string }): Promise<BindResult> {
   const { files, skipped } = await readLinkedFolder(root);
-  if (!files.length) return { ok: false, message: "That folder has no readable code or styles in it." };
-  const name = options.name?.trim() || root.split(/[\\/]/).filter(Boolean).pop() || "Linked project";
-  const converted = convertImportedProject(
-    name,
-    files.map((file) => ({ path: file.path, text: file.text })),
-    { session: "linked", dir: root, availableFiles: files.map((file) => file.path) },
-  );
-  if (!converted.ok) return { ok: false, message: converted.message };
-
-  /**
-   * Every element gets an id, and the id is written into the file so the rendered DOM carries it: that
-   * is what turns a click on the canvas into a file and a node. The pass is recast, so the rest of each
-   * file - comments, quotes, indentation - comes back exactly as it was; a file whose ids are already
-   * right is left untouched on disk.
-   */
-  const ids: IdMap[] = [];
-  const written: LinkedSource[] = [];
-  for (const file of files) {
-    if (!/\.(tsx|jsx)$/i.test(file.path)) {
-      written.push(file);
-      continue;
-    }
-    const instrumented = await instrumentFile(file.path, file.text);
-    ids.push(instrumented.ids);
-    if (instrumented.source !== file.text) {
-      const outcome = await writeAtomic(`${root}/${file.path}`, instrumented.source);
-      if (!outcome.ok) return { ok: false, message: `Could not mark ${file.path}: ${outcome.error}` };
-      written.push({ path: file.path, text: instrumented.source });
-    } else {
-      written.push(file);
-    }
-  }
-
-  return {
-    ok: true,
-    project: { id: options.id, name, ast: converted.ast, folderPath: root },
-    sources: written,
-    skipped,
-    ids: mergeIds(ids),
-  };
+  return bindFromSources(root, files, { ...options, skipped });
 }
 
 /** Re-read the folder, so an edit made outside the app is what the canvas shows. */
@@ -91,8 +47,8 @@ export async function rereadLinkedProject(project: ForgeProject): Promise<BindRe
 /**
  * One design edit, written to the node it came from.
  *
- * The id says which element, the file follows from the id map, and recast changes that one node and
- * reprints the file with everything else untouched. This is the path a canvas edit takes when the
+ * The id says which element, the file follows from the id map, and that one span of the original text
+ * is spliced while everything else stays byte for byte. This is the path a canvas edit takes when the
  * project is linked; the export-and-diff path below stays for the files a linked folder does not own.
  */
 export async function writeNodeEdit(
@@ -112,7 +68,9 @@ export async function writeNodeEdit(
   } catch (error) {
     return { ok: false, message: error instanceof Error ? error.message : `${ref.file} could not be read` };
   }
-  const result = await applyNodeEdit(source, id, edit);
+  // The id is looked up in the file when it is there, and by the node's position when it is not: a
+  // linked folder is the person's own source, so it usually carries no ids at all.
+  const result = await applyNodeEdit(source, id, edit, ref.nodePath);
   if (!result.ok) return { ok: false, message: result.message };
   if (!result.changed) return { ok: true, file: ref.file, source, changed: false };
   const written = await writeAtomic(target, result.source);

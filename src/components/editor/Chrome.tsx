@@ -8,7 +8,7 @@ import { AgentStatusPill } from "./Transparency";
 import type { Device } from "@/lib/ast/types";
 import { Icon } from "./Icon";
 import {
-  ChevronDown, Code2, Download, Frame, Sparkles, Square, SquarePlus, Type, Upload, type LucideIcon,
+  ChevronDown, Code2, Download, FolderOpen, Frame, Sparkles, Square, SquarePlus, Type, Upload, type LucideIcon,
 } from "lucide-react";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger, Tooltip } from "../ui/primitives";
 
@@ -332,6 +332,10 @@ export function BottomBar({
   autosave,
   onToggleAutosave,
   onVersions,
+  folderName,
+  onLinkFolder,
+  linkingFolder,
+  linkError,
 }: {
   device: Device;
   onDeviceChange: (device: Device) => void;
@@ -348,6 +352,11 @@ export function BottomBar({
   autosave?: boolean;
   onToggleAutosave?: () => void;
   onVersions: () => void;
+  /** The folder this project is linked to, by the name a person knows it by, or null when it is not linked. */
+  folderName?: string | null;
+  onLinkFolder?: () => void;
+  linkingFolder?: boolean;
+  linkError?: string | null;
 }) {
   return (
     <Slot id="frame-status" fallback={(k) => <footer className="flex h-11 flex-none items-center gap-3 border-t border-[color:var(--line-2)] bg-[var(--bg-1)] px-3">{k}</footer>}>
@@ -413,6 +422,22 @@ export function BottomBar({
       </div>
 
       <div className="flex flex-none items-center gap-2">
+        {onLinkFolder && (
+          <button
+            onClick={onLinkFolder}
+            disabled={linkingFolder}
+            data-testid="link-folder-btn"
+            data-linked={folderName ? "true" : "false"}
+            title={folderName
+              ? `Linked to ${folderName}. Design edits write back to that folder. Click to link a different one.`
+              : "Link this project to a folder on your computer, so edits write back to its own files"}
+            className={`flex h-[20px] max-w-[190px] items-center gap-1.5 rounded-[5px] border px-2 text-[11px] ${folderName ? "border-[color:var(--accent)] bg-[var(--bg-3)] text-[color:var(--fg-2)]" : "border-[var(--c-neutral-15)] bg-[var(--c-neutral-4)] text-[var(--c-neutral-38)]"} hover:text-white disabled:cursor-wait disabled:opacity-60`}
+          >
+            <FolderOpen size={13} />
+            <span className="truncate">{linkingFolder ? "Linking..." : folderName ?? "Link folder"}</span>
+          </button>
+        )}
+        {linkError && <span role="alert" data-testid="link-folder-error" className="max-w-[220px] truncate text-[11px] text-[color:var(--danger)]" title={linkError}>{linkError}</span>}
         <button
           onClick={onVersions}
           className="flex h-[20px] items-center gap-1.5 rounded-[5px] border border-[var(--c-neutral-15)] bg-[var(--c-neutral-4)] px-2 text-[11px] text-[var(--c-neutral-38)] hover:text-white"

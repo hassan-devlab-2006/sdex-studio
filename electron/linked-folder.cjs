@@ -58,6 +58,13 @@ async function readLinkedFolder(root) {
 }
 
 async function writeAtomic(target, content) {
+  // Never through a symlink: it points at a file this project does not own.
+  try {
+    const existing = await fs.lstat(target);
+    if (existing.isSymbolicLink()) return { ok: false, error: path.basename(target) + " is a symlink, and a linked project does not write through one" };
+  } catch {
+    /* the file does not exist yet: nothing to follow */
+  }
   const dir = path.dirname(target);
   await fs.mkdir(dir, { recursive: true });
   const temporary = path.join(dir, `.${path.basename(target)}.${process.pid}.${Date.now()}.tmp`);
@@ -77,4 +84,43 @@ async function writeAtomic(target, content) {
   return { ok: true };
 }
 
-module.exports = { readLinkedFolder, writeAtomic };
+/**
+ * Watch a folder and report that it changed, not what changed.
+ *
+ * The shell does not interpret the change: the app re-reads the folder and rebuilds its tree from what
+ * is actually there, which is the only way the canvas and the disk cannot disagree. Events are debounced
+ * because one save in an editor is several filesystem events, and a rebuild per event would be a
+ * rebuild per keystroke.
+ */
+function watchLinkedFolder(root, onChange) {
+  const chokidar = require("chokidar");
+  const watcher = chokidar.watch(root, {
+    ignoreInitial: true,
+    ignored: (candidate) => {
+      const name = path.basename(candidate);
+      return IGNORED.has(name) || name.startsWith(".") || name.endsWith(".bak") || name.endsWith(".tmp");
+    },
+    depth: LIMITS.maxDepth,
+    awaitWriteFinish: { stabilityThreshold: 120, pollInterval: 40 },
+  });
+  let timer = null;
+  const fire = (event, target) => {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = null;
+      onChange({ root, event, path: path.relative(root, target).split(path.sep).join("/") });
+    }, 220);
+  };
+  watcher.on("add", (target) => fire("add", target));
+  watcher.on("change", (target) => fire("change", target));
+  watcher.on("unlink", (target) => fire("unlink", target));
+  return {
+    close: () => {
+      if (timer) clearTimeout(timer);
+      timer = null;
+      return watcher.close();
+    },
+  };
+}
+
+module.exports = { readLinkedFolder, writeAtomic, watchLinkedFolder };

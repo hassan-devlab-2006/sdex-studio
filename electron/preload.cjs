@@ -30,6 +30,14 @@ contextBridge.exposeInMainWorld("forgeDesktop", {
     pick: () => ipcRenderer.invoke("forge:folder:pick"),
     read: (root) => ipcRenderer.invoke("forge:folder:read", root),
     write: (payload) => ipcRenderer.invoke("forge:folder:write", payload),
+    // A change made outside the app, reported as "something changed" and not as what it was.
+    watch: (root) => ipcRenderer.invoke("forge:folder:watch", root),
+    unwatch: () => ipcRenderer.invoke("forge:folder:unwatch"),
+    onChanged: (listener) => {
+      const handler = (_event, change) => listener(change);
+      ipcRenderer.on("forge:folder:changed", handler);
+      return () => ipcRenderer.removeListener("forge:folder:changed", handler);
+    },
   },
   store: {
     load: () => ipcRenderer.invoke("forge:store:load"),

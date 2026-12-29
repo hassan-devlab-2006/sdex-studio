@@ -563,15 +563,54 @@ ipcMain.handle("forge:folder:read", async (_event, root) => {
 
 ipcMain.handle("forge:folder:write", async (_event, payload) => {
   const folder = require("./linked-folder.cjs");
+  const nodePath = require("node:path");
   const root = payload && typeof payload.root === "string" ? payload.root : "";
   const file = payload && typeof payload.path === "string" ? payload.path : "";
   if (!root || !file) return { ok: false, error: "nothing to write" };
+  // The path must stay inside the folder that was linked: a relative path never climbs out of it.
+  const resolvedRoot = nodePath.resolve(root);
+  const target = nodePath.resolve(resolvedRoot, file);
+  if (target !== resolvedRoot && !target.startsWith(resolvedRoot + nodePath.sep)) {
+    return { ok: false, error: "that path is outside the linked folder" };
+  }
   try {
-    const result = await folder.writeAtomic(require("node:path").join(root, file), String(payload.content ?? ""));
+    const result = await folder.writeAtomic(target, String(payload.content ?? ""));
     return result.ok ? { ok: true } : { ok: false, error: result.error };
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : "the write failed" };
   }
+});
+
+/**
+ * Watch the linked folder and tell the renderer it changed. One watcher per window and folder; asking
+ * again replaces it, so a project switch cannot leave an old one reporting into a closed page.
+ */
+const folderWatchers = new Map();
+ipcMain.handle("forge:folder:watch", async (event, root) => {
+  const folder = require("./linked-folder.cjs");
+  if (typeof root !== "string" || !root) return { ok: false, error: "nothing to watch" };
+  for (const [key, watcher] of folderWatchers) {
+    await watcher.close().catch(() => {});
+    folderWatchers.delete(key);
+  }
+  try {
+    const sender = event.sender;
+    const watcher = folder.watchLinkedFolder(root, (change) => {
+      if (!sender.isDestroyed()) sender.send("forge:folder:changed", change);
+    });
+    folderWatchers.set(root, watcher);
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : "the folder could not be watched" };
+  }
+});
+
+ipcMain.handle("forge:folder:unwatch", async () => {
+  for (const [key, watcher] of folderWatchers) {
+    await watcher.close().catch(() => {});
+    folderWatchers.delete(key);
+  }
+  return { ok: true };
 });
 
 ipcMain.handle("forge:store:load", () => readStore());

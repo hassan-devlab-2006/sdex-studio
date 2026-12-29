@@ -1,6 +1,7 @@
 import type { ForgeProject } from "@/lib/ast/types";
 import { getExportFiles } from "./export-cache";
 import { isSafeProjectFilePath } from "./code-files";
+import { stripSdexIds } from "@/lib/linked/ids";
 export { isSafeProjectFilePath } from "./code-files";
 
 export const CODE_OVERRIDES_KEY = "sdex-studio.code-overrides.v1";
@@ -63,5 +64,10 @@ export function applyCodeOverrides(files: readonly ExportFile[], overrides: Reco
 
 export function getProjectExportFiles(project: ForgeProject, overrides?: Record<string, string>): ExportFile[] {
   const projectFiles = overrides ?? project.codeFiles ?? readCodeOverrides()[project.id] ?? {};
-  return applyCodeOverrides(getExportFiles(project), projectFiles);
+  // A person can paste their own source over a file, and that source can have come from the running app,
+  // so the ids are taken out again on the way past - the export is the last place they could leave.
+  return applyCodeOverrides(getExportFiles(project), projectFiles).map((file) => ({
+    ...file,
+    content: stripSdexIds(file.content),
+  }));
 }

@@ -8,7 +8,7 @@
     "build:asset-packs": "tsx scripts/build-asset-packs.mts",
     "start": "next start -H 127.0.0.1 -p 3100",
     "lint": "tsc --noEmit",
-    "test": "tsx scripts/test.mts && tsx scripts/turn-loop.test.mts && tsx scripts/asset-packs.test.mts && tsx scripts/code-to-canvas-structural.test.mts && node scripts/wait-for-server.test.cjs && tsx scripts/foundation-modules.test.mts && tsx scripts/foundation-extended.test.mts && tsx scripts/design-override-unicode.test.mts && tsx scripts/gemini-adapter.test.mts && tsx scripts/phase2-units.test.mts && tsx scripts/order-migration.test.mts && tsx scripts/undo-log.test.mts && tsx scripts/editor-undo.test.mts && tsx scripts/first-run.test.mts && tsx scripts/style-isolation.test.mts && tsx scripts/direct-stream.test.mts && tsx scripts/chat-turn.test.mts && tsx scripts/approval.test.mts && tsx scripts/tooling.test.mts && tsx scripts/linked-folder.test.mts && tsx scripts/linked-ids.test.mts",
+    "test": "tsx scripts/test.mts && tsx scripts/turn-loop.test.mts && tsx scripts/asset-packs.test.mts && tsx scripts/code-to-canvas-structural.test.mts && node scripts/wait-for-server.test.cjs && tsx scripts/foundation-modules.test.mts && tsx scripts/foundation-extended.test.mts && tsx scripts/design-override-unicode.test.mts && tsx scripts/gemini-adapter.test.mts && tsx scripts/phase2-units.test.mts && tsx scripts/order-migration.test.mts && tsx scripts/undo-log.test.mts && tsx scripts/editor-undo.test.mts && tsx scripts/first-run.test.mts && tsx scripts/style-isolation.test.mts && tsx scripts/direct-stream.test.mts && tsx scripts/chat-turn.test.mts && tsx scripts/approval.test.mts && tsx scripts/tooling.test.mts && tsx scripts/linked-folder.test.mts && tsx scripts/linked-ids.test.mts && tsx scripts/export-ids.test.mts && tsx scripts/linked-bind.test.mts && tsx scripts/linked-click.test.mts && tsx scripts/linked-bridge.test.mts && tsx scripts/linked-watch.test.mts",
     "test:gemini": "tsx scripts/gemini-smoke.mts",
     "measure:direct": "tsx scripts/direct-vs-route.mts",
     "test:preview": "node scripts/preview-condition-test.mjs",
@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.38",
+    "@babel/parser": "^7.28.5",
     "@codemirror/lang-javascript": "6.2.5",
     "@fluentui/react-components": "^9.75.3",
     "@radix-ui/react-dialog": "^1.3.1",
@@ -37,10 +38,12 @@
     "@vercel/frameworks": "^3.35.1",
     "@vercel/sandbox": "^5.1.0",
     "ai": "^7.1.1",
+    "chokidar": "^4.0.3",
     "immer": "^11.2.14",
     "isomorphic-git": "^1.45.2",
     "jszip": "^3.10.1",
     "lucide-react": "1.87.0",
+    "magic-string": "^0.30.21",
     "motion": "15.0.1",
     "next": "^16.5.3",
     "parse5": "^8.1.1",
@@ -51,7 +54,8 @@
     "react-dom": "^19.2.0",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "write-file-atomic": "^8.0.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
@@ -64,12 +68,12 @@
     "axe-core": "^4.14.1",
     "electron": "^45.6.1",
     "electron-builder": "27.0.0-alpha.16",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.5.3",
     "puppeteer-core": "^25.19.0",
     "tailwindcss": "^4.1.0",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.0",
-    "eslint": "^9.0.0",
-    "eslint-config-next": "^16.5.3"
+    "typescript": "^5.9.0"
   },
   "overrides": {
     "@vercel/cli-config": {

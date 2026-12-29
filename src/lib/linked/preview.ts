@@ -1,0 +1,62 @@
+/**
+ * What a linked project's preview runs.
+ *
+ * An unlinked project runs the files the editor generates from its tree, which is what the export
+ * dialog shows. A linked one runs the folder: those are the files the person actually maintains, so
+ * that is what a click has to hit and what a change has to come back from. When the folder cannot be
+ * read - no shell, or a read that failed - the preview falls back to the generated export and says so,
+ * rather than showing a page that is silently not the person's app.
+ */
+
+import type { ForgeProject } from "@/lib/ast/types";
+import { getProjectExportFiles } from "@/lib/codegen/code-overrides";
+import { folderBridge, folderLabel } from "./bridge";
+import { instrumentSources } from "./client";
+
+export type PreviewSource = { path: string; content: string };
+
+export type PreviewSources = {
+  files: PreviewSource[];
+  /** True when these are the folder's own files rather than the generated export. */
+  fromFolder: boolean;
+  /** Said out loud in the preview header when the folder could not be used. */
+  note?: string;
+};
+
+export function generatedSources(project: ForgeProject): PreviewSource[] {
+  return getProjectExportFiles(project).map(({ path, content }) => ({ path, content }));
+}
+
+export async function previewSourcesFor(project: ForgeProject): Promise<PreviewSources> {
+  const root = project.folderPath;
+  if (!root) return { files: generatedSources(project), fromFolder: false };
+
+  const bridge = folderBridge();
+  if (!bridge) {
+    return {
+      files: generatedSources(project),
+      fromFolder: false,
+      note: `Linking a folder needs the desktop app, so this preview is running the generated export instead of ${folderLabel(root)}.`,
+    };
+  }
+
+  const read = await bridge.read(root).catch((error: unknown) => ({
+    ok: false as const,
+    error: error instanceof Error ? error.message : "the folder could not be read",
+  }));
+  if (!read.ok || !Array.isArray(read.files) || !read.files.length) {
+    return {
+      files: generatedSources(project),
+      fromFolder: false,
+      note: `${folderLabel(root)} could not be read (${read.error ?? "it is empty"}), so this preview is running the generated export.`,
+    };
+  }
+
+  // The page has to carry the ids, so the copy that runs is the instrumented one. This is the only
+  // place the ids exist: the folder keeps its own bytes, and nothing that leaves the app has them.
+  const marked = await instrumentSources(read.files);
+  if (!marked.ok) {
+    return { files: generatedSources(project), fromFolder: false, note: `${folderLabel(root)} could not be prepared for editing (${marked.message}), so this preview is running the generated export.` };
+  }
+  return { files: marked.files, fromFolder: true };
+}

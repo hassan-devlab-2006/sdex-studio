@@ -97,6 +97,12 @@ import { useAgentGhost } from "@/lib/agent/useAgentGhost";
 import { CrewBar } from "./AgentCrew";
 import { AgentSync } from "./ApiConnect";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
+import { applyLinkedEdit, bindFolder } from "@/lib/linked/client";
+import { resolveClick } from "@/lib/linked/click";
+import type { NodeClickResult } from "./ProjectRuntimePreview";
+import { folderBridge, folderLabel, type FolderChangeEvent } from "@/lib/linked/bridge";
+import { decideFolderChange } from "@/lib/linked/watch";
+import type { IdMap } from "@/lib/linked/ids";
 import { dragStore } from "@/lib/editor/dragStore";
 import { editStore } from "@/lib/editor/editStore";
 
@@ -270,6 +276,13 @@ export default function Editor() {
   const [versionsOpen, setVersionsOpen] = useState(false);
   const [versions, setVersions] = useState<ForgeVersion[]>([]);
   const [previewOpen, setPreviewOpen] = useState(false);
+  // The id of every element in each linked folder, by project. Derived from the files, never stored in
+  // them, so a click resolves to a file and a node without the person's repository carrying our ids.
+  const linkedIds = useRef(new Map<string, IdMap>());
+  const [linkingFolder, setLinkingFolder] = useState(false);
+  // True while a write to a linked folder is in flight, so an outside change cannot race it.
+  const linkedWriteInFlight = useRef(false);
+  const [linkError, setLinkError] = useState<string | null>(null);
   const [previewTab, setPreviewTab] = useState<"design" | "source">("design");
   const runtimePreviewStop = useRef<(() => void) | null>(null);
   const closePreview = useCallback(() => {
@@ -699,6 +712,167 @@ export default function Editor() {
       setToastAction(null);
       toastTimer.current = null;
     }, action ? 6000 : 2600);
+  }
+
+  /**
+   * Follow the folder when something outside the app changes it.
+   *
+   * The canvas is rebuilt from the files that are actually there, never patched by a guess at what the
+   * change meant. If a change lands while a write of ours is in flight, the reload is held: the file on
+   * disk is the newer one and the writer has already kept the previous version beside it, so both are
+   * safe and the person is told rather than being shown a quiet choice between them.
+   */
+  useEffect(() => {
+    const root = activeProject?.folderPath;
+    const bridge = folderBridge();
+    if (!root || !bridge?.watch || !bridge.onChanged) return;
+    let stopped = false;
+    const unsubscribe = bridge.onChanged((change: FolderChangeEvent) => {
+      if (stopped) return;
+      const project = liveProjects.current.find((entry) => entry.id === activeProjectId);
+      const decision = decideFolderChange({
+        root: change.root,
+        boundRoot: project?.folderPath ?? null,
+        writing: linkedWriteInFlight.current,
+        fromApp: false,
+      });
+      if (decision.action === "ignore") return;
+      if (decision.action === "hold") {
+        flash(decision.message);
+        return;
+      }
+      void (async () => {
+        const current = liveProjects.current.find((entry) => entry.id === activeProjectId);
+        if (!current?.folderPath) return;
+        const read = await bridge.read(current.folderPath);
+        if (!read.ok || !read.files?.length) return;
+        const rebound = await bindFolder(current.id, current.folderPath, read.files);
+        if (!rebound.ok) {
+          flash(`${folderLabel(current.folderPath)} could not be read after it changed: ${rebound.message}`);
+          return;
+        }
+        linkedIds.current.set(current.id, rebound.ids);
+        commit(liveProjects.current.map((entry) => (entry.id === current.id ? { ...current, ast: rebound.project.ast } : entry)));
+        flash(`${folderLabel(current.folderPath)} changed outside the app · the canvas was re-read from the files`);
+      })();
+    });
+    void bridge.watch(root);
+    return () => {
+      stopped = true;
+      unsubscribe();
+      void bridge.unwatch?.();
+    };
+  }, [activeProject?.folderPath, activeProjectId]);
+
+  /**
+   * A click in the running preview: which file and node did it land on?
+   *
+   * The answer comes from the id map built when the folder was read, so it names one element in one
+   * file - never a nearest match. When there is no answer, the reason goes back to the preview and
+   * nothing is written.
+   */
+  const resolvePreviewClick = useCallback((id: string | null): NodeClickResult => {
+    const project = liveProjects.current.find((entry) => entry.id === activeProjectId);
+    const result = resolveClick(project ? linkedIds.current.get(project.id) : undefined, id);
+    if (!result.ok) return { ok: false, message: result.message };
+    return { ok: true, file: result.ref.file, nodePath: result.ref.nodePath };
+  }, [activeProjectId]);
+
+  /**
+   * Write one text edit back to the file the click pointed at.
+   *
+   * The file is read through the shell, the app says what its new text is, and the shell writes it
+   * atomically - so the disk only ever changes by a whole file, and only for the file the edit touched.
+   * A refusal from the transform is shown as it came: a swallowed failure would leave the canvas
+   * showing a change the file does not have.
+   */
+  const writeLinkedEdit = useCallback(async (id: string, text: string): Promise<{ ok: boolean; message?: string }> => {
+    const project = liveProjects.current.find((entry) => entry.id === activeProjectId);
+    if (!project?.folderPath) return { ok: false, message: "This project is not linked to a folder, so there is no file to write." };
+    const ids = linkedIds.current.get(project.id);
+    if (!ids) return { ok: false, message: "Re-read the folder first: this project has no ids yet." };
+    const bridge = folderBridge();
+    if (!bridge) return { ok: false, message: "Writing to a folder needs the desktop app." };
+    const ref = ids.get(id);
+    if (!ref) return { ok: false, message: "That element is not in the linked folder any more. Re-read the folder and try again." };
+
+    const read = await bridge.read(project.folderPath);
+    if (!read.ok || !read.files?.length) return { ok: false, message: read.error ?? "The folder could not be read." };
+    const current = read.files.find((file) => file.path === ref.file);
+    if (!current) return { ok: false, message: `${ref.file} is not in the folder any more.` };
+
+    linkedWriteInFlight.current = true;
+    const applied = await applyLinkedEdit(ref.file, id, ref.nodePath, { kind: "text", text }, current.text);
+    if (!applied.ok) {
+      linkedWriteInFlight.current = false;
+      return { ok: false, message: applied.message };
+    }
+    if (!applied.changed) {
+      flash(`No change: ${ref.file} already says that`);
+      return { ok: true };
+    }
+    const written = await bridge.write({ root: project.folderPath, path: ref.file, content: applied.source });
+    if (!written.ok) {
+      linkedWriteInFlight.current = false;
+      return { ok: false, message: written.error ?? `${ref.file} could not be written.` };
+    }
+
+    // Read the folder again so the canvas, the ids and the file on disk are the same thing.
+    const after = await bridge.read(project.folderPath);
+    if (after.ok && after.files?.length) {
+      const rebound = await bindFolder(project.id, project.folderPath, after.files);
+      if (rebound.ok) {
+        linkedIds.current.set(project.id, rebound.ids);
+        const updated = { ...project, ast: rebound.project.ast, folderPath: rebound.project.folderPath };
+        commit(liveProjects.current.map((entry) => (entry.id === project.id ? updated : entry)));
+      }
+    }
+    linkedWriteInFlight.current = false;
+    flash(`Wrote ${ref.file}`);
+    return { ok: true };
+  }, [activeProjectId]);
+
+  /**
+   * Link this project to a folder on the person's computer.
+   *
+   * The shell picks the folder and hands over its sources; nothing here touches a filesystem handle.
+   * Binding is a read: the folder's files become the canvas, and the ids that let a click find a node
+   * are derived from those files in memory. Nothing is written to the folder until the person edits
+   * something, and then only the file that edit touched.
+   */
+  async function linkFolder() {
+    const bridge = folderBridge();
+    if (!bridge) {
+      setLinkError("Linking a folder needs the desktop app.");
+      return;
+    }
+    setLinkingFolder(true);
+    setLinkError(null);
+    try {
+      const picked = await bridge.pick();
+      // A closed picker is not a failure: the person changed their mind and nothing should be said.
+      if (!picked.ok || !picked.path) return;
+      const read = await bridge.read(picked.path);
+      if (!read.ok || !read.files?.length) {
+        setLinkError(read.error ?? "That folder has no readable code or styles in it.");
+        return;
+      }
+      const project = liveProjects.current.find((entry) => entry.id === activeProjectId);
+      if (!project) return;
+      const result = await bindFolder(project.id, picked.path, read.files);
+      if (!result.ok) {
+        setLinkError(result.message);
+        return;
+      }
+      linkedIds.current.set(project.id, result.ids);
+      const bound = { ...project, ast: result.project.ast, folderPath: result.project.folderPath };
+      commit(liveProjects.current.map((entry) => (entry.id === project.id ? bound : entry)));
+      flash(`Linked to ${folderLabel(picked.path)} · ${result.ids.size} element${result.ids.size === 1 ? "" : "s"} can be clicked back to their source`);
+    } catch (error) {
+      setLinkError(error instanceof Error ? error.message : "That folder could not be linked.");
+    } finally {
+      setLinkingFolder(false);
+    }
   }
 
   function commit(next: ForgeProject[]) {
@@ -2368,6 +2542,10 @@ export default function Editor() {
         savedWhere={savedWhere}
         autosave={autosave}
         onToggleAutosave={toggleAutosave}
+        folderName={folderLabel(activeProject.folderPath)}
+        onLinkFolder={linkFolder}
+        linkingFolder={linkingFolder}
+        linkError={linkError}
         onVersions={() => {
           const next = !versionsOpen;
           closePanels();
@@ -2431,7 +2609,7 @@ export default function Editor() {
           <div className="flex min-h-0 flex-1 overflow-auto">
             {previewTab === "design" && <div className="flex min-h-0 flex-1"><PreviewFrame node={activeProject.ast} handlers={noopHandlers} interactive /></div>}
             <div className={previewTab === "source" ? "flex min-h-0 flex-1" : "hidden"}>
-              <ProjectRuntimePreview project={activeProject} stopRef={runtimePreviewStop} />
+              <ProjectRuntimePreview project={activeProject} stopRef={runtimePreviewStop} onNodeClick={resolvePreviewClick} onNodeEdit={writeLinkedEdit} />
             </div>
           </div>
       </div>

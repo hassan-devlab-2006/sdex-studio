@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ExternalLink, LoaderCircle, Play, RotateCcw, Square } from "lucide-react";
 import type { ForgeProject } from "@/lib/ast/types";
-import { getProjectExportFiles } from "@/lib/codegen/code-overrides";
+import { previewSourcesFor } from "@/lib/linked/preview";
+import { isSdexClick } from "@/lib/linked/click";
+
+export type NodeClickResult = { ok: true; file: string; nodePath: string } | { ok: false; message: string };
 
 type PreviewResponse = { url?: string; runtime?: "local" | "isolated"; stopped?: boolean; error?: string; logs?: string };
 
@@ -17,7 +20,19 @@ function storeKey(projectId: string): string {
   return `sdex-studio.project-preview.${projectId}`;
 }
 
-export function ProjectRuntimePreview({ project, stopRef }: { project: ForgeProject; stopRef?: { current: (() => void) | null } }) {
+export function ProjectRuntimePreview({
+  project,
+  stopRef,
+  onNodeClick,
+  onNodeEdit,
+}: {
+  project: ForgeProject;
+  stopRef?: { current: (() => void) | null };
+  /** A click inside the running page, already checked to come from this preview's own origin. */
+  onNodeClick?: (id: string | null) => NodeClickResult;
+  /** Write one text edit to the node the click pointed at. */
+  onNodeEdit?: (id: string, text: string) => Promise<{ ok: boolean; message?: string }>;
+}) {
   const [previewId, setPreviewId] = useState("");
   const [url, setUrl] = useState<string | null>(null);
   const [runtime, setRuntime] = useState<"local" | "isolated" | null>(null);
@@ -26,6 +41,12 @@ export function ProjectRuntimePreview({ project, stopRef }: { project: ForgeProj
   const [frameKey, setFrameKey] = useState(0);
   const [error, setError] = useState("");
   const [logs, setLogs] = useState("");
+  const [note, setNote] = useState("");
+  const [clickNotice, setClickNotice] = useState("");
+  const [editTarget, setEditTarget] = useState<{ id: string; file: string; nodePath: string } | null>(null);
+  const [editText, setEditText] = useState("");
+  const [editBusy, setEditBusy] = useState(false);
+  const [editError, setEditError] = useState("");
   const projectIdRef = useRef(project.id);
   const previewIdRef = useRef("");
   const stopRequestedRef = useRef(false);
@@ -42,11 +63,13 @@ export function ProjectRuntimePreview({ project, stopRef }: { project: ForgeProj
 
   useEffect(() => { previewIdRef.current = previewId; }, [previewId]);
 
-  async function callApi(action: "start" | "stop", id: string, files?: { path: string; content: string }[]): Promise<PreviewResponse> {
+  async function callApi(action: "start" | "stop", id: string, files?: { path: string; content: string }[], linkBridge = false): Promise<PreviewResponse> {
     const response = await fetch(`/api/v1/project-previews/${id}`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(action === "start" ? { action, files } : { action }),
+      // linkBridge asks the preview proxy to let a click name the element it landed on; only a project
+      // whose files carry ids can answer that, so only a linked folder asks for it.
+      body: JSON.stringify(action === "start" ? { action, files, linkBridge } : { action }),
     });
     const data = await response.json().catch(() => ({})) as PreviewResponse;
     if (!response.ok) throw Object.assign(new Error(data.error || `Preview request failed (${response.status}).`), { logs: data.logs ?? "" });
@@ -74,16 +97,70 @@ export function ProjectRuntimePreview({ project, stopRef }: { project: ForgeProj
     projectIdRef.current = project.id;
   }, [project.id, stopForClose]);
 
+  /**
+   * Clicks from the running page.
+   *
+   * The preview is another origin, so a message is all that can cross - and anything can send one. It
+   * has to come from this preview's own origin and have the shape of a click; everything else is
+   * ignored without a word. A click that resolves opens the edit bar; one that does not says why, in
+   * the preview, and writes nothing.
+   */
+  useEffect(() => {
+    if (!url || !onNodeClick) return;
+    let origin: string;
+    try {
+      origin = new URL(url).origin;
+    } catch {
+      return;
+    }
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== origin) return;
+      if (!isSdexClick(event.data)) return;
+      const result = onNodeClick(event.data.id);
+      if (!result.ok) {
+        setEditTarget(null);
+        setClickNotice(result.message);
+        return;
+      }
+      setClickNotice("");
+      setEditError("");
+      setEditText("");
+      setEditTarget({ id: event.data.id ?? "", file: result.file, nodePath: result.nodePath });
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [url, onNodeClick]);
+
+  async function saveEdit() {
+    if (!editTarget || !onNodeEdit || editBusy) return;
+    setEditBusy(true);
+    setEditError("");
+    try {
+      const result = await onNodeEdit(editTarget.id, editText);
+      if (!result.ok) {
+        setEditError(result.message ?? "The edit could not be written.");
+        return;
+      }
+      setEditTarget(null);
+      setEditText("");
+    } finally {
+      setEditBusy(false);
+    }
+  }
+
   async function runProject() {
     if (!previewId || busy) return;
     setBusy("start");
     setError("");
     setLogs("");
+    setNote("");
     setLoaded(false);
     stopRequestedRef.current = false;
     try {
-      const files = getProjectExportFiles(project).map(({ path, content }) => ({ path, content }));
-      const result = await callApi("start", previewId, files);
+      // A linked project previews its folder, not the export: the files on disk are the app.
+      const sources = await previewSourcesFor(project);
+      setNote(sources.note ?? "");
+      const result = await callApi("start", previewId, sources.files, sources.fromFolder);
       if (stopRequestedRef.current || projectIdRef.current !== project.id) {
         await callApi("stop", previewId).catch(() => {});
         return;
@@ -129,6 +206,7 @@ export function ProjectRuntimePreview({ project, stopRef }: { project: ForgeProj
           <div className="text-[10.5px] text-[var(--c-neutral-36)]">
             {runtime === "local" ? "Running on this computer" : runtime === "isolated" ? "Running in a temporary isolated workspace" : "Uses the project files currently saved in Code"}
           </div>
+          {note && <div data-testid="runtime-preview-note" className="text-[10.5px] text-[#d0b979]">{note}</div>}
         </div>
         <button type="button" onClick={runProject} disabled={!previewId || busy !== null} data-testid="runtime-preview-run" className="flex h-8 items-center gap-1.5 rounded-[7px] bg-[var(--c-indigo-6)] px-3 text-[11px] font-semibold text-white hover:bg-[var(--c-indigo-8)] disabled:cursor-wait disabled:opacity-55">
           {busy === "start" ? <LoaderCircle size={13} className="animate-spin" /> : url ? <RotateCcw size={13} /> : <Play size={13} />}
@@ -164,6 +242,34 @@ export function ProjectRuntimePreview({ project, stopRef }: { project: ForgeProj
             referrerPolicy="no-referrer"
             onLoad={() => setLoaded(true)}
           />
+          {clickNotice && (
+            <div role="status" data-testid="preview-click-notice" className="absolute bottom-3 left-3 right-3 z-20 rounded-[8px] border border-[#3b3a44] bg-[#191820]/95 p-3 text-[11px] leading-5 text-[#c9c5d2]">{clickNotice}</div>
+          )}
+          {editTarget && (
+            <form
+              data-testid="preview-edit-bar"
+              onSubmit={(event) => { event.preventDefault(); void saveEdit(); }}
+              className="absolute bottom-3 left-3 right-3 z-20 rounded-[8px] border border-[#3b3a44] bg-[#191820]/95 p-3"
+            >
+              <div className="mb-2 flex items-center gap-2 text-[10.5px] text-[#8f8b99]">
+                <span className="truncate font-mono text-[#c9c5d2]">{editTarget.file}</span>
+                <span className="font-mono">{editTarget.nodePath}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <input
+                  autoFocus
+                  value={editText}
+                  onChange={(event) => setEditText(event.target.value)}
+                  placeholder="New text for this element"
+                  data-testid="preview-edit-input"
+                  className="h-8 min-w-0 flex-1 rounded-[6px] border border-[#3b3a44] bg-[#12111a] px-2 text-[12px] text-[#e8e3f1] outline-none focus:border-[var(--accent)]"
+                />
+                <button type="submit" disabled={editBusy || !editText.trim()} data-testid="preview-edit-save" className="h-8 rounded-[6px] bg-[var(--accent)] px-3 text-[11.5px] font-semibold text-white disabled:opacity-50">{editBusy ? "Writing..." : "Write to file"}</button>
+                <button type="button" onClick={() => { setEditTarget(null); setEditError(""); }} className="h-8 rounded-[6px] border border-[#3b3a44] px-3 text-[11.5px] text-[#a8a4b1]">Cancel</button>
+              </div>
+              {editError && <div role="alert" data-testid="preview-edit-error" className="mt-2 text-[11px] text-[var(--c-red-11)]">{editError}</div>}
+            </form>
+          )}
           {error && <div role="alert" className="absolute bottom-3 left-3 right-3 z-20 rounded-[8px] border border-[var(--c-red-3)] bg-[#28191c]/95 p-3 text-[11px] text-[var(--c-red-11)]">{error}</div>}
         </div>
       )}
