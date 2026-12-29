@@ -423,9 +423,12 @@ async function startHosted(id: string, prepared: PreparedPreview, req: Request, 
 }
 
 /**
- * `bridge` asks the local proxy to add the click bridge to the page it serves: a linked project's
- * preview has to be able to say which element a click landed on. It is only for a project whose files
- * carry ids, so an ordinary preview is served exactly as it was before.
+ * `bridge` asks the proxy to add the click bridge to the page it serves: a linked project's preview has
+ * to be able to say which element a click landed on. It is local only, and not because the hosted proxy
+ * could not carry the same script - it could. It is local only because a hosted preview has no access to
+ * the person's folder at all: the files it runs are the generated export, which carries no ids, so a
+ * click there could only ever report an id that maps to nothing. The editor says that in its chrome
+ * instead (see linkedPreviewState), rather than offering a click that cannot work.
  */
 export async function startProjectPreview(id: string, input: unknown, req: Request, options: { bridge?: boolean } = {}): Promise<{ url: string; runtime: "local" | "isolated" }> {
   if (!validId(id)) throw new ProjectPreviewError("Invalid preview session.", 400);

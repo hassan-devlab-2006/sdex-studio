@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ExternalLink, LoaderCircle, Play, RotateCcw, Square } from "lucide-react";
 import type { ForgeProject } from "@/lib/ast/types";
-import { previewSourcesFor } from "@/lib/linked/preview";
+import { linkedPreviewState, previewSourcesFor } from "@/lib/linked/preview";
+import { folderBridge } from "@/lib/linked/bridge";
 import { isSdexClick } from "@/lib/linked/click";
 
 export type NodeClickResult = { ok: true; file: string; nodePath: string } | { ok: false; message: string };
@@ -43,6 +44,8 @@ export function ProjectRuntimePreview({
   const [logs, setLogs] = useState("");
   const [note, setNote] = useState("");
   const [clickNotice, setClickNotice] = useState("");
+  // What this preview can do, decided before anything runs: a linked folder needs the shell that owns it.
+  const linkedState = useMemo(() => linkedPreviewState({ folderPath: project.folderPath, hasShell: Boolean(folderBridge()) }), [project.folderPath]);
   const [editTarget, setEditTarget] = useState<{ id: string; file: string; nodePath: string } | null>(null);
   const [editText, setEditText] = useState("");
   const [editBusy, setEditBusy] = useState(false);
@@ -206,6 +209,9 @@ export function ProjectRuntimePreview({
           <div className="text-[10.5px] text-[var(--c-neutral-36)]">
             {runtime === "local" ? "Running on this computer" : runtime === "isolated" ? "Running in a temporary isolated workspace" : "Uses the project files currently saved in Code"}
           </div>
+          {linkedState.line && (
+            <div data-testid="linked-preview-state" data-mode={linkedState.mode} className="mt-1 max-w-[560px] text-[10.5px] leading-4 text-[#d0b979]">{linkedState.line}</div>
+          )}
           {note && <div data-testid="runtime-preview-note" className="text-[10.5px] text-[#d0b979]">{note}</div>}
         </div>
         <button type="button" onClick={runProject} disabled={!previewId || busy !== null} data-testid="runtime-preview-run" className="flex h-8 items-center gap-1.5 rounded-[7px] bg-[var(--c-indigo-6)] px-3 text-[11px] font-semibold text-white hover:bg-[var(--c-indigo-8)] disabled:cursor-wait disabled:opacity-55">
