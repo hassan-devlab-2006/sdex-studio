@@ -37,8 +37,11 @@ export type TurnDeps = {
   stream(wire: WireMessage[], attemptSignal: AbortSignal, onEvent: (event: StreamEvent) => void): Promise<void>;
   /** Every stream event as it arrives: the pane and the run log follow it live. */
   onStreamEvent(event: StreamEvent): void;
-  /** Run one call against the live editor, with whatever the pane keeps about it. */
-  execute(call: TurnCall): ToolResult;
+  /**
+   * Run one call against the live editor, with whatever the pane keeps about it. It may wait: a call
+   * that needs the person's approval waits for the card, and the loop holds until it is answered.
+   */
+  execute(call: TurnCall): ToolResult | Promise<ToolResult>;
   /** The call's final state, for the card and the run log. Called exactly once per call. */
   onCallSettled(call: TurnCall, outcome: { ok: true; result: unknown } | { ok: false; error: string }): void;
   /** Seconds until the next attempt, or undefined once the wait is over. */
@@ -173,7 +176,7 @@ export async function runTurn(deps: TurnDeps): Promise<TurnOutcome> {
             answer = JSON.stringify({ error: DUPLICATE });
           } else {
             made.add(key);
-            const outcome = deps.execute(call);
+            const outcome = await deps.execute(call);
             if (outcome.ok) deps.onCallSettled(call, { ok: true, result: outcome.result });
             else {
               toolFailures++;

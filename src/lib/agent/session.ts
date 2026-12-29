@@ -13,6 +13,8 @@ import { RunLog } from "@/lib/agent/dispatcher";
 import { runTurn, type TurnOutcome } from "@/lib/agent/turn";
 import { REPORT_TOOL, type AgentNote } from "@/lib/agent/reports";
 import { WRITE_TOOLS, runWrite } from "@/lib/agent/writeTools";
+import { requestApproval, toolTier } from "@/lib/agent/approval";
+import { createPermissionPolicyState, evaluateToolPermission } from "@/lib/agent/permissionPolicy";
 import {
   NO_PROVIDER_LINE,
   type ChatTurn,
@@ -159,7 +161,7 @@ export async function runChatTurn(deps: ChatTurnDeps): Promise<void> {
           deps.lastEventRef.current = Date.now();
         },
         onRetryWait: (seconds) => deps.patchTurn(reply.id, (t) => ({ ...t, retryIn: seconds, ...(seconds ? { error: undefined } : {}) })),
-        execute: (call) => {
+        execute: async (call) => {
           const args = (call.input ?? {}) as Record<string, unknown>;
           if (call.name === "report_problem") {
             // The agent's complaint about the editor is shown in the conversation and kept on the
@@ -179,6 +181,15 @@ export async function runChatTurn(deps: ChatTurnDeps): Promise<void> {
           // never inside the stream callback.
           const ctx = { ...deps.contextRef.current(), runProjectId: deps.run.current.projectId, plan: deps.run.current.plan };
           const isWrite = WRITE_TOOLS.some((t) => t.name === call.name);
+          // A delete is the one thing the agent cannot take back by itself, so it asks first. The card
+          // is drawn by the editor shell; this waits for the answer, and a refusal is an answer.
+          if (isWrite && toolTier(call.name) === "destructive") {
+            const decision = evaluateToolPermission(createPermissionPolicyState(), call.name, "destructive");
+            const approved = await requestApproval({ toolName: call.name, decision, summary: `${call.name} removes blocks from this page.` });
+            if (!approved) {
+              return { ok: false as const, error: "The person declined this change.", revision: deps.toolContext().revision };
+            }
+          }
           const done = isWrite ? runWrite(call.name, args, ctx) : runRead(call.name, args, ctx);
           if (done.ok) {
             const r = (done.result ?? {}) as Record<string, unknown>;

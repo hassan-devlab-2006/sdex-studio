@@ -88,6 +88,8 @@ import { emptyLog, record, redo as redoLog, undo as undoLog, type UndoLog } from
 import { demoSeeded, markDemoSeeded, seedDemoProjects } from "@/lib/editor/firstRun";
 import { stampImported } from "@/lib/editor/styleIsolation";
 import { composedTarget, findNodeElement } from "@/lib/editor/domLookup";
+import { settleApproval, subscribeApproval, type ApprovalRequest } from "@/lib/agent/approval";
+import { PermissionPromptCard } from "./PermissionPromptCard";
 import { countRender, perfOn } from "@/lib/editor/renderCount";
 import { PerfOverlay } from "./PerfOverlay";
 import { GHOST_STEP_EVENT, type GhostStep } from "@/lib/agent/ghostCursorState";
@@ -419,6 +421,12 @@ export default function Editor() {
   // One line, off unless ?perf=1: it is the only way to know what a keystroke costs in this app.
   countRender("Editor");
   const agentCursor = useAgentGhost();
+  /**
+   * The approval card. A destructive agent write asks here, in the editor, where the change would land -
+   * not in the chat pane, which is a column over and easy to miss while looking at the page.
+   */
+  const [approval, setApproval] = useState<ApprovalRequest | null>(null);
+  useEffect(() => subscribeApproval(setApproval), []);
   const [ghostAt, setGhostAt] = useState<{ x: number; y: number } | null>(null);
   const emitGhostStep = agentCursor.emitStep;
   useEffect(() => {
@@ -1970,6 +1978,19 @@ export default function Editor() {
         onSettings={() => { closePanels(); setSettingsOpen(true); }} />}
       <NoticeGate onGuide={() => setGuideOpen(true)} />
       {guideOpen && <GuidePanel onClose={() => setGuideOpen(false)} />}
+      {approval && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[90] flex justify-center px-4">
+          <div className="pointer-events-auto">
+            <PermissionPromptCard
+              toolName={approval.toolName}
+              decision={approval.decision}
+              summary={approval.summary}
+              onAllowOnce={() => settleApproval(approval.id, true)}
+              onDeny={() => settleApproval(approval.id, false)}
+            />
+          </div>
+        </div>
+      )}
       {!mobile && !home && (
         <GhostHandTour
           completedByAction={toured}
