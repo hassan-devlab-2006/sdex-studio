@@ -4,12 +4,28 @@
 
 **Design it on a canvas. Hand it to an agent. Leave with the code.**
 
-A desktop studio where the page you draw, the page an agent edits, and the React project on your disk
-are the same thing.
+A desktop studio for building websites: the pages you draw, the pages an agent edits, and the React
+project on your disk are the same thing.
 
 </div>
 
 ---
+
+## It builds websites, not pictures
+
+This is a website builder. What you make here is a site - several pages, navigation between them, real
+sections and components - and it leaves as a project you can run, deploy and keep working on.
+
+A canvas is how you make it, not what you get. Nothing in the studio stops at a mockup:
+
+- **Pages are real.** A project holds as many pages as the site needs. Create them, name them, plan a set
+  of them, and move between them on the canvas.
+- **What you see is what runs.** The preview runs your project's own code, so the page you approve is the
+  page the browser gets.
+- **What you export is a website.** A runnable Next.js project, or React, TypeScript and Tailwind files to
+  drop into one you already have. Ordinary files, no runtime of ours in them.
+- **It works on sites that already exist**, not only new ones: import a folder or a repository, or bind
+  one in place and edit it visually without forking it.
 
 ## The idea
 
@@ -42,6 +58,8 @@ has to be reconciled.
 
 ## Design on a canvas
 
+- **A site, page by page.** The canvas holds the pages of the site you are building; switch between them,
+  add one, and see the whole thing as the site it is.
 - **Direct manipulation.** Click to select, drag to move, resize from the handles, reorder with
   Alt+Up/Down. Shift-click or marquee to select many blocks at once.
 - **A layer tree that matches the page.** Pages, sections and elements, nested the way they sit on
