@@ -34,7 +34,10 @@ sdex-studio/
 ├── electron/                main.cjs, preload.cjs, linked-folder.cjs   (5 files)
 ├── scripts/                 every test suite and the build scripts     (531 files)
 ├── docs/                    linked-folder.md, architecture.md
-├── public/, brands/, vendor/
+├── public/                  what the app serves: the agent's runtime script, brand fonts,
+│                            brand images, brand logos
+├── brands/                  brand media used by the factory
+├── vendor/                  third-party pieces kept in the repo (dyad-pro)
 └── package.json
 ```
 
