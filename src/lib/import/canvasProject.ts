@@ -6,6 +6,7 @@ import { DEFAULT_THEME } from "@/lib/ast/theme";
 import { uid, type ForgeNode } from "@/lib/ast/types";
 import { ELEMENTS } from "@/lib/ast/registry";
 import { sanitizeNode } from "@/lib/ast/validate";
+import { noDrawablePageMessage } from "@/lib/import/refusal";
 
 type SourceFile = { path: string; text: string };
 type HtmlNode = {
@@ -603,13 +604,13 @@ export function convertImportedProject(name: string, files: SourceFile[], option
     });
   } else {
     const jsx = findEntryJsx(entry.text, entry.path);
-    if (!jsx) return { ok: false, message: `Could not find static JSX in ${entry.path}. The file may build its page dynamically.` };
+    if (!jsx) return { ok: false, message: noDrawablePageMessage(entry.path) };
     children = convertJsx(jsx, context, 1);
   }
-  if (!children.length) return { ok: false, message: "The entry file did not contain static page content that can be turned into editable blocks." };
+  if (!children.length) return { ok: false, message: noDrawablePageMessage(entry.path) };
   if (context.nodes >= MAX_NODES) warnings.add(`The canvas import was capped at ${MAX_NODES} blocks to keep the editor responsive.`);
   if (children.length > 200) children = children.slice(0, 200);
-  if (!context.nodes) return { ok: false, message: "No visible page elements could be converted." };
+  if (!context.nodes) return { ok: false, message: noDrawablePageMessage(entry.path) };
   const ast: ForgeNode = { id, type: "Page", name: name.slice(0, 80) || "Imported project", props: { view0: "Home" }, style: rootStyle, children };
   const cleaned = sanitizeNode(ast);
   if (!cleaned) return { ok: false, message: "The converted page could not be prepared for the editor." };
