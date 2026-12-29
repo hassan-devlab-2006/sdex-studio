@@ -35,6 +35,12 @@ export type ForgeProject = {
   id: string;
   name: string;
   ast: ForgeNode;
+  /**
+   * The real folder this project is linked to, when it is linked rather than imported. Design edits are
+   * written back to the files there and nothing about the source is copied into the app's storage, so
+   * this path is the only record of where the code lives.
+   */
+  folderPath?: string;
   theme?: ForgeTheme;
   /** Edited generated sources and Code-created files, stored with this project. */
   codeFiles?: Record<string, string>;
