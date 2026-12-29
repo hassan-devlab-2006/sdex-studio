@@ -227,6 +227,8 @@ npm test              # the unit suites in scripts/
 npm run lint:eslint   # ESLint
 ```
 
+npm is the package manager: `package-lock.json` is the only lockfile, and CI installs with `npm ci`.
+
 Pull requests run the type check and the unit suites. Every feature ships with the checks that prove it,
 including the ones only a real file on disk can prove.
 
