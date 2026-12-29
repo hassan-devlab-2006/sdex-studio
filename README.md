@@ -18,6 +18,12 @@ right](docs/screenshots/editor.png)
 
 ---
 
+**Contents:** [It builds websites](#it-builds-websites-not-pictures) ·
+[The idea](#the-idea) · [Design on a canvas](#design-on-a-canvas) ·
+[Edit with an agent](#edit-with-an-agent) · [Design and code](#move-between-design-and-code) ·
+[Linked folder](#link-a-project-to-a-folder-of-real-files) · [Run the real thing](#run-the-real-thing) ·
+[What it saves you](#what-it-saves-you) · [On Windows](#on-windows) · [Get started](#get-started)
+
 ## It builds websites, not pictures
 
 This is a website builder. What you make here is a site - several pages, navigation between them, real
