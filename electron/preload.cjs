@@ -25,6 +25,12 @@ contextBridge.exposeInMainWorld("forgeDesktop", {
       return () => ipcRenderer.removeListener("forge:agent:stream", listener);
     },
   },
+  // A linked folder: pick one, read its sources, write one file back. No filesystem handle crosses.
+  folder: {
+    pick: () => ipcRenderer.invoke("forge:folder:pick"),
+    read: (root) => ipcRenderer.invoke("forge:folder:read", root),
+    write: (payload) => ipcRenderer.invoke("forge:folder:write", payload),
+  },
   store: {
     load: () => ipcRenderer.invoke("forge:store:load"),
     save: (payload) => ipcRenderer.invoke("forge:store:save", payload),

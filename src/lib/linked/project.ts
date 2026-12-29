@@ -10,9 +10,20 @@ import { convertImportedProject } from "@/lib/import/canvasProject";
 import { getExportFiles } from "@/lib/codegen/export-cache";
 import type { ForgeProject } from "@/lib/ast/types";
 import { readLinkedFolder, writeChangedFiles, type LinkedSource, type WriteOutcome } from "./folder";
+import { instrumentFile, mergeIds } from "./instrument";
+import { applyNodeEdit, type NodeEdit } from "./transform";
+import { writeAtomic } from "./atomic";
+import type { IdMap } from "./ids";
 
 export type BindResult =
-  | { ok: true; project: ForgeProject; sources: LinkedSource[]; skipped: { path: string; reason: string }[] }
+  | {
+      ok: true;
+      project: ForgeProject;
+      sources: LinkedSource[];
+      skipped: { path: string; reason: string }[];
+      /** Every element of the folder, by the id its DOM carries. */
+      ids: IdMap;
+    }
   | { ok: false; message: string };
 
 /**
@@ -29,11 +40,37 @@ export async function bindFolderToProject(root: string, options: { id: string; n
     { session: "linked", dir: root, availableFiles: files.map((file) => file.path) },
   );
   if (!converted.ok) return { ok: false, message: converted.message };
+
+  /**
+   * Every element gets an id, and the id is written into the file so the rendered DOM carries it: that
+   * is what turns a click on the canvas into a file and a node. The pass is recast, so the rest of each
+   * file - comments, quotes, indentation - comes back exactly as it was; a file whose ids are already
+   * right is left untouched on disk.
+   */
+  const ids: IdMap[] = [];
+  const written: LinkedSource[] = [];
+  for (const file of files) {
+    if (!/\.(tsx|jsx)$/i.test(file.path)) {
+      written.push(file);
+      continue;
+    }
+    const instrumented = await instrumentFile(file.path, file.text);
+    ids.push(instrumented.ids);
+    if (instrumented.source !== file.text) {
+      const outcome = await writeAtomic(`${root}/${file.path}`, instrumented.source);
+      if (!outcome.ok) return { ok: false, message: `Could not mark ${file.path}: ${outcome.error}` };
+      written.push({ path: file.path, text: instrumented.source });
+    } else {
+      written.push(file);
+    }
+  }
+
   return {
     ok: true,
     project: { id: options.id, name, ast: converted.ast, folderPath: root },
-    sources: files,
+    sources: written,
     skipped,
+    ids: mergeIds(ids),
   };
 }
 
@@ -51,6 +88,38 @@ export async function rereadLinkedProject(project: ForgeProject): Promise<BindRe
  * changed. A failure is reported, not thrown: the canvas keeps the change either way, and the caller
  * marks the project as having work that is not on disk yet.
  */
+/**
+ * One design edit, written to the node it came from.
+ *
+ * The id says which element, the file follows from the id map, and recast changes that one node and
+ * reprints the file with everything else untouched. This is the path a canvas edit takes when the
+ * project is linked; the export-and-diff path below stays for the files a linked folder does not own.
+ */
+export async function writeNodeEdit(
+  project: ForgeProject,
+  ids: IdMap,
+  id: string,
+  edit: NodeEdit,
+  readFile: (path: string) => Promise<string>,
+): Promise<{ ok: true; file: string; source: string; changed: boolean } | { ok: false; message: string }> {
+  if (!project.folderPath) return { ok: false, message: "This project is not linked to a folder." };
+  const ref = ids.get(id);
+  if (!ref) return { ok: false, message: "That element is not in the linked folder any more." };
+  const target = `${project.folderPath}/${ref.file}`;
+  let source: string;
+  try {
+    source = await readFile(target);
+  } catch (error) {
+    return { ok: false, message: error instanceof Error ? error.message : `${ref.file} could not be read` };
+  }
+  const result = await applyNodeEdit(source, id, edit);
+  if (!result.ok) return { ok: false, message: result.message };
+  if (!result.changed) return { ok: true, file: ref.file, source, changed: false };
+  const written = await writeAtomic(target, result.source);
+  if (!written.ok) return { ok: false, message: written.error };
+  return { ok: true, file: ref.file, source: result.source, changed: true };
+}
+
 export async function writeDesignToFolder(project: ForgeProject, onDisk: Map<string, string>): Promise<WriteOutcome> {
   if (!project.folderPath) return { written: [], backedUp: [], failed: [] };
   const generated = getExportFiles(project).map((file) => ({ path: file.path, content: file.content }));

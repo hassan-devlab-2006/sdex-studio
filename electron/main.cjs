@@ -542,6 +542,38 @@ ipcMain.handle("forge:agent:stream", async (event, payload) => {
   return { ok: true };
 });
 
+/**
+ * A linked folder: the shell reads and writes the files the project is bound to. The renderer never
+ * gets a filesystem handle - it asks for a folder, gets the sources, and asks for a file to be written.
+ */
+ipcMain.handle("forge:folder:pick", async () => {
+  const result = await dialog.showOpenDialog(win ?? undefined, { properties: ["openDirectory"] });
+  if (result.canceled || !result.filePaths[0]) return { ok: false };
+  return { ok: true, path: result.filePaths[0] };
+});
+
+ipcMain.handle("forge:folder:read", async (_event, root) => {
+  const folder = require("./linked-folder.cjs");
+  try {
+    return { ok: true, ...(await folder.readLinkedFolder(String(root))) };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : "the folder could not be read" };
+  }
+});
+
+ipcMain.handle("forge:folder:write", async (_event, payload) => {
+  const folder = require("./linked-folder.cjs");
+  const root = payload && typeof payload.root === "string" ? payload.root : "";
+  const file = payload && typeof payload.path === "string" ? payload.path : "";
+  if (!root || !file) return { ok: false, error: "nothing to write" };
+  try {
+    const result = await folder.writeAtomic(require("node:path").join(root, file), String(payload.content ?? ""));
+    return result.ok ? { ok: true } : { ok: false, error: result.error };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : "the write failed" };
+  }
+});
+
 ipcMain.handle("forge:store:load", () => readStore());
 ipcMain.handle("forge:store:save", async (_event, payload) => writeStore(payload ?? {}));
 ipcMain.handle("forge:store:clear", async () => {
