@@ -176,6 +176,20 @@ This is what makes the studio usable on a codebase you already care about.
 
 ---
 
+## On Windows
+
+The app ships for **Windows 10 and 11, 64-bit**. There is nothing else to install: the runtime is inside
+the package.
+
+- **Installer.** `SDEX Studio Setup <version>.exe` from the repository's releases page. Per-user by
+  default, so it needs no administrator, and it lets you choose the folder.
+- **Microsoft Store.** The same app as an MSIX package, for the machines where that is the way software
+  arrives.
+- **Uninstall** from Settings -> Apps, like any other Windows app. Your projects and keys stay where you
+  put them.
+- **Building the installer yourself:** `npm run electron:pack` on Windows, or let the Windows installer
+  workflow build it on a runner and attach the `.exe` to the release.
+
 ## Get started
 
 ```bash

@@ -1,0 +1,33 @@
+# One line ending per file type, so a Windows checkout and a Linux CI run see the same bytes.
+* text=auto eol=lf
+
+# Images, fonts and media are not text; never touch them.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.icns binary
+*.bmp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.mp4 binary
+*.webm binary
+*.mp3 binary
+*.wav binary
+*.glb binary
+*.zip binary
+*.exe binary
+*.msix binary
+
+# Windows scripts keep Windows line endings, or the shell that runs them trips over them.
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Patches are applied by git, which wants them exactly as they were written.
+*.patch text eol=lf
