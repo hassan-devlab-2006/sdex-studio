@@ -1,91 +1,153 @@
+<div align="center">
+
 # SDEX Studio
 
-**Build a web page by hand or with an agent, and leave with real code.**
+**Design it on a canvas. Hand it to an agent. Leave with the code.**
 
-SDEX Studio is a desktop design studio for people who ship. You draw on a real canvas, or you ask an
-agent in words, and either way the result is a React and TypeScript project you can run, read and own -
-not a picture of one.
+A desktop studio where the page you draw, the page an agent edits, and the React project on your disk
+are the same thing.
+
+</div>
 
 ---
 
-## One document, many views
+## The idea
 
-Everything in the studio is a view of the same document: the canvas, the layers tree, the properties
-inspector, the code panel and the exported files. A change made by a click, a keystroke, an agent or a
-file on disk is the same change, with one undo step and one history.
+Most design tools end at a picture, and most code editors have no picture at all. Between them sits a
+handoff: someone rebuilds the design by hand, the two drift apart, and every change after that is a
+translation.
 
-That is why the pieces stay in agreement. There is no "design version" and "code version" to reconcile.
+SDEX Studio closes that gap by removing the two sides. There is one document - a tree of pages, sections
+and elements - and everything else is a view of it: the canvas, the layers, the inspector, the code
+panel, the exported files, and the files in a folder you linked. A click, a keystroke, an agent's turn or
+a change in your own editor all produce the same kind of change, with one undo step and one history.
 
-## What you can do
+So the studio is useful at any point in the work: at the start when there is nothing, in the middle when
+there is a design nobody has built, and at the end when there is a real project you want to keep editing
+visually without giving up your code.
 
-### Design on a canvas
+## How it works
+
+```
+your click ─┐
+your keys  ─┼─▶ the document ─▶ the canvas, the layers, the inspector
+agent turn ─┤                 ─▶ the code panel, the export
+your file  ─┘                 ─▶ the file on disk, when the project is linked
+```
+
+One document. Every surface is a projection of it. That is the whole architecture, and it is why nothing
+has to be reconciled.
+
+---
+
+## Design on a canvas
 
 - **Direct manipulation.** Click to select, drag to move, resize from the handles, reorder with
   Alt+Up/Down. Shift-click or marquee to select many blocks at once.
-- **A real layer tree.** Pages, sections and elements, nested the way they are on screen. Rename,
-  duplicate, delete, hide.
-- **An inspector that matches the block.** Layout, spacing, typography, colour, borders, effects - the
-  properties the selected thing actually has, not a wall of everything.
-- **A parts library.** Thousands of ready-made sections, headings, cards, heroes, navigation, pricing
-  and footer blocks you can drop in and edit.
-- **Templates and brands.** Start from a finished page, or from a brand's own palette and type.
-- **Two sites on first run**, so the first gesture - dragging a section from one site into another -
-  is available immediately.
+- **A layer tree that matches the page.** Pages, sections and elements, nested the way they sit on
+  screen. Rename, duplicate, delete, reorder.
+- **An inspector for the thing you selected.** Layout, spacing, typography, colour, borders, effects -
+  the properties that block actually has, not a wall of everything.
+- **A parts library.** Thousands of ready-made sections, heroes, headings, cards, navigation, pricing and
+  footers, ready to drop in and edit as your own.
+- **Templates and brands.** Start from a finished page, or from a brand's palette and type.
+- **Two sites on the first run**, so the gesture the studio is built on - dragging a section from one
+  site into another - is available immediately.
+- **Style isolation.** A section dragged in from another project keeps its own stylesheet and does not
+  leak into the page it lands on.
+- **Design tokens.** Colour, type and spacing in three layers, so a change to a token moves everything
+  that reads it. Right-to-left layouts are handled by the same tokens.
 
-### Edit with an agent
+## Edit with an agent
 
-- **Your own model.** Gemini, Agnes, or any OpenAI-compatible endpoint, including Ollama and LM Studio
-  running on your own machine.
-- **The agent edits the document, not a screenshot.** It reads the tree with tools, writes through the
-  same commit path a button press uses, and every change it makes is one undo step.
-- **You can watch it work.** A ghost cursor lights the block it is touching, a step list shows what it
-  is doing, and an activity drawer keeps the whole run.
-- **Approval where it matters.** Anything that deletes asks first.
-- **Eyes on, with the cost beside it.** The agent can look at the rendered page; the price of that look
-  is written next to the switch rather than discovered on a bill.
-- **One tool registry** behind both the app and MCP, so what the agent can do here is what it can do
-  anywhere.
+Ask for a change in words. The agent works on the document, not on a screenshot of it.
 
-### Move between design and code
+**What the agent can do**
 
-- **Import what you already have.** A folder, a repository, or a template file you downloaded. The
-  project becomes blocks you can edit.
-- **Two directions, one document.** Change the design and the code follows; change the code and the
-  canvas follows. Where both have text, your text is kept over the generated text.
-- **Export real files.** React, TypeScript and Tailwind, or a runnable Next.js project, as a folder or
-  a zip.
-- **A code panel beside the canvas**, with the source for what you have selected.
+It reads before it writes: the page outline, a node's detail and children, a search across the tree, a
+workspace overview. Then it edits: text content, styles, layout, inserting and duplicating components,
+adding sections, moving elements, creating and renaming pages, planning a set of pages. Anything it
+deletes is asked about first.
 
-### Link a project to a folder of real files
+Its tools are the same ones exposed over MCP, so what the agent can do inside the studio is what it can
+do from anywhere else - one registry, one set of safety tiers.
 
-This is the part that makes the studio usable on a codebase you already care about.
+**What you see while it works**
 
-- **Bind a folder** and the canvas reads its own files. Nothing is copied, nothing is generated into it.
+- A **ghost cursor** that lights the block the agent is touching, so you can follow it with your eyes
+  instead of reading a log.
+- A **step list** fed by the same events, showing what it is doing in order.
+- An **activity drawer** with the whole run, kept after it ends.
+- Every change it makes is **one undo step**, exactly like a change you made by hand.
+
+**Your model, your key**
+
+- Gemini, Agnes, Anthropic, or any OpenAI-compatible endpoint - including Ollama and LM Studio running
+  on your own machine, and hosted routers.
+- The desktop app calls the provider directly, with the key in a header and never in a URL.
+- With no model connected, the chat says so in a sentence instead of failing.
+
+**Eyes, on by default**
+
+The agent can look at the rendered page: a compact structural read of the canvas, and a diff between two
+looks, so it can verify its own work instead of guessing. The cost of a look is written next to the
+switch that turns it on, so it is a choice you make with the price in front of you, not a line on a bill.
+
+## Move between design and code
+
+- **Import what you already have.** A folder, a repository, or a template file you downloaded. It becomes
+  blocks you can edit, with your own text kept over the generated text where both exist.
+- **Two directions, one document.** Change the design and the code follows. Change the code and the canvas
+  follows.
+- **Export real files.** React, TypeScript and Tailwind, or a runnable Next.js project, as a folder or a
+  zip. Every export path is the same one, so what you download is what the app previews.
+- **A code panel beside the canvas** with the source for the selection.
+
+## Link a project to a folder of real files
+
+This is what makes the studio usable on a codebase you already care about.
+
+- **Bind a folder.** The canvas reads its own files. Nothing is copied, and nothing is generated into it.
 - **Click an element, get its source.** Every element carries an id that resolves to one file and one
-  node, so a click on the canvas is a click on that exact line.
+  node, so a click on the canvas is a click on that exact line of that exact file.
 - **Edits are spliced, not regenerated.** A text or style change replaces that one span and leaves every
-  other byte of your file alone - your indentation, your quote style, your comments, your formatting.
+  other byte alone: your indentation, your quote style, your comments, your formatting.
 - **Writes are atomic**, with the previous version kept beside the file. Nothing is written through a
   symlink, and nothing is written outside the folder you linked.
-- **Undo is a write too.** Undo and redo put the earlier or later text back through the same path, and
-  if the file changed on disk since, the undo is refused rather than overwriting your newer work.
+- **Undo is a write too.** Undo and redo put the earlier or later text back through the same path. If the
+  file changed on disk since, the undo is refused rather than overwriting your newer work.
 - **The folder is watched.** Change a file in your own editor and the canvas re-reads it.
-- **Your repository stays clean.** The ids live in memory and in the preview, never in your git diff,
-  and every export path strips them.
+- **Your repository stays clean.** The ids live in memory and in the preview, never in your git diff, and
+  every export path strips them.
 
-### Run the real thing
+## Run the real thing
 
-- **A source preview** that runs your project's own code, separate from the design canvas, so you can
-  see the app as it actually behaves.
-- **Click to edit in the preview**: pick an element, change its text, write it back to the file.
+- **A source preview** that runs your project's own code, separate from the design canvas, so you see the
+  app as it actually behaves - logic, data, and all.
+- **Click to edit in the preview.** Pick an element, change its text, write it back to its file.
 - **A desktop shell** that owns the disk: a native folder picker, the file reads and writes, the folder
   watch, and a packaged installer.
 
-### Keep it yours
+## What it saves you
+
+- **The rebuild.** No one has to translate a design into a first draft of code, because the design is
+  already a document that exports code.
+- **The drift.** A change made visually and a change made in code are the same change, so there is no
+  second version to keep in sync.
+- **The waiting.** The agent edits the real document while you watch, so the first draft arrives without
+  a handoff in the middle.
+- **The risk.** Edits to your files are atomic, backed up, reversible, and confined to the folder you
+  linked.
+- **The lock-in.** What you export is React, TypeScript and Tailwind in ordinary files. Nothing here is
+  required to run them.
+
+## Keep it yours
 
 - **Local first.** The studio runs on your machine, against your files, with your key.
-- **Your key stays yours.** It is stored on the machine, sent in a header, and never placed in a URL.
-- **No account required** to design, edit or export.
+- **Your key stays yours.** Stored on the machine, sent in a header, never in a URL.
+- **No account needed** to design, edit or export.
+
+---
 
 ## Get started
 
@@ -94,7 +156,7 @@ npm install
 npm run dev            # http://127.0.0.1:3100
 ```
 
-The desktop shell, which is where folder linking and the source preview live:
+The desktop shell, where folder linking and the source preview live:
 
 ```bash
 npm run electron:dev
@@ -107,7 +169,7 @@ npm run electron:pack     # a Windows installer, via electron-builder
 | --- | --- |
 | Click, Shift-click, drag on empty canvas | Select one, many, or a marquee |
 | Drag, arrow keys | Move the selection |
-| Alt+Up / Alt+Down | Move the block in its parent |
+| Alt+Up / Alt+Down | Move the block within its parent |
 | Cmd/Ctrl+Z, Cmd/Ctrl+Shift+Z | Undo, redo |
 | Cmd/Ctrl+S | Save |
 | Delete | Delete the selection, with an ask |
@@ -121,18 +183,18 @@ npm run lint:eslint   # ESLint
 ```
 
 Pull requests run the type check and the unit suites. Every feature ships with the checks that prove it,
-including the ones that only a real file on disk can prove.
+including the ones only a real file on disk can prove.
 
-## How the code is arranged
+## The map
 
-`docs/architecture.md` is the map: the tree, the four flows (a design edit, someone else's code, an agent
-turn, a linked folder), where the state lives, and the rules the codebase keeps.
-
-`docs/linked-folder.md` is the deep dive on binding a project to real files.
+- `docs/architecture.md` - the tree, the four flows, where the state lives, and the rules the codebase
+  keeps.
+- `docs/linked-folder.md` - binding a project to real files: ids, splicing, atomic writes, watching,
+  undo.
 
 ## Built with
 
-Next.js, React, TypeScript and Tailwind, an Electron shell for the desktop, and a small set of focused
-libraries where a good one already exists: `@babel/parser` and `magic-string` for splicing edits into
-real files, `write-file-atomic` for writes that cannot leave a half file, `chokidar` for watching a
-folder.
+Next.js, React, TypeScript and Tailwind; an Electron shell for the desktop; and a small set of focused
+libraries wherever a good one already exists - `@babel/parser` and `magic-string` for splicing edits into
+real files, `write-file-atomic` for writes that cannot leave a half file behind, `chokidar` for watching
+a folder.
