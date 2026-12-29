@@ -3,6 +3,7 @@ import { readBodyLimited } from "@/lib/server/body";
 import { isSafeProjectFilePath } from "@/lib/codegen/code-files";
 import { bindFromSources } from "@/lib/linked/bind";
 import { applyNodeEdit, type NodeEdit } from "@/lib/linked/transform";
+import { parseFile } from "@/lib/linked/locate";
 import { instrumentFile, mergeIds } from "@/lib/linked/instrument";
 import type { IdMap } from "@/lib/linked/ids";
 
@@ -76,6 +77,7 @@ export async function POST(req: Request) {
 
   if (body?.action === "edit") return edit(body);
   if (body?.action === "instrument") return instrument(body);
+  if (body?.action === "restore") return restore(body);
 
   const root = typeof body?.root === "string" ? body.root.trim() : "";
   if (!root || root.length > 4096) return NextResponse.json({ ok: false, message: "The folder path is missing." }, { status: 400 });
@@ -126,6 +128,32 @@ async function instrument(body: Body) {
     }
   }
   return NextResponse.json({ ok: true, files, ids: [...mergeIds(parts).entries()] }, { headers: { "cache-control": "no-store" } });
+}
+
+/**
+ * A whole file put back as it was, which is what undo and redo of a linked edit are.
+ *
+ * It is not an AST edit - the text is already known exactly - but it still has to be checked before it
+ * reaches the disk: the path has to be one this project may write, the size has to be sane, and the
+ * text has to parse, so a restore can never leave somebody's file broken.
+ */
+async function restore(body: Body) {
+  const file = typeof body.file === "string" ? body.file : "";
+  const source = typeof body.source === "string" ? body.source : "";
+  if (!file || file.length > MAX_PATH_LENGTH || !isSafeProjectFilePath(file)) {
+    return NextResponse.json({ ok: false, message: "That file is not one this project can write to." }, { status: 422 });
+  }
+  if (!source || source.length > MAX_SOURCE_LENGTH) {
+    return NextResponse.json({ ok: false, message: "The text to restore is missing." }, { status: 422 });
+  }
+  if (/\.(tsx|jsx)$/i.test(file)) {
+    try {
+      await parseFile(source, file);
+    } catch (error) {
+      return NextResponse.json({ ok: false, message: `${file} would not parse after this change: ${error instanceof Error ? error.message : "syntax error"}` }, { status: 422 });
+    }
+  }
+  return NextResponse.json({ ok: true, file, source }, { headers: { "cache-control": "no-store" } });
 }
 
 /** One edit, applied to the copy of the file the shell read, returned for the shell to write. */

@@ -18,14 +18,33 @@
 
 import type { ForgeNode, ForgeProject } from "@/lib/ast/types";
 
-export type UndoEntry =
+/**
+ * The file a step changed, when the project is linked to a folder.
+ *
+ * Undoing a linked edit is not only a canvas operation: the text is in somebody's file. So the step
+ * carries what it needs to be undone properly - which file, what it said before, what it says now - and
+ * the editor writes the old text back through the same path the edit took. Without this, undo would
+ * move the canvas and leave the file alone, which is the one thing a linked project must never do.
+ */
+export type LinkedWrite = {
+  projectId: string;
+  /** Path relative to the linked folder. */
+  file: string;
+  /** The whole file as it was before the edit. */
+  before: string;
+  /** The whole file as the edit left it. */
+  after: string;
+};
+
+export type UndoEntry = (
   | {
       kind: "nodes";
       label: string;
       before: Record<string, Record<string, ForgeNode>>;
       after: Record<string, Record<string, ForgeNode>>;
     }
-  | { kind: "snapshot"; label: string; projects: ForgeProject[]; activeProjectId: string };
+  | { kind: "snapshot"; label: string; projects: ForgeProject[]; activeProjectId: string }
+) & { linked?: LinkedWrite };
 
 export type UndoLog = { past: UndoEntry[]; future: UndoEntry[] };
 
@@ -115,14 +134,14 @@ export function nodeDiff(
 }
 
 /** One edit, recorded: a node diff when the change is node-local, a snapshot when it is not. */
-export function record(log: UndoLog, label: string, before: ForgeProject[], after: ForgeProject[], activeProjectId: string): UndoLog {
+export function record(log: UndoLog, label: string, before: ForgeProject[], after: ForgeProject[], activeProjectId: string, linked?: LinkedWrite): UndoLog {
   const diff = nodeDiff(before, after);
   // An edit that changed nothing gets no step: a dead undo is worse than no undo, because it looks
   // like the shortcut did something.
   if (diff && !Object.keys(diff.before).length) return log;
   const entry: UndoEntry = diff
-    ? { kind: "nodes", label, before: diff.before, after: diff.after }
-    : { kind: "snapshot", label, projects: before, activeProjectId };
+    ? { kind: "nodes", label, before: diff.before, after: diff.after, ...(linked ? { linked } : {}) }
+    : { kind: "snapshot", label, projects: before, activeProjectId, ...(linked ? { linked } : {}) };
   return { past: [...log.past.slice(-(MAX_UNDO - 1)), entry], future: [] };
 }
 
@@ -140,7 +159,7 @@ function swap(projects: ForgeProject[], projectId: string, nodes: Record<string,
 }
 
 export type UndoResult =
-  | { projects: ForgeProject[]; log: UndoLog; label: string; activeProjectId?: string }
+  | { projects: ForgeProject[]; log: UndoLog; label: string; activeProjectId?: string; linked?: LinkedWrite }
   | { refused: string };
 
 /** Take one step back. The entry moves to the redo side, unchanged. */
@@ -150,8 +169,8 @@ export function undo(log: UndoLog, projects: ForgeProject[]): UndoResult {
   if (entry.kind === "snapshot") {
     // The snapshot is the state this step left behind, so the step that undoes it is the state we are
     // standing in: that is what redo has to put back.
-    const leaving: UndoEntry = { kind: "snapshot", label: entry.label, projects, activeProjectId: entry.activeProjectId };
-    return { projects: entry.projects, log: { past: log.past.slice(0, -1), future: [leaving, ...log.future] }, label: entry.label, activeProjectId: entry.activeProjectId };
+    const leaving: UndoEntry = { kind: "snapshot", label: entry.label, projects, activeProjectId: entry.activeProjectId, ...(entry.linked ? { linked: entry.linked } : {}) };
+    return { projects: entry.projects, log: { past: log.past.slice(0, -1), future: [leaving, ...log.future] }, label: entry.label, activeProjectId: entry.activeProjectId, ...(entry.linked ? { linked: entry.linked } : {}) };
   }
   let next = projects;
   for (const [projectId, nodes] of Object.entries(entry.before)) {
@@ -159,7 +178,7 @@ export function undo(log: UndoLog, projects: ForgeProject[]): UndoResult {
     if (!applied) return { refused: "a block this step changed is no longer there" };
     next = applied;
   }
-  return { projects: next, log: { past: log.past.slice(0, -1), future: [entry, ...log.future] }, label: entry.label };
+  return { projects: next, log: { past: log.past.slice(0, -1), future: [entry, ...log.future] }, label: entry.label, ...(entry.linked ? { linked: entry.linked } : {}) };
 }
 
 /** Take one step forward again. */
@@ -167,7 +186,7 @@ export function redo(log: UndoLog, projects: ForgeProject[]): UndoResult {
   const entry = log.future[0];
   if (!entry) return { refused: "nothing to redo" };
   if (entry.kind === "snapshot") {
-    return { projects: entry.projects, log: { past: [...log.past, entry], future: log.future.slice(1) }, label: entry.label, activeProjectId: entry.activeProjectId };
+    return { projects: entry.projects, log: { past: [...log.past, entry], future: log.future.slice(1) }, label: entry.label, activeProjectId: entry.activeProjectId, ...(entry.linked ? { linked: entry.linked } : {}) };
   }
   let next = projects;
   for (const [projectId, nodes] of Object.entries(entry.after)) {
@@ -175,5 +194,5 @@ export function redo(log: UndoLog, projects: ForgeProject[]): UndoResult {
     if (!applied) return { refused: "a block this step changed is no longer there" };
     next = applied;
   }
-  return { projects: next, log: { past: [...log.past, entry], future: log.future.slice(1) }, label: entry.label };
+  return { projects: next, log: { past: [...log.past, entry], future: log.future.slice(1) }, label: entry.label, ...(entry.linked ? { linked: entry.linked } : {}) };
 }

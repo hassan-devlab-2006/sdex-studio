@@ -96,3 +96,20 @@ export async function instrumentSources(files: LinkedSources): Promise<Instrumen
   }
   return { ok: true, files: body.files, ids: new Map(body.ids ?? []) };
 }
+
+/** Check a whole-file restore before the shell writes it: path, size and that it still parses. */
+export async function validateRestore(file: string, source: string): Promise<{ ok: true } | { ok: false; message: string }> {
+  let response: Response;
+  try {
+    response = await fetch("/api/v1/linked", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "restore", file, source }),
+    });
+  } catch (error) {
+    return { ok: false, message: error instanceof Error ? error.message : "The change could not be checked." };
+  }
+  const body = (await response.json().catch(() => ({}))) as { ok?: boolean; message?: string };
+  if (!response.ok || body.ok !== true) return { ok: false, message: body.message ?? `The change could not be checked (${response.status}).` };
+  return { ok: true };
+}

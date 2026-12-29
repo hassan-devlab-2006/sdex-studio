@@ -54,6 +54,12 @@ import { ImportDialog } from "./ImportDialog";
 import { PropertiesPanel } from "./PropertiesPanel";
 const ExportDialog = dynamic(() => import("./ExportDialog").then((m) => m.ExportDialog), { ssr: false });
 const ProjectCodePanel = dynamic(() => import("./ProjectCodePanel").then((m) => m.ProjectCodePanel), { ssr: false });
+/**
+ * How long after one of our own writes a folder change is still treated as ours. The watcher is
+ * debounced and the filesystem is not instantaneous, so the event lands a moment after the write.
+ */
+const SELF_WRITE_GRACE_MS = 2500;
+
 const ProjectRuntimePreview = dynamic(() => import("./ProjectRuntimePreview").then((m) => m.ProjectRuntimePreview), { ssr: false });
 import { Library } from "./Library";
 import { sanitizeProject } from "@/lib/ast/validate";
@@ -97,7 +103,9 @@ import { useAgentGhost } from "@/lib/agent/useAgentGhost";
 import { CrewBar } from "./AgentCrew";
 import { AgentSync } from "./ApiConnect";
 import { PreviewFrame, type PreviewHandlers } from "./Preview";
-import { applyLinkedEdit, bindFolder } from "@/lib/linked/client";
+import { applyLinkedEdit, bindFolder, validateRestore } from "@/lib/linked/client";
+import { planLinkedUndo } from "@/lib/linked/undo";
+import type { LinkedWrite } from "@/lib/editor/undoLog";
 import { resolveClick } from "@/lib/linked/click";
 import type { NodeClickResult } from "./ProjectRuntimePreview";
 import { folderBridge, folderLabel, type FolderChangeEvent } from "@/lib/linked/bridge";
@@ -282,6 +290,8 @@ export default function Editor() {
   const [linkingFolder, setLinkingFolder] = useState(false);
   // True while a write to a linked folder is in flight, so an outside change cannot race it.
   const linkedWriteInFlight = useRef(false);
+  // A write of ours also arrives back as a folder change. Until this moment passes, that event is ours.
+  const selfWriteUntil = useRef(0);
   const [linkError, setLinkError] = useState<string | null>(null);
   const [previewTab, setPreviewTab] = useState<"design" | "source">("design");
   const runtimePreviewStop = useRef<(() => void) | null>(null);
@@ -734,7 +744,7 @@ export default function Editor() {
         root: change.root,
         boundRoot: project?.folderPath ?? null,
         writing: linkedWriteInFlight.current,
-        fromApp: false,
+        fromApp: Date.now() < selfWriteUntil.current,
       });
       if (decision.action === "ignore") return;
       if (decision.action === "hold") {
@@ -819,18 +829,66 @@ export default function Editor() {
 
     // Read the folder again so the canvas, the ids and the file on disk are the same thing.
     const after = await bridge.read(project.folderPath);
+    let updated = project;
     if (after.ok && after.files?.length) {
       const rebound = await bindFolder(project.id, project.folderPath, after.files);
       if (rebound.ok) {
         linkedIds.current.set(project.id, rebound.ids);
-        const updated = { ...project, ast: rebound.project.ast, folderPath: rebound.project.folderPath };
-        commit(liveProjects.current.map((entry) => (entry.id === project.id ? updated : entry)));
+        updated = { ...project, ast: rebound.project.ast, folderPath: rebound.project.folderPath };
       }
     }
     linkedWriteInFlight.current = false;
+    // This change is ours, and the canvas already has it: the watcher must not re-read it back at us.
+    selfWriteUntil.current = Date.now() + SELF_WRITE_GRACE_MS;
+    commit(
+      liveProjects.current.map((entry) => (entry.id === project.id ? updated : entry)),
+      { projectId: project.id, file: ref.file, before: current.text, after: applied.source },
+    );
     flash(`Wrote ${ref.file}`);
     return { ok: true };
   }, [activeProjectId]);
+
+  /**
+   * Put a linked file back the way a step left it.
+   *
+   * This runs before the canvas moves, and the canvas only moves if it worked: a step that cannot be
+   * undone on disk must not be undone on screen either, or the two disagree and the person cannot tell
+   * which one is real. A file that has changed since the step is refused outright - their newer change
+   * outranks our history.
+   */
+  const restoreLinkedFile = useCallback(async (
+    linked: LinkedWrite,
+    direction: "undo" | "redo",
+  ): Promise<{ ok: boolean; message?: string; ast?: ForgeProject["ast"] }> => {
+    const project = liveProjects.current.find((entry) => entry.id === linked.projectId);
+    // A project that is no longer linked keeps exactly the old behaviour: the canvas moves, no file.
+    if (!project?.folderPath) return { ok: true };
+    const bridge = folderBridge();
+    if (!bridge) return { ok: false, message: "Undoing this needs the desktop app, because the edit is in a file on your computer." };
+    const read = await bridge.read(project.folderPath);
+    if (!read.ok || !read.files?.length) return { ok: false, message: read.error ?? "The folder could not be read, so nothing was undone." };
+    const current = read.files.find((file) => file.path === linked.file);
+    const plan = planLinkedUndo(linked, direction, current ? current.text : null);
+    if (plan.action === "none") return { ok: true };
+    if (plan.action === "refuse") return { ok: false, message: plan.message };
+
+    linkedWriteInFlight.current = true;
+    try {
+      const validated = await validateRestore(plan.file, plan.text);
+      if (!validated.ok) return { ok: false, message: validated.message };
+      const written = await bridge.write({ root: project.folderPath, path: plan.file, content: plan.text });
+      if (!written.ok) return { ok: false, message: written.error ?? `${plan.file} could not be written.` };
+      const after = await bridge.read(project.folderPath);
+      if (!after.ok || !after.files?.length) return { ok: true };
+      const rebound = await bindFolder(project.id, project.folderPath, after.files);
+      if (!rebound.ok) return { ok: true };
+      linkedIds.current.set(project.id, rebound.ids);
+      return { ok: true, ast: rebound.project.ast };
+    } finally {
+      linkedWriteInFlight.current = false;
+      selfWriteUntil.current = Date.now() + SELF_WRITE_GRACE_MS;
+    }
+  }, []);
 
   /**
    * Link this project to a folder on the person's computer.
@@ -875,7 +933,12 @@ export default function Editor() {
     }
   }
 
-  function commit(next: ForgeProject[]) {
+  /**
+   * `linked` is the file write this step made, when the project is bound to a folder. Undo of a linked
+   * edit has to put the file back too, so the step carries what that needs: the file, its text before,
+   * and its text now.
+   */
+  function commit(next: ForgeProject[], linked?: LinkedWrite) {
     setToastAction(null);
     const before = liveProjects.current;
     const conflicts = new Set<string>();
@@ -887,7 +950,7 @@ export default function Editor() {
       return result.project;
     });
     liveProjects.current = merged;
-    setHistory((prev) => record(prev, "Edit", before, merged, activeProjectId));
+    setHistory((prev) => record(prev, "Edit", before, merged, activeProjectId, linked));
     setProjects(merged);
     markDirty();
     if (conflicts.size) flash(`Some Design text changes could not be safely merged into Code: ${[...conflicts].join(", ")}. The existing code was kept.`);
@@ -916,11 +979,23 @@ export default function Editor() {
   function undo() {
     const result = undoLog(history, liveProjects.current);
     if ("refused" in result) return;
-    liveProjects.current = result.projects;
-    setProjects(result.projects);
-    setHistory(result.log);
-    if (result.activeProjectId) setActiveProjectId(result.activeProjectId);
-    scheduleSave(result.projects);
+    void (async () => {
+      let projects = result.projects;
+      if (result.linked) {
+        const restored = await restoreLinkedFile(result.linked, "undo");
+        if (!restored.ok) {
+          flash(restored.message ?? "That edit could not be undone, so nothing was changed.");
+          return;
+        }
+        // The file is the truth: the canvas shows what the disk now holds, not what the snapshot said.
+        if (restored.ast) projects = projects.map((project) => (project.id === result.linked!.projectId ? { ...project, ast: restored.ast! } : project));
+      }
+      liveProjects.current = projects;
+      setProjects(projects);
+      setHistory(result.log);
+      if (result.activeProjectId) setActiveProjectId(result.activeProjectId);
+      scheduleSave(projects);
+    })();
   }
   const undoRef = useRef<() => void>(() => {});
   undoRef.current = undo;
@@ -928,11 +1003,22 @@ export default function Editor() {
   function redo() {
     const result = redoLog(history, liveProjects.current);
     if ("refused" in result) return;
-    liveProjects.current = result.projects;
-    setProjects(result.projects);
-    setHistory(result.log);
-    if (result.activeProjectId) setActiveProjectId(result.activeProjectId);
-    scheduleSave(result.projects);
+    void (async () => {
+      let projects = result.projects;
+      if (result.linked) {
+        const restored = await restoreLinkedFile(result.linked, "redo");
+        if (!restored.ok) {
+          flash(restored.message ?? "That edit could not be redone, so nothing was changed.");
+          return;
+        }
+        if (restored.ast) projects = projects.map((project) => (project.id === result.linked!.projectId ? { ...project, ast: restored.ast! } : project));
+      }
+      liveProjects.current = projects;
+      setProjects(projects);
+      setHistory(result.log);
+      if (result.activeProjectId) setActiveProjectId(result.activeProjectId);
+      scheduleSave(projects);
+    })();
   }
 
   function withSelection(mutate: (project: ForgeProject, nodeId: string) => ForgeNode) {
