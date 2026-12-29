@@ -4,8 +4,8 @@
 
 **Design it on a canvas. Hand it to an agent. Leave with the code.**
 
-A desktop studio for building websites: the pages you draw, the pages an agent edits, and the React
-project on your disk are the same thing.
+A Windows desktop studio for building websites: the pages you draw, the pages an agent edits, and the
+React project on your disk are the same thing.
 
 [![CI](https://github.com/hassan-devlab-2006/sdex-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/hassan-devlab-2006/sdex-studio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -152,8 +152,8 @@ This is what makes the studio usable on a codebase you already care about.
 - **A source preview** that runs your project's own code, separate from the design canvas, so you see the
   app as it actually behaves - logic, data, and all.
 - **Click to edit in the preview.** Pick an element, change its text, write it back to its file.
-- **A desktop shell** that owns the disk: a native folder picker, the file reads and writes, the folder
-  watch, and a packaged installer.
+- **A Windows desktop app** that owns the disk: a native folder picker, the file reads and writes, the
+  folder watch, and a packaged `.exe` installer built in CI.
 
 ## What it saves you
 
@@ -183,12 +183,16 @@ npm install
 npm run dev            # http://127.0.0.1:3100
 ```
 
-The desktop shell, where folder linking and the source preview live:
+The product is the Windows desktop app, which is where folder linking and the source preview live. It
+runs the same studio inside an Electron shell with access to your disk:
 
 ```bash
-npm run electron:dev
+npm run electron:dev      # the desktop app, in development
 npm run electron:pack     # a Windows installer, via electron-builder
 ```
+
+The browser build is the development surface: same editor, no disk access, so linking a folder and the
+source preview are off there.
 
 ## Keyboard
 
@@ -224,7 +228,7 @@ including the ones only a real file on disk can prove.
 
 ## Built with
 
-Next.js, React, TypeScript and Tailwind; an Electron shell for the desktop; and a small set of focused
-libraries wherever a good one already exists - `@babel/parser` and `magic-string` for splicing edits into
+Next.js, React, TypeScript and Tailwind; an Electron shell packaged for Windows; and a small set of
+focused libraries wherever a good one already exists - `@babel/parser` and `magic-string` for splicing edits into
 real files, `write-file-atomic` for writes that cannot leave a half file behind, `chokidar` for watching
 a folder.

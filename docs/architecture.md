@@ -1,7 +1,7 @@
 # The tree
 
-One Next.js app that runs two ways: in a browser, and inside the desktop shell where it can reach the
-person's own files. Everything that draws is in `src/components`; everything that decides is in `src/lib`;
+One Next.js app that runs two ways: in a browser for development, and inside the Windows desktop shell
+that is the product, where it can reach the person's own files. Everything that draws is in `src/components`; everything that decides is in `src/lib`;
 everything that touches the disk, the network or another program is behind `src/server` or `electron`.
 
 ```
