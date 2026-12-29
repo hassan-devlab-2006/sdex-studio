@@ -1,0 +1,38 @@
+# Every pull request gets the two gates a reviewer cannot apply by reading: the type check, and the
+# unit suites. One job on purpose - a second runner for a second command doubles the queue time to
+# save nothing, and the Windows installer workflow already covers the build, the frame probe and the
+# packaging.
+#
+# npm, because that is what this repository uses: package-lock.json is the only lockfile, and the other
+# workflows install with `npm ci` against the same cache.
+name: Pull request
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  # A new push to the same pull request cancels the run it supersedes: the older answer is not needed.
+  group: pr-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Unit suites
+        run: npm test
