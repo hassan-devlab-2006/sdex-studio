@@ -135,8 +135,8 @@ try {
   assert.equal((await waitFor("templates")).installed, true, "the updated template pack installs");
   const refreshedTemplate = packs.packTemplateFile("hello");
   assert.ok(refreshedTemplate);
-  assert.equal(refreshedTemplate, cachedTemplate, "the stable cache path is reused after reinstall");
-  assert.match(fs.readFileSync(refreshedTemplate, "utf8"), /"next"/, "same-size replacement content replaces the stale cache file");
+  assert.notEqual(refreshedTemplate, cachedTemplate, "a replacement pack gets a new content-versioned cache path");
+  assert.match(fs.readFileSync(refreshedTemplate, "utf8"), /"next"/, "same-size replacement content never reuses stale cached bytes");
 
   packs.startPackDownload("dances");
   const installedDances = await waitFor("dances");

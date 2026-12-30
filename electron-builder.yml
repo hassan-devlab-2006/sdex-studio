@@ -25,8 +25,7 @@ fileOptions:
     # Copying that folder as its own source makes it a child of the copy, not the root, so it lands.
     - from: .next/standalone/node_modules
       to: app/node_modules
-    - from: .next/static
-      to: app/.next/static
+    # CSS and JS chunks are already inside the self-contained standalone tree.
     # Large optional libraries are installed independently into the user's data directory. The app
     # serves images, company assets, characters, emoji and fonts from their packs when needed.
     - from: public

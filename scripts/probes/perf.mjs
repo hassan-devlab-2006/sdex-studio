@@ -1,10 +1,12 @@
 import pptr from 'puppeteer-core';
 import { openEditor } from './open_editor.mjs';
-const sl = ms => new Promise(r => setTimeout(r, ms));
+const sl = (ms) => new Promise((r) => setTimeout(r, ms));
+const base = process.env.FORGE_URL || 'http://127.0.0.1:3206';
 const b = await pptr.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
-const p = await b.newPage(); await p.setViewport({ width: 1920, height: 1080 });
-if (!(await openEditor(p, process.env.FORGE_URL || 'http://localhost:3100'))) { console.log('NO EDITOR url', p.url()); await b.close(); process.exit(1); }
-await sl(2500);
+const p = await b.newPage();
+await p.setViewport({ width: 1920, height: 760 });
+if (!(await openEditor(p, base))) { console.log('NO EDITOR url', p.url()); await b.close(); process.exit(1); }
+await sl(1200);
 await p.evaluate(() => {
   window.__frames = [];
   let last = performance.now();
@@ -18,26 +20,49 @@ const sample = async (label, fn) => {
   const s = f.slice().sort((a, b) => a - b);
   const q = (x) => s.length ? +s[Math.min(s.length - 1, Math.floor(s.length * x))].toFixed(1) : 0;
   const over = s.filter((x) => x > 33.4).length;
-  console.log(`FRAMES ${label} n=${s.length} p50=${q(0.5)} p95=${q(0.95)} worst=${(s[s.length-1]||0).toFixed(1)} over33ms=${over}`);
+  console.log(`FRAMES ${label} n=${s.length} p50=${q(0.5)} p95=${q(0.95)} worst=${(s[s.length - 1] || 0).toFixed(1)} over33ms=${over}`);
 };
-const nodes = await p.evaluate(() => document.querySelectorAll('[data-forge-id]').length);
-console.log('NODES', nodes);
-await sample('idle', async () => { await sl(2000); });
-const pt = await p.evaluate(() => { const el = [...document.querySelectorAll('[data-forge-id]')].find(e => e.getAttribute('data-forge-type') === 'Text' && (e.innerText||'').trim() === 'Claude' && e.getBoundingClientRect().width > 0); const r = el.getBoundingClientRect(); return { x: r.left + r.width/2, y: r.top + r.height/2 }; });
+const setup = await p.evaluate(() => {
+  const panes = [...document.querySelectorAll('[data-preview-body]')];
+  const pane = panes[0];
+  const source = pane?.querySelector('[data-forge-id="text_t012"]');
+  const target = pane?.querySelector('[data-forge-id="head_t011"]');
+  if (!pane || !source || !target) return null;
+  const s = source.getBoundingClientRect();
+  const t = target.getBoundingClientRect();
+  const r = pane.getBoundingClientRect();
+  return {
+    nodes: panes.reduce((n, x) => n + x.querySelectorAll('[data-forge-id]').length, 0),
+    pane: { x: r.left + r.width / 2, y: r.top + r.height / 2 },
+    source: { x: s.left + s.width / 2, y: s.top + s.height / 2 },
+    target: { x: t.left + t.width / 2, y: t.top + 7 },
+    scrollHeight: pane.scrollHeight,
+    clientHeight: pane.clientHeight,
+  };
+});
+if (!setup) { console.log('NO CANVAS TARGET'); await b.close(); process.exit(2); }
+console.log('NODES', setup.nodes, 'SCROLL', setup.scrollHeight, setup.clientHeight);
+await sample('idle', async () => { await sl(1500); });
+await p.$eval('[data-preview-body] [data-forge-id="text_t012"]', (e) => e.click());
 await sample('drag', async () => {
-  await p.mouse.move(pt.x, pt.y); await p.mouse.down(); await sl(120);
-  for (let i = 1; i <= 20; i++) { await p.mouse.move(pt.x, pt.y + i * 4); await sl(40); }
-  await p.mouse.up(); await sl(400);
+  await p.mouse.move(setup.source.x, setup.source.y);
+  await p.mouse.down(); await sl(120);
+  for (let i = 1; i <= 22; i++) {
+    await p.mouse.move(setup.source.x + (setup.target.x - setup.source.x) * i / 22, setup.source.y + (setup.target.y - setup.source.y) * i / 22);
+    await sl(35);
+  }
+  await p.mouse.up(); await sl(250);
 });
+await p.keyboard.down('Control'); await p.keyboard.press('KeyZ'); await p.keyboard.up('Control'); await sl(300);
 await sample('scroll', async () => {
-  for (let i = 0; i < 12; i++) { await p.mouse.wheel({ deltaY: 120 }); await sl(120); }
+  await p.mouse.move(setup.pane.x, setup.pane.y);
+  for (let i = 0; i < 9; i++) { await p.mouse.wheel({ deltaY: 120 }); await sl(90); }
 });
-await sample('select+type', async () => {
-  await p.mouse.click(pt.x, pt.y); await sl(600);
-  const ta = await p.evaluate(() => { const t = [...document.querySelectorAll('textarea')].find(x => (x.value||'').trim().length > 0); return !!t; });
-  if (ta) { await p.evaluate(() => { const t = [...document.querySelectorAll('textarea')].find(x => (x.value||'').trim().length > 0); t.focus(); }); for (let i = 0; i < 20; i++) { await p.keyboard.type('x'); await sl(60); } }
-  await sl(300);
+await p.evaluate(() => { const pane = document.querySelector('[data-preview-body]'); if (pane) pane.scrollTop = 0; });
+await sample('select', async () => {
+  await p.mouse.click(setup.source.x, setup.source.y);
+  await sl(450);
 });
-const mem = await p.evaluate(() => ({ heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, nodes: document.querySelectorAll('*').length }));
+const mem = await p.evaluate(() => ({ heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, domNodes: document.querySelectorAll('*').length, asleep: document.querySelectorAll('[data-asleep]').length }));
 console.log('MEM', JSON.stringify(mem));
 await b.close();

@@ -576,8 +576,11 @@ function PreviewFrameInner({
     const onState = (event: Event) => {
       const target = composedTarget(event);
       if (!target || !(target instanceof HTMLElement)) return;
-      const state = (event as Event & { data?: { currentState?: string } }).data?.currentState;
-      target.toggleAttribute("data-asleep", state !== "visible");
+      // ContentVisibilityAutoStateChangeEvent exposes `skipped` directly. Reading a
+      // custom `data.currentState` leaves it undefined in Chromium, marking every
+      // section asleep forever and disabling pointer input on the visible canvas.
+      const skipped = (event as Event & { skipped?: boolean }).skipped === true;
+      target.toggleAttribute("data-asleep", skipped);
     };
     host.addEventListener("contentvisibilityautostatechange", onState as EventListener, true);
     return () => host.removeEventListener("contentvisibilityautostatechange", onState as EventListener, true);

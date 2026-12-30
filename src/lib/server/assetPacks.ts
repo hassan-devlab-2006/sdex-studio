@@ -168,10 +168,15 @@ async function joinAndInstall(category: PackCategory, manifest: PackManifest): P
     if (actual !== manifest.zipSha256) throw new Error("the joined archive does not match its SHA-256 manifest");
     const archive = ZipFile.open(tempZip);
     try { validateArchive(category, archive); } finally { archive.close(); }
-    fs.renameSync(tempZip, zip);
+    // Close the previous archive before replacing it. Windows can keep an open file handle
+    // from ZipFile and otherwise leave the old pack visible to subsequent reads.
     archives.get(category)?.close();
     archives.delete(category);
-    fs.rmSync(path.join(packRoot(category), "cache"), { recursive: true, force: true });
+    fs.renameSync(tempZip, zip);
+    // Cache paths are namespaced by the installed archive digest as a second line of defence:
+    // even if Windows/Defender temporarily holds an old cache file open, the new pack cannot
+    // accidentally serve bytes materialized from the previous version.
+    fs.rmSync(path.join(packRoot(category), "cache"), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     fs.rmSync(partRoot(category), { recursive: true, force: true });
     const installed: Installed = {
       category, version: manifest.version, files: manifest.files, bytes: manifest.zipBytes,
@@ -242,10 +247,12 @@ function getZip(category: PackCategory): ZipFile | null {
 export function packAssetFile(categoryValue: string, member: string): string | null {
   const category = cleanCategory(categoryValue);
   if (!category || !validEntry(member)) return null;
+  const installed = readInstalled(category);
+  if (!installed) return null;
   const archive = getZip(category);
   const entry = archive?.entry(member);
   if (!archive || !entry || entry.size < 1 || entry.size > MAX_ASSET_BYTES) return null;
-  const cacheRoot = path.join(packRoot(category), "cache");
+  const cacheRoot = path.join(packRoot(category), "cache", installed.zipSha256);
   const target = path.join(cacheRoot, ...member.split("/"));
   const resolvedRoot = path.resolve(cacheRoot) + path.sep;
   if (!path.resolve(target).startsWith(resolvedRoot)) return null;

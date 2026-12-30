@@ -6,7 +6,7 @@
     "dev": "node scripts/gen-mascot-source.mjs && next dev -H 127.0.0.1 -p 3100",
     "build": "node scripts/gen-mascot-source.mjs && node scripts/build-lean.mjs",
     "build:asset-packs": "tsx scripts/build-asset-packs.mts",
-    "start": "next start -H 127.0.0.1 -p 3100",
+    "start": "node scripts/start-standalone.mjs",
     "lint": "tsc --noEmit",
     "test": "tsx scripts/test.mts && tsx scripts/turn-loop.test.mts && tsx scripts/asset-packs.test.mts && tsx scripts/code-to-canvas-structural.test.mts && node scripts/wait-for-server.test.cjs && tsx scripts/foundation-modules.test.mts && tsx scripts/foundation-extended.test.mts && tsx scripts/design-override-unicode.test.mts && tsx scripts/gemini-adapter.test.mts && tsx scripts/phase2-units.test.mts && tsx scripts/order-migration.test.mts && tsx scripts/undo-log.test.mts && tsx scripts/editor-undo.test.mts && tsx scripts/first-run.test.mts && tsx scripts/style-isolation.test.mts && tsx scripts/direct-stream.test.mts && tsx scripts/chat-turn.test.mts && tsx scripts/approval.test.mts && tsx scripts/tooling.test.mts && tsx scripts/linked-folder.test.mts && tsx scripts/linked-ids.test.mts && tsx scripts/export-ids.test.mts && tsx scripts/linked-bind.test.mts && tsx scripts/linked-click.test.mts && tsx scripts/linked-bridge.test.mts && tsx scripts/linked-watch.test.mts && tsx scripts/linked-preview-state.test.mts && tsx scripts/linked-undo.test.mts && tsx scripts/import-refusal.test.mts",
     "test:gemini": "tsx scripts/gemini-smoke.mts",
@@ -34,8 +34,8 @@
     "@tiptap/react": "^3.35.1",
     "@tiptap/starter-kit": "^3.35.1",
     "@uiw/react-codemirror": "4.25.14",
-    "@vercel/blob": "^2.9.0",
-    "@vercel/frameworks": "^3.35.1",
+    "@vercel/blob": "^3.0.1",
+    "@vercel/frameworks": "^3.37.3",
     "@vercel/sandbox": "^5.1.0",
     "ai": "^7.1.1",
     "chokidar": "^4.0.3",
@@ -67,7 +67,7 @@
     "ajv-formats": "^3.0.1",
     "axe-core": "^4.14.1",
     "electron": "^45.6.1",
-    "electron-builder": "27.0.0-alpha.16",
+    "electron-builder": "27.0.0-alpha.18",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.5.3",
     "puppeteer-core": "^25.19.0",
@@ -76,10 +76,11 @@
     "typescript": "^5.9.0"
   },
   "overrides": {
-    "@vercel/cli-config": {
-      "zod": "4.6.6"
+    "@vercel/frameworks": {
+      "js-yaml": "3.15.2",
+      "smol-toml": "1.9.0"
     },
-    "undici@^6": "6.29.1"
+    "tar": "8.2.3"
   },
   "main": "electron/main.cjs",
   "description": "A desktop studio for building websites: design on a canvas, edit with an agent, and leave with real React and TypeScript code.",
